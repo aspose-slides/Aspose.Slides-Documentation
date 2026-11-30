@@ -1,44 +1,44 @@
 ---
-title: ใช้เอฟเฟกต์รูปร่างในงานนำเสนอด้วย JavaScript
-linktitle: เอฟเฟกต์รูปร่าง
+title: ใช้เอฟเฟ็กต์รูปทรงในงานนำเสนอด้วย JavaScript
+linktitle: เอฟเฟ็กต์รูปทรง
 type: docs
 weight: 30
 url: /th/nodejs-java/shape-effect/
 keywords:
-- เอฟเฟกต์รูปร่าง
-- เอฟเฟกต์เงา
-- เอฟเฟกต์การสะท้อน
-- เอฟเฟกต์แสงเรือง
-- เอฟเฟกต์ขอบอ่อน
-- รูปแบบเอฟเฟกต์
+- เอฟเฟ็กต์รูปทรง
+- เอฟเฟ็กต์เงา
+- เอฟเฟ็กต์การสะท้อน
+- เอฟเฟ็กต์เรืองแสง
+- เอฟเฟ็กต์ขอบนุ่ม
+- รูปแบบเอฟเฟ็กต์
 - PowerPoint
 - งานนำเสนอ
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ JavaScript และ Aspose.Slides สำหรับ Node.js—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในไม่กี่วินาที."
+description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟ็กต์รูปทรงขั้นสูงโดยใช้ JavaScript และ Aspose.Slides สำหรับ Node.js—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในไม่กี่วินาที."
 ---
 ## **บทนำ**
 
-ขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้เพื่อทำให้รูปร่างโดดเด่นได้ แต่พวกมันจะแตกต่างจาก [การเติม](/slides/th/nodejs-java/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ใน PowerPoint คุณสามารถสร้างการสะท้อนที่ดูสมจริงบนรูปร่าง แพร่กระจายแสงเรืองของรูปร่าง ฯลฯ
+แม้เอฟเฟกต์ใน PowerPoint จะสามารถใช้ทำให้รูปร่างเด่นขึ้นได้ แต่เอฟเฟกต์ต่างจาก [สีเติม](/slides/th/nodejs-java/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง กระจายแสงเรืองของรูปร่าง ฯลฯ
 
-![เอฟเฟกต์รูปร่าง](shape-effect.png)
+![เอฟเฟ็กต์รูปทรง](shape-effect.png)
 
-PowerPoint มีเอฟเฟกต์หกประเภทที่สามารถใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปร่างได้
+PowerPoint มีเอฟเฟ็กต์ทั้งหมดหกประเภทที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟ็กต์กับรูปร่างหนึ่งรูปได้
 
-บางการผสมผสานของเอฟเฟกต์ดูดีกว่าการผสมอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset เป็นการผสมผสานของสองหรือมากกว่าเอฟเฟกต์ที่ทราบว่าดูดี วิธีนี้โดยการเลือก Preset คุณจะไม่ต้องเสียเวลาทดลองหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อค้นหาการผสมที่เหมาะสม
+บางการผสมผสานของเอฟเฟ็กต์ดูดีขึ้นกว่าการผสมผสานอื่นๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset คือการผสมผสานของเอฟเฟ็กต์สองอย่างหรือมากกว่าที่รู้ว่าดูดี วิธีนี้เมื่อเลือก Preset คุณจะไม่ต้องเสียเวลาทดสอบหรือผสมผสานเอฟเฟ็กต์ต่างๆ เพื่อหาการผสมที่เหมาะสม
 
-Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) ที่ช่วยให้คุณสามารถใช้เอฟเฟกต์เดียวกันกับรูปร่างในงานนำเสนอ PowerPoint ได้
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) ให้คุณสามารถใช้เอฟเฟ็กต์เดียวกันกับรูปร่างในงานนำเสนอ PowerPoint
 
-## **ใช้เอฟเฟกต์เงา**
+## **ใช้เอฟเฟ็กต์เงา**
 
-Aspose.Slides for Node.js via Java รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับสี ทิศทาง ระยะทางและรัศมีเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
+Aspose.Slides for Node.js via Java รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับสี, ทิศทาง, ระยะห่าง และรัศมีเบลื่อตามการออกแบบงานนำเสนอของคุณ
 
 ### **ใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นขึ้นจากพื้นหลังของสไลด์ เงาจะขยายออกนอกขอบของรูปร่าง สร้างความรู้สึกว่ารูปร่างลอยขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะทางและรัศมีเบลอร์ให้ตรงกับการจัดแสงและสไตล์ของเทมเพลตของคุณ
+ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นขึ้นจากพื้นหลังของสไลด์ เงาจะขยายออกนอกขอบของรูปร่าง ทำให้ดูเหมือนรูปร่างลอยขึ้นเหนือสไลด์ ปรับสี, ทิศทาง, ระยะห่าง และรัศมีเบลื่อตามแสงและสไตล์ของเทมเพลตของคุณ
 
-โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) กับสี่เหลี่ยมผืนผ้า:
+โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟ็กต์เงานอก](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) กับสี่เหลี่ยม:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![เอฟเฟกต์เงา](shadow_effect.png)
+![เอฟเฟ็กต์เงา](shadow_effect.png)
 
 #### **ควบคุมทิศทางเงาเมื่อรูปร่างหมุน**
 
-โดยค่าเริ่มต้น เงานอกจะหมุนตามรูปร่าง เพื่อให้รูปร่างที่หันต่างกันดูเหมือนถูกส่องแสงจากทิศทางเดียวกัน ให้เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) ด้วยค่า `false` แล้วใช้ [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) เพื่อกำหนดทิศทางเดียวกันให้กับเงา
+โดยค่าเริ่มต้น เงานอกจะหมุนตามรูปร่าง เพื่ทำให้รูปร่างที่มีการหมุนต่างกันดูเหมือนรับแสงจากทิศทางเดียวกัน ให้เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) ด้วยค่า `false` และใช้ [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) เพื่อกำหนดทิศทางของเงาให้เท่าเดิม
 
-ตัวอย่างสร้างลูกศรสีน้ำเงินสองลูกพร้อมเงาสีเทาที่เลื่อน 42 จุดไปทางขวา (0°) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสีน้ำเงินสองลูกที่มีเงาสีเทาเลื่อน 42 จุดไปทางขวา (0°) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-บนสไลด์ที่สอง ลูกศรด้านซ้ายทำเงาตกลงด้านล่าง ในขณะที่ลูกศรด้านขวายังคงทำเงาไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
+บนสไลด์ที่สอง ลูกศรซ้ายทำเงาตกลงด้านล่าง ในขณะที่ลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่ตั้งค่ายังคงเป็น 0° สำหรับเงาทั้งสอง
 
-![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° ทั้งสองเงาเริ่มจากด้านขวา หลังจากหมุน เงาจะย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ทางขวาของลูกศรขวา](arrow-shadow-rotation.png)
+![การเรนเดอร์ของ PowerPoint ก่อนและหลังการหมุน 90° เงาทั้งสองเริ่มจากด้านขวา หลังการหมุน เงาจะย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ทางขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
 ### **ใช้เงาภายใน**
 
-เมื่อทำตามสไตล์การออกแบบของเทมเพลต ให้ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเหมือนถูกฝังลงไป เงานอกจะขยายออกนอกรูปร่างทำให้ดูยกขึ้น ในขณะที่เงาภายในจะทำให้ขอบภายในของรูปร่างมืดลง
+เมื่อต้องทำสำเนาการออกแบบภาพของเทมเพลต ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเหมือนถูกฝังลงไป เงานอกขยายออกนอกรูปร่างทำให้ดูยกขึ้น ในขณะที่เงาภายในทำให้ขอบภายในมืดลง
 
-เรียก [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect) แล้วกำหนดค่าเงาที่ได้จาก [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect) ค่าเบลอร์ที่ใหญ่ขึ้นจะให้ขอบที่นุ่มนวลกว่า
+เรียก [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect) จากนั้นกำหนดค่าเงาที่คืนมาจาก [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect) ค่ารัศมีเบลื่อที่ใหญ่กว่าจะทำให้ขอบนุ่มขึ้น
 
-ตัวอย่าง JavaScript นี้สร้างการ์ดสีฟ้าอ่อนพร้อมเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX ทิศทางของเงาคือ 225 องศา ระยะทาง 7 จุด และรัศมีเบลอร์ 6 จุด:
+ตัวอย่าง JavaScript นี้สร้างการ์ดสีน้ำเงินอ่อนที่มีเงาภายในสีเทาดำและบันทึกเป็นไฟล์ PPTX ทิศทางเงาเป็น 225 องศา ระยะห่าง 7 จุด และรัศมีเบลือ 6 จุด:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -150,13 +150,13 @@ try {
 
 ![สี่เหลี่ยมสีฟ้าอ่อนพร้อมเงาภายใน](inner_shadow_effect.png)
 
-เพื่อเอาเงาภายในออก ให้เรียก [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) บนรูปแบบเอฟเฟกต์ของรูปร่าง
+เพื่อเอาเงาภายในออก ให้เรียก [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) บน EffectFormat ของรูปร่าง
 
-### **ใช้ เปลี่ยน และลบ Preset Shadow**
+### **ใช้, เปลี่ยนและลบเงา Preset**
 
-เรียก [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) แล้วใช้ [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/) หากต้องการสลับสไตล์ ให้เปลี่ยน Preset บนรูปร่างเดียวกัน แล้วเรียก [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) เพื่อลบเงาโดยคงการเติมและเส้นขอบไว้
+เรียก [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) และใช้ [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/) หากต้องการสลับสไตล์ ให้เปลี่ยน Preset บนรูปร่างเดียวกัน เรียก [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) เพื่อลบเงาโดยคงการเติมสีและเส้นขอบ
 
-ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงข้างบนสไลด์เดียว ทั้งสองเงาเลื่อน 10 จุด ทิศทาง 225° จะทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° จะทำให้เงาที่สองอยู่ด้านล่างขวา
+ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงข้างกันบนสไลด์เดียว เงาทั้งสองเลื่อน 10 จุด ทิศทาง 225° ทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° ทำให้เงาที่สองอยู่ด้านล่างขวา
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -203,15 +203,15 @@ try {
 }
 ```
 
-| ดั้งเดิม | Preset แรก | Preset ที่สอง | หลังการลบ |
+| ดั้งเดิม | Preset แรก | Preset ที่สอง | หลังลบ |
 | :---: | :---: | :---: | :---: |
-| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาลดลงซ้ายบน](preset_shadow_top_left.png) | ![เงาลดลงขวาล่าง](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังการลบ](preset_shadow_removed.png) |
+| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาตกบนซ้าย](preset_shadow_top_left.png) | ![เงาตกล่างขวา](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังการลบ](preset_shadow_removed.png) |
 
-## **ใช้เอฟเฟกต์การสะท้อน**
+## **ใช้เอฟเฟ็กต์การสะท้อน**
 
-เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for Node.js via Java คุณสามารถเพิ่มการสะท้อนคล้ายกระจกให้กับรูปร่างโดยปรับพารามิเตอร์เช่น ระยะทาง ความโปร่งใส และขนาด เอฟเฟกต์นี้ช่วยเสริมความสวยงามของงานนำเสนอโดยให้รูปร่างดูเป็นมืออาชีพและหรูหรามากขึ้น ใช้ง่ายด้วยโค้ดง่าย ๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบเพื่อการออกแบบที่สอดคล้อง
+เพื่อใช้เอฟเฟ็กต์การสะท้อนใน Aspose.Slides for Node.js via Java คุณสามารถเพิ่มการสะท้อนแบบกระจกให้กับรูปร่างโดยปรับพารามิเตอร์เช่น ระยะ, ความโปร่งแสง, และขนาด เอฟเฟ็กต์นี้ช่วยยกระดับความสวยงามของงานนำเสนอโดยทำให้รูปร่างดูเรียบหรูและเป็นมืออาชีพ ง่ายต่อการทำด้วยโค้ดง่ายๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อให้การออกแบบสอดคล้องกัน
 
-โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) กับรูปร่าง:
+โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟ็กต์การสะท้อน](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) กับรูปร่าง:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -234,13 +234,13 @@ try {
 }
 ```
 
-![เอฟเฟกต์การสะท้อน](reflection_effect.png)
+![เอฟเฟ็กต์การสะท้อน](reflection_effect.png)
 
-## **ใช้เอฟเฟกต์แสงเรือง**
+## **ใช้เอฟเฟ็กต์เรืองแสง**
 
-เพื่อใช้เอฟเฟกต์แสงเรืองกับรูปร่างใน Aspose.Slides for Node.js via Java คุณสามารถเพิ่มออร่าอ่อน ๆ ที่ส่องแสงรอบรูปร่างโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยทำให้รูปร่างโดดเด่นและเพิ่มความน่าสนใจให้กับการนำเสนอของคุณ ใช้ง่ายด้วยโค้ดสั้น ๆ ทำให้สไลด์ของคุณดูสวยงามยิ่งขึ้น
+เพื่อใช้เอฟเฟ็กต์เรืองแสงกับรูปร่างใน Aspose.Slides for Node.js via Java คุณสามารถเพิ่มออร่าอ่อนๆ ส่องแสงไปรอบรูปร่างโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟ็กต์นี้ช่วยให้รูปร่างเด่นขึ้นและเพิ่มองค์ประกอบที่น่าดึงดูดต่อสายตาให้กับการนำเสนอของคุณ ง่ายต่อการใช้งานด้วยโค้ดขั้นต่ำ ทำให้รูปลักษณ์โดยรวมของสไลด์ดีขึ้น
 
-โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟกต์แสงเรือง](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) กับรูปร่าง:
+โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟ็กต์เรืองแสง](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) กับรูปร่าง:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -262,13 +262,13 @@ try {
 }
 ```
 
-![เอฟเฟกต์แสงเรือง](glow_effect.png)
+![เอฟเฟ็กต์เรืองแสง](glow_effect.png)
 
-## **ใช้เอฟเฟกต์ขอบอ่อน**
+## **ใช้เอฟเฟ็กต์ขอบนุ่ม**
 
-เพื่อใช้เอฟเฟกต์ขอบอ่อนใน Aspose.Slides for Node.js via Java คุณสามารถสร้างการไล่สีที่นุ่มนวลและพร่ามัวรอบขอบของรูปร่าง เอฟเฟกต์นี้เพิ่มความรู้สึกที่ละเอียดอ่อนและเรียบหรู เหมาะสำหรับการออกแบบที่ต้องการลักษณะอ่อนนุ่ม คุณสามารถปรับพารามิเตอร์เช่น รัศมี เพื่อให้ได้ผลลัพธ์ที่ต้องการบนรูปร่างต่าง ๆ ในงานนำเสนอของคุณ
+เพื่อใช้เอฟเฟ็กต์ขอบนุ่มใน Aspose.Slides for Node.js via Java คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอรอบขอบของรูปร่าง เอฟเฟ็กต์นี้ให้ลุคที่ละเอียดอ่อนและเรียบหรู เหมาะสำหรับการออกแบบที่ต้องการลุคอ่อนโยนและนุ่มนวล คุณสามารถปรับพารามิเตอร์เช่น รัศมีเพื่อให้ได้เอฟเฟ็กต์ที่ต้องการในรูปร่างต่างๆ ของงานนำเสนอ
 
-โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟกต์ขอบอ่อน](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) กับรูปร่าง:
+โค้ด JavaScript นี้แสดงวิธีการใช้ [เอฟเฟ็กต์ขอบนุ่ม](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) กับรูปร่าง:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -287,19 +287,19 @@ try {
 }
 ```
 
-![เอฟเฟกต์ขอบอ่อน](soft_edges_effect.png)
+![เอฟเฟ็กต์ขอบนุ่ม](soft_edges_effect.png)
 
-## **ใช้เอฟเฟกต์เบลอร์**
+## **ใช้เอฟเฟ็กต์เบลอ**
 
-ใช้เบลอร์บนรูปร่างเพื่อทำให้การเติมและเส้นขอบของรูปร่างดูนุ่มนวลลงในขณะที่ยังคงให้แก้ไขรูปร่างได้ เรียก [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) บนรูปแบบเอฟเฟกต์ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ ค่าที่ใหญ่กว่าจะทำให้เบลอร์แรงขึ้น รัศมีศูนย์จะไม่เปลี่ยนลักษณะใด ๆ
+ใช้การเบลอของรูปทรงเพื่อทำให้สีเติมและเส้นขอบของรูปร่างนุ่มลงโดยยังคงให้แก้ไขรูปทรงได้ เรียก [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) บน EffectFormat ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ ค่าใหญ่จะทำให้เบลอแรงขึ้น รัศมีศูนย์จะไม่เปลี่ยนรูปลักษณ์
 
-การตั้งค่า [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ เมื่อ `false` เบลอร์จะถูกตัดให้พอดีกับขอบที่ทานสีเดิมรวมถึงเส้นขอบ เมื่อ `true` เบลอร์สามารถขยายออกนอกขอบเหล่านั้นได้ ทั้งสองค่าจะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปร่าง
+การตั้งค่า [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) ควบคุมขอบเขตที่มองเห็นของเอฟเฟ็กต์ เมื่อใช้ `false` การเบลอจะถูกคลิปไว้ที่ขอบเขตที่วาดเดิมรวมถึงเส้นขอบ เมื่อใช้ `true` การเบลอสามารถขยายออกนอกขอบเขตนั้นได้ การตั้งค่าใดๆ ไม่ทำให้ตำแหน่งหรือขนาดของรูปร่างเปลี่ยนแปลง
 
-การเปรียบเทียบด้านล่างใช้การเติม เส้นขอบ และขนาดรูปร่างเดียวกันทั้งหมด แถวบนใช้ `grow = false` แถวล่างใช้ `grow = true`
+การเปรียบเทียบด้านล่างใช้สีเติม, เส้นขอบ, และมิติของรูปร่างเดียวกันตลอด แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`.
 
-![สี่เหลี่ยมดั้งเดิมเปรียบเทียบกับรัศมีเบลอร์ 5 และ 15 จุด โดยมี grow ปิดและเปิดใช้งาน](shape_blur_comparison.png)
+![สี่เหลี่ยมดั้งเดิมเปรียบเทียบกับรัศมีเบลอ 5 และ 15 จุด ระหว่างการปิดและเปิดการ grow](shape_blur_comparison.png)
 
-ตัวอย่าง JavaScript นี้สร้างสี่เหลี่ยมสีส้มพร้อมเส้นขอบสีน้ำเงินเข้ม ใช้เบลอร์ 5 จุด แล้วอัปเดตเป็นเบลอร์ 15 จุดโดยเรียก [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) อีกครั้ง บันทึกทั้งสองสถานะที่เบลอร์แล้วจึงเรียก [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) และบันทึกรูปร่างโดยไม่มีเบลอร์
+ตัวอย่าง JavaScript นี้สร้างสี่เหลี่ยมส้มที่มีเส้นขอบสีน้ำเงินเข้ม ใช้เบลอ 5 จุด แล้วอัปเดตเป็นเบลอ 15 จุดโดยเรียก [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) อีกครั้ง บันทึกสถานะเบลอทั้งสอง แล้วเรียก [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) และบันทึกรูปร่างโดยไม่มีเบลอ
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,18 +331,65 @@ try {
 }
 ```
 
-เบลอร์บนรูปร่างกระทบต่อการเติมและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบอ่อนทำให้ขอบของรูปร่างจางหาย ไปในขณะที่เบลอร์ของเงาจะทำให้เงานุ่มขึ้นเท่านั้น เอฟเฟกต์การแปลงภาพทำงานกับเนื้อหาภาพ; ตัวอย่างนี้ใช้เบลอร์โดยตรงบนรูปแบบเอฟเฟกต์ของรูปร่างโดยไม่ต้องแปลงรูปร่างเป็นภาพ
+การเบลอของรูปทรงจะกระทบต่อสีเติมและเส้นขอบพร้อมกัน เอฟเฟ็กต์ขอบนุ่มจะทำให้ขอบของรูปร่างจางลง ส่วนการเบลอของเงาจะทำให้เงานุ่มขึ้นเท่านั้น เอฟเฟ็กต์การแปลงรูปภาพทำงานบนเนื้อหาภาพ; ตัวอย่างนี้ใช้เบลอโดยตรงบน EffectFormat ของรูปร่างโดยไม่ต้องแปลงรูปร่างเป็นภาพ
+
+## **ใช้การทับสีเติม**
+
+เมธอด [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) ของรูปร่างจะคืนค่าการตั้งค่าสีเติมพื้นฐาน เรียก [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) เพื่อเพิ่มสีเติมที่สอง ใช้ [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) บน overlay ที่คืนมาจาก [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) เพื่อตั้งค่าสี overlay วิธี [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) รับค่า [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/) ที่กำหนดวิธีการผสานสีเติมสองสี
+
+ตัวอย่างนี้เก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับไว้เพื่อเปรียบเทียบ ใช้ overlay สีปะการังทึบบนสำเนาอันหนึ่ง แล้วเปลี่ยนโหมด blend บนสำเนาถัดไปเท่านั้น ในสำเนาสุดท้าย เรียก [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) เพื่อลบ overlay เปิดเผยสีเติมพื้นฐาน
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const original = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const baseColor = java.newInstanceSync("java.awt.Color", 80, 140, 200);
+    original.getFillFormat().getSolidFillColor().setColor(baseColor);
+    original.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.NoFill));
+
+    const multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    const overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const overlayColor = java.newInstanceSync("java.awt.Color", 200, 100, 80);
+    overlay.getFillFormat().getSolidFillColor().setColor(overlayColor);
+    overlay.setBlend(aspose.slides.FillBlendMode.Multiply);
+
+    const screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(aspose.slides.FillBlendMode.Screen);
+
+    const removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+ใน PowerPoint, `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินมืดลงและ `Screen` ทำให้สว่างขึ้น หลังลบ overlay สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
+
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีน้ำเงินต้นฉบับ, มืดลงด้วย Multiply, สว่างขึ้นด้วย Screen, และสีน้ำเงินอีกครั้งหลังลบ overlay](fill_overlay_comparison.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถใช้หลายเอฟเฟกต์กับรูปร่างเดียวกันได้หรือไม่?**
+**ฉันสามารถใช้หลายเอฟเฟ็กต์กับรูปร่างเดียวกันได้หรือไม่?**
 
-ได้ คุณสามารถรวมเอฟเฟกต์ต่าง ๆ เช่น เงา การสะท้อน และแสงเรือง บนรูปร่างเดียวเพื่อสร้างลักษณะที่ไดนามิกมากขึ้น
+ใช่, คุณสามารถรวมเอฟเฟ็กต์ต่างๆ เช่น เงา, การสะท้อนและเรืองแสง บนรูปร่างเดียวกันเพื่อให้ดูมีพลวัตมากขึ้น
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างประเภทใดได้บ้าง?**
+**รูปร่างใดบ้างที่ฉันสามารถใช้เอฟเฟ็กต์ได้?**
 
-คุณสามารถใช้เอฟเฟกต์กับรูปแบบต่าง ๆ เช่น รูปร่างอัตโนมัติ แผนภูมิ ตาราง รูปภาพ วัตถุ SmartArt วัตถุ OLE และอื่น ๆ
+คุณสามารถใช้เอฟเฟ็กต์กับรูปร่างหลากหลาย รวมถึงออโตช์เปิล, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่นๆ
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดกลุ่มได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟ็กต์กับรูปร่างที่จัดกลุ่มได้หรือไม่?**
 
-ได้ คุณสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด**
+ใช่, คุณสามารถใช้เอฟเฟ็กต์กับรูปร่างที่จัดกลุ่มได้ เอฟเฟ็กต์จะถูกนำไปใช้กับกลุ่มทั้งหมด

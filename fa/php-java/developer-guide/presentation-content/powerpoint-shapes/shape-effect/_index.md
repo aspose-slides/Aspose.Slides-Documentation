@@ -7,37 +7,37 @@ url: /fa/php-java/shape-effect/
 keywords:
 - افکت شکل
 - افکت سایه
-- افکت انعکاس
-- افکت درخشندگی
+- افکت بازتاب
+- افکت نور
 - افکت لبه‌های نرم
-- فرمت افکت
+- قالب افکت
 - PowerPoint
 - ارائه
 - PHP
 - Aspose.Slides
-description: "فایل‌های PPT و PPTX خود را با افکت‌های پیشرفته شکل با استفاده از Aspose.Slides برای PHP via Java تبدیل کنید—اسلایدهای برجسته و حرفه‌ای را در ثانیه‌ها ایجاد نمایید."
+description: "فایل‌های PPT و PPTX خود را با استفاده از افکت‌های پیشرفته شکل در Aspose.Slides برای PHP از طریق Java تبدیل کنید—در چند ثانیه اسلایدهای حرفه‌ای و چشم‌نوازی ایجاد کنید."
 ---
 ## **مقدمه**
 
-در حالی که افکت‌ها در پاورپوینت می‌توانند برای برجسته کردن یک شکل استفاده شوند، آن‌ها با [پرکردن‌ها](/slides/fa/php-java/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از افکت‌های پاورپوینت می‌توانید انعکاس‌های قانع‌کننده‌ای روی یک شکل ایجاد کنید، درخشندگی شکل را منتشر کنید و غیره.
+در حالی که افکت‌ها در PowerPoint را می‌توان برای برجسته کردن یک شکل استفاده کرد، آن‌ها با [پر کردن‌ها](/slides/fa/php-java/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از افکت‌های PowerPoint می‌توانید انعکاس‌های قانع‌کننده‌ای بر روی یک شکل ایجاد کنید، درخشندگی شکل را گسترش دهید و غیره.
 
 ![افکت شکل](shape-effect.png)
 
-پاورپوینت شش افکت فراهم می‌کند که می‌توانند بر روی شکل‌ها اعمال شوند. می‌توانید یک یا چند افکت را بر یک شکل اعمال کنید.
+PowerPoint شش افکت فراهم می‌کند که می‌توان بر روی شکل‌ها اعمال کرد. می‌توانید یک یا چند افکت بر یک شکل اعمال کنید.
 
-برخی ترکیب‌های افکت بهتر از دیگران به نظر می‌رسند. به همین دلیل، پاورپوینت گزینه‌هایی تحت **Preset** ارائه می‌دهد. گزینه‌های پیش تنظیم ترکیبی از دو یا چند افکت هستند که به‌خوبی شناخته شده‌اند. به این ترتیب، با انتخاب یک پیش تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب ندارید.
+برخی ترکیب‌های افکت ظاهری بهتر از دیگران دارند. به همین دلیل، PowerPoint گزینه‌هایی تحت **Preset** ارائه می‌دهد. گزینه‌های Preset ترکیب‌های دو یا چند افکت هستند که شناخته شده‌اند که ظاهر خوبی دارند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب نخواهید داشت.
 
-Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) فراهم می‌کند که به شما امکان می‌دهد همان افکت‌ها را بر روی شکل‌ها در ارائه‌های پاورپوینت اعمال کنید.
+Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) فراهم می‌کند که به شما امکان می‌دهد همان افکت‌ها را بر روی شکل‌ها در ارائه‌های PowerPoint اعمال کنید.
 
 ## **اعمال افکت سایه**
 
-Aspose.Slides for PHP via Java از سایه‌های خارجی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع تاری آن‌ها را مطابق با طرح ارائه خود سفارشی کنید.
+Aspose.Slides for PHP via Java از سایه‌های بیرونی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو آنها را مطابق با طراحی ارائه‌تان تنظیم کنید.
 
-### **اعمال سایه خارجی**
+### **اعمال سایه بیرونی**
 
-از سایه خارجی برای برجسته کردن یک کارت یا پنل نسبت به پس‌زمینه اسلاید استفاده کنید. سایه خارج از لبه‌های شکل گسترش می‌یابد و احساسی از برآمدگی شکل می‌آورد. رنگ، جهت، فاصله و شعاع تاری آن را مطابق با نورپردازی و استایل قالب خود تنظیم کنید.
+از یک سایه بیرونی برای برجسته کردن یک کارت یا پنل در مقابل پس‌زمینه اسلاید استفاده کنید. سایه فراتر از لبه‌های شکل گسترش می‌یابد و این تصور را ایجاد می‌کند که شکل بالای اسلاید بالا آمده است. رنگ، جهت، فاصله و شعاع محو آن را مطابق با نورپردازی و استایل قالب‌تان تنظیم کنید.
 
-این کد PHP نشان می‌دهد چگونه [افکت سایه خارجی](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) را بر روی یک مستطیل اعمال کنید:
+این کد PHP نشان می‌دهد چگونه [افکت سایه بیرونی](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) را بر روی یک مستطیل اعمال کنید:
 
 ```php
 use aspose\slides\Presentation;
@@ -63,11 +63,11 @@ try {
 
 ![افکت سایه](shadow_effect.png)
 
-#### **کنترل جهت سایه هنگام چرخش یک شکل**
+#### **کنترل جهت سایه وقتی شکل چرخانده می‌شود**
 
-به‌طور پیش‌فرض، سایه خارجی همراه با شکل می‌چرخد. برای اینکه شکل‌هایی با چرخش‌های متفاوت از همان جهت نوردهی شوند، با `false` به [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) فراخوانی کنید و با [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) جهت یکسانی برای سایه‌ها تنظیم کنید.
+به طور پیش‌فرض، سایه بیرونی همراه با شکل می‌چرخد. برای اینکه شکل‌هایی با چرخش‌های مختلف به نظر برسند که از همان جهت نور گرفته‌اند، متد [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) را با مقدار `false` صدا بزنید و از [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) برای دادن یک جهت یکسان به سایه‌هایشان استفاده کنید.
 
-مثال دو پیکان آبی با سایه‌های خاکستری به اندازه ۴۲ نقطه به سمت راست (۰°) ایجاد می‌کند. سپس اسلاید را تکثیر کرده و هر دو پیکان را ۹۰ درجه ساعتگرد می‌چرخاند.
+مثال دو فلش آبی با سایه‌های خاکستری که ۴۲ پونت به سمت راست (۰°) جابه‌جا شده‌اند ایجاد می‌کند. سپس اسلاید را تکثیر کرده و هر دو فلش را ۹۰° ساعتگرد می‌چرخاند.
 
 ```php
 use aspose\slides\FillType;
@@ -108,15 +108,17 @@ try {
 }
 ```
 
-![رندر PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا در سمت راست شروع می‌شوند. پس از چرخش، سایه زیر پیکان چپ حرکت می‌کند و در سمت راست پیکان راست باقی می‌ماند.](arrow-shadow-rotation.png)
+در اسلاید دوم، فلش سمت چپ سایه‌اش را به سمت پایین می‌اندازد، در حالی که فلش سمت راست هنوز سایه‌اش را به سمت راست می‌اندازد. جهت پیکربندی شده برای هر دو سایه ۰° باقی می‌ماند.
+
+![رندر PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا در سمت راست هستند. پس از چرخش، سایه به زیر پیکان چپ حرکت می‌کند و در سمت راست پیکان راست باقی می‌ماند.](arrow-shadow-rotation.png)
 
 ### **اعمال سایه داخلی**
 
-برای بازتولید استایل بصری یک قالب، از سایه داخلی برای ایجاد ظاهر فرو رفته یک کارت یا پنل استفاده کنید. سایه خارجی خارج از شکل گسترش می‌یابد و آن را برآمده می‌کند، در حالی که سایه داخلی لبه‌های داخلی شکل را سایه‌دار می‌کند.
+زمانی که استایل بصری یک قالب را بازتولید می‌کنید، از یک سایه داخلی برای ایجاد ظاهر فرورفتگی یک کارت یا پنل استفاده کنید. یک سایه بیرونی در خارج از شکل گسترش می‌یابد و آن را بالا آمده نشان می‌دهد، در حالی که یک سایه داخلی لبه‌های داخلی آن را سایه‌دار می‌کند.
 
-با فراخوانی [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) سپس با پیکربندی سایه بازگشتی از [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) ادامه دهید. مقادیر بزرگتر شعاع تاری لبه‌های نرم‌تری تولید می‌کنند.
+متد [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) را فراخوانی کنید، سپس سایه‌ای که توسط [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) برگردانده می‌شود را پیکربندی کنید. مقادیر بزرگتر شعاع محو، لبه‌های نرم‌تری تولید می‌کنند.
 
-این مثال PHP یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد کرده و به عنوان فایل PPTX ذخیره می‌کند. جهت سایه ۲۲۵ درجه، فاصله آن ۷ نقطه و شعاع تاری ۶ نقطه است:
+این مثال PHP یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و آن را به صورت فایل PPTX ذخیره می‌نماید. جهت سایه ۲۲۵ درجه، فاصله آن ۷ پونت و شعاع محو ۶ پونت است:
 
 ```php
 use aspose\slides\FillType;
@@ -150,13 +152,13 @@ try {
 
 ![مستطیل آبی روشن با سایه داخلی](inner_shadow_effect.png)
 
-برای حذف سایه داخلی، بر روی فرمت افکت شکل [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) را فراخوانی کنید.
+برای حذف سایه داخلی، متد [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) را بر فرمت افکت شکل صدا بزنید.
 
-### **اعمال، تغییر و حذف یک سایه پیش تنظیم**
+### **اعمال، تغییر و حذف سایه پیش‌فرض**
 
-برای فعال‌سازی یک سایه پیش تنظیم، از [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) استفاده کنید. با [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) می‌توانید یک [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) را انتخاب یا سبک دیگری را بر همان شکل اعمال کنید. برای حذف سایه در حالی که پر و خط مرزی حفظ می‌شوند، از [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) استفاده کنید.
+متد [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) را برای فعال‌سازی یک سایه پیش‌فرض فراخوانی کنید. از [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) برای انتخاب یک [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) یا جابجایی به سبک دیگر بر همان شکل استفاده کنید. برای حذف سایه در حالی که پر و خط مرزی حفظ می‌شوند، متد [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) را صدا بزنید.
 
-این مثال PHP مستطیل را پس از هر یک از سه مرحلهٔ اول کلون می‌کند تا بتوانید چهار مرحله را به‌صورت کنارهم در یک اسلاید مقایسه کنید. هر دو سایه ۱۰ نقطه جابجا شده‌اند. جهت ۲۲۵° سایهٔ اول را بالای سمت چپ مستطیل قرار می‌دهد و ۴۵° سایهٔ دوم را پایین سمت راست.
+این مثال PHP مستطیل را پس از هر یک از سه مرحله اولیه کلون می‌کند تا بتوانید تمام چهار مرحله را به صورت کنار هم بر روی یک اسلاید مقایسه کنید. هر دو سایه ۱۰ پونت جابه‌جا هستند. جهت ۲۲۵° اولین سایه را بالای سمت چپ مستطیل قرار می‌دهد و ۴۵° دومین سایه را پایین سمت راست.
 
 ```php
 use aspose\slides\FillType;
@@ -210,15 +212,15 @@ try {
 }
 ```
 
-| اصلی | پیش تنظیم اول | پیش تنظیم دوم | پس از حذف |
+| اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![بدون سایه](preset_shadow_original.png) | ![سایه‌افتادن بالا چپ](preset_shadow_top_left.png) | ![سایه‌افتادن پایین راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
 
-## **اعمال افکت انعکاس**
+## **اعمال افکت بازتاب**
 
-برای اعمال افکت انعکاس در Aspose.Slides for PHP via Java می‌توانید انعکاسی مشابه آینه بر روی شکل‌ها اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم نمایید. این افکت ظاهر ارائه‌های شما را با ایجاد شکل‌های صیقلی و شیک ارتقا می‌دهد. با کد ساده قابل پیاده‌سازی است و امکان اعمال سریع بر روی عناصر متعدد برای طراحی سازگار را فراهم می‌کند.
+برای اعمال افکت بازتاب در Aspose.Slides for PHP via Java می‌توانید بازتابی مشابه آینه‌ای به شکل‌ها اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت ظاهر ارائه‌های شما را با ایجاد شکل‌های براق و شیک تر می‌کند. پیاده‌سازی آن با کد ساده آسان است و امکان اعمال سریع بر روی عناصر متعدد برای یک طراحی یکدست را فراهم می‌آورد.
 
-این کد PHP نشان می‌دهد چگونه [افکت انعکاس](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) را بر روی یک شکل اعمال کنید:
+این کد PHP نشان می‌دهد چگونه [افکت بازتاب](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) را بر روی یک شکل اعمال کنید:
 
 ```php
 use aspose\slides\Presentation;
@@ -243,13 +245,13 @@ try {
 }
 ```
 
-![افکت انعکاس](reflection_effect.png)
+![افکت بازتاب](reflection_effect.png)
 
-## **اعمال افکت درخشندگی**
+## **اعمال افکت نور**
 
-برای اعمال افکت درخشندگی بر روی یک شکل در Aspose.Slides for PHP via Java می‌توانید یک هالهٔ نرم و نورانی اطراف شکل‌ها اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم نمایید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و عنصر بصری جذابی به ارائهٔ شما می‌افزاید. با کمترین کد قابل اجراست و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+برای اعمال افکت نور به یک شکل در Aspose.Slides for PHP via Java می‌توانید هاله‌ای نرم و درخشانی اطراف شکل‌ها اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم کنید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و عنصر بصری جذاب و چشم‌نوازی به ارائه شما می‌بخشد. پیاده‌سازی آن با حداقل کد آسان است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
 
-این کد PHP نشان می‌دهد چگونه [افکت درخشندگی](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) را بر روی یک شکل اعمال کنید:
+این کد PHP نشان می‌دهد چگونه [افکت نور](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) را بر روی یک شکل اعمال کنید:
 
 ```php
 use aspose\slides\Presentation;
@@ -271,11 +273,11 @@ try {
 }
 ```
 
-![افکت درخشندگی](glow_effect.png)
+![افکت نور](glow_effect.png)
 
 ## **اعمال افکت لبه‌های نرم**
 
-برای اعمال افکت لبه‌های نرم در Aspose.Slides for PHP via Java می‌توانید یک انتقال صاف و محو در اطراف لبه‌های شکل ایجاد کنید. این افکت ظاهر ملایم‌تر و ظریف‌تری می‌دهد که برای طراحی‌هایی که به ظاهر نرم و لطیف نیاز دارند، مناسب است. می‌توانید به‌راحتی پارامترهایی مانند شعاع را تنظیم کنید تا اثر دلخواه را روی انواع شکل‌ها در ارائه‌تان به‌دست آورید.
+برای اعمال افکت لبه‌های نرم در Aspose.Slides for PHP via Java می‌توانید انتقالی صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهر ملایم‌تر و ظریف‌تری می‌آورد که برای طرح‌هایی که به ظاهر نرم و ملایم نیاز دارند مناسب است. می‌توانید به راحتی پارامترهایی مانند شعاع را تنظیم کنید تا افکت دلخواه را بر روی شکل‌های مختلف در ارائه‌تان به دست آورید.
 
 این کد PHP نشان می‌دهد چگونه [افکت لبه‌های نرم](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) را بر روی یک شکل اعمال کنید:
 
@@ -302,15 +304,15 @@ try {
 
 ## **اعمال افکت محو**
 
-از محو شکل برای نرم کردن پر و خط مرزی یک شکل استفاده کنید در حالی که شکل قابل ویرایش می‌ماند. با فراخوانی [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) بر روی فرمت افکت شکل، شعاع محو (بر حسب نقاط، ۱/۷۲ اینچ) را تنظیم کنید؛ مقدار بزرگتر محو قوی‌تری تولید می‌کند. شعاع صفر ظاهر را تغییر نمی‌دهد.
+از محوی شکل برای نرم کردن پر و خط مرزی شکل استفاده کنید در حالی که شکل ویرایش‌پذیر می‌ماند. متد [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) را بر فرمت افکت شکل صدا بزنید. شعاع بر حسب پونت (۱/۷۲ اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید، مقادیر بزرگتر محوی قوی‌تری تولید می‌کنند. شعاع صفر ظاهر را تغییر نمی‌دهد.
 
-تنظیم [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) مرزهای قابل مشاهدهٔ اثر را کنترل می‌کند. با `false`، محو به مرزهای اصلی کشیده شده محدود می‌شود، شامل خط مرزی. با `true`، محو می‌تواند فراتر از این مرزها گسترش یابد. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
+تنظیم [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) محدوده قابل مشاهده افکت را کنترل می‌کند. با `false`، محو به محدوده‌های رنگ‌برداری اصلی، از جمله خط مرزی، محدود می‌شود. با `true`، محو می‌تواند از این محدوده‌ها فراتر رود. هیچکدام از تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
 
-مقایسهٔ زیر با همان پر، خط مرزی و ابعاد شکل در سراسر مثال انجام شده است. ردیف بالایی `grow = false` و ردیف پایینی `grow = true` است.
+مقایسه زیر از همان پر، خط مرزی و ابعاد شکل در تمام مراحل استفاده می‌کند. ردیف بالا `grow = false` است؛ ردیف پایین `grow = true`.
 
-![مستطیل اصلی مقایسه شده با شعاع‌های تاری 5 و 15 نقطه، با grow غیرفعال و فعال](shape_blur_comparison.png)
+![مستطیل اصلی مقایسه شده با شعاع محو 5 و 15 پونت، با grow غیرفعال و فعال](shape_blur_comparison.png)
 
-این مثال PHP یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد کرده، محو ۵ نقطه‌ای اعمال می‌کند و سپس با فراخوانی دوباره [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) به محو ۱۵ نقطه تغییر می‌دهد. هر دو حالت محو ذخیره می‌شود، سپس با فراخوانی [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) شکل بدون محو ذخیره می‌شود.
+این مثال PHP یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، محو ۵ پونتی اعمال می‌کند و سپس با فراخوانی دوباره [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) به محو ۱۵ پونت به‌روزرسانی می‌کند. هر دو حالت محو را ذخیره می‌کند، سپس متد [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) را صدا می‌زند و شکل را بدون محو ذخیره می‌کند.
 
 ```php
 use aspose\slides\FillType;
@@ -344,18 +346,66 @@ try {
 }
 ```
 
-محو شکل هم پر و هم خط مرزی را به‌هم‌راه تحت تأثیر قرار می‌دهد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محو سایه تنها سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوای تصویر عمل می‌کند؛ این مثال محو را مستقیماً بر فرمت افکت شکل اعمال می‌کند بدون تبدیل شکل به تصویر.
+محو شکل بر پر و خط مرزی به‌صورت همزمان تأثیر می‌گذارد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محوی سایه تنها سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوی تصویر عمل می‌کنند؛ این مثال محوی را مستقیماً بر فرمت افکت شکل بدون تبدیل به تصویر اعمال می‌کند.
+
+## **اعمال پوشش پر**
+
+متد [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) یک شکل تنظیمات پایه پر آن را بر می‌گرداند. برای افزودن پر دوم متد [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) را صدا بزنید. برای تنظیم رنگ پوشش از [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) بر روی پوششی که توسط [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) برگردانده می‌شود استفاده کنید. متد [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) یک مقدار [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) می‌گیرد که کنترل می‌کند دو پر چگونه ترکیب می‌شوند.
+
+مثال شکل آبی اصلی را برای مقایسه نگه می‌دارد. یک پوشش رنگی کرال ثابت به یک کپی اعمال می‌کند، سپس تنها حالت ترکیب را در کپی بعدی تغییر می‌دهد. در آخرین کپی، متد [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) پوشش را حذف می‌کند تا پر پایه نمایان شود.
+
+```php
+use aspose\slides\FillBlendMode;
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $original = $shapes->addAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+    $original->getFillFormat()->setFillType(FillType::Solid);
+    $original->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 80, 140, 200));
+    $original->getLineFormat()->getFillFormat()->setFillType(FillType::NoFill);
+
+    $multiply = $shapes->addClone($original);
+    $multiply->setX(170);
+    $multiply->getEffectFormat()->enableFillOverlayEffect();
+    $overlay = $multiply->getEffectFormat()->getFillOverlayEffect();
+    $overlay->getFillFormat()->setFillType(FillType::Solid);
+    $overlay->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 200, 100, 80));
+    $overlay->setBlend(FillBlendMode::Multiply);
+
+    $screen = $shapes->addClone($multiply);
+    $screen->setX(330);
+    $screen->getEffectFormat()->getFillOverlayEffect()->setBlend(FillBlendMode::Screen);
+
+    $removed = $shapes->addClone($multiply);
+    $removed->setX(490);
+    $removed->getEffectFormat()->disableFillOverlayEffect();
+
+    $presentation->save("fill_overlay.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+در PowerPoint، `Multiply` آبی اصلی را تیره می‌کند و `Screen` آن را روشن می‌سازد. پس از حذف پوشش، مستطیل آخر با اصلی مطابقت دارد.
+
+![چهار مستطیل در PowerPoint، از چپ به راست: آبی اصلی، تیره شده با Multiply، روشن شده با Screen، و دوباره آبی پس از حذف پوشش](fill_overlay_comparison.png)
 
 ## **پرسش‌های متداول**
 
-**آیا می‌توانم چند افکت را بر روی یک شکل اعمال کنم؟**
+**آیا می‌توانم چندین افکت را بر روی یک شکل اعمال کنم؟**
 
-بله، می‌توانید افکت‌های مختلفی مانند سایه، انعکاس و درخشندگی را بر روی یک شکل ترکیب کنید تا ظاهر پویاتری ایجاد شود.
+بله، می‌توانید افکت‌های مختلفی مانند سایه، بازتاب و نور را بر روی یک شکل ترکیب کنید تا ظاهر دینامیک‌تری ایجاد شود.
 
-**به چه شکل‌هایی می‌توانم افکت اعمال کنم؟**
+**به چه شکل‌هایی می‌توانم افکت‌ها را اعمال کنم؟**
 
-می‌توانید افکت‌ها را بر روی انواع شکل‌ها اعمال کنید، از جمله اشکال خودکار، نمودارها، جداول، تصاویر، اشیاء SmartArt، اشیاء OLE و موارد دیگر.
+می‌توانید افکت‌ها را به انواع شکل‌ها از جمله شکل‌های خودکار، نمودارها، جدول‌ها، تصاویر، اشیای SmartArt، اشیای OLE و موارد دیگر اعمال کنید.
 
-**آیا می‌توانم افکت‌ها را بر روی اشکال گروه‌بندی شده اعمال کنم؟**
+**آیا می‌توانم افکت‌ها را بر روی شکل‌های گروهی اعمال کنم؟**
 
-بله، می‌توانید افکت‌ها را بر روی اشکال گروه‌بندی شده اعمال کنید. افکت بر روی کل گروه اعمال می‌شود.
+بله، می‌توانید افکت‌ها را به شکل‌های گروهی اعمال کنید. افکت بر کل گروه اعمال خواهد شد.

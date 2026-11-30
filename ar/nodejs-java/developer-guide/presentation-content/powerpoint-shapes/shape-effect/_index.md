@@ -1,5 +1,5 @@
 ---
-title: تطبيق تأثيرات الشكل في العروض التقديمية باستخدام JavaScript
+title: تطبيق تأثيرات الأشكال في العروض التقديمية باستخدام JavaScript
 linktitle: تأثير الشكل
 type: docs
 weight: 30
@@ -16,27 +16,27 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "حوّل ملفات PPT و PPTX الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر JavaScript و Aspose.Slides لـ Node.js—أنشئ شرائح جذابة ومهنية في ثوانٍ."
+description: "حوّل ملفات PPT و PPTX الخاصة بك باستخدام تأثيرات الأشكال المتقدمة عبر JavaScript و Aspose.Slides لـ Node.js — أنشئ شرائح جذابة ومحترفة في ثوانٍ."
 ---
 ## **المقدمة**
 
-في حين يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فهي تختلف عن [التعبئات](/slides/ar/nodejs-java/shape-formatting/#gradient-fill) أو الحدود. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، أو نشر توهج الشكل، وما إلى ذلك.
+بينما يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فإنها تختلف عن [الملء](/slides/ar/nodejs-java/shape-formatting/#gradient-fill) أو الخطوط الخارجية. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، ونشر توهج الشكل، وما إلى ذلك.
 
 ![تأثير الشكل](shape-effect.png)
 
 يوفر PowerPoint ستة تأثيرات يمكن تطبيقها على الأشكال. يمكنك تطبيق تأثير واحد أو أكثر على الشكل.
 
-بعض تركيبة التأثيرات تبدو أفضل من غيرها. لهذا السبب يوفر PowerPoint خيارات تحت **Preset**. خيارات الـ Preset هي تركيبات من اثنين أو أكثر من التأثيرات المعروف أنها تبدو جيدة. بهذه الطريقة، باختيار إعداد مسبق لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة ملائمة.
+بعض تراكيب التأثيرات تبدو أفضل من غيرها. لهذا السبب، يوفر PowerPoint خيارات تحت **الإعداد المسبق**. خيارات الإعداد المسبق هي تراكيب من تأثيرين أو أكثر تُعرف بأنها تبدو جيدة. بهذه الطريقة، عند اختيار إعداد مسبق، لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة جيدة.
 
-توفر Aspose.Slides خصائص وأساليب تحت فئة [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) التي تسمح لك بتطبيق نفس التأثيرات على الأشكال في عروض PowerPoint.
+توفر Aspose.Slides خصائص وأساليب تحت الفئة [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) التي تسمح لك بتطبيق نفس التأثيرات على الأشكال في عروض PowerPoint التقديمية.
 
 ## **تطبيق تأثير الظل**
 
-يدعم Aspose.Slides for Node.js via Java الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص لونها، واتجاهها، والمسافة، ونصف قطر التشويش لتتناسب مع تصميم العرض الخاص بك.
+يدعم Aspose.Slides for Node.js عبر Java الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص اللون والاتجاه والمسافة ونصف قطر الضبابية لتطابق تصميم عرضك التقديمي.
 
 ### **تطبيق ظل خارجي**
 
-استخدم ظلًا خارجيًا لجعل بطاقة أو لوحة تبرز مقابل خلفية الشريحة. يمتد الظل إلى ما بعد حواف الشكل، مما يخلق انطباعًا بأن الشكل مرتفع فوق الشريحة. قم بضبط لونه، واتجاهه، ومسافته، ونصف قطر التشويش ليتماشى مع الإضاءة وتنسيق القالب الخاص بك.
+استخدم ظلاً خارجيًا لجعل بطاقة أو لوحة تبرز مقابل خلفية الشريحة. يمتد الظل خارج حواف الشكل، مما يعطي الانطباع أن الشكل مرتفع فوق الشريحة. قم بضبط لونه واتجاهه ومسافته ونصف قطر الضبابية لتتوافق مع الإضاءة وتنسيق القالب الخاص بك.
 
 يعرض هذا الكود JavaScript كيفية تطبيق [تأثير الظل الخارجي](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) على مستطيل:
 
@@ -63,11 +63,11 @@ try {
 
 ![تأثير الظل](shadow_effect.png)
 
-#### **التحكم في اتجاه الظل عندما يدور الشكل**
+#### **تحكم في اتجاه الظل عندما يدور الشكل**
 
-بشكل افتراضي، يدور الظل الخارجي مع الشكل. لجعل الأشكال ذات الدورانات المختلفة تبدو مضاءة من نفس الاتجاه، استدعِ [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) مع `false` واستخدم [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) لإعطاء ظلالها نفس الاتجاه.
+بشكل افتراضي، يدور الظل الخارجي مع الشكل. لجعل الأشكال التي لها دورانات مختلفة تبدو مضاءة من نفس الاتجاه، استدعِ [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) بالقيمة `false` واستخدم [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) لإعطاء ظلالها نفس الاتجاه.
 
-يمثل المثال سهمين أزرقين بظلال رمادية إزاحة 42 نقطة إلى اليمين (0°). ثم يكرر الشريحة ويدور كلا السهمين 90° باتجاه عقارب الساعة.
+تنشئ المثال سهمين أزرقين بظلال رمادية إزاحة 42 نقطة إلى اليمين (0°). ثم يكرر الشريحة ويدور السهمين 90° باتجاه عقارب الساعة.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-في الشريحة الثانية، يسقط السهم الأيسر ظله نحو الأسفل، بينما يظل السهم الأيمن يسقط ظله نحو اليمين. يبقى الاتجاه المحدد 0° لكلا الظلين.
+في الشريحة الثانية، يسقط السهم الأيسر ظله إلى الأسفل، بينما يظل السهم الأيمن يسقط ظله إلى اليمين. يبقى الاتجاه المُُضَبَّر 0° لكلا الظلين.
 
-![عرض PowerPoint قبل وبعد دوران 90°. كلا الظلين يبدأان على اليمين. بعد الدوران، يتحرك الظل أسفل السهم الأيسر ويبقى إلى يمين السهم الأيمن.](arrow-shadow-rotation.png)
+![عرض PowerPoint قبل وبعد تدوير 90°. كلا الظلين يبدأان على اليمين. بعد التدوير، يتحرك الظل أسفل السهم الأيسر ويبقى على يمين السهم الأيمن.](arrow-shadow-rotation.png)
 
 ### **تطبيق ظل داخلي**
 
-عند إعادة إنتاج النمط البصري للقالب، استخدم ظلًا داخليًا لمنح بطاقة أو لوحة مظهرًا مضمّنًا. الظل الخارجي يمتد خارج الشكل ويجعله يبدو مرتفعًا، بينما الظل الداخلي يظلل داخل حواف الشكل.
+عند إعادة إنتاج نمط القالب البصري، استخدم الظل الداخلي لإعطاء بطاقة أو لوحة مظهرًا مغمورًا. الظل الخارجي يمتد خارج الشكل ويجعله يبدو مرتفعًا، بينما الظل الداخلي يظلل داخل حواف الشكل.
 
-استدعِ [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect)، ثم قم بتكوين الظل الذي تعيده [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). قيم نصف قطر التشويش الأكبر تنتج حوافًا أكثر نعومة.
+استدعِ [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect)، ثم قم بتكوين الظل الذي تُعيده [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). القيم الأكبر لنصف قطر الضبابية تُنتج حوافًا أكثر نعومة.
 
-يُظهر هذا المثال JavaScript بطاقة زرقاء فاتحة بظل داخلي رمادي داكن ويحفظها كملف PPTX. اتجاه الظل 225 درجة، مسافته 7 نقاط، ونصف قطر التشويش 6 نقاط:
+هذا المثال JavaScript ينشئ بطاقة زرقاء فاتحة بظل داخلي رمادي غامق ويحفظها كملف PPTX. اتجاه الظل هو 225 درجة، والمسافة 7 نقاط، ونصف قطر الضبابية 6 نقاط:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -154,9 +154,9 @@ try {
 
 ### **تطبيق، تعديل، وإزالة ظل مسبق**
 
-استدعِ [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) واستخدم [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) لتحديد [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). لتبديل الأنماط، غيّر الإعداد المسبق على نفس الشكل. استدعِ [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) لإزالة الظل مع الحفاظ على التعبئة والحد.
+استدعِ [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) واستخدم [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) لتحديد [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). لتبديل الأنماط، غير الإعداد المسبق على نفس الشكل. استدعِ [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) لإزالة الظل مع الحفاظ على التعبئة والحد.
 
-يعرض هذا المثال أربع مراحل جنبًا إلى جنب على شريحة واحدة. كلا الظلين إزاحة 10 نقاط. اتجاه 225° يضع الظل الأول أعلى ويسار المستطيل، و45° يضع الظل الثاني أسفل ويسار.
+هذا المثال يُظهر أربع مراحل جنبًا إلى جنب على شريحة واحدة. كلا الظلين مُزاحان بمقدار 10 نقاط. يضع اتجاه 225° الظل الأول أعلى ويسار المستطيل، ويضع اتجاه 45° الظل الثاني أسفل ويمنه.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -203,13 +203,13 @@ try {
 }
 ```
 
-| الأصل | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
+| الأصلي | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
 | :---: | :---: | :---: | :---: |
-| ![بدون ظل](preset_shadow_original.png) | ![ظل أعلى يسار](preset_shadow_top_left.png) | ![ظل أسفل يمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
+| ![بدون ظل](preset_shadow_original.png) | ![ظل سفلي أعلى اليسار](preset_shadow_top_left.png) | ![ظل سفلي أسفل اليمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
 
 ## **تطبيق تأثير الانعكاس**
 
-لتطبيق تأثير انعكاس في Aspose.Slides for Node.js via Java، يمكنك إضافة انعكاس شبيه بالمرآة إلى الأشكال، مع تعديل معلمات مثل المسافة والشفافية والحجم. يُحسّن هذا التأثير مظهر عروضك من خلال إعطاء الأشكال مظهرًا أكثر صقلاً وتطورًا. من السهل تنفيذه باستخدام كود بسيط، مما يتيح تطبيقًا سريعًا عبر عناصر متعددة لتصميم موحد.
+لتطبيق تأثير الانعكاس في Aspose.Slides for Node.js عبر Java، يمكنك إضافة انعكاس شبيه بالمرآة إلى الأشكال، مع ضبط معلمات مثل المسافة والشفافية والحجم. يعزز هذا التأثير مظهر عروضك التقديمية من خلال إضفاء مظهر أكثر صقلاً ورقيًا على الأشكال. من السهل تنفيذه باستخدام شفرة بسيطة، مما يتيح تطبيقًا سريعًا عبر عدة عناصر لتصميم متسق.
 
 يعرض هذا الكود JavaScript كيفية تطبيق [تأثير الانعكاس](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) على شكل:
 
@@ -238,7 +238,7 @@ try {
 
 ## **تطبيق تأثير التوهج**
 
-لتطبيق تأثير توهج على شكل في Aspose.Slides for Node.js via Java، يمكنك إضافة هالة ناعمة ومضيئة حول الأشكال، مع ضبط خصائص مثل اللون والحجم. يساعد هذا التأثير على إبراز الأشكال وإضافة عنصر بصري جذاب إلى عرضك. من السهل تنفيذه بكود بسيط، مما يُحسّن المظهر العام لشرائحك.
+لتطبيق تأثير التوهج على شكل في Aspose.Slides for Node.js عبر Java، يمكنك إضافة هالة ناعمة ومضيئة حول الأشكال، مع ضبط خصائص مثل اللون والحجم. يساعد هذا التأثير على إبراز الأشكال وإضافة عنصر بصري جذاب إلى عرضك. إنه سهل التنفيذ باستخدام كمية قليلة من الشفرة، مما يعزز المظهر العام لشرائحك.
 
 يعرض هذا الكود JavaScript كيفية تطبيق [تأثير التوهج](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) على شكل:
 
@@ -266,7 +266,7 @@ try {
 
 ## **تطبيق تأثير الحواف الناعمة**
 
-لتطبيق تأثير الحواف الناعمة في Aspose.Slides for Node.js via Java، يمكنك إنشاء انتقال ناعم ومُطمس حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة ونعومة، مثالي للتصاميم التي تحتاج إلى مظهر لطيف. يمكنك بسهولة تعديل معلمة نصف القطر لتحقيق التأثير المطلوب عبر مختلف الأشكال في عرضك.
+لتطبيق تأثير الحواف الناعمة في Aspose.Slides for Node.js عبر Java، يمكنك إنشاء انتقال سلس ومُطَبَّب حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر نعومة وتفصيلًا، وهو مثالي للتصاميم التي تحتاج إلى مظهر رقيق. يمكنك بسهولة ضبط معلمات مثل نصف القطر لتحقيق التأثير المطلوب عبر أشكال مختلفة في عرضك.
 
 يعرض هذا الكود JavaScript كيفية تطبيق [تأثير الحواف الناعمة](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) على شكل:
 
@@ -291,15 +291,15 @@ try {
 
 ## **تطبيق تأثير الضبابية**
 
-استخدم تشويش الشكل لتنعيم تعبئة الشكل وحدوده مع إبقاء الشكل قابلاً للتحرير. استدعِ [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) على تنسيق تأثير الشكل. يُقاس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، حيث إن القيم الأكبر تنتج ضبابية أقوى. نصف القطر صفر يبقي المظهر كما هو.
+استخدم ضبابية الشكل لتنعيم تعبئة الشكل وحدوده مع الحفاظ على القدرة على التحرير. استدعِ [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) على تنسيق تأثير الشكل. يُقاس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، حيث تصبح القيم الأكبر أكثر ضبابية. نصف القطر صفر يترك المظهر دون تغيير.
 
-تتحكم إعدادات [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) في حدود التأثير الظاهرة. مع `false`، يُقَص الضبابية إلى الحدود المرسومة الأصلية بما فيها الحدود. مع `true`، يمكن للضبابية أن تمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موقع الشكل أو أبعاده.
+إعداد [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) يتحكم في الحدود الظاهرة للتأثير. إذا كان `false`، تُقَص الضبابية إلى الحدود الأصلية المرسومة، بما في ذلك الحد. إذا كان `true`، يمكن للضبابية أن تمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موقع الشكل أو أبعاده.
 
-المقارنة أدناه تستخدم نفس التعبئة، والحد، وأبعاد الشكل طوال الوقت. الصف العلوي يستخدم `grow = false`؛ الصف السفلي يستخدم `grow = true`.
+المقارنة أدناه تستخدم نفس التعبئة، الحد، وأبعاد الشكل في جميع الحالات. الصف العلوي يستخدم `grow = false`؛ الصف السفلي يستخدم `grow = true`.
 
-![مستطيل أصلي مقارنةً بتشويش نصف قطره 5 و15 نقطة، مع تعطيل وتمكين النمو](shape_blur_comparison.png)
+![مستطيل أصلي مقارنة مع نصف قطر الضبابية 5 و15 نقطة، مع تعطيل وتمكين النمو](shape_blur_comparison.png)
 
-هذا المثال JavaScript ينشئ مستطيلًا برتقاليًا بحد أزرق داكن، يطبق تشويشًا ب5 نقاط، ثم يحدّثه إلى تشويش ب15 نقطة باستدعاء [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) مرة أخرى. يحفظ كلا الحالتين المشوشتين، ثم يستدعي [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) ويحفظ الشكل بدون ضبابية.
+هذا المثال JavaScript ينشئ مستطيلًا برتقاليًا بحد أزرق داكن، يطبّق ضبابية 5 نقاط، ثم يحدّثه إلى ضبابية 15 نقطة باستدعاء [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) مرة أخرى. يحفظ الحالتين الضبابيتين، ثم يستدعي [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) ويحفظ الشكل بدون ضبابية.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,18 +331,65 @@ try {
 }
 ```
 
-تشويش الشكل يؤثر على التعبئة والحد معًا. تأثير الحواف الناعمة يبهت حواف الشكل، بينما يشوش ظل الظل فقط. تأثيرات تحويل الصورة تعمل على محتوى الصورة؛ هذا المثال يطبق الضبابية مباشرة على تنسيق تأثير الشكل دون تحويله إلى صورة.
+ضبابية الشكل تؤثر على التعبئة والحد معًا. تأثير الحواف الناعمة يبهت حواف الشكل، بينما ينعّم ضباب الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ يطبق هذا المثال الضبابية مباشرةً على تنسيق تأثير الشكل دون تحويله إلى صورة.
+
+## **تطبيق تراكب تعبئة**
+
+تُعيد طريقة [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) الخاصة بالشكل إعدادات التعبئة الأساسية له. استدعِ [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) لإضافة تعبئة ثانية. استخدم [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) على التراكب الذي تُعيده [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) لتعيين لون التراكب. طريقة [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) تقبل قيمة من [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/) التي تتحكم في كيفية دمج التعبئتين.
+
+يحافظ المثال على المستطيل الأزرق الأصلي للمقارنة. يطبّق تراكب صلب من اللون المرجاني على نسخة، ثم يغيّر وضع الدمج فقط على النسخة التالية. في النسخة الأخيرة، تقوم [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) بإزالة التراكب للكشف عن التعبئة الأساسية.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const original = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const baseColor = java.newInstanceSync("java.awt.Color", 80, 140, 200);
+    original.getFillFormat().getSolidFillColor().setColor(baseColor);
+    original.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.NoFill));
+
+    const multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    const overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const overlayColor = java.newInstanceSync("java.awt.Color", 200, 100, 80);
+    overlay.getFillFormat().getSolidFillColor().setColor(overlayColor);
+    overlay.setBlend(aspose.slides.FillBlendMode.Multiply);
+
+    const screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(aspose.slides.FillBlendMode.Screen);
+
+    const removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+في PowerPoint، يُظلم `Multiply` المستطيل الأزرق ويفتح `Screen`ه. بعد إزالة التراكب، يتطابق المستطيل الأخير مع الأصلي.
+
+![أربعة مستطيلات في PowerPoint من اليسار إلى اليمين: الأزرق الأصلي، مظلم باستخدام Multiply، فاتح باستخدام Screen، وأزرق مرة أخرى بعد إزالة التراكب](fill_overlay_comparison.png)
 
 ## **الأسئلة المتكررة**
 
 **هل يمكنني تطبيق تأثيرات متعددة على نفس الشكل؟**
 
-نعم، يمكنك دمج تأثيرات مختلفة، مثل الظل، والانعكاس، والتوهج، على شكل واحد لإنشاء مظهر أكثر ديناميكية.
+نعم، يمكنك دمج تأثيرات مختلفة، مثل الظل، الانعكاس، والتوهج، على شكل واحد لإنشاء مظهر أكثر ديناميكية.
 
 **ما هي الأشكال التي يمكنني تطبيق التأثيرات عليها؟**
 
-يمكنك تطبيق التأثيرات على أشكال متعددة بما في ذلك الأشكال التلقائية، والمخططات، والجداول، والصور، وكائنات SmartArt، وكائنات OLE، وغير ذلك.
+يمكنك تطبيق التأثيرات على أشكال متعددة، بما في ذلك الأشكال التلقائية، المخططات، الجداول، الصور، عناصر SmartArt، كائنات OLE، وغير ذلك.
 
-**هل يمكنني تطبيق التأثيرات على أشكال مجمعة؟**
+**هل يمكنني تطبيق التأثيرات على الأشكال المجمعة؟**
 
 نعم، يمكنك تطبيق التأثيرات على الأشكال المجمعة. سيُطبق التأثير على المجموعة بأكملها.

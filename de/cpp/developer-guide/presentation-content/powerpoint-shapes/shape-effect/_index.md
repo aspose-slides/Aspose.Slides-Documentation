@@ -1,33 +1,33 @@
 ---
-title: "Formeffekte in Präsentationen mit C++ anwenden"
-linktitle: "Formeffekt"
+title: Formeffekte in Präsentationen mit C++ anwenden
+linktitle: Formeffekt
 type: docs
 weight: 30
 url: /de/cpp/shape-effect/
 keywords:
-- "Formeffekt"
-- "Schatteneffekt"
-- "Reflexionseffekt"
-- "Leuchteffekt"
-- "Weiche Kanten Effekt"
-- "Effektformat"
-- "PowerPoint"
-- "Präsentation"
-- "C++"
-- "Aspose.Slides"
-description: "Transformieren Sie Ihre PPT- und PPTX-Dateien mit erweiterten Formeffekten mithilfe von Aspose.Slides für C++ — erstellen Sie beeindruckende, professionelle Folien in Sekundenschnelle."
+- Formeffekt
+- Schatteneffekt
+- Reflexionseffekt
+- Leuchteffekt
+- Weiche Kanten-Effekt
+- Effektformat
+- PowerPoint
+- Präsentation
+- C++
+- Aspose.Slides
+description: "Transformieren Sie Ihre PPT- und PPTX-Dateien mit erweiterten Formeffekten mithilfe von Aspose.Slides für C++ — erstellen Sie in Sekundenschnelle überzeugende, professionelle Folien."
 ---
-## **Einleitung**
+## **Einführung**
 
-Während Effekte in PowerPoint verwendet werden können, um eine Form hervorzuheben, unterscheiden sie sich von [Füllungen](/slides/de/cpp/shape-formatting/#gradient-fill) oder Konturen. Mit PowerPoint‑Effekten können Sie überzeugende Spiegelungen einer Form erzeugen, das Leuchten einer Form verbreiten usw.
+Während Effekte in PowerPoint verwendet werden können, um eine Form hervorzuheben, unterscheiden sie sich von [Füllungen](/slides/de/cpp/shape-formatting/#gradient-fill) oder Konturen. Mit PowerPoint‑Effekten können Sie überzeugende Spiegelungen auf einer Form erzeugen, den Schein einer Form verbreiten usw.
 
 ![Formeffekt](shape-effect.png)
 
-PowerPoint stellt sechs Effekte bereit, die auf Formen angewendet werden können. Sie können einer Form einen oder mehrere Effekte zuweisen.
+PowerPoint stellt sechs Effekte bereit, die auf Formen angewendet werden können. Sie können einem Objekt einen oder mehrere Effekte zuweisen.
 
-Einige Kombinationen von Effekten sehen besser aus als andere. Aus diesem Grund bietet PowerPoint Optionen unter **Preset**. Die Preset‑Optionen sind im Wesentlichen eine Kombination aus zwei oder mehr Effekten, die zusammen gut aussehen. Auf diese Weise müssen Sie beim Auswählen eines Presets keine Zeit damit verbringen, verschiedene Effekte zu testen oder zu kombinieren, um eine passende Kombination zu finden.
+Einige Kombinationen von Effekten sehen besser aus als andere. Aus diesem Grund bietet PowerPoint Optionen unter **Voreinstellung**. Die Voreinstellungsoptionen sind im Wesentlichen eine Kombination aus zwei oder mehr Effekten, die zusammen gut aussehen. Auf diese Weise müssen Sie beim Auswählen einer Voreinstellung keine Zeit damit verschwenden, verschiedene Effekte zu testen oder zu kombinieren, um eine passende Kombination zu finden.
 
-Aspose.Slides stellt Eigenschaften und Methoden der Klasse [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) bereit, mit denen Sie dieselben Effekte auf Formen in PowerPoint‑Präsentationen anwenden können.
+Aspose.Slides stellt Eigenschaften und Methoden in der [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/)‑Klasse bereit, mit denen Sie dieselben Effekte auf Formen in PowerPoint‑Präsentationen anwenden können.
 
 ## **Schatteneffekt anwenden**
 
@@ -35,9 +35,9 @@ Aspose.Slides für C++ unterstützt äußere und innere Schatten für Formen. Si
 
 ### **Äußeren Schatten anwenden**
 
-Verwenden Sie einen äußeren Schatten, um eine Karte oder ein Panel gegenüber dem Folienhintergrund hervorzuheben. Der Schatten erstreckt sich über die Kanten der Form hinaus und erzeugt den Eindruck, dass die Form über der Folie schwebt. Passen Sie Farbe, Richtung, Abstand und Unschärferadius an, um sie an die Beleuchtung und das Styling Ihrer Vorlage anzupassen.
+Verwenden Sie einen äußeren Schatten, um eine Karte oder ein Panel vor dem Folienhintergrund hervorzuheben. Der Schatten erstreckt sich über die Kanten der Form hinaus und vermittelt den Eindruck, dass die Form über der Folie schwebt. Passen Sie Farbe, Richtung, Abstand und Unschärferadius an die Beleuchtung und das Design Ihrer Vorlage an.
 
-Dieser C++‑Code zeigt, wie der [Außenschatten-Effekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) auf ein Rechteck angewendet wird:
+Der folgende C++‑Code zeigt, wie man den [äußerer Schatteneffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) auf ein Rechteck anwendet:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -73,9 +73,9 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 #### **Steuerung der Schattenrichtung bei Rotation einer Form**
 
-Standardmäßig rotiert ein äußerer Schatten mit seiner Form. Um Formen mit unterschiedlichen Rotationen aus derselben Richtung beleuchtet erscheinen zu lassen, rufen Sie [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) mit `false` auf und verwenden Sie [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/), um ihren Schatten denselben Winkel zu geben.
+Standardmäßig rotiert ein äußerer Schatten zusammen mit seiner Form. Um Formen mit unterschiedlichen Drehungen aus derselben Richtung beleuchtet erscheinen zu lassen, rufen Sie [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) mit `false` auf und verwenden Sie [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/), um ihren Schatten denselben Winkel zu geben.
 
-Das Beispiel erstellt zwei Pfeile mit grauen Schatten, die nach rechts versetzt sind (0°). Anschließend wird die Folie dupliziert und beide Pfeile um 90° im Uhrzeigersinn gedreht.
+Das Beispiel erstellt zwei Pfeile mit grauen Schatten, die nach rechts (0°) versetzt sind. Anschließend dupliziert es die Folie und dreht beide Pfeile um 90° im Uhrzeigersinn.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -128,13 +128,13 @@ presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 
 Auf der zweiten Folie wirft der linke Pfeil seinen Schatten nach unten, während der rechte Pfeil seinen Schatten weiterhin nach rechts wirft. Die konfigurierte Richtung bleibt für beide Schatten bei 0°.
 
-![PowerPoint‑Darstellung vor und nach einer 90°‑Drehung. Beide Schatten beginnen rechts. Nach der Drehung bewegt sich der Schatten unter den linken Pfeil und bleibt rechts vom rechten Pfeil.](arrow-shadow-rotation.png)
+![PowerPoint-Darstellung vor und nach einer 90°-Drehung. Beide Schatten beginnen rechts. Nach der Drehung bewegt sich der Schatten unter dem linken Pfeil und bleibt rechts vom rechten Pfeil.](arrow-shadow-rotation.png)
 
 ### **Inneren Schatten anwenden**
 
-Wenn Sie das visuelle Styling einer Vorlage reproduzieren, verwenden Sie einen inneren Schatten, um einer Karte oder einem Panel ein vertieftes Erscheinungsbild zu verleihen. Ein äußerer Schatten erstreckt sich außerhalb der Form und lässt sie erhöht erscheinen, während ein innerer Schatten die Innenseite der Kanten abschattet.
+Beim Nachbilden des visuellen Stils einer Vorlage verwenden Sie einen inneren Schatten, um einer Karte oder einem Panel ein vertieftes Aussehen zu verleihen. Ein äußerer Schatten erstreckt sich außerhalb der Form und lässt sie erhaben erscheinen, während ein innerer Schatten die Innenseite ihrer Kanten abschattet.
 
-Rufen Sie [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) auf und konfigurieren Sie anschließend [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Größere Werte für den Unschärferadius erzeugen weichere Kanten.
+Rufen Sie [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) auf und konfigurieren Sie dann [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Größere Unschärferadius‑Werte erzeugen weichere Kanten.
 
 Dieses C++‑Beispiel erstellt eine hellblaue Karte mit einem dunkelgrauen inneren Schatten und speichert sie als PPTX‑Datei:
 
@@ -177,13 +177,13 @@ presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 
 ![Hellblaues Rechteck mit innerem Schatten](inner_shadow_effect.png)
 
-Um den inneren Schatten zu entfernen, rufen Sie [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) im Effektformat der Form auf.
+Um den inneren Schatten zu entfernen, rufen Sie [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) auf dem Effektformat der Form auf.
 
-### **Voreingestellten Schatten anwenden, ändern und entfernen**
+### **Voreinstellungs‑Schatten anwenden, ändern und entfernen**
 
-Rufen Sie [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) auf und verwenden Sie [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/), um einen [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) auszuwählen. Um den Stil zu wechseln, ändern Sie das Preset an derselben Form. Rufen Sie [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) auf, um den Schatten zu entfernen und gleichzeitig die Füllung und Kontur beizubehalten.
+Rufen Sie [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) auf und verwenden Sie [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/), um einen [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) auszuwählen. Um den Stil zu wechseln, ändern Sie die Voreinstellung an derselben Form. Rufen Sie [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) auf, um den Schatten zu entfernen und dabei Füllung und Kontur beizubehalten.
 
-Dieses Beispiel behält in jedem Schritt eine Kopie des Rechtecks. Beide Schatten sind um 10 Punkte versetzt. Eine Richtung von 225° positioniert den ersten Schatten über und links vom Rechteck, und 45° positioniert den zweiten darunter und rechts.
+Dieses Beispiel hält in jedem Schritt eine Kopie des Rechtecks. Beide Schatten sind um 10 Punkte versetzt. Eine Richtung von 225° positioniert den ersten Schatten oberhalb und links vom Rechteck, und 45° positioniert den zweiten darunter und rechts.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -250,15 +250,15 @@ textFrame->set_Text(u"No shadow");
 presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 ```
 
-| Original | Erstes Preset | Zweites Preset | Nach dem Entfernen |
+| Original | Erste Vorgabe | Zweite Vorgabe | Nach Entfernung |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Kein Schatten](preset_shadow_original.png) | ![ObenLinksSchattierung](preset_shadow_top_left.png) | ![UntenRechtsSchattierung](preset_shadow_bottom_right.png) | ![Kein Schatten nach Entfernung](preset_shadow_removed.png) |
 
 ## **Reflexionseffekt anwenden**
 
-Um in Aspose.Slides für C++ einen Reflexionseffekt anzuwenden, können Sie Formen eine spiegelähnliche Reflexion hinzufügen und Parameter wie Abstand, Transparenz und Größe anpassen. Dieser Effekt verbessert die Ästhetik Ihrer Präsentationen, indem er Formen ein raffinierteres und professionelleres Aussehen verleiht. Er lässt sich mit einfachem Code leicht umsetzen, sodass er schnell auf mehrere Elemente angewendet werden kann, um ein konsistentes Design zu gewährleisten.
+Um einen Reflexionseffekt in Aspose.Slides für C++ anzuwenden, können Sie Formen einen spiegelähnlichen Reflexionseffekt hinzufügen und Parameter wie Abstand, Transparenz und Größe anpassen. Dieser Effekt verbessert das ästhetische Erscheinungsbild Ihrer Präsentationen, indem er Formen ein poliertes und anspruchsvolles Aussehen verleiht. Er lässt sich mit einfachem Code leicht umsetzen und ermöglicht eine schnelle Anwendung auf mehrere Elemente für ein konsistentes Design.
 
-Dieser C++‑Code zeigt, wie der [Reflexionseffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) auf eine Form angewendet wird:
+Der folgende C++‑Code zeigt, wie man den [Reflexionseffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) auf eine Form anwendet:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -293,9 +293,9 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ## **Leuchteffekt anwenden**
 
-Um in Aspose.Slides für C++ einen Leuchteffekt auf eine Form anzuwenden, können Sie eine weiche, leuchtende Aura um Formen hinzufügen und Eigenschaften wie Farbe und Größe anpassen. Dieser Effekt lässt Formen hervorstechen und fügt Ihrer Präsentation ein attraktives, auffälliges visuelles Element hinzu. Er ist mit minimalem Code leicht umzusetzen und verbessert das Gesamtbild Ihrer Folien.
+Um einen Leuchteffekt auf eine Form in Aspose.Slides für C++ anzuwenden, können Sie eine weiche, leuchtende Aura um Formen hinzufügen und Eigenschaften wie Farbe und Größe anpassen. Dieser Effekt lässt Formen hervortreten und fügt Ihrer Präsentation ein attraktives, auffälliges visuelles Element hinzu. Er lässt sich mit minimalem Code leicht implementieren und verbessert das Gesamtbild Ihrer Folien.
 
-Dieser C++‑Code zeigt, wie der [Leuchteffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) auf eine Form angewendet wird:
+Der folgende C++‑Code zeigt, wie man den [Leuchteffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) auf eine Form anwendet:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -330,9 +330,9 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ## **Weiche Kanten‑Effekt anwenden**
 
-Um in Aspose.Slides für C++ einen weiche‑Kanten‑Effekt anzuwenden, können Sie einen sanften, unscharfen Übergang um die Kanten einer Form erzeugen. Dieser Effekt verleiht ein subtileres und raffinierteres Aussehen, ideal für Designs, die ein sanftes, weicheres Erscheinungsbild benötigen. Sie können Parameter wie den Radius leicht anpassen, um den gewünschten Effekt auf verschiedene Formen in Ihrer Präsentation zu erzielen.
+Um einen weichen Kanten‑Effekt in Aspose.Slides für C++ anzuwenden, können Sie eine sanfte, unscharfe Übergangszone um die Kanten einer Form erstellen. Dieser Effekt verleiht ein subtileres und raffinierteres Aussehen, ideal für Designs, die ein sanftes Erscheinungsbild benötigen. Sie können Parameter wie den Radius einfach anpassen, um den gewünschten Effekt bei verschiedenen Formen in Ihrer Präsentation zu erzielen.
 
-Dieser C++‑Code zeigt, wie die [weichen Kanten](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) auf eine Form angewendet werden:
+Der folgende C++‑Code zeigt, wie man den [weiche Kanten](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) auf eine Form anwendet:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -363,15 +363,15 @@ presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 
 ## **Unschärfe‑Effekt anwenden**
 
-Verwenden Sie Form‑Unschärfe, um die Füllung und Kontur einer Form zu erweichen, während die Form bearbeitbar bleibt. Rufen Sie [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) im Effektformat der Form auf. Der Radius wird in Punkten (1/72 Zoll) gemessen: Verwenden Sie einen nicht‑negativen Wert, wobei größere Werte eine stärkere Unschärfe erzeugen. Ein Radius von Null lässt das Aussehen unverändert.
+Verwenden Sie Formunschärfe, um die Füllung und Kontur einer Form zu mildern, während die Form bearbeitbar bleibt. Rufen Sie [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) im Effektformat der Form auf. Der Radius wird in Punkten (1/72 Zoll) gemessen: Verwenden Sie einen nichtnegativen Wert, wobei größere Werte eine stärkere Unschärfe erzeugen. Ein Radius von null lässt das Aussehen unverändert.
 
-Die Einstellung [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) steuert die sichtbaren Begrenzungen des Effekts. Bei `false` wird die Unschärfe auf die ursprünglich gemalten Begrenzungen, einschließlich der Kontur, zugeschnitten. Bei `true` kann die Unschärfe über diese Begrenzungen hinausgehen. Keine der Einstellungen ändert die Position oder Abmessungen der Form.
+Die [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/)‑Einstellung steuert die sichtbaren Grenzen des Effekts. Bei `false` wird die Unschärfe auf die ursprünglich gemalten Grenzen, einschließlich der Kontur, beschränkt. Bei `true` kann die Unschärfe über diese Grenzen hinausgehen. Keine der Einstellungen ändert die Position oder Größe der Form.
 
-Der nachstehende Vergleich verwendet durchgehend dieselbe Füllung, Kontur und Formabmessungen. Die obere Reihe verwendet `grow = false`; die untere Reihe verwendet `grow = true`.
+Der Vergleich unten verwendet durchgehend dieselbe Füllung, Kontur und Formabmessungen. Die obere Zeile nutzt `grow = false`; die untere Zeile nutzt `grow = true`.
 
-![Originales Rechteck im Vergleich mit Unschärferadien von 5 und 15 Punkten, bei deaktiviertem und aktiviertem Grow](shape_blur_comparison.png)
+![Originales Rechteck im Vergleich mit Unschärferadien von 5 und 15 Punkten, mit deaktiviertem und aktiviertem Grow](shape_blur_comparison.png)
 
-Dieses C++‑Beispiel erstellt ein oranges Rechteck mit einer dunkelblauen Kontur, wendet eine 5‑Punkt‑Unschärfe an und aktualisiert es anschließend auf eine 15‑Punkt‑Unschärfe, indem es erneut [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) aufruft. Es speichert beide unscharfen Zustände, ruft dann [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) auf und speichert die Form ohne Unschärfe.
+Dieses C++‑Beispiel erstellt ein oranges Rechteck mit einer dunkelblauen Kontur, wendet eine 5‑Punkte‑Unschärfe an und erhöht anschließend die Unschärfe auf 15 Punkte, indem es [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) erneut aufruft. Es speichert beide unscharfen Zustände, ruft anschließend [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) auf und speichert die Form ohne Unschärfe.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,7 +411,64 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Form‑Unschärfe wirkt sich gleichzeitig auf Füllung und Kontur aus. Ein weiche‑Kanten‑Effekt verblasst die Kanten der Form, während Schatten‑Unschärfe nur den Schatten erweicht. Bild‑Transformations‑Effekte wirken auf Bildinhalte; dieses Beispiel wendet Unschärfe direkt auf das Effektformat der Form an, ohne die Form in ein Bild zu konvertieren.
+Formunschärfe wirkt sich gleichzeitig auf Füllung und Kontur aus. Ein weicher Kanten‑Effekt verblasst die Kanten der Form, während Schattenunschärfe nur den Schatten mildert. Bildtransformations‑Effekte wirken auf Bildinhalte; dieses Beispiel wendet Unschärfe direkt auf das Effektformat der Form an, ohne die Form in ein Bild zu konvertieren.
+
+## **Füllüberlagerung anwenden**
+
+Die Methode [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) einer Form liefert ihr Basis‑Füllformat. Rufen Sie [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) auf, um eine zweite Füllung hinzuzufügen. Verwenden Sie [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) auf dem Overlay, das von [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) zurückgegeben wird, um die Overlay‑Farbe festzulegen. Übergeben Sie einen [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/)-Wert an [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/), um zu steuern, wie die beiden Füllungen kombiniert werden.
+
+Das Beispiel hält das ursprüngliche blaue Rechteck zum Vergleich bei. Es wendet ein solides Korallen‑Overlay auf eine Kopie an, ändert dann nur den Blend‑Modus auf der nächsten Kopie. Auf der letzten Kopie entfernt [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) das Overlay, um die Basis‑Füllung wieder sichtbar zu machen.
+
+```cpp
+#include <DOM/Effects/IFillOverlay.h>
+#include <DOM/FillBlendMode.h>
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto original = shapes->AddAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+original->get_FillFormat()->set_FillType(FillType::Solid);
+original->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(80, 140, 200));
+original->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+auto multiply = shapes->AddClone(original);
+multiply->set_X(170);
+multiply->get_EffectFormat()->EnableFillOverlayEffect();
+auto overlay = multiply->get_EffectFormat()->get_FillOverlayEffect();
+overlay->get_FillFormat()->set_FillType(FillType::Solid);
+overlay->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(200, 100, 80));
+overlay->set_Blend(FillBlendMode::Multiply);
+
+auto screen = shapes->AddClone(multiply);
+screen->set_X(330);
+screen->get_EffectFormat()->get_FillOverlayEffect()->set_Blend(FillBlendMode::Screen);
+
+auto removed = shapes->AddClone(multiply);
+removed->set_X(490);
+removed->get_EffectFormat()->DisableFillOverlayEffect();
+
+presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
+```
+
+In PowerPoint verdunkelt `Multiply` das blaue Rechteck und `Screen` hellt es auf. Nach dem Entfernen des Overlays entspricht das letzte Rechteck dem Original.
+
+![Vier Rechtecke in PowerPoint, von links nach rechts: ursprüngliches Blau, mit Multiply abgedunkelt, mit Screen aufgehellt und wieder blau nach Entfernen der Überlagerung](fill_overlay_comparison.png)
 
 ## **FAQ**
 
@@ -419,10 +476,10 @@ Form‑Unschärfe wirkt sich gleichzeitig auf Füllung und Kontur aus. Ein weich
 
 Ja, Sie können verschiedene Effekte wie Schatten, Reflexion und Leuchteffekt auf einer einzelnen Form kombinieren, um ein dynamischeres Erscheinungsbild zu erzeugen.
 
-**Welche Formen kann ich mit Effekten versehen?**
+**Auf welche Formen kann ich Effekte anwenden?**
 
 Sie können Effekte auf verschiedene Formen anwenden, einschließlich Autoformen, Diagrammen, Tabellen, Bildern, SmartArt‑Objekten, OLE‑Objekten und mehr.
 
 **Kann ich Effekte auf gruppierte Formen anwenden?**
 
-Ja, Sie können Effekte auf gruppierte Formen anwenden. Der Effekt wird auf die gesamte Gruppe angewendet.
+Ja, Sie können Effekte auf gruppierte Formen anwenden. Der Effekt wird dann auf die gesamte Gruppe angewendet.

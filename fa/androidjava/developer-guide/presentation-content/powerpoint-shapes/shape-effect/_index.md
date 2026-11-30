@@ -1,5 +1,5 @@
 ---
-title: اعمال افکت‌های شکل در ارائه‌ها بر روی Android
+title: اعمال افکت‌های شکل در ارائه‌ها بر روی اندروید
 linktitle: افکت شکل
 type: docs
 weight: 30
@@ -10,35 +10,35 @@ keywords:
 - افکت بازتاب
 - افکت درخشندگی
 - افکت لبه‌های نرم
-- فرمت افکت
+- قالب افکت
 - PowerPoint
 - ارائه
 - Android
 - Java
 - Aspose.Slides
-description: "فایل‌های PPT و PPTX خود را با افکت‌های پیشرفتهٔ شکل با استفاده از Aspose.Slides برای Android از طریق Java تحول دهید—در عرض چند ثانیه اسلایدهای چشم‌نواز و حرفه‌ای ایجاد کنید."
+description: "فایل‌های PPT و PPTX خود را با استفاده از افکت‌های پیشرفته شکل با Aspose.Slides برای اندروید از طریق جاوا تبدیل کنید—اسلایدهای چشم‌نواز و حرفه‌ای را در عرض چند ثانیه ایجاد کنید."
 ---
 ## **مقدمه**
 
-در حالی که افکت‌ها در PowerPoint می‌توانند به برجسته‌شدن یک شکل کمک کنند، با [پرکننده‌ها](/slides/fa/androidjava/shape-formatting/#gradient-fill) یا حاشیه‌ها متفاوت هستند. با استفاده از افکت‌های PowerPoint می‌توانید بازتاب‌های قابل‌اعتماد روی یک شکل ایجاد کنید، درخشش شکل را گسترش دهید و غیره.
+در حالی که افکت‌ها در پاورپوینت می‌توانند برای برجسته‌کردن یک شکل استفاده شوند، آن‌ها با [پرکننده‌ها](/slides/fa/androidjava/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از افکت‌های پاورپوینت می‌توانید بازتاب‌های قابل‌قانع در یک شکل ایجاد کنید، نور درخشان یک شکل را پخش کنید و غیره.
 
-![Shape effect](shape-effect.png)
+![اثر شکل](shape-effect.png)
 
-PowerPoint شش افکت را که می‌توان به شکل‌ها اعمال کرد، فراهم می‌کند. می‌توانید یک یا چند افکت را روی یک شکل اعمال کنید.
+پاورپوینت شش افکت ارائه می‌دهد که می‌توانند بر روی شکل‌ها اعمال شوند. می‌توانید یک یا چند افکت را بر یک شکل اعمال کنید.
 
-برخی ترکیب‌های افکت بهتر از دیگران به نظر می‌رسند. به همین دلیل، PowerPoint گزینه‌هایی تحت **Preset** ارائه می‌دهد. گزینه‌های Preset ترکیب‌های دو یا چند افکت هستند که به‌نظر می‌رسد خوب باشند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب ندارید.
+برخی ترکیب‌های افکت بهتر از سایرین به نظر می‌رسند. به همین دلیل، پاورپوینت گزینه‌هایی تحت **Preset** ارائه می‌دهد. گزینه‌های Preset ترکیبی از دو یا چند افکت هستند که شناخته شده‌اند که ظاهر خوبی داشته باشند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب ندارید.
 
-Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) فراهم می‌کند که به شما امکان می‌دهد همان افکت‌ها را به شکل‌ها در ارائه‌های PowerPoint اعمال کنید.
+Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان افکت‌ها را بر روی شکل‌ها در ارائه‌های پاورپوینت اعمال کنید.
 
 ## **اعمال افکت سایه**
 
-Aspose.Slides for Android via Java از سایه‌های بیرونی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع تاری آن‌ها را برای مطابقت با طراحی ارائه‌تان تنظیم کنید.
+Aspose.Slides for Android via Java از سایه‌های بیرونی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو شدن آن‌ها را برای مطابقت با طراحی ارائه خود سفارشی کنید.
 
 ### **اعمال سایه بیرونی**
 
-از سایه بیرونی برای برجسته‌کردن یک کارت یا پنل نسبت به پس‌زمینه اسلاید استفاده کنید. سایه از خارج لبه‌های شکل گسترش می‌یابد و این تصور را ایجاد می‌کند که شکل بالای اسلاید قرار دارد. رنگ، جهت، فاصله و شعاع تاری آن را متناسب با نورپردازی و سبک قالب خود تنظیم کنید.
+از سایه بیرونی برای برجسته‌کردن یک کارت یا پنل در مقابل پس‌زمینه اسلاید استفاده کنید. سایه فراتر از لبه‌های شکل گسترش می‌یابد و این حس را ایجاد می‌کند که شکل بالای اسلاید بالا آمده است. رنگ، جهت، فاصله و شعاع محو شدن آن را برای هماهنگی با نورپردازی و استایل الگوی خود تنظیم کنید.
 
-این کد Java نشان می‌دهد چگونه [out​er shadow effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) را به یک مستطیل اعمال کنید:
+این کد جاوا نشان می‌دهد چگونه به یک مستطیل [outer shadow effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) اعمال شود:
 
 ```java
 import com.aspose.slides.*;
@@ -60,13 +60,13 @@ try {
 }
 ```
 
-![Shadow effect](shadow_effect.png)
+![اثر سایه](shadow_effect.png)
 
-#### **کنترل جهت سایه هنگامی که شکل می‌چرخد**
+#### **کنترل جهت سایه هنگامی که یک شکل می‌چرخد**
 
-به طور پیش‌فرض، سایه بیرونی همراه با شکل می‌چرخد. برای اینکه شکل‌هایی با چرخش‌های متفاوت از همان جهت روشن شوند، با `false` متد [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) را فراخوانی کنید و با [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) جهت یکسانی به سایه‌ها بدهید.
+به طور پیش‌فرض، سایه بیرونی همراه با شکل می‌چرخد. برای اینکه شکل‌های دارای چرخش‌های مختلف از همان جهت نور دریافت کنند، با `false` به متد [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) فراخوانی کنید و با [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) جهت یکسانی به سایه‌هایشان بدهید.
 
-این مثال دو فلش آبی با سایه‌های خاکستری که ۴۲ نقطه به سمت راست (۰°) جابجا شده‌اند، ایجاد می‌کند. سپس اسلاید را تکثیر کرده و هر دو فلش را ۹۰° ساعتگرد می‌چرخاند.
+مثال دو پیکان آبی با سایه‌های خاکستری که ۴۲ نقطه به سمت راست (۰°) جابجا شده‌اند، ایجاد می‌کند. سپس اسلاید را کپی می‌کند و هر دو پیکان را ۹۰° ساعت‌گرد می‌چرخاند.
 
 ```java
 import com.aspose.slides.*;
@@ -104,17 +104,17 @@ try {
 }
 ```
 
-در اسلاید دوم، فلش چپ سایه‌اش را به سمت پایین می‌اندازد، در حالی که فلش راست همچنان سایه‌اش به سمت راست می‌افکند. جهت تنظیم‌شده برای هر دو سایه ۰° باقی می‌ماند.
+در اسلاید دوم، پیکان چپ سایه خود را به سمت پایین می‌اندازد، در حالی که پیکان راست هنوز سایه را به سمت راست می‌اندازد. جهت تنظیم‌شده برای هر دو سایه ۰° باقی می‌ماند.
 
-![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
+![رندرینگ پاورپوینت قبل و بعد از چرخش ۹۰°. هر دو سایه در سمت راست شروع می‌شوند. پس از چرخش، سایه زیر پیکان چپ حرکت می‌کند و در سمت راست پیکان راست می‌ماند.](arrow-shadow-rotation.png)
 
 ### **اعمال سایه داخلی**
 
-زمانی که می‌خواهید سبک بصری یک قالب را بازسازی کنید، از سایه داخلی برای دادن ظاهر فرو رفته به کارت یا پنل استفاده کنید. سایه بیرونی خارج شکل گسترش می‌یابد و آن را بلند نشان می‌دهد، در حالی که سایه داخلی لبه‌های داخلی را رنگ می‌کند.
+هنگام بازآفرینی استایل بصری یک الگو، از سایه داخلی برای ایجاد ظاهر فرورفتگی کارت یا پنل استفاده کنید. سایه بیرونی خارج از شکل گسترش می‌یابد و باعث می‌شود شکل بالا آمده به نظر برسد، در حالی که سایه داخلی لبه‌های داخلی شکل را سایه‌دار می‌کند.
 
-متد [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) را فراخوانی کنید، سپس سایه‌ای که توسط [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) برگردانده می‌شود را پیکربندی کنید. مقادیر بزرگ‌تر شعاع تاری منجر به لبه‌های نرم‌تر می‌شود.
+با فراخوانی [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--)، سپس سایه‌ای که توسط [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) برگردانده می‌شود، پیکربندی کنید. مقادیر بزرگتر شعاع محو، لبه‌های نرم‌تری تولید می‌کند.
 
-این مثال Java یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و آن را به‌صورت فایل PPTX ذخیره می‌نماید. جهت سایه ۲۲۵ درجه، فاصله آن ۷ نقطه و شعاع تاری ۶ نقطه است:
+این مثال جاوا یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و آن را به‌عنوان فایل PPTX ذخیره می‌نماید. جهت سایه ۲۲۵ درجه، فاصله آن ۷ نقطه و شعاع محو ۶ نقطه است:
 
 ```java
 import com.aspose.slides.*;
@@ -142,15 +142,15 @@ try {
 }
 ```
 
-![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
+![مستطیل آبی روشن با سایه داخلی](inner_shadow_effect.png)
 
-برای حذف سایه داخلی، متد [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) را بر فرمت افکت شکل فراخوانی کنید.
+برای حذف سایه داخلی، بر روی فرمت افکت شکل متد [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) را فراخوانی کنید.
 
-### **اعمال، تغییر و حذف یک سایه پیش‌تنظیم شده**
+### **اعمال، تغییر و حذف یک سایه پیش‌تنظیم‌شده**
 
-متد [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) را فراخوانی کنید و با استفاده از [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) یک [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) را انتخاب کنید. برای تغییر سبک، پیش‌تنظیم را بر همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و حاشیه حفظ می‌شوند، متد [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) را صدا بزنید.
+متد [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) را صدا بزنید و با [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) یک [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) را انتخاب کنید. برای تغییر سبک، پیش‌تنظیم را روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و خطوط مرزی حفظ می‌شوند، متد [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) را فراخوانی کنید.
 
-این مثال چهار مرحله را در کنار هم روی یک اسلاید نشان می‌دهد. هر دو سایه ۱۰ نقطه جابجا شده‌اند. جهت ۲۲۵° سایهٔ اول را در بالا و سمت چپ مستطیل قرار می‌دهد و ۴۵° سایهٔ دوم را در پایین و سمت راست.
+این مثال چهار مرحله را به‌صورت کنار هم بر روی یک اسلاید نشان می‌دهد. هر دو سایه ۱۰ نقطه جابجا شده‌اند. جهت ۲۲۵° اولین سایه را بالای سمت چپ مستطیل قرار می‌دهد و ۴۵° دومین سایه را زیر و سمت راست.
 
 ```java
 import com.aspose.slides.*;
@@ -197,13 +197,13 @@ try {
 
 | اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
 | :---: | :---: | :---: | :---: |
-| ![بدون سایه](preset_shadow_original.png) | ![سایهٔ قطره‌ای بالا‑چپ](preset_shadow_top_left.png) | ![سایهٔ قطره‌ای پایین‑راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
+| ![بدون سایه](preset_shadow_original.png) | ![سایه‌افت پایین/چپ](preset_shadow_top_left.png) | ![سایه‌افت پایین/راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
 
 ## **اعمال افکت بازتاب**
 
-برای اعمال افکت بازتاب در Aspose.Slides for Android via Java، می‌توانید بازتابی شبیه آینه به شکل‌ها اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت زیبایی ارائه‌های شما را با دادن ظاهر صیقل‌دار و برازنده به شکل‌ها ارتقا می‌دهد. پیاده‌سازی آن ساده است و با کد کوتاهی می‌توانید به‌سرعت این افکت را روی عناصر متعدد برای یک طراحی یکنواخت اعمال کنید.
+برای اعمال افکت بازتاب در Aspose.Slides for Android via Java می‌توانید بازتابی شبیه آینه به شکل‌ها اضافه کنید و پارامترهایی مثل فاصله، شفافیت و اندازه را تنظیم کنید. این افکت ظاهر ارائه‌های شما را با دادن ظاهری صیقلی و شیک به شکل‌ها ارتقا می‌دهد. پیاده‌سازی آن با کد ساده است و امکان اعمال سریع در چندین عنصر برای داشتن طراحی یکنواخت را فراهم می‌کند.
 
-این کد Java نشان می‌دهد چگونه [reflection effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) را به یک شکل اعمال کنید:
+این کد جاوا نشان می‌دهد چگونه به یک شکل [reflection effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) اعمال شود:
 
 ```java
 import com.aspose.slides.*;
@@ -225,13 +225,13 @@ try {
 }
 ```
 
-![Reflection effect](reflection_effect.png)
+![اثر بازتاب](reflection_effect.png)
 
 ## **اعمال افکت درخشندگی**
 
-برای اعمال افکت درخشندگی به یک شکل در Aspose.Slides for Android via Java، می‌توانید هاله‌ای نرم و روشن اطراف شکل اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم کنید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و عنصر بصری جذابی به ارائه شما می‌افزاید. پیاده‌سازی آن با کمترین کد امکان‌پذیر است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+برای اعمال افکت درخشندگی به یک شکل در Aspose.Slides for Android via Java می‌توانید هاله‌ای نرم و روشن اطراف شکل‌ها اضافه کنید و ویژگی‌هایی مثل رنگ و اندازه را تنظیم کنید. این افکت به برجسته‌کردن شکل‌ها کمک می‌کند و عنصر بصری جذاب و چشم‌نوازی به ارائه شما می‌افزاید. پیاده‌سازی آن با کد کم امکان‌پذیر است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
 
-این کد Java نشان می‌دهد چگونه [glow effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) را به یک شکل اعمال کنید:
+این کد جاوا نشان می‌دهد چگونه به یک شکل [glow effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) اعمال شود:
 
 ```java
 import com.aspose.slides.*;
@@ -252,13 +252,13 @@ try {
 }
 ```
 
-![Glow effect](glow_effect.png)
+![اثر درخشندگی](glow_effect.png)
 
 ## **اعمال افکت لبه‌های نرم**
 
-برای اعمال افکت لبه‌های نرم در Aspose.Slides for Android via Java، می‌توانید انتقالی صاف و تاری در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهری ظریف‌تر و صیقل‌یافته می‌دهد که برای طراحی‌هایی که نیاز به ظاهر ملایم‌تر دارند، مناسب است. می‌توانید به‌راحتی پارامترهایی مانند شعاع را تنظیم کنید تا اثر مطلوب را روی اشکال مختلف در ارائه خود به‌دست آورید.
+برای اعمال افکت لبه‌های نرم در Aspose.Slides for Android via Java می‌توانید انتقالی صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهر ظریف‌تر و نرم‌تری می‌دهد که برای طرح‌هایی که به ظاهر ملایم نیاز دارند مناسب است. می‌توانید به راحتی پارامترهایی مثل شعاع را تنظیم کنید تا افکت دلخواه را بر روی شکل‌های مختلف ارائه خود اعمال کنید.
 
-این کد Java نشان می‌دهد چگونه [soft edges effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) را به یک شکل اعمال کنید:
+این کد جاوا نشان می‌دهد چگونه به یک شکل [soft edges effect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) اعمال شود:
 
 ```java
 import com.aspose.slides.*;
@@ -277,19 +277,19 @@ try {
 }
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![اثر لبه‌های نرم](soft_edges_effect.png)
 
-## **اعمال افکت تاری**
+## **اعمال افکت محو شدن**
 
-از تاری شکل برای نرم کردن پرکننده و حاشیه یک شکل استفاده کنید و در عین حال شکل را قابل ویرایش نگه دارید. متد [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) را بر فرمت افکت شکل صدا بزنید. شعاع بر حسب نقطه (۱/۷۲ اینچ) محاسبه می‌شود: مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگ‌تر تاری شدیدتری ایجاد می‌کنند. شعاع صفر ظاهر را تغییری نمی‌دهد.
+از محو شدن شکل برای نرم کردن پرکننده و خطوط مرزی شکل استفاده کنید در حالی که شکل قابل ویرایش باقی می‌ماند. بر روی فرمت افکت شکل متد [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) را صدا بزنید. شعاع بر حسب نقطه (1/72 اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگتر محو شدن قوی‌تری تولید می‌کنند. شعاع صفر ظاهر را بدون تغییر می‌گذارد.
 
-تنظیم [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) مرزهای قابل مشاهدهٔ اثر را کنترل می‌کند. با `false`، تاری به مرزهای رنگ‌شدهٔ اصلی، شامل حاشیه، محدود می‌شود. با `true`، تاری می‌تواند از این مرزها فراتر برود. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهد.
+تنظیم [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) مرزهای قابل مشاهده افکت را کنترل می‌کند. با `false`، محو شدن به مرزهای رنگ‌آمیزی اصلی، شامل خط مرزی، محدود می‌شود. با `true`، محو شدن می‌تواند فراتر از آن مرزها گسترش یابد. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهد.
 
-مقایسهٔ زیر از همان پرکننده، حاشیه و ابعاد شکل در تمام حالت‌ها استفاده می‌کند. ردیف بالایی `grow = false` و ردیف پایینی `grow = true` را نشان می‌دهد.
+مقایسه زیر از همان پرکننده، خط مرزی و ابعاد شکل در همه حالات استفاده می‌کند. ردیف بالایی `grow = false` دارد؛ ردیف پایین `grow = true`.
 
-![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
+![مستطیل اصلی مقایسه‌شده با شعاع محو ۵ و ۱۵ نقطه، با grow غیرفعال و فعال](shape_blur_comparison.png)
 
-این مثال Java یک مستطیل نارنجی با حاشیه آبی تیره ایجاد می‌کند، تاری ۵ نقطه‌ای اعمال می‌کند و سپس با فراخوانی دوباره [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) به تاری ۱۵ نقطه‌ای به‌روزرسانی می‌کند. هر دو حالت تاری را ذخیره می‌نماید، سپس با فراخوانی [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) شکل بدون تاری ذخیره می‌شود.
+این مثال جاوا یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، محو ۵ نقطه‌ای اعمال می‌کند و سپس با فراخوانی دوباره [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) به ۱۵ نقطه تغییر می‌دهد. هر دو حالت محو را ذخیره می‌کند، سپس متد [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) را فراخوانی کرده و شکل را بدون محو ذخیره می‌کند.
 
 ```java
 import com.aspose.slides.*;
@@ -319,18 +319,63 @@ try {
 }
 ```
 
-تاری شکل هم پرکننده و هم حاشیه را تحت تأثیر قرار می‌دهد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که تاری سایه فقط سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر روی محتوای تصویر عمل می‌کنند؛ این مثال تاری را مستقیماً بر فرمت افکت شکل بدون تبدیل به تصویر اعمال می‌کند.
+محو شدن شکل هم پرکننده و هم خطوط مرزی را تحت تاثیر قرار می‌دهد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محو سایه تنها سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوای تصویر کار می‌کنند؛ این مثال محو را مستقیماً بر فرمت افکت شکل بدون تبدیل شکل به تصویر اعمال می‌کند.
 
-## **سؤال‌های متداول**
+## **اعمال افکت پوشش پرکننده**
 
-**آیا می‌توانم چندین افکت را به یک شکل اعمال کنم؟**
+متد [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) یک شکل تنظیمات پایه پرکننده آن را بر می‌گرداند. برای افزودن پرکننده دوم متد [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) را صدا بزنید. بر روی پوشش برگردانده شده توسط [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) متد [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) را فراخوانی کنید تا رنگ پوشش را تنظیم کنید. متد [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) یک مقدار [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) می‌گیرد که چگونگی ترکیب دو پرکننده را کنترل می‌کند.
 
-بله، می‌توانید افکت‌های مختلفی مانند سایه، بازتاب و درخشندگی را روی یک شکل ترکیب کنید تا ظاهر پویاتری ایجاد کنید.
+مثال شکل آبی اصلی را برای مقایسه نگه می‌دارد. یک پوشش ثابت مرجانی به یک کپی اعمال می‌کند، سپس فقط حالت ترکیب را در کپی بعدی تغییر می‌دهد. در آخرین کپی، متد [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) پوشش را حذف می‌کند تا پرکننده پایه نمایان شود.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(Color.rgb(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(Color.rgb(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+در پاورپوینت، `Multiply` مستطیل آبی را تیره می‌کند و `Screen` روشن می‌کند. پس از حذف پوشش، مستطیل نهایی با اصلی مطابقت دارد.
+
+![چهار مستطیل در پاورپوینت، از چپ به راست: اصلی آبی، تیره‌شده با Multiply، روشن‌شده با Screen، و دوباره آبی پس از حذف پوشش](fill_overlay_comparison.png)
+
+## **پرسش‌های متداول**
+
+**آیا می‌توانم چندین افکت را روی یک شکل اعمال کنم؟**
+
+بله، می‌توانید افکت‌های مختلفی مانند سایه، بازتاب و درخشندگی را بر روی یک شکل ترکیب کنید تا ظاهر پویاتر و جذاب‌تری ایجاد شود.
 
 **کدام شکل‌ها می‌توانم افکت اعمال کنم؟**
 
-می‌توانید افکت‌ها را به انواع شکل‌ها از جمله اشکال خودکار، نمودارها، جداول، تصاویر، اشیاء SmartArt، اشیاء OLE و موارد دیگر اعمال کنید.
+می‌توانید افکت‌ها را بر روی انواع شکل‌ها، از جمله اشکال خودکار، نمودارها، جداول، تصاویر، اشیای SmartArt، اشیای OLE و موارد دیگر اعمال کنید.
 
-**آیا می‌توانم افکت‌ها را به اشکال گروهی اعمال کنم؟**
+**آیا می‌توانم افکت‌ها را به شکل‌های گروهی اعمال کنم؟**
 
-بله، می‌توانید افکت‌ها را به اشکال گروهی اعمال کنید. افکت بر کل گروه اعمال خواهد شد.
+بله، می‌توانید افکت‌ها را به شکل‌های گروهی اعمال کنید. افکت بر کل گروه اعمال خواهد شد.

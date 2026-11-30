@@ -1,5 +1,5 @@
 ---
-title: Применение эффектов фигур в презентациях с помощью Java
+title: Применение эффектов форм в презентациях с использованием Java
 linktitle: Эффект формы
 type: docs
 weight: 30
@@ -15,29 +15,29 @@ keywords:
 - презентация
 - Java
 - Aspose.Slides
-description: "Преобразуйте свои файлы PPT и PPTX с помощью продвинутых эффектов фигур в Aspose.Slides for Java — создавайте яркие, профессиональные слайды за секунды."
+description: "Преобразуйте файлы PPT и PPTX с помощью продвинутых эффектов форм, используя Aspose.Slides for Java — создавайте яркие, профессиональные слайды за секунды."
 ---
 ## **Введение**
 
-Хотя эффекты в PowerPoint можно использовать, чтобы выделить форму, они отличаются от [заливок](/slides/ru/java/shape-formatting/#gradient-fill) или контуров. Используя эффекты PowerPoint, вы можете создавать убедительные отражения на форме, распространять светящееся свечение формы и т.д.
+Хотя эффекты в PowerPoint могут использоваться для выделения формы, они отличаются от [заливок](/slides/ru/java/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint можно создавать убедительные отражения на форме, распространять сияние формы и т. д.
 
 ![Эффект формы](shape-effect.png)
 
 PowerPoint предоставляет шесть эффектов, которые можно применять к формам. Вы можете применить один или несколько эффектов к форме.
 
-Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине PowerPoint предлагает варианты в разделе **Preset**. Опции Preset — это комбинации двух или более эффектов, которые, как известно, выглядят хорошо. Таким образом, выбирая предустановку, вам не придётся тратить время на тестирование или комбинирование разных эффектов, чтобы найти хорошую комбинацию.
+Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине PowerPoint предоставляет параметры в разделе **Preset**. Параметры Preset — это комбинации двух и более эффектов, которые известны как эстетически удачные. Таким образом, выбирая набор, вам не придётся тратить время на тестирование или комбинирование разных эффектов в поисках хорошей комбинации.
 
 Aspose.Slides предоставляет свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/), позволяющие применять те же эффекты к формам в презентациях PowerPoint.
 
-## **Применить эффект тени**
+## **Применение эффекта тени**
 
 Aspose.Slides for Java поддерживает внешние и внутренние тени для форм. Вы можете настроить их цвет, направление, расстояние и радиус размытия, чтобы соответствовать дизайну вашей презентации.
 
-### **Применить внешнюю тень**
+### **Применение внешней тени**
 
-Используйте внешнюю тень, чтобы выделить карточку или панель на фоне слайда. Тень выходит за пределы краёв формы, создавая впечатление, что форма приподнята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия, чтобы они соответствовали освещению и стилю вашего шаблона.
+Используйте внешнюю тень, чтобы сделать карту или панель более заметной на фоне слайда. Тень выходит за пределы границ формы, создавая ощущение, что форма поднята над слайдом. Отрегулируйте её цвет, направление, расстояние и радиус размытия, чтобы соответствовать освещению и стилю вашего шаблона.
 
-Этот Java‑код демонстрирует, как применить [эффект внешней тени](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) к прямоугольнику:
+Этот Java‑код показывает, как применить [эффект внешней тени](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) к прямоугольнику:
 
 ```java
 import com.aspose.slides.*;
@@ -61,11 +61,11 @@ try {
 
 ![Эффект тени](shadow_effect.png)
 
-#### **Управление направлением тени при повороте формы**
+#### **Управление направлением тени при вращении формы**
 
-По умолчанию внешняя тень вращается вместе с формой. Чтобы формы с разными поворотами выглядели освещёнными из одного направления, вызовите [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) с `false` и используйте [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) чтобы задать их теням одинаковое направление.
+По умолчанию внешняя тень вращается вместе с формой. Чтобы формы с разными углами вращения выглядели освещёнными из одного и того же направления, вызовите [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) со значением `false` и используйте [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-), задав одинаковое направление теней.
 
-В примере создаются две синие стрелки с серыми тенями, смещёнными на 42 пункта вправо (0°). Затем слайд дублируется, и обе стрелки поворачиваются на 90° по часовой стрелке.
+В примере создаются две синие стрелки с серыми тенями, смещёнными на 42 пункта вправо (0°). Затем дублируется слайд, и обе стрелки вращаются на 90° по часовой стрелке.
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 }
 ```
 
-На втором слайде левая стрелка отбрасывает свою тень вниз, в то время как правая стрелка всё ещё отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
+На втором слайде левая стрелка отбрасывает тень вниз, а правая остаётся с тенью вправо. Настроенное направление остаётся 0° для обеих теней.
 
-![Отображение PowerPoint до и после поворота на 90°. Обе тени начинаются справа. После поворота тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
+![Отображение PowerPoint до и после вращения на 90°. Обе тени начинаются справа. После вращения тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
 
-### **Применить внутреннюю тень**
+### **Применение внутренней тени**
 
-При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карточке или панели вдавленный вид. Внешняя тень выходит за пределы формы и делает её выглядящей приподнятой, тогда как внутренняя тень затемняет внутренние края формы.
+При воссоздании визуального стиля шаблона используйте внутреннюю тень, чтобы придать карте или панели вдавленность. Внешняя тень выходит за пределы формы и делает её выглядящей поднятой, тогда как внутренняя тень затемняет внутренние края.
 
-Вызовите [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--), а затем настройте тень, полученную через [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Большие значения радиуса размытия дают более мягкие края.
+Вызовите [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--), затем настройте тень, полученную через [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Большие значения радиуса размытия дают более мягкие края.
 
-Этот пример на Java создаёт светло‑голубую карточку с темно‑серой внутренней тенью и сохраняет её как файл PPTX. Направление тени — 225°, расстояние — 7 пунктов, радиус размытия — 6 пунктов:
+Этот Java‑пример создаёт светло‑голубую карту с темно‑серой внутренней тенью и сохраняет её как PPTX‑файл. Направление тени — 225°, расстояние — 7 пунктов, радиус размытия — 6 пунктов:
 
 ```java
 import com.aspose.slides.*;
@@ -141,15 +141,15 @@ try {
 }
 ```
 
-![Светло‑голубой прямоугольник с внутренней тенью](inner_shadow_effect.png)
+![Светло-голубой прямоугольник с внутренней тенью](inner_shadow_effect.png)
 
 Чтобы удалить внутреннюю тень, вызовите [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) у формата эффектов формы.
 
-### **Применить, изменить и удалить предустановленную тень**
+### **Применение, изменение и удаление предустановленной тени**
 
-Вызовите [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) и используйте [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) для выбора [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Чтобы переключать стили, меняйте предустановку у той же формы. Вызовите [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) чтобы удалить тень, сохранив заливку и контур.
+Вызовите [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) и используйте [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) для выбора [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Чтобы сменить стиль, измените предустановку у той же формы. Вызовите [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) для удаления тени, сохранив заливку и контур.
 
-В этом примере показаны четыре стадии рядом на одном слайде. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень сверху слева от прямоугольника, а 45° размещает вторую тень снизу справа.
+В примере показаны четыре стадии рядом на одном слайде. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень сверху слева от прямоугольника, а 45° — вторую снизу справа.
 
 ```java
 import com.aspose.slides.*;
@@ -194,15 +194,15 @@ try {
 }
 ```
 
-| Оригинал | Первая предустановка | Вторая предустановка | После удаления |
+| Оригинал | Первый набор | Второй набор | После удаления |
 | :---: | :---: | :---: | :---: |
-| ![Без тени](preset_shadow_original.png) | ![Тень сверху слева](preset_shadow_top_left.png) | ![Тень снизу справа](preset_shadow_bottom_right.png) | ![Без тени после удаления](preset_shadow_removed.png) |
+| ![Без тени](preset_shadow_original.png) | ![ТеньСверхуСлева](preset_shadow_top_left.png) | ![ТеньСнизуСправа](preset_shadow_bottom_right.png) | ![Без тени после удаления](preset_shadow_removed.png) |
 
-## **Применить эффект отражения**
+## **Применение эффекта отражения**
 
-Чтобы применить эффект отражения в Aspose.Slides for Java, вы можете добавить зеркальное отражение к формам, настраивая такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает эстетическое восприятие ваших презентаций, придавая формам более отполированный и изысканный вид. Его легко реализовать с помощью простого кода, что позволяет быстро применять его к нескольким элементам для согласованного дизайна.
+Для применения эффекта отражения в Aspose.Slides for Java можно добавить зеркальное отражение к формам, регулируя такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает эстетичность презентаций, придавая формам более полированный и изысканный вид. Реализовать его легко с помощью простого кода, позволяющего быстро применять эффект к нескольким элементам для единообразного дизайна.
 
-Этот Java‑код демонстрирует, как применить [эффект отражения](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) к форме:
+Этот Java‑код показывает, как применить [эффект отражения](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) к форме:
 
 ```java
 import com.aspose.slides.*;
@@ -226,11 +226,11 @@ try {
 
 ![Эффект отражения](reflection_effect.png)
 
-## **Применить эффект свечения**
+## **Применение эффекта свечения**
 
-Чтобы применить эффект свечения к форме в Aspose.Slides for Java, вы можете добавить мягкое светящееся сияние вокруг форм, регулируя такие свойства, как цвет и размер. Этот эффект помогает выделить формы и добавляет привлекательный, броский визуальный элемент в вашу презентацию. Его легко реализовать с минимальным объёмом кода, улучшая общий внешний вид слайдов.
+Для применения эффекта свечения к форме в Aspose.Slides for Java можно добавить мягкое светящееся сияние вокруг формы, настроив свойства, такие как цвет и размер. Этот эффект помогает выделить формы и добавляет привлекательный, броский визуальный элемент в вашу презентацию. Реализовать его просто с минимальным объёмом кода, улучшая общий внешний вид слайдов.
 
-Этот Java‑код демонстрирует, как применить [эффект свечения](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) к форме:
+Этот Java‑код показывает, как применить [эффект свечения](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) к форме:
 
 ```java
 import com.aspose.slides.*;
@@ -253,11 +253,11 @@ try {
 
 ![Эффект свечения](glow_effect.png)
 
-## **Применить эффект мягких краев**
+## **Применение эффекта мягких краёв**
 
-Чтобы применить эффект мягких краев в Aspose.Slides for Java, вы можете создать плавный, размытой переход вокруг краёв формы. Этот эффект добавляет более тонкий и изысканный вид, идеально подходящий для дизайнов, требующих нежного, более мягкого внешнего вида. Вы можете легко регулировать такие параметры, как радиус, чтобы достичь желаемого эффекта на разных формах в презентации.
+Для применения эффекта мягких краёв в Aspose.Slides for Java можно создать плавный, размытый переход по краям формы. Этот эффект добавляет более тонкий и изысканный вид, идеальный для дизайнов, которым нужен нежный, смягчённый внешний вид. Параметры, такие как радиус, можно легко настроить, чтобы достичь желаемого результата на разных формах вашей презентации.
 
-Этот Java‑код демонстрирует, как применить [эффект мягких краев](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) к форме:
+Этот Java‑код показывает, как применить [эффект мягких краёв](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) к форме:
 
 ```java
 import com.aspose.slides.*;
@@ -276,19 +276,19 @@ try {
 }
 ```
 
-![Эффект мягких краев](soft_edges_effect.png)
+![Эффект мягких краёв](soft_edges_effect.png)
 
-## **Применить эффект размытия**
+## **Применение эффекта размытия**
 
-Используйте размытие формы, чтобы смягчить заливку и контур формы, оставляя её редактируемой. Вызовите [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при этом большие значения создают более сильное размытие. Радиус, равный нулю, не меняет внешний вид.
+Используйте размытие формы, чтобы смягчить её заливку и контур, сохранив форму редактируемой. Вызовите [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): задавайте неотрицательное значение, при этом большие значения дают более сильное размытие. Радиус 0 оставляет внешний вид без изменений.
 
-Параметр [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) управляет видимыми границами эффекта. При `false` размытие обрезается по исходным нарисованным границам, включая контур. При `true` размытие может выходить за эти границы. Ни одна из настроек не меняет позицию или размеры формы.
+Параметр [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) управляет видимыми границами эффекта. При `false` размытие обрезается до исходных нарисованных границ, включая контур. При `true` размытие может выходить за эти границы. Ни один из вариантов не меняет позицию или размеры формы.
 
-Сравнение ниже использует одинаковую заливку, контур и размеры формы. Верхняя строка использует `grow = false`; нижняя — `grow = true`.
+Сравнение ниже использует одну и ту же заливку, контур и размеры формы. Верхняя строка — `grow = false`; нижняя строка — `grow = true`.
 
-![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов при отключённом и включённом параметре grow](shape_blur_comparison.png)
+![Оригинальный прямоугольник, сравнение с радиусами размытия 5 и 15 пунктов, с отключённым и включённым увеличением](shape_blur_comparison.png)
 
-Этот пример на Java создаёт оранжевый прямоугольник с тёмно‑синим контуром, применяет размытие радиусом 5 пунктов, а затем обновляет его до размытия радиусом 15 пунктов, снова вызывая [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Он сохраняет оба размазанных состояния, затем вызывает [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) и сохраняет форму без размытия.
+Этот Java‑пример создаёт оранжевый прямоугольник с тёмно‑синим контуром, применяет размытие на 5 пунктов, а затем обновляет его до 15 пунктов, снова вызвав [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Оба состояния сохраняются, после чего вызывается [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) и сохраняется форма без размытия.
 
 ```java
 import com.aspose.slides.*;
@@ -318,18 +318,63 @@ try {
 }
 ```
 
-Размытие формы воздействует одновременно на заливку и контур. Эффект мягких краев размывает края формы, тогда как размытие тени смягчает только тень. Эффекты трансформации изображения работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов формы без преобразования её в изображение.
+Размытие формы воздействует одновременно на заливку и контур. Эффект мягких краёв размывает только края формы, тогда как размытие тени размягчает лишь тень. Эффекты преобразования изображений работают с содержимым изображения; в данном примере размытие применяется непосредственно к формату эффектов формы без преобразования её в изображение.
 
-## **Часто задаваемые вопросы**
+## **Применение наложения заливки**
 
-**Можно ли применить несколько эффектов к одной и той же форме?**
+Метод [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) формы возвращает её базовые настройки заливки. Вызовите [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) для добавления второй заливки. Затем используйте [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) у наложения, полученного через [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--), чтобы задать цвет наложения. Его метод [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) принимает значение [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/), определяющее способ комбинирования двух заливок.
 
-Да, вы можете комбинировать разные эффекты, такие как тень, отражение и свечение, на одной форме, чтобы создать более динамичный вид.
+Пример сохраняет оригинальный синий прямоугольник для сравнения. На копии применяется сплошное коралловое наложение, затем только режим смешивания меняется на следующей копии. На последней копии вызывается [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) для удаления наложения и возврата к базовой заливке.
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(new Color(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(new Color(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+В PowerPoint режим `Multiply` затемняет синий прямоугольник, а `Screen` делает его светлее. После удаления наложения последний прямоугольник совпадает с оригиналом.
+
+![Четыре прямоугольника в PowerPoint слева направо: оригинальный синий, затемнённый с Multiply, осветлённый с Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
+
+## **FAQ**
+
+**Могу ли я применить несколько эффектов к одной и той же форме?**
+
+Да, вы можете комбинировать различные эффекты, такие как тень, отражение и свечение, на одной форме, чтобы создать более динамичный вид.
 
 **К каким формам можно применять эффекты?**
 
-Эффекты можно применять к различным формам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и многое другое.
+Эффекты можно применять к различным формам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и другие.
 
 **Можно ли применять эффекты к сгруппированным формам?**
 
-Да, эффекты можно применять к сгруппированным формам. Эффект будет применён ко всей группе.
+Да, эффекты могут быть применены к сгруппированным формам. Эффект будет действовать на всю группу.

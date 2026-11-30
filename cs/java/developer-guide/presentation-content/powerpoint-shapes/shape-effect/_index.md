@@ -1,43 +1,43 @@
 ---
-title: Použití efektů tvarů v prezentacích pomocí Javy
+title: Použití efektů tvaru v prezentacích pomocí Javy
 linktitle: Efekt tvaru
 type: docs
 weight: 30
 url: /cs/java/shape-effect/
 keywords:
-- efekt tvaru
-- efekt stínu
-- efekt odrazu
-- efekt záře
-- efekt měkkých hran
-- formát efektu
-- PowerPoint
-- prezentace
-- Java
-- Aspose.Slides
-description: "Transformujte své soubory PPT a PPTX pomocí pokročilých efektů tvarů v Aspose.Slides pro Javu — vytvořte působivé, profesionální snímky během několika sekund."
+  - efekt tvaru
+  - efekt stínu
+  - efekt odrazu
+  - efekt záře
+  - efekt měkkých okrajů
+  - formát efektu
+  - PowerPoint
+  - prezentace
+  - Java
+  - Aspose.Slides
+description: "Transformujte své soubory PPT a PPTX pomocí pokročilých efektů tvarů s Aspose.Slides pro Java — vytvořte ohromující, profesionální snímky během několika sekund."
 ---
 ## **Úvod**
 
-Zatímco efekty v PowerPointu lze použít k zvýraznění tvaru, liší se od [vyplnění](/slides/cs/java/shape-formatting/#gradient-fill) či obrysů. Pomocí efektů PowerPointu můžete vytvořit přesvědčivé odrazy na tvaru, rozšířit záři tvaru atd.
+I když lze v PowerPointu použít efekty k zvýraznění tvaru, liší se od [vyplnění](/slides/cs/java/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů v PowerPointu můžete vytvořit přesvědčivé odrazy na tvaru, rozšířit záři tvaru atd.
 
 ![Efekt tvaru](shape-effect.png)
 
 PowerPoint poskytuje šest efektů, které lze použít na tvary. Na tvar můžete použít jeden nebo více efektů.
 
-Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu PowerPoint nabízí možnosti pod **Preset**. Možnosti Preset jsou kombinace dvou a více efektů, o nichž se ví, že vypadají dobře. Tímto způsobem, výběrem předvolby, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů, abyste našli vhodnou kombinaci.
+Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu PowerPoint nabízí možnosti pod **Preset**. Předvolby jsou kombinacemi dvou nebo více efektů, o kterých se ví, že vypadají dobře. Tímto způsobem, výběrem předvolby nebudete muset ztrácet čas testováním či kombinováním různých efektů k nalezení vhodné kombinace.
 
-Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/), které umožňují použít stejné efekty na tvary v PowerPoint prezentacích.
+Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/), které umožňují použít stejné efekty na tvary v prezentacích PowerPoint.
 
-## **Použít efekt stínu**
+## **Použití stínového efektu**
 
-Aspose.Slides for Java podporuje vnější a vnitřní stíny pro tvary. Můžete upravit jejich barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly návrhu vaší prezentace.
+Aspose.Slides pro Java podporuje vnější a vnitřní stíny pro tvary. Můžete přizpůsobit jejich barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly návrhu vaší prezentace.
 
-### **Použít vnější stín**
+### **Použití vnějšího stínu**
 
-Použijte vnější stín, aby karta nebo panel vynikl na pozadí snímku. Stín přesahuje okraje tvaru a vytváří dojem, že tvar je nad snímkem. Přizpůsobte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly osvětlení a stylu vaší šablony.
+Použijte vnější stín, aby karta nebo panel vynikly na pozadí snímku. Stín přesahuje okraje tvaru a vytváří dojem, že je tvar nad snímkem. Nastavte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly osvětlení a stylu vašeho šablony.
 
-Tento Java kód ukazuje, jak použít [efekt vnějšího stínu](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) na obdélník:
+Tento Java kód ukazuje, jak použít [outer shadow effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) na obdélník:
 
 ```java
 import com.aspose.slides.*;
@@ -59,13 +59,13 @@ try {
 }
 ```
 
-![Efekt stínu](shadow_effect.png)
+![Stínový efekt](shadow_effect.png)
 
 #### **Řízení směru stínu při otáčení tvaru**
 
-Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Aby se tvary s různými otáčkami jevit jako osvětlené ze stejného směru, zavolejte [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) s hodnotou `false` a použijte [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) k nastavení stejného směru jejich stínů.
+Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Aby se tvary s různými otáčkami jevily osvícené ze stejného směru, zavolejte [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) s hodnotou `false` a použijte [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) pro nastavení stejného směru stínů.
 
-Příklad vytvoří dvě modré šipky s šedými stíny posunutými o 42 bodů doprava (0°). Poté duplikuje snímek a otočí obě šipky o 90° ve směru hodinových ručiček.
+Příklad vytvoří dvě modré šipky se šedými stíny posunutými o 42 bodů doprava (0°). Poté duplikuje snímek a otočí obě šipky o 90° ve směru hodinových ručiček.
 
 ```java
 import com.aspose.slides.*;
@@ -105,15 +105,15 @@ try {
 
 Na druhém snímku vrhá levá šipka svůj stín dolů, zatímco pravá šipka stále vrhá stín doprava. Nastavený směr zůstává 0° pro oba stíny.
 
-![Vykreslení PowerPointu před a po otočení o 90°. Oba stíny začínají vpravo. Po otočení se stín přesune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
+![Vykreslení v PowerPointu před a po otáčení o 90°. Oba stíny začínají vpravo. Po otočení se stín posune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
 
-### **Použít vnitřní stín**
+### **Použití vnitřního stínu**
 
-Při reprodukci vizuálního stylu šablony použijte vnitřní stín, aby karta nebo panel měly zapuštěný vzhled. Vnější stín se rozprostírá mimo tvar a působí, že je vyvýšený, zatímco vnitřní stín zahalí vnitřek jeho okrajů.
+Při reprodukci vizuálního stylu šablony použijte vnitřní stín, aby karta nebo panel získaly zapuštěný vzhled. Vnější stín se rozprostírá mimo tvar a dává mu dojem zvednutého, zatímco vnitřní stín stíní vnitřek jeho okrajů.
 
-Zavolejte [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--), poté nakonfigurujte stín vrácený metodou [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Větší hodnoty poloměru rozostření vytvářejí měkčí hrany.
+Zavolejte [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--), a poté nakonfigurujte stín vrácený metodou [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Větší hodnoty poloměru rozostření vytvářejí měkčí okraje.
 
-Tento Java příklad vytvoří světle modrou kartu s tmavě šedým vnitřním stínem a uloží ji jako soubor PPTX. Směr stínu je 225 stupňů, jeho vzdálenost je 7 bodů a poloměr rozostření je 6 bodů:
+Tento Java příklad vytvoří světle modrou kartu s tmavě šedým vnitřním stínem a uloží ji jako soubor PPTX. Směr stínu je 225 stupňů, vzdálenost 7 bodů a poloměr rozostření 6 bodů:
 
 ```java
 import com.aspose.slides.*;
@@ -143,13 +143,13 @@ try {
 
 ![Světle modrý obdélník s vnitřním stínem](inner_shadow_effect.png)
 
-Pro odstranění vnitřního stínu zavolejte [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) na formát efektu tvaru.
+Pro odstranění vnitřního stínu zavolejte [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) na formátu efektu tvaru.
 
-### **Použít, změnit a odstranit předvolený stín**
+### **Použití, změna a odebrání přednastaveného stínu**
 
-Zavolejte [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) a použijte [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) , abyste vybrali [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Pro změnu stylu změňte předvolbu na stejném tvaru. Zavolejte [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) , aby se stín odstranil při zachování výplně a obrysu.
+Zavolejte [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) a použijte [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) k výběru [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Pro změnu stylu změňte předvolbu na stejném tvaru. Zavolejte [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) k odstranění stínu při zachování výplně a obrysu.
 
-Tento příklad zobrazuje čtyři fáze vedle sebe na jednom snímku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umístí první stín nad a vlevo od obdélníku a 45° umístí druhý pod a vpravo.
+Tento příklad ukazuje čtyři fáze vedle sebe na jednom snímku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umístí první stín nad a vlevo od obdélníku a 45° umístí druhý pod a vpravo.
 
 ```java
 import com.aspose.slides.*;
@@ -194,15 +194,15 @@ try {
 }
 ```
 
-| Původní | První předvolba | Druhá předvolba | Po odstranění |
+| Originál | První předvolba | Druhá předvolba | Po odebrání |
 | :---: | :---: | :---: | :---: |
-| ![Bez stínu](preset_shadow_original.png) | ![Stín vpravo nahoře](preset_shadow_top_left.png) | ![Stín dole vpravo](preset_shadow_bottom_right.png) | ![Bez stínu po odstranění](preset_shadow_removed.png) |
+| ![Bez stínu](preset_shadow_original.png) | ![Stín zleva nahoře](preset_shadow_top_left.png) | ![Stín zprava dole](preset_shadow_bottom_right.png) | ![Bez stínu po odebrání](preset_shadow_removed.png) |
 
-## **Použít efekt odrazu**
+## **Použití odrazu**
 
-Pro použití efektu odrazu v Aspose.Slides for Java můžete přidat zrcadlový odraz k tvarům, upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že tvarům dodá uhlazenější a sofistikovanější vzhled. Je snadno implementovatelný pomocí jednoduchého kódu, což umožňuje rychlé uplatnění na více prvků pro jednotný design.
+Pro použití efektu odrazu v Aspose.Slides pro Java můžete přidat k tvarům zrcadlový odraz a upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zlepšuje estetiku vašich prezentací tím, že tvarům dodává uhlazenější a sofistikovanější vzhled. Je snadno implementovatelný pomocí jednoduchého kódu, což umožňuje rychlé použití napříč více prvky pro jednotný design.
 
-Tento Java kód ukazuje, jak použít [efekt odrazu](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) na tvar:
+Tento Java kód ukazuje, jak použít [reflection effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) na tvar:
 
 ```java
 import com.aspose.slides.*;
@@ -226,11 +226,11 @@ try {
 
 ![Efekt odrazu](reflection_effect.png)
 
-## **Použít efekt záře**
+## **Použití záře**
 
-Pro použití efektu záře na tvar v Aspose.Slides for Java můžete přidat měkkou, zářivou auru kolem tvarů, upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá tvary zvýraznit a přidává atraktivní, upoutávající vizuální prvek do vaší prezentace. Je snadno implementovatelný s minimálním kódem, čímž se zlepšuje celkový vzhled vašich snímků.
+Pro použití efektu záře na tvar v Aspose.Slides pro Java můžete přidat kolem tvaru měkkou, zářivou auru a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá zvýraznit tvary a přidává atraktivní, poutavý vizuální prvek do vaší prezentace. Je snadno implementovatelný s minimálním kódem, což vylepšuje celkový vzhled vašich snímků.
 
-Tento Java kód ukazuje, jak použít [efekt záře](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) na tvar:
+Tento Java kód ukazuje, jak použít [glow effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) na tvar:
 
 ```java
 import com.aspose.slides.*;
@@ -253,11 +253,11 @@ try {
 
 ![Efekt záře](glow_effect.png)
 
-## **Použít efekt měkkých hran**
+## **Použití měkkých okrajů**
 
-Pro použití efektu měkkých hran v Aspose.Slides for Java můžete vytvořit hladký, rozmazaný přechod kolem okrajů tvaru. Tento efekt přidává jemnější a vyladěnější vzhled, ideální pro návrhy, které vyžadují jemný, měkčí vzhled. Můžete snadno upravit parametry jako poloměr, abyste dosáhli požadovaného efektu na různých tvarech ve své prezentaci.
+Pro použití efektu měkkých okrajů v Aspose.Slides pro Java můžete vytvořit hladký, rozmazaný přechod kolem hran tvaru. Tento efekt přidává jemnější a vylepšený vzhled, ideální pro návrhy, které vyžadují jemný, měkčí vzhled. Parametry jako poloměr můžete snadno upravit pro dosažení požadovaného efektu na různých tvarech ve vaší prezentaci.
 
-Tento Java kód ukazuje, jak použít [efekt měkkých hran](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) na tvar:
+Tento Java kód ukazuje, jak použít [soft edges effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) na tvar:
 
 ```java
 import com.aspose.slides.*;
@@ -276,19 +276,19 @@ try {
 }
 ```
 
-![Efekt měkkých hran](soft_edges_effect.png)
+![Efekt měkkých okrajů](soft_edges_effect.png)
 
-## **Použít efekt rozostření**
+## **Použití rozostření**
 
-Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úpravy tvaru. Zavolejte [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) na formát efektu tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž větší hodnoty vytvářejí silnější rozostření. Poloměr nula ponechá vzhled nezměněný.
+Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úprav. Zavolejte [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) na formát efektu tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž vyšší hodnoty vytvářejí silnější rozostření. Poloměr nula ponechává vzhled nezměněný.
 
-Nastavení [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) řídí viditelné hranice efektu. S `false` je rozostření oříznuto na původní vykreslené hranice, včetně obrysu. S `true` může rozostření přesáhnout tyto hranice. Žádné z nastavení nemění pozici ani rozměry tvaru.
+Nastavení [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) ovládá viditelné hranice efektu. Při `false` je rozostření ořezáno na původní namalované hranice, včetně obrysu. Při `true` může rozostření přesáhnout tyto hranice. Žádné nastavení nemění polohu ani rozměry tvaru.
 
-Níže uvedené srovnání používá po celou dobu stejnou výplň, obrys a rozměry tvaru. Horní řada používá `grow = false`; dolní řada používá `grow = true`.
+Níže uvedené srovnání používá po celou dobu stejnou výplň, obrys a rozměry tvaru. Horní řada používá `grow = false`; spodní řada používá `grow = true`.
 
-![Původní obdélník porovnány s poloměry rozostření 5 a 15 bodů, s vypnutým a zapnutým růstem](shape_blur_comparison.png)
+![Původní obdélník porovnaný s poloměry rozostření 5 a 15 bodů, s vypnutým a zapnutým režimem grow](shape_blur_comparison.png)
 
-Tento Java příklad vytvoří oranžový obdélník s tmavě modrým obrysem, použije rozostření 5 bodů a poté jej aktualizuje na rozostření 15 bodů voláním [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) znovu. Uloží oba rozostřené stavy, poté zavolá [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) a uloží tvar bez rozostření.
+Tento Java příklad vytvoří oranžový obdélník s tmavě modrým obrysem, použije rozostření 5 bodů a poté jej aktualizuje na rozostření 15 bodů pomocí opětovného volání [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Uloží oba rozostřené stavy, potom zavolá [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) a uloží tvar bez rozostření.
 
 ```java
 import com.aspose.slides.*;
@@ -318,13 +318,58 @@ try {
 }
 ```
 
-Rozostření tvaru ovlivňuje výplň i obrys najednou. Efekt měkkých hran zeslabuje hrany tvaru, zatímco rozostření stínu změkčuje jen stín. Efekty transformace obrázku pracují s obsahem obrázku; tento příklad aplikuje rozostření přímo na formát efektu tvaru, aniž by tvar převáděl na obrázek.
+Rozostření tvaru ovlivňuje výplň i obrys společně. Efekt měkkých okrajů rozostřuje okraje tvaru, zatímco rozostření stínu změkčuje pouze stín. Efekty transformace obrazu působí na obsah obrázku; tento příklad aplikuje rozostření přímo na formát efektu tvaru, aniž by tvar převáděl na obrázek.
+
+## **Použití překrytí výplní**
+
+Metoda [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) tvaru vrací jeho základní nastavení výplně. Zavolejte [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) pro přidání druhé výplně. Použijte [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) na překrytí vrácené metodou [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) pro nastavení barvy překrytí. Jeho metoda [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) přijímá hodnotu [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) , která určuje, jak se dvě výplně kombinují.
+
+Příklad zachovává původní modrý obdélník pro srovnání. Na kopii aplikuje pevné překrytí korálovou barvou, poté na další kopii změní pouze režim blend. Na poslední kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) odstraní překrytí a odhalí základní výplň.
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(new Color(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(new Color(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+V PowerPointu `Multiply` ztmaví modrý obdélník a `Screen` jej zesvětlí. Po odstranění překrytí poslední obdélník odpovídá původnímu.
+
+![Čtyři obdélníky v PowerPointu, zleva doprava: původní modrý, ztmavený pomocí Multiply, zesvětlený pomocí Screen a opět modrý po odstranění překrytí](fill_overlay_comparison.png)
 
 ## **Často kladené otázky**
 
-**Mohu použít více efektů na stejný tvar?**
+**Mohu na stejný tvar aplikovat více efektů?**
 
-Ano, můžete kombinovat různé efekty, jako stín, odraz a záři, na jediném tvaru a vytvořit tak dynamický vzhled.
+Ano, můžete kombinovat různé efekty, jako jsou stín, odraz a záře, na jednom tvaru pro vytvoření dynamičtějšího vzhledu.
 
 **Na jaké tvary mohu aplikovat efekty?**
 
@@ -332,4 +377,4 @@ Efekty můžete aplikovat na různé tvary, včetně automatických tvarů, graf
 
 **Mohu aplikovat efekty na seskupené tvary?**
 
-Ano, můžete aplikovat efekty na seskupené tvary. Efekt se použije na celou skupinu.
+Ano, můžete aplikovat efekty na seskupené tvary. Efekt bude aplikován na celou skupinu.

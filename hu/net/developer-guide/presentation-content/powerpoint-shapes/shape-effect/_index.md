@@ -1,44 +1,44 @@
 ---
-title: Alakzat-hatások alkalmazása prezentációkban .NET-ben
-linktitle: Alakzat hatás
+title: Alakzateffektusok alkalmazása bemutatókban .NET-ben
+linktitle: Alakzateffektus
 type: docs
 weight: 30
 url: /hu/net/shape-effect/
 keywords:
-- alakzat hatás
-- árnyék hatás
-- reflexiós hatás
-- ragyogás hatás
-- lágy szélek hatás
-- hatás formátum
+- alakzateffektus
+- árnyék effektus
+- tükröződés effektus
+- fénylő effektus
+- lágy szélek effektus
+- effektus formátum
 - PowerPoint
-- prezentáció
+- bemutató
 - .NET
 - C#
 - Aspose.Slides
-description: "Átalakítsa PPT és PPTX fájljait fejlett alakzat-hatásokkal az Aspose.Slides for .NET segítségével—hozzon létre lenyűgöző, professzionális diákat másodpercek alatt."
+description: "Alakítsa át PPT és PPTX fájljait fejlett alakzateffektusokkal az Aspose.Slides for .NET használatával—hozzon létre lenyűgöző, professzionális diákot néhány másodperc alatt."
 ---
 ## **Bevezetés**
 
-Míg a PowerPoint‑ban a hatásokat arra használhatjuk, hogy egy alakzat kiemelkedjen, különböznek a [kitöltésektől](/slides/hu/net/shape-formatting/#gradient-fill) vagy a kontúroktól. A PowerPoint‑hatásokkal meggyőző tükröződéseket hozhatunk létre egy alakzaton, szórhatjuk a glow‑t, stb.
+Miközben a PowerPoint effektusokat arra lehet használni, hogy egy alakzat kitűnjön, különböznek a [kitöltésektől](/slides/hu/net/shape-formatting/#gradient-fill) vagy körvonalaktól. A PowerPoint effektusokkal meggyőző tükröződéseket hozhatunk létre egy alakzaton, szórhatjuk az alakzat fénylődését stb.
 
-![Alakzat hatás](shape-effect.png)
+![Shape effect](shape-effect.png)
 
-A PowerPoint hat hatást biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több hatást is alkalmazhat egy alakzatra.
+PowerPoint hat hat effektust biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több effektust alkalmazhat egy alakzatra.
 
-Néhány hatáskombináció jobban néz ki, mint mások. Ezért a PowerPoint **Előbeállított** lehetőségeket kínál. Az előre beállított lehetőségek lényegében egy jól kinéző két vagy több hatás kombinációja. Így egy előre beállítást kiválasztva nem kell időt vesztegetni a különböző hatások tesztelésével vagy kombinálásával.
+Néhány effektuskombináció jobban néz ki, mint mások. Emiatt a PowerPoint rendelkezik **Preset** opciókkal. A Preset opciók alapvetően egy ismert, jól kinéző két vagy több effektusból álló kombinációt jelentenek. Így, egy előre beállítás kiválasztásával nem kell időt vesztegetni különböző effektusok tesztelésével vagy kombinálásával, hogy szép kombinációt találjon.
 
-Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) osztályban olyan tulajdonságokat és metódusokat biztosít, amelyekkel ugyanazzal a hatással láthatja el a PowerPoint‑prezentációk alakzatait.
+Az Aspose.Slides tulajdonságokat és metódusokat biztosít a [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) osztályban, amelyek lehetővé teszik, hogy ugyanazokat az effektusokat alkalmazza a PowerPoint előadásban lévő alakzatokra.
 
-## **Árnyékhatás Alkalmazása**
+## **Árnyék effektus alkalmazása**
 
-Az Aspose.Slides for .NET támogatja a külső és belső árnyékokat az alakzatoknál. Testreszabhatja színüket, irányukat, távolságukat és elmosódási sugárukat, hogy illeszkedjenek a prezentáció tervezéséhez.
+Az Aspose.Slides for .NET külső és belső árnyékot támogat alakzatokhoz. Testreszabhatja színüket, irányukat, távolságukat és elmosódási sugarukat, hogy megfeleljenek az előadás tervezésének.
 
-### **Külső Árnyék Alkalmazása**
+### **Külső árnyék alkalmazása**
 
-Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttérrel szemben. Az árnyék túlmutat az alakzat szélén, ezáltal azt a benyomást keltve, hogy az alakzat a dia fölött van. Állítsa be a színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjen a sablon világításához és stílusához.
+Használjon külső árnyékot, hogy egy kártya vagy panel kitűnjön a dia háttér előtt. Az árnyék túlmutat az alakzat szélén, így benyomást kelt, mintha az alakzat a dia felett emelkedne. Állítsa be a színét, irányát, távolságát és az elmosódási sugarat, hogy illeszkedjen a sablon megvilágításához és stílusához.
 
-Ez a C# kód azt mutatja, hogyan alkalmazzon [outer shadow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) egy téglalapra:
+Ez a C# kód bemutatja, hogyan alkalmazza a [külső árnyék effektus](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) egy téglalapra:
 
 ```c#
 using System.Drawing;
@@ -57,13 +57,13 @@ shape.EffectFormat.OuterShadowEffect.Direction = 45;
 presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Árnyék hatás](shadow_effect.png)
+![Shadow effect](shadow_effect.png)
 
-#### **Az Árnyék Irányának Szabályozása, Amikor Egy Alakzat Forgat**
+#### **Az árnyék irányának vezérlése alakzat forgatásakor**
 
-Alapértelmezés szerint a [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, így az árnyék a formával együtt forog. Ahhoz, hogy a különböző forgatású alakzatok ugyanabból az irányból legyenek megvilágítva, állítsa ezt a tulajdonságot `false`‑ra, és adja meg az árnyékoknak ugyanazt a [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) értéket.
+Alapértelmezés szerint a [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, így az árnyék az alakzattal együtt fordul. Ahhoz, hogy a különböző forgatású alakzatok ugyanabból az irányból legyenek megvilágítva, állítsa ezt a tulajdonságot `false`-ra, és adja meg az árnyékaiknak ugyanazt a [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
-A példa két nyilat hoz létre szürke árnyékokkal, amelyek jobbra vannak eltolva (`Direction = 0`). Ezután megkettőzi a diát, és mindkét nyilat 90°‑kal óramutató járásával megegyező irányba forgatja.
+A példa két nyilat hoz létre szürke árnyékokkal, amelyek jobbra vannak eltolva (`Direction = 0`). Ezután megkettőzi a diát, és mindkét nyilat 90°-kal óramutató járásával megegyező irányban elfordítja.
 
 ```csharp
 using System.Drawing;
@@ -97,15 +97,15 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-A második dián a bal nyíl árnyéka lefelé esik, míg a jobb nyíl árnyéka továbbra is jobbra mutat. A beállított irány mindkét árnyék esetén 0° marad.
+A második dián a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet árnyékot. A beállított irány mindkét árnyék esetén 0° marad.
 
-![PowerPoint megjelenítés 90°-os forgatás előtt és után. Mindkét árnyék jobbra kezdődik. A forgatás után az árnyék a bal nyíl alatt helyezkedik el, a jobb nyíl mellett marad jobbra.](arrow-shadow-rotation.png)
+![PowerPoint megjelenítés 90°-os forgatás előtt és után. Mindkét árnyék jobb oldalon kezdődik. A forgatás után az árnyék a bal nyíl alá kerül, a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
 
-### **Belső Árnyék Alkalmazása**
+### **Belső árnyék alkalmazása**
 
-Egy sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy a kártya vagy panel benyomott megjelenést kapjon. A külső árnyék az alakzat kívülre nyúlik, és azt feltünteti, hogy kiemelkedik, míg a belső árnyék az élén belül árnyékol.
+Sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy a kártya vagy panel recesszív megjelenést kapjon. A külső árnyék az alakzat külső részére nyúlik, és emelvszerű hatást kelt, míg a belső árnyék az alakzat szélein belül árnyékol.
 
-Hívja meg a [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) metódust, majd konfigurálja a [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/) objektumot. A nagyobb értékek lágyabb éleket eredményeznek.
+Hívja meg az [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) metódust, majd konfigurálja az [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/)-t. A nagyobb értékek lágyabb széleket eredményeznek.
 
 Ez a C# példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti:
 
@@ -134,13 +134,13 @@ presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Világoskék téglalap belső árnyékkal](inner_shadow_effect.png)
 
-A belső árnyék eltávolításához hívja meg a [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) metódust az alakzat effect formátumán.
+A belső árnyék eltávolításához hívja meg a [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) metódust az alakzat effect formatján.
 
-### **Előbeállított Árnyék Alkalmazása, Módosítása és Eltávolítása**
+### **Előre beállított árnyék alkalmazása, módosítása és eltávolítása**
 
-Hívja meg az [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) metódust, és állítsa be a [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) értékét egy neves [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) típusra. A stílus váltásához módosítsa az előre beállítást ugyanazon alakzaton. Az [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) meghívásával eltávolíthatja az árnyékot, miközben megőrzi a kitöltést és a körvonalat.
+Hívja meg az [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) metódust, és állítsa a [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) értékét egy névvel ellátott [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/)-ra. A stílusok váltásához módosítsa a presetet ugyanazon az alakzaton. A [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) hívásával eltávolíthatja az árnyékot, miközben megőrzi a kitöltést és a körvonalat.
 
-Ez a példa minden lépésnél egy másolatot tart meg a téglalapról. Mindkét árnyék 10 ponttal van eltolva. A 225°‑os irány az első árnyékot a téglalap bal felé és feljebb helyezi, a 45°‑os irány a másodikat alulra és jobbra.
+Ez a példa az egyes lépéseknél megtart egy másolatot a téglalapról. Mindkét árnyék 10 ponttal van eltolva. A 225°-os irány az első árnyékot a téglalap fölé és balra helyezi, a 45°-os irány a másodikat alulra és jobbra helyezi.
 
 ```csharp
 using System.Drawing;
@@ -182,15 +182,15 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| Eredeti | Első előbeállítás | Második előbeállítás | Eltávolítás után |
+| Eredeti | Első előre beállított | Második előre beállított | Eltávolítás után |
 | :---: | :---: | :---: | :---: |
-| ![Nincs árnyék](preset_shadow_original.png) | ![Felső bal csapott árnyék](preset_shadow_top_left.png) | ![Alsó jobb csapott árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
+| ![Nincs árnyék](preset_shadow_original.png) | ![Bal felső árnyék](preset_shadow_top_left.png) | ![Jobb alsó árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
 
-## **Reflexiós Hatás Alkalmazása**
+## **Tükröződés effektus alkalmazása**
 
-A reflexiós hatás Aspose.Slides for .NET‑ben való alkalmazásához hozzáadhat egy tükörszerű tükröződést az alakzatokhoz, és beállíthatja a távolságot, átlátszóságot és méretet. Ez a hatás javítja a prezentációk esztétikáját, egy letisztultabb és kifinomultabb megjelenést kölcsönözve az alakzatoknak. Könnyen megvalósítható egyszerű kóddal, gyorsan alkalmazható több elemre a konzisztens tervezés érdekében.
+Az Aspose.Slides for .NET-ben a tükröződés effektus alkalmazásához hozzáadhat egy tükörszerű tükröződést az alakzatokhoz, beállítva olyan paramétereket, mint a távolság, átlátszóság és méret. Ez az effektus javítja az előadások esztétikáját, mivel az alakzatoknak kifinomultabb, csiszoltabb megjelenést ad. Egyszerű kóddal könnyen megvalósítható, lehetővé téve a gyors alkalmazást több elemre a konzisztens tervezés érdekében.
 
-Ez a C# kód azt mutatja, hogyan alkalmazzon [reflection effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) egy alakzatra:
+Ez a C# kód bemutatja, hogyan alkalmazza a [tükröződés effektus](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) egy alakzatra:
 
 ```c#
 using Aspose.Slides;
@@ -209,13 +209,13 @@ shape.EffectFormat.ReflectionEffect.BlurRadius = 2;
 presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Tükrözési hatás](reflection_effect.png)
+![Tükröződés effektus](reflection_effect.png)
 
-## **Glow Hatás Alkalmazása**
+## **Fénylő effektus alkalmazása**
 
-A glow hatás alkalmazásához az Aspose.Slides for .NET‑ben hozzáadhat egy puha, fénylő aurát az alakzatok köré, és beállíthatja a színt és méretet. Ez a hatás segít kiemelni az alakzatokat, és vonzó, szemfelkeltő vizuális elemet ad a prezentációnak. Könnyen megvalósítható minimális kóddal, javítva a diák általános megjelenését.
+Az Aspose.Slides for .NET-ben egy alakzatra a fénylő effektus alkalmazásához puha, fényes aurát adhat az alakzatok köré, beállítva olyan tulajdonságokat, mint a szín és a méret. Ez az effektus segít kiemelni az alakzatokat, és vonzó, szemfelkeltő vizuális elemet ad az előadáshoz. Minimális kóddal könnyen megvalósítható, javítva a diák teljes megjelenését.
 
-Ez a C# kód azt mutatja, hogyan alkalmazzon [glow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) egy alakzatra:
+Ez a C# kód bemutatja, hogyan alkalmazza a [fénylő effektus](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) egy alakzatra:
 
 ```c#
 using System.Drawing;
@@ -233,13 +233,13 @@ shape.EffectFormat.GlowEffect.Radius = 15;
 presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Ragyogás hatás](glow_effect.png)
+![Fénylő effektus](glow_effect.png)
 
-## **Lágy Szélek Hatás Alkalmazása**
+## **Lágy szélek effektus alkalmazása**
 
-A lágy szélek hatás alkalmazásához az Aspose.Slides for .NET‑ben létrehozhat egy sima, elmosódott átmenetet az alakzat szélei körül. Ez a hatás finomabb és kifinomultabb megjelenést kölcsönöz, tökéletes a puhább megjelenést igénylő tervekhez. Könnyen beállíthatja a sugár paramétert a kívánt hatás eléréséhez különböző alakzatok esetében.
+Az Aspose.Slides for .NET-ben a lágy szélek effektus alkalmazásához létrehozhat egy sima, elmosódott átmenetet az alakzat szélei körül. Ez az effektus finomabb és kifinomultabb megjelenést kölcsönöz, tökéletes olyan tervekhez, amelyeknek enyhe, lágyabb kinézetre van szükségük. Könnyen beállíthatja a paramétereket, például a sugarat, hogy a kívánt hatást elérje a különböző alakzatoknál az előadásban.
 
-Ez a C# kód azt mutatja, hogyan alkalmazzon [soft edges](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) egy alakzatra:
+Ez a C# kód bemutatja, hogyan alkalmazza a [lágy szélek](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) egy alakzatra:
 
 ```c#
 using Aspose.Slides;
@@ -255,19 +255,19 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Lágy szélek hatás](soft_edges_effect.png)
+![Lágy szélek effektus](soft_edges_effect.png)
 
-## **Elmosódás Hatás Alkalmazása**
+## **Elmosódás effektus alkalmazása**
 
-Használja a shape blur‑t a kitöltés és a körvonal elmosásához, miközben az alakzat szerkeszthető marad. Hívja meg a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) metódust az alakzat effect formátumán. A sugár pontban (1/72 hüvelyk) van megadva: használjon nem negatív értéket, a nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár esetén a megjelenés változatlan marad.
+Használja a forma elmosódás funkciót, hogy az alakzat kitöltését és körvonalát lágyítsa, miközben az alakzat szerkeszthető marad. Hívja meg a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) metódust. A sugár pontban van mérve (1/72 hüvelyk): használjon nem negatív értéket, a nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár változatlan megjelenést hagy.
 
-A [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) beállítás szabályozza a hatás látható határait. `false` esetén az elmosódás az eredeti festett határokra, beleértve a körvonalat, van vágva. `true` esetén az elmosódás túlnyúlhat ezekre a határokra. Egyik beállítás sem változtatja meg az alakzat pozícióját vagy méretét.
+A [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) beállítás szabályozza az effektus látható határait. `false` esetén az elmosódás az eredeti festett határokra, beleértve a körvonalat, lesz vágva. `true` esetén az elmosódás túlnyúlhat ezekre a határokra. Egyik beállítás sem változtatja meg az alakzat helyzetét vagy méreteit.
 
-Az alábbi összehasonlítás ugyanazt a kitöltést, körvonalat és alakzateméretet használja. A felső sor a `grow = false` esetet, az alsó sor a `grow = true` esetet mutatja.
+Az alábbi összehasonlítás ugyanazt a kitöltést, körvonalat és alakzati méreteket használja minden esetben. A felső sor `grow = false`; az alsó sor `grow = true`.
 
-![Eredeti téglalap összehasonlítva 5‑ és 15‑pontos elmosódási sugárral, a növekedés letiltott és engedélyezett állapottal](shape_blur_comparison.png)
+![Eredeti téglalap összehasonlítva 5 és 15 pontos elmosódási sugarakkal, a grow letiltva és engedélyezve](shape_blur_comparison.png)
 
-Ez a C# példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5‑pontos elmosódást alkalmaz, majd 15‑pontos elmosódásra frissíti a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) újbóli meghívásával. Mindkét elmosódott állapotot menti, majd a [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) meghívásával menti az árnyék nélküli alakzatot.
+Ez a C# példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5 pontos elmosódást alkalmaz, majd egy [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) újrahívással 15 pontos elmosódásra frissíti. Mindkét elmosódott állapotot elmenti, majd a [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) hívásával elmenti az alakzatot elmosódás nélkül.
 
 ```csharp
 using System.Drawing;
@@ -294,18 +294,60 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-A shape blur eg simultaneously a kitöltést és a körvonalat érinti. A lágy szélek hatás elhalványítja az alakzat szélét, míg az árnyék elmosódása csak az árnyékot lágyítja. A képarány‑átalakító hatások a kép tartalmára vonatkoznak; ez a példa közvetlenül az alakzat effect formátumára alkalmaz elmosódást, anélkül hogy az alakzatot képpé alakítaná.
+A forma elmosódás a kitöltést és a körvonalat együtt érinti. A lágy szélek effektus elhalványítja az alakzat széleit, míg az árnyék elmosódás csak az árnyékot lágyítja. A képek átalakítási effektusok a kép tartalmán működnek; ez a példa közvetlenül az alakzat effect formatjára alkalmaz elmosódást, alakzatot képévé alakítás nélkül.
 
-## **GYIK**
+## **Kitöltés átfedés alkalmazása**
 
-**Alkalmazhatok több hatást ugyanarra az alakzatra?**
+Egy alakzat [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) meghatározza az alap kitöltést. Hívja meg az [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) metódust egy második kitöltés hozzáadásához. Használja a [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/)‑t a [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/)‑ben, hogy beállítsa az átfedés színét. Ennek a [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) tulajdonsága egy [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) értéket vesz fel, amely szabályozza a két kitöltés kombinációját.
 
-Igen, különböző hatásokat – például árnyékot, reflexiót és glow‑t – kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
+A példa az eredeti kék téglalapot tartja összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, majd a következő másolaton csak a blend módot változtatja. Az utolsó másolaton a [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) eltávolítja az átfedést, hogy felfedje az alap kitöltést.
 
-**Milyen alakzatokra alkalmazhatok hatásokat?**
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-Különféle alakzatokra alkalmazhat hatásokat, többek között autoshape‑okra, diagramokra, táblázatokra, képekre, SmartArt‑objektumokra, OLE‑objektumokra és egyebekre.
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
 
-**Alkalmazhatok hatásokat csoportosított alakzatokra?**
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
 
-Igen, hatásokat alkalmazhat csoportosított alakzatokra is. A hatás a teljes csoportra lesz alkalmazva.
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+PowerPointban a `Multiply` sötétíti a kék téglalapot, a `Screen` pedig világosítja. Az átfedés eltávolítása után az utolsó téglalap megegyezik az eredetivel.
+
+![Négy téglalap a PowerPointban, balról jobbra: eredeti kék, Multiply‑szal sötétített, Screen‑szel világosított, és a átfedés eltávolítása után ismét kék](fill_overlay_comparison.png)
+
+## **FAQ**
+
+**Alkalmazhatok több effektust ugyanarra az alakzatra?**
+
+Igen, különböző effektusokat, például árnyékot, tükröződést és fénylést kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
+
+**Milyen alakzatokra alkalmazhatom az effektusokat?**
+
+Mindenféle alakzatra alkalmazhat effektusokat, többek között autoshape‑ekre, diagramokra, táblázatokra, képekre, SmartArt objektumokra, OLE objektumokra és egyebekre.
+
+**Alkalmazhatok effektusokat csoportos alakzatokra?**
+
+Igen, a csoportos alakzatokra is alkalmazhat effektusokat. Az effektus az egész csoportra vonatkozik.

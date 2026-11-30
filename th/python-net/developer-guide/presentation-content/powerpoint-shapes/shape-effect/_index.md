@@ -1,44 +1,44 @@
 ---
-title: ใช้เอฟเฟกต์รูปทรงในงานนำเสนอด้วย Python
-linktitle: เอฟเฟกต์รูปทรง
+title: ใช้เอฟเฟกต์รูปร่างในงานนำเสนอด้วย Python
+linktitle: เอฟเฟกต์รูปร่าง
 type: docs
 weight: 30
 url: /th/python-net/shape-effect
 keywords:
-- เอฟเฟกต์รูปทรง
+- เอฟเฟกต์รูปร่าง
 - เอฟเฟกต์เงา
 - เอฟเฟกต์การสะท้อน
-- เอฟเฟกต์แสงเรืองแสง
-- เอฟเฟกต์ขอบนุ่ม
+- เอฟเฟกต์เรืองแสง
+- เอฟเฟกต์ขอบอ่อน
 - รูปแบบเอฟเฟกต์
 - PowerPoint
 - OpenDocument
 - งานนำเสนอ
 - Python
 - Aspose.Slides
-description: "แปลงไฟล์ PPT, PPTX และ ODP ของคุณด้วยเอฟเฟกต์รูปทรงขั้นสูงโดยใช้ Aspose.Slides สำหรับ Python—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพภายในไม่กี่วินาที."
+description: "แปลงไฟล์ PPT, PPTX และ ODP ของคุณด้วยเอฟเฟกต์รูปทรงขั้นสูงโดยใช้ Aspose.Slides for Python — สร้างสไลด์ที่น่าตื่นตาตื่นใจและเป็นมืออาชีพในไม่กี่วินาที."
 ---
-## **บทนำ**
+## **การแนะนำ**
 
-ในขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้ทำให้รูปทรงโดดเด่นได้ แต่พวกมันแตกต่างจาก [การเติม](/slides/th/python-net/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปทรง กระจายแสงเรืองแสงของรูปทรง ฯลฯ
+แม้ว่าผลกระทบใน PowerPoint จะสามารถทำให้รูปร่างโดดเด่นได้ แต่พวกมันจะแตกต่างจาก [การเติม](/slides/th/python-net/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้ผลกระทบใน PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง แพร่กระจายแสงเรืองแสงของรูปร่าง ฯลฯ
 
-![เอฟเฟ็กต์รูปทรง](shape-effect.png)
+![เอฟเฟกต์รูปร่าง](shape-effect.png)
 
-PowerPoint มีเอฟเฟกต์หกชนิดที่สามารถนำไปใช้กับรูปทรงได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปทรงหนึ่งรูปได้
+PowerPoint มีผลกระทบทั้งหมดหกประเภทที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถใช้ผลกระทบหนึ่งหรือหลายผลกระทบกับรูปร่างได้
 
-บางการผสมของเอฟเฟกต์ดูดีกว่าการผสมอื่น ๆ ด้วยเหตุนี้ PowerPoint มีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset เป็นการผสมที่ดูดีแล้วของสองหรือหลายเอฟเฟกต์ ด้วยวิธีนี้ การเลือก Preset จะช่วยให้คุณไม่ต้องเสียเวลาในการทดสอบหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมที่ดี
+การผสมผลกระทบบางแบบดูดีกว่าแบบอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือกพรีเซ็ตเป็นการผสมผลกระทบสองหรือหลายผลกระทบที่ดูดีอยู่แล้ว วิธีนี้เมื่อเลือกพรีเซ็ตคุณจะไม่ต้องเสียเวลาทดสอบหรือผสมผลกระทบต่าง ๆ เพื่อหารูปแบบที่ดี
 
-Aspose.Slides ให้คุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) ที่ช่วยให้คุณใส่เอฟเฟกต์เดียวกันกับรูปทรงในงานนำเสนอ PowerPoint
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) เพื่อให้คุณสามารถใช้ผลกระทบเดียวกันกับรูปร่างในงานนำเสนอ PowerPoint
 
-## **ใส่เอฟเฟกต์เงา**
+## **ใช้เอฟเฟกต์เงา**
 
-Aspose.Slides for Python via .NET รองรับเงานอกและเงาภายในสำหรับรูปทรง คุณสามารถปรับสี ทิศทาง ระยะทางและรัศมีเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
+Aspose.Slides for Python via .NET รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับแต่งสี, ทิศทาง, ระยะทางและรัศมีเบลอของเงาให้ตรงกับการออกแบบงานนำเสนอของคุณ
 
-### **ใส่เงานอก**
+### **ใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นขึ้นจากพื้นหลังสไลด์ เงาจะขยายออกนอกขอบรูปทรง ทำให้ดูเหมือนรูปทรงลอยขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะทางและรัศมีเบลอร์ให้สอดคล้องกับแสงและสไตล์ของแม่แบบของคุณ
+ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นจากพื้นหลังสไลด์ เงาจะขยายออกนอกขอบของรูปร่าง ทำให้รูปร่างดูเหมือนลอยเหนือสไลด์ ปรับสี, ทิศทาง, ระยะทางและรัศมีเบลอของเงาให้สอดคล้องกับแสงและสไตล์ของเทมเพลตของคุณ
 
-Python โค้ดนี้แสดงวิธีใส่ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) ให้กับสี่เหลี่ยมผืนผ้า:
+โค้ด Python นี้แสดงวิธีการใช้ [outer shadow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) กับสี่เหลี่ยม:
 
 ```python
 import aspose.slides as slides
@@ -57,11 +57,11 @@ with slides.Presentation() as presentation:
 
 ![เอฟเฟกต์เงา](shadow_effect.png)
 
-#### **ควบคุมทิศทางเงาเมื่อรูปทรงหมุน**
+#### **ควบคุมทิศทางเงาเมื่อรูปร่างหมุน**
 
-โดยค่าเริ่มต้น [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) เป็น `True` ดังนั้นเงาจะหมุนตามรูปทรง เพื่อให้รูปทรงที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศทางเดียวกัน ให้ตั้งค่าคุณสมบัตินี้เป็น `False` และกำหนด [direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) ของเงาให้เหมือนกัน
+โดยค่าเริ่มต้น [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) มีค่าเป็น `True` ทำให้เงาหมุนตามรูปร่าง หากต้องการให้รูปร่างที่มีการหมุนต่างกันดูเหมือนถูกส่องจากทิศทางเดียวกัน ให้ตั้งค่าคุณสมบัตินี้เป็น `False` และกำหนด [ทิศทาง](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) ของเงาให้เหมือนกัน
 
-ตัวอย่างสร้างลูกศรสองอาญที่มีเงาสีเทาเลื่อนไปทางขวา 42 จุด (`direction = 0`) แล้วทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสองลูกพร้อมเงาสีเทาซึ่งชดเชย 42 จุดไปทางขวา (`direction = 0`) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
 
 ```python
 import aspose.slides as slides
@@ -93,17 +93,17 @@ with slides.Presentation() as presentation:
     presentation.save("arrow_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-บนสไลด์ที่สอง ลูกศรซ้ายทำเงาตกลงด้านล่าง ส่วนลูกศรขวายังคงทำเงาตกไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
+ในสไลด์ที่สอง ลูกศรซ้ายจะทิ้งเงาไปด้านล่าง ส่วนลูกศรขวายังคงทิ้งเงาไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
 
-![การแสดงผล PowerPoint ก่อนและหลังการหมุน 90° เงาทั้งสองเริ่มจากด้านขวา หลังจากหมุน เงาจะย้ายไปอยู่ใต้ลูกศรซ้ายและคงอยู่ทางด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
+![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° ทั้งสองเงาเริ่มจากขวา หลังการหมุน เงาจะย้ายลงด้านล่างของลูกศรซ้ายและคงที่ขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
-### **ใส่เงาภายใน**
+### **ใช้เงาภายใน**
 
-เมื่อทำการจำลองสไตล์ภาพของแม่แบบ ให้ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเป็นช่องรบกวน เงานอกขยายออกนอกรูปทรงทำให้ดูเหมือนยกขึ้น ส่วนเงาภายในจะทำให้ขอบภายในของรูปทรงเงา
+เมื่อทำสำเนาแบบสไตล์ของเทมเพลต ให้ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเหมือนถูกฝังเข้ามาในพื้นหลัง เงานอกจะขยายออกนอกรูปร่างทำให้ดูเป็นลอยขึ้น ในขณะที่เงาภายในจะทำให้ขอบของรูปร่างดูมืดลงจากด้านใน
 
-เรียกใช้ [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) แล้วกำหนดค่า [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/) ค่า blur-radius ที่ใหญ่กว่าจะทำให้ขอบนุ่มขึ้น
+เรียก [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) แล้วตั้งค่า [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/) ค่าเบลอรัศมีที่ใหญ่ขึ้นให้ขอบดูนุ่มขึ้น
 
-Python ตัวอย่างนี้สร้างการ์ดสีฟ้าอ่อนที่มีเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX:
+โค้ด Python ตัวอย่างนี้สร้างการ์ดสีฟ้าอ่อนพร้อมเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX:
 
 ```python
 import aspose.slides as slides
@@ -126,15 +126,15 @@ with slides.Presentation() as presentation:
     presentation.save("inner_shadow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![สี่เหลี่ยมสีฟ้าอ่อนกับเงาภายใน](inner_shadow_effect.png)
+![สี่เหลี่ยมสีฟ้าอ่อนพร้อมเงาภายใน](inner_shadow_effect.png)
 
-เพื่อเอาเงาภายในออก ให้เรียกใช้ [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) บนรูปทรงที่ต้องการ
+เพื่อเอาเงาภายในออก ให้เรียก [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) บนรูปแบบเอฟเฟกต์ของรูปร่าง
 
-### **ใส่, เปลี่ยน, และลบเงา Preset**
+### **ใช้, เปลี่ยนและลบเงาแบบพรีเซ็ต**
 
-เรียกใช้ [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) และตั้งค่าคุณสมบัติ [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) ของเงาเป็นค่าของ [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/) เพื่อสลับสไตล์ ให้เปลี่ยน preset บนรูปทรงเดียวกัน เรียกใช้ [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) เพื่อลบเงาโดยคงการเติมและเส้นขอบไว้
+เรียก [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) แล้วตั้งค่าคุณสมบัติ [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) ของเงาเป็นค่า [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/) หากต้องการสลับสไตล์ ให้เปลี่ยนพรีเซ็ตบนรูปร่างเดียวกัน เรียก [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) เพื่อลบเงาโดยไม่กระทบต่อการเติมและเส้นขอบ
 
-ตัวอย่างนี้แสดงสี่ขั้นตอนข้างกันบนสไลด์เดียว มันทำสำเนาสี่เหลี่ยมก่อนแต่ละการเปลี่ยนเพื่อให้คุณเปรียบเทียบผลลัพธ์ เงาทั้งสองเลื่อนออก 10 จุด ทิศทาง 225° จะทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° จะทำให้เงาที่สองอยู่ด้านล่างขวา
+ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงข้างบนสไลด์เดียว มันทำสำเนาสี่เหลี่ยมก่อนการเปลี่ยนแต่ละครั้งเพื่อให้คุณเปรียบเทียบผลลัพธ์ ทั้งสองเงาชดเชย 10 จุด ทิศทาง 225° จะวางเงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° จะวางเงาที่สองอยู่ด้านล่างขวา
 
 ```python
 import aspose.slides as slides
@@ -174,15 +174,15 @@ with slides.Presentation() as presentation:
     presentation.save("preset_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| ต้นฉบับ | Preset แรก | Preset ที่สอง | หลังการลบ |
+| ต้นฉบับ | พรีเซ็ตแรก | พรีเซ็ตที่สอง | หลังการลบ |
 | :---: | :---: | :---: | :---: |
 | ![No shadow](preset_shadow_original.png) | ![Top-left drop shadow](preset_shadow_top_left.png) | ![Bottom-right drop shadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **ใส่เอฟเฟกต์การสะท้อน**
+## **ใช้เอฟเฟกต์การสะท้อน**
 
-เพื่อใส่เอฟเฟกต์การสะท้อนใน Aspose.Slides for Python via .NET คุณสามารถเพิ่มการสะท้อนคล้ายกระจกให้กับรูปทรงโดยปรับพารามิเตอร์เช่น ระยะทาง ความโปร่งใสและขนาด เอฟเฟกต์นี้ช่วยเพิ่มความสวยงามของงานนำเสนอด้วยการทำให้รูปทรงดูเรียบหรูและเป็นมืออาชีพ ใช้ง่ายด้วยโค้ดไม่กี่บรรทัด ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างสม่ำเสมอ
+เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for Python via .NET คุณสามารถเพิ่มการสะท้อนลักษณะกระจกบนรูปร่างโดยปรับพารามิเตอร์เช่น ระยะ, ความโปร่งแสงและขนาด เอฟเฟกต์นี้ช่วยเพิ่มความสวยงามให้การนำเสนอของคุณด้วยการทำให้รูปร่างดูเงางามและเป็นมืออาชีพ สามารถนำไปใช้ได้อย่างง่ายดายด้วยโค้ดสั้น ๆ เพื่อให้การออกแบบสอดคล้องกันทั่วทั้งสไลด์
 
-Python โค้ดนี้แสดงวิธีใส่ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) ให้กับรูปทรง:
+โค้ด Python นี้แสดงวิธีการใช้ [reflection effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) กับรูปร่าง:
 
 ```python
 import aspose.slides as slides
@@ -200,13 +200,13 @@ with slides.Presentation() as presentation:
     presentation.save("reflection_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![เอฟเฟ็กต์การสะท้อน](reflection_effect.png)
+![เอฟเฟกต์การสะท้อน](reflection_effect.png)
 
-## **ใส่เอฟเฟกต์แสงเรืองแสง**
+## **ใช้เอฟเฟกต์เรืองแสง**
 
-เพื่อใส่เอฟเฟกต์แสงเรืองแสงให้กับรูปทรงใน Aspose.Slides for Python via .NET คุณสามารถเพิ่มออร่าอ่อนนุ่มรอบรูปทรงโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยทำให้รูปทรงโดดเด่นและเพิ่มองค์ประกอบภาพที่น่าสนใจให้กับการนำเสนอของคุณ ใช้ง่ายด้วยโค้ดเพียงเล็กน้อย ช่วยปรับรูปลักษณ์โดยรวมของสไลด์
+เพื่อใช้เอฟเฟกต์เรืองแสงบนรูปร่างใน Aspose.Slides for Python via .NET คุณสามารถเพิ่มสีแสงอำพรางรอบรูปร่างโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยให้รูปร่างโดดเด่นและเพิ่มความสวยงามที่ดึงดูดสายตาให้กับงานนำเสนอของคุณ ใช้งานง่ายด้วยโค้ดเพียงไม่กี่บรรทัด ทำให้สไลด์ของคุณดูน่าสนใจยิ่งขึ้น
 
-Python โค้ดนี้แสดงวิธีใส่ [เอฟเฟกต์แสงเรืองแสง](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) ให้กับรูปทรง:
+โค้ด Python นี้แสดงวิธีการใช้ [glow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) กับรูปร่าง:
 
 ```python
 import aspose.slides as slides
@@ -222,13 +222,13 @@ with slides.Presentation() as presentation:
     presentation.save("glow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![เอฟเฟกต์แสงเรืองแสง](glow_effect.png)
+![เอฟเฟ็กต์การเรืองแสง](glow_effect.png)
 
-## **ใส่เอฟเฟกต์ขอบนุ่ม**
+## **ใช้เอฟเฟกต์ขอบอ่อน**
 
-เพื่อใส่เอฟเฟกต์ขอบนุ่มใน Aspose.Slides for Python via .NET คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอรอบขอบของรูปทรง เอฟเฟกต์นี้เพิ่มลักษณะที่ละเอียดอ่อนและปราณีต เหมาะกับการออกแบบที่ต้องการความนุ่มนวล คุณสามารถปรับพารามิเตอร์เช่น รัศมีเพื่อให้ได้ผลลัพธ์ที่ต้องการบนรูปทรงต่าง ๆ ในงานนำเสนอของคุณ
+เพื่อใช้เอฟเฟกต์ขอบอ่อนใน Aspose.Slides for Python via .NET คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลรอบขอบของรูปร่าง เอฟเฟกต์นี้ให้รูปร่างดูนุ่มนวลและมีความละเอียด เหมาะสำหรับการออกแบบที่ต้องการความอ่อนโยนและสัมผัสนุ่มนวล คุณสามารถปรับรัศมีได้ตามต้องการเพื่อได้ผลลัพธ์ที่ต้องการบนรูปร่างต่าง ๆ ในงานนำเสนอของคุณ
 
-Python โค้ดนี้แสดงวิธีใส่ [ขอบนุ่ม](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) ให้กับรูปทรง:
+โค้ด Python นี้แสดงวิธีการใช้ [soft edges](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) กับรูปร่าง:
 
 ```python
 import aspose.slides as slides
@@ -243,19 +243,19 @@ with slides.Presentation() as presentation:
     presentation.save("soft_edges_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![เอฟเฟกต์ขอบนุ่ม](soft_edges_effect.png)
+![เอฟเฟกต์ขอบอ่อน](soft_edges_effect.png)
 
-## **ใส่เอฟเฟกต์เบลอ**
+## **ใช้เอฟเฟกต์เบลอ**
 
-ใช้การเบลอรูปทรงเพื่อทำให้การเติมและเส้นขอบของรูปทรงนุ่มลงในขณะที่รักษาความสามารถในการแก้ไขรูปทรงไว้ เรียกใช้ [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) บนรูปทรงที่ต้องการ รัศมีวัดเป็นจุด (1/72 นิ้ว) ใช้ค่าที่ไม่เป็นลบ โดยค่าที่ใหญ่กว่าจะทำให้เบลอแรงขึ้น รัศมีศูนย์จะไม่เปลี่ยนลักษณะใด ๆ
+ใช้การเบลอรูปร่างเพื่อทำให้การเติมและเส้นขอบของรูปร่างนุ่มขึ้นในขณะยังคงให้รูปร่างสามารถแก้ไขได้ เรียก [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) บนรูปแบบเอฟเฟกต์ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว) ใช้ค่าที่ไม่เป็นลบ ค่าใหญ่กว่าจะให้ความเบลอที่แรงขึ้น รัศมีศูนย์จะไม่เปลี่ยนลักษณะของรูปร่าง
 
-การตั้งค่า [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) ควบคุมขอบที่มองเห็นของเอฟเฟกต์ หาก `False` เบลอจะถูกคลิปที่ขอบที่วาดเดิมรวมถึงเส้นขอบ หาก `True` เบลออาจขยายออกนอกขอบเหล่านั้น การตั้งค่าใด ๆ จะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปทรง
+การตั้งค่า [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ เมื่อ `False` การเบลอจะถูกตัดให้อยู่ในขอบเขตที่ทาดสีเดิมรวมถึงเส้นขอบ เมื่อ `True` การเบลอสามารถขยายออกไปนอกขอบเขตนั้นได้ ทั้งสองการตั้งค่าไม่มีผลต่อตำแหน่งหรือขนาดของรูปร่าง
 
-การเปรียบเทียบด้านล่างใช้การเติม เส้นขอบและขนาดรูปทรงเดียวกันทั้งหมด แถวบนใช้ `grow = False` แถวล่างใช้ `grow = True`
+การเปรียบเทียบด้านล่างใช้การเติม, เส้นขอบและขนาดรูปร่างเดียวกันทั่วทั้งหมด แถวบนใช้ `grow = False` แถวล่างใช้ `grow = True`
 
-![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอ 5 และ 15 จุด พร้อมการปิดและเปิดการขยาย](shape_blur_comparison.png)
+![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอ 5 และ 15 จุด โดยที่ grow ปิดและเปิดใช้งาน](shape_blur_comparison.png)
 
-Python ตัวอย่างนี้สร้างสี่เหลี่ยมสีส้มที่มีเส้นขอบสีน้ำเงินเข้ม ใช้เบลอ 5 จุด แล้วอัปเดตเป็นเบลอ 15 จุดโดยเรียกใช้ [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) อีกครั้ง บันทึกสถานะที่เบลอแล้วทั้งสอง แล้วเรียกใช้ [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) และบันทึกรูปทรงโดยไม่มีเบลอ
+โค้ด Python นี้สร้างสี่เหลี่ยมส้มพร้อมเส้นขอบสีฟ้าเข้ม ใช้เบลอ 5 จุด แล้วอัปเดตเป็นเบลอ 15 จุดโดยเรียก [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) อีกครั้ง บันทึกสถานะเบลอทั้งสอง จากนั้นเรียก [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) และบันทึกรูปร่างโดยไม่มีเบลอ
 
 ```python
 import aspose.slides as slides
@@ -280,18 +280,58 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-การเบลอรูปทรงส่งผลต่อการเติมและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบนุ่มจะทำให้ขอบรูปทรงจางหายไป ในขณะที่เบลอเงาจะทำให้เงานุ่มลง ผลการแปลงภาพทำงานบนเนื้อหาภาพ; ตัวอย่างนี้ใส่เบลอโดยตรงบนฟอร์แมตเอฟเฟกต์ของรูปทรงโดยไม่ต้องแปลงรูปทรงเป็นภาพ
+การเบลอรูปร่างส่งผลต่อการเติมและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบอ่อนจะทำให้ขอบของรูปร่างจางหายไป ในขณะที่การเบลอเงาจะทำให้เงานุ่มขึ้นเท่านั้น เอฟเฟกต์การแปลงภาพทำงานกับเนื้อหาภาพ; ตัวอย่างนี้ใช้การเบลอโดยตรงกับรูปแบบเอฟเฟกต์ของรูปร่างโดยไม่ต้องแปลงรูปร่างเป็นภาพ
+
+## **ใช้เอฟเฟกต์การทับเติม**
+
+[fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) ของรูปร่างกำหนดการเติมพื้นฐาน เรียก [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) เพื่อเพิ่มการเติมที่สอง ใช้ [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) ของ [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) เพื่อกำหนดสีของการทับ เติมของมันมีคุณสมบัติ [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) ที่รับค่า [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) เพื่อควบคุมวิธีการรวมการเติมสองชั้น
+
+ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับไว้เพื่อเปรียบเทียบ แล้วใส่การทับสีปะการังแบบทึบบนสำเนา แล้วเปลี่ยนโหมดการผสมบนสำเนาถัดไป ในสำเนาสุดท้าย [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) ลบการทับเพื่อแสดงการเติมพื้นฐาน
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
+
+    original = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 10, 15, 140, 90)
+    original.fill_format.fill_type = slides.FillType.SOLID
+    original.fill_format.solid_fill_color.color = slides.Color.from_argb(80, 140, 200)
+    original.line_format.fill_format.fill_type = slides.FillType.NO_FILL
+
+    multiply = shapes.add_clone(original)
+    multiply.x = 170
+    multiply.effect_format.enable_fill_overlay_effect()
+    overlay = multiply.effect_format.fill_overlay_effect
+    overlay.fill_format.fill_type = slides.FillType.SOLID
+    overlay.fill_format.solid_fill_color.color = slides.Color.from_argb(200, 100, 80)
+    overlay.blend = slides.FillBlendMode.MULTIPLY
+
+    screen = shapes.add_clone(multiply)
+    screen.x = 330
+    screen.effect_format.fill_overlay_effect.blend = slides.FillBlendMode.SCREEN
+
+    removed = shapes.add_clone(multiply)
+    removed.x = 490
+    removed.effect_format.disable_fill_overlay_effect()
+
+    presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
+```
+
+ใน PowerPoint `MULTIPLY` ทำให้สี่เหลี่ยมสีน้ำเงินเข้มขึ้นและ `SCREEN` ทำให้สว่างขึ้น หลังจากลบการทับ สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
+
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีน้ำเงินต้นฉบับ, ดำโดย Multiply, สว่างโดย Screen, และสีน้ำเงินอีกครั้งหลังลบการทับ](fill_overlay_comparison.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถใส่หลายเอฟเฟกต์ให้กับรูปทรงเดียวกันได้หรือไม่?**
+**ฉันสามารถใช้หลายเอฟเฟกต์กับรูปร่างเดียวกันได้หรือไม่?**
 
-ใช่ คุณสามารถผสมเอฟเฟกต์ต่าง ๆ เช่น เงา การสะท้อน และแสงเรืองแสงบนรูปทรงเดียวเพื่อให้ได้ลักษณะที่ไดนามิกมากขึ้น
+ใช่ คุณสามารถผสมผลกระทบต่าง ๆ เช่น เงา, การสะท้อน และเรืองแสง บนรูปร่างเดียวเพื่อให้ดูมีความเคลื่อนไหวและโดดเด่นมากยิ่งขึ้น
 
-**ฉันสามารถใส่เอฟเฟกต์ให้กับรูปทรงใดได้บ้าง?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างใดได้บ้าง?**
 
-คุณสามารถใส่เอฟเฟกต์ให้กับรูปทรงต่าง ๆ รวมถึงอัตตรูป แผนภูมิ ตาราง รูปภาพ วัตถุ SmartArt วัตถุ OLE และอื่น ๆ
+คุณสามารถใช้เอฟเฟกต์กับรูปร่างหลายประเภท รวมถึงรูปแบบอัตโนมัติ (autoshapes), แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่น ๆ
 
-**ฉันสามารถใส่เอฟเฟกต์ให้กับกลุ่มรูปทรงได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดกลุ่มได้หรือไม่?**
 
-ใช่ คุณสามารถใส่เอฟเฟกต์ให้กับกลุ่มรูปทรงได้ เอฟเฟกต์จะนำไปใช้กับทั้งกลุ่มโดยรวม
+ได้ คุณสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมดอย่างเดียวกัน

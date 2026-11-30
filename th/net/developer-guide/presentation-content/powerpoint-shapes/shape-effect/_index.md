@@ -1,11 +1,11 @@
 ---
-title: ใช้เอฟเฟกต์รูปทรงในงานนำเสนอด้วย .NET
-linktitle: เอฟเฟกต์รูปทรง
+title: ใช้เอฟเฟกต์รูปร่างในงานนำเสนอด้วย .NET
+linktitle: เอฟเฟกต์รูปร่าง
 type: docs
 weight: 30
 url: /th/net/shape-effect/
 keywords:
-- เอฟเฟกต์รูปทรง
+- เอฟเฟกต์รูปร่าง
 - เอฟเฟกต์เงา
 - เอฟเฟกต์การสะท้อน
 - เอฟเฟกต์เรืองแสง
@@ -16,29 +16,29 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปทรงขั้นสูงโดยใช้ Aspose.Slides สำหรับ .NET—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในเวลาไม่กี่วินาที."
+description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ Aspose.Slides for .NET—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในเวลาไม่ถึงวินาที."
 ---
 ## **บทนำ**
 
-ในขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้เพื่อทำให้รูปทรงโดดเด่นขึ้น แต่เอฟเฟกต์จะแตกต่างจาก [การเติม](/slides/th/net/shape-formatting/#gradient-fill) หรือเค้าโครงเส้นขอบ การใช้เอฟเฟกต์ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปทรง กระจายแสงรอบรูปทรง ฯลฯ
+ในขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้ทำให้รูปร่างโดดเด่นได้ แต่วิจเจียนแตกต่างจาก [การเติมสี](/slides/th/net/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง กระจายแสงสว่างของรูปร่าง ฯลฯ
 
-![เอฟเฟกต์รูปทรง](shape-effect.png)
+![เอฟเฟกต์รูปร่าง](shape-effect.png)
 
-PowerPoint มีเอฟเฟกต์ทั้งหมดหกแบบที่สามารถนำไปใช้กับรูปทรงได้ คุณสามารถนำเอฟเฟกต์หนึ่งหรือหลายแบบไปใช้กับรูปทรงได้
+PowerPoint มีเอฟเฟกต์หกประเภทที่สามารถนำมาใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปร่างหนึ่งรูปร่างได้
 
-บางการผสมผสานของเอฟเฟกต์ดูดีกว่าอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset เป็นการผสมผสานที่ดูดีของเอฟเฟกต์สองแบบหรือมากกว่าที่ทราบกันดี ด้วยวิธีนี้โดยการเลือก Preset คุณจะไม่ต้องเสียเวลาในการทดสอบหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมที่น่าพอใจ
+บางการผสมผสานของเอฟเฟกต์ดูดียิ่งกว่าการผสมผสานอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset นั้นเป็นการผสมผสานที่ดูดีของสองเอฟเฟกต์หรือมากกว่าที่รู้จักกันดี ด้วยวิธีนี้ เมื่อเลือก Preset คุณจะไม่ต้องเสียเวลาทดสอบหรือผสมผสานเอฟเฟกต์ต่าง ๆ เพื่อหาแบบที่ดี
 
-Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) ที่ให้คุณนำเอฟเฟกต์เดียวกันไปใช้กับรูปทรงในงานนำเสนอ PowerPoint
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) ที่ช่วยให้คุณใช้เอฟเฟกต์เดียวกันกับรูปร่างในงานนำเสนอ PowerPoint
 
 ## **ใช้เอฟเฟกต์เงา**
 
-Aspose.Slides for .NET รองรับเงานอกและเงาภายในสำหรับรูปทรง คุณสามารถปรับสี, ทิศทาง, ระยะห่างและรัศมีเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
+Aspose.Slides for .NET รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
 
 ### **ใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นขึ้นบนพื้นหลังสไลด์ เงาจะขยายออกนอกขอบของรูปทรง ทำให้รูปทรงดูเหมือนลอยเหนือสไลด์ ปรับสี, ทิศทาง, ระยะห่างและรัศมีเบลอร์ให้ตรงกับแสงและสไตล์ของเทมเพลตของคุณ
+ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นจากพื้นหลังสไลด์ เงาจะขยายออกนอกขอบของรูปร่าง ทำให้ดูเหมือนรูปร่างยกขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้สอดคล้องกับแสงและสไตล์ของเทมเพลตของคุณ
 
-โค้ด C# นี้แสดงวิธีการใช้ [outer shadow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) กับสี่เหลี่ยมผืนผ้า:
+โค้ด C# นี้แสดงวิธีใช้ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) กับสี่เหลี่ยมผืนผ้า:
 
 ```c#
 using System.Drawing;
@@ -61,9 +61,9 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 #### **ควบคุมทิศทางเงาเมื่อรูปร่างหมุน**
 
-โดยค่าเริ่มต้น [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) มีค่าเป็น `true` ทำให้เงาหมุนพร้อมกับรูปทรง เพื่อให้รูปทรงที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศเดียวกัน ให้ตั้งค่าคุณสมบัตินี้เป็น `false` แล้วกำหนด [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) ให้เงาเหมือนกัน
+ค่าเริ่มต้นของ [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) คือ `true` ทำให้เงาหมุนตามรูปร่าง เพื่อให้รูปร่างที่มีการหมุนต่างกันดูเหมือนถูกส่องจากทิศทางเดียวกัน ให้ตั้งค่านี้เป็น `false` แล้วกำหนด [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) ของเงาให้เท่าเดิม
 
-ตัวอย่างสร้างลูกศรสองลูกโดยมีเงาสีเทาเลื่อนไปทางขวา (`Direction = 0`) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสองลูกที่มีเงาสีเทาเยื้องไปทางขวา (`Direction = 0`) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
 
 ```csharp
 using System.Drawing;
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-ในสไลด์ที่สอง ลูกศรซ้ายทำเงาตกลงด้านล่าง ส่วนลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่ตั้งค่าไว้ยังคงเป็น 0° สำหรับเงาทั้งสอง
+บนสไลด์ที่สอง ลูกศรด้านซ้ายนำเงาลงด้านล่างขณะที่ลูกศรด้านขวายังคงนำเงาไปทางขวา ทิศทางที่ตั้งค่ายังคงเป็น 0° สำหรับเงาทั้งสอง
 
-![การแสดงผล PowerPoint ก่อนและหลังการหมุน 90°. เงาทั้งสองเริ่มจากขวา หลังการหมุน เงาจะย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ทางขวาของลูกศรขวา.](arrow-shadow-rotation.png)
+![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° เงาทั้งสองเริ่มที่ขวา หลังการหมุน เงาย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
 ### **ใช้เงาภายใน**
 
-เมื่อทำซ้ำสไตล์ภาพของเทมเพลต ให้ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูมีลักษณะกดลงภายใน เงานอกจะขยายออกนอกรูปทรงทำให้ดูยกขึ้น ส่วนเงาภายในจะทำให้ขอบภายในรูปทรงมีเงา
+เมื่อต้องการทำสำเนาการออกแบบของเทมเพลต ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเหมือนถูกกดลึกลง เงานอกขยายออกนอกรูปร่างทำให้ดูยกขึ้น ในขณะที่เงาภายในทำให้ขอบภายในสีเข้มลง
 
-เรียกใช้ [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) แล้วกำหนดค่า [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/) ค่าที่ใหญ่ขึ้นจะทำให้ขอบนุ่มขึ้น
+เรียก [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) แล้วกำหนดค่า [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/) ค่ามากกว่าจะให้ขอบนุ่มขึ้น
 
-ตัวอย่าง C# นี้สร้างการ์ดสีน้ำเงินอ่อนพร้อมเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX:
+ตัวอย่าง C# นี้สร้างการ์ดสีน้ำเงินอ่อนที่มีเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX:
 
 ```csharp
 using System.Drawing;
@@ -132,15 +132,15 @@ shadow.BlurRadius = 6;
 presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![สี่เหลี่ยมสีน้ำเงินอ่อนพร้อมเงาภายใน](inner_shadow_effect.png)
+![สี่เหลี่ยมผืนผ้าสีน้ำเงินอ่อนที่มีเงาภายใน](inner_shadow_effect.png)
 
-หากต้องการลบเงาภายใน ให้เรียกใช้ [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) บนรูปทรงที่มีรูปแบบเอฟเฟกต์
+เพื่อลบเงาภายใน ให้เรียก [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) บน EffectFormat ของรูปร่าง
 
-### **ใช้, เปลี่ยนและลบ Preset Shadow**
+### **ใช้ เปลี่ยน และลบ Preset Shadow**
 
-เรียกใช้ [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) แล้วตั้งค่า [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) เป็น [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) ที่มีชื่อ เพื่อสลับสไตล์ให้เปลี่ยน Preset บนรูปทรงเดียวกัน เรียกใช้ [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) เพื่อเอาเงาออกในขณะที่ยังคงรักษาการเติมและเค้าโครงเส้นขอบไว้
+เรียก [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) แล้วตั้งค่า [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) เป็นชื่อของ [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) เพื่อสลับสไตล์ ให้เปลี่ยน Preset บนรูปร่างเดียวกัน หากต้องการลบเงาแต่คงการเติมสีและเส้นขอบ ให้เรียก [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/)
 
-ตัวอย่างนี้เก็บสำเนาของสี่เหลี่ยมในแต่ละขั้นตอน เงาทั้งสองมีการเลื่อน 10 จุด ทิศทาง 225° ทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° ทำให้เงาที่สองอยู่ด้านล่างขวา
+ตัวอย่างนี้เก็บสำเนาของสี่เหลี่ยมผืนผ้าในแต่ละขั้น ทั้งสองเงาถูกเลื่อน 10 จุด ทิศทาง 225° จะวางเงาแรกเหนือและซ้ายของสี่เหลี่ยม ผสม 45° จะวางเงาที่สองใต้และขวา
 
 ```csharp
 using System.Drawing;
@@ -182,15 +182,15 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| ดั้งเดิม | พรีเซ็ตแรก | พรีเซ็ตที่สอง | หลังการลบ |
+| ต้นฉบับ | Preset แรก | Preset ที่สอง | หลังการลบ |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![ไม่มีเงา](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังการลบ](preset_shadow_removed.png) |
 
 ## **ใช้เอฟเฟกต์การสะท้อน**
 
-เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for .NET คุณสามารถเพิ่มการสะท้อนเหมือนกระจกให้กับรูปทรงโดยปรับพารามิเตอร์เช่น ระยะห่าง, ความโปร่งใสและขนาด เอฟเฟกต์นี้ช่วยเพิ่มความสวยงามให้กับงานนำเสนอของคุณโดยทำให้รูปทรงดูเป็นมืออาชีพและหรูหรา สามารถนำไปใช้ได้ง่ายด้วยโค้ดที่เรียบง่าย ทำให้การนำไปใช้กับหลาย ๆ อิลิเมนต์เพื่อการออกแบบที่สม่ำเสมอเป็นเรื่องเร็ว
+เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for .NET คุณสามารถเพิ่มการสะท้อนแบบกระจกบนรูปร่าง ปรับพารามิเตอร์เช่น ระยะทาง ความโปร่งใส และขนาด เอฟเฟกต์นี้ทำให้การนำเสนอของคุณดูเป็นมืออาชีพและสวยงาม ใช้งานง่ายด้วยโค้ดสั้น ๆ ที่ทำให้สามารถนำไปใช้กับหลาย ๆ องค์ประกอบได้อย่างสม่ำเสมอ
 
-โค้ด C# นี้แสดงวิธีการใช้ [reflection effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) กับรูปทรง:
+โค้ด C# นี้แสดงวิธีใช้ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) กับรูปร่าง:
 
 ```c#
 using Aspose.Slides;
@@ -211,11 +211,11 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![เอฟเฟกต์การสะท้อน](reflection_effect.png)
 
-## **ใช้เอฟเฟ็กต์เรืองแสง**
+## **ใช้เอฟเฟกต์เรืองแสง**
 
-เพื่อใช้เอฟเฟ็กต์เรืองแสงกับรูปทรงใน Aspose.Slides for .NET คุณสามารถเพิ่มแสงสว่างอ่อน ๆ รอบ ๆ รูปทรงโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟ็กต์นี้ช่วยให้รูปทรงโดดเด่นและเพิ่มองค์ประกอบ視覺ที่ดึงดูดให้กับงานนำเสนอของคุณ ใช้งานได้ง่ายด้วยโค้ดที่สั้น ๆ ทำให้การปรับปรุงรูปลักษณ์ของสไลด์ทั้งหมดเป็นเรื่องง่าย
+เพื่อใช้เอฟเฟกต์เรืองแสงกับรูปร่างใน Aspose.Slides for .NET คุณสามารถเพิ่มออร่าที่อ่อนนุ่มและสว่างไสวรอบรูปร่าง ปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยให้รูปร่างเด่นชัดและเพิ่มความดึงดูดให้กับการนำเสนอของคุณ ใช้งานง่ายด้วยโค้ดเพียงเล็กน้อยที่ทำให้สไลด์ของคุณดูน่าสนใจยิ่งขึ้น
 
-โค้ด C# นี้แสดงวิธีการใช้ [glow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) กับรูปทรง:
+โค้ด C# นี้แสดงวิธีใช้ [เอฟเฟกต์เรืองแสง](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) กับรูปร่าง:
 
 ```c#
 using System.Drawing;
@@ -233,13 +233,13 @@ shape.EffectFormat.GlowEffect.Radius = 15;
 presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![เอฟเฟ็กต์เรืองแสง](glow_effect.png)
+![เอฟเฟกต์เรืองแสง](glow_effect.png)
 
-## **ใช้เอฟเฟ็กต์ขอบนุ่ม**
+## **ใช้เอฟเฟกต์ขอบนุ่ม**
 
-เพื่อใช้เอฟเฟ็กต์ขอบนุ่มใน Aspose.Slides for .NET คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอรอบขอบของรูปทรง เอฟเฟ็กต์นี้เพิ่มลุคที่อ่อนโยนและละเอียดอ่อน เหมาะกับการออกแบบที่ต้องการลุคอ่อนนุ่ม คุณสามารถปรับพารามิเตอร์เช่น รัศมีเพื่อให้ได้เอฟเฟ็กต์ที่ต้องการบนรูปทรงต่าง ๆ ในงานนำเสนอของคุณได้อย่างง่ายดาย
+เพื่อใช้เอฟเฟกต์ขอบนุ่มใน Aspose.Slides for .NET คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอรอบขอบของรูปร่าง เอฟเฟกต์นี้ให้ลุคที่ละเอียดอ่อนและประณีต เหมาะกับการออกแบบที่ต้องการความนุ่มนวล คุณสามารถปรับพารามิเตอร์เช่น รัศมี เพื่อให้ได้ผลลัพธ์ตามต้องการบนรูปร่างต่าง ๆ ในการนำเสนอของคุณ
 
-โค้ด C# นี้แสดงวิธีการใช้ [soft edges](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) กับรูปทรง:
+โค้ด C# นี้แสดงวิธีใช้ [ขอบนุ่ม](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) กับรูปร่าง:
 
 ```c#
 using Aspose.Slides;
@@ -255,19 +255,19 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![เอฟเฟ็กต์ขอบนุ่ม](soft_edges_effect.png)
+![เอฟเฟกต์ขอบนุ่ม](soft_edges_effect.png)
 
-## **ใช้เอฟเฟ็กต์เบลอ**
+## **ใช้เอฟเฟกต์เบลอ**
 
-ใช้การเบลอรูปทรงเพื่อทำให้การเติมและเค้าโครงเส้นขอบของรูปทรงนุ่มขึ้นในขณะที่ยังคงให้รูปทรงแก้ไขได้ เรียกใช้ [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) บนรูปแบบเอฟเฟกต์ของรูปทรง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าเป็นจำนวนไม่ลบ โดยค่ายิ่งใหญ่จะทำให้เบลอแรงขึ้น รัศมีศูนย์จะทำให้ลุคไม่เปลี่ยนแปลง
+ใช้ Blur ของรูปร่างเพื่อทำให้การเติมสีและเส้นขอบของรูปร่างนุ่มขึ้นในขณะที่ยังคงให้แก้ไขรูปร่างได้ เรียก [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) บน EffectFormat ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ ค่าใหญ่จะทำให้เบลอแรงขึ้น รัศมีศูนย์จะไม่มีการเปลี่ยนแปลงลักษณะ
 
-การตั้งค่า [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ ด้วยค่า `false` การเบลอจะถูกตัดให้อยู่ภายในขอบเขตที่วาดไว้รวมถึงเค้าโครงเส้นขอบ ด้วยค่า `true` การเบลอสามารถขยายเกินขอบเขตนั้นได้ การตั้งค่าใด ๆ ก็ไม่เปลี่ยนตำแหน่งหรือขนาดของรูปทรง
+การตั้งค่า [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) ควบคุมขอบที่มองเห็นของเอฟเฟกต์ เมื่อ `false` เบลอจะถูกตัดให้พอดีกับขอบที่วาดไว้รวมถึงเส้นขอบ เมื่อ `true` เบลอสามารถขยายออกนอกขอบเหล่านั้นได้ ทั้งสองค่าจะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปร่าง
 
-การเปรียบเทียบด้านล่างใช้การเติม, เค้าโครงเส้นขอบและขนาดรูปทรงเดียวกันทั่วทั้งตัวอย่าง แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`
+การเปรียบเทียบด้านล่างใช้การเติมสี เส้นขอบ และขนาดรูปร่างเดียวกันตลอด แถวบนใช้ `grow = false` แถวล่างใช้ `grow = true`
 
-![สี่เหลี่ยมดั้งเดิมเปรียบเทียบกับรัศมีการเบลอ 5 และ 15 จุด พร้อม Grow ปิดและเปิด](shape_blur_comparison.png)
+![สี่เหลี่ยมผืนผ้าต้นฉบับเปรียบเทียบกับรัศมีเบลอ 5 และ 15 จุด กับ Grow ปิดและเปิด](shape_blur_comparison.png)
 
-ตัวอย่าง C# นี้สร้างสี่เหลี่ยมสีส้มพร้อมเค้าโครงเส้นขอบสีน้ำเงินเข้ม ใช้การเบลอ 5 จุด แล้วอัปเดตเป็นการเบลอ 15 จุดโดยเรียกใช้ [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) อีกครั้ง บันทึกทั้งสองสภาวะที่เบลอ แล้วเรียกใช้ [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) และบันทึกรูปทรงที่ไม่มีการเบลอ
+ตัวอย่าง C# นี้สร้างสี่เหลี่ยมส้มที่มีเส้นขอบสีน้ำเงินเข้ม ใช้เบลอ 5 จุด แล้วอัปเดตเป็นเบลอ 15 จุดด้วยการเรียก [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) อีกครั้ง บันทึกสถานะเบลอทั้งสอง แล้วเรียก [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) เพื่อบันทึกรูปร่างโดยไม่มีเบลอ
 
 ```csharp
 using System.Drawing;
@@ -294,18 +294,60 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-การเบลอรูปทรงทำให้การเติมและเค้าโครงเส้นขอบเปลี่ยนแปลงพร้อมกัน เอฟเฟ็กต์ขอบนุ่มทำให้ขอบรูปทรงจางหายไป ในขณะที่การเบลอเงาจะทำให้เงาเท่านั้นเบลอ เอฟเฟ็กต์การแปลงภาพทำงานบนเนื้อหาภาพ; ตัวอย่างนี้ใช้การเบลอโดยตรงบนรูปแบบเอฟเฟกต์ของรูปทรงโดยไม่ต้องแปลงรูปทรงเป็นภาพ
+Blur ของรูปร่างส่งผลต่อการเติมสีและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบนุ่มทำให้ขอบของรูปร่างจางหายไป ในขณะที่ Blur ของเงาเป็นการทำให้เงานุ่มขึ้น เอฟเฟกต์การแปลงภาพทำงานกับเนื้อหาภาพ; ตัวอย่างนี้ใช้ Blur โดยตรงบน EffectFormat ของรูปร่างโดยไม่แปลงรูปร่างเป็นภาพ
+
+## **ใช้เอฟเฟกต์ Fill Overlay**
+
+[FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) ของรูปร่างกำหนดการเติมสีพื้นฐานของมัน เรียก [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) เพื่อเพิ่มการเติมสีที่สอง ใช้ [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) ของ [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) เพื่อกำหนดสีของการทับซ้อน คุณสมบัติ [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) รับค่า [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) ที่ควบคุมวิธีการผสานการเติมสีสองแบบ
+
+ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับไว้เพื่อเปรียบเทียบ แล้วเพิ่มการทับซ้อนสีโค랄แบบทึบบนสำเนาแรก จากนั้นเปลี่ยนโหมดการผสานบนสำเนาที่สอง เท่านั้น ในสำเนาสุดท้าย เรียก [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) เพื่อลบการทับซ้อนและแสดงการเติมสีพื้นฐาน
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+ใน PowerPoint `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินมืดลงและ `Screen` ทำให้สว่างขึ้น หลังจากลบการทับซ้อน สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
+
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีน้ำเงินต้นฉบับ, มืดลงด้วย Multiply, สว่างขึ้นด้วย Screen, และสีน้ำเงินอีกครั้งหลังลบการทับซ้อน](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**ฉันสามารถใช้หลายเอฟเฟกต์กับรูปทรงเดียวกันได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์หลายอย่างบนรูปร่างเดียวกันได้หรือไม่?**
 
-ใช่ คุณสามารถรวมเอฟเฟกต์ต่าง ๆ เช่น เงา, การสะท้อนและเรืองแสงไว้บนรูปทรงเดียวเพื่อสร้างลุคที่มีความเคลื่อนไหวมากขึ้น
+ได้ คุณสามารถผสมเอฟเฟกต์ต่าง ๆ เช่น เงา การสะท้อน และเรืองแสง บนรูปร่างเดียวเพื่อสร้างลุคที่ไดนามิกมากขึ้น
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปทรงประเภทใดได้บ้าง?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างใดได้บ้าง?**
 
-คุณสามารถใช้เอฟเฟกต์กับรูปทรงหลากหลายประเภท รวมถึงรูปอัตโนมัติ, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่น ๆ
+คุณสามารถใช้เอฟเฟกต์กับรูปร่างหลายประเภท รวมถึงอัตโนมัติ, แผนภูมิ, ตาราง, รูปภาพ, SmartArt, วัตถุ OLE และอื่น ๆ
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปทรงที่จัดกลุ่มไว้ได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปแบบที่จัดกลุ่มได้หรือไม่?**
 
-ได้ คุณสามารถใช้เอฟเฟกต์กับรูปทรงที่จัดกลุ่มไว้ได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด.
+ได้ คุณสามารถใช้เอฟเฟกต์กับรูปแบบที่จัดกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด

@@ -1,43 +1,43 @@
 ---
-title: Tillämpa formeffekter i presentationer med C++
-linktitle: Formeffekt
+title: Tillämpa formseffekter i presentationer med C++
+linktitle: Formseffekt
 type: docs
 weight: 30
 url: /sv/cpp/shape-effect/
 keywords:
-- formeffekt
+- formseffekt
 - skuggeffekt
 - reflektionseffekt
 - glödeffekt
-- mjuka kanter effekt
+- mjuk kantseffekt
 - effektformat
 - PowerPoint
 - presentation
 - C++
 - Aspose.Slides
-description: "Transformera dina PPT- och PPTX-filer med avancerade formeffekter med Aspose.Slides för C++ — skapa slående, professionella bildspel på sekunder."
+description: "Transformera dina PPT- och PPTX-filer med avancerade formseffekter med hjälp av Aspose.Slides för C++ — skapa slående, professionella bilder på några sekunder."
 ---
 ## **Introduktion**
 
-Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/cpp/shape-formatting/#gradient-fill) eller konturer. Med PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd, etc.
+Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/cpp/shape-formatting/#gradient-fill) eller konturer. Med PowerPoint‑effekter kan du skapa trovärdiga reflektioner på en form, sprida en forms glöd, osv.
 
 ![Formseffekt](shape-effect.png)
 
-PowerPoint tillhandahåller sex effekter som kan tillämpas på former. Du kan tillämpa en eller flera effekter på en form.
+PowerPoint erbjuder sex effekter som kan tillämpas på former. Du kan använda en eller flera effekter på en form.
 
-Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen har PowerPoint alternativ under **Preset**. Preset‑alternativen är i huvudsak en kombination av två eller fler effekter som är kända för att se bra ut tillsammans. På så sätt, genom att välja ett förinställt alternativ, slipper du slösa tid på att testa eller kombinera olika effekter för att hitta en bra kombination.
+Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen har PowerPoint alternativ under **Preset**. Preset‑alternativen är i princip en kombination av två eller flera effekter som är kända för att fungera bra ihop. På så sätt, genom att välja en förinställning, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en bra kombination.
 
 Aspose.Slides tillhandahåller egenskaper och metoder under klassen [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) som låter dig tillämpa samma effekter på former i PowerPoint‑presentationer.
 
 ## **Tillämpa en skuggeffekt**
 
-Aspose.Slides för C++ stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och blur‑radie för att matcha din presentations design.
+Aspose.Slides för C++ stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärpedrag för att matcha presentationens design.
 
 ### **Tillämpa en yttre skugga**
 
-Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig bortom formens kanter, vilket skapar intrycket att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och blur‑radie för att matcha belysning och stil i din mall.
+Använd en yttre skugga för att få ett kort eller panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig utanför formens kanter och skapar intrycket att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och oskärpedrag för att passa belysning och stil i din mall.
 
-Denna C++‑kod visar hur du tillämpar [yttre skuggeffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) på en rektangel:
+Denna C++‑kod visar hur du tillämpar [outer shadow effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) på en rektangel:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -71,9 +71,9 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 ![Skuggeffekt](shadow_effect.png)
 
-#### **Styr skuggans riktning när en form roterar**
+#### **Styr skuggans riktning när en form roteras**
 
-Som standard roterar en yttre skugga med sin form. För att få former med olika rotationer att verka belysta från samma håll, anropa [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) med `false` och använd [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) för att ge deras skuggor samma vinkel.
+Som standard roterar en yttre skugga med sin form. För att låta former med olika rotationer se upplysta från samma håll, anropa [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) med `false` och använd [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) för att ge deras skuggor samma vinkel.
 
 Exemplet skapar två pilar med grå skuggor förskjutna åt höger (0°). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
 
@@ -128,15 +128,15 @@ presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 
 På den andra bilden kastar den vänstra pilen sin skugga nedåt, medan den högra pilen fortfarande kastar sin skugga åt höger. Den konfigurerade riktningen förblir 0° för båda skuggorna.
 
-![PowerPoint‑rendering före och efter en 90°‑rotation. Båda skuggorna startar till höger. Efter rotationen flyttar skuggan sig under den vänstra pilen och förblir till höger om den högra pilen.](arrow-shadow-rotation.png)
+![PowerPoint‑rendering före och efter en 90°‑rotation. Båda skuggorna startar till höger. Efter rotation flyttar skuggan sig under den vänstra pilen och stannar till höger om den högra pilen.](arrow-shadow-rotation.png)
 
 ### **Tillämpa en inre skugga**
 
-När du återger en malls visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga ger skugga åt insidan av dess kanter.
+När du återger en malls visuella stil, använd en inre skugga för att ge ett kort eller panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att verka upphöjd, medan en inre skugga skuggar insidan av dess kanter.
 
-Anropa [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), och konfigurera sedan [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Större blur‑radievärden ger mjukare kanter.
+Anropa [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), sedan konfigurera [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Större värden för oskärpedrag ger mjukare kanter.
 
-Detta C++‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil:
+Denna C++‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -181,9 +181,9 @@ För att ta bort den inre skuggan, anropa [DisableInnerShadowEffect](https://ref
 
 ### **Tillämpa, ändra och ta bort en förinställd skugga**
 
-Anropa [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) och använd [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) för att välja en [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). För att byta stil, ändra förinställningen på samma form. Anropa [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) för att ta bort skuggan medan fyllning och kontur bevaras.
+Anropa [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) och använd [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) för att välja en [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). För att byta stil, ändra förinställningen på samma form. Anropa [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) för att ta bort skuggan men behålla fyllning och kontur.
 
-Detta exempel behåller en kopia av rektangeln i varje steg. Båda skuggorna är förskjutna med 10 punkt. En riktning på 225° placerar den första skuggan ovanför och till vänster om rektangeln, och 45° placerar den andra nedanför och till höger.
+Detta exempel behåller en kopia av rektangeln i varje steg. Båda skuggorna är förskjutna med 10 punkter. En riktning på 225° placerar den första skuggan ovanför och åt vänster om rektangeln, och 45° placerar den andra nedanför och åt höger.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,13 +252,13 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Original | Första förinställning | Andra förinställning | Efter borttagning |
 | :---: | :---: | :---: | :---: |
-| ![Ingen skugga](preset_shadow_original.png) | ![Övre vänstra fallskugga](preset_shadow_top_left.png) | ![Nedre högra fallskugga](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
+| ![Ingen skugga](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
 
-## **Tillämpa en reflektseffekt**
+## **Tillämpa en reflektionseffekt**
 
-För att tillämpa en reflektseffekt i Aspose.Slides för C++ kan du lägga till en spegelliknande reflektion på former, justera parametrar som avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Den är enkel att implementera med enkel kod, vilket möjliggör snabb tillämpning på flera element för en enhetlig design.
+För att tillämpa en reflektionseffekt i Aspose.Slides för C++ kan du lägga till en spegel‑lik reflektion på former, och justera parametrar såsom avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Det är enkelt att implementera med enkel kod, vilket möjliggör snabb tillämpning på flera element för en konsekvent design.
 
-Denna C++‑kod visar hur du tillämpar [reflektseffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) på en form:
+Denna C++‑kod visar hur du tillämpar [reflection effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) på en form:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -289,13 +289,13 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Reflektseffekt](reflection_effect.png)
+![Reflektionseffekt](reflection_effect.png)
 
 ## **Tillämpa en glödeffekt**
 
-För att tillämpa en glödeffekt på en form i Aspose.Slides för C++ kan du lägga till en mjuk, ljus aura runt former, justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och tillför ett attraktivt, iögonfallande visuellt element till din presentation. Den är enkel att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bildspel.
+För att tillämpa en glödeffekt på en form i Aspose.Slides för C++ kan du lägga till en mjuk, lysande aura runt former, och justera egenskaper såsom färg och storlek. Denna effekt hjälper former att sticka ut och tillför ett attraktivt, iögonfallande visuellt element till din presentation. Det är enkelt att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
 
-Denna C++‑kod visar hur du tillämpar [glödeffekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) på en form:
+Denna C++‑kod visar hur du tillämpar [glow effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) på en form:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -330,9 +330,9 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ## **Tillämpa en mjuka kanter‑effekt**
 
-För att tillämpa en mjuka kanter‑effekt i Aspose.Slides för C++ kan du skapa en mjuk, suddig övergång runt en forms kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som behöver en mjukare framtoning. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
+För att tillämpa en mjuka kanter‑effekt i Aspose.Slides för C++ kan du skapa en jämn, suddig övergång runt en forms kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som behöver ett milt, mjukare uttryck. Du kan enkelt justera parametern radie för att uppnå önskad effekt på olika former i din presentation.
 
-Denna C++‑kod visar hur du tillämpar [mjuka kanter](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) på en form:
+Denna C++‑kod visar hur du tillämpar [soft edges](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) på en form:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -359,19 +359,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Effekt med mjuka kanter](soft_edges_effect.png)
+![Mjuka kanter‑effekt](soft_edges_effect.png)
 
-## **Tillämpa en suddig effekt**
+## **Tillämpa en oskärpeeffekt**
 
-Använd formens suddighet för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare suddighet. En radie på noll lämnar utseendet oförändrat.
+Använd formoskärpa för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
 
-[Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/)‑inställningen styr de synliga gränserna för effekten. Med `false` klipps suddigheten till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan suddigheten sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
+Inställningen [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) styr de synliga gränserna för effekten. Med `false` klipps oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
 
-Jämförelsen nedan använder samma fyllning, kontur och formdimensioner i hela testet. Översta raden använder `grow = false`; den nedersta raden använder `grow = true`.
+Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genomgående. Översta raden använder `grow = false`; nedersta raden använder `grow = true`.
 
-![Ursprunglig rektangel jämfört med blur‑radier på 5 och 15 punkter, med grow inaktiverad och aktiverad](shape_blur_comparison.png)
+![Original rektangel jämfört med oskärperadie på 5 och 15 punkter, med grow inaktiverat och aktiverat](shape_blur_comparison.png)
 
-Detta C++‑exempel skapar en orange rektangel med en mörkblå kontur, tillämpar en 5‑punktssuddighet och uppdaterar sedan till en 15‑punktssuddighet genom att anropa [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) igen. Det sparar båda suddiga tillstånden, anropar sedan [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) och sparar formen utan suddighet.
+Denna C++‑exempel skapar en orange rektangel med en mörkblå kontur, tillämpar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) igen. Den sparar båda oskärpta tillstånden, anropar sedan [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) och sparar formen utan oskärpa.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,7 +411,64 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Formens suddighet påverkar fyllning och kontur tillsammans. En mjuka kanter‑effekt bleker formens kanter, medan skuggsuddighet mjukar bara upp skuggan. Bildtransformations‑effekter verkar på bildinnehållet; detta exempel tillämpar suddighet direkt på formens effektformat utan att konvertera formen till en bild.
+Formoskärpa påverkar fyllning och kontur tillsammans. En mjuka kanter‑effekt tonar formens kanter, medan skugganoskärpa bara mjukar upp skuggan. Bildtransformeringseffekter verkar på bildinnehållet; detta exempel applicerar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
+
+## **Tillämpa ett fyllnings‑överlägg**
+
+En forms [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/)‑metod returnerar dess grundläggande fyllningsformat. Anropa [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) för att lägga till en andra fyllning. Använd [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) på överlägget som returneras av [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) för att sätta överläggets färg. Skicka ett [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/)‑värde till [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) för att kontrollera hur de två fyllningarna kombineras.
+
+Exemplet behåller den ursprungliga blå rektangeln för jämförelse. Det applicerar ett solidt korall‑överlägg på en kopia, ändrar sedan endast blandningsläget på nästa kopia. På den sista kopian tar [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) bort överlägget för att avslöja grundfyllningen.
+
+```cpp
+#include <DOM/Effects/IFillOverlay.h>
+#include <DOM/FillBlendMode.h>
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto original = shapes->AddAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+original->get_FillFormat()->set_FillType(FillType::Solid);
+original->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(80, 140, 200));
+original->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+auto multiply = shapes->AddClone(original);
+multiply->set_X(170);
+multiply->get_EffectFormat()->EnableFillOverlayEffect();
+auto overlay = multiply->get_EffectFormat()->get_FillOverlayEffect();
+overlay->get_FillFormat()->set_FillType(FillType::Solid);
+overlay->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(200, 100, 80));
+overlay->set_Blend(FillBlendMode::Multiply);
+
+auto screen = shapes->AddClone(multiply);
+screen->set_X(330);
+screen->get_EffectFormat()->get_FillOverlayEffect()->set_Blend(FillBlendMode::Screen);
+
+auto removed = shapes->AddClone(multiply);
+removed->set_X(490);
+removed->get_EffectFormat()->DisableFillOverlayEffect();
+
+presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
+```
+
+I PowerPoint mörkar `Multiply` den blå rektangeln och `Screen` ljusar upp den. Efter att överlägget har tagits bort matchar den sista rektangeln den ursprungliga.
+
+![Fyra rektanglar i PowerPoint, från vänster till höger: original blå, mörkad med Multiply, ljusad med Screen, och blå igen efter att överlägget tagits bort](fill_overlay_comparison.png)
 
 ## **Vanliga frågor**
 
@@ -419,10 +476,10 @@ Formens suddighet påverkar fyllning och kontur tillsammans. En mjuka kanter‑e
 
 Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enda form för att skapa ett mer dynamiskt utseende.
 
-**Vilka former kan jag tillämpa effekter på?**
+**Vilka former kan jag applicera effekter på?**
 
-Du kan tillämpa effekter på olika former, inklusive autoshapes, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
+Du kan applicera effekter på olika former, inklusive autoshapes, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
 
-**Kan jag tillämpa effekter på grupperade former?**
+**Kan jag applicera effekter på grupperade former?**
 
-Ja, du kan tillämpa effekter på grupperade former. Effekten kommer att appliceras på hela gruppen.
+Ja, du kan applicera effekter på grupperade former. Effekten kommer att gälla för hela gruppen.

@@ -1,44 +1,44 @@
 ---
-title: اعمال افکت‌های شکل در ارائه‌ها با پایتون
-linktitle: افکت شکل
+title: اعمال اثرهای شکل در ارائه‌ها با پایتون
+linktitle: اثر شکل
 type: docs
 weight: 30
 url: /fa/python-net/shape-effect
 keywords:
-- افکت شکل
-- افکت سایه
-- افکت انعکاس
-- افکت تابش
-- افکت لبه‌های نرم
-- قالب افکت
+- اثر شکل
+- اثر سایه
+- اثر بازتاب
+- اثر درخشندگی
+- اثر لبه‌های نرم
+- قالب اثر
 - PowerPoint
 - OpenDocument
 - ارائه
 - Python
 - Aspose.Slides
-description: "فایل‌های PPT، PPTX و ODP خود را با استفاده از افکت‌های پیشرفته شکل در Aspose.Slides برای پایتون تبدیل کنید—در چند ثانیه اسلایدهای چشم‌نواز و حرفه‌ای ایجاد کنید."
+description: "فایل‌های PPT، PPTX و ODP خود را با استفاده از اثرهای پیشرفته شکل در Aspose.Slides برای پایتون تبدیل کنید—در عرض چند ثانیه اسلایدهای چشم‌نواز و حرفه‌ای ایجاد کنید."
 ---
-## **معرفی**
+## **مقدمه**
 
-در حالی که افکت‌ها در PowerPoint می‌توانند برای برجسته‌کردن یک شکل استفاده شوند، آنها با [پرکردن‌ها](/slides/fa/python-net/shape-formatting/#gradient-fill) یا خطوط بیرونی متفاوت هستند. با استفاده از افکت‌های PowerPoint می‌توانید انعکاس‌های قانع‌کننده‌ای روی یک شکل ایجاد کنید، تابش یک شکل را پخش کنید و غیره.
+در حالی که اثرات در پاورپوینت می‌توانند برای برجسته کردن یک شکل استفاده شوند، آن‌ها با [پرکننده‌ها](/slides/fa/python-net/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از اثرات پاورپوینت می‌توانید بازتاب‌های قانع‌کننده روی یک شکل ایجاد کنید، درخشندگی شکل را پخش کنید و غیره.
 
-![افکت شکل](shape-effect.png)
+![اثر شکل](shape-effect.png)
 
-PowerPoint شش افکت ارائه می‌دهد که می‌توانند بر روی شکل‌ها اعمال شوند. می‌توانید یک یا چند افکت را به یک شکل اعمال کنید.
+پاورپوینت شش اثر را ارائه می‌دهد که می‌توان به اشکال اعمال کرد. می‌توانید یک یا چند اثر را به یک شکل اعمال کنید.
 
-برخی ترکیب‌های افکت بهتر از سایرین به نظر می‌رسند. به همین دلیل، PowerPoint گزینه‌هایی تحت **Preset** دارد. گزینه‌های Preset در واقع ترکیب شناخته‌شده و زیبایی از دو یا چند افکت هستند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب ندارید.
+برخی ترکیب‌های اثر بهتر از دیگران به نظر می‌رسند. به همین دلیل، پاورپوینت گزینه‌هایی تحت **Preset** دارد. گزینه‌های Preset در واقع ترکیبی شناخته‌شده و زیبا از دو یا چند اثر هستند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب اثرهای مختلف برای یافتن ترکیب مناسب نیست.
 
-Aspose.Slides ویژگی‌ها و روش‌هایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان افکت‌ها را بر روی شکل‌ها در ارائه‌های PowerPoint اعمال کنید.
+Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان اثرها را به اشکال در ارائه‌های پاورپوینت اعمال کنید.
 
-## **اعمال افکت سایه**
+## **اعمال اثر سایه**
 
-Aspose.Slides for Python via .NET از سایه‌های خارجی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو آن‌ها را برای مطابقت با طرح ارائه‌تان سفارشی کنید.
+Aspose.Slides برای Python از طریق .NET از سایه‌های خارجی و داخلی برای اشکال پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع تار شدن آنها را برای مطابقت با طراحی ارائه خود سفارشی کنید.
 
 ### **اعمال سایه خارجی**
 
-از یک سایه خارجی استفاده کنید تا یک کارت یا پنل نسبت به پس‌زمینه اسلاید برجسته شود. سایه فراتر از لبه‌های شکل گسترش می‌یابد و احساس می‌کند شکل بالای اسلاید بالا آمده است. رنگ، جهت، فاصله و شعاع محو آن را تنظیم کنید تا با نورپردازی و استایل قالب شما سازگار باشد.
+از سایه خارجی برای برجسته کردن یک کارت یا پنل در مقابل پس‌زمینه اسلاید استفاده کنید. سایه خارج از لبه‌های شکل امتداد می‌یابد و این احساس را ایجاد می‌کند که شکل از اسلاید بالا آمده است. رنگ، جهت، فاصله و شعاع تار شدن آن را برای تطبیق با نورپردازی و استایل الگوی خود تنظیم کنید.
 
-این کد Python نشان می‌دهد چگونه [افکت سایه خارجی](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) را بر روی یک مستطیل اعمال کنید:
+این کد پایتون نشان می‌دهد چگونه [اثر سایه خارجی](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) را به یک مستطیل اعمال کنید:
 
 ```python
 import aspose.slides as slides
@@ -55,13 +55,13 @@ with slides.Presentation() as presentation:
     presentation.save("shadow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![افکت سایه](shadow_effect.png)
+![اثر سایه](shadow_effect.png)
 
 #### **کنترل جهت سایه هنگام چرخش شکل**
 
-به‌طور پیش‌فرض، [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) برابر `True` است، بنابراین سایه همراه با شکل می‌چرخد. برای اینکه شکل‌ها با چرخش‌های مختلف از همان جهت نوردهی شوند، این ویژگی را به `False` تنظیم کنید و به سایه‌هایشان همان [جهت](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) را بدهید.
+به طور پیش‌فرض، [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) برابر `True` است، بنابراین سایه همراه با شکل می‌چرخد. برای اینکه اشکالی با چرخش‌های مختلف به نظر برسند که از جهت یکسان نور دریافت می‌کنند، این ویژگی را به `False` تنظیم کنید و به سایه‌های آنها همان [جهت](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) را بدهید.
 
-مثال دو پیکانی با سایه‌های خاکستری که ۴۲ پوینت به سمت راست جابه‌جا شده‌اند (`direction = 0`) ایجاد می‌کند. سپس اسلاید را تکثیر کرده و هر دو پیکان را ۹۰° ساعتگرد می‌چرخاند.
+این مثال دو پیکان با سایه‌های خاکستری که 42 پوینت به سمت راست جابجا شده‌اند (`direction = 0`) ایجاد می‌کند. سپس اسلاید را تکثیر می‌کند و هر دو پیکان را 90 درجه به جهت ساعت‌گرد می‌چرخاند.
 
 ```python
 import aspose.slides as slides
@@ -93,17 +93,17 @@ with slides.Presentation() as presentation:
     presentation.save("arrow_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-در اسلاید دوم، پیکان چپ سایه خود را به سمت پایین می‌اندازد، در حالی که پیکان راست همچنان سایه‌اش به سمت راست می‌باشد. جهت تنظیم‌شده برای هر دو سایه ۰° باقی می‌ماند.
+در اسلاید دوم، پیکان سمت چپ سایه‌اش را به سمت پایین می‌اندازد، در حالی که پیکان سمت راست هنوز سایه‌اش را به سمت راست می‌اندازد. جهت تنظیم‌شده برای هر دو سایه 0° باقی می‌ماند.
 
-![پردازش PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا سمت راست هستند. پس از چرخش، سایه زیر فلش چپ می‌آید و در سمت راست فلش راست می‌ماند.](arrow-shadow-rotation.png)
+![رندر PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا در سمت راست قرار دارند. پس از چرخش، سایه زیر پیکان چپ می‌آید و در سمت راست پیکان راست می‌ماند.](arrow-shadow-rotation.png)
 
 ### **اعمال سایه داخلی**
 
-هنگام بازآفرینی استایل بصری یک قالب، از یک سایه داخلی استفاده کنید تا یک کارت یا پنل ظاهر فرو رفته‌ای داشته باشد. سایه خارجی بیرون از شکل گسترش می‌یابد و شکل را بالا می‌آورد، در حالی که سایه داخلی لبه‌های داخلی را سایه‌دار می‌کند.
+هنگام بازتولید سبک بصری یک قالب، از سایه داخلی برای ایجاد ظاهر فرو رفته یک کارت یا پنل استفاده کنید. سایه خارجی خارج از شکل گسترش می‌یابد و آن را مرتفع نشان می‌دهد، در حالی که سایه داخلی داخل لبه‌های شکل را سایه‌دار می‌کند.
 
-از [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) فراخوانی کنید، سپس [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/) را پیکربندی کنید. مقادیر بزرگتر شعاع محو، لبه‌های نرم‌تری ایجاد می‌کند.
+متد [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) را فراخوانی کنید، سپس [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/) را پیکربندی کنید. مقادیر بزرگتر شعاع تاری لبه‌های نرم‌تری تولید می‌کند.
 
-این مثال Python یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و به‌صورت فایل PPTX ذخیره می‌شود:
+این مثال پایتون یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و آن را به عنوان فایل PPTX ذخیره می‌نماید:
 
 ```python
 import aspose.slides as slides
@@ -128,13 +128,13 @@ with slides.Presentation() as presentation:
 
 ![مستطیل آبی روشن با سایه داخلی](inner_shadow_effect.png)
 
-برای حذف سایه داخلی، به‌صورت [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) بر روی فرمت افکت شکل فراخوانی کنید.
+برای حذف سایه داخلی، متد [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) را بر روی فرمت اثر شکل فراخوانی کنید.
 
 ### **اعمال، تغییر و حذف سایه پیش‌تنظیم**
 
-از [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) فراخوانی کنید و ویژگی [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) سایه را به یک مقدار از نوع [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/) تنظیم کنید. برای تعویض سبک‌ها، پیش‌تنظیم را بر روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکردن و خط بیرونی حفظ می‌شوند، از [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) استفاده کنید.
+متد [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) را فراخوانی کنید و ویژگی [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) سایه را به یک مقدار از نوع [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/) تنظیم کنید. برای تغییر سبک، پیش‌تنظیم را روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و خطوط مرزی حفظ می‌شوند، متد [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) را فراخوانی کنید.
 
-این مثال چهار مرحله را به صورت کنار هم در یک اسلاید نشان می‌دهد. قبل از هر تغییر مستطیل را کپی می‌کند تا بتوانید نتایج را مقایسه کنید. هر دو سایه ۱۰ پوینت جابه‌جا شده‌اند. جهت ۲۲۵° اولین سایه را بالای سمت چپ مستطیل می‌گذارد و ۴۵° دومین سایه را پایین سمت راست می‌چسباند.
+این مثال چهار مرحله را به صورت کنار هم در یک اسلاید نشان می‌دهد. قبل از هر تغییر، مستطیل را کلون می‌کند تا بتوانید نتایج را مقایسه کنید. هر دو سایه 10 پوینت جابجا شده‌اند. جهت 225° اولین سایه را بالای مستطیل و به سمت چپ قرار می‌دهد، و 45° دومین سایه را زیر و به سمت راست مستطیل می‌گذارد.
 
 ```python
 import aspose.slides as slides
@@ -174,15 +174,15 @@ with slides.Presentation() as presentation:
     presentation.save("preset_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | بعد از حذف |
+| اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
 | :---: | :---: | :---: | :---: |
 | ![بدون سایه](preset_shadow_original.png) | ![سایه افت بالا-چپ](preset_shadow_top_left.png) | ![سایه افت پایین-راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
 
-## **اعمال افکت انعکاس**
+## **اعمال اثر بازتاب**
 
-برای اعمال افکت انعکاس در Aspose.Slides for Python via .NET، می‌توانید انعکاس مشابه آینه‌ای را به شکل‌ها اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت ظاهر ارائه‌های شما را با دادن ظاهری صیقلی و شیک به شکل‌ها ارتقا می‌دهد. پیاده‌سازی آن با کد ساده آسان است و امکان اعمال سریع در چندین عنصر برای یک طراحی یکنواخت را فراهم می‌کند.
+برای اعمال اثر بازتاب در Aspose.Slides برای Python از طریق .NET، می‌توانید بازتابی مشابه آینه به اشکال اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این اثر زیبایی ارائه‌های شما را با ارائه ظاهری صیقلی و پیشرفته به اشکال ارتقا می‌بخشد. با کد ساده قابل پیاده‌سازی است و امکان اعمال سریع بر روی چندین عنصر برای یک طراحی یکدست را فراهم می‌کند.
 
-این کد Python نشان می‌دهد چگونه [افکت انعکاس](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) را بر روی یک شکل اعمال کنید:
+این کد پایتون نشان می‌دهد چگونه [اثر بازتاب](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) را به یک شکل اعمال کنید:
 
 ```python
 import aspose.slides as slides
@@ -200,13 +200,13 @@ with slides.Presentation() as presentation:
     presentation.save("reflection_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![افکت انعکاس](reflection_effect.png)
+![اثر بازتاب](reflection_effect.png)
 
-## **اعمال افکت تابش**
+## **اعمال اثر درخشندگی**
 
-برای اعمال افکت تابش به یک شکل در Aspose.Slides for Python via .NET، می‌توانید هاله‌ای نرم و درخشان دور شکل‌ها اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم کنید. این افکت به برجسته‌کردن شکل‌ها کمک کرده و عنصر بصری جذابی به ارائه شما می‌آورد. پیاده‌سازی آن با حداقل کد آسان است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+برای اعمال اثر درخشندگی به یک شکل در Aspose.Slides برای Python از طریق .NET، می‌توانید هاله‌ای نرم و روشن دور اشکال اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم کنید. این اثر به برجسته شدن اشکال کمک می‌کند و عنصر بصری جذاب و چشم‌نوازی به ارائه شما می‌افزاید. با کد کم و ساده قابل پیاده‌سازی است و ظاهر کلی اسلایدهای شما را ارتقا می‌دهد.
 
-این کد Python نشان می‌دهد چگونه [افکت تابش](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) را بر روی یک شکل اعمال کنید:
+این کد پایتون نشان می‌دهد چگونه [اثر درخشندگی](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) را به یک شکل اعمال کنید:
 
 ```python
 import aspose.slides as slides
@@ -222,13 +222,13 @@ with slides.Presentation() as presentation:
     presentation.save("glow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![افکت تابش](glow_effect.png)
+![اثر درخشندگی](glow_effect.png)
 
-## **اعمال افکت لبه‌های نرم**
+## **اعمال اثر لبه‌های نرم**
 
-برای اعمال افکت لبه‌های نرم در Aspose.Slides for Python via .NET، می‌توانید انتقالی صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهری ظریف و صیقل‌دارتر می‌بخشد، مناسب برای طرح‌هایی که به ظاهری ملایم و نرم نیاز دارند. می‌توانید به راحتی پارامترهایی مانند شعاع را تنظیم کنید تا افکت مطلوب را بر روی انواع مختلف شکل‌ها در ارائه خود به‌دست آورید.
+برای اعمال اثر لبه‌های نرم در Aspose.Slides برای Python از طریق .NET، می‌توانید انتقالی صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این اثر ظاهری ظریف‌تر و براق‌تر اضافه می‌کند که برای طرح‌هایی که به ظاهر ملایم و نرم نیاز دارند، مناسب است. می‌توانید به راحتی پارامترهایی مانند شعاع را تنظیم کنید تا اثر مطلوب را بر روی اشکال مختلف در ارائه خود به دست آورید.
 
-این کد Python نشان می‌دهد چگونه [لبه‌های نرم](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) را بر روی یک شکل اعمال کنید:
+این کد پایتون نشان می‌دهد چگونه [لبه‌های نرم](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) را به یک شکل اعمال کنید:
 
 ```python
 import aspose.slides as slides
@@ -243,19 +243,19 @@ with slides.Presentation() as presentation:
     presentation.save("soft_edges_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![افکت لبه‌های نرم](soft_edges_effect.png)
+![اثر لبه‌های نرم](soft_edges_effect.png)
 
-## **اعمال افکت محو**
+## **اعمال اثر تار شدگی**
 
-از محو شکل استفاده کنید تا پرکردن و خط بیرونی یک شکل را نرم کنید در حالی که شکل قابل ویرایش می‌ماند. با فراخوانی [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) بر روی فرمت افکت شکل، شعاع را که بر حسب پوینت (۱/۷۲ اینچ) اندازه‌گیری می‌شود، تنظیم کنید؛ مقدار غیرمنفی استفاده کنید، مقادیر بزرگتر محو قوی‌تری ایجاد می‌کنند. شعاع صفر ظاهر را تغییری نمی‌دهد.
+از تاری شکل برای نرم‌کردن پرکننده و خط مرزی یک شکل استفاده کنید در حالی که شکل قابل ویرایش باقی بماند. متد [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) را بر روی فرمت اثر شکل فراخوانی کنید. شعاع بر حسب پوینت (1/72 اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید، مقادیر بزرگتر تار شدن قوی‌تری ایجاد می‌کند. شعاع صفر ظاهر را بدون تغییر می‌گذارد.
 
-تنظیم [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) محدوده قابل مشاهده افکت را کنترل می‌کند. با `False`، محو به محدوده‌های اصلی نقاشی، شامل خط بیرونی، محدود می‌شود. با `True`، محو می‌تواند فراتر از آن محدوده‌ها گسترش یابد. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
+تنظیم [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) محدوده قابل مشاهده اثر را کنترل می‌کند. با `False`، تاری به حدود اولیه رسم شده، شامل خط مرزی، محدود می‌شود. با `True`، تاری می‌تواند فراتر از آن حدود گسترش یابد. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهد.
 
-مقایسه زیر از همان پرکردن، خط بیرونی و ابعاد شکل در تمام طول استفاده می‌کند. ردیف بالایی `grow = False` دارد؛ ردیف پایین `grow = True`.
+مقایسه زیر از همان پرکننده، خط مرزی و ابعاد شکل در تمام نمونه‌ها استفاده می‌کند. ردیف بالایی `grow = False` را استفاده می‌کند؛ ردیف پایین `grow = True` را به کار می‌برد.
 
-![مستطیل اصلی مقایسه‌شده با شعاع‌های محو 5 و 15 پوینت، با رشد غیرفعال و فعال](shape_blur_comparison.png)
+![مستطیل اصلی مقایسه‌شده با شعاع‌های تاری 5 و 15 پوینت، با grow غیرفعال و فعال](shape_blur_comparison.png)
 
-این مثال Python یک مستطیل نارنجی با خط بیرونی آبی تیره ایجاد می‌کند، محو 5 پوینتی اعمال می‌کند و سپس با فراخوانی دوباره [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) آن را به محو 15 پوینت به‌روز می‌کند. هر دو حالت محو را ذخیره می‌کند، سپس با فراخوانی [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) شکل را بدون محو ذخیره می‌کند.
+این مثال پایتون یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، تاری 5 پوینت اعمال می‌کند، سپس با فراخوانی مجدد [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) به تاری 15 پوینت به‌روزرسانی می‌کند. هر دو حالت تاری را ذخیره می‌کند، سپس [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) را فراخوانی کرده و شکل را بدون تاری ذخیره می‌نماید.
 
 ```python
 import aspose.slides as slides
@@ -280,18 +280,58 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-محو شکل همزمان بر پرکردن و خط بیرونی تاثیر می‌گذارد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محو سایه تنها سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوای تصویر اعمال می‌شوند؛ این مثال محو را مستقیماً بر فرمت افکت شکل اعمال می‌کند بدون تبدیل شکل به تصویر.
+تاری شکل بر روی پرکننده و خط مرزی به‌طور همزمان تأثیر می‌گذارد. اثر لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که تاری سایه فقط سایه را نرم می‌کند. اثرهای تبدیل تصویر بر محتوای تصویر عمل می‌کنند؛ این مثال تاری را مستقیماً روی فرمت اثر شکل بدون تبدیل شکل به یک تصویر اعمال می‌کند.
 
-## **سؤالات متداول**
+## **اعمال پوشش پرکننده**
 
-**آیا می‌توانم چند افکت را بر روی یک شکل اعمال کنم؟**
+متد [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) یک شکل پرکننده پایه آن را تعریف می‌کند. برای افزودن یک پرکننده دوم متد [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) را فراخوانی کنید. از [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) مربوط به [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) برای تنظیم رنگ پوشش استفاده کنید. ویژگی [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) آن یک مقدار از نوع [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) می‌گیرد که نحوه ترکیب دو پرکننده را کنترل می‌کند.
 
-بله، می‌توانید افکت‌های مختلفی مانند سایه، انعکاس و تابش را بر روی یک شکل ترکیب کنید تا ظاهر پویاتری ایجاد کنید.
+مثال برای مقایسه مستطیل آبی اصلی را حفظ می‌کند. یک پوشش جامد کورال را به یک کپی اعمال می‌کند، سپس فقط حالت ترکیب را در کپی بعدی تغییر می‌دهد. در آخرین کپی، [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) پوشش را حذف کرده و پرکننده پایه را نشان می‌دهد.
 
-**به چه شکل‌هایی می‌توانم افکت اعمال کنم؟**
+```python
+import aspose.slides as slides
 
-می‌توانید افکت‌ها را بر روی انواع شکل‌ها شامل اشکال خودکار، نمودارها، جدول‌ها، تصاویر، اشیاء SmartArt، اشیاء OLE و موارد دیگر اعمال کنید.
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
 
-**آیا می‌توانم افکت‌ها را بر روی شکل‌های گروه‌بندی‌شده اعمال کنم؟**
+    original = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 10, 15, 140, 90)
+    original.fill_format.fill_type = slides.FillType.SOLID
+    original.fill_format.solid_fill_color.color = slides.Color.from_argb(80, 140, 200)
+    original.line_format.fill_format.fill_type = slides.FillType.NO_FILL
 
-بله، می‌توانید افکت‌ها را بر روی شکل‌های گروه‌بندی‌شده اعمال کنید. افکت بر تمام گروه اعمال خواهد شد.
+    multiply = shapes.add_clone(original)
+    multiply.x = 170
+    multiply.effect_format.enable_fill_overlay_effect()
+    overlay = multiply.effect_format.fill_overlay_effect
+    overlay.fill_format.fill_type = slides.FillType.SOLID
+    overlay.fill_format.solid_fill_color.color = slides.Color.from_argb(200, 100, 80)
+    overlay.blend = slides.FillBlendMode.MULTIPLY
+
+    screen = shapes.add_clone(multiply)
+    screen.x = 330
+    screen.effect_format.fill_overlay_effect.blend = slides.FillBlendMode.SCREEN
+
+    removed = shapes.add_clone(multiply)
+    removed.x = 490
+    removed.effect_format.disable_fill_overlay_effect()
+
+    presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
+```
+
+در پاورپوینت، `MULTIPLY` مستطیل آبی را تیره می‌کند و `SCREEN` آن را روشن می‌سازد. پس از حذف پوشش، مستطیل آخر با اصلی مطابقت دارد.
+
+![چهار مستطیل در PowerPoint، از چپ به راست: آبی اصلی، تیره شده با Multiply، روشن شده با Screen، و مجدداً آبی پس از حذف پوشش](fill_overlay_comparison.png)
+
+## **FAQ**
+
+**آیا می‌توانم چندین اثر را به یک شکل اعمال کنم؟**
+
+بله، می‌توانید اثرهای مختلفی مانند سایه، بازتاب و درخشندگی را روی یک شکل ترکیب کنید تا ظاهر دینامیک‌تری ایجاد کنید.
+
+**به چه اشکالی می‌توانم اثرها را اعمال کنم؟**
+
+می‌توانید اثرها را به انواع اشکال اعمال کنید، از جمله اتوشکِل‌ها، نمودارها، جداول، تصاویر، اشیای SmartArt، اشیای OLE و موارد دیگر.
+
+**آیا می‌توانم اثرها را به شکل‌های گروهی اعمال کنم؟**
+
+بله، می‌توانید اثرها را به شکل‌های گروهی اعمال کنید. اثر بر روی کل گروه اعمال خواهد شد.

@@ -1,5 +1,5 @@
 ---
-title: JavaScript Kullanarak Sunumlarda Şekil Efektlerini Uygulama
+title: JavaScript Kullanarak Sunumlarda Şekil Efektleri Uygulama
 linktitle: Şekil Efekti
 type: docs
 weight: 30
@@ -9,7 +9,7 @@ keywords:
 - gölge efekti
 - yansıma efekti
 - parlama efekti
-- yumuşak kenar efekti
+- yumuşak kenarlar efekti
 - efekt formatı
 - PowerPoint
 - sunum
@@ -20,25 +20,25 @@ description: "JavaScript ve Aspose.Slides for Node.js kullanarak gelişmiş şek
 ---
 ## **Giriş**
 
-PowerPoint'teki efektler bir şekli öne çıkarmak için kullanılabilirken, doldurmalar [doldurmalar](/slides/tr/nodejs-java/shape-formatting/#gradient-fill) veya konturlardan farklıdır. PowerPoint efektlerini kullanarak bir şekil üzerinde inandırıcı yansımalar, şeklin parlaklığını yayma vb. oluşturabilirsiniz.
+PowerPoint'teki efektler, bir şekli öne çıkarmak için kullanılabilirken, [dolgular](/slides/tr/nodejs-java/shape-formatting/#gradient-fill) veya kenarlıklardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin ikna edici yansımalarını oluşturabilir, şeklin parıltısını yayabilirsiniz vb.
 
 ![Şekil efekti](shape-effect.png)
 
 PowerPoint, şekillere uygulanabilen altı efekt sağlar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
 
-Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle, PowerPoint **Preset** altında seçenekler sunar. Preset seçenekleri, iyi göründüğü bilinen iki veya daha fazla efektin kombinasyonlarıdır. Böylece bir preset seçerek farklı efektleri denemek veya birleştirmek için zaman harcamazsınız.
+Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle PowerPoint, **Hazır** altında seçenekler sunar. Hazır seçenekler, iyi görünmesi bilinen iki ya da daha fazla efektin birleşimleridir. Böylece bir hazır seçerek farklı efektleri test etmek ya da birleştirmek için zaman harcamazsınız.
 
 Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanızı sağlayan [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) sınıfı altında özellikler ve yöntemler sunar.
 
 ## **Gölge Efekti Uygulama**
 
-Aspose.Slides for Node.js via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunumunuzun tasarımına uyacak şekilde özelleştirebilirsiniz.
+Aspose.Slides for Node.js via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunum tasarımınıza uygun şekilde özelleştirebilirsiniz.
 
 ### **Dış Gölge Uygula**
 
-Bir kartı veya paneli slayt arka planına karşı öne çıkarmak için dış gölge kullanın. Gölge, şeklin kenarlarının ötesine uzanır ve şeklin slayt üzerinde yükselmiş izlenimini verir. Renk, yön, mesafe ve bulanıklık yarıçapını şablonunuzun ışıklandırması ve stiline uyacak şekilde ayarlayın.
+Dış gölgeyi, bir kartın ya da panelin slayt arka planına karşı öne çıkmasını sağlamak için kullanın. Gölge, şeklin kenarlarının ötesine uzanarak şeklin slayt üzerindeki yükselmiş izlenimini verir. Renk, yön, mesafe ve bulanıklık yarıçapını şablonunuzun aydınlatması ve stiline uygun şekilde ayarlayın.
 
-Bu JavaScript kodu, bir dikdörtgene [dış gölge efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) uygulamayı gösterir:
+Bu JavaScript kodu, bir dikdörtgene [dış gölge efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) nasıl uygulanacağını gösterir:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![Gölge efekti](shadow_effect.png)
+![Gölge etkisi](shadow_effect.png)
 
-#### **Bir Şekil Döndürüldüğünde Gölge Yönünü Kontrol Et**
+#### **Bir Şekil Döndürülürken Gölge Yönünü Kontrol Et**
 
-Varsayılan olarak, dış gölge şekille birlikte döner. Farklı dönüş açılarına sahip şekillerin aynı yönden aydınlatılmış gibi görünmesi için [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) fonksiyonunu `false` değeriyle çağırın ve gölgelerine aynı yönü vermek için [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) kullanın.
+Varsayılan olarak dış gölge şekil ile birlikte döner. Farklı döndürmelere sahip şekillerin aynı yönden aydınlatılmış gibi görünmesini sağlamak için `false` ile [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) çağırın ve gölgelerine aynı yönü vermek için [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) kullanın.
 
-Örnek, gri gölgeli iki mavi ok oluşturur ve gölgeler 42 puan sağa (0°) kaydırılır. Ardından slaytı çoğaltır ve iki oku saat yönünde 90° döndürür.
+Örnek, iki mavi ok oluşturur; gri gölgeleri 42 puan sağa (0°) kaydırılmıştır. Ardından slaytı çoğaltır ve iki oku 90° saat yönünde döndürür.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-İkinci slaytta, sol ok gölgesini aşağıya atar, sağ ok ise gölgesini hâlâ sağa atar. Ayarlanan yön her iki gölge için de 0° olarak kalır.
+İkinci slaytta, sol ok gölgesini aşağıya, sağ ok gölgesini ise hâlâ sağa yönlendirir. Yapılandırılmış yön her iki gölge için de 0° olarak kalır.
 
-![90° dönüşten önce ve sonraki PowerPoint render'ı. Her iki gölge de sağda başlar. Dönüşten sonra, gölge sol okun altında hareket eder ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
+![90° dönüşten önce ve sonra PowerPoint renderı. Her iki gölge de sağda başlıyor. Dönüşten sonra, gölge sol oka aşağı kayıyor ve sağ okun sağında kalıyor.](arrow-shadow-rotation.png)
 
 ### **İç Gölge Uygula**
 
-Bir şablonun görsel stilini yeniden oluştururken, kart veya panele girintili bir görünüm vermek için iç gölge kullanın. Dış gölge şeklin dışına uzanarak yükselmiş görünürken, iç gölge kenarların içini gölgeler.
+Bir şablonun görsel stilini yeniden üretirken, bir kartın ya da panelin içe doğru bir görünüm kazanması için iç gölgeyi kullanın. Dış gölge şeklin dışına uzanarak yükselmiş görünürken, iç gölge kenarlarının iç kısmını gölgeler.
 
-İlk olarak [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect) çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanıklık yarıçapı değerleri daha yumuşak kenarlar üretir.
+[enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect) metodunu çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanıklık yarıçapı değerleri daha yumuşak kenarlar üretir.
 
-Bu JavaScript örneği, koyu gri bir iç gölgeye sahip açık mavi bir kart oluşturur ve PPTX dosyası olarak kaydeder. Gölge yönü 225 derecedir, mesafesi 7 puan, bulanıklık yarıçapı 6 puandır:
+Bu JavaScript örneği, açık mavi bir kart oluşturur, koyu gri bir iç gölge ekler ve PPTX dosyası olarak kaydeder. Gölge yönü 225 derece, mesafe 7 puan ve bulanıklık yarıçapı 6 puandır:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -150,13 +150,13 @@ try {
 
 ![İç gölgelikli açık mavi dikdörtgen](inner_shadow_effect.png)
 
-İç gölgeyi kaldırmak için şeklin efekt formatında [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) çağırın.
+İç gölgeyi kaldırmak için şeklin effect formatı üzerinde [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) metodunu çağırın.
 
-### **Preset Gölge Uygula, Değiştir ve Kaldır**
+### **Hazır Gölgeyi Uygulama, Değiştirme ve Kaldırma**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) çağırın ve [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) kullanarak bir [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/) seçin. Stilleri değiştirmek için aynı şekilde preset'i değiştirin. Doldurmayı ve konturu korurken gölgeyi kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) çağırın.
+[enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) metodunu çağırın ve [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) ile bir [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/) seçin. Stilleri değiştirmek için aynı şekil üzerindeki hazır ayarı değiştirin. Gölgeyi doldurma ve kenarlığı koruyarak kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) metodunu çağırın.
 
-Bu örnek, bir slaytta yan yana dört aşamayı gösterir. Her iki gölge de 10 puan kaydırılmıştır. 225° yön, ilk gölgeyi dikdörtgenin üst soluna, 45° yön ise ikinci gölgeyi alt sağa yerleştirir.
+Bu örnek, bir slaytta yan yana dört aşamayı gösterir. Her iki gölge de 10 puan kaydırılmıştır. 225° yön ilk gölgeyi dikdörtgenin üst soluna, 45° yön ise ikinci gölgeyi alt sağa yerleştirir.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -203,15 +203,15 @@ try {
 }
 ```
 
-| Orijinal | İlk preset | İkinci preset | Kaldırma sonrası |
+| Orijinal | İlk hazır | İkinci hazır | Kaldırma sonrasında |
 | :---: | :---: | :---: | :---: |
-| ![Gölge yok](preset_shadow_original.png) | ![ÜstSol Düşen Gölge](preset_shadow_top_left.png) | ![AltSağ Düşen Gölge](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
+| ![Gölge yok](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Kaldırma sonrasında gölge yok](preset_shadow_removed.png) |
 
 ## **Yansıma Efekti Uygulama**
 
-Aspose.Slides for Node.js via Java’da bir yansıma efekti uygulamak için şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve şık bir görünüm kazandırarak sunumlarınızın estetiğini artırır. Basit bir kodla kolayca uygulanabilir ve tutarlı bir tasarım için birden çok öğeye hızlı bir şekilde uygulanabilir.
+Aspose.Slides for Node.js via Java’da bir şekle yansıma efekti ekleyerek, yansıma mesafesi, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha pulsatil ve sofistike bir görünüm kazandırarak sunumların estetiğini artırır. Basit kodla kolayca uygulanabilir ve birden çok öğeye tutarlı tasarım sağlar.
 
-Bu JavaScript kodu, bir şekle [yansıma efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) uygulamayı gösterir:
+Bu JavaScript kodu, bir şekle [yansıma efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) nasıl uygulanacağını gösterir:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -238,9 +238,9 @@ try {
 
 ## **Parlama Efekti Uygulama**
 
-Aspose.Slides for Node.js via Java’da bir şekle parlama efekti uygulamak için şekillerin etrafına yumuşak, ışıldayan bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarır ve sunumunuza çekici, göz alıcı bir görsel öğe ekler. Minimal kodla kolayca uygulanır ve slaytlarınızın genel görünümünü geliştirir.
+Aspose.Slides for Node.js via Java’da bir şekle parlama efekti ekleyerek, şekillerin etrafına yumuşak, ışıklı bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarır ve sunumunuza çekici bir görsel unsur katar. Az miktarda kodla kolayca uygulanır ve slaytların genel görünümünü iyileştirir.
 
-Bu JavaScript kodu, bir şekle [parlama efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) uygulamayı gösterir:
+Bu JavaScript kodu, bir şekle [parlama efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) nasıl uygulanacağını gösterir:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -264,11 +264,11 @@ try {
 
 ![Parlama efekti](glow_effect.png)
 
-## **Yumuşak Kenar Efekti Uygulama**
+## **Yumuşak Kenarlar Efekti Uygulama**
 
-Aspose.Slides for Node.js via Java’da bir yumuşak kenar efekti uygulamak için bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş yaratabilirsiniz. Bu efekt, daha ince ve rafine bir görünüm ekler; nazik, daha yumuşak bir görünüm gerektiren tasarımlar için idealdir. Yarıçap gibi parametreleri kolayca ayarlayarak istediğiniz etkiyi çeşitli şekillerde elde edebilirsiniz.
+Aspose.Slides for Node.js via Java’da bir şeklin kenarlarında yumuşak, bulanık bir geçiş oluşturmak için yumuşak kenarlar efekti uygulayabilirsiniz. Bu efekt, daha ince ve rafine bir görünüm kazandırır; hafif, daha yumuşak bir görünüm isteyen tasarımlar için idealdir. Yarıçap gibi parametreleri kolayca ayarlayarak istediğiniz etkiyi çeşitli şekillerde elde edebilirsiniz.
 
-Bu JavaScript kodu, bir şekle [yumuşak kenar efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) uygulamayı gösterir:
+Bu JavaScript kodu, bir şekle [yumuşak kenarlar efekti](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) nasıl uygulanacağını gösterir:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -287,19 +287,19 @@ try {
 }
 ```
 
-![Yumuşak kenar efekti](soft_edges_effect.png)
+![Yumuşak kenarlar efekti](soft_edges_effect.png)
 
 ## **Bulanıklaştırma Efekti Uygulama**
 
-Şekil bulanıklığı, şeklin doldurmasını ve konturunu yumuşatarak şekli düzenlenebilir tutar. Şeklin efekt formatında [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) çağırın. Yarıçap puan cinsindendir (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır olduğunda görünüm değişmez.
+Şekil bulanıklığı, şeklin doldurma ve kenarlığını yumuşatarak şekli düzenlenebilir tutar. Şeklin effect formatı üzerinde [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) metodunu çağırın. Yarıçap noktalarla ölçülür (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır ise görünüm değişmez.
 
-[getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) ayarı, etkinin görünür sınırlarını kontrol eder. `false` ise bulanıklık orijinal boyanmış sınırlar içinde, kontur dahil olmak üzere kırpılır. `true` ise bulanıklık bu sınırların ötesine genişleyebilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
+[getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) ayarı, efektin görünür sınırlarını kontrol eder. `false` olduğunda bulanıklık orijinal boyalı sınırlara, kenarlık dahil, kırpılır. `true` olduğunda bulanıklık bu sınırların dışına uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
 
-Aşağıdaki karşılaştırma, aynı doldurma, kontur ve şekil boyutlarını tüm boyunca kullanır. Üst satır `grow = false`; alt satır `grow = true` kullanır.
+Aşağıdaki karşılaştırma, aynı doldurma, kenarlık ve şekil boyutlarını tüm süreçte kullanır. Üst satır `grow = false`; alt satır `grow = true`.
 
-![Orijinal dikdörtgen, 5 ve 15 puan bulanıklık yarıçaplarıyla, grow devre dışı ve etkin olarak karşılaştırılmıştır](shape_blur_comparison.png)
+![Büyüme devre dışı ve etkin olduğu durumda 5 ve 15 nokta bulanıklık yarıçaplarıyla karşılaştırılan orijinal dikdörtgen](shape_blur_comparison.png)
 
-Bu JavaScript örneği, koyu mavi bir konturlu turuncu bir dikdörtgen oluşturur, 5 puanlık bir bulanıklık uygular ve ardından [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) tekrar çağırarak 15 puana yükseltir. Her iki bulanıklaştırılmış durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) çağırarak bulanıklık olmadan şekli kaydeder.
+Bu JavaScript örneği, turuncu bir dikdörtgen oluşturur, koyu mavi bir kenarlık ekler, 5 puan bulanıklık uygular ve ardından aynı nesneyi tekrar [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) çağırarak 15 puana yükseltir. Her iki bulanık durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) metodunu çağırıp bulanıklığı kaldırarak şekli kaydeder.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,13 +331,60 @@ try {
 }
 ```
 
-Şekil bulanıklığı doldurma ve konturu birlikte etkiler. Yumuşak kenar efekti şeklin kenarlarını soluklaştırırken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriği üzerinde çalışır; bu örnek şeklin efekt formatına doğrudan bulanıklık uygular, şekli bir görüntüye dönüştürmez.
+Şekil bulanıklığı doldurma ve kenarlığı birlikte etkiler. Yumuşak kenarlar efekti şeklin kenarlarını soluklaştırırken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriğine uygulanır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin effect formatına bulanıklık ekler.
+
+## **Dolgu Katmanı Uygulama**
+
+Bir şeklin [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) metodu, temel dolgu ayarlarını döndürür. İkinci bir dolgu eklemek için [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) metodunu çağırın. [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) tarafından döndürülen katman üzerinde [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) metodunu kullanarak katman rengini ayarlayın. Katmanın [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) metodu, iki dolgunun nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/) değeri alır.
+
+Örnek, karşılaştırma için orijinal mavi dikdörtgeni tutar. Bir kopyaya katı mercan katmanı uygular, sonraki kopyada yalnızca karışım modunu değiştirir. Son kopyada, [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) katmanı kaldırarak temel dolguyu gösterir.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const original = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const baseColor = java.newInstanceSync("java.awt.Color", 80, 140, 200);
+    original.getFillFormat().getSolidFillColor().setColor(baseColor);
+    original.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.NoFill));
+
+    const multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    const overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const overlayColor = java.newInstanceSync("java.awt.Color", 200, 100, 80);
+    overlay.getFillFormat().getSolidFillColor().setColor(overlayColor);
+    overlay.setBlend(aspose.slides.FillBlendMode.Multiply);
+
+    const screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(aspose.slides.FillBlendMode.Screen);
+
+    const removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+PowerPoint’te `Multiply` mavi dikdörtgeni karartır, `Screen` ise aydınlatır. Katman kaldırıldıktan sonra son dikdörtgen orijinaliyle eşleşir.
+
+![PowerPoint’te soldan sağa dört dikdörtgen: orijinal mavi, Multiply ile karartılmış, Screen ile aydınlatılmış ve katman kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
 
 ## **SSS**
 
 **Aynı şekle birden fazla efekt uygulayabilir miyim?**
 
-Evet, bir şekle gölge, yansıma ve parlama gibi farklı efektleri birleştirerek daha dinamik bir görünüm elde edebilirsiniz.
+Evet, gölge, yansıma ve parlama gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm oluşturabilirsiniz.
 
 **Hangi şekillere efekt uygulayabilirim?**
 

@@ -1,44 +1,44 @@
 ---
-title: "Alakzat-hatások alkalmazása prezentációkban Python via Java segítségével"
-linktitle: "Alakzat hatás"
+title: Alakzat hatások alkalmazása prezentációkban Python via Java használatával
+linktitle: Alakzat hatás
 type: docs
 weight: 30
 url: /hu/python-java/shape-effect/
 keywords:
-- "alakzat hatás"
-- "árnyék hatás"
-- "tükröződés hatás"
-- "ragyogás hatás"
-- "lágy szélű hatás"
-- "hatásformátum"
-- "PowerPoint"
-- "prezentáció"
-- "Python"
-- "Java"
-- "Aspose.Slides"
-description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat-hatásokkal az Aspose.Slides for Python via Java segítségével—hozzon létre lenyűgöző, professzionális diákat másodpercek alatt."
+- alakzat hatás
+- árnyék hatás
+- visszaverődési hatás
+- fénylő hatás
+- puhított szélek hatás
+- hatás formátum
+- PowerPoint
+- prezentáció
+- Python
+- Java
+- Aspose.Slides
+description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat hatásokkal az Aspose.Slides for Python via Java használatával—hozzon létre lenyűgöző, professzionális diákat néhány másodperc alatt."
 ---
 ## **Bevezetés**
 
-Miközben a PowerPoint hatásait felhasználhatja egy alakzat kiemelésére, különböznek a [kitöltésektől](/slides/hu/python-java/shape-formatting/#gradient-fill) vagy a körvonalaktól. A PowerPoint hatásainak használatával meggyőző tükröződéseket hozhat létre egy alakzaton, terjesztheti az alakzat ragyogását stb.
+Miközben a PowerPoint hatásai használhatók egy alak kiemelésére, különböznek a [kitöltésektől](/slides/hu/python-java/shape-formatting/#gradient-fill) vagy a körvonalaktól. A PowerPoint hatásainak használatával meggyőző visszaverődéseket hozhat létre egy alakzatban, szórhatja az alakzat fénylő hatását stb.
 
 ![Alakzat hatás](shape-effect.png)
 
-A PowerPoint hat hatást kínál, amelyeket alakzatokra lehet alkalmazni. Egy vagy több hatást is alkalmazhat egy alakzatra.
+A PowerPoint hat hatást biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több hatást is alkalmazhat egy alakzatra.
 
-Egyes hatáskombinációk jobban néznek ki, mint mások. Emiatt a PowerPoint **Preset** alatt lehetőségeket biztosít. Az Előbeállítások olyan két vagy több hatás kombinációi, amelyekről ismert, hogy jól mutatnak. Így egy előbeállítás kiválasztásával nem kell időt vesztegetni a különböző hatások tesztelésével vagy kombinálásával egy szép kombináció megtalálásához.
+Bizonyos hatáskombinációk jobban néznek ki, mint mások. Emiatt a PowerPoint a **Preset** alatt kínál lehetőségeket. A Preset beállítások két vagy több hatás kombinációi, amelyek jól mutatnak. Így, ha egy előbeállítást választ, nem kell időt vesztegetnie a különböző hatások tesztelésére vagy kombinálására egy szép kombináció megtalálásához.
 
-Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) osztály alatt olyan tulajdonságokat és metódusokat biztosít, amelyek lehetővé teszik, hogy ugyanazokat a hatásokat alkalmazza a PowerPoint előadásban lévő alakzatokra.
+Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) osztály alatt olyan tulajdonságokat és metódusokat biztosít, amelyek lehetővé teszik ugyanazon hatások alkalmazását PowerPoint‑prezentációk alakzataira.
 
 ## **Árnyékhatás alkalmazása**
 
-Az Aspose.Slides for Python via Java külső és belső árnyékokat támogat a alakzatoknál. Testreszabhatja azok színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjenek a prezentációja tervezéséhez.
+Aspose.Slides for Python via Java támogatja a külső és belső árnyékokat alakzatokhoz. Testreszabhatja azok színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjen a prezentációja tervezéséhez.
 
 ### **Külső árnyék alkalmazása**
 
-Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a diavetítés hátteréből. Az árnyék a alakzat szélei túlra nyúlik, ezáltal azt a benyomást keltve, hogy az alakzat a dia fölé emelkedik. Állítsa be a színét, irányát, távolságát és elmosódási sugarát, hogy megfeleljen a sablonja megvilágításának és stílusának.
+Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttéréről. Az árnyék túlnyúlik az alakzat szélén, így azt a benyomást kelti, hogy az alakzat a dia felett emelkedik. Állítsa be a színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjen a sablon megvilágításához és stílusához.
 
-Ez a Python kód bemutatja, hogyan lehet alkalmazni a [külső árnyék hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) egy téglalapra:
+Ez a Python kód bemutatja, hogyan alkalmazhatja a [külső árnyékhatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) egy téglalapra:
 
 ```python
 import jpype
@@ -67,11 +67,11 @@ finally:
 
 ![Árnyékhatás](shadow_effect.png)
 
-#### **Az árnyék irányának vezérlése, amikor egy alakzat elforog**
+#### **Az árnyék irányának vezérlése, amikor egy alakzat forog**
 
-Alapértelmezés szerint a külső árnyék az alakzattal együtt forog. Ahhoz, hogy a különböző elforgatású alakzatok ugyan abból az irányból legyenek megvilágítva, hívja a [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) metódust `False` értékkel, és használja a [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) metódust, hogy az árnyékok ugyanazt az irányt kapják.
+Alapértelmezés szerint a külső árnyék az alakzattal együtt forog. Ahhoz, hogy a különböző forgatással rendelkező alakzatok ugyanabból az irányból legyenek megvilágítva, hívja meg a [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) metódust `False` értékkel, és használja a [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) metódust, hogy az árnyékok egy irányba mutassanak.
 
-A példa két kék nyilat hoz létre szürke árnyékokkal, amelyek 42 ponttal jobbra vannak eltolva (0°). Ezután megkettőzi a diát, és a két nyilat 90°-kal az óramutató járásával megegyező irányban forgatja.
+A példa két kék nyilat hoz létre, szürke árnyékokkal, amelyek 42 ponttal jobbra vannak eltolva (0°). Ezután megkettőzi a diát, és mindkét nyilat 90°-kal az óramutató járásával megegyező irányba forgatja.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-A második dián a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet árnyékot. A beállított irány mindkét árnyék esetében 0° marad.
+A második dián a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet árnyékot. A beállított irány mindkét árnyéknál 0° marad.
 
-![PowerPoint megjelenítés 90° forgatás előtt és után. Mindkét árnyék jobb oldalról indul. Forgatás után az árnyék a bal nyíl alá kerül, és a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
+![PowerPoint megjelenítés 90°-os forgatás előtt és után. Mindkét árnyék jobbra kezdődik. A forgatás után az árnyék a bal nyíl alá kerül, és a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
 
 ### **Belső árnyék alkalmazása**
 
-Sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy a kártya vagy panel benyomult megjelenést kapjon. A külső árnyék az alakzaton kívülre nyúlik és emelt hatást kelt, míg a belső árnyék az élek belsejét árnyékolja.
+Egy sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy egy kártya vagy panel recesszív megjelenést kapjon. A külső árnyék az alakzat külső részén jelenik meg, és emelt hatást kölcsönöz, míg a belső árnyék az éleken belül árnyékol.
 
-Hívja meg a [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) metódust, majd állítsa be a [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) által visszaadott árnyékot. A nagyobb elmosódási sugár értékek lágyabb széleket eredményeznek.
+Hívja meg a [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) metódust, majd állítsa be a [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) által visszaadott árnyékot. A nagyobb elmosódási sugárértékek lágyabb éleket eredményeznek.
 
-Ez a Python példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti. Az árnyék iránya 225 fok, távolsága 7 pont, és elmosódási sugara 6 pont:
+Ez a Python példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti. Az árnyék iránya 225 fok, távolsága 7 pont, elmosódási sugara 6 pont:
 
 ```python
 import jpype
@@ -158,13 +158,13 @@ finally:
 
 ![Világoskék téglalap belső árnyékkal](inner_shadow_effect.png)
 
-A belső árnyék eltávolításához hívja meg a [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) metódust az alakzat effektus formáján.
+A belső árnyék eltávolításához hívja meg a [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) metódust az alakzat effectformat objektumán.
 
-### **Előbeállított árnyék alkalmazása, módosítása és eltávolítása**
+### **Előrebeállított árnyék alkalmazása, módosítása és eltávolítása**
 
-Hívja meg a [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) metódust, majd használja a [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) metódust egy [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) kiválasztásához. A stílusok váltásához módosítsa az előbeállítást ugyanazon az alakzaton. Hívja meg a [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) metódust az árnyék eltávolításához, miközben megőrzi a kitöltést és a körvonalat.
+Hívja meg a [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) metódust, majd használja a [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) metódust egy [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) kiválasztásához. A stílusok váltásához módosítsa az előbeállítást ugyanazon alakzaton. A [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) hívásával eltávolíthatja az árnyékot, miközben megőrzi a kitöltést és a körvonalat.
 
-A példa minden lépésben klónozza a téglalapot, így egy dián négy állapotot tud összehasonlítani egymás mellett. Mindkét árnyék 10 ponttal van eltolva. A 225° irány az első árnyékot a téglalap fölé és balra helyezi. A 45° irány a másodikat alulra és jobbra helyezi.
+A példa minden lépésben klónozza a téglalapot, így egy dián oldalról oldalra összehasonlíthatja a négy állapotot. Mindkét árnyék 10 ponttal van eltolva. A 225° irány az első árnyékot a téglalap fölé és balra helyezi. A 45° irány a másodikat alulra és jobbra helyezi.
 
 ```python
 import jpype
@@ -218,13 +218,13 @@ finally:
 
 | Eredeti | Első előbeállítás | Második előbeállítás | Eltávolítás után |
 | :---: | :---: | :---: | :---: |
-| ![Nincs árnyék](preset_shadow_original.png) | ![Bal felső vetett árnyék](preset_shadow_top_left.png) | ![Jobb alsó vetett árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **Tükröződés hatás alkalmazása**
+## **Visszaverődés hatás alkalmazása**
 
-Az Aspose.Slides for Python via Java segítségével tükröződés hatást alkalmazhat, amely tükörszerű tükröződést ad az alakzatokhoz, beállítva például a távolságot, átlátszóságot és méretet. Ez a hatás fokozza a prezentációk esztétikáját, elegáns és kifinomult megjelenést kölcsönözve az alakzatoknak. Egyszerű kóddal könnyen megvalósítható, gyorsan alkalmazható több elemre a konzisztens tervezés érdekében.
+Aspose.Slides for Python via Java segítségével egy visszaverődés hatást alkalmazhat, amely tükörszerű tükröződést ad az alakzatoknak, és módosíthatja például a távolságot, átlátszóságot és méretet. Ez a hatás javítja a prezentációk esztétikáját, mivel az alakzatok kifinomultabb, fényesebb megjelenést kapnak. Egyszerű kóddal könnyen megvalósítható, lehetővé téve a gyors alkalmazást több elemre a konzisztens tervezés érdekében.
 
-Ez a Python kód bemutatja, hogyan lehet alkalmazni a [tükröződés hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) egy alakzatra:
+Ez a Python kód bemutatja, hogyan alkalmazhatja a [visszaverődés hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) egy alakzatra:
 
 ```python
 import jpype
@@ -251,13 +251,13 @@ finally:
     presentation.dispose()
 ```
 
-![Tükröződés hatás](reflection_effect.png)
+![Visszaverődés hatás](reflection_effect.png)
 
-## **Ragyogás hatás alkalmazása**
+## **Fénylés hatás alkalmazása**
 
-Az Aspose.Slides for Python via Java segítségével egy alakzatra ragyogás hatást alkalmazhat, amely puha, fényes aurát ad az alakzat köré, beállítva például a színt és a méretet. Ez a hatás segít kiemelni az alakzatokat, és vonzó, szemet gyönyörködtető vizuális elemet ad a prezentációhoz. Könnyen megvalósítható minimális kóddal, javítva a diák általános megjelenését.
+Az Aspose.Slides for Python via Java segítségével egy fénylő hatást alkalmazhat egy alakzatra, amely lágy, ragyogó aurát ad az alakzatok köré, és a színt, méretet stb. állíthatja. Ez a hatás segít kiemelni az alakzatokat, és vonzó, szemrevaló vizuális elemet ad a prezentációhoz. Kevés kóddal könnyen megvalósítható, javítva a diák általános megjelenését.
 
-Ez a Python kód bemutatja, hogyan lehet alkalmazni a [ragyogás hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) egy alakzatra:
+Ez a Python kód bemutatja, hogyan alkalmazhatja a [fénylő hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) egy alakzatra:
 
 ```python
 import jpype
@@ -283,13 +283,13 @@ finally:
     presentation.dispose()
 ```
 
-![Ragyogás hatás](glow_effect.png)
+![Fénylő hatás](glow_effect.png)
 
-## **Lágy szélű hatás alkalmazása**
+## **Puhított szélek hatás alkalmazása**
 
-Az Aspose.Slides for Python via Java segítségével lágy szélű hatást alkalmazhat, amely sima, elmosódott átmenetet hoz létre az alakzat szélei körül. Ez a hatás finomabb és kifinomultabb megjelenést ad, tökéletes azoknak a terveknek, amelyek enyhe, lágyabb megjelenést igényelnek. Könnyen beállíthatók a paraméterek, például a sugár, a kívánt hatás eléréséhez a prezentáció különböző alakzataiban.
+Az Aspose.Slides for Python via Java segítségével puhább szélek hatást alkalmazhat, amely sima, elmosódott átmenetet hoz létre az alakzat szélein. Ez a hatás finomabb, kifinomultabb megjelenést ad, tökéletes azoknak a terveknek, amelyeknek gyengéd, lágy kinézetre van szükségük. Könnyen beállíthatja a paramétereket, például a sugárértéket, hogy a kívánt hatást elérje a prezentáció különböző alakzatai között.
 
-Ez a Python kód bemutatja, hogyan kell alkalmazni a [lágy szélű hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) egy alakzatra:
+Ez a Python kód bemutatja, hogyan alkalmazhatja a [puhított szélek hatást](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) egy alakzatra:
 
 ```python
 import jpype
@@ -313,19 +313,19 @@ finally:
     presentation.dispose()
 ```
 
-![Lágy szélű hatás](soft_edges_effect.png)
+![Puhított szélek hatás](soft_edges_effect.png)
 
 ## **Elmosódás hatás alkalmazása**
 
-Használjon alakzat elmosódást a kitöltés és a körvonal lágyításához, miközben az alakzat szerkeszthető marad. Hívja meg a [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) metódust az alakzat effektus formáján. A sugár pontban (1/72 hüvelyk) mérhető: használjon nem negatív értéket, ahol a nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár változatlanul hagyja a megjelenést.
+A forma elmosódást használhatja az alakzat kitöltésének és körvonalának lágyításához, miközben az alakzat szerkeszthető marad. Hívja meg a [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) metódust az alakzat effectformat objektumán. A sugár pontban (1/72 hüvelyk) mérve: használjon nem negatív értéket, a nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár változatlan megjelenést hagy.
 
-A [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) beállítás szabályozza a hatás látható határait. `False` esetén az elmosódás az eredeti festett határokra, beleértve a körvonalat, van vágva. `True` esetén az elmosódás túl is nyúlhat ezeken a határokon. Egyik beállítás sem módosítja az alakzat pozícióját vagy méreteit.
+A [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) beállítás szabályozza a hatás látható határait. `False` esetén az elmosódás az eredeti festett határokra, beleértve a körvonalat, van korlátozva. `True` esetén az elmosódás túlnyúlhat ezeken a határokon. Egyik beállítás sem változtatja meg az alakzat pozícióját vagy méreteit.
 
-Az alábbi összehasonlítás ugyanazt a kitöltést, körvonalat és alakzat méreteket használja mindenhol. A felső sor `grow = False`‑t alkalmaz; az alsó sor `grow = True`‑t.
+A lenti összehasonlítás végig ugyanazt a kitöltést, körvonalat és alakzati méreteket használja. A felső sor `grow = False`; az alsó sor `grow = True`.
 
-![Eredeti téglalap összehasonlítva 5 és 15 pont elmosódási sugarakkal, a növekedés letiltva és engedélyezve](shape_blur_comparison.png)
+![Eredeti téglalap összehasonlítva 5 és 15 pontos elmosódási sugárokkal, a grow letiltva és engedélyezve](shape_blur_comparison.png)
 
-Ez a Python példa egy narancssárga téglalapot hoz létre sötétkék körvonaljal, 5 pont elmosódást alkalmaz, majd egy [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) újbóli meghívásával 15 pont elmosódásra frissíti. Mindkét elmosódott állapotot menti, majd meghívja a [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) metódust, és menti az alakzatot elmosódás nélkül.
+Ez a Python példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5 pontos elmosódást alkalmaz, majd egy új [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) hívással 15 pontos elmosódásra módosítja. Mindkét elmosódott állapotot elmenti, majd meghívja a [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) metódust, és elmenti az alakzatot elmosódás nélkül.
 
 ```python
 import jpype
@@ -360,18 +360,68 @@ finally:
     presentation.dispose()
 ```
 
-Az alakzat elmosódás egyaránt befolyásolja a kitöltést és a körvonalat. A lágy szélű hatás elhalványítja az alakzat éleit, míg az árnyék elmosódása csak az árnyékot lágyítja. A képtranszformációs hatások a képtartalmon működnek; ez a példa közvetlenül az alakzat effektus formájára alkalmaz elmosódást, alakzat képpé konvertálása nélkül.
+A forma elmosódás a kitöltést és a körvonalat egyszerre érinti. A puhább szélek hatás az alakzat széleit halványítja, míg az árnyék elmosódás csak az árnyékot lágyítja. A képtranszformációs hatások a képtartalmon működnek; ez a példa közvetlenül az alakzat effectformat objektumára alkalmaz elmosódást anélkül, hogy alakzatot képpé alakítaná.
 
-## **GYIK**
+## **Kitöltő átfedés alkalmazása**
+
+Egy alakzat [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) metódusa visszaadja az alapvető kitöltési beállításait. Hívja meg a [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) metódust egy második kitöltés hozzáadásához. Használja a [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) metódust az [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) által visszaadott átfedésen, hogy beállítsa az átfedés színét. A [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) metódusa egy [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) értéket vesz, amely szabályozza a két kitöltés kombinálását.
+
+A példa megőrzi az eredeti kék téglalapot összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, majd a következő másolaton csak a blend mode-ot módosítja. Az utolsó másolaton a [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) eltávolítja az átfedést, így láthatóvá válik az alap kitöltés.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillBlendMode, FillType, Presentation, SaveFormat, ShapeType
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90)
+    original.getFillFormat().setFillType(FillType.Solid)
+    original.getFillFormat().getSolidFillColor().setColor(Color(80, 140, 200))
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill)
+
+    multiply = shapes.addClone(original)
+    multiply.setX(170)
+    multiply.getEffectFormat().enableFillOverlayEffect()
+    overlay = multiply.getEffectFormat().getFillOverlayEffect()
+    overlay.getFillFormat().setFillType(FillType.Solid)
+    overlay.getFillFormat().getSolidFillColor().setColor(Color(200, 100, 80))
+    overlay.setBlend(FillBlendMode.Multiply)
+
+    screen = shapes.addClone(multiply)
+    screen.setX(330)
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen)
+
+    removed = shapes.addClone(multiply)
+    removed.setX(490)
+    removed.getEffectFormat().disableFillOverlayEffect()
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+A PowerPointban a `Multiply` elsötétíti a kék téglalapot, a `Screen` pedig világosabbá teszi. Az átfedés eltávolítása után az utolsó téglalap megegyezik az eredetivel.
+
+![Négy téglalap a PowerPointban, balról jobbra: eredeti kék, Multiply-szel elsötétítve, Screen-nel világosítva, és ismét kék az átfedés eltávolítása után](fill_overlay_comparison.png)
+
+## **FAQ**
 
 **Alkalmazhatok több hatást ugyanarra az alakzatra?**
 
-Igen, különböző hatásokat, például árnyékot, tükröződést és ragyogást kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
+Igen, több különböző hatást, például árnyékot, visszaverődést és fénylést kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
 
-**Milyen alakzatokra tudok hatásokat alkalmazni?**
+**Milyen alakzatokra alkalmazhatok hatásokat?**
 
-Különféle alakzatokra tud hatásokat alkalmazni, többek között automatikus alakzatokra, diagramokra, táblázatokra, képekre, SmartArt objektumokra, OLE objektumokra és egyebekre.
+Hatásokat különféle alakzatokra alkalmazhat, beleértve az automatikus alakzatokat, diagramokat, táblázatokat, képeket, SmartArt objektumokat, OLE objektumokat és egyebeket.
 
 **Alkalmazhatok hatásokat csoportosított alakzatokra?**
 
-Igen, csoportosított alakzatokra is alkalmazhat hatásokat. A hatás az egész csoportra vonatkozik.
+Igen, a csoportosított alakzatokra is alkalmazhat hatásokat. A hatás az egész csoportra lesz alkalmazva.

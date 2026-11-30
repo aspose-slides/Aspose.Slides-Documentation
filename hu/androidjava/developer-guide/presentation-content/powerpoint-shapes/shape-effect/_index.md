@@ -1,44 +1,44 @@
 ---
-title: Alakzat effektusok alkalmazása Android prezentációkban
-linktitle: Alakzat effektus
+title: Alakzat hatások alkalmazása prezentációkban Androidon
+linktitle: Alakzat hatás
 type: docs
 weight: 30
 url: /hu/androidjava/shape-effect/
 keywords:
-- alakzat effektus
-- árnyék effektus
-- tükröződés effektus
-- ragyogás effektus
-- lágy szélek effektus
-- effektus formátum
+- alakzat hatás
+- árnyék hatás
+- visszaverés hatás
+- ragyogás hatás
+- lágy szélek hatás
+- hatás formátum
 - PowerPoint
 - prezentáció
 - Android
 - Java
 - Aspose.Slides
-description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat effektusokkal az Aspose.Slides for Android via Java segítségével—hozzon létre lenyűgöző, professzionális diákat másodpercek alatt."
+description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat hatásokkal az Aspose.Slides for Android Java használatával — hozzon létre lenyűgöző, professzionális diákat másodpercek alatt."
 ---
 ## **Bevezetés**
 
-Miközben a PowerPoint effektusok használhatók egy alakzat kiemelésére, eltérnek a [kitöltések](/slides/hu/androidjava/shape-formatting/#gradient-fill) vagy körvonalaktól. PowerPoint effektusokkal meggyőző tükröződéseket hozhatunk létre egy alakzaton, szórhatjuk az alakzat ragyogását stb.
+Miközben a PowerPoint hatásait egy alakzat kiemelésére lehet használni, különböznek a [kitöltésektől](/slides/hu/androidjava/shape-formatting/#gradient-fill) vagy a körvonalaktól. A PowerPoint hatásait használva hiteles visszaveréseket hozhatunk létre egy alakzaton, szórhatjuk az alakzat ragyogását stb.
 
-![Alakzat effektus](shape-effect.png)
+![Alakzat hatás](shape-effect.png)
 
-A PowerPoint hat hatást biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több effektust is alkalmazhat egy alakzatra.
+A PowerPoint hat hatást biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több hatást is alkalmazhat egy alakzatra.
 
-Néhány effektuskombináció jobban néz ki, mint mások. Emiatt a PowerPoint a **Preset** alatt lehetőségeket kínál. A Preset beállítások két vagy több, jó hatású kombinációt jelentenek. Így egy előre beállított opció kiválasztásával nem kell időt pazarolni a különböző effektusok tesztelésével vagy kombinálásával egy szép megoldás megtalálásához.
+Egyes hatáskombinációk jobban néznek ki, mint mások. Emiatt a PowerPoint a **Preset** alatt kínál opciókat. Az előbeállítási lehetőségek több, legalább két hatás kombinációi, amelyekről ismert, hogy jól néznek ki. Így egy előbeállítás kiválasztásával nem kell időt vesztegetni a különböző hatások tesztelésével vagy kombinálásával a megfelelő kombináció megtalálásához.
 
-Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) osztály alatt tulajdonságokat és metódusokat biztosít, amelyekkel a PowerPoint prezentációkban lévő alakzatokra ugyanazokat az effektusokat alkalmazhatja.
+Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) osztály alatt biztosít tulajdonságokat és metódusokat, amelyek lehetővé teszik ugyanazon hatások alkalmazását a PowerPoint prezentációk alakzataira.
 
-## **Árnyék effektus alkalmazása**
+## **Árnyék hatás alkalmazása**
 
-Az Aspose.Slides for Android via Java támogatja a külső és belső árnyékokat alakzatokhoz. Testreszabhatja azok színét, irányát, távolságát és elmosódási sugárát, hogy illeszkedjen a bemutató dizájnjához.
+Az Aspose.Slides for Android Java segítségével külső és belső árnyékokat támogat alakzatok számára. Szín, irány, távolság és elmosódási sugár testreszabásával illesztheti a prezentációja dizájnjához.
 
 ### **Külső árnyék alkalmazása**
 
-Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttérből. Az árnyék túlnyúlik az alakzat szélén, és azt a benyomást kelti, hogy az alakzat emelkedett a dián. Állítsa be a színét, irányát, távolságát és elmosódási sugárát a sablon megvilágításához és stílusához.
+Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a diavetítés háttere előtt. Az árnyék túlmutat az alakzat szélén, és azt a benyomást keltve, hogy az alakzat emelkedik a dia fölött. Állítsa be a színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjen a sablon megvilágításához és stílusához.
 
-Ez a Java kód bemutatja, hogyan alkalmazhatja a [külső árnyék effektust](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) egy téglalapra:
+Ez a Java kód bemutatja, hogyan lehet alkalmazni a [külső árnyék hatást](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) egy téglalapra:
 
 ```java
 import com.aspose.slides.*;
@@ -60,13 +60,13 @@ try {
 }
 ```
 
-![Árnyék effektus](shadow_effect.png)
+![Árnyék hatás](shadow_effect.png)
 
 #### **Az árnyék irányának vezérlése alakzat forgatásakor**
 
-Alapértelmezés szerint a külső árnyék az alakzattal együtt forog. Hogy a különböző forgatású alakzatok ugyanabból az irányból legyenek megvilágítva, hívja meg a [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) metódust `false` értékkel, és használja a [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) metódust, hogy ugyanazt az irányt adja az árnyékoknak.
+Alapértelmezés szerint a külső árnyék az alakzattal együtt forog. Ahhoz, hogy a különböző forgatással rendelkező alakzatok ugyanabból az irányból tűnjenek megvilágítottnak, hívja meg a [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) metódust `false` értékkel, és használja a [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) metódust, hogy az árnyékok ugyanazt az irányt kapják.
 
-A példa két kék nyilat hoz létre szürke árnyékokkal, amelyek 42 ponttal jobbra vannak eltolva (0°). Ezután megduplázza a diát, és mindkét nyilat 90°-kal óramutató járásával megegyező irányba forgatja.
+A példában két kék nyíl jön létre, szürke árnyékokkal, amelyek 42 ponttal jobbra vannak eltolva (0°). Ezután megkettőzi a diát és mindkét nyilat 90°-kal óramutató járásával megegyező irányba forgatja.
 
 ```java
 import com.aspose.slides.*;
@@ -104,17 +104,17 @@ try {
 }
 ```
 
-A második diáron a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet. A beállított irány mindkét árnyék esetén 0° marad.
+A második dián a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet árnyékot. A beállított irány mindkét árnyék esetén 0° marad.
 
-![PowerPoint ábrázolás 90° forgatás előtt és után. Mindkét árnyék jobb oldalon kezdődik. Forgatás után az árnyék a bal nyíl alá kerül, a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
+![PowerPoint megjelenítés 90° forgatás előtt és után. Mindkét árnyék először jobbra kezd, a forgatás után az árnyék a bal nyíl alá kerül, a jobb nyílnál pedig továbbra is jobbra marad.](arrow-shadow-rotation.png)
 
 ### **Belső árnyék alkalmazása**
 
-Sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy egy kártya vagy panel recesszív megjelenést kapjon. A külső árnyék az alakzat kívülére nyúlik, és azt eredményezi, hogy az emelkedettnek tűnik, míg a belső árnyék az alakzat szélén belül árnyékol.
+Sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy egy kártya vagy panel recesszív megjelenést kapjon. A külső árnyék az alakzat külső részén jelenik meg, és emelkedett hatást kelt, míg a belső árnyék az élok belsejét árnyalja.
 
-Hívja meg a [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) metódust, majd konfigurálja a [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) által visszaadott árnyékot. A nagyobb elmosódási sugár értékek lágyabb széleket eredményeznek.
+Hívja meg a [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) metódust, majd konfigurálja a [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) által visszaadott árnyékot. A nagyobb elmosódási sugár értékek lágyabb éleket eredményeznek.
 
-Ez a Java példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, majd PPTX fájlként menti. Az árnyék iránya 225 fok, távolsága 7 pont, elmosódási sugara 6 pont:
+Ez a Java példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti. Az árnyék iránya 225 fok, távolsága 7 pont, és elmosódási sugara 6 pont:
 
 ```java
 import com.aspose.slides.*;
@@ -146,11 +146,11 @@ try {
 
 A belső árnyék eltávolításához hívja meg a [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) metódust az alakzat effektusformátumán.
 
-### **Előre beállított árnyék alkalmazása, módosítása és eltávolítása**
+### **Előbeállított árnyék alkalmazása, módosítása és eltávolítása**
 
-Hívja meg a [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) metódust, és használja a [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) metódust egy [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) kiválasztásához. A stílusok váltásához változtassa meg a presetet ugyanazon alakzaton. Az [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) metódus eltávolítja az árnyékot, miközben megőrzi a kitöltést és a körvonalat.
+Hívja meg a [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) metódust, és használja a [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) metódust egy [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) kiválasztásához. A stílusok váltásához módosítsa az előbeállítást ugyanazon az alakzaton. Hívja meg a [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) metódust az árnyék eltávolításához, miközben megtartja a kitöltést és a körvonalat.
 
-Ez a példa négy szakaszt mutat egymás mellett egy dián. Mindkét árnyék 10 ponttal van eltolva. A 225°-os irány az első árnyékot a téglalap bal felső részébe helyezi, a 45°-os irány a másodikat jobb alsó részbe.
+Ez a példa négy szakaszt mutat egymás mellett egy dián. Mindkét árnyék 10 ponttal van eltolva. A 225° irány az első árnyékot a téglalap fölé és balra helyezi, a 45° irány a másodikat alulra és jobbra.
 
 ```java
 import com.aspose.slides.*;
@@ -195,15 +195,15 @@ try {
 }
 ```
 
-| Eredeti | Első előre beállítás | Második előre beállítás | Eltávolítás után |
+| Eredeti | Első előbeállítás | Második előbeállítás | Eltávolítás után |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Nincs árnyék](preset_shadow_original.png) | ![Bal felső árnyék](preset_shadow_top_left.png) | ![Jobb alsó árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
 
-## **Tükröződés effektus alkalmazása**
+## **Visszaverés hatás alkalmazása**
 
-A tükröződés effektus Aspose.Slides for Android via Java segítségével egyszerűen hozzáadható alakzatokhoz, a távolság, átlátszóság és méret paramétereit szabályozva. Ez az effektus fokozza a prezentáció esztétikáját, professzionálisabb megjelenést kölcsönözve az alakzatoknak. Könnyen megvalósítható egyszerű kóddal, gyors alkalmazást biztosítva több elemre a konzisztens tervezés érdekében.
+Az Aspose.Slides for Android Java segítségével visszaverés hatást alkalmazhat, amely tükörszerű visszaverést ad az alakzatoknak, a távolság, átlátszóság és méret paraméterek módosításával. Ez a hatás javítja a prezentációk esztétikáját, elegánsabb megjelenést kölcsönözve az alakzatoknak. Egyszerű kóddal könnyen megvalósítható, lehetővé téve a gyors alkalmazást több elemre a következetes tervezés érdekében.
 
-Ez a Java kód bemutatja, hogyan alkalmazhatja a [tükröződés effektust](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) egy alakzatra:
+Ez a Java kód bemutatja, hogyan kell alkalmazni a [reflexiós hatást](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) egy alakzatra:
 
 ```java
 import com.aspose.slides.*;
@@ -225,13 +225,13 @@ try {
 }
 ```
 
-![Tükröződés effektus](reflection_effect.png)
+![Reflexiós hatás](reflection_effect.png)
 
-## **Ragyogás effektus alkalmazása**
+## **Ragyogás hatás alkalmazása**
 
-Az Aspose.Slides for Android via Java segítségével ragyogás effektust adhat az alakzatok köré, a szín és méret tulajdonságok beállításával. Ez az effektus segít kiemelni az alakzatokat, és vonzó, szemköröző vizuális elemet ad a prezentációnak. Könnyen megvalósítható minimális kóddal, javítva a diák összképét.
+Az Aspose.Slides for Android Java segítségével egy alakzatra ragyogás hatást alkalmazhat, amely lágy, fényes aurát ad az alakzat köré, a szín és méret tulajdonságok módosításával. Ez a hatás segít kiemelni az alakzatokat és vonzó, szemmagával ragadós vizuális elemet ad a prezentációhoz. Minimális kóddal könnyen megvalósítható, javítva a diák általános megjelenését.
 
-Ez a Java kód bemutatja, hogyan alkalmazhatja a [ragyogás effektust](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) egy alakzatra:
+Ez a Java kód bemutatja, hogyan kell alkalmazni a [ragyogás hatást](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) egy alakzatra:
 
 ```java
 import com.aspose.slides.*;
@@ -252,13 +252,11 @@ try {
 }
 ```
 
-![Ragyogás effektus](glow_effect.png)
+![Ragyogás hatás](glow_effect.png)
 
-## **Lágy szélek effektus alkalmazása**
+## **Lágy szélek hatás alkalmazása**
 
-Az Aspose.Slides for Android via Java segítségével lágy szélek effektust hozhat létre, amely sima, elmosódott átmenetet biztosít az alakzat szélein. Ez az effektus finomabb, kifinomultabb megjelenést kölcsönöz, tökéletes azoknak a tervezéseknek, amelyeknek enyhébb, lágyabb hatásra van szükségük. Könnyen állíthatja a sugár paraméterét a kívánt eredmény eléréséhez az egész prezentációban.
-
-Ez a Java kód bemutatja, hogyan alkalmazhatja a [lágy szélek effektust](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) egy alakzatra:
+Ez a Java kód bemutatja, hogyan kell alkalmazni a [lágy szélek hatást](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) egy alakzatra:
 
 ```java
 import com.aspose.slides.*;
@@ -277,19 +275,19 @@ try {
 }
 ```
 
-![Lágy szélek effektus](soft_edges_effect.png)
+![Lágy szélek hatás](soft_edges_effect.png)
 
-## **Elmosódás effektus alkalmazása**
+## **Elmosás hatás alkalmazása**
 
-Használja az alakzat elmosódását a kitöltés és a körvonal puhításához, miközben az alakzat tovább szerkeszthető marad. Hívja meg a [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) metódust az alakzat effektusformátumán. A sugár pontban (1/72 hüvelyk) mérve, nemnegatív értékkel adható meg; a nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár változatlan megjelenést hagy.
+Használja az alakzat elmosását a kitöltés és a körvonal lágyításához, miközben az alakzat szerkeszthető marad. Hívja meg a [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) metódust az alakzat effektusformátumán. A sugár pontban (1/72 hüvelyk) mérve: nemnegatív értéket használjon, a nagyobb értékek erősebb elmosást eredményeznek. A nulla sugár változatlan megjelenést hagy.
 
-A [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) beállítás szabályozza az effektus látható határait. `false` esetén az elmosódás az eredeti festett határokra, beleértve a körvonalat, lesz levágva. `true` esetén az elmosódás meghaladhatja ezeket a határokat. Egyik beállítás sem módosítja az alakzat pozícióját vagy méretét.
+[getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) beállítás szabályozza a hatás látható határait. `false` esetén az elmosás az eredeti festett határokra, beleértve a körvonalat, lesz vágva. `true` esetén az elmosás túlnyúlhat ezen határokon. Egyik beállítás sem változtatja az alakzat helyzetét vagy méreteit.
 
-Az alábbi összehasonlítás ugyanazt a kitöltést, körvonalat és alakzatformátumot használja. A felső sorban `grow = false`; az alul `grow = true`.
+Az alábbi összehasonlítás ugyanazt a kitöltést, körvonalat és alakzatméreteket használja. A felső sor `grow = false` értékkel, az alsó sor `grow = true` értékkel működik.
 
-![Eredeti téglalap összehasonlítva 5 és 15 pont elmosódási sugarakkal, a növekedés ki- és bekapcsolásával](shape_blur_comparison.png)
+![Az eredeti téglalap összehasonlítva 5 és 15 pont elmosódási sugárral, a növekedés kikapcsolva és bekapcsolva](shape_blur_comparison.png)
 
-Ez a Java példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5 pont elmosódást alkalmaz, majd 15 pont elmosódásra frissíti a [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) újbóli meghívásával. Mindkét elmosódott állapotot menti, majd a [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) meghívásával elmenti az alakzatot elmosódás nélkül.
+Ez a Java példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5 pont elmosást alkalmaz, majd a [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) újbóli meghívásával 15 pont elmosásra frissíti. Mindkét elmosott állapotot elmenti, majd meghívja a [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) metódust és elmenti az árnyék nélküli alakzatot.
 
 ```java
 import com.aspose.slides.*;
@@ -319,18 +317,63 @@ try {
 }
 ```
 
-Az alakzat elmosódása egyszerre befolyásolja a kitöltést és a körvonalat. A lágy szélek effektus a forma széleit halványítja, míg az árnyék elmosódása csak az árnyékot lágyítja. A képtranszformációs effektusok a képtartalmon működnek; ez a példa közvetlenül a forma effektusformátumára alkalmazza az elmosódást, anélkül, hogy a formát képpé alakítaná.
+Az alakzat elmosása egyszerre a kitöltést és a körvonalat érinti. A lágy szélek hatás a forma széleit halványítja, míg az árnyék elmosása csak az árnyékot lágyítja. A képrétegezési hatások a képtartalmon működnek; ez a példa közvetlenül az alakzat effektusformátumán alkalmaz elmosást, anélkül, hogy az alakzatot képpé konvertálná.
+
+## **Kitöltés átfedés alkalmazása**
+
+Az alakzat [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) metódusa visszaadja az alap kitöltés beállításait. Hívja meg a [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) metódust, hogy egy második kitöltést adjon hozzá. A [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) által visszaadott átfedés [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) metódusával állítsa be az átfedés színét. Az [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) metódus egy [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) értéket vesz, amely meghatározza, hogyan kombinálódik a két kitöltés.
+
+A példa az eredeti kék téglalapot megtartja összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, majd a következő másolaton csak a keverési módot változtatja. Az utolsó másolaton a [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) eltávolítja az átfedést, hogy felfedje az alap kitöltést.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(Color.rgb(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(Color.rgb(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+PowerPointban a `Multiply` sötétíti a kék téglalapot, a `Screen` világosítja. Az átfedés eltávolítása után az utolsó téglalap egyezik az eredetivel.
+
+![Negyér téglalap PowerPointban, balról jobbra: eredeti kék, `Multiply`-szel sötétítve, `Screen`-nel világosítva, és az átfedés eltávolítása után újra kék](fill_overlay_comparison.png)
 
 ## **GYIK**
 
-**Alkalmazhatok több effektust ugyanarra az alakzatra?**
+**Alkalmazhatok több hatást ugyanarra az alakzatra?**
 
-Igen, különböző effektusokat, például árnyékot, tükröződést és ragyogást kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
+Igen, különböző hatásokat, például árnyékot, visszaverést és ragyogást kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
 
-**Milyen alakzatokra alkalmazhatok effektusokat?**
+**Milyen alakzatokra alkalmazhatok hatásokat?**
 
-Különféle alakzatokra alkalmazhat effektusokat, beleértve az automatikus alakzatokat, diagramokat, táblázatokat, képeket, SmartArt objektumokat, OLE objektumokat és egyebeket.
+Különféle alakzatokra alkalmazhat hatásokat, beleértve az automatikus alakzatokat, diagramokat, táblázatokat, képeket, SmartArt objektumokat, OLE objektumokat és egyebeket.
 
-**Alkalmazhatok effektusokat csoportosított alakzatokra?**
+**Alkalmazhatok hatásokat csoportosított alakzatokra?**
 
-Igen, csoportosított alakzatokra is alkalmazhat effektusokat. Az effektus az egész csoportra lesz alkalmazva.
+Igen, csoportosított alakzatokra is alkalmazhat hatásokat. A hatás az egész csoportra vonatkozik.

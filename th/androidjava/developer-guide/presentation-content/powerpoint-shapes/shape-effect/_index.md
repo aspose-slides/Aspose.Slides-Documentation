@@ -1,44 +1,44 @@
 ---
-title: ใช้เอฟเฟกต์รูปทรงในงานนำเสนอบน Android
-linktitle: เอฟเฟกต์รูปทรง
+title: ใช้เอฟเฟกต์รูปร่างในงานนำเสนอบน Android
+linktitle: เอฟเฟกต์รูปร่าง
 type: docs
 weight: 30
 url: /th/androidjava/shape-effect/
 keywords:
-- เอฟเฟกต์รูปทรง
+- เอฟเฟกต์รูปร่าง
 - เอฟเฟกต์เงา
 - เอฟเฟกต์การสะท้อน
-- เอฟเฟกต์เรืองแสง
-- เอฟเฟกต์ขอบนุ่ม
+- เอฟเฟกต์แสงสว่าง
+- เอฟเฟกต์ขอบอ่อน
 - รูปแบบเอฟเฟกต์
 - PowerPoint
-- งานนำเสนอ
+- การนำเสนอ
 - Android
 - Java
 - Aspose.Slides
-description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปทรงขั้นสูงโดยใช้ Aspose.Slides สำหรับ Android ผ่าน Java — สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพภายในไม่กี่วินาที."
+description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ Aspose.Slides สำหรับ Android ผ่าน Java—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในไม่กี่วินาที."
 ---
 ## **บทนำ**
 
-แม้เอฟเฟกต์ใน PowerPoint จะใช้เพื่อทำให้รูปทรงโดดเด่น, แต่พวกมันแตกต่างจาก [การเติม](/slides/th/androidjava/shape-formatting/#gradient-fill) หรือเส้นขอบ. การใช้เอฟเฟกต์ PowerPoint, คุณสามารถสร้างการสะท้อนที่ดูสมจริงบนรูปทรง, กระจายแสงเรืองแสงของรูปทรง, เป็นต้น.
+ขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้เพื่อทำให้รูปร่างโดดเด่นได้ แต่เอฟเฟกต์ต่างจาก [การเติม](/slides/th/androidjava/shape-formatting/#gradient-fill) หรือเค้าโครงเส้นขอบ การใช้เอฟเฟกต์ใน PowerPoint คุณสามารถสร้างเงาสะท้อนที่น่าเชื่อถือบนรูปร่าง, กระจายแสงสว่างของรูปร่าง ฯลฯ
 
-![เอฟเฟกต์รูปทรง](shape-effect.png)
+![เอฟเฟกต์รูปร่าง](shape-effect.png)
 
-PowerPoint มีเอฟเฟกต์ทั้งหมดหกแบบที่สามารถใช้กับรูปทรงได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟ็กต์กับรูปทรงหนึ่งรูปได้
+PowerPoint มีเอฟเฟกต์ทั้งหมดหกแบบที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถนำเอฟเฟกต์หนึ่งหรือหลายแบบไปใช้กับรูปร่างได้
 
-การผสมผสานของเอฟเฟกต์บางแบบดูดีกว่าแบบอื่น ๆ ดังนั้น PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset เป็นการผสมผสานของสองหรือมากกว่าเอฟเฟกต์ที่รู้ว่าดูดี วิธีนี้เมื่อเลือก Preset คุณจะไม่ต้องเสียเวลาทดสอบหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมที่ดี
+บางการผสมผสานของเอฟเฟกต์ดูดีกว่าการผสมผสานอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงให้ตัวเลือกภายใต้ **Preset** ตัวเลือก Preset เป็นการผสมผสานของสองหรือหลายเอฟเฟกต์ที่ทราบว่าดูดี วิธีนี้โดยการเลือก Preset คุณจะไม่ต้องเสียเวลาในการทดสอบหรือผสมผสานเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมผสานที่น่าพอใจ
 
-Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) ที่ช่วยให้คุณสามารถใช้เอฟเฟกต์เดียวกันกับรูปทรงในงานนำเสนอ PowerPoint
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) ที่ช่วยให้คุณนำเอฟเฟกต์เดียวกันไปใช้กับรูปร่างในงานนำเสนอ PowerPoint
 
-## **ใช้เอฟเฟกต์เงา**
+## **การใช้เอฟเฟกต์เงา**
 
-Aspose.Slides for Android via Java รองรับเงานอกและเงาภายในสำหรับรูปทรง คุณสามารถกำหนดสี, ทิศทาง, ระยะทางและรัศมีเบลอร์ของเงาให้ตรงกับการออกแบบงานนำเสนอของคุณ
+Aspose.Slides for Android via Java รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับสี, ทิศทาง, ระยะทางและรัศมีความเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
 
-### **ใช้เงานอก**
+### **การใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงแสดงเด่นเหนือพื้นหลังสไลด์ เงาจะขยายออกนอกขอบของรูปทรง ทำให้ดูเหมือนรูปทรงลอยขึ้นเหนือสไลด์ ปรับสี, ทิศทาง, ระยะและรัศมีเบลอร์ให้สอดคล้องกับแสงและสไตล์ของเทมเพลต
+ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นจากพื้นหลังสไลด์ เงาจะขยายเกินขอบของรูปร่าง ทำให้รูปร่างดูเหมือนลอยขึ้นเหนือสไลด์ ปรับสี, ทิศทาง, ระยะทางและรัศมีความเบลอร์ให้ตรงกับการจัดแสงและสไตล์ของเทมเพลตของคุณ
 
-This Java code shows how to apply the [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) to a rectangle:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) กับสี่เหลี่ยมผืนผ้า:
 
 ```java
 import com.aspose.slides.*;
@@ -62,11 +62,11 @@ try {
 
 ![เอฟเฟกต์เงา](shadow_effect.png)
 
-#### **ควบคุมทิศทางของเงาเมื่อรูปทรงหมุน**
+#### **การควบคุมทิศทางเงาขณะรูปร่างหมุน**
 
-ตามค่าเริ่มต้น, เงานอกจะหมุนตามรูปทรง. เพื่อทำให้รูปทรงที่มีการหมุนต่างกันดูเหมือนถูกส่องแสงจากทิศทางเดียวกัน, เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) ด้วยค่า `false` และใช้ [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) เพื่อให้เงาของพวกเขามีทิศทางเดียวกัน
+โดยค่าเริ่มต้น เงานอกจะหมุนพร้อมกับรูปร่าง เพื่อทำให้รูปร่างที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศเดียวกัน ให้เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) ด้วยค่า `false` และใช้ [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) เพื่อกำหนดทิศทางเงาให้เหมือนกัน
 
-ตัวอย่างสร้างลูกศรสีน้ำเงินสองลูกพร้อมเงาสีเทาที่เลื่อน 42 จุดไปทางขวา (0°) จากนั้นคัดลอกสไลด์และหมุนลูกศรทั้งสอง 90° ไปตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสีน้ำเงินสองตัวพร้อมเงาสีเทาที่เลื่อน 42 จุดไปทางขวา (0°) จากนั้นทำซ้ำสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
 
 ```java
 import com.aspose.slides.*;
@@ -104,17 +104,17 @@ try {
 }
 ```
 
-บนสไลด์ที่สอง ลูกศรซ้ายทำเงาตกลงด้านล่างขณะที่ลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
+บนสไลด์ที่สอง ลูกศรด้านซ้ายทำเงาให้ตกลงด้านล่าง ในขณะที่ลูกศรด้านขวายังคงทำเงาไปทางขวา ทิศทางที่ตั้งค่าไว้ยังคงเป็น 0° สำหรับเงาทั้งสอง
 
-![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90°. เงาทั้งสองเริ่มที่ด้านขวา. หลังจากหมุน, เงาจะย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ที่ด้านขวาของลูกศรขวา.](arrow-shadow-rotation.png)
+![การแสดงผล PowerPoint ก่อนและหลังการหมุน 90° ทั้งสองเงาเริ่มจากด้านขวา หลังการหมุน เงาจะย้ายไปด้านล่างของลูกศรซ้ายและอยู่ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
-### **ใช้เงาภายใน**
+### **การใช้เงาภายใน**
 
-เมื่อทำซ้ำสไตล์ภาพของเทมเพลต, ใช้เงาภายในเพื่อให้การ์ดหรือแผงมีลักษณะฝังลงไป เงานอกจะขยายออกนอกรูปทรงและทำให้ดูเหมือนยกขึ้น ส่วนเงาภายในจะทำให้ขอบภายในสีเข้มขึ้น
+เมื่อทำสำเนาลักษณะการออกแบบของเทมเพลต ใช้เงาภายในเพื่อให้การ์ดหรือแผงมีลักษณะสวนเข้า เงานอกจะขยายออกนอกรูปร่างและทำให้ดูเหมือนยกขึ้น ในขณะที่เงาภายในทำให้ขอบภายในของรูปร่างมีเงา
 
-เรียก [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) แล้วกำหนดค่าเงาที่ได้จาก [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) ค่ารัศมีเบลอร์ที่ใหญ่กว่าจะทำให้ขอบนุ่มขึ้น
+เรียก [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) จากนั้นกำหนดค่าเงาที่ได้จาก [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) ค่ารัศมีความเบลอร์ที่ใหญ่ขึ้นจะทำให้ขอบนุ่มขึ้น
 
-This Java example creates a light blue card with a dark gray inner shadow and saves it as a PPTX file. The shadow direction is 225 degrees, its distance is 7 points, and its blur radius is 6 points:
+ตัวอย่าง Java นี้สร้างการ์ดสีฟ้าอ่อนพร้อมเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX ทิศทางของเงาคือ 225 องศา ระยะทาง 7 จุด และรัศมีความเบลอร์ 6 จุด:
 
 ```java
 import com.aspose.slides.*;
@@ -144,13 +144,13 @@ try {
 
 ![สี่เหลี่ยมสีฟ้าอ่อนพร้อมเงาภายใน](inner_shadow_effect.png)
 
-หากต้องการลบเงาภายใน, เรียก [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) บนรูปแบบเอฟเฟกต์ของรูปทรง
+หากต้องการลบเงาภายใน ให้เรียก [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) บนฟอร์แมตเอฟเฟกต์ของรูปร่าง
 
-### **ใช้, เปลี่ยน, และลบเงาแบบตั้งล่วงหน้า**
+### **การใช้, เปลี่ยนแปลง, และลบ Preset Shadow**
 
-เรียก [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) และใช้ [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) หากต้องการสลับสไตล์, เปลี่ยน Preset บนรูปทรงเดียวกัน. เรียก [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) เพื่อเอาเงาออกโดยคงการเติมและเส้นขอบไว้
+เรียก [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) และใช้ [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) เพื่อสลับสไตล์ ให้เปลี่ยน Preset บนรูปร่างเดียวกัน เรียก [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) เพื่อลบเงาโดยคงการเติมและเค้าโครงไว้
 
-ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงกันบนสไลด์เดียว ทั้งสองเงาเลื่อน 10 จุด ทิศทาง 225° จะทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม, ส่วน 45° จะทำให้เงาที่สองอยู่ด้านล่างขวา
+ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงข้างกันในสไลด์เดียว ทั้งสองเงาเลื่อน 10 จุด ทิศทาง 225° จะวางเงาแรกไว้ด้านบนซ้ายของสี่เหลี่ยม และ 45° จะวางเงาที่สองไว้ด้านล่างขวา
 
 ```java
 import com.aspose.slides.*;
@@ -195,15 +195,15 @@ try {
 }
 ```
 
-| ต้นฉบับ | พรีเซ็ตแรก | พรีเซ็ตที่สอง | หลังการลบ |
+| ดั้งเดิม | Preset แรก | Preset ที่สอง | หลังจากลบ |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาตกด้านบนซ้าย](preset_shadow_top_left.png) | ![เงาตกด้านล่างขวา](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังลบ](preset_shadow_removed.png) |
 
-## **ใช้เอฟเฟกต์การสะท้อน**
+## **การใช้เอฟเฟกต์การสะท้อน**
 
-เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for Android via Java, คุณสามารถเพิ่มการสะท้อนแบบกระจกให้กับรูปทรง, ปรับพารามิเตอร์เช่น ระยะ, ความโปร่งแสงและขนาด. เอฟเฟกต์นี้ช่วยให้การนำเสนอของคุณดูเรียบหรูและเป็นมืออาชีพยิ่งขึ้น ใช้ง่ายด้วยโค้ดง่าย ๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อการออกแบบที่สอดคล้องกัน
+เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for Android via Java คุณสามารถเพิ่มการสะท้อนแบบกระจกบนรูปร่างโดยปรับพารามิเตอร์เช่น ระยะทาง, ความโปร่งใส, และขนาด เอฟเฟกต์นี้ช่วยเพิ่มความสวยงามของงานนำเสนอโดยทำให้รูปร่างดูขัดเกลาและเป็นมืออาชีพ ง่ายต่อการใช้งานด้วยโค้ดไม่กี่บรรทัด ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อการออกแบบที่สม่ำเสมอ
 
-This Java code shows how to apply the [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) to a shape:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) กับรูปร่าง:
 
 ```java
 import com.aspose.slides.*;
@@ -227,11 +227,11 @@ try {
 
 ![เอฟเฟกต์การสะท้อน](reflection_effect.png)
 
-## **ใช้เอฟเฟกต์เรืองแสง**
+## **การใช้เอฟเฟกต์แสงสว่างรอบรูป**
 
-เพื่อใช้เอฟเฟกต์เรืองแสงกับรูปทรงใน Aspose.Slides for Android via Java, คุณสามารถเพิ่มออร่าอ่อนแสงรอบรูปทรง, ปรับคุณสมบัติเช่น สีและขนาด. เอฟเฟกต์นี้ช่วยให้รูปทรงโดดเด่นและเพิ่มความน่าสนใจให้กับการนำเสนอ ใช้ง่ายด้วยโค้ดเพียงเล็กน้อยทำให้สไลด์ดูสวยงามยิ่งขึ้น
+เพื่อใช้เอฟเฟกต์แสงสว่างรอบรูปใน Aspose.Slides for Android via Java คุณสามารถเพิ่มออร่ารูมอ่อน ๆ รอบรูปร่างโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยให้รูปร่างโดดเด่นและเพิ่มองค์ประกอบภาพที่น่าสนใจให้กับการนำเสนอของคุณ ง่ายต่อการทำด้วยโค้ดเพียงเล็กน้อยและช่วยให้สไลด์ของคุณดูสวยงามยิ่งขึ้น
 
-This Java code shows how to apply the [เอฟเฟกต์เรืองแสง](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) to a shape:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์แสงสว่างรอบรูป](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) กับรูปร่าง:
 
 ```java
 import com.aspose.slides.*;
@@ -252,13 +252,13 @@ try {
 }
 ```
 
-![เอฟเฟกต์เรืองแสง](glow_effect.png)
+![เอฟเฟกต์แสงสว่างรอบรูป](glow_effect.png)
 
-## **ใช้เอฟเฟกต์ขอบเบา**
+## **การใช้เอฟเฟกต์ขอบอ่อน**
 
-เพื่อใช้เอฟเฟกต์ขอบเบาใน Aspose.Slides for Android via Java, คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอรอบขอบของรูปทรง เอฟเฟกต์นี้ให้ลุคที่ละเอียดอ่อนและพรีเมี่ยม เหมาะกับการออกแบบที่ต้องการความนุ่มนวล สามารถปรับพารามิเตอร์เช่น รัศมีเพื่อให้ได้ผลลัพธ์ที่ต้องการบนรูปทรงต่าง ๆ ในงานนำเสนอของคุณ
+เพื่อใช้เอฟเฟกต์ขอบอ่อนใน Aspose.Slides for Android via Java คุณสามารถสร้างการเปลี่ยนแปลงที่นุ่มและเบลอร์รอบขอบของรูปร่าง เอฟเฟกต์นี้ให้รูปลักษณ์ที่ละเอียดอ่อนและเป็นมืออาชีพ เหมาะสำหรับการออกแบบที่ต้องการลุคที่อ่อนโยน คุณสามารถปรับพารามิเตอร์เช่น รัศมีเพื่อให้ได้ผลลัพธ์ตามต้องการบนรูปร่างต่าง ๆ ในงานนำเสนอ
 
-This Java code shows how to apply the [เอฟเฟกต์ขอบนุ่ม](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) to a shape:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์ขอบอ่อน](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) กับรูปร่าง:
 
 ```java
 import com.aspose.slides.*;
@@ -277,19 +277,19 @@ try {
 }
 ```
 
-![เอฟเฟกต์ขอบนุ่ม](soft_edges_effect.png)
+![เอฟเฟกต์ขอบอ่อน](soft_edges_effect.png)
 
-## **ใช้เอฟเฟกต์เบลอ**
+## **การใช้เอฟเฟกต์เบลอร์**
 
-ใช้ Blur ของรูปทรงเพื่อทำให้การเติมและเส้นขอบของรูปทรงนุ่มลงขณะยังคงรักษารูปแบบที่แก้ไขได้ เรียก [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) บนรูปแบบเอฟเฟกต์ของรูปทรง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ, ค่าที่ใหญ่กว่าจะทำให้เบลอแรงขึ้น รัศมี 0 จะไม่เปลี่ยนรูปลักษณ์
+ใช้เบลอร์บนรูปร่างเพื่อทำให้การเติมและเค้าโครงของรูปร่างนุ่มลงในขณะที่ยังคงสามารถแก้ไขรูปร่างได้เรียก [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) บนฟอร์แมตเอฟเฟกต์ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ โดยค่าที่ใหญ่กว่าจะทำให้เบลอร์แรงขึ้น รัศมี 0 จะไม่เปลี่ยนลักษณะใด ๆ
 
-การตั้งค่า [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ เมื่อ `false`, เบลอจะถูกตัดตามขอบที่วาดไว้รวมถึงเส้นขอบ; เมื่อ `true`, เบลอสามารถขยายออกนอกขอบเหล่านั้นได้ ทั้งสองการตั้งค่าไม่ทำให้ตำแหน่งหรือขนาดของรูปทรงเปลี่ยนไป
+การตั้งค่า [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ เมื่อเป็น `false` เบลอร์จะถูกตัดที่ขอบที่วาดเดิมรวมถึงเค้าโครง เมื่อเป็น `true` เบลอร์สามารถขยายออกนอกขอบนั้นได้ ทั้งสองค่าจะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปร่าง
 
-การเปรียบเทียบด้านล่างใช้การเติม, เส้นขอบและขนาดรูปทรงเดียวกันทั้งหมด แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`
+การเปรียบเทียบด้านล่างใช้การเติม, เค้าโครง, และขนาดรูปร่างเดียวกันตลอด แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`
 
-![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอ 5 และ 15 จุด, โดยที่ grow ปิดและเปิดใช้งาน](shape_blur_comparison.png)
+![สี่เหลี่ยมเดิมเทียบกับรัศมีเบลอร์ 5 และ 15 จุด โดยมีการเปิด/ปิดการขยาย](shape_blur_comparison.png)
 
-ตัวอย่าง Java นี้สร้างสี่เหลี่ยมสีส้มพร้อมเส้นขอบสีน้ำเงินเข้ม, ใช้เบลอ 5 จุด, แล้วอัปเดตเป็นเบลอ 15 จุดโดยเรียก [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) อีกครั้ง บันทึกสถานะเบลอทั้งสอง แล้วเรียก [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) และบันทึกรูปทรงโดยไม่มีเบลอ
+ตัวอย่าง Java นี้สร้างสี่เหลี่ยมผืนผ้าสีส้มพร้อมเค้าโครงสีน้ำเงินเข้ม ใช้เบลอร์ 5 จุด แล้วอัปเดตเป็นเบลอร์ 15 จุดโดยเรียก [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) อีกครั้ง บันทึกสถานะเบลอร์ทั้งสอง จากนั้นเรียก [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) และบันทึกรูปร่างโดยไม่มีเบลอร์
 
 ```java
 import com.aspose.slides.*;
@@ -319,18 +319,63 @@ try {
 }
 ```
 
-Blur ของรูปทรงมีผลต่อการเติมและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบเบานุ่มทำให้ขอบรูปทรงจางลง, ในขณะที่ Blur ของเงาจะทำให้เงานุ่มลงเท่านั้น เอฟเฟกต์การแปลงภาพทำงานกับเนื้อหาภาพ; ตัวอย่างนี้ใช้ Blur โดยตรงบนรูปแบบเอฟเฟกต์ของรูปทรงโดยไม่ต้องแปลงรูปทรงเป็นภาพ
+เบลอร์บนรูปร่างทำให้การเติมและเค้าโครงเปลี่ยนร่วมกัน เอฟเฟกต์ขอบอ่อนทำให้ขอบของรูปร่างจางลง ในขณะที่เบลอร์ของเงาเบลอร์เฉพาะเงา การแปลงภาพทำงานบนเนื้อหาภาพ; ตัวอย่างนี้ใช้เบลอร์โดยตรงบนฟอร์แมตเอฟเฟกต์ของรูปร่างโดยไม่ต้องแปลงรูปร่างเป็นภาพ
+
+## **การใช้เอฟเฟกต์ Fill Overlay**
+
+เมธอด [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) ของรูปร่างจะคืนค่าการตั้งค่าการเติมพื้นฐาน เรียก [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) เพื่อเพิ่มการเติมที่สอง ใช้ [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) บน overlay ที่ได้จาก [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) เพื่อกำหนดสีของ overlay เมธอด [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) รับค่า [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) ที่ควบคุมการผสานสองการเติมเข้าด้วยกัน
+
+ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินเดิมไว้เพื่อเปรียบเทียบ ใช้การเติมสีปะการังทึบบนสำเนา แล้วเปลี่ยนโหมดการผสานบนสำเนาถัดไป ในสำเนาสุดท้าย [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) ลบ overlay เพื่อเปิดเผยการเติมพื้นฐาน
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(Color.rgb(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(Color.rgb(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+ใน PowerPoint `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินเข้มขึ้นและ `Screen` ทำให้สว่างขึ้น หลังจากลบ overlay สี่เหลี่ยมสุดท้ายจะตรงกับสี่เหลี่ยมเดิม
+
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีน้ำเงินเดิม, ดำสลัวด้วย Multiply, สว่างด้วย Screen, และสีน้ำเงินอีกครั้งหลังลบ overlay](fill_overlay_comparison.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถใช้เอฟเฟกต์หลายรายการกับรูปทรงเดียวกันได้หรือไม่?**
+**ฉันสามารถใช้หลายเอฟเฟกต์บนรูปร่างเดียวกันได้หรือไม่?**
 
-ได้, คุณสามารถผสมเอฟเฟกต์ต่าง ๆ เช่น เงา, การสะท้อนและเรืองแสงบนรูปทรงเดียวกันเพื่อให้ได้ลุคที่ไดนามิกมากขึ้น
+ได้ คุณสามารถผสมผสานเอฟเฟกต์ต่าง ๆ เช่น เงา, การสะท้อน, และแสงสว่างรอบรูป บนรูปร่างเดียวกันเพื่อสร้างลักษณะที่ดิมไดนามิกมากขึ้น
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปทรงใดได้บ้าง?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างประเภทใดได้บ้าง?**
 
-คุณสามารถใช้เอฟเฟกต์กับรูปทรงหลากหลายรวมถึงรูปออโตชป์, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่น ๆ
+คุณสามารถใช้เอฟเฟกต์กับรูปร่างหลากหลายประเภท เช่น รูปร่างอัตโนมัติ, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE, และอื่น ๆ
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปทรงที่จัดกลุ่มได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างที่รวมกันเป็นกลุ่มได้หรือไม่?**
 
-ได้, คุณสามารถใช้เอฟเฟกต์กับรูปทรงที่จัดกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด
+ได้ คุณสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดเป็นกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมดโดยรวม

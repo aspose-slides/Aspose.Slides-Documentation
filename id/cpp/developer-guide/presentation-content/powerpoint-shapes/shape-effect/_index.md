@@ -8,8 +8,8 @@ keywords:
 - efek bentuk
 - efek bayangan
 - efek refleksi
-- efek cahaya
-- efek tepi lembut
+- efek kilau
+- efek ujung lembut
 - format efek
 - PowerPoint
 - presentasi
@@ -17,27 +17,27 @@ keywords:
 - Aspose.Slides
 description: "Ubah file PPT dan PPTX Anda dengan efek bentuk lanjutan menggunakan Aspose.Slides untuk C++ — buat slide yang menarik dan profesional dalam hitungan detik."
 ---
-## **Pendahuluan**
+## **Pengenalan**
 
-Sementara efek di PowerPoint dapat digunakan untuk menonjolkan sebuah bentuk, mereka berbeda dari [isian](/slides/id/cpp/shape-formatting/#gradient-fill) atau garis luar. Dengan menggunakan efek PowerPoint, Anda dapat membuat refleksi yang meyakinkan pada sebuah bentuk, menyebarkan cahaya bentuk, dll.
+Sementara efek di PowerPoint dapat digunakan untuk menonjolkan sebuah bentuk, efek tersebut berbeda dari [isi](/slides/id/cpp/shape-formatting/#gradient-fill) atau garis tepi. Dengan menggunakan efek PowerPoint, Anda dapat membuat refleksi yang meyakinkan pada sebuah bentuk, menyebarkan cahaya bersinar pada bentuk, dll.
 
-![Efek Bentuk](shape-effect.png)
+![Efek bentuk](shape-effect.png)
 
-PowerPoint menyediakan enam efek yang dapat diterapkan pada bentuk. Anda dapat menerapkan satu atau beberapa efek pada sebuah bentuk.
+PowerPoint menyediakan enam efek yang dapat diterapkan pada bentuk. Anda dapat menerapkan satu atau lebih efek pada sebuah bentuk.
 
-Beberapa kombinasi efek terlihat lebih baik daripada yang lain. Karena itu, PowerPoint memiliki opsi di bawah **Preset**. Opsi Preset pada dasarnya adalah kombinasi dua atau lebih efek yang diketahui terlihat bagus bersama. Dengan cara ini, dengan memilih preset, Anda tidak perlu membuang waktu menguji atau menggabungkan efek yang berbeda untuk menemukan kombinasi yang bagus.
+Beberapa kombinasi efek terlihat lebih baik daripada yang lain. Karena itu, PowerPoint memiliki opsi di bawah **Preset**. Opsi Preset pada dasarnya merupakan kombinasi dua atau lebih efek yang diketahui terlihat bagus bersama. Dengan cara ini, dengan memilih preset, Anda tidak perlu membuang waktu menguji atau menggabungkan efek yang berbeda untuk menemukan kombinasi yang tepat.
 
 Aspose.Slides menyediakan properti dan metode di bawah kelas [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) yang memungkinkan Anda menerapkan efek yang sama pada bentuk dalam presentasi PowerPoint.
 
-## **Terapkan Efek Bayangan**
+## **Menerapkan Efek Bayangan**
 
-Aspose.Slides untuk C++ mendukung bayangan luar dan dalam untuk bentuk. Anda dapat menyesuaikan warna, arah, jarak, dan radius blur mereka agar sesuai dengan desain presentasi Anda.
+Aspose.Slides for C++ mendukung bayangan luar dan dalam untuk bentuk. Anda dapat menyesuaikan warna, arah, jarak, dan radius blur mereka agar sesuai dengan desain presentasi Anda.
 
-### **Terapkan Bayangan Luar**
+### **Menerapkan Bayangan Luar**
 
-Gunakan bayangan luar untuk membuat kartu atau panel menonjol terhadap latar belakang slide. Bayangan tersebut meluas melampaui tepi bentuk, menciptakan kesan bahwa bentuk terangkat di atas slide. Sesuaikan warna, arah, jarak, dan radius blur-nya agar cocok dengan pencahayaan dan gaya templat Anda.
+Gunakan bayangan luar untuk membuat kartu atau panel menonjol di latar belakang slide. Bayangan meluas melampaui tepi bentuk, menciptakan kesan bentuk terangkat di atas slide. Sesuaikan warna, arah, jarak, dan radius blur agar sesuai dengan pencahayaan dan gaya templat Anda.
 
-Kode C++ berikut menunjukkan cara menerapkan [efek bayangan luar](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) ke sebuah persegi panjang:
+Kode C++ ini menunjukkan cara menerapkan [efek bayangan luar](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) pada sebuah persegi panjang:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -69,13 +69,13 @@ outerShadowEffect->set_Direction(45.0f);
 presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Efek Bayangan](shadow_effect.png)
+![Efek bayangan](shadow_effect.png)
 
-#### **Kontrol Arah Bayangan Saat Bentuk Berputar**
+#### **Mengontrol Arah Bayangan Saat Bentuk Diputar**
 
 Secara default, bayangan luar berputar bersama bentuknya. Untuk membuat bentuk dengan rotasi berbeda tampak diterangi dari arah yang sama, panggil [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) dengan `false` dan gunakan [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) untuk memberikan bayangan mereka sudut yang sama.
 
-Contoh ini membuat dua panah dengan bayangan abu-abu yang bergeser ke kanan (0°). Kemudian slide diduplikasi dan kedua panah diputar 90° searah jarum jam.
+Contoh membuat dua panah dengan bayangan abu‑abu yang dipindahkan ke kanan (0°). Kemudian slide diduplikasi dan kedua panah diputar 90° searah jarum jam.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-Pada slide kedua, panah kiri melemparkan bayangannya ke bawah, sementara panah kanan masih melemparkan bayangannya ke kanan. Arah yang dikonfigurasi tetap 0° untuk kedua bayangan.
+Pada slide kedua, panah kiri menjatuhkan bayangannya ke bawah, sementara panah kanan masih menjatuhkan bayangannya ke kanan. Arah yang dikonfigurasi tetap 0° untuk kedua bayangan.
 
-![Render PowerPoint sebelum dan sesudah rotasi 90°. Kedua bayangan mulai di kanan. Setelah rotasi, bayangan bergerak di bawah panah kiri dan tetap di kanan panah kanan.](arrow-shadow-rotation.png)
+![Render PowerPoint sebelum dan sesudah rotasi 90°. Kedua bayangan mulai di kanan. Setelah rotasi, bayangan berpindah ke bawah panah kiri dan tetap di kanan panah kanan.](arrow-shadow-rotation.png)
 
-### **Terapkan Bayangan Dalam**
+### **Menerapkan Bayangan Dalam**
 
-Saat mereproduksi gaya visual templat, gunakan bayangan dalam untuk memberi kartu atau panel tampilan terpotong. Bayangan luar meluas di luar bentuk dan membuatnya tampak terangkat, sementara bayangan dalam meneduhkan bagian dalam tepinya.
+Saat mereproduksi gaya visual templat, gunakan bayangan dalam untuk memberi kartu atau panel tampilan terukir. Bayangan luar meluas di luar bentuk dan membuatnya tampak terangkat, sementara bayangan dalam meneduhkan bagian dalam tepinya.
 
 Panggil [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), lalu konfigurasi [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Nilai radius blur yang lebih besar menghasilkan tepi yang lebih lembut.
 
-Contoh C++ berikut membuat kartu biru muda dengan bayangan dalam abu-abu gelap dan menyimpannya sebagai file PPTX:
+Contoh C++ ini membuat kartu biru muda dengan bayangan dalam abu‑abu gelap dan menyimpannya sebagai file PPTX:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -179,11 +179,11 @@ presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 
 Untuk menghapus bayangan dalam, panggil [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) pada format efek bentuk.
 
-### **Terapkan, Ubah, dan Hapus Bayangan Preset**
+### **Menerapkan, Mengubah, dan Menghapus Bayangan Preset**
 
-Panggil [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) dan gunakan [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) untuk memilih sebuah [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Untuk beralih gaya, ubah preset pada bentuk yang sama. Panggil [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) untuk menghapus bayangan sambil mempertahankan isian dan garis luar.
+Panggil [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) dan gunakan [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) untuk memilih [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Untuk mengganti gaya, ubah preset pada bentuk yang sama. Panggil [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) untuk menghapus bayangan sambil mempertahankan isi dan garis tepi.
 
-Contoh ini menjaga salinan persegi panjang pada setiap tahap. Kedua bayangan bergeser 10 poin. Arah 225° menempatkan bayangan pertama di atas dan kiri persegi panjang, dan 45° menempatkan bayangan kedua di bawah dan kanan.
+Contoh ini menyimpan salinan persegi panjang pada tiap tahap. Kedua bayangan dipindahkan sejauh 10 poin. Arah 225° menempatkan bayangan pertama di atas dan ke kiri persegi panjang, dan 45° menempatkan bayangan kedua di bawah dan ke kanan.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -250,15 +250,15 @@ textFrame->set_Text(u"No shadow");
 presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 ```
 
-| Asli | Preset pertama | Preset kedua | Setelah penghapusan |
+| Asli | Preset pertama | Preset kedua | Setelah dihapus |
 | :---: | :---: | :---: | :---: |
-| ![Tidak ada bayangan](preset_shadow_original.png) | ![Bayangan Atas Kiri](preset_shadow_top_left.png) | ![Bayangan Kanan Bawah](preset_shadow_bottom_right.png) | ![Tidak ada bayangan setelah penghapusan](preset_shadow_removed.png) |
+| ![Tanpa bayangan](preset_shadow_original.png) | ![Bayangan Drop Kiri Atas](preset_shadow_top_left.png) | ![Bayangan Drop Kanan Bawah](preset_shadow_bottom_right.png) | ![Tanpa bayangan setelah dihapus](preset_shadow_removed.png) |
 
-## **Terapkan Efek Refleksi**
+## **Menerapkan Efek Refleksi**
 
-Untuk menerapkan efek refleksi dalam Aspose.Slides untuk C++, Anda dapat menambahkan refleksi seperti cermin pada bentuk, menyesuaikan parameter seperti jarak, transparansi, dan ukuran. Efek ini meningkatkan estetika presentasi Anda dengan memberikan bentuk tampilan yang lebih halus dan canggih. Mudah diimplementasikan dengan kode sederhana, memungkinkan penerapan cepat pada banyak elemen untuk desain yang konsisten.
+Untuk menerapkan efek refleksi di Aspose.Slides for C++, Anda dapat menambahkan refleksi seperti cermin pada bentuk, menyesuaikan parameter seperti jarak, transparansi, dan ukuran. Efek ini meningkatkan estetika presentasi Anda dengan memberi bentuk tampilan yang lebih halus dan elegan. Implementasinya mudah dengan kode sederhana, memungkinkan penerapan cepat pada beberapa elemen untuk desain yang konsisten.
 
-Kode C++ berikut menunjukkan cara menerapkan [efek refleksi](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) ke sebuah bentuk:
+Kode C++ ini menunjukkan cara menerapkan [efek refleksi](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) pada sebuah bentuk:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -289,13 +289,13 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Efek Refleksi](reflection_effect.png)
+![Efek refleksi](reflection_effect.png)
 
-## **Terapkan Efek Cahaya**
+## **Menerapkan Efek Kilau**
 
-Untuk menerapkan efek cahaya pada bentuk dalam Aspose.Slides untuk C++, Anda dapat menambahkan aura lembut yang bersinar di sekitar bentuk, menyesuaikan properti seperti warna dan ukuran. Efek ini membantu bentuk menonjol dan menambahkan elemen visual yang menarik pada presentasi Anda. Mudah diimplementasikan dengan kode minimal, memperbaiki tampilan keseluruhan slide.
+Untuk menerapkan efek kilau pada bentuk di Aspose.Slides for C++, Anda dapat menambahkan aura lembut yang bercahaya di sekitar bentuk, menyesuaikan properti seperti warna dan ukuran. Efek ini membantu bentuk menonjol dan menambah elemen visual yang menarik pada presentasi Anda. Implementasinya mudah dengan kode minimal, meningkatkan tampilan keseluruhan slide.
 
-Kode C++ berikut menunjukkan cara menerapkan [efek cahaya](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) ke sebuah bentuk:
+Kode C++ ini menunjukkan cara menerapkan [efek kilau](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) pada sebuah bentuk:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -326,13 +326,13 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Efek Cahaya](glow_effect.png)
+![Efek kilau](glow_effect.png)
 
-## **Terapkan Efek Tepi Lembut**
+## **Menerapkan Efek Ujung Lembut**
 
-Untuk menerapkan efek tepi lembut dalam Aspose.Slides untuk C++, Anda dapat membuat transisi halus dan kabur di sekitar tepi bentuk. Efek ini menambahkan tampilan yang lebih halus dan halus, cocok untuk desain yang memerlukan penampilan lembut. Anda dapat dengan mudah menyesuaikan parameter seperti radius untuk mencapai efek yang diinginkan pada berbagai bentuk dalam presentasi Anda.
+Untuk menerapkan efek ujung lembut di Aspose.Slides for C++, Anda dapat membuat transisi halus dan kabur di sekitar tepi bentuk. Efek ini menambahkan tampilan yang lebih halus dan halus, cocok untuk desain yang membutuhkan penampilan lembut. Anda dapat dengan mudah menyesuaikan parameter seperti radius untuk mencapai efek yang diinginkan pada berbagai bentuk dalam presentasi.
 
-Kode C++ berikut menunjukkan cara menerapkan [efek tepi lembut](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) ke sebuah bentuk:
+Kode C++ ini menunjukkan cara menerapkan [ujung lembut](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) pada sebuah bentuk:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -359,19 +359,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Efek Tepi Lembut](soft_edges_effect.png)
+![Efek ujung lembut](soft_edges_effect.png)
 
-## **Terapkan Efek Blur**
+## **Menerapkan Efek Blur**
 
-Gunakan blur bentuk untuk melunakkan isian dan garis luar bentuk sambil tetap mempertahankan bentuk dapat diedit. Panggil [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) pada format efek bentuk. Radius diukur dalam poin (1/72 inci): gunakan nilai non-negatif, dengan nilai yang lebih besar menghasilkan blur yang lebih kuat. Radius nol tidak mengubah tampilan.
+Gunakan blur bentuk untuk melunakkan isi dan garis tepi bentuk sambil mempertahankan bentuk dapat diedit. Panggil [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) pada format efek bentuk. Radius diukur dalam poin (1/72 inci): gunakan nilai non‑negatif, dengan nilai yang lebih besar menghasilkan blur yang lebih kuat. Radius nol tidak mengubah penampilan.
 
-Pengaturan [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) mengontrol batas tampak efek. Dengan `false`, blur dipotong pada batas asli yang digambar, termasuk garis luar. Dengan `true`, blur dapat meluas melampaui batas tersebut. Tidak ada pengaturan yang mengubah posisi atau dimensi bentuk.
+Pengaturan [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) mengontrol batas tampak efek. Dengan `false`, blur dipotong pada batas yang digambar semula, termasuk garis tepi. Dengan `true`, blur dapat melampaui batas tersebut. Kedua pengaturan tidak mengubah posisi atau dimensi bentuk.
 
-Perbandingan di bawah menggunakan isian, garis luar, dan dimensi bentuk yang sama sepanjang waktu. Baris atas menggunakan `grow = false`; baris bawah menggunakan `grow = true`.
+Perbandingan di bawah menggunakan isi, garis tepi, dan dimensi bentuk yang sama sepanjang waktu. Baris atas menggunakan `grow = false`; baris bawah menggunakan `grow = true`.
 
 ![Persegi panjang asli dibandingkan dengan radius blur 5 dan 15 poin, dengan grow dinonaktifkan dan diaktifkan](shape_blur_comparison.png)
 
-Contoh C++ ini membuat persegi panjang oranye dengan garis luar biru tua, menerapkan blur 5 poin, lalu memperbaruinya menjadi blur 15 poin dengan memanggil [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) lagi. Ia menyimpan kedua keadaan blur, lalu memanggil [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) dan menyimpan bentuk tanpa blur.
+Contoh C++ ini membuat persegi panjang oranye dengan garis tepi biru tua, menerapkan blur 5 poin, lalu memperbarui ke blur 15 poin dengan memanggil [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) lagi. Kedua keadaan blur disimpan, kemudian [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) dipanggil dan bentuk disimpan tanpa blur.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,18 +411,75 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Blur bentuk memengaruhi isian dan garis luar bersama. Efek tepi lembut memudarkan tepi bentuk, sedangkan blur bayangan melunakkan hanya bayangan. Efek transformasi gambar beroperasi pada konten gambar; contoh ini menerapkan blur langsung pada format efek bentuk tanpa mengonversi bentuk menjadi gambar.
+Blur bentuk memengaruhi isi dan garis tepi bersama. Efek ujung lembut memudarkan tepi bentuk, sementara blur bayangan melunakkan hanya bayangan. Efek transformasi gambar beroperasi pada konten gambar; contoh ini menerapkan blur langsung pada format efek bentuk tanpa mengubah bentuk menjadi gambar.
+
+## **Menerapkan Overlay Isi**
+
+Metode [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) sebuah bentuk mengembalikan format isi dasar. Panggil [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) untuk menambahkan isi kedua. Gunakan [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) pada overlay yang dikembalikan oleh [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) untuk menetapkan warna overlay. Berikan nilai [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) ke [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) untuk mengontrol cara dua isi digabungkan.
+
+Contoh ini mempertahankan persegi panjang biru asli untuk perbandingan. Ia menerapkan overlay solid coral pada salinan, lalu mengubah hanya mode blend pada salinan berikutnya. Pada salinan terakhir, [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) menghapus overlay untuk memperlihatkan isi dasar.
+
+```cpp
+#include <DOM/Effects/IFillOverlay.h>
+#include <DOM/FillBlendMode.h>
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto original = shapes->AddAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+original->get_FillFormat()->set_FillType(FillType::Solid);
+original->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(80, 140, 200));
+original->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+auto multiply = shapes->AddClone(original);
+multiply->set_X(170);
+multiply->get_EffectFormat()->EnableFillOverlayEffect();
+auto overlay = multiply->get_EffectFormat()->get_FillOverlayEffect();
+overlay->get_FillFormat()->set_FillType(FillType::Solid);
+overlay->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(200, 100, 80));
+overlay->set_Blend(FillBlendMode::Multiply);
+
+auto screen = shapes->AddClone(multiply);
+screen->set_X(330);
+screen->get_EffectFormat()->get_FillOverlayEffect()->set_Blend(FillBlendMode::Screen);
+
+auto removed = shapes->AddClone(multiply);
+removed->set_X(490);
+removed->get_EffectFormat()->DisableFillOverlayEffect();
+
+presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
+```
+
+Di PowerPoint, `Multiply` menggelapkan persegi panjang biru dan `Screen` mencerahkannya. Setelah overlay dihapus, persegi panjang terakhir kembali ke warna asli.
+
+![Empat persegi panjang di PowerPoint, dari kiri ke kanan: biru asli, gelap dengan Multiply, terang dengan Screen, dan biru lagi setelah overlay dihapus](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**Bisakah saya menerapkan beberapa efek pada bentuk yang sama?**
+**Apakah saya dapat menerapkan beberapa efek pada bentuk yang sama?**
 
-Ya, Anda dapat menggabungkan berbagai efek, seperti bayangan, refleksi, dan cahaya, pada satu bentuk untuk menciptakan penampilan yang lebih dinamis.
+Ya, Anda dapat menggabungkan berbagai efek, seperti bayangan, refleksi, dan kilau, pada satu bentuk untuk menciptakan tampilan yang lebih dinamis.
 
-**Bentuk apa yang dapat saya terapkan efek?**
+**Bentuk apa yang dapat saya beri efek?**
 
-Anda dapat menerapkan efek pada berbagai bentuk, termasuk autoshape, diagram, tabel, gambar, objek SmartArt, objek OLE, dan lainnya.
+Anda dapat menerapkan efek pada berbagai bentuk, termasuk autoshape, bagan, tabel, gambar, objek SmartArt, objek OLE, dan lainnya.
 
-**Bisakah saya menerapkan efek pada bentuk yang dikelompokkan?**
+**Apakah saya dapat menerapkan efek pada bentuk yang dikelompokkan?**
 
 Ya, Anda dapat menerapkan efek pada bentuk yang dikelompokkan. Efek akan diterapkan pada seluruh grup.

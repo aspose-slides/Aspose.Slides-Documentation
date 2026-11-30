@@ -9,36 +9,36 @@ keywords:
 - эффект тени
 - эффект отражения
 - эффект свечения
-- эффект мягких краёв
+- эффект мягких краев
 - формат эффекта
 - PowerPoint
 - презентация
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Преобразуйте свои файлы PPT и PPTX с помощью продвинутых эффектов фигур, используя JavaScript и Aspose.Slides для Node.js — создавайте впечатляющие, профессиональные слайды за секунды."
+description: "Преобразуйте свои файлы PPT и PPTX с помощью продвинутых эффектов фигур, используя JavaScript и Aspose.Slides для Node.js — создайте впечатляющие, профессиональные слайды за секунды."
 ---
 ## **Введение**
 
-В то время как эффекты в PowerPoint можно использовать, чтобы выделить объект, они отличаются от [заполнений](/slides/ru/nodejs-java/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint вы можете создавать правдоподобные отражения на объекте, распространять сияние объекта и т.п.
+Хотя эффекты в PowerPoint могут использоваться для выделения фигуры, они отличаются от [заполнений](/slides/ru/nodejs-java/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint можно создать убедительные отражения на фигуре, распространить её сияние и т.д.
 
-![Эффект формы](shape-effect.png)
+![Эффекты фигуры](shape-effect.png)
 
-PowerPoint предоставляет шесть эффектов, которые можно применять к объектам. Вы можете применить один или несколько эффектов к объекту.
+PowerPoint предоставляет шесть эффектов, которые можно применять к фигурам. Вы можете применять один или несколько эффектов к одной фигуре.
 
-Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине PowerPoint предлагает параметры в разделе **Preset**. Параметры Preset представляют собой комбинации двух и более эффектов, которые известны как подходящие. Таким образом, выбирая предустановку, вам не придётся тратить время на тестирование или комбинирование разных эффектов в поисках хорошей комбинации.
+Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине в PowerPoint есть параметры под **Preset**. Параметры Preset представляют собой комбинации двух и более эффектов, которые, как известно, выглядят хорошо. Таким образом, выбрав предустановку, вам не придётся тратить время на тестирование или комбинирование разных эффектов в поисках удачной комбинации.
 
-Aspose.Slides предлагает свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/), позволяющие применять те же эффекты к объектам в презентациях PowerPoint.
+Aspose.Slides предоставляет свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/), позволяющие применять те же эффекты к фигурам в презентациях PowerPoint.
 
-## **Применить эффект тени**
+## **Применение эффекта тени**
 
-Aspose.Slides for Node.js via Java поддерживает внешние и внутренние тени для объектов. Вы можете настраивать их цвет, направление, расстояние и радиус размытия, чтобы они соответствовали дизайну вашей презентации.
+Aspose.Slides for Node.js via Java поддерживает внешние и внутренние тени для фигур. Вы можете настроить их цвет, направление, расстояние и радиус размытия, чтобы они соответствовали дизайну вашей презентации.
 
-### **Применить внешнюю тень**
+### **Применение внешней тени**
 
-Используйте внешнюю тень, чтобы карточка или панель выделялись на фоне слайда. Тень выходит за границы объекта, создавая ощущение, что объект приподнят над слайдом. Настройте её цвет, направление, расстояние и радиус размытия в соответствии со светом и стилем вашего шаблона.
+Используйте внешнюю тень, чтобы карта или панель выделялась на фоне слайда. Тень выходит за пределы краёв фигуры, создавая впечатление, что фигура поднята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия в соответствии со светом и стилем вашего шаблона.
 
-Этот JavaScript‑код демонстрирует, как применить [внешний эффект тени](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) к прямоугольнику:
+Этот JavaScript‑код показывает, как применить [внешний эффект тени](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) к прямоугольнику:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -63,11 +63,11 @@ try {
 
 ![Эффект тени](shadow_effect.png)
 
-#### **Управление направлением тени при повороте объекта**
+#### **Управление направлением тени при вращении фигуры**
 
-По умолчанию внешняя тень вращается вместе с объектом. Чтобы объекты с разными поворотами выглядели освещёнными из одного направления, вызовите [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) со значением `false` и используйте [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection), чтобы задать одинаковое направление теням.
+По умолчанию внешняя тень вращается вместе с фигурой. Чтобы фигуры с разными вращениями казались освещёнными из одного направления, вызовите [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) со значением `false` и используйте [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection), чтобы задать тени одинаковое направление.
 
-В примере создаются две синие стрелки с серыми тенями, смещёнными на 42 пункта вправо (0°). Затем дублируется слайд, и обе стрелки поворачиваются на 90° по часовой стрелке.
+В примере создаются две синие стрелки с серыми тенями, смещёнными на 42 пункта вправо (0°). Затем дублируется слайд и обе стрелки вращаются на 90° по часовой стрелке.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-На втором слайде левая стрелка отбрасывает тень вниз, тогда как правая стрелка по‑прежнему отбрасывает тень направо. Настроенное направление остаётся 0° для обеих теней.
+На втором слайде левая стрелка отбрасывает тень вниз, а правая стрелка всё ещё отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
 
-![Отображение PowerPoint до и после поворота на 90°. Обе тени начинаются справа. После поворота тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
+![Отрисовка PowerPoint до и после вращения на 90°. Обе тени начинаются справа. После вращения тень переходит ниже левой стрелки и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
 
-### **Применить внутреннюю тень**
+### **Применение внутренней тени**
 
-При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карточке или панели врезанные границы. Внешняя тень выходит за пределы объекта и создаёт эффект поднятости, тогда как внутренняя тень затемняет внутренние границы.
+При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карте или панели врезанный вид. Внешняя тень выходит за пределы фигуры и делает её выглядящей поднятой, тогда как внутренняя тень затемняет внутренние края её контуров.
 
-Вызовите [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), затем настройте теневые параметры, полученные через [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Большие значения радиуса размытия дают более мягкие края.
+Вызовите [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), затем настройте тень, полученную через [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Большие значения радиуса размытия дают более мягкие края.
 
-Этот JavaScript‑пример создаёт светло‑голубую карточку с тёмно‑серой внутренней тенью и сохраняет её как файл PPTX. Направление тени — 225°, расстояние — 7 пунктов, радиус размытия — 6 пунктов:
+Этот JavaScript‑пример создаёт светло‑голубую карточку с тёмно‑серой внутренней тенью и сохраняет её как файл PPTX. Направление тени — 225°; расстояние — 7 пунктов; радиус размытия — 6 пунктов:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -150,13 +150,13 @@ try {
 
 ![Светло‑голубой прямоугольник с внутренней тенью](inner_shadow_effect.png)
 
-Чтобы удалить внутреннюю тень, вызовите [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) у формата эффектов объекта.
+Чтобы удалить внутреннюю тень, вызовите [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) у формата эффектов фигуры.
 
-### **Применить, изменить и удалить предустановленную тень**
+### **Применение, изменение и удаление предустановленной тени**
 
-Вызовите [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) и используйте [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) для выбора [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). Чтобы переключить стили, измените предустановку у того же объекта. Вызовите [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect), чтобы удалить тень, сохранив заполнение и контур.
+Вызовите [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) и используйте [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) для выбора [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). Чтобы переключить стили, измените предустановку у той же фигуры. Вызовите [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect), чтобы удалить тень, сохранив заполнение и контур.
 
-В примере показаны четыре стадии рядом на одном слайде. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень сверху слева от прямоугольника, а 45° размещает вторую тень снизу справа.
+В этом примере показаны четыре стадии рядом на одном слайде. Обе тени смещены на 10 пунктов. Направление 225° располагает первую тень сверху слева от прямоугольника, а 45° — вторую снизу справа.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -205,13 +205,13 @@ try {
 
 | Оригинал | Первая предустановка | Вторая предустановка | После удаления |
 | :---: | :---: | :---: | :---: |
-| ![Без тени](preset_shadow_original.png) | ![ТеньСверхуСлева](preset_shadow_top_left.png) | ![ТеньСнизуСправа](preset_shadow_bottom_right.png) | ![Без тени после удаления](preset_shadow_removed.png) |
+| ![Без тени](preset_shadow_original.png) | ![Тень сверху‑слева](preset_shadow_top_left.png) | ![Тень снизу‑справа](preset_shadow_bottom_right.png) | ![Без тени после удаления](preset_shadow_removed.png) |
 
-## **Применить эффект отражения**
+## **Применение эффекта отражения**
 
-Для применения эффекта отражения в Aspose.Slides for Node.js via Java можно добавить зеркальное отражение к объектам, регулируя такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает эстетический вид ваших презентаций, придавая объектам более полированный и изысканный вид. Реализовать его легко с помощью простого кода, что позволяет быстро применять эффект к нескольким элементам для единообразного дизайна.
+Чтобы применить эффект отражения в Aspose.Slides for Node.js via Java, вы можете добавить зеркальное отражение к фигурам, регулируя параметры, такие как расстояние, прозрачность и размер. Этот эффект улучшает эстетическую привлекательность ваших презентаций, придавая фигурам более полированный и утончённый вид. Реализовать его просто с помощью небольшого кода, позволяющего быстро применять эффект к нескольким элементам для согласованного дизайна.
 
-Этот JavaScript‑код демонстрирует, как применить [эффект отражения](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) к объекту:
+Этот JavaScript‑код показывает, как применить [эффект отражения](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) к фигуре:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -236,11 +236,11 @@ try {
 
 ![Эффект отражения](reflection_effect.png)
 
-## **Применить эффект сияния**
+## **Применение эффекта свечения**
 
-Чтобы применить эффект сияния к объекту в Aspose.Slides for Node.js via Java, можно добавить мягкую, светящую ауру вокруг объектов, регулируя свойства, такие как цвет и размер. Этот эффект помогает объектам выделяться и добавляет привлекательный, привлекающий внимание визуальный элемент вашей презентации. Реализовать его легко с минимальным объёмом кода, улучшая общий внешний вид слайдов.
+Чтобы применить эффект свечения к фигуре в Aspose.Slides for Node.js via Java, вы можете добавить мягкое светящееся сияние вокруг фигур, настроив такие свойства, как цвет и размер. Этот эффект помогает выделить фигуры и добавить привлекательный визуальный элемент вашей презентации. Реализовать его легко с минимальным кодом, улучшая общий вид ваших слайдов.
 
-Этот JavaScript‑код демонстрирует, как применить [эффект сияния](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) к объекту:
+Этот JavaScript‑код показывает, как применить [эффект свечения](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) к фигуре:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -262,13 +262,13 @@ try {
 }
 ```
 
-![Эффект сияния](glow_effect.png)
+![Эффект свечения](glow_effect.png)
 
-## **Применить эффект мягких краёв**
+## **Применение эффекта мягких краёв**
 
-Чтобы применить эффект мягких краёв в Aspose.Slides for Node.js via Java, можно создать плавный, размытый переход вокруг границ объекта. Этот эффект придаёт более тонкий и изысканный вид, подходящий для дизайнов, требующих нежного, более мягкого отображения. Вы легко можете регулировать параметры, такие как радиус, чтобы достичь желаемого эффекта для различных объектов в презентации.
+Чтобы применить эффект мягких краёв в Aspose.Slides for Node.js via Java, вы можете создать плавный, размазанный переход вокруг краёв фигуры. Этот эффект придаёт более тонкий и изысканный вид, идеально подходящий для дизайнов, которым нужен нежный, более мягкий облик. Вы легко можете регулировать такие параметры, как радиус, чтобы достичь желаемого эффекта на различных фигурах в презентации.
 
-Этот JavaScript‑код демонстрирует, как применить [эффект мягких краёв](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) к объекту:
+Этот JavaScript‑код показывает, как применить [эффект мягких краёв](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) к фигуре:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -289,17 +289,17 @@ try {
 
 ![Эффект мягких краёв](soft_edges_effect.png)
 
-## **Применить эффект размытия**
+## **Применение эффекта размытия**
 
-Используйте размытие объектов, чтобы смягчить заполнение и контур объекта, оставляя его редактируемым. Вызовите [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) у формата эффектов объекта. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при этом более большие значения дают более сильное размытие. Радиус 0 оставляет внешний вид без изменений.
+Используйте размытие фигуры, чтобы смягчить её заливку и контур, при этом оставляя фигуру редактируемой. Вызовите [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) у формата эффектов фигуры. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при этом большие значения дают более сильное размытие. Радиус 0 оставляет внешний вид без изменений.
 
-Параметр [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) управляет видимыми границами эффекта. При `false` размытие обрезается оригинальными границами рисования, включая контур. При `true` размытие может выходить за эти границы. Ни один из вариантов не меняет позицию или размеры объекта.
+Параметр [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) управляет видимыми границами эффекта. При `false` размытие обрезается до исходных краёв, включая контур. При `true` размытие может выходить за эти границы. Ни одна из этих настроек не меняет позицию или размеры фигуры.
 
-Сравнение ниже использует одинаковые заполнение, контур и размеры объекта. Верхняя строка — `grow = false`; нижняя строка — `grow = true`.
+Сравнение ниже использует одну и ту же заливку, контур и размеры фигуры. Верхний ряд использует `grow = false`; нижний — `grow = true`.
 
-![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов, при отключённом и включённом росте](shape_blur_comparison.png)
+![Оригинальный прямоугольник сравнивается с размытиями радиуса 5 и 15 пунктов, при отключённом и включённом росте](shape_blur_comparison.png)
 
-Этот JavaScript‑пример создаёт оранжевый прямоугольник с тёмно‑синим контуром, применяет размытие в 5 пунктов, затем обновляет его до 15 пунктов, вновь вызывая [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect). Оба состояния сохраняются, после чего вызывается [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) и сохраняется объект без размытия.
+Этот JavaScript‑пример создаёт оранжевый прямоугольник с тёмно‑синей окантовкой, применяет размытие на 5 пунктов, а затем меняет его на 15 пунктов, снова вызывая [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect). Он сохраняет оба размазанных состояния, затем вызывает [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) и сохраняет фигуру без размытия.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,18 +331,65 @@ try {
 }
 ```
 
-Размытие объекта влияет одновременно на заполнение и контур. Эффект мягких краёв затемняет края объекта, тогда как размытие тени смягчает только тень. Эффекты преобразования изображений работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов объекта без преобразования его в изображение.
+Размытие фигуры воздействует одновременно на заливку и контур. Эффект мягких краёв затухает края фигуры, тогда как размытие тени смягчает только тень. Эффекты преобразования изображений работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов фигуры без преобразования её в изображение.
+
+## **Применение наложения заливки**
+
+Метод [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) фигуры возвращает её базовые настройки заливки. Вызовите [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect), чтобы добавить вторую заливку. Используйте [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) у наложения, возвращаемого [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect), чтобы установить цвет наложения. Его метод [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) принимает значение [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/), которое управляет тем, как две заливки комбинируются.
+
+В примере оригинальный синий прямоугольник сохраняется для сравнения. На копии применяется сплошное коралловое наложение, затем изменяется только режим наложения на следующей копии. На последней копии [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) удаляет наложение, раскрывая базовую заливку.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const original = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const baseColor = java.newInstanceSync("java.awt.Color", 80, 140, 200);
+    original.getFillFormat().getSolidFillColor().setColor(baseColor);
+    original.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.NoFill));
+
+    const multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    const overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const overlayColor = java.newInstanceSync("java.awt.Color", 200, 100, 80);
+    overlay.getFillFormat().getSolidFillColor().setColor(overlayColor);
+    overlay.setBlend(aspose.slides.FillBlendMode.Multiply);
+
+    const screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(aspose.slides.FillBlendMode.Screen);
+
+    const removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+В PowerPoint `Multiply` затемняет синий прямоугольник, а `Screen` осветляет его. После удаления наложения последний прямоугольник совпадает с оригиналом.
+
+![Четыре прямоугольника в PowerPoint слева направо: оригинальный синий, затемнённый Multiply, осветлённый Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**Можно ли применить несколько эффектов к одному объекту?**
+**Можно ли применить несколько эффектов к одной и той же фигуре?**
 
-Да, вы можете комбинировать разные эффекты, такие как тень, отражение и сияние, на одном объекте для создания более динамичного внешнего вида.
+Да, вы можете комбинировать разные эффекты, такие как тень, отражение и свечение, на одной фигуре, чтобы создать более динамичный вид.
 
-**К каким объектам можно применять эффекты?**
+**К каким типам фигур можно применять эффекты?**
 
-Эффекты можно применять к различным объектам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и многое другое.
+Эффекты можно применять к различным фигурам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и др.
 
-**Можно ли применять эффекты к сгруппированным объектам?**
+**Можно ли применять эффекты к сгруппированным фигурам?**
 
-Да, эффекты можно применять к сгруппированным объектам. Эффект будет применён ко всей группе.
+Да, эффекты можно применять к сгруппированным фигурам. Эффект будет применён ко всей группе.

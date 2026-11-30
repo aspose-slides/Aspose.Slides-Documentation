@@ -1,44 +1,44 @@
 ---
-title: Applicera formeffekter i presentationer med Python
-linktitle: Formeffekt
+title: Applicera formseffekter i presentationer med Python
+linktitle: Formseffekt
 type: docs
 weight: 30
 url: /sv/python-net/shape-effect
 keywords:
-- formeffekt
+- formseffekt
 - skuggeffekt
 - reflektionseffekt
 - glödeffekt
-- mjuk kant-effekt
+- mjuk kanteffekt
 - effektformat
 - PowerPoint
 - OpenDocument
 - presentation
 - Python
 - Aspose.Slides
-description: "Omvandla dina PPT-, PPTX- och ODP-filer med avancerade formeffekter med Aspose.Slides för Python - skapa iögonfallande, professionella bilder på sekunder."
+description: "Transformera dina PPT-, PPTX- och ODP-filer med avancerade formseffekter med Aspose.Slides för Python—skapa slående, professionella bilder på sekunder."
 ---
 ## **Introduktion**
 
-Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/python-net/shape-formatting/#gradient-fill) eller konturer. Genom att använda PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd, etc.
+Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fills](/slides/sv/python-net/shape-formatting/#gradient-fill) eller konturer. Genom att använda PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd, osv.
 
 ![Formeffekt](shape-effect.png)
 
 PowerPoint erbjuder sex effekter som kan tillämpas på former. Du kan tillämpa en eller flera effekter på en form.
 
-Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen har PowerPoint alternativ under **Preset**. Preset‑alternativen är i princip en väl beprövad kombination av två eller flera effekter. På så sätt, genom att välja ett förinställt värde, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en fin kombination.
+Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen har PowerPoint alternativ under **Preset**. Preset‑alternativen är i princip en väl beprövad kombination av två eller fler effekter. På så sätt, genom att välja ett förinställt alternativ, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en bra kombination.
 
 Aspose.Slides tillhandahåller egenskaper och metoder under klassen [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) som låter dig tillämpa samma effekter på former i PowerPoint‑presentationer.
 
-## **Applicera en skuggeffekt**
+## **Tillämpa en skuggeffekt**
 
-Aspose.Slides för Python via .NET stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärperadie för att matcha din presentations design.
+Aspose.Slides för Python via .NET stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärpe‑radie för att matcha din presentations design.
 
-### **Applicera en yttre skugga**
+### **Tillämpa en yttre skugga**
 
-Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig bortom formens kanter och skapar intrycket att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och oskärperadie för att matcha belysning och stil i din mall.
+Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig utanför formens kanter och skapar intrycket av att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och oskärpe‑radie för att matcha belysning och stil i din mall.
 
-Denna Python‑kod visar hur du applicerar den [yttre skuggeffekten](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) på en rektangel:
+Den här Python‑koden visar hur man tillämpar [yttre skuggeffekt](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) på en rektangel:
 
 ```python
 import aspose.slides as slides
@@ -57,11 +57,11 @@ with slides.Presentation() as presentation:
 
 ![Skuggeffekt](shadow_effect.png)
 
-#### **Styr skuggans riktning när en form roterar**
+#### **Kontrollera skuggans riktning när en form roterar**
 
-Som standard är [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True`, så skuggan roterar med formen. För att få former med olika rotationer att verka belysta från samma håll, sätt denna egenskap till `False` och ge deras skuggor samma [riktning](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/).
+Som standard är [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True`, så skuggan roterar med formen. För att få former med olika rotationer att se belysta ut från samma riktning, sätt denna egenskap till `False` och ge deras skuggor samma [riktning](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/).
 
-Exemplet skapar två pilar med grå skuggor förskjutna 42 punkter åt höger (`direction = 0`). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
+Exemplet skapar två pilar med gråa skuggor förskjutna 42 punkter åt höger (`direction = 0`). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
 
 ```python
 import aspose.slides as slides
@@ -95,13 +95,13 @@ with slides.Presentation() as presentation:
 
 På den andra bilden kastar den vänstra pilen sin skugga nedåt, medan den högra pilen fortfarande kastar sin skugga åt höger. Den konfigurerade riktningen förblir 0° för båda skuggorna.
 
-![PowerPoint‑rendering före och efter en 90° rotation. Båda skuggorna startar till höger. Efter rotationen flyttar skuggan sig under den vänstra pilen och stannar till höger om den högra pilen.](arrow-shadow-rotation.png)
+![PowerPoint‑rendering före och efter en 90°‑rotation. Båda skuggorna startar till höger. Efter rotation flyttar skuggan sig under den vänstra pilen och förblir till höger om den högra pilen.](arrow-shadow-rotation.png)
 
-### **Applicera en inre skugga**
+### **Tillämpa en inre skugga**
 
-När du återskapar en mallens visuella stil, använd en inre skugga för att ge ett kort eller en panel ett insänkt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga skuggar insidan av dess kanter.
+När du reproducerar en malls visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga skuggar insidan av dess kanter.
 
-Anropa [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/), konfigurera sedan [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). Större oskärperadie‑värden ger mjukare kanter.
+Anropa [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/), och konfigurera sedan [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). Större värden på oskärpe‑radien ger mjukare kanter.
 
 Detta Python‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil:
 
@@ -130,11 +130,11 @@ with slides.Presentation() as presentation:
 
 För att ta bort den inre skuggan, anropa [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) på formens effektformat.
 
-### **Applicera, ändra och ta bort en förinställd skugga**
+### **Tillämpa, ändra och ta bort en förinställd skugga**
 
-Anropa [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) och sätt skuggans [förinställning](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) egenskap till ett [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/)‑värde. För att byta stil, ändra förinställningen på samma form. Anropa [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) för att ta bort skuggan samtidigt som fyllning och kontur bevaras.
+Anropa [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) och sätt skuggans [förinställning](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) egenskap till ett [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/)‑värde. För att byta stil, ändra förinställningen på samma form. Anropa [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) för att ta bort skuggan medan fyllning och kontur bevaras.
 
-Detta exempel visar fyra steg sida vid sida på en bild. Det klonar rektangeln före varje förändring så att du kan jämföra resultaten. Båda skuggorna är förskjutna med 10 punkter. En riktning på 225° placerar den första skuggan ovanför och till vänster om rektangeln, och 45° placerar den andra nedanför och till höger.
+Detta exempel visar fyra steg sida vid sida på en bild. Det klonar rektangeln före varje förändring så att du kan jämföra resultaten. Båda skuggorna är förskjutna 10 punkter. En riktning på 225° placerar den första skuggan ovanför och till vänster om rektangeln, och 45° placerar den andra under och till höger.
 
 ```python
 import aspose.slides as slides
@@ -176,13 +176,13 @@ with slides.Presentation() as presentation:
 
 | Original | Första förinställning | Andra förinställning | Efter borttagning |
 | :---: | :---: | :---: | :---: |
-| ![Ingen skugga](preset_shadow_original.png) | ![Skugga övre vänster](preset_shadow_top_left.png) | ![Skugga nedre höger](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
+| ![Ingen skugga](preset_shadow_original.png) | ![Nedfallande skugga övre vänster](preset_shadow_top_left.png) | ![Nedfallande skugga nedre höger](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
 
-## **Applicera en reflektionseffekt**
+## **Tillämpa en reflektionseffekt**
 
-För att applicera en reflektionseffekt i Aspose.Slides för Python via .NET kan du lägga till en spegel‑liknande reflektion på former, justera parametrar som avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Det är enkelt att implementera med enkel kod, vilket möjliggör snabb tillämpning över flera element för en enhetlig design.
+För att tillämpa en reflektionseffekt i Aspose.Slides för Python via .NET kan du lägga till en spegel‑liknande reflektion på former, och justera parametrar såsom avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Den är enkel att implementera med enkel kod, vilket möjliggör snabb tillämpning på flera element för en enhetlig design.
 
-Denna Python‑kod visar hur du applicerar [reflektionseffekt](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) på en form:
+Den här Python‑koden visar hur man tillämpar [reflektionseffekt](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) på en form:
 
 ```python
 import aspose.slides as slides
@@ -202,11 +202,11 @@ with slides.Presentation() as presentation:
 
 ![Reflektionseffekt](reflection_effect.png)
 
-## **Applicera en glödeffekt**
+## **Tillämpa en glødeffekt**
 
-För att applicera en glödeffekt på en form i Aspose.Slides för Python via .NET kan du lägga till en mjuk, lysande aura runt former, justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och tillför ett attraktivt, iögonfallande visuellt element till din presentation. Det är enkelt att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
+För att tillämpa en glød‑effekt på en form i Aspose.Slides för Python via .NET kan du lägga till en mjuk, lysande aura runt former, och justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och ger ett attraktivt, iögonfallande visuellt element till din presentation. Den är enkel att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
 
-Denna Python‑kod visar hur du applicerar [glödeffekt](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) på en form:
+Den här Python‑koden visar hur man tillämpar [glødeffekt](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) på en form:
 
 ```python
 import aspose.slides as slides
@@ -222,13 +222,13 @@ with slides.Presentation() as presentation:
     presentation.save("glow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Glödeffekt](glow_effect.png)
+![Glødeffekt](glow_effect.png)
 
-## **Applicera en mjuk kant‑effekt**
+## **Tillämpa en mjuk kanter‑effekt**
 
-För att applicera en mjuk kant‑effekt i Aspose.Slides för Python via .NET kan du skapa en jämn, oskarp övergång runt formens kanter. Denna effekt tillför ett mer subtilt och raffinerat utseende, perfekt för designer som kräver ett mjukt, mjukare intryck. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
+För att tillämpa en mjuk kanteffekt i Aspose.Slides för Python via .NET kan du skapa en jämn, suddig övergång runt en formens kanter. Denna effekt ger ett mjukare och mer raffinerat utseende, perfekt för designer som behöver en försiktig, mjukare framtoning. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
 
-Denna Python‑kod visar hur du applicerar [mjuka kanter](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) på en form:
+Den här Python‑koden visar hur man tillämpar [mjuka kanter](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) på en form:
 
 ```python
 import aspose.slides as slides
@@ -243,19 +243,19 @@ with slides.Presentation() as presentation:
     presentation.save("soft_edges_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Mjuk kant‑effekt](soft_edges_effect.png)
+![Mjuk kanteffekt](soft_edges_effect.png)
 
-## **Applicera en suddeffekt**
+## **Tillämpa en oskärpeeffekt**
 
-Använd form‑sudd för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare sudd. En radie på noll lämnar utseendet oförändrat.
+Använd formoskärpa för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
 
-Inställningen [expandera](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) styr de synliga gränserna för effekten. Med `False` beskärs suddet till de ursprungliga målade gränserna, inklusive konturen. Med `True` kan suddet sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
+Inställningen [ökning](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) styr de synliga gränserna för effekten. Med `False` beskärs oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `True` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
 
-Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genomgående. Den övre raden använder `grow = False`; den nedre raden använder `grow = True`.
+Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genomgående. Övre raden använder `grow = False`; nedre raden använder `grow = True`.
 
-![Originalrektangel jämfört med suddradier på 5 och 15 punkter, med expandera inaktiverad och aktiverad](shape_blur_comparison.png)
+![Original rektangel jämfört med oskärperadier på 5 och 15 punkter, med ökning inaktiverad och aktiverad](shape_blur_comparison.png)
 
-Detta Python‑exempel skapar en orange rektangel med en mörkblå kontur, applicerar ett 5‑punkts sudd, och uppdaterar sedan till ett 15‑punkts sudd genom att anropa [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) igen. Det sparar båda suddade tillstånden, anropar sedan [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) och sparar formen utan sudd.
+Detta Python‑exempel skapar en orange rektangel med en mörkblå kontur, applicerar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) igen. Det sparar båda de oskärpa‑tillstånden, anropar sedan [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) och sparar formen utan oskärpa.
 
 ```python
 import aspose.slides as slides
@@ -280,18 +280,58 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Form‑sudd påverkar både fyllning och kontur tillsammans. En mjuk kant‑effekt tonar formens kanter, medan skuggsudd mjukar enbart skuggan. Bildtransformationseffekter verkar på bildinnehåll; detta exempel applicerar sudd direkt på formens effektformat utan att konvertera formen till en bild.
+Formens oskärpa påverkar fyllning och kontur tillsammans. En mjuk kant‑effekt bleker formens kanter, medan skugg‑oskärpa mjukar endast skuggan. Bildtransformations‑effekter arbetar på bildinnehåll; detta exempel applicerar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
 
-## **FAQ**
+## **Tillämpa ett fyllnadsöverlägg**
 
-**Kan jag applicera flera effekter på samma form?**
+En forms [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) definierar dess grundfyllning. Anropa [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) för att lägga till en andra fyllning. Använd [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) för [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) för att ange överläggsfärgen. Dess [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) egenskap tar ett [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) värde som styr hur de två fyllningarna kombineras.
 
-Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enda form för att skapa ett mer dynamiskt utseende.
+Exemplet behåller den ursprungliga blåa rektangeln för jämförelse. Det applicerar ett solidt korallfärgat överlägg på en kopia, ändrar sedan bara blandningsläget på nästa kopia. På den sista kopian tar [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) bort överlägget för att avslöja grundfyllningen.
 
-**Vilka former kan jag applicera effekter på?**
+```python
+import aspose.slides as slides
 
-Du kan applicera effekter på olika former, inklusive autogjorda former, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
 
-**Kan jag applicera effekter på grupperade former?**
+    original = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 10, 15, 140, 90)
+    original.fill_format.fill_type = slides.FillType.SOLID
+    original.fill_format.solid_fill_color.color = slides.Color.from_argb(80, 140, 200)
+    original.line_format.fill_format.fill_type = slides.FillType.NO_FILL
 
-Ja, du kan applicera effekter på grupperade former. Effekten kommer att tillämpas på hela gruppen.
+    multiply = shapes.add_clone(original)
+    multiply.x = 170
+    multiply.effect_format.enable_fill_overlay_effect()
+    overlay = multiply.effect_format.fill_overlay_effect
+    overlay.fill_format.fill_type = slides.FillType.SOLID
+    overlay.fill_format.solid_fill_color.color = slides.Color.from_argb(200, 100, 80)
+    overlay.blend = slides.FillBlendMode.MULTIPLY
+
+    screen = shapes.add_clone(multiply)
+    screen.x = 330
+    screen.effect_format.fill_overlay_effect.blend = slides.FillBlendMode.SCREEN
+
+    removed = shapes.add_clone(multiply)
+    removed.x = 490
+    removed.effect_format.disable_fill_overlay_effect()
+
+    presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
+```
+
+I PowerPoint mörkar `MULTIPLY` den blåa rektangeln och `SCREEN` ljusar upp den. Efter att överlägget har tagits bort matchar den sista rektangeln den ursprungliga.
+
+![Fyra rektanglar i PowerPoint, från vänster till höger: ursprunglig blå, mörkad med Multiply, ljusad med Screen, och blå igen efter att överlägget tagits bort](fill_overlay_comparison.png)
+
+## **Vanliga frågor**
+
+**Kan jag tillämpa flera effekter på samma form?**
+
+Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enskild form för att skapa ett mer dynamiskt utseende.
+
+**Vilka former kan jag tillämpa effekter på?**
+
+Du kan tillämpa effekter på olika former, inklusive autogjort former, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
+
+**Kan jag tillämpa effekter på grupperade former?**
+
+Ja, du kan tillämpa effekter på grupperade former. Effekten gäller för hela gruppen.
