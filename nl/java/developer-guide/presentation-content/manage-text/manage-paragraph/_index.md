@@ -8,46 +8,46 @@ aliases:
   - /java/paragraph/
   - /java/portion/
 keywords:
-- tekst toevoegen
-- alinea toevoegen
-- tekst beheren
-- alinea beheren
-- opsommingsteken beheren
-- alinea-inspringing
-- hangende inspringing
-- alinea-opsommingsteken
-- genummerde lijst
-- opsomminglijst
-- alinea-eigenschappen
-- HTML importeren
-- tekst naar HTML
-- alinea naar HTML
-- alinea naar afbeelding
-- tekst naar afbeelding
-- alinea exporteren
-- PowerPoint
-- presentatie
-- Java
-- Aspose.Slides
-description: "Leer hoe u alinea's, delen, opsommingstekens, genummerde lijsten, inspringingen, HTML-inhoud en alinea-afbeeldingen kunt maken en opmaken met Aspose.Slides voor Java."
+  - tekst toevoegen
+  - alinea toevoegen
+  - tekst beheren
+  - alinea beheren
+  - opsommingsteken beheren
+  - alinea-insprong
+  - hangende insprong
+  - alinea-opsommingsteken
+  - genummerde lijst
+  - opsomminglijst
+  - alinea-eigenschappen
+  - HTML importeren
+  - tekst naar HTML
+  - alinea naar HTML
+  - alinea naar afbeelding
+  - tekst naar afbeelding
+  - alinea exporteren
+  - PowerPoint
+  - presentatie
+  - Java
+  - Aspose.Slides
+description: "Leer hoe je alinea's, gedeelten, opsommingstekens, genummerde lijsten, insprongen, HTML-inhoud en alinea-afbeeldingen maakt en opmaakt met Aspose.Slides voor Java."
 ---
 ## **Overzicht**
 
-Aspose.Slides for Java vertegenwoordigt tekst als een hiërarchie van tekstkaders, alinea's en delen:
+Aspose.Slides for Java vertegenwoordigt tekst als een hiërarchie van tekstframes, alinea's en gedeelten:
 
-* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) vertegenwoordigt de tekstdronk in een vorm en biedt toegang tot de collectie alinea's.
-* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) vertegenwoordigt één alinea in een tekstkader en biedt toegang tot de delen en op alinea-niveau geformatteerde kenmerken.
-* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) vertegenwoordigt een tekstreeks binnen een alinea. Elk deel kan zijn eigen tekst en teken-niveau opmaak hebben.
+* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) vertegenwoordigt de tekstcontainer in een vorm en biedt toegang tot de alinea‑collectie.
+* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) vertegenwoordigt één alinea in een tekstframe en biedt toegang tot de gedeelten en alinea‑niveau opmaak.
+* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) vertegenwoordigt een tekstrun binnen een alinea. Elk gedeelte kan zijn eigen tekst en teken‑niveau opmaak hebben.
 
-Een alinea kan daardoor tekst met verschillende lettertypen, kleuren, groottes en andere opmaak bevatten door meerdere delen te gebruiken.
+Een alinea kan dus tekst met verschillende lettertypen, kleuren, groottes en andere opmaak bevatten door meerdere gedeelten te gebruiken.
 
 ## **Alinea's maken en opmaken**
 
-Maak alinea's in het tekstkader van een vorm en gebruik delen om individuele tekstreeksen op te maken. Deze sectie laat zien hoe je meerdere delen binnen elke alinea combineert en verschillende kleuren, lettergroottes en stijlen toepast.
+Maak alinea's in het tekstframe van een vorm en gebruik gedeelten om individuele tekstruns op te maken. Deze sectie toont hoe je meerdere gedeelten binnen elke alinea combineert en verschillende kleuren, lettergrootten en stijlen toepast.
 
-### **Alinea's maken met meerdere delen**
+### **Alinea's maken met meerdere gedeelten**
 
-Het volgende Java‑voorbeeld maakt drie alinea's, elk met drie tekstreeksen in de collectie die wordt geretourneerd door [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--) collectie. Het hergebruikt de standaardalinea en het lege deel, waarna de overige alinea's en delen worden toegevoegd. Opmaak wordt toegepast via [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--): het eerste deel in elke alinea is rood, vet en 15 punten; het tweede is blauw, cursief en 18 punten. Het derde deel behoudt de standaardopmaak:
+Het volgende Java‑voorbeeld maakt drie alinea's, elk met drie tekstruns in de collectie die wordt geretourneerd door [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--) collectie. Het hergebruikt de standaard alinea en diens lege gedeelte, waarna de resterende alinea's en gedeelten worden toegevoegd. Opmaak wordt toegepast via [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--): het eerste gedeelte in elke alinea is rood, vet en 15 punten; het tweede is blauw, cursief en 18 punten. Het derde gedeelte behoudt de standaardopmaak:
 
 ```java
 import com.aspose.slides.*;
@@ -104,15 +104,15 @@ try {
 }
 ```
 
-## **Opsommingstekens en genummerde lijsten maken**
+## **Genummerde en opsommingstekens lijsten maken**
 
-Organiseer alinea‑tekst in lijsten met symbolen, cijfers of aangepaste afbeeldingen. De voorbeelden in deze sectie behandelen opsommingsteken‑opmaak, meerlagige lijsten en aangepaste startnummers.
+Organiseer alinea‑tekst in lijsten met symbolen, cijfers of aangepaste afbeeldingen. De voorbeelden in deze sectie behandelen opsommingstekenopmaak, meerlagige lijsten en aangepaste startnummers.
 
-### **Een opsomming of genummerde lijst maken**
+### **Een opsommingsteken‑ of genummerde lijst maken**
 
-Opsommingstekens en nummering maken gerelateerde items makkelijker scanbaar. In Aspose.Slides worden lijstinstellingen gedefinieerd via [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/).
+Opsommingstekens en nummering maken gerelateerde items makkelijker scanbaar. In Aspose.Slides worden lijstop­stellingen gedefinieerd via [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/).
 
-Dit Java‑voorbeeld voegt een symbool‑opsommingsteken en een genummerd item toe aan hetzelfde tekstkader. [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) selecteert het type opsommingsteken, terwijl [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) het symbool levert en [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) de nummeringsstijl kiest. Beide items gebruiken zwarte opsommingstekens met een hoogte van 100 % en een alinea‑inspringing van 25 punten:
+Dit Java‑voorbeeld voegt een symbool‑opsommingsteken en een genummerd item toe aan hetzelfde tekstframe. [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) selecteert het opsommingstype, terwijl [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) het symbool levert en [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) de nummeringsstijl kiest. Beide items gebruiken zwarte opsommingstekens met een hoogte van 100 % en een alinea‑insprong van 25 punten:
 
 ```java
 import com.aspose.slides.*;
@@ -154,11 +154,11 @@ try {
 }
 ```
 
-### **Afbeeldings‑opsommingstekens gebruiken**
+### **Afbeeldingsopsommingstekens gebruiken**
 
-Afbeeldings‑opsommingstekens laten je een aangepaste afbeelding gebruiken in plaats van een symbool of cijfer.
+Afbeeldingsopsommingstekens laten je een aangepaste afbeelding gebruiken in plaats van een symbool of cijfer.
 
-Dit Java‑voorbeeld voegt een afbeelding toe aan de afbeeldingencollectie van de presentatie als een [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) en gebruikt deze als alinea‑opsommingsteken. Het roept [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) aan om een afbeelding‑opsommingsteken te gebruiken en kent de afbeelding toe via [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--). [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) wordt ingesteld op 100 % om het opsommingsteken relatief tot de alinea‑tekst te schalen:
+Dit Java‑voorbeeld voegt een afbeelding toe aan de afbeeldingscollectie van de presentatie als een [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) en gebruikt deze als alinea‑opsommingsteken. Het roept [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) aan om een afbeeldings‑opsommingsteken te gebruiken en kent de afbeelding toe via [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--). [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) wordt op 100 % gezet om het opsommingsteken relatief te schalen aan de alinea‑tekst:
 
 ```java
 import com.aspose.slides.*;
@@ -195,9 +195,9 @@ try {
 
 ### **Een meerlagige lijst maken**
 
-Stel [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) in om alinea's op verschillende niveaus van een lijst te plaatsen. Het bovenste niveau heeft een diepte van `0`.
+Stel [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) in om alinea's op verschillende niveaus van een lijst te plaatsen. Het hoogste niveau heeft een diepte van `0`.
 
-Dit Java‑voorbeeld kent [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) waarden van 0 tot 3 toe aan vier alinea's, waardoor een hiërarchie binnen één tekstkader ontstaat. Elke alinea gebruikt een symbool‑opsommingsteken, waarbij [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) afwisselt tussen een ronde bullet en een streepje om aangrenzende niveaus te onderscheiden:
+Dit Java‑voorbeeld kent [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) waarden van 0 tot 3 toe aan vier alinea's, waardoor er een hiërarchie binnen één tekstframe ontstaat. Elke alinea gebruikt een symbool‑opsommingsteken, waarbij [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) afwisselt tussen een ronde stip en een koppelteken om aangrenzende niveaus te onderscheiden:
 
 ```java
 import com.aspose.slides.*;
@@ -254,11 +254,11 @@ try {
 }
 ```
 
-### **Genummerde lijstitems beginnen bij aangepaste waardes**
+### **Genummerde lijstitems starten met aangepaste waarden**
 
-Gebruik [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) om het beginnummer voor een genummerde alinea in te stellen.
+Gebruik [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) om het initiële nummer voor een genummerde alinea in te stellen.
 
-Dit Java‑voorbeeld stelt [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) in om nummering te gebruiken voor drie alinea's en kent [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) waarden 2, 3 en 7 toe. De startwaarde wordt per alinea afzonderlijk geconfigureerd, zodat de weergegeven nummers waarden kunnen overslaan:
+Dit Java‑voorbeeld stelt [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) in om nummering voor drie alinea's te gebruiken en kent [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) waarden 2, 3 en 7 toe. De startwaarde wordt afzonderlijk voor elke alinea geconfigureerd, waardoor de weergegeven nummers waarden kunnen overslaan:
 
 ```java
 import com.aspose.slides.*;
@@ -295,17 +295,17 @@ try {
 }
 ```
 
-## **Lay‑out en eind‑eigenschappen van alinea's regelen**
+## **Alinea‑indeling en einde‑eigenschappen regelen**
 
-Pas alinea‑marges en inspringingen aan om de positie van de eerste regel en ingekorte regels te regelen. Je kunt ook het teken voor het einde van de alinea apart opmaken van de zichtbare tekstdelen.
+Pas alinea‑marges en insprongen aan om de positie van de eerste regel en van regelomslag te bepalen. Je kunt ook het eind‑teken van de alinea apart opmaken van de zichtbare tekstgedeelten.
 
-### **Een eerste‑regels‑inspringing instellen**
+### **Eerste‑regelinsprong instellen**
 
-Gebruik de methode [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) om de eerste‑regels‑inspringing van een alinea te bepalen. Deze instelling verschuift alleen de eerste regel ten opzichte van de linkermarge van de alinea. Een positieve waarde verschuift de eerste regel naar rechts, terwijl de resterende regels uitgelijnd blijven met de alinea‑inhoud.
+Gebruik de methode [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) om de eerste‑regelinsprong van een alinea te regelen. Deze instelling verplaatst alleen de eerste regel ten opzichte van de linkermarge van de alinea. Een positieve waarde verschuift de eerste regel naar rechts, terwijl de overige regels uitgelijnd blijven met de alinea‑inhoud.
 
 Gebruik [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) wanneer je de hele alinea wilt verplaatsen. Gebruik [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) wanneer je alleen de eerste regel wilt verplaatsen.
 
-Het volgende voorbeeld geeft drie alinea's dezelfde [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) van 20 punten en [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) waardes 0, 20 en 40 punten. De eerste regels beginnen steeds verder naar rechts, terwijl ingekorte regels dezelfde linkermarge behouden:
+Het volgende voorbeeld geeft drie alinea's dezelfde [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) van 20 punten en [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) waarden van 0, 20 en 40 punten. De eerste regels beginnen op progressief grotere offset‑waarden, terwijl omgezette regels dezelfde linkermarge behouden:
 
 ```java
 import com.aspose.slides.*;
@@ -355,19 +355,19 @@ try {
 }
 ```
 
-Het resultaat:
+Resultaat:
 
-![De eerste‑regels‑inspringing van de alinea's](first_line_indent.png)
+![De eerste‑regelinsprong van de alinea's](first_line_indent.png)
 
-### **Een hangende inspringing instellen**
+### **Hangende insprong instellen**
 
-Een hangende inspringing is een alinea‑lay‑out waarbij de eerste regel links van de resterende regels begint. In Aspose.Slides creëer je dit effect met de eigenschap [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-). Stel `Indent` in op een negatieve waarde om de eerste regel naar links te verplaatsen ten opzichte van de alinea‑inhoud.
+Een hangende insprong is een alinea‑indeling waarbij de eerste regel links van de overige regels start. In Aspose.Slides creëer je dit effect met de eigenschap [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-). Stel `Indent` in op een negatieve waarde om de eerste regel naar links te verplaatsen ten opzichte van de alinea‑inhoud.
 
-In de praktijk definieert [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) de linkse positie van de alinea‑inhoud, en [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) de positie van de eerste regel ten opzichte van die marge. Om een hangende inspringing te maken, stel je een positieve `MarginLeft` in en een negatieve `Indent`.
+In de praktijk definieert [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) de linkse positie van de alinea‑inhoud, en [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) de positie van de eerste regel ten opzichte van die marge. Om een hangende insprong te maken, stel je een positieve `MarginLeft`‑waarde in en een negatieve `Indent`‑waarde.
 
-Deze opmaak is handig voor bibliografieën, referenties, woordenlijstvermeldingen en andere alinea's waarbij ingekorte regels onder de alinea‑inhoud moeten uitlijnen in plaats van onder het eerste teken van de eerste regel.
+Deze opmaak is nuttig voor bibliografieën, verwijzingen, glossarium‑items en andere alinea's waarbij omgezette regels onder de alinea‑inhoud moeten uitlijnen in plaats van onder het eerste teken van de eerste regel.
 
-Het volgende Java‑voorbeeld combineert [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) waardes 40 en 60 punten met [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) waardes –20 en –30 punten. In elke alinea begint de eerste regel links van de ingekorte regels; de tweede alinea heeft een diepere hangende inspringing:
+Het volgende Java‑voorbeeld combineert [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) waarden van 40 en 60 punten met [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) waarden van -20 en -30 punten. In elke alinea start de eerste regel links van de omgezette regels; de tweede alinea heeft een diepere hangende insprong:
 
 ```java
 import com.aspose.slides.*;
@@ -409,13 +409,13 @@ try {
 }
 ```
 
-Het resultaat:
+Resultaat:
 
-![De hangende inspringing van de alinea's](hanging_indent.png)
+![De hangende insprong van de alinea's](hanging_indent.png)
 
-### **Eind‑alinea‑run‑eigenschappen instellen**
+### **Einde‑alinea‑run‑eigenschappen instellen**
 
-De methode [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) regelt de opmaak van het einde‑teken van de alinea. Het volgende voorbeeld maakt een [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) met [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) ingesteld op 48 punten en [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) ingesteld op Times New Roman. Het kent dit formaat toe aan het einde‑teken van de tweede alinea, terwijl de zichtbare tekstdelen ongewijzigd blijven:
+De methode [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) regelt de opmaak van het alinea‑eind‑teken. Het volgende voorbeeld maakt een [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) met [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) ingesteld op 48 punten en [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) ingesteld op Times New Roman. Het kent dit formaat toe aan het einde‑teken van de tweede alinea, terwijl de zichtbare tekstgedeelten ongewijzigd blijven:
 
 ```java
 import com.aspose.slides.*;
@@ -448,15 +448,15 @@ try {
 }
 ```
 
-## **Aantal gerenderde regels tellen**
+## **Aantal weergegeven regels tellen**
 
-Voor alinea‑regels die invloed hebben op automatisch inspringen en interpunctie aan het einde van regels, zie [Control Line Breaking](/slides/nl/java/text-formatting/#control-line-breaking) en [Control Hanging Punctuation](/slides/nl/java/text-formatting/#control-hanging-punctuation).
+Voor alinea‑regels die automatisch omslag en interpunctie aan het einde van regels beïnvloeden, zie [Control Line Breaking](/slides/nl/java/text-formatting/#control-line-breaking) en [Control Hanging Punctuation](/slides/nl/java/text-formatting/#control-hanging-punctuation).
 
-Gebruik [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) om het aantal regels te bepalen dat een alinea inneemt na tekst‑lay‑out, inclusief automatisch inspringen. Dit is nuttig bij het controleren van tekengrootte en lay‑out in presentatiesjablonen.
+Gebruik [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) om het aantal regels dat een alinea inneemt na tekstlay‑out te tellen, inclusief automatische omslag. Dit is nuttig bij het controleren van tekstlengte en lay‑out in presentatiesjablonen.
 
-Een alinea is één element in [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--), en kan meerdere gerenderde regels beslaan. Een expliciete regelbreuk binnen een alinea dwingt een nieuwe regel af zonder een extra alinea te maken. Automatisch inspringen creëert regels op basis van de beschikbare breedte zonder expliciete regelbreuk‑tekens in de tekst in te voegen. Het tellen van alinea's of regel‑breuk‑tekens levert daarom niet het aantal gerenderde regels op.
+Een alinea is één item in [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) en kan meerdere weergegeven regels innemen. Een expliciete regeleinde‑invoeging binnen een alinea dwingt een nieuwe regel af zonder een extra alinea te creëren. Automatische omslag maakt regels op basis van de beschikbare breedte zonder expliciete regeleinde‑tekens in de tekst in te voegen. Het tellen van alinea's of regeleinde‑tekens geeft daarom niet het aantal weergegeven regels.
 
-Het volgende voorbeeld maakt een tekst‑vorm, telt de regels, vernauwt de vorm, en vervangt vervolgens de tekst door een kortere string. Het voorbeeld schakelt inspringen in via [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) en schakelt autofit uit via [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) zodat de vormbreedte het inspringen bepaalt zonder de tekst automatisch te verkleinen of de vorm te schalen. Elke meting gebruikt [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--). Vormafmetingen worden in punten opgegeven. Ten slotte voegt het voorbeeld een extra alinea toe en telt de regel‑aantallen op over het volledige tekstkader.
+Het volgende voorbeeld maakt een tekstvorm, telt de regels, vernauwt de vorm, en vervangt daarna de tekst door een kortere tekenreeks. Het voorbeeld schakelt omslag in via [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) en schakelt autofit uit via [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) zodat de vormbreedte de omslag bestuurt zonder de tekst automatisch te verkleinen of de vorm te herschalen. Elke meting gebruikt [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--). Vormafmetingen staan in punten. Ten slotte voegt het voorbeeld een extra alinea toe en telt de regeleinden over het gehele tekstframe op.
 
 ```java
 import com.aspose.slides.*;
@@ -496,19 +496,19 @@ try {
 }
 ```
 
-Met deze tekst en afmetingen vergroot het vernauwen van de vorm het aantal regels, terwijl het vervangen van de tekst door de korte string het aantal verkleint. De exacte aantallen kunnen variëren afhankelijk van beschikbare lettertypen en substitutie, lettergrootte, marges, inspringing, inspringen en autofit‑instellingen. Gebruik de lettertypen en lay‑out‑instellingen die voor de doelomgeving bedoeld zijn bij het controleren van een sjabloon.
+Met deze tekst en afmetingen verhoogt het vernauwen van de vorm het aantal regels, terwijl het vervangen van de tekst door de korte tekenreeks het aantal verlaagt. Exacte aantallen kunnen variëren afhankelijk van de beschikbaarheid van lettertypen en substitutie, lettergrootte, marges, insprong, omslag en autofit‑instellingen. Gebruik de lettertypen en lay‑out‑instellingen die voor de doekomgeving zijn bedoeld bij het testen van een sjabloon.
 
-Het aantal regels alleen bepaalt niet of tekst buiten de container stroomt. De beschikbare hoogte, regelhoogtes, alinea‑ en regel‑afstand en autofit‑gedrag zijn ook van belang; zelfs één regel kan de beschikbare breedte overschrijden wanneer inspringen uitgeschakeld is.
+Het aantal regels alleen bepaalt niet of tekst buiten de container stroomt. De beschikbare hoogte, regelhoogtes, alinea‑ en regel‑afstand, en autofit‑gedrag zijn eveneens van belang; zelfs één regel kan de beschikbare breedte overschrijden wanneer omslag is uitgeschakeld.
 
 ## **Alinea‑inhoud importeren en exporteren**
 
-Gebruik HTML om tekst in een presentatie te laden of om bestaande alinea's te exporteren voor gebruik buiten de presentatie. Deze sectie laat ook zien hoe je individuele alinea's als afbeeldingen rendert, inclusief alinea's in tabelcellen.
+Gebruik HTML om tekst in een presentatie te brengen of om bestaande alinea's te exporteren voor gebruik daarbuiten. Deze sectie laat ook zien hoe je individuele alinea's als afbeeldingen rendert, inclusief alinea's in tabelcellen.
 
-### **HTML‑tekst importeren in alinea's**
+### **HTML-tekst importeren in alinea's**
 
-Gebruik [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) om HTML‑opmaak om te zetten in alinea's en delen in een tekstkader.
+Gebruik [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) om HTML‑markup om te zetten in alinea's en gedeelten in een tekstframe.
 
-Dit Java‑voorbeeld leest HTML uit een bestand en geeft de opmaak door aan [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-). Het leegt de standaardalinea van het tekstkader zodat het kader alleen de geïmporteerde inhoud bevat. De rechthoekige vorm laat aan elke kant van de dia een marge van 10 punten achter:
+Dit Java‑voorbeeld leest HTML uit een bestand en geeft de markup door aan [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-). Het wist de standaard alinea van het tekstframe zodat het frame alleen de geïmporteerde inhoud bevat. De rechthoekige vorm laat een marge van 10 punten aan elke kant van de dia over:
 
 ```java
 import com.aspose.slides.*;
@@ -542,16 +542,16 @@ try {
 
 ### **Alinea‑tekst exporteren naar HTML**
 
-Gebruik [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) om een geselecteerd bereik van alinea's als HTML te exporteren. Wanneer je presentatietekst opnieuw wilt gebruiken op een website, wil je wellicht lokale nadruk behouden zonder de lettertype‑, grootte‑ of tekstvak‑stijlen van de presentatie over te nemen. Stel [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) in om te bepalen hoe ver de exporter de opmaak‑herkomst volgt.
+Gebruik [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) om een geselecteerd bereik van alinea's als HTML te exporteren. Wanneer je presentatietekst opnieuw wilt gebruiken op een website, wil je mogelijk lokale nadruk behouden zonder de lettertype‑, grootte‑ of tekstvak‑stijlen van de presentatie over te nemen. Stel [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) in om te bepalen hoe ver de exporter de opmaak‑overerving volgt.
 
-Download [the sample presentation](text-inheritance.pptx) en plaats deze in de werkmap van de applicatie. De eerste dia bevat één tekstvorm met de tekst “Inherited text; explicit red 18pt”. De invoer gebruikt opzettelijk verschillende opmaak‑niveaus:
+Download [de voorbeeldpresentatie](text-inheritance.pptx) en plaats deze in de werkmap van de applicatie. De eerste dia bevat één tekstvorm met de tekst “Inherited text; explicit red 18pt”. De invoer gebruikt opzettelijk verschillende opmaak‑niveaus:
 
-- De standaardtekststijl van de presentatie levert Calibri en een grootte van 28 pt.
-- De eerste‑niveau tekststijl van het tekstkader levert blauwe tekst en cursief.
+- De standaard tekststijl van de presentatie levert Calibri en een grootte van 28 pt.
+- De eerste‑niveau tekststijl van het tekstframe levert blauwe tekst en cursief.
 - De alinea stelt expliciet vetgedrukte tekst in.
-- Het tweede deel, “explicit red 18pt”, stelt expliciet rode tekst en een grootte van 18 pt in.
+- Het tweede gedeelte, “explicit red 18pt”, stelt expliciet rode tekst en een grootte van 18 pt in.
 
-Het volledige voorbeeld exporteert dezelfde alinea's drie keer. Het geeft [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) door aan de export‑methode en schrijft elk resultaat naar een apart UTF‑8 HTML‑bestand:
+Het volgende volledige voorbeeld exporteert dezelfde alinea's drie keer. Het geeft [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) door aan de export‑methode en schrijft elk resultaat naar een afzonderlijk UTF‑8 HTML‑bestand:
 
 ```java
 import com.aspose.slides.*;
@@ -596,23 +596,54 @@ try {
 }
 ```
 
-De gegenereerde HTML bevat de volgende CSS voor het eerste deel, “Inherited text; ”. De tabel geeft de relevante declaraties weer; andere gegenereerde eigenschappen zijn weggelaten voor de duidelijkheid.
+De gegenereerde HTML bevat de volgende CSS voor het eerste gedeelte, “Inherited text; ”. De tabel toont de relevante declaraties; andere gegenereerde eigenschappen zijn weggelaten voor de duidelijkheid.
 
-| Output | Relevant CSS for the first portion | Appearance |
+| Uitvoer | Relevante CSS voor het eerste gedeelte | Uiterlijk |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Blauwe, vetgedrukte, cursieve tekst van 28 pt in Calibri, als dat lettertype beschikbaar is. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Blauwe, vetgedrukte, cursieve tekst op 28 pt in Calibri, als dat lettertype beschikbaar is. |
 | `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Blauwe, vetgedrukte, cursieve tekst; de omringende pagina of browser levert het lettertype en de grootte. |
-| `ParagraphOnly.html` | `font-weight:bold` | Vetgedrukte tekst; de omringende pagina of browser levert het lettertype, de grootte, kleur en cursieve stijl. |
+| `ParagraphOnly.html` | `font-weight:bold` | Vetgedrukte tekst; de omringende pagina of browser levert lettertype, grootte, kleur en cursieve stijl. |
 
-Het tweede deel behoudt `color:#ff0000`, `font-size:18pt` en `font-weight:bold` in alle drie de uitvoerbestanden. Het behoudt ook cursief in `All` en `TextBox`, maar niet in `ParagraphOnly`. Het beperken van de erfelijkheid verwijdert daarom niet de expliciet toegewezen opmaak van een alinea of deel.
+Het tweede gedeelte behoudt `color:#ff0000`, `font-size:18pt` en `font-weight:bold` in alle drie de uitvoerbestanden. Het behoudt ook cursief in `All` en `TextBox`, maar niet in `ParagraphOnly`. Het beperken van overerving verwijdert dus niet de expliciet toegewezen opmaak aan een alinea of gedeelte.
 
-Open de bestanden in dezelfde browser om ze te vergelijken. In de twee beperkte modi worden weggelaten CSS‑eigenschappen opgehaald uit de stijlen van de bestemmingspagina of de standaardinstellingen van de browser, zodat het uiteindelijke uiterlijk afhangt van waar de HTML wordt gebruikt.
+Open de bestanden in dezelfde browser om ze te vergelijken. In de twee beperkte modi worden weggelaten CSS‑eigenschappen opgehaald uit de stijlen van de bestemmingspagina of de standaardwaarden van de browser, waardoor het uiteindelijke uiterlijk afhangt van waar de HTML wordt gebruikt.
+
+### **Geëxporteerde alinea's opslaan als UTF‑8 HTML**
+
+[ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/java/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) stelt het charset in dat in de HTML‑string wordt verklaard die door [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) wordt geretourneerd. Gebruik hetzelfde charset bij het wegschrijven van de string naar een bestand zodat de browser de meertalige tekst correct kan decoderen. Dit voorbeeld gebruikt `StandardCharsets.UTF_8` voor beide stappen.
+
+```java
+import com.aspose.slides.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+    shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+    TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+    options.setEncodingName(StandardCharsets.UTF_8.name());
+    options.setAddClipboardFragmentHeader(false);
+
+    IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+    String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+    Files.write(Paths.get("paragraphs.html"), html.getBytes(StandardCharsets.UTF_8));
+} finally {
+    presentation.dispose();
+}
+```
+
+Het opgeslagen bestand verklaart UTF‑8 en bevat UTF‑8 bytes. Het openen van `paragraphs.html` in een browser toont “Café | Ωω | 日本語 | 😀”.
 
 ### **Een HTML‑klembordfragment genereren**
 
-Gebruik [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) om de uitvoer van [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) te kiezen. Met `false` retourneert de methode gewone HTML. Met `true` begint de geretourneerde string met een Windows‑klembord‑header. De velden `StartHTML` en `EndHTML` geven de UTF‑8‑byte‑offsets van de HTML, en `StartFragment` en `EndFragment` identificeren de te plakken inhoud.
+Gebruik [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) om de output van [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) te kiezen. Met `false` retourneert de methode gewone HTML. Met `true` begint de geretourneerde string met een Windows‑klembord‑header. De velden `StartHTML` en `EndHTML` geven de UTF‑8‑byte‑offsets van de HTML, terwijl `StartFragment` en `EndFragment` de inhoud identificeren die geplakt moet worden.
 
-Dit voorbeeld exporteert twee opgemaakte alinea's als gewone HTML (`html`) en als een HTML‑klembordfragment (`clipboardHtml`). De applicatie kan het fragment vervolgens naar het systeem‑klembord schrijven. Als de klembord‑API ruwe bytes verwacht, codeer dan het fragment als UTF‑8 zonder een byte‑order‑mark (BOM).
+Dit voorbeeld exporteert twee geformatteerde alinea's als gewone HTML (`html`) en als een HTML‑klembordfragment (`clipboardHtml`). De applicatie kan het fragment vervolgens naar het systeem‑klembord schrijven. Als de klembord‑API ruwe bytes verwacht, codeer het fragment dan als UTF‑8 zonder een byte‑order‑mark (BOM).
 
 ```java
 import com.aspose.slides.*;
@@ -637,19 +668,19 @@ try {
 }
 ```
 
-### **Een alinea als afbeelding renderen**
+### **Een alinea renderen als afbeelding**
 
-[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) rendert een afzonderlijke alinea direct en retourneert een [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/). Sla het resultaat op in een bestand of stream met [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-). Je hoeft de omvattende vorm niet te renderen of handmatig een bitmap bij te snijden.
+[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) rendert een individuele alinea direct en retourneert een [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/). Sla het resultaat op in een bestand of stream met [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-). Je hoeft de omvattende vorm niet te renderen of handmatig een bitmap bij te snijden.
 
-[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) kan `null` retourneren als de alinea niet in de bovenliggende collectie wordt gevonden, geen geldige render‑grenzen heeft, of niet kan worden gerenderd. Controleer het resultaat voordat je het opslaat en maak de geretourneerde afbeelding vrij na gebruik.
+[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) kan `null` retourneren als de alinea niet in de bovenliggende collectie wordt gevonden, geen geldige render‑grenzen heeft, of niet kan worden gerenderd. Controleer het resultaat vóór het opslaan en maak de geretourneerde afbeelding vrij na gebruik.
 
-#### **Een alinea renderen op de standaardschaal**
+#### **Alinea renderen op de standaard schaal**
 
 Het voorbeeld gebruikt een presentatie met één dia waarvan de eerste vorm een tekstvak is met drie alinea's.
 
 ![Het tekstvak met drie alinea's](paragraph_to_image_input.png)
 
-Het volgende voorbeeld selecteert de tweede alinea op index 1 en roept [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) aan zonder schaal‑parameters. Het controleert of de vorm de benodigde alinea bevat en of rendering een afbeelding oplevert voordat [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) wordt aangeroepen om deze in PNG‑formaat op te slaan. Het `finally`‑blok maakt de afbeelding vrij na gebruik.
+Het volgende voorbeeld selecteert de tweede alinea op index 1 en roept [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) aan zonder schaalparameters. Het controleert dat de vorm de vereiste alinea bevat en dat de render een afbeelding retourneert voordat [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) wordt aangeroepen om deze in PNG‑formaat op te slaan. Het `finally`‑blok maakt de afbeelding na gebruik vrij.
 
 ```java
 import com.aspose.slides.*;
@@ -685,13 +716,13 @@ try {
 }
 ```
 
-Het resultaat:
+Resultaat:
 
-![De alinea‑afbeelding](paragraph_to_image_output.png)
+![De alinea afbeelding](paragraph_to_image_output.png)
 
-#### **Een alinea in een tabelcel renderen met schaling**
+#### **Alinea renderen in een tabelcel met schaling**
 
-Gebruik de overload van [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) die `float scaleX` en `float scaleY` accepteert om de horizontale en verticale schaalfactoren in te stellen. Het volgende voorbeeld maakt een tabel, rendert de alinea in de eerste cel op het dubbele van de standaardbreedte en -hoogte, en slaat het resultaat op als PNG‑afbeelding.
+Gebruik de overload van [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) die `float scaleX` en `float scaleY` accepteert om de horizontale en verticale schaalfactoren in te stellen. Het volgende voorbeeld maakt een tabel, rendert de alinea in de eerste cel op tweemaal de standaard breedte en hoogte, en slaat het resultaat op als PNG‑afbeelding.
 
 ```java
 import com.aspose.slides.*;
@@ -722,26 +753,26 @@ try {
 }
 ```
 
-Een schaalfactor van `1` behoudt die as op de standaard‑pixelgrootte. Bijvoorbeeld, `2` voor beide factoren produceert een afbeelding waarvan breedte en hoogte ongeveer het dubbele zijn van de standaardafmetingen, wat resulteert in vier keer zoveel pixels. Grotere factoren geven over het algemeen scherpere tekst voor inzoomen of hoge‑resolutie‑output, maar verhogen ook het geheugen‑ en bestandsgrootte‑gebruik. Factoren onder `1` leveren kleinere afbeeldingen met minder detail op. Gebruik gelijke factoren om de beeldverhouding van de alinea te behouden; verschillende horizontale en verticale factoren rekken de output onafhankelijk uit.
+Een schaalfactor van `1` behoudt die as op de standaard pixelgrootte. Bijvoorbeeld, `2` voor beide factoren levert een afbeelding waarvan breedte en hoogte ongeveer tweemaal de standaardafmetingen zijn, wat vier keer zoveel pixels oplevert. Grotere factoren geven over het algemeen scherpere tekst voor inzoomen of hoge‑resolutie‑output, maar verhogen ook het geheugen‑ en bestandsgroottegebruik. Factoren onder `1` leveren kleinere afbeeldingen met minder detail. Gebruik gelijke factoren om de beeldverhouding van de alinea te behouden; verschillende horizontale en verticale factoren rekken de output onafhankelijk uit.
 
-Het renderen van een volledige vorm met [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) blijft nuttig wanneer de output ook de vulling, rand of andere visuele context van de vorm moet bevatten. Voor een afbeelding die alleen de alinea bevat, gebruik je [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--).
+Het renderen van een volledige vorm met [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) blijft nuttig wanneer de output de vulling, rand of andere visuele context van de vorm moet omvatten. Voor een afbeelding die alleen de alinea bevat, gebruik je [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--).
 
 ## **FAQ**
 
-**Kan ik het inspringen van tekst in een tekstkader volledig uitschakelen?**
+**Kan ik het automatisch afbreken van regels binnen een tekstframe volledig uitschakelen?**
 
-Ja. Stel [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) in op uitschakelen zodat regels niet breken aan de randen van het tekstkader.
+Ja. Stel [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) in op uitschakelen zodat regels niet afbreken aan de randen van het tekstframe.
 
-**Hoe krijg ik de exacte positie‑grenzen van een specifieke alinea op de dia?**
+**Hoe krijg ik de exacte on‑dia‑grenzen van een specifieke alinea?**
 
-Gebruik [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) om de begrenzende rechthoek van de alinea op te halen. [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) geeft de grenzen van een individueel deel.
+Gebruik [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) om de omhullende rechthoek van de alinea op te halen. [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) levert de grenzen van een individueel gedeelte.
 
-**Waar wordt de uitlijning van alinea's (links, rechts, gecentreerd of uitgevuld) geregeld?**
+**Waar wordt de alinea‑uitlijning (links, rechts, centre, of uitvullen) geregeld?**
 
-[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) is een instelling op alinea‑niveau en wordt toegepast op de hele alinea, ongeacht de opmaak van individuele delen.
+[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) is een alinea‑niveau instelling en wordt toegepast op de hele alinea, ongeacht de afzonderlijke gedeelte‑opmaak.
 
-Om delen met verschillende lettergroottes verticaal uit te lijnen binnen elke regel, zie [Align Fonts Within a Line](/slides/nl/java/text-formatting/#align-fonts-within-a-line).
+Om delen met verschillende lettergrootten verticaal uit te lijnen binnen elke regel, zie [Align Fonts Within a Line](/slides/nl/java/text-formatting/#align-fonts-within-a-line).
 
-**Kan ik de taal voor proeflezen instellen voor een deel van een alinea?**
+**Kan ik de proefleestaal voor een deel van een alinea instellen?**
 
-Ja. Stel [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) in voor individuele delen, zodat één alinea tekst in meerdere talen kan bevatten.
+Ja. Stel [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) in voor individuele gedeelten, zodat één alinea tekst in meerdere talen kan bevatten.

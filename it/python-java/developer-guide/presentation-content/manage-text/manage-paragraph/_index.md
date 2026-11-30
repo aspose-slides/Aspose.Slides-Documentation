@@ -1,5 +1,5 @@
 ---
-title: Gestisci i paragrafi di testo PowerPoint in Python tramite Java
+title: Gestire i paragrafi di testo di PowerPoint in Python tramite Java
 linktitle: Gestisci Paragrafo
 type: docs
 weight: 40
@@ -8,47 +8,47 @@ aliases:
   - /python-java/paragraph/
   - /python-java/portion/
 keywords:
-- aggiungi testo
-- aggiungi paragrafo
-- gestisci testo
-- gestisci paragrafo
-- gestisci punto elenco
-- rientro paragrafo
-- rientro pendente
-- punto elenco del paragrafo
-- elenco numerato
-- elenco puntato
-- proprietà del paragrafo
-- importa HTML
-- testo in HTML
-- paragrafo in HTML
-- paragrafo in immagine
-- testo in immagine
-- esporta paragrafo
-- PowerPoint
-- presentazione
-- Python
-- Java
-- Aspose.Slides
-description: "Scopri come creare e formattare paragrafi, porzioni, punti elenco, elenchi numerati, rientri, contenuti HTML e immagini di paragrafi con Aspose.Slides per Python tramite Java."
+  - aggiungere testo
+  - aggiungere paragrafo
+  - gestire testo
+  - gestire paragrafo
+  - gestire punto elenco
+  - rientro paragrafo
+  - rientro sospeso
+  - punto elenco paragrafo
+  - elenco numerato
+  - elenco puntato
+  - proprietà del paragrafo
+  - importare HTML
+  - testo in HTML
+  - paragrafo in HTML
+  - paragrafo in immagine
+  - testo in immagine
+  - esportare paragrafo
+  - PowerPoint
+  - presentazione
+  - Python
+  - Java
+  - Aspose.Slides
+description: "Impara come creare e formattare paragrafi, porzioni, punti elenco, elenchi numerati, rientri, contenuti HTML e immagini di paragrafi con Aspose.Slides per Python tramite Java."
 ---
 ## **Panoramica**
 
 Aspose.Slides for Python via Java rappresenta il testo come una gerarchia di frame di testo, paragrafi e porzioni:
 
 * [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) rappresenta il contenitore di testo in una forma e fornisce l'accesso alla sua collezione di paragrafi.
-* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) rappresenta un singolo paragrafo in un frame di testo e fornisce l'accesso alle sue porzioni e alla formattazione a livello di paragrafo.
-* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) rappresenta un run di testo all'interno di un paragrafo. Ogni porzione può avere il proprio testo e formattazione a livello di carattere.
+* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) rappresenta un paragrafo in un frame di testo e fornisce l'accesso alle sue porzioni e alla formattazione a livello di paragrafo.
+* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) rappresenta un run di testo all'interno di un paragrafo. Ogni porzione può avere il proprio testo e la formattazione a livello di carattere.
 
-Un paragrafo può quindi contenere testo con diversi caratteri, colori, dimensioni e altra formattazione utilizzando più porzioni.
+Un paragrafo può quindi contenere testo con diversi caratteri, colori, dimensioni e altra formattazione usando più porzioni.
 
 ## **Crea e formatta paragrafi**
 
-Crea paragrafi nel frame di testo di una forma e utilizza le porzioni per formattare singoli run di testo. Questa sezione mostra come combinare più porzioni all'interno di ciascun paragrafo e applicare colori, dimensioni di carattere e stili diversi.
+Crea paragrafi nel frame di testo di una forma e utilizza le porzioni per formattare i singoli run di testo. Questa sezione mostra come combinare più porzioni all'interno di ciascun paragrafo e applicare diversi colori, dimensioni di carattere e stili.
 
 ### **Crea paragrafi con più porzioni**
 
-Il seguente esempio Python crea tre paragrafi, ognuno contenente tre run di testo nella collezione restituita da [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions). Riutilizza il paragrafo predefinito e la sua porzione vuota, quindi aggiunge i paragrafi e le porzioni rimanenti. La formattazione è applicata tramite [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): la prima porzione di ogni paragrafo è rossa, grassetto e 15 punti; la seconda è blu, corsivo e 18 punti. La terza porzione mantiene la formattazione predefinita:
+Il seguente esempio Python crea tre paragrafi, ognuno contenente tre run di testo nella collezione restituita da [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions). Riutilizza il paragrafo predefinito e la sua porzione vuota, quindi aggiunge i paragrafi e le porzioni rimanenti. La formattazione viene applicata tramite [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): la prima porzione in ciascun paragrafo è rossa, grassetto e 15 punti; la seconda è blu, corsivo e 18 punti. La terza porzione mantiene la formattazione predefinita:
 
 ```python
 import jpype
@@ -109,13 +109,13 @@ finally:
 
 ## **Crea elenchi puntati e numerati**
 
-Organizza il testo del paragrafo in elenchi con simboli, numeri o immagini personalizzate. Gli esempi in questa sezione coprono la formattazione dei punti elenco, gli elenchi mult Livello e i numeri di partenza personalizzati.
+Organizza il testo del paragrafo in elenchi con simboli, numeri o immagini personalizzate. Gli esempi in questa sezione coprono la formattazione dei punti elenco, gli elenchi a più livelli e i numeri di partenza personalizzati.
 
 ### **Crea un elenco puntato o numerato**
 
 I punti elenco e la numerazione rendono più facile la scansione degli elementi correlati. In Aspose.Slides, le impostazioni dell'elenco sono definite tramite [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/).
 
-Questo esempio Python aggiunge un punto simbolico e un elemento numerato allo stesso frame di testo. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) seleziona il tipo di punto, mentre [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) fornisce il simbolo e [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) seleziona lo stile di numerazione. Entrambi gli elementi usano punti neri con un'altezza del 100 percento e un rientro del paragrafo di 25 punti:
+Questo esempio Python aggiunge un punto simbolico e un elemento numerato allo stesso frame di testo. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) seleziona il tipo di punto, mentre [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) fornisce il simbolo e [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) sceglie lo stile di numerazione. Entrambi gli elementi usano punti neri con un'altezza del 100 percento e un rientro del paragrafo di 25 punti:
 
 ```python
 import jpype
@@ -162,11 +162,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Usa puntini immagine**
+### **Usa punti immagine**
 
-I puntini immagine consentono di utilizzare un'immagine personalizzata al posto di un simbolo o di un numero.
+I punti immagine consentono di utilizzare un'immagine personalizzata al posto di un simbolo o di un numero.
 
-Questo esempio Python aggiunge un'immagine alla collezione di immagini della presentazione come [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) e la utilizza come punto del paragrafo. Chiama [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) per usare un punto immagine e assegna l'immagine tramite [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture). [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) è impostato al 100 percento per dimensionare il punto in proporzione al testo del paragrafo:
+Questo esempio Python aggiunge un'immagine alla collezione di immagini della presentazione come [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) e la utilizza come punto del paragrafo. Chiama [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) per usare un punto immagine e assegna l'immagine tramite [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture). [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) è impostato al 100 percento per dimensionare il punto rispetto al testo del paragrafo:
 
 ```python
 import jpype
@@ -204,11 +204,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Crea un elenco mult Livello**
+### **Crea un elenco a più livelli**
 
 Imposta [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) per posizionare i paragrafi a diversi livelli di un elenco. Il livello superiore ha una profondità di `0`.
 
-Questo esempio Python assegna valori di [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) da 0 a 3 a quattro paragrafi, creando una gerarchia all'interno di un singolo frame di testo. Ogni paragrafo utilizza un punto simbolico, con [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) alternato tra un punto rotondo e un trattino per distinguere i livelli adiacenti:
+Questo esempio Python assegna valori da 0 a 3 a quattro paragrafi tramite [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth), creando una gerarchia all'interno di un unico frame di testo. Ogni paragrafo usa un punto simbolico, con [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) che alterna tra un punto rotondo e un trattino per distinguere i livelli adiacenti:
 
 ```python
 import jpype
@@ -270,11 +270,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Inizia gli elementi numerati con valori personalizzati**
+### **Imposta gli elementi numerati a valori personalizzati**
 
 Usa [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) per impostare il numero iniziale visualizzato per un paragrafo numerato.
 
-Questo esempio Python imposta [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) per usare la numerazione per tre paragrafi e assegna valori di [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) di 2, 3 e 7. Il valore di partenza è configurato separatamente per ciascun paragrafo, consentendo di saltare numeri nella visualizzazione:
+Questo esempio Python imposta [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) per usare la numerazione per tre paragrafi e assegna valori di 2, 3 e 7 a [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith). Il valore di partenza è configurato separatamente per ciascun paragrafo, consentendo di saltare numeri nella visualizzazione:
 
 ```python
 import jpype
@@ -317,17 +317,17 @@ finally:
     presentation.dispose()
 ```
 
-## **Controlla layout del paragrafo e proprietà finali**
+## **Controlla layout del paragrafo e proprietà di fine**
 
 Regola i margini e i rientri del paragrafo per controllare la posizione della prima riga e delle righe a capo. Puoi anche formattare il segno di fine paragrafo separatamente dalle porzioni di testo visibili.
 
 ### **Imposta un rientro della prima riga**
 
-Usa il metodo [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) per controllare il rientro della prima riga di un paragrafo. Questa impostazione sposta solo la prima riga rispetto al margine sinistro del paragrafo. Un valore positivo sposta la prima riga verso destra, mentre le righe rimanenti rimangono allineate al corpo del paragrafo.
+Usa il metodo [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) per controllare il rientro della prima riga di un paragrafo. Questa impostazione sposta solo la prima riga rispetto al margine sinistro del paragrafo. Un valore positivo sposta la prima riga a destra, mentre le righe rimanenti rimangono allineate al corpo del paragrafo.
 
-Usa [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) quando devi spostare l'intero paragrafo. Usa [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) quando devi spostare solo la prima riga.
+Usa [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) quando è necessario spostare l'intero paragrafo. Usa [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) quando è necessario spostare solo la prima riga.
 
-L'esempio seguente assegna a tre paragrafi lo stesso [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) di 20 punti e valori di [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) di 0, 20 e 40 punti. Le prime righe iniziano a offset progressivamente più grandi, mentre le righe a capo mantengono lo stesso margine sinistro:
+Il seguente esempio assegna a tre paragrafi lo stesso [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) di 20 punti e valori di [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) di 0, 20 e 40 punti. Le prime righe iniziano a scostamenti progressivamente maggiori, mentre le righe a capo mantengono lo stesso margine sinistro:
 
 ```python
 import jpype
@@ -361,14 +361,14 @@ try:
 
     second_paragraph = Paragraph()
     second_paragraph.setText("First-line indent of 20 points. The first line moves to the right, while wrapped lines remain aligned to the paragraph body.")
-    second_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     second_paragraph.getParagraphFormat().setMarginLeft(20.0)
     second_paragraph.getParagraphFormat().setIndent(20.0)
 
     third_paragraph = Paragraph()
     third_paragraph.setText("First-line indent of 40 points. This paragraph shows a larger first-line offset to make the effect easier to see.")
-    third_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    third_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     third_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     third_paragraph.getParagraphFormat().setMarginLeft(20.0)
     third_paragraph.getParagraphFormat().setIndent(40.0)
@@ -386,15 +386,15 @@ Il risultato:
 
 ![Il rientro della prima riga dei paragrafi](first_line_indent.png)
 
-### **Imposta un rientro pendente**
+### **Imposta un rientro sospeso**
 
-Un rientro pendente è un layout del paragrafo in cui la prima riga inizia a sinistra delle righe rimanenti. In Aspose.Slides, crei questo effetto con la proprietà [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent). Imposta `Indent` a un valore negativo per spostare la prima riga a sinistra rispetto al corpo del paragrafo.
+Un rientro sospeso è un layout di paragrafo in cui la prima riga inizia a sinistra delle righe successive. In Aspose.Slides, crei questo effetto con la proprietà [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent). Imposta `Indent` a un valore negativo per spostare la prima riga a sinistra rispetto al corpo del paragrafo.
 
-In pratica, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) definisce la posizione sinistra del corpo del paragrafo, e [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) definisce la posizione della prima riga rispetto a quel margine. Per creare un rientro pendente, imposta un valore positivo per `MarginLeft` e un valore negativo per `Indent`.
+In pratica, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) definisce la posizione sinistra del corpo del paragrafo, e [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) definisce la posizione della prima riga rispetto a quel margine. Per creare un rientro sospeso, imposta un valore positivo di `MarginLeft` e un valore negativo di `Indent`.
 
-Questa formattazione è utile per bibliografie, riferimenti, voci di glossario e altri paragrafi in cui le righe a capo devono essere allineate sotto il corpo del paragrafo anziché sotto il primo carattere della prima riga.
+Questa formattazione è utile per bibliografie, riferimenti, voci di glossario e altri paragrafi in cui le righe a capo devono allinearsi sotto il corpo del paragrafo anziché sotto il primo carattere della prima riga.
 
-L'esempio Python seguente associa valori di [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) di 40 e 60 punti a valori di [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) di -20 e -30 punti. In ogni paragrafo, la prima riga inizia a sinistra delle righe a capo; il secondo paragrafo ha un rientro pendente più profondo:
+Il seguente esempio Python abbina valori di [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) di 40 e 60 punti a valori di [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) di -20 e -30 punti. In ciascun paragrafo, la prima riga inizia a sinistra delle righe a capo; il secondo paragrafo ha un rientro sospeso più profondo:
 
 ```python
 import jpype
@@ -443,11 +443,11 @@ finally:
 
 Il risultato:
 
-![Il rientro pendente dei paragrafi](hanging_indent.png)
+![Il rientro sospeso dei paragrafi](hanging_indent.png)
 
-### **Imposta le proprietà di esecuzione del segno di fine paragrafo**
+### **Imposta le proprietà della fine del paragrafo**
 
-Il metodo [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) controlla la formattazione del segno di fine paragrafo. L'esempio seguente crea un [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) con [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) impostato a 48 punti e [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) impostato a Times New Roman. Assegna questo formato al segno di fine del secondo paragrafo, lasciando inalterate le porzioni di testo visibili:
+Il metodo [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) controlla la formattazione del segno di fine paragrafo. Il seguente esempio crea un [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) con [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) impostato a 48 punti e [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) impostato a Times New Roman. Assegna questo formato al segno di fine del secondo paragrafo, lasciando inalterate le porzioni di testo visibili:
 
 ```python
 import jpype
@@ -488,15 +488,15 @@ finally:
     presentation.dispose()
 ```
 
-## **Conta le linee renderizzate**
+## **Conta le righe renderizzate**
 
-Per le regole dei paragrafi che influenzano l'andata a capo automatica e la punteggiatura a fine riga, vedere [Controllo interruzione di riga](/slides/it/python-java/text-formatting/#control-line-breaking) e [Controllo punteggiatura sospesa](/slides/it/python-java/text-formatting/#control-hanging-punctuation).
+Per le regole dei paragrafi che influenzano il ritorno automatico a capo e la punteggiatura alla fine della riga, vedi [Control Line Breaking](/slides/it/python-java/text-formatting/#control-line-breaking) e [Control Hanging Punctuation](/slides/it/python-java/text-formatting/#control-hanging-punctuation).
 
-Usa [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) per contare le linee occupate da un paragrafo dopo il layout del testo, includendo l'andata a capo automatica. È utile per verificare la lunghezza e il layout del testo nei modelli di presentazione.
+Usa [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) per contare le righe occupate da un paragrafo dopo il layout del testo, includendo il ritorno a capo automatico. Questo è utile quando si verifica la lunghezza e il layout del testo in template di presentazione.
 
-Un paragrafo è un elemento in [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) e può occupare diverse linee renderizzate. Un'interruzione di riga esplicita all'interno di un paragrafo forza una nuova linea senza creare un altro paragrafo. L'andata a capo automatica genera linee in base alla larghezza disponibile senza inserire interruzioni di riga esplicite nel testo. Pertanto, contare i paragrafi o i caratteri di interruzione di riga non fornisce il conteggio delle linee renderizzate.
+Un paragrafo è un elemento in [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) e può occupare diverse righe renderizzate. Un ritorno a capo esplicito all'interno di un paragrafo fornisce una nuova riga senza creare un altro paragrafo. Il ritorno a capo automatico genera righe in base alla larghezza disponibile senza inserire ritorni a capo espliciti nel testo. Pertanto, contare i paragrafi o i caratteri di ritorno a capo non fornisce il conteggio delle righe renderizzate.
 
-L'esempio seguente crea una forma di testo, ne conta le linee, restringe la forma e poi sostituisce il testo con una stringa più breve. L'esempio abilita l'andata a capo con [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) e disabilita l'autoadattamento con [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) in modo che la larghezza della forma controlli l'andata a capo senza ridimensionare automaticamente il testo o la forma. Ogni misurazione utilizza [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount). Le dimensioni della forma sono in punti. Infine, l'esempio aggiunge un altro paragrafo e somma i conteggi delle linee nell'intero frame di testo.
+Il seguente esempio crea una forma di testo, ne conta le righe, restringe la forma e poi sostituisce il testo con una stringa più corta. L'esempio abilita il ritorno a capo con [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) e disabilita l'autofit con [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) in modo che la larghezza della forma controlli il ritorno a capo senza ridurre automaticamente il testo o ridimensionare la forma. Ogni misurazione utilizza [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount). Le dimensioni della forma sono in punti. Infine, l'esempio aggiunge un altro paragrafo e somma i conteggi delle righe nell'intero frame di testo.
 
 ```python
 import jpype
@@ -540,19 +540,19 @@ finally:
     presentation.dispose()
 ```
 
-Con questo testo e queste dimensioni, restringere la forma aumenta il conteggio delle linee, mentre sostituire il testo con la stringa corta lo riduce. I conteggi esatti possono variare in base alla disponibilità e sostituzione dei caratteri, dimensione del carattere, margini, rientri, andata a capo e impostazioni di autoadattamento. Usa i caratteri e le impostazioni di layout previste per l'ambiente di destinazione quando verifichi un modello.
+Con questo testo e queste dimensioni, restringere la forma aumenta il conteggio delle righe, mentre sostituire il testo con la stringa corta lo riduce. I conteggi esatti possono variare in base alla disponibilità dei caratteri e alle sostituzioni, alla dimensione del carattere, ai margini, al rientro, al ritorno a capo e alle impostazioni di autofit. Usa i caratteri e le impostazioni di layout previsti per l'ambiente di destinazione quando verifichi un template.
 
-Il solo conteggio delle linee non determina se il testo supera i confini del contenitore. Anche l'altezza disponibile, le altezze delle linee, la spaziatura di paragrafi e linee e il comportamento di autoadattamento influenzano; anche una singola linea può superare la larghezza disponibile quando l'andata a capo è disabilitata.
+Il solo conteggio delle righe non determina se il testo supera il contenitore. Anche altezza disponibile, altezze di riga, spaziatura di paragrafo e di riga, e il comportamento di autofit sono importanti; anche una singola riga può superare la larghezza disponibile quando il ritorno a capo è disabilitato.
 
-## **Importa ed esporta contenuto dei paragrafi**
+## **Importa ed esporta il contenuto del paragrafo**
 
-Usa HTML per portare il testo in una presentazione o per esportare paragrafi esistenti per utilizzo esterno. Questa sezione mostra anche come rendere singoli paragrafi come immagini, inclusi paragrafi in celle di tabella.
+Usa HTML per inserire testo in una presentazione o esportare paragrafi esistenti per utilizzi esterni. Questa sezione mostra anche come renderizzare singoli paragrafi come immagini, includendo paragrafi in celle di tabella.
 
 ### **Importa testo HTML nei paragrafi**
 
-Usa [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) per convertire il markup HTML in paragrafi e porzioni in un frame di testo.
+Usa [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) per convertire markup HTML in paragrafi e porzioni in un frame di testo.
 
-Questo esempio Python legge HTML da un file e passa il markup a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml). Cancella il paragrafo predefinito del frame di testo in modo che il frame contenga solo il contenuto importato. La forma rettangolare lascia un margine di 10 punti su ciascun lato della slide:
+Questo esempio Python legge HTML da un file e passa il markup a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml). Cancella il paragrafo predefinito del frame di testo in modo che il frame contenga solo il contenuto importato. La forma rettangolare lascia un margine di 10 punti su ogni lato della diapositiva:
 
 ```python
 import jpype
@@ -588,14 +588,14 @@ finally:
 
 ### **Esporta testo del paragrafo in HTML**
 
-Usa [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) per esportare un intervallo selezionato di paragrafi come HTML. Quando riutilizzi il testo della presentazione su un sito web, potresti voler preservare l'enfasi locale senza trasferire il carattere, la dimensione o gli stili della casella di testo della presentazione. Imposta [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) per controllare fino a che punto l'esportatore segue l'eredità della formattazione.
+Usa [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) per esportare un intervallo selezionato di paragrafi come HTML. Quando riutilizzi il testo della presentazione su un sito web, potresti voler conservare l'enfasi locale senza portare oltre lo stile di carattere, dimensione o casella di testo della presentazione. Imposta [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) per controllare fino a che punto l'esportatore segue l'ereditarietà della formattazione.
 
-Scarica [la presentazione di esempio](text-inheritance.pptx) e posizionala nella directory di lavoro dell'applicazione. La sua prima slide contiene una forma di testo con il testo "Inherited text; explicit red 18pt". L'input utilizza deliberatamente diversi livelli di formattazione:
+Scarica [la presentazione di esempio](text-inheritance.pptx) e posizionala nella directory di lavoro dell'applicazione. La sua prima diapositiva contiene una forma di testo con il testo "Inherited text; explicit red 18pt". L'input utilizza deliberatamente diversi livelli di formattazione:
 
 - Lo stile di testo predefinito della presentazione fornisce Calibri e una dimensione di 28 pt.
-- Lo stile di testo di primo livello del frame fornisce testo blu e corsivo.
+- Lo stile di testo di primo livello del frame di testo fornisce testo blu e corsivo.
 - Il paragrafo imposta esplicitamente il testo in grassetto.
-- La seconda porzione, "explicit red 18pt", imposta esplicitamente il testo rosso e una dimensione di 18 pt.
+- La seconda porzione, "explicit red 18pt", imposta esplicitamente testo rosso e una dimensione di 18 pt.
 
 Il seguente esempio completo esporta gli stessi paragrafi tre volte. Passa [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) al metodo di esportazione e scrive ogni risultato in un file HTML UTF‑8 separato:
 
@@ -638,23 +638,60 @@ finally:
     presentation.dispose()
 ```
 
-L'HTML generato contiene il seguente CSS per la prima porzione, "Inherited text; ". La tabella elenca le dichiarazioni rilevanti; altre proprietà generate sono omesse per chiarezza.
+L'HTML generato contiene il seguente CSS per la prima porzione, "Inherited text; ". La tabella elenca le dichiarazioni rilevanti; le altre proprietà generate sono omesse per chiarezza.
 
 | Output | CSS rilevante per la prima porzione | Aspetto |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, grassetto, corsivo a 28 pt in Calibri, se quel carattere è disponibile. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, grassetto, corsivo; la pagina o il browser forniscano famiglia di caratteri e dimensione. |
-| `ParagraphOnly.html` | `font-weight:bold` | Testo in grassetto; la pagina o il browser forniscano famiglia di caratteri, dimensione, colore e stile corsivo. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, grassetto, corsivo a 28 pt in Calibri, se tale carattere è disponibile. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, grassetto, corsivo; la pagina o il browser circostante fornisce la famiglia e la dimensione del carattere. |
+| `ParagraphOnly.html` | `font-weight:bold` | Testo in grassetto; la pagina o il browser circostante fornisce famiglia, dimensione, colore e stile corsivo. |
 
-La seconda porzione conserva `color:#ff0000`, `font-size:18pt` e `font-weight:bold` in tutti e tre gli output. Mantiene anche il corsivo in `All` e `TextBox`, ma non in `ParagraphOnly`. Limitare l'eredità non rimuove dunque la formattazione assegnata esplicitamente a un paragrafo o a una porzione.
+La seconda porzione mantiene `color:#ff0000`, `font-size:18pt` e `font-weight:bold` in tutti e tre gli output. Mantiene anche il corsivo in `All` e `TextBox`, ma non in `ParagraphOnly`. Limitare l'ereditarietà non rimuove quindi la formattazione assegnata esplicitamente a un paragrafo o a una porzione.
 
-Apri i file nello stesso browser per confrontarli. Nelle due modalità limitate, le proprietà CSS omesse sono risolte dagli stili della pagina di destinazione o dai valori predefiniti del browser, quindi l'aspetto risultante dipende da dove l'HTML è usato.
+Apri i file nello stesso browser per confrontarli. Nei due modalità limitate, le proprietà CSS omesse sono risolte dallo stile della pagina di destinazione o dai valori predefiniti del browser, quindi l'aspetto risultante dipende da dove viene usato l'HTML.
 
-### **Genera un frammento HTML per gli appunti**
+### **Salva i paragrafi esportati come HTML UTF‑8**
 
-Usa [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) per scegliere il formato di output di [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). Con `False`, il metodo restituisce HTML ordinario. Con `True`, prefissa un'intestazione degli appunti di Windows. I campi `StartHTML` e `EndHTML` forniscono gli offset in byte UTF‑8 dell'HTML. I campi `StartFragment` e `EndFragment` delimitano il contenuto da incollare.
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) imposta il set di caratteri dichiarato nella stringa HTML restituita da [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). Usa la stessa codifica quando scrivi la stringa su file così il browser possa decodificare correttamente il testo multilingue.
 
-Questo esempio esporta due paragrafi formattati come HTML ordinario (`html`) e come frammento HTML per gli appunti (`clipboard_html`). Un'applicazione può quindi scrivere il frammento negli appunti di sistema. Se l'API degli appunti si aspetta byte grezzi, usa `clipboard_html.encode("utf-8")` per codificare il frammento senza marcatore di ordine dei byte (BOM).
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+Il file salvato dichiara UTF‑8 e contiene byte UTF‑8. Aprire `paragraphs.html` in un browser mostra “Café | Ωω | 日本語 | 😀”.
+
+### **Genera un frammento di clipboard HTML**
+
+Usa [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) per scegliere il formato di output di [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). Con `False`, il metodo restituisce HTML ordinario. Con `True`, premette un'intestazione di clipboard Windows. I campi `StartHTML` e `EndHTML` forniscono gli offset in byte UTF‑8 dell'HTML. I campi `StartFragment` e `EndFragment` delimitano il contenuto da incollare.
+
+Questo esempio esporta due paragrafi formattati come HTML ordinario (`html`) e come frammento di clipboard HTML (`clipboard_html`). Un'applicazione può poi scrivere il frammento negli appunti di sistema. Se l'API degli appunti si aspetta byte grezzi, usa `clipboard_html.encode("utf-8")` per codificare il frammento senza marcatura di ordine dei byte (BOM).
 
 ```python
 import jpype
@@ -686,17 +723,17 @@ finally:
 
 ### **Renderizza un paragrafo come immagine**
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) rende direttamente un singolo paragrafo e restituisce un oggetto immagine. Salva il risultato in un file o stream con il suo metodo `save`. Non è necessario rendere l'intera forma contenente o ritagliare manualmente un bitmap.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) renderizza direttamente un singolo paragrafo e restituisce un oggetto immagine. Salva il risultato su file o stream con il suo metodo `save`. Non è necessario renderizzare la forma contenente o ritagliare manualmente un bitmap.
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) può restituire `None` se il paragrafo non è trovato nella collezione genitore, non ha limiti di rendering validi o non può essere renderizzato. Controlla il risultato prima di salvarlo e rilascia l'immagine restituita dopo l'uso.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) può restituire `None` se il paragrafo non può essere trovato nella collezione genitore, non ha limiti di rendering validi o non può essere renderizzato. Controlla il risultato prima di salvarlo e rilascia l'immagine restituita dopo l'uso.
 
 #### **Renderizza un paragrafo alla scala predefinita**
 
-L'esempio utilizza una presentazione con una slide il cui primo forma è una casella di testo contenente tre paragrafi.
+L'esempio usa una presentazione con una diapositiva il cui primo shape è una casella di testo contenente tre paragrafi.
 
 ![La casella di testo con tre paragrafi](paragraph_to_image_input.png)
 
-L'esempio seguente seleziona il secondo paragrafo all'indice 1 e chiama [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) senza parametri di scala. Verifica che la forma contenga il paragrafo richiesto e che il rendering restituisca un'immagine prima di chiamare il suo metodo `save` per salvarla in formato PNG. Il blocco `finally` rilascia l'immagine dopo l'uso.
+Il seguente esempio seleziona il secondo paragrafo all'indice 1 e chiama [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) senza parametri di scala. Verifica che lo shape contenga il paragrafo richiesto e che il rendering restituisca un'immagine prima di chiamare il suo metodo `save` per salvarla in formato PNG. Il blocco `finally` rilascia l'immagine dopo l'uso.
 
 ```python
 import jpype
@@ -737,9 +774,9 @@ Il risultato:
 
 ![L'immagine del paragrafo](paragraph_to_image_output.png)
 
-#### **Renderizza un paragrafo in una cella di tabella con scala**
+#### **Renderizza un paragrafo in una cella di tabella con scaling**
 
-Usa la sovraccarico di [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) che accetta i parametri `scale_x` e `scale_y` per impostare i fattori di scala orizzontale e verticale. L'esempio seguente crea una tabella, rende il paragrafo nella sua prima cella al doppio della sua larghezza e altezza predefinite, e salva il risultato come immagine PNG.
+Usa il sovraccarico di [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) che accetta i parametri `scale_x` e `scale_y` per impostare i fattori di scala orizzontale e verticale. Il seguente esempio crea una tabella, renderizza il paragrafo nella sua prima cella a una larghezza e altezza doppie rispetto al valore predefinito, e salva il risultato come immagine PNG.
 
 ```python
 import jpype
@@ -774,15 +811,15 @@ finally:
     presentation.dispose()
 ```
 
-Un fattore di scala di `1` mantiene quell'asse alla dimensione pixel predefinita. Per esempio, `2` per entrambi i fattori produce un'immagine la cui larghezza e altezza sono approssimativamente il doppio delle dimensioni predefinite, risultando in quattro volte più pixel. Fattori più grandi producono generalmente testo più nitido per zoom o output ad alta risoluzione, ma aumentano anche l'uso di memoria e la dimensione del file. Fattori inferiori a `1` producono immagini più piccole con meno dettagli. Usa fattori uguali per preservare le proporzioni del paragrafo; fattori orizzontali e verticali diversi allungano l'output in modo indipendente.
+Un fattore di scala di `1` mantiene quell'asse alle dimensioni predefinite di pixel. Per esempio, `2` per entrambi i fattori produce un'immagine la cui larghezza e altezza sono circa il doppio delle dimensioni predefinite, risultando in quattro volte più pixel. Fattori più grandi producono generalmente testo più nitido per lo zoom o output ad alta risoluzione, ma aumentano anche l'uso di memoria e la dimensione del file. Fattori inferiori a `1` producono immagini più piccole con meno dettaglio. Usa fattori uguali per preservare il rapporto d'aspetto del paragrafo; fattori orizzontali e verticali diversi allungano l'output indipendentemente.
 
-Renderizzare un'intera forma con [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) rimane utile quando l'output deve includere il riempimento, il bordo o altro contesto visivo della forma. Per un'immagine solo del paragrafo, usa [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/).
+Renderizzare un'intera forma con [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) resta utile quando l'output deve includere il riempimento, il bordo o altro contesto visivo della forma. Per un'immagine solo del paragrafo, usa [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/).
 
 ## **FAQ**
 
-**Posso disabilitare completamente l'andata a capo all'interno di un frame di testo?**
+**Posso disabilitare completamente il ritorno a capo all'interno di un frame di testo?**
 
-Sì. Imposta [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) per disabilitare l'andata a capo in modo che le linee non si interrompano ai bordi del frame di testo.
+Sì. Imposta [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) per disabilitare il ritorno a capo così le righe non si spezzano ai bordi del frame di testo.
 
 **Come posso ottenere i limiti esatti sullo slide di un paragrafo specifico?**
 
@@ -792,8 +829,8 @@ Usa [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.s
 
 [ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) è un'impostazione a livello di paragrafo e si applica all'intero paragrafo indipendentemente dalla formattazione delle singole porzioni.
 
-Per allineare verticalmente le porzioni di diverse dimensioni di carattere all'interno di ogni linea, vedi [Allinea i caratteri all'interno di una linea](/slides/it/python-java/text-formatting/#align-fonts-within-a-line).
+Per allineare verticalmente le porzioni con dimensioni di carattere diverse all'interno di ogni riga, vedi [Align Fonts Within a Line](/slides/it/python-java/text-formatting/#align-fonts-within-a-line).
 
-**Posso impostare la lingua di correzione per una parte di un paragrafo?**
+**Posso impostare la lingua di correzione per parte di un paragrafo?**
 
-Sì. Imposta [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) per le singole porzioni, così un paragrafo può contenere testo in più lingue.
+Sì. Imposta [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) per singole porzioni, così un paragrafo può contenere testo in più lingue.

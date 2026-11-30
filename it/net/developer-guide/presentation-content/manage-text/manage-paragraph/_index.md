@@ -1,6 +1,6 @@
 ---
-title: Gestire i paragrafi di testo PowerPoint in .NET
-linktitle: Gestire Paragrafo
+title: Gestire i paragrafi di testo di PowerPoint in .NET
+linktitle: Gestisci Paragrafo
 type: docs
 weight: 40
 url: /it/net/manage-paragraph/
@@ -8,47 +8,47 @@ aliases:
   - /net/paragraph/
   - /net/portion/
 keywords:
-  - aggiungere testo
-  - aggiungere paragrafo
-  - gestire testo
-  - gestire paragrafo
-  - gestire punto elenco
-  - rientro paragrafo
-  - rientro sporgente
-  - punto elenco paragrafo
-  - elenco numerato
-  - elenco puntato
-  - proprietà del paragrafo
-  - importare HTML
-  - testo in HTML
-  - paragrafo in HTML
-  - paragrafo in immagine
-  - testo in immagine
-  - esportare paragrafo
-  - PowerPoint
-  - presentazione
-  - .NET
-  - C#
-  - Aspose.Slides
-description: "Scopri come creare e formattare paragrafi, porzioni, punti elenco, elenchi numerati, rientri, contenuti HTML e immagini di paragrafi con Aspose.Slides per .NET."
+- aggiungere testo
+- aggiungere paragrafo
+- gestire testo
+- gestire paragrafo
+- gestire puntatore
+- rientro del paragrafo
+- rientro sospeso
+- puntatore di paragrafo
+- elenco numerato
+- elenco puntato
+- proprietà del paragrafo
+- importare HTML
+- testo in HTML
+- paragrafo in HTML
+- paragrafo in immagine
+- testo in immagine
+- esportare paragrafo
+- PowerPoint
+- presentazione
+- .NET
+- C#
+- Aspose.Slides
+description: "Scopri come creare e formattare paragrafi, porzioni, puntatori, elenchi numerati, rientri, contenuto HTML e immagini di paragrafi con Aspose.Slides per .NET."
 ---
 ## **Panoramica**
 
 Aspose.Slides per .NET rappresenta il testo come una gerarchia di riquadri di testo, paragrafi e porzioni:
 
 * [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) rappresenta il contenitore di testo in una forma e fornisce l'accesso alla sua collezione di paragrafi.
-* [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) rappresenta un singolo paragrafo in un riquadro di testo e fornisce l'accesso alle sue porzioni e alla formattazione a livello di paragrafo.
-* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) rappresenta un run di testo all'interno di un paragrafo. Ogni porzione può avere il proprio testo e la propria formattazione a livello di carattere.
+* [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) rappresenta un paragrafo in un riquadro di testo e fornisce l'accesso alle sue porzioni e alla formattazione a livello di paragrafo.
+* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) rappresenta un blocco di testo all'interno di un paragrafo. Ogni porzione può avere il proprio testo e la formattazione a livello di carattere.
 
-Un paragrafo può quindi contenere testo con caratteri, colori, dimensioni e altre formattazioni diversi utilizzando più porzioni.
+Un paragrafo può quindi contenere testo con caratteri, colori, dimensioni e altre formattazioni diverse usando più porzioni.
 
-## **Creare e formattare i paragrafi**
+## **Creare e Formattare i Paragrafi**
 
-Crea paragrafi nel riquadro di testo di una forma e utilizza le porzioni per formattare i singoli run di testo. Questa sezione mostra come combinare più porzioni all'interno di ciascun paragrafo e applicare diversi colori, dimensioni di carattere e stili.
+Crea paragrafi nel riquadro di testo di una forma e usa le porzioni per formattare blocchi di testo individuali. Questa sezione mostra come combinare più porzioni all'interno di ciascun paragrafo e applicare colori, dimensioni dei caratteri e stili diversi.
 
-### **Creare paragrafi con più porzioni**
+### **Creare Paragrafi con Più Porzioni**
 
-Il seguente esempio C# crea tre paragrafi, ognuno contenente tre run di testo nella sua collezione [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/). Riutilizza il paragrafo predefinito e la sua porzione vuota, poi aggiunge i paragrafi e le porzioni restanti. La formattazione è applicata tramite [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/): la prima porzione di ogni paragrafo è rossa, grassetto e 15 punti; la seconda è blu, corsivo e 18 punti. La terza porzione mantiene la formattazione predefinita:
+Il seguente esempio C# crea tre paragrafi, ciascuno contenente tre blocchi di testo nella sua collezione [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/). Riutilizza il paragrafo predefinito e la sua porzione vuota, quindi aggiunge i paragrafi e le porzioni rimanenti. La formattazione è applicata tramite [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/): la prima porzione di ciascun paragrafo è rossa, grassetto e 15 punti; la seconda è blu, corsivo e 18 punti. La terza porzione mantiene la formattazione predefinita:
 
 ```csharp
 using System.Drawing;
@@ -107,15 +107,15 @@ for (var paragraphIndex = 0; paragraphIndex < paragraphCount; paragraphIndex++)
 presentation.Save("paragraphs_with_portions.pptx", SaveFormat.Pptx);
 ```
 
-## **Creare elenchi puntati e numerati**
+## **Creare Elenchi Puntati e Numerati**
 
-Organizza il testo dei paragrafi in elenchi con simboli, numeri o immagini personalizzate. Gli esempi in questa sezione coprono la formattazione dei punti elenco, elenchi a più livelli e numeri di partenza personalizzati.
+Organizza il testo dei paragrafi in elenchi con simboli, numeri o immagini personalizzate. Gli esempi in questa sezione coprono la formattazione dei puntatori, gli elenchi multilivello e i numeri di avvio personalizzati.
 
-### **Creare un elenco puntato o numerato**
+### **Creare un Elenco Puntato o Numerato**
 
-I punti elenco e la numerazione rendono più facile l'analisi degli elementi correlati. In Aspose.Slides, le impostazioni dell'elenco sono definite tramite [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/).
+I puntatori e la numerazione rendono gli elementi correlati più facili da scorrere. In Aspose.Slides, le impostazioni dell'elenco sono definite tramite [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/).
 
-Questo esempio C# aggiunge un punto simbolo e un elemento numerato allo stesso riquadro di testo. [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) seleziona il tipo di punto, mentre [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) fornisce il simbolo e [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) seleziona lo stile di numerazione. Entrambi gli elementi usano punti neri con un'altezza del 100 % e un rientro del paragrafo di 25 punti:
+Questo esempio C# aggiunge un puntatore a simbolo e un elemento numerato allo stesso riquadro di testo. [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) seleziona il tipo di puntatore, mentre [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) fornisce il simbolo e [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) seleziona lo stile di numerazione. Entrambi gli elementi usano puntatori neri con un'altezza del 100 percento e un rientro del paragrafo di 25 punti:
 
 ```csharp
 using System;
@@ -153,11 +153,11 @@ textFrame.Paragraphs.Add(numberedParagraph);
 presentation.Save("bulleted_and_numbered_list.pptx", SaveFormat.Pptx);
 ```
 
-### **Usare punti immagine**
+### **Usare Puntini con Immagine**
 
-I punti immagine consentono di utilizzare un'immagine personalizzata al posto di un simbolo o di un numero.
+I puntini con immagine consentono di usare un'immagine personalizzata al posto di un simbolo o di un numero.
 
-Questo esempio C# aggiunge un'immagine alla collezione di immagini della presentazione come un [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) e la usa come punto del paragrafo. Imposta [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) per usare un punto immagine e assegna l'immagine tramite [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/). [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) è impostato al 100 % per dimensionare il punto rispetto al testo del paragrafo:
+Questo esempio C# aggiunge un'immagine alla collezione di immagini della presentazione come [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) e la usa come puntatore di paragrafo. Imposta [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) per utilizzare un puntatore immagine e assegna l'immagine tramite [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/). [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) è impostato al 100 percento per dimensionare il puntatore in relazione al testo del paragrafo:
 
 ```csharp
 using Aspose.Slides;
@@ -183,11 +183,11 @@ presentation.Save("picture_bullet.pptx", SaveFormat.Pptx);
 presentation.Save("picture_bullet.ppt", SaveFormat.Ppt);
 ```
 
-### **Creare un elenco a più livelli**
+### **Creare un Elenco Multilivello**
 
-Imposta [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) per posizionare i paragrafi a diversi livelli di un elenco. Il livello più alto ha una profondità di `0`.
+Imposta [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) per posizionare i paragrafi a diversi livelli di un elenco. Il livello superiore ha una profondità di `0`.
 
-Questo esempio C# assegna valori di [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) da 0 a 3 a quattro paragrafi, creando una gerarchia all'interno di un unico riquadro di testo. Ogni paragrafo usa un punto simbolo, con [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) alternato tra un punto rotondo e un trattino per distinguere i livelli adiacenti:
+Questo esempio C# assegna valori [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) da 0 a 3 a quattro paragrafi, creando una gerarchia all'interno di un singolo riquadro di testo. Ogni paragrafo usa un puntatore a simbolo, con [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) alternato tra un puntatore rotondo e un trattino per distinguere i livelli adiacenti:
 
 ```csharp
 using System;
@@ -238,11 +238,11 @@ textFrame.Paragraphs.Add(fourthParagraph);
 presentation.Save("multilevel_list.pptx", SaveFormat.Pptx);
 ```
 
-### **Impostare gli elementi numerati dell'elenco su valori personalizzati**
+### **Iniziare gli Elementi Numerati con Valori Personalizzati**
 
 Usa [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) per impostare il numero iniziale visualizzato per un paragrafo numerato.
 
-Questo esempio C# imposta [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) per usare la numerazione per tre paragrafi e assegna valori di [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) di 2, 3 e 7. Il valore di partenza è configurato separatamente per ciascun paragrafo, consentendo di saltare numeri visualizzati:
+Questo esempio C# imposta [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) per utilizzare la numerazione per tre paragrafi e assegna valori [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) di 2, 3 e 7. Il valore di partenza è configurato separatamente per ciascun paragrafo, consentendo ai numeri visualizzati di saltare valori:
 
 ```csharp
 using Aspose.Slides;
@@ -273,17 +273,17 @@ textFrame.Paragraphs.Add(thirdParagraph);
 presentation.Save("custom_numbered_list.pptx", SaveFormat.Pptx);
 ```
 
-## **Controllare il layout del paragrafo e le proprietà di fine**
+## **Controllare Layout del Paragrafo e Proprietà di Fine**
 
-Regola i margini e i rientri del paragrafo per controllare la posizione della prima riga e delle righe a capo. Puoi anche formattare il segno di fine paragrafo separatamente dalle porzioni di testo visibili.
+Regola i margini e i rientri del paragrafo per controllare la posizione della prima riga e delle righe a capo. È inoltre possibile formattare il segno di fine paragrafo separatamente dalle porzioni di testo visibili.
 
-### **Impostare un rientro della prima riga**
+### **Impostare un Rientro della Prima Linea**
 
-Usa la proprietà [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) per controllare il rientro della prima riga di un paragrafo. Questa proprietà sposta solo la prima riga rispetto al margine sinistro del paragrafo. Un valore positivo sposta la prima riga verso destra, mentre le righe rimanenti rimangono allineate al corpo del paragrafo.
+Usa la proprietà [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) per controllare il rientro della prima linea di un paragrafo. Questa proprietà sposta solo la prima linea rispetto al margine sinistro del paragrafo. Un valore positivo sposta la prima linea verso destra, mentre le righe rimanenti rimangono allineate al corpo del paragrafo.
 
-Usa [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) quando devi spostare l'intero paragrafo. Usa [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) quando devi spostare solo la prima riga.
+Usa [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) quando devi spostare l'intero paragrafo. Usa [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) quando devi spostare solo la prima linea.
 
-L'esempio seguente assegna a tre paragrafi lo stesso [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) di 20 punti e valori di [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) di 0, 20 e 40 punti. Le prime righe iniziano a offset progressivamente più ampi, mentre le righe a capo mantengono lo stesso margine sinistro:
+Il seguente esempio assegna a tre paragrafi lo stesso [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) di 20 punti e valori [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) di 0, 20 e 40 punti. Le prime linee iniziano a offset crescenti, mentre le linee a capo mantengono lo stesso margine sinistro:
 
 ```csharp
 using System.Drawing;
@@ -329,17 +329,17 @@ presentation.Save("paragraph_indent.pptx", SaveFormat.Pptx);
 
 Il risultato:
 
-![Il rientro della prima riga dei paragrafi](first_line_indent.png)
+![Il rientro della prima linea dei paragrafi](first_line_indent.png)
 
-### **Impostare un rientro sporgente**
+### **Impostare un Rientro Sospeso**
 
-Un rientro sporgente è un layout di paragrafo in cui la prima riga inizia a sinistra delle righe successive. In Aspose.Slides, crei questo effetto con la proprietà [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/). Imposta `Indent` a un valore negativo per spostare la prima riga verso sinistra rispetto al corpo del paragrafo.
+Un rientro sospeso è un layout di paragrafo in cui la prima linea inizia a sinistra delle righe rimanenti. In Aspose.Slides, crei questo effetto con la proprietà [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/). Imposta `Indent` a un valore negativo per spostare la prima linea a sinistra rispetto al corpo del paragrafo.
 
-In pratica, [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) definisce la posizione sinistra del corpo del paragrafo, e [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) definisce la posizione della prima riga rispetto a quel margine. Per creare un rientro sporgente, imposta un valore positivo di `MarginLeft` e un valore negativo di `Indent`.
+In pratica, [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) definisce la posizione sinistra del corpo del paragrafo, e [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) definisce la posizione della prima linea rispetto a quel margine. Per creare un rientro sospeso, imposta un valore positivo di `MarginLeft` e un valore negativo di `Indent`.
 
-Questa formattazione è utile per bibliografie, riferimenti, voci di glossario e altri paragrafi in cui le righe a capo devono allinearsi sotto il corpo del paragrafo anziché sotto il primo carattere della prima riga.
+Questa formattazione è utile per bibliografie, riferimenti, voci di glossario e altri paragrafi in cui le righe a capo devono allinearsi sotto il corpo del paragrafo anziché sotto il primo carattere della prima linea.
 
-L'esempio C# seguente accoppia valori di [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) di 40 e 60 punti con valori di [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) di -20 e -30 punti. In ciascun paragrafo, la prima riga inizia a sinistra delle righe a capo; il secondo paragrafo ha un rientro sporgente più profondo:
+Il seguente esempio C# associa valori [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) di 40 e 60 punti con valori [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) di -20 e -30 punti. In ogni paragrafo, la prima linea inizia a sinistra delle righe a capo; il secondo paragrafo ha un rientro sospeso più profondo:
 
 ```csharp
 using System.Drawing;
@@ -378,11 +378,11 @@ presentation.Save("hanging_indent.pptx", SaveFormat.Pptx);
 
 Il risultato:
 
-![Il rientro sporgente dei paragrafi](hanging_indent.png)
+![Il rientro sospeso dei paragrafi](hanging_indent.png)
 
-### **Impostare le proprietà di fine run del paragrafo**
+### **Impostare le Proprietà di Esecuzione di Fine Paragrafo**
 
-La proprietà [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) controlla la formattazione del segno di fine paragrafo. L'esempio seguente crea un [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) con [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) impostato a 48 punti e [IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) impostato a Times New Roman. Assegna questo formato al segno di fine del secondo paragrafo, lasciando inalterate le porzioni di testo visibili:
+La proprietà [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) controlla la formattazione del segno di fine paragrafo. Il seguente esempio crea un [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) con [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) impostato a 48 punti e [IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) impostato a Times New Roman. Assegna questo formato al segno di fine del secondo paragrafo, lasciando inalterate le porzioni di testo visibili:
 
 ```csharp
 using Aspose.Slides;
@@ -412,15 +412,15 @@ textFrame.Paragraphs.Add(secondParagraph);
 presentation.Save("end_paragraph_format.pptx", SaveFormat.Pptx);
 ```
 
-## **Contare le righe renderizzate**
+## **Contare le Linee Renderizzate**
 
-Per le regole del paragrafo che influenzano l'andata a capo automatica e la punteggiatura a fine riga, vedi [Control Line Breaking](/slides/it/net/text-formatting/#control-line-breaking) e [Control Hanging Punctuation](/slides/it/net/text-formatting/#control-hanging-punctuation).
+Per le regole dei paragrafi che influenzano l'andare a capo automatico e la punteggiatura alla fine della linea, vedere [Control Line Breaking](/slides/it/net/text-formatting/#control-line-breaking) e [Control Hanging Punctuation](/slides/it/net/text-formatting/#control-hanging-punctuation).
 
-Usa [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) per contare le righe occupate da un paragrafo dopo il layout del testo, inclusa l'andata a capo automatica. Questo è utile quando si verifica la lunghezza e il layout del testo nei modelli di presentazione.
+Usa [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) per contare le linee occupate da un paragrafo dopo il layout del testo, inclusi gli a capo automatici. Questo è utile quando si verifica la lunghezza del testo e il layout nei modelli di presentazione.
 
-Un paragrafo è un elemento in [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/), e può occupare diverse righe renderizzate. Un'interruzione di riga esplicita all'interno di un paragrafo fornisce una nuova riga senza creare un altro paragrafo. L'andata a capo automatica crea righe in base alla larghezza disponibile senza inserire interruzioni di riga esplicite nel testo. Pertanto, contare paragrafi o caratteri di interruzione di riga non fornisce il conteggio delle righe renderizzate.
+Un paragrafo è un elemento in [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/), e può occupare diverse linee renderizzate. Un interruzione di linea esplicita all'interno di un paragrafo fornisce una nuova linea senza creare un nuovo paragrafo. L'avvolgimento automatico crea linee basate sulla larghezza disponibile senza inserire interruzioni di linea esplicite nel testo. Pertanto contare i paragrafi o i caratteri di interruzione di linea non restituisce il conteggio delle linee renderizzate.
 
-L'esempio seguente crea una forma di testo, ne conta le righe, restringe la forma e poi sostituisce il testo con una stringa più breve. L'esempio abilita [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) e disabilita [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) in modo che la larghezza della forma controlli l'andata a capo senza ridurre automaticamente il testo o ridimensionare la forma. Ogni misurazione utilizza [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). Le dimensioni della forma sono in punti. Infine, l'esempio aggiunge un altro paragrafo e somma i conteggi delle righe nell'intero riquadro di testo.
+Il seguente esempio crea una forma di testo, conta le sue linee, restringe la forma e poi sostituisce il testo con una stringa più corta. L'esempio abilita [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) e disabilita [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) in modo che la larghezza della forma controlli l'avvolgimento senza ridurre automaticamente il testo o ridimensionare la forma. Ogni misurazione utilizza [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). Le dimensioni della forma sono in punti. Infine, l'esempio aggiunge un altro paragrafo e somma i conteggi delle linee all'interno del riquadro di testo.
 
 ```csharp
 using System;
@@ -457,15 +457,15 @@ foreach (var currentParagraph in textFrame.Paragraphs)
 Console.WriteLine($"Total lines in the text frame: {totalLineCount}");
 ```
 
-Con questo testo e queste dimensioni, restringere la forma aumenta il conteggio delle righe, mentre sostituire il testo con la stringa breve lo riduce. I conteggi esatti possono variare in base alla disponibilità dei caratteri e alle sostituzioni, alla dimensione del carattere, ai margini, all'indentazione, all'andata a capo e alle impostazioni di adattamento automatico. Usa i caratteri e le impostazioni di layout previsti per l'ambiente di destinazione quando verifichi un modello.
+Con questo testo e queste dimensioni, restringere la forma aumenta il conteggio delle linee, mentre sostituire il testo con la stringa breve lo riduce. I conteggi esatti possono variare in base alla disponibilità e sostituzione dei caratteri, alla dimensione del carattere, ai margini, all'indentazione, all'avvolgimento e alle impostazioni di adattamento. Usa i caratteri e le impostazioni di layout previsti per l'ambiente di destinazione quando verifichi un modello.
 
-Il solo conteggio delle righe non determina se il testo supera i confini del contenitore. Anche l'altezza disponibile, le altezze delle righe, la spaziatura di paragrafi e righe e il comportamento di autofit sono importanti; anche una singola riga può eccedere la larghezza disponibile quando l'andata a capo è disabilitata.
+Il solo conteggio delle linee non determina se il testo supera il contenitore. Anche l'altezza disponibile, le altezze delle linee, la spaziatura di paragrafi e linee e il comportamento di adattamento influenzano; anche una singola linea può superare la larghezza disponibile quando l'avvolgimento è disabilitato.
 
-## **Importare ed esportare il contenuto dei paragrafi**
+## **Importare ed Esportare il Contenuto del Paragrafo**
 
-Usa HTML per inserire testo in una presentazione o esportare paragrafi esistenti per usarli al di fuori di essa. Questa sezione mostra anche come rendere singoli paragrafi come immagini, inclusi paragrafi in celle di tabella.
+Usa HTML per importare testo in una presentazione o esportare i paragrafi esistenti per l'uso al di fuori di essa. Questa sezione mostra anche come rendere singoli paragrafi come immagini, inclusi i paragrafi nelle celle delle tabelle.
 
-### **Importare testo HTML nei paragrafi**
+### **Importare Testo HTML nei Paragrafi**
 
 Usa [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) per convertire il markup HTML in paragrafi e porzioni in un riquadro di testo.
 
@@ -492,9 +492,9 @@ shape.TextFrame.Paragraphs.AddFromHtml(html);
 presentation.Save("html_text.pptx", SaveFormat.Pptx);
 ```
 
-### **Esportare il testo del paragrafo in HTML**
+### **Esportare il Testo del Paragrafo in HTML**
 
-Usa [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) per esportare un intervallo selezionato di paragrafi come HTML. Quando riutilizzi il testo della presentazione su un sito web, potresti voler conservare l'enfasi locale senza trasferire i tipi di carattere, le dimensioni o gli stili della casella di testo della presentazione. Imposta [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) per controllare fino a che punto l'esportatore segue l'eredità della formattazione.
+Usa [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) per esportare un intervallo selezionato di paragrafi come HTML. Quando riutilizzi il testo della presentazione su un sito web, potresti voler preservare l'enfasi locale senza portare avanti il carattere, la dimensione o gli stili della casella di testo della presentazione. Imposta [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) per controllare quanto in profondità l'esportatore segue l'ereditarietà della formattazione.
 
 Scarica [la presentazione di esempio](text-inheritance.pptx) e posizionala nella directory di lavoro dell'applicazione. La sua prima diapositiva contiene una forma di testo con il testo "Inherited text; explicit red 18pt". L'input utilizza deliberatamente diversi livelli di formattazione:
 
@@ -503,7 +503,7 @@ Scarica [la presentazione di esempio](text-inheritance.pptx) e posizionala nella
 - Il paragrafo imposta esplicitamente il testo in grassetto.
 - La seconda porzione, "explicit red 18pt", imposta esplicitamente testo rosso e una dimensione di 18 pt.
 
-Il seguente esempio completo esporta gli stessi paragrafi tre volte. Passa [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) al metodo di esportazione e scrive ogni risultato in un file HTML UTF‑8 separato:
+Il seguente esempio completo esporta gli stessi paragrafi tre volte. Passa [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) al metodo di esportazione e scrive ciascun risultato in un file HTML UTF‑8 separato:
 
 ```csharp
 using System.IO;
@@ -526,23 +526,52 @@ foreach (var mode in modes)
 }
 ```
 
-L'HTML generato contiene il seguente CSS per la prima porzione, "Inherited text; ". La tabella elenca le dichiarazioni rilevanti; altre proprietà generate sono omesse per chiarezza.
+L'HTML generato contiene il seguente CSS per la prima porzione, "Inherited text; ". La tabella elenca le dichiarazioni rilevanti; le altre proprietà generate sono omesse per chiarezza.
 
-| Output | CSS rilevante per la prima porzione | Aspetto |
+| Output | CSS Rilevante per la Prima Porzione | Aspetto |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, grassetto, corsivo a 28 pt in Calibri, se quel carattere è disponibile. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, grassetto, corsivo; la pagina o il browser circostante fornisce famiglia di caratteri e dimensione. |
-| `ParagraphOnly.html` | `font-weight:bold` | Testo in grassetto; la pagina o il browser circostante fornisce famiglia di caratteri, dimensione, colore e stile corsivo. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, in grassetto e italico a 28 pt in Calibri, se quel carattere è disponibile. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Testo blu, in grassetto e italico; la pagina o il browser circostante fornisce la famiglia di caratteri e la dimensione. |
+| `ParagraphOnly.html` | `font-weight:bold` | Testo in grassetto; la pagina o il browser circostante fornisce la famiglia di caratteri, la dimensione, il colore e lo stile italico. |
 
-La seconda porzione mantiene `color:#ff0000`, `font-size:18pt` e `font-weight:bold` in tutti e tre gli output. Mantiene anche il corsivo in `All` e `TextBox`, ma non in `ParagraphOnly`. Limitare l'eredità non rimuove quindi la formattazione assegnata esplicitamente a un paragrafo o a una porzione.
+La seconda porzione mantiene `color:#ff0000`, `font-size:18pt` e `font-weight:bold` in tutti e tre gli output. Mantiene inoltre il corsivo in `All` e `TextBox`, ma non in `ParagraphOnly`. Limitare l'ereditarietà quindi non rimuove la formattazione assegnata esplicitamente a un paragrafo o a una porzione.
 
-Apri i file nello stesso browser per confrontarli. Nei due modi limitati, le proprietà CSS omesse sono risolte dagli stili della pagina di destinazione o dai valori predefiniti del browser, quindi l'aspetto finale dipende da dove viene usato l'HTML.
+Apri i file nello stesso browser per confrontarli. Nei due modi limitati, le proprietà CSS omesse sono risolte dagli stili della pagina di destinazione o dai valori predefiniti del browser, quindi l'aspetto risultante dipende da dove l'HTML viene usato.
 
-### **Generare un frammento HTML per gli appunti**
+### **Salvare i Paragrafi Esportati come HTML UTF‑8**
 
-Imposta [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) su `false` per HTML ordinario o su `true` per includere un'intestazione per gli appunti. Entrambe le chiamate restituiscono una stringa. L'intestazione fornisce gli offset in byte UTF‑8 dell'HTML circostante (`StartHTML` e `EndHTML`) e il contenuto da incollare (`StartFragment` e `EndFragment`).
+[ITextToHtmlConversionOptions.EncodingName](https://reference.aspose.com/slides/net/aspose.slides.export/itexttohtmlconversionoptions/encodingname/) imposta il set di caratteri dichiarato nella stringa HTML restituita da [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/). Quando salvi quella stringa, la codifica che passi a `File.WriteAllText` determina i byte effettivi. Usa la stessa codifica per entrambi in modo che il browser possa decodificare correttamente il testo multilingue.
 
-Questo esempio esporta due paragrafi formattati come HTML ordinario (`html`) e come frammento HTML per gli appunti (`clipboardHtml`). Scrivere il frammento negli appunti di sistema è un passaggio separato dell'applicazione. Un'API degli appunti che accetta byte HTML grezzi richiede UTF‑8 senza BOM.
+```csharp
+using System.IO;
+using System.Text;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+shape.TextFrame.Text = "Café | Ωω | 日本語 | 😀";
+
+var options = new TextToHtmlConversionOptions 
+{ 
+    EncodingName = "utf-8", 
+    AddClipboardFragmentHeader = false 
+};
+
+var paragraphs = shape.TextFrame.Paragraphs;
+var html = paragraphs.ExportToHtml(0, paragraphs.Count, options);
+File.WriteAllText("paragraphs.html", html, new UTF8Encoding(false));
+```
+
+Il file salvato dichiara `charset=utf-8` e contiene byte UTF‑8. Aprire `paragraphs.html` in un browser preserva il testo “Café | Ωω | 日本語 | 😀”.
+
+### **Generare un Frammento di Appunti HTML**
+
+Imposta [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) a `false` per HTML ordinario o a `true` per includere un'intestazione di appunti. Entrambe le chiamate restituiscono una stringa. L'intestazione fornisce gli offset byte UTF‑8 dell'HTML circostante (`StartHTML` e `EndHTML`) e del contenuto da incollare (`StartFragment` e `EndFragment`).
+
+Questo esempio esporta due paragrafi formattati come HTML ordinario (`html`) e come frammento di appunti HTML (`clipboardHtml`). Scrivere il frammento negli appunti di sistema è un passaggio applicativo separato. Un'API appunti che accetta byte HTML grezzi richiede UTF‑8 senza BOM.
 
 ```cs
 using Aspose.Slides;
@@ -563,19 +592,19 @@ options.AddClipboardFragmentHeader = true;
 var clipboardHtml = paragraphs.ExportToHtml(0, paragraphs.Count, options);
 ```
 
-### **Renderizzare un paragrafo come immagine**
+### **Renderizzare un Paragrafo come Immagine**
 
-[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) renderizza direttamente un singolo paragrafo e restituisce un [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/). Salva il risultato in un file o stream con [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/). Non è necessario renderizzare la forma contenente o ritagliare un bitmap manualmente.
+[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) renderizza direttamente un singolo paragrafo e restituisce un [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/). Salva il risultato in un file o stream con [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/). Non è necessario renderizzare la forma contenente o ritagliare manualmente una bitmap.
 
-[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) può restituire `null` se il paragrafo non è presente nella collezione genitore, non ha limiti di rendering validi o non può essere renderizzato. Controlla il risultato prima di salvarlo e rilascia l'immagine restituita dopo l'uso.
+[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) può restituire `null` se il paragrafo non può essere trovato nella sua collezione padre, non ha limiti di rendering validi o non può essere renderizzato. Controlla il risultato prima di salvarlo e rilascia l'immagine restituita dopo l'uso.
 
-#### **Renderizzare un paragrafo alla scala predefinita**
+#### **Renderizzare un Paragrafo alla Scala Predefinita**
 
-L'esempio usa una presentazione con una diapositiva la cui prima forma è una casella di testo contenente tre paragrafi.
+L'esempio usa una presentazione con una diapositiva il cui primo elemento è una casella di testo contenente tre paragrafi.
 
 ![La casella di testo con tre paragrafi](paragraph_to_image_input.png)
 
-L'esempio seguente seleziona il secondo paragrafo all'indice 1 e chiama [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) senza parametri di scala. Verifica che la forma contenga il paragrafo richiesto e che il rendering restituisca un'immagine prima di chiamare [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) per salvarla in formato PNG. La dichiarazione `using` rilascia l'immagine dopo l'uso.
+Il seguente esempio seleziona il secondo paragrafo all'indice 1 e chiama [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) senza parametri di scala. Verifica che la forma contenga il paragrafo richiesto e che il rendering restituisca un'immagine prima di chiamare [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) per salvarla in formato PNG. La dichiarazione `using` rilascia l'immagine dopo l'uso.
 
 ```csharp
 using System;
@@ -610,9 +639,9 @@ Il risultato:
 
 ![L'immagine del paragrafo](paragraph_to_image_output.png)
 
-#### **Renderizzare un paragrafo in una cella di tabella con scaling**
+#### **Renderizzare un Paragrafo in una Cella di Tabella con Scala**
 
-Usa la sovraccarico di [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) che accetta i parametri `float scaleX` e `float scaleY` per impostare i fattori di scala orizzontale e verticale. L'esempio seguente crea una tabella, renderizza il paragrafo nella sua prima cella a una larghezza e altezza doppie rispetto al valore predefinito e salva il risultato come immagine PNG.
+Usa la sovraccarica di [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) che accetta i parametri `float scaleX` e `float scaleY` per impostare i fattori di scala orizzontale e verticale. Il seguente esempio crea una tabella, renderizza il paragrafo nella sua prima cella a una larghezza e altezza doppie rispetto al valore predefinito, e salva il risultato come immagine PNG.
 
 ```csharp
 using System;
@@ -639,17 +668,17 @@ else
 }
 ```
 
-Un fattore di scala di `1` mantiene quell'asse alla sua dimensione pixel predefinita. Per esempio, `2` per entrambi i fattori produce un'immagine la cui larghezza e altezza sono circa il doppio delle dimensioni predefinite, risultando in quattro volte più pixel. Fattori più alti producono generalmente testo più nitido per lo zoom o uscite ad alta risoluzione, ma aumentano anche l'uso di memoria e le dimensioni del file. Fattori inferiori a `1` producono immagini più piccole con meno dettaglio. Usa fattori uguali per preservare il rapporto d'aspetto del paragrafo; fattori orizzontali e verticali diversi allungano l'output indipendentemente.
+Un fattore di scala di `1` mantiene quell'asse alla dimensione predefinita in pixel. Per esempio, `2` per entrambi i fattori produce un'immagine la cui larghezza e altezza sono circa il doppio delle dimensioni predefinite, risultando in quattro volte più pixel. Fattori più grandi generano generalmente testo più nitido per lo zoom o output ad alta risoluzione, ma aumentano anche l'uso di memoria e la dimensione del file. Fattori inferiori a `1` producono immagini più piccole con meno dettaglio. Usa fattori uguali per preservare il rapporto d'aspetto del paragrafo; fattori orizzontali e verticali diversi allungano l'output indipendentemente.
 
-Renderizzare un'intera forma con [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) resta utile quando l'output deve includere il riempimento, il bordo o altro contesto visivo della forma. Per un'immagine solo del paragrafo, usa [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/).
+Renderizzare un'intera forma con [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) rimane utile quando l'output deve includere il riempimento, il bordo o altro contesto visivo della forma. Per un'immagine solo del paragrafo, usa [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/).
 
 ## **FAQ**
 
-**Posso disabilitare completamente l'andata a capo all'interno di un riquadro di testo?**
+**Posso disabilitare completamente l'andare a capo all'interno di un riquadro di testo?**
 
-Sì. Imposta [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) per disabilitare l'andata a capo così le righe non si interrompono ai bordi del riquadro di testo.
+Sì. Imposta [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) per disabilitare l'avvolgimento in modo che le linee non vengano interrotte ai bordi del riquadro di testo.
 
-**Come posso ottenere le coordinate esatte sullo slide di un paragrafo specifico?**
+**Come posso ottenere i limiti esatti sullo slide di un paragrafo specifico?**
 
 Usa [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) per recuperare il rettangolo di delimitazione del paragrafo. [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) fornisce i limiti di una singola porzione.
 

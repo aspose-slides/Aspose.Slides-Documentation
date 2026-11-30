@@ -13,12 +13,12 @@ keywords:
 - szöveg kezelése
 - bekezdés kezelése
 - felsorolás kezelése
-- bekezdés behúzás
-- függőbehúzás
+- bekezdés behúzása
+- függő behúzás
 - bekezdés felsorolás
 - számozott lista
-- felsorolt lista
-- bekezdés tulajdonságai
+- felsorolás lista
+- bekezdés tulajdonságok
 - HTML importálása
 - szöveg HTML-re
 - bekezdés HTML-re
@@ -29,25 +29,25 @@ keywords:
 - prezentáció
 - Java
 - Aspose.Slides
-description: "Ismerkedjen meg a bekezdések, részek, felsorolások, számozott listák, behúzások, HTML tartalom és bekezdés képek létrehozásával és formázásával az Aspose.Slides for Java segítségével."
+description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, szakaszokat, felsorolásjeleket, számozott listákat, behúzásokat, HTML tartalmat és bekezdésképeket az Aspose.Slides for Java segítségével."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides for Java a szöveget szövegkeretek, bekezdések és részletek (portions) hierarchiájaként ábrázolja:
+Aspose.Slides for Java a szöveget egy szövegdobozok, bekezdések és szakaszok (portion) hierarchiájában ábrázolja:
 
-* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) reprezentálja a szövegkonténert egy alakzatban, és hozzáférést biztosít a bekezdésgyűjteményéhez.
-* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) egy bekezdést képvisel egy szövegkeretben, és hozzáférést ad a részletekhez valamint a bekezdésszintű formázáshoz.
-* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) egy szövegrészt (run) jelöl egy bekezdésen belül. Minden részlet saját szöveggel és karakter-szintű formázással rendelkezhet.
+* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) a formán belüli szövegkonténert jelenti, és hozzáférést biztosít a bekezdésgyűjteményéhez.
+* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) egy bekezdést jelöl egy szövegdobozban, és hozzáférést biztosít a szakaszokhoz és a bekezdés‑szintű formázáshoz.
+* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) egy szövegrészt jelöl egy bekezdésen belül. Minden szakasz saját szöveget és karakter‑szintű formázást kaphat.
 
-Egy bekezdés így különböző betűtípusokkal, színekkel, méretekkel és egyéb formázásokkal rendelkező szöveget tartalmazhat több részlet (portion) használatával.
+Ezért egy bekezdés több szakasz használatával különböző betűtípusokat, színeket, méreteket és egyéb formázásokat tartalmazhat.
 
-## **Létrehozás és bekezdések formázása**
+## **Bekezdések létrehozása és formázása**
 
-Hozzon létre bekezdéseket egy alakzat szövegkeretében, és használjon részleteket az egyes szövegrészek formázásához. Ez a szakasz bemutatja, hogyan kombinálhatók több részlet egy bekezdésen belül, és hogyan alkalmazhatók különböző színek, betűméretek és stílusok.
+Bekezdések létrehozása egy alakzat szövegdobozában, és szakaszok használata az egyedi szövegrészek formázásához. Ez a rész bemutatja, hogyan kombinálhatók több szakasz egy bekezdésen belül, és hogyan alkalmazhatók különböző színek, betűméretek és stílusok.
 
-### **Bekezdések létrehozása több részlettel**
+### **Bekezdések létrehozása több szakasz segítségével**
 
-Az alábbi Java példa három bekezdést hoz létre, mindegyik három szövegrészt (text run) tartalmazva a [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--) gyűjteményből. Újra felhasználja az alapértelmezett bekezdést és annak üres részletét, majd hozzáadja a maradék bekezdéseket és részleteket. A formázás a [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--) segítségével történik: az első részlet minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont; a harmadik részlet az alapértelmezett formázásban marad:
+Az alábbi Java példa három bekezdést hoz létre, mindegyik három szövegrészt tartalmaz a [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--) gyűjteményében. Újra felhasználja az alapértelmezett bekezdést és annak üres szakaszát, majd hozzáadja a maradék bekezdéseket és szakaszokat. A formázást a [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--) segítségével alkalmazza: az első szakasz minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik szakasz megtartja az alapértelmezett formázást:
 
 ```java
 import com.aspose.slides.*;
@@ -104,15 +104,15 @@ try {
 }
 ```
 
-## **Felsorolás- és számozott listák létrehozása**
+## **Számozott és felsorolásos listák létrehozása**
 
-Rendszerezze a bekezdés szövegét listákká szimbólumokkal, számokkal vagy egyedi képekkel. A szekcióban bemutatott példák a felsorolásformázást, a többszintű listákat és az egyedi kezdőszámokat fedik le.
+Rendezd a bekezdés szövegét listákba szimbólumok, számok vagy egyéni képek segítségével. A szakaszban szereplő példák a felsorolás jelölésének formázását, a többszintű listákat és az egyéni kezdőszámokat mutatják be.
 
-### **Felsorolás- vagy számozott lista létrehozása**
+### **Felsorolás vagy számozott lista létrehozása**
 
-A felsorolások és a számozás segíti a kapcsolódó elemek könnyebb áttekintését. Az Aspose.Slides-ben a lista beállításait a [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/) határozza meg.
+Az októ és a számozás megkönnyíti a kapcsolódó elemek átlapozását. Az Aspose.Slides-ban a lista beállításait a [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/) határozza meg.
 
-Ez a Java példa egy szimbólum felsorolást és egy számozott elemet ad hozzá ugyanahhoz a szövegkerethez. A [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) kiválasztja a felsorolás típusát, a [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) adja meg a szimbólumot, a [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) pedig a számozási stílust. Mindkét elem fekete felsorolást használ 100 százalékos magassággal és 25 pont bekezdésbehúzással:
+Ez a Java példa egy szimbólum felsorolást és egy számozott elemet ad ugyanahhoz a szövegdobozhoz. A [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) a felsorolás típusát választja, míg a [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) adja meg a szimbólumot és a [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) a számozási stílust. Mindkét elem fekete felsorolásjeleket használ 100 %-os magassággal és 25 pont bekezdésbehúzással:
 
 ```java
 import com.aspose.slides.*;
@@ -154,11 +154,11 @@ try {
 }
 ```
 
-### **Kép alapú felsorolások használata**
+### **Képes felsorolások használata**
 
-A kép alapú felsorolásokkal egy egyéni képet használhat szimbólum vagy szám helyett.
+A képes felsorolások lehetővé teszik egy egyéni kép használatát szimbólum vagy szám helyett.
 
-Ez a Java példa egy képet ad a prezentáció képgyűjteményéhez [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) formájában, és azt használja bekezdés felsorolásként. A [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) segítségével képalapú felsorolást állít be, és a képet a [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--) adja át. A [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) 100 százalékra van állítva, hogy a felsorolás mérete a bekezdés szövegéhez viszonyítva legyen:
+Ez a Java példa egy képet ad a prezentáció képgyűjteményéhez [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) formájában, és azt bekezdés felsorolásként használja. Meghívja a [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) metódust képes felsorolás használatához, és a képet a [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--) segítségével rendeli hozzá. A [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) 100 %-ra van állítva, hogy a felsorolás mérete a bekezdés szövegéhez viszonyítva legyen:
 
 ```java
 import com.aspose.slides.*;
@@ -195,9 +195,9 @@ try {
 
 ### **Többszintű lista létrehozása**
 
-A [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) beállításával a bekezdéseket a lista különböző szintjeire helyezheti. A legfelső szint mélysége `0`.
+A [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) beállításával a bekezdéseket a lista különböző szintjeire helyezheted. A legfelső szint mélysége `0`.
 
-Ez a Java példa a [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) értékét 0‑tól 3‑ig adja négy bekezdéshez, egy szövegkereten belül hierarchiát létrehozva. Minden bekezdés szimbólum felsorolást használ, a [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) váltogatva egy kör alakú és egy kötőjel felsorolás között a szintek megkülönböztetésére:
+Ez a Java példa a [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) értékeket 0‑tól 3‑ig rendeli négy bekezdésnek, egy hierarchiát létrehozva egy szövegdobozon belül. Minden bekezdés szimbólum felsorolást használ, a [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) váltogat egy kör alakú felsorolás és egy kötőjel között, hogy megkülönböztesse a szomszédos szinteket:
 
 ```java
 import com.aspose.slides.*;
@@ -256,9 +256,9 @@ try {
 
 ### **Számozott listaelemek indítása egyedi értékekkel**
 
-A [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) segítségével állítható be egy számozott bekezdés kezdeti száma.
+A [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) használatával állítható be a számozott bekezdés kezdeti megjelenített száma.
 
-Ez a Java példa a [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) beállításával számozást használ három bekezdésnél, és a [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) értékeit 2, 3 és 7‑re állítja. A kezdőérték minden bekezdésnél külön van konfigurálva, így a megjelenített számok kihagyhatnak értékeket:
+Ez a Java példa a [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) beállítással három bekezdés számára számozást alkalmaz, és a [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) értékeit 2, 3 és 7‑re állítja. A kezdő érték minden bekezdésnél külön konfigurálható, ezáltal a megjelenített számok kihagyhatják az értékeket:
 
 ```java
 import com.aspose.slides.*;
@@ -295,17 +295,17 @@ try {
 }
 ```
 
-## **A bekezdés elrendezésének és végjellemzőinek szabályozása**
+## **Bekezdés elrendezés és végjellemzők szabályozása**
 
-Állítsa be a bekezdés margóit és behúzásait a első sor és a megtörött sorok pozíciójának vezérléséhez. A bekezdés végejelét is formázhatja külön a látható szövegrészletektől.
+Módosítsd a bekezdés margóit és behúzásait az első sor és a tördelődő sorok pozíciójának szabályozásához. A bekezdés végjelet is formázhatod külön a látható szövegszakaszoktól.
 
-### **Első sor behúzás beállítása**
+### **Első sor behúzásának beállítása**
 
-Az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) metódussal szabályozható a bekezdés első sorának behúzása. Ez a beállítás csak az első sort mozgatja a bekezdés bal margójához képest. Pozitív érték esetén az első sor jobbra tolódik, míg a többi sor a bekezdés törzséhez igazodik.
+A [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) metódus használatával szabályozhatod egy bekezdés első sorának behúzását. Ez a beállítás csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdés törzséhez igazodik.
 
-Használja az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) metódust, ha az egész bekezdést szeretné eltolni. Az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) csak az első sor eltolására alkalmas.
+A [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) használata akkor szükséges, ha az egész bekezdést szeretnéd eltolni. A [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) használata pedig akkor, ha csak az első sort akarod elmozdítani.
 
-Az alábbi példa három bekezdést ugyanazzal a [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 20 pont értékkel és [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) 0, 20 illetve 40 pont értékekkel lát el. Az első sorok fokozatosan nagyobb eltolással indulnak, míg a megtörött sorok ugyanazt a bal margót tartják meg:
+Az alábbi példa három bekezdést ugyanazzal a 20 pontos [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) értékkel és 0, 20, illetve 40 pont [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) értékkel lát el. Az első sorok fokozatosan nagyobb eltolással kezdődnek, míg a tördelődő sorok ugyanazt a bal margót megtartják:
 
 ```java
 import com.aspose.slides.*;
@@ -355,19 +355,19 @@ try {
 }
 ```
 
-Az eredmény:
+A eredmény:
 
 ![A bekezdések első sorának behúzása](first_line_indent.png)
 
-### **Függőbehúzás beállítása**
+### **Függő behúzás beállítása**
 
-A függőbehúzás olyan bekezdéselrendezés, ahol az első sor balra indul a többi sorhoz képest. Az Aspose.Slides-ben ezt a hatást az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) tulajdonsággal hozhatja létre. Negatív érték beállításával az első sor balra mozdul a bekezdés törzséhez képest.
+A függő behúzás egy olyan bekezdéselrendezés, ahol az első sor a többi sor bal oldalán kezdődik. Az Aspose.Slides-ban ezt a hatást a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) tulajdonsággal hozhatod létre. Az `Indent` negatív értékre állításával az első sor balra mozdul a bekezdés törzséhez képest.
 
-Gyakorlatilag az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) határozza meg a bekezdés törzs bal pozícióját, az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) pedig az első sor pozícióját relatives a margóhoz. Egy függőbehúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
+Gyakorlatban a [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) határozza meg a bekezdés törzs bal pozícióját, és a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) határozza meg az első sor pozícióját ehhez a margóhoz képest. A függő behúzás létrehozásához állíts be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
 
-Ez a formázás hasznos bibliográfiák, hivatkozások, szójegyzék bejegyzések és egyéb bekezdések esetén, ahol a megtörött soroknak a bekezdés törzsének alá kell igazodniuk, nem pedig az első sor első karakteréhez.
+Ez a formázás hasznos bibliográfiákhoz, hivatkozásokhoz, szószedet‑bejegyzésekhez és más bekezdésekhez, ahol a tördelődő soroknak a bekezdés törzse alatt kell igazodniuk, nem pedig az első sor első karaktere alatt.
 
-Az alábbi Java példa a [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 40 és 60 pont értékeket párosítja a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) -20 és -30 pont értékekkel. Minden bekezdésnél az első sor a megtörött sorok bal oldalán kezdődik; a második bekezdés mélyebb függőbehúzást kap:
+Az alábbi Java példa 40  és 60 pontos [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) értékeket párosít –20  és ‑30 pontos [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) értékekkel. Minden bekezdésben az első sor a tördelődő sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzást kap:
 
 ```java
 import com.aspose.slides.*;
@@ -411,11 +411,11 @@ try {
 
 Az eredmény:
 
-![A bekezdések függőbehúzása](hanging_indent.png)
+![A bekezdések függő behúzása](hanging_indent.png)
 
-### **Bekezdés végjellemzőinek beállítása**
+### **Bekezdés végfutás tulajdonságainak beállítása**
 
-Az [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) metódus szabályozza a bekezdés végjelének formázását. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) objektumot hoz létre, amelynek [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) értéke 48 pont, és [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) értéke Times New Roman. Ezt a formátumot a második bekezdés végjelére alkalmazza, a látható szövegrészleteket változatlanul hagyva:
+A [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) metódus szabályozza a bekezdés végjelének formázását. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) objektumot hoz létre, ahol a [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 pontra, a [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) pedig Times New Romanra van állítva. Ezt a formátumot a második bekezdés végjelére rendeli, a látható szövegszakaszokat változatlanul hagyva:
 
 ```java
 import com.aspose.slides.*;
@@ -450,13 +450,13 @@ try {
 
 ## **Megjelenített sorok számlálása**
 
-A bekezdés szabályok, amelyek az automatikus sortörést és a sorvégi írásjelek kezelését befolyásolják, lásd a [Control Line Breaking](/slides/hu/java/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/java/text-formatting/#control-hanging-punctuation) oldalon.
+A bekezdés szabályokhoz, amelyek az automatikus tördelést és a sorvégi központozást befolyásolják, lásd a [Control Line Breaking](/slides/hu/java/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/java/text-formatting/#control-hanging-punctuation) című oldalakat.
 
-Az [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) metódussal számolhatja meg a bekezdés által elfoglalt sorok számát a szöveg elrendezése után, beleértve az automatikus sortörést. Ez akkor hasznos, amikor a szöveg hossza és elrendezése ellenőrzésre kerül prezentációs sablonokban.
+A [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) használatával megszámolhatod egy bekezdés által elfoglalt sorok számát a szöveg elrendezése után, beleértve az automatikus tördelést is. Ez hasznos a szöveghossz és az elrendezés ellenőrzésénél prezentációs sablonokban.
 
-Egy bekezdés egy elem a [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) gyűjteményben, és több megjelenített sort is elfoglalhat. Egy explicit sortörés a bekezdésen belül új sort hoz létre anélkül, hogy új bekezdést hozna létre. Az automatikus sortörés a rendelkezésre álló szélesség alapján hoz létre sorokat, anélkül, hogy explicit sortörés karaktereket illeszt volna be a szövegbe. Így a bekezdések vagy sortörés karakterek számlálása nem adja meg a megjelenített sorok számát.
+Egy bekezdés egy elem a [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) gyűjteményben, és több megjelenített sorba is elférhet. Egy kifejezett sortörés a bekezdésen belül új sort hoz létre anélkül, hogy új bekezdést képezne. Az automatikus tördelés az elérhető szélesség alapján hoz létre sorokat anélkül, hogy explicit sortöréseket illesztene a szövegbe. Így a bekezdések vagy sortörés karakterek számlálása nem adja meg a megjelenített sorok számát.
 
-Az alábbi példa egy szövegalakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd egy rövidebb szövegre cseréli azt. A példa engedélyezi a sortörést az [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) segítségével, és letiltja az automatikus méretezést az [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) beállítással, hogy az alakzat szélessége szabályozza a sortörést anélkül, hogy a szöveg automatikusan zsugorodna vagy az alakzat átméreteződne. Minden mérés az [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) metódusával történik. Az alakzat méretei pontban vannak megadva. Végül a példa egy újabb bekezdést ad hozzá, és összegzi a sorok számát a teljes szövegkeretben.
+Az alábbi példa egy szöveges alakzatot hoz létre, megszámolja a sorokat, szűkíti az alakzatot, majd a szöveget egy rövidebb karakterláncra cseréli. A példa a [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) segítségével engedélyezi a tördelést és a [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) használatával letiltja az automatikus illesztést, így az alakzat szélessége szabályozza a tördelést anélkül, hogy automatikusan zsugorítaná a szöveget vagy átméretezné az alakzatot. Minden mérés a [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) metódust használja. Az alakzat méretei pontban vannak megadva. Végül a példa még egy bekezdést ad hozzá, és összeadja a sorok számát a szövegdobozban.
 
 ```java
 import com.aspose.slides.*;
@@ -496,19 +496,19 @@ try {
 }
 ```
 
-Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a szöveg rövid stringre cserélése csökkenti azt. A pontos számok a betűkészlet elérhetőségétől és helyettesítésétől, a betűmérettől, a margóktól, a behúzásoktól, a sortöréstől és az automatikus méretezéstől függően változhatnak. A sablon ellenőrzésekor a célkörnyezethez tervezett betűkészleteket és elrendezési beállításokat használja.
+Ezzel a szöveggel és ezekkel a méretekkel a alakzat szűkítése növeli a sorok számát, míg a szöveg rövid karakterláncra cserélése csökkenti azt. A pontos számok a betűtípusok elérhetőségétől és helyettesítésétől, a betűmérettől, a margóktól, a behúzástól, a tördeléstől és az automatikus illesztés beállításaitól függően változhatnak. A sablon ellenőrzésekor használd a célnak megfelelő betűtípusokat és elrendezési beállításokat.
 
-A sorok száma önmagában nem határozza meg, hogy a szöveg kilóg-e a tárolóból. A rendelkezésre álló magasság, a sormagasságok, a bekezdés- és sorköz, valamint az automatikus méretezés viselkedése is számít; még egyetlen sor is túllépheti a rendelkezésre álló szélességet, ha a sortörés ki van kapcsolva.
+A sorok száma önmagában nem határozza meg, hogy a szöveg túlcsordul-e a tárolóban. A rendelkezésre álló magasság, sormagasságok, bekezdés‑ és sorköz, illetve az automatikus illesztés viselkedése is számít; még egyetlen sor is túllépheti a rendelkezésre álló szélességet, ha a tördelés le van tiltva.
 
-## **Bekezdés tartalom importálása és exportálása**
+## **Bekezdés tartalmának importálása és exportálása**
 
-Használjon HTML-t a szöveg prezentációba való beillesztéséhez, vagy exportálja a meglévő bekezdéseket külső felhasználásra. Ez a szakasz bemutatja, hogyan lehet egyes bekezdéseket képekként renderelni, beleértve a táblázatcellák bekezdéseit is.
+Használj HTML‑t a szöveg prezentációba történő beillesztéséhez vagy a meglévő bekezdések külső felhasználásra történő exportálásához. Ebben a szakaszban bemutatjuk, hogyan renderelhetők az egyes bekezdések képként, beleértve a táblázat celláiban lévő bekezdéseket is.
 
 ### **HTML szöveg importálása bekezdésekbe**
 
-A [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) segítségével a HTML jelölést bekezdésekké és részletekké konvertálhatja egy szövegkeretben.
+A [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) használatával HTML jelölőnyelvet konvertálhatsz bekezdésekké és szakaszokká egy szövegdobozban.
 
-Ez a Java példa HTML-t olvas be egy fájlból, és átadja a jelölést a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metódusnak. Törli a szövegkeret alapértelmezett bekezdését, így a keret csak az importált tartalmat tartalmazza. A téglalap alakzat 10 pont margót hagy minden oldalán a dián:
+Ez a Java példa egy fájlból olvas HTML‑t, és átadja a jelölőnyelvet a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metódusnak. Törli a szövegdoboz alapértelmezett bekezdését, hogy a doboboz csak az importált tartalmat tartalmazza. A téglalap alakzat 10 pont margót hagy a dián mindkét oldalon:
 
 ```java
 import com.aspose.slides.*;
@@ -540,18 +540,18 @@ try {
 }
 ```
 
-### **Bekezdés szöveg exportálása HTML-be**
+### **Bekezdés szöveg exportálása HTML‑be**
 
-A [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) segítségével egy kiválasztott bekezdéstartományt exportálhat HTML-ként. Ha a prezentáció szövegét weboldalon szeretné újrahasználni, előfordulhat, hogy meg akarja őrizni a helyi kiemeléseket anélkül, hogy a prezentáció betűtípusát, méretét vagy szövegdoboz-stílusait átvinne. A [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) beállítással szabályozhatja, meddig kövesse az exportáló a formázási öröklődést.
+A [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) használatával a kiválasztott bekezdés tartományt exportálhatod HTML‑ként. Ha a prezentáció szövegét egy weboldalon szeretnéd újra felhasználni, érdemes megőrizni a helyi hangsúlyt anélkül, hogy a prezentáció betűtípusa, mérete vagy szövegdoboz‑stílusa átkerülne. A [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) beállításával szabályozhatod, milyen mélységig követi az exportáló a formázási öröklődést.
 
-Töltse le a [minta prezentációt](text-inheritance.pptx), és helyezze az alkalmazás munkakönyvtárába. Az első dia egy szöveges alakzatot tartalmaz a „Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet használ:
+Töltsd le a [a minta prezentáció](text-inheritance.pptx) és helyezd az alkalmazás munkakönyvtárába. Az első dián egy szövegelőfordulás van a "Inherited text; explicit red 18pt" szöveggel. A bemenet szándékosan több formázási szintet használ:
 
-- A prezentáció alapértelmezett szövegstílusa Calibri betűtípust és 28 pt méretet biztosít.
-- A szövegkeret első szintű szövegstílusa kék szöveget és dőlt betűt használ.
-- A bekezdés explicit módon félkövér szöveget állít be.
-- A második részlet, „explicit red 18pt”, explicit módon piros szöveget és 18 pt méretet állít be.
+- A prezentáció alapértelmezett szövegstílusa Calibri‑t és 28 pt méretet ad.
+- A szövegdoboz első szintű szövegstílusa kék szöveget és dőlt betűket ad.
+- A bekezdés kifejezetten félkövér szöveget állít be.
+- A második szakasz, "explicit red 18pt", kifejezetten piros szöveget és 18 pt méretet állít be.
 
-Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) objektumot adja át az export metódusnak, és minden eredményt külön UTF‑8 HTML fájlba ír:
+A következő komplett példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) objektumot átadja az export metódusnak, és minden eredményt külön UTF‑8 HTML fájlként ír ki:
 
 ```java
 import com.aspose.slides.*;
@@ -596,23 +596,54 @@ try {
 }
 ```
 
-A generált HTML a következő CSS-t tartalmazza az első részlethez, „Inherited text; ”. A táblázatban a releváns deklarációk láthatók; a többi generált tulajdonság a tisztaság kedvéért el van hagyva.
+Az előállított HTML a következő CSS‑t tartalmazza az első szakaszra, "Inherited text; ". A táblázat felsorolja a releváns deklarációkat; a többi generált tulajdonság a tisztaság kedvéért el van hagyva.
 
-| Output | Relevant CSS for the first portion | Appearance |
+| Kimenet | Az első szakasz releváns CSS‑e | Megjelenés |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt méretben Calibri‑ban, ha a betűkészlet elérhető. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűtípust és a méretet. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt Calibri betűtípussal, ha az a betűtípus elérhető. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűtípust és méretet. |
 | `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző biztosítja a betűtípust, méretet, színt és dőlt stílust. |
 
-A második részlet minden három kimenetben megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` értékeket. Az `All` és `TextBox` esetén megtartja a dőlt stílust, de a `ParagraphOnly` esetben nem. Az öröklődés korlátozása ezért nem távolítja el a bekezdéshez vagy részlethez explicit módon hozzárendelt formázást.
+A második szakasz megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` értékeket mindhárom kimenetben. Emellett a dőlt formátumot a `All` és `TextBox` esetében megtartja, de a `ParagraphOnly` esetében nem. Az öröklődés korlátozása tehát nem távolítja el a bekezdéshez vagy szakaszhoz kifejezetten hozzárendelt formázást.
 
-Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban a kihagyott CSS tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései fogják feloldani, így a megjelenés attól függ, hol használják a HTML‑t.
+Nyisd meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban kihagyott CSS‑tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései oldják fel, így a megjelenés attól függ, hol van használva a HTML.
 
-### **HTML vágólap fragmentum generálása**
+### **Exportált bekezdések mentése UTF‑8 HTML‑ként**
 
-A [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) beállítással választható a kimenet a [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) metódusból. `false` esetén a metódus egyszerű HTML‑t ad vissza. `true` esetén a visszatérő karakterlánc egy Windows vágólap fejlécet tartalmaz. A `StartHTML` és `EndHTML` mezők az HTML UTF‑8 bájteltolásait adják, míg a `StartFragment` és `EndFragment` a beillesztendő tartalmat jelölik.
+A [ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/java/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) beállítja a karakterkódolást, amely a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) által visszaadott HTML‑szövegben van deklarálva. Ugyanazt a karakterkódolást használd a szöveg fájlba írásakor, hogy a böngésző helyesen tudja dekódolni a többnyelvű szöveget. Ez a példa mindkét lépésben a `StandardCharsets.UTF_8`‑t használja.
 
-Ez a példa két formázott bekezdést exportál egyszerű HTML‑ként (`html`) és HTML vágólap fragmentumként (`clipboardHtml`). Az alkalmazás ezt a fragmentumot a rendszer vágólapjára írhatja. Ha a vágólap API nyers bájtokat vár, kódolja a fragmentumot UTF‑8‑ban BOM nélkül.
+```java
+import com.aspose.slides.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+    shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+    TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+    options.setEncodingName(StandardCharsets.UTF_8.name());
+    options.setAddClipboardFragmentHeader(false);
+
+    IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+    String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+    Files.write(Paths.get("paragraphs.html"), html.getBytes(StandardCharsets.UTF_8));
+} finally {
+    presentation.dispose();
+}
+```
+
+A mentett fájl UTF‑8‑at deklarál, és UTF‑8 bájtokat tartalmaz. A `paragraphs.html` böngészőben történő megnyitása a „Café | Ωω | 日本語 | 😀” karaktereket jeleníti meg.
+
+### **HTML vágólap fragmentum előállítása**
+
+A [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) használatával választható a kimenet a [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) metódustól. `false` esetén a módszer sima HTML‑t ad vissza. `true` esetén a visszakapott karakterlánc egy Windows vágólap fejléccel kezdődik. A `StartHTML` és `EndHTML` mezők a HTML UTF‑8 bájteltolásait adják, míg a `StartFragment` és `EndFragment` a beillesztendő tartalmat azonosítják.
+
+Ez a példa két formázott bekezdést exportál sima HTML‑ként (`html`) és HTML vágólap fragmentumként (`clipboardHtml`). Az alkalmazás ezután a rendszer vágólapjára írhatja a fragmentumot. Ha a vágólap API nyers bájtokat vár, kódold a fragmentumot UTF‑8‑ként BOM (byte order mark) nélkül.
 
 ```java
 import com.aspose.slides.*;
@@ -639,17 +670,17 @@ try {
 
 ### **Bekezdés renderelése képként**
 
-Az [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) egyedi bekezdést renderel közvetlenül, és egy [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/) objektumot ad vissza. A végeredményt [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) metódussal mentheti fájlba vagy folyamathoz. Nem szükséges a tartalmazó alakzatot renderelni vagy a bitmapet manuálisan vágni.
+A [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) közvetlenül renderel egy egyedi bekezdést, és visszaad egy [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/)‑t. A végeredményt fájlba vagy adatfolyamba mentheted a [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) segítségével. Nem szükséges a környező alakzatot renderelni vagy a bitmapet manuálisan vágni.
 
-Az [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) `null` értéket adhat vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Ellenőrizze az eredményt a mentés előtt, és a használat után szabadítsa fel a visszakapott képet.
+A [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) `null` értéket adhat vissza, ha a bekezdés nem található a szülő gyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Mentsd el az eredményt csak ellenőrizve, és a használat után szabadítsd fel a visszakapott képet.
 
-#### **Bekezdés renderelése az alapértelmezett mérettel**
+#### **Bekezdés renderelése alapértelmezett méretezésben**
 
-A példa egy egy-diás prezentációt használ, amelynek első alakzata egy három bekezdést tartalmazó szövegdoboz.
+A példa egy egyetlen diát tartalmazó prezentációt használ, ahol az első alakzat egy három bekezdést tartalmazó szövegdoboz.
 
 ![A három bekezdést tartalmazó szövegdoboz](paragraph_to_image_input.png)
 
-Az alábbi példa a második bekezdést (index 1) választja ki, és a [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) metódust méretezési paraméterek nélkül hívja meg. Ellenőrzi, hogy az alakzat tartalmazza a szükséges bekezdést, és hogy a renderelés image‑et ad-e vissza, mielőtt a [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) metódussal PNG formátumban mentené. A `finally` blokk a használat után felszabadítja a képet.
+Az alábbi példa a 1 indexű (második) bekezdést választja ki, és a [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) metódust méretparaméterek nélkül hívja. Ellenőrzi, hogy az alakzat tartalmazza‑e a szükséges bekezdést, és hogy a renderelés képet ad‑e vissza, mielőtt a [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) metódussal PNG formátumban mentené. A `finally` blokk a használat után felszabadítja a képet.
 
 ```java
 import com.aspose.slides.*;
@@ -685,13 +716,13 @@ try {
 }
 ```
 
-Az eredmény:
+A eredmény:
 
 ![A bekezdés képe](paragraph_to_image_output.png)
 
 #### **Bekezdés renderelése táblázatcellában méretezéssel**
 
-Használja az [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) túlterhelést, amely elfogadja a `float scaleX` és `float scaleY` paramétereket a vízszintes és függőleges méretezési tényezők beállításához. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában kétszeres alapszélességgel és -magassággal rendereli, és PNG képként menti el.
+A [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) túlterhelést használva, amely `float scaleX` és `float scaleY` paramétereket fogad, állítható a vízszintes és függőleges méretezési tényező. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában kétszeres alapméretű szélességgel és magassággal rendereli, és az eredményt PNG képként menti.
 
 ```java
 import com.aspose.slides.*;
@@ -722,26 +753,26 @@ try {
 }
 ```
 
-Az `1` méretarány megtartja az adott tengelyt az alap pixelméretén. Például a `2` mindkét tényező esetén egy olyan képet eredményez, amelynek szélessége és magassága nagyjából kétszerese az alap méretnek, így a pixelek száma négyszeresére nő. A nagyobb tényezők általában élesebb szöveget eredményeznek nagyítás vagy nagy felbontású kimenet esetén, de növelik a memóriahasználatot és a fájlméretet is. Az `1` alatti tényezők kisebb, kevésbé részletes képet adnak. Használjon egyenlő tényezőket a bekezdés arányának megtartásához; a különböző vízszintes és függőleges tényezők önállóan nyújtják a kimenetet.
+Egy `1` méretezési tényező megtartja az adott tengely alapértelmezett képméretét. Például a `2` mindkét tényező esetén olyan képet eredményez, amelynek szélessége és magassága megközelítőleg kétszerese az alapméretnek, ez négyzetgyökűen négyszer annyi képpontot jelent. Nagyobb tényezők általában élesebb szöveget biztosítanak nagyításhoz vagy nagyfelbontású kimenethez, de növelik a memóriahasználatot és a fájlméretet. Az `1` alatti tényezők kisebb képeket hoznak kevesebb részlettel. Egyenlő tényezőket használj a bekezdés oldalarányának megőrzéséhez; a különböző vízszintes és függőleges tényezők a kimenetet függetlenül nyújtják.
 
-Egy teljes alakzat renderelése az [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) segítségével akkor hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy más vizuális kontextusát. Egy csak bekezdés‑képre van szükség, használja az [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) metódust.
+Egy teljes alakzat renderelése a [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) segítségével továbbra is hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy más vizuális kontextusát. Egy kizárólag bekezdésből álló képhez használd a [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) metódust.
 
-## **GYIK**
+## **FAQ**
 
-**Teljesen le lehet tiltani a sortörést egy szövegkereten belül?**
+**Teljesen letilthatom a sorok automatikus tördelését egy szövegdobozon belül?**
 
-Igen. Állítsa a [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) értékét a sortörés letiltásához, így a sorok nem törnek a szövegkeret szélén.
+Igen. Állítsd a [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-)‑t úgy, hogy letiltsa a tördelést, így a sorok nem törnek a szövegdoboz szélén.
 
-**Hogyan kapható meg egy adott bekezdés pontos diákon belüli határa?**
+**Hogyan kaphatom meg egy adott bekezdés pontos dián belüli határait?**
 
-Használja az [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) metódust a bekezdés körülhatároló téglalap lekéréséhez. Az [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) az egyedi részlet határait adja meg.
+A [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) használatával lekérheted a bekezdés körülhatároló téglalapját. Az [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) egy egyedi szakasz határait adja.
 
-**Hol van szabályozva a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt)?**
+**Hol szabályozható a bekezdés igazítása (balra, jobbra, középre vagy sorkizárásra)?**
 
-Az [IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) egy bekezdés‑szintű beállítás, amely az egész bekezdésre vonatkozik, függetlenül az egyes részletek formázásától.
+A [IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) bekezdés‑szintű beállítás, amely az egész bekezdésre vonatkozik, függetlenül az egyes szakaszok formázásától.  
 
-A különböző betűméretű részletek függőleges igazításához tekintse meg a [Align Fonts Within a Line](/slides/hu/java/text-formatting/#align-fonts-within-a-line) oldalt.
+[Betűk soron belüli függőleges igazítása](/slides/hu/java/text-formatting/#align-fonts-within-a-line)
 
-**Beállítható-e a nyelvellenőrzés nyelve a bekezdés egy részére?**
+**Beállíthatom a helyesírási nyelvet egy bekezdés egy részére?**
 
-Igen. Állítsa be az [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) értékét egyedi részletekhez, így egy bekezdés több nyelven írt szöveget is tartalmazhat.
+Igen. A [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) beállításával egyedi szakaszokra állítható a nyelv, így egy bekezdés több nyelven is tartalmazhat szöveget.

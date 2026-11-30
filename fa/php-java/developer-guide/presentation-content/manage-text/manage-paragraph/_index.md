@@ -1,6 +1,6 @@
 ---
-title: "مدیریت پاراگراف‌های متن پاورپوینت در PHP"
-linktitle: "مدیریت پاراگراف"
+title: مدیریت پاراگراف‌های متن پاورپوینت در PHP
+linktitle: مدیریت پاراگراف
 type: docs
 weight: 40
 url: /fa/php-java/manage-paragraph/
@@ -8,46 +8,46 @@ aliases:
   - /php-java/paragraph/
   - /php-java/portion/
 keywords:
-- "افزودن متن"
-- "افزودن پاراگراف"
-- "مدیریت متن"
-- "مدیریت پاراگراف"
-- "مدیریت گلوله"
-- "تورفتگی پاراگراف"
-- "تورفتگی آویزان"
-- "گلوله پاراگراف"
-- "فهرست شماره‌دار"
-- "فهرست نقطه‌دار"
-- "خصوصیات پاراگراف"
-- "وارد کردن HTML"
-- "متن به HTML"
-- "پاراگراف به HTML"
-- "پاراگراف به تصویر"
-- "متن به تصویر"
-- "صدور پاراگراف"
-- "PowerPoint"
-- "ارائه"
-- "PHP"
-- "Aspose.Slides"
+- افزودن متن
+- افزودن پاراگراف
+- مدیریت متن
+- مدیریت پاراگراف
+- مدیریت گلوله
+- تورفتگی پاراگراف
+- تورفتگی معلق
+- گلوله پاراگراف
+- فهرست شماره‌دار
+- فهرست نقطه‌ای
+- ویژگی‌های پاراگراف
+- واردات HTML
+- متن به HTML
+- پاراگراف به HTML
+- پاراگراف به تصویر
+- متن به تصویر
+- خروجی پاراگراف
+- پاورپوینت
+- ارائه
+- PHP
+- Aspose.Slides
 description: "یاد بگیرید چگونه پاراگراف‌ها، بخش‌ها، گلوله‌ها، فهرست‌های شماره‌دار، تورفتگی‌ها، محتوای HTML و تصاویر پاراگراف را با Aspose.Slides برای PHP از طریق Java ایجاد و قالب‌بندی کنید."
 ---
-## **مرور کلی**
+## **بررسی کلی**
 
-Aspose.Slides for PHP via Java متن را به صورت یک سلسله‌مراتب از فریم‌های متنی، پاراگراف‌ها و بخش‌ها (Portions) مدل‌سازی می‌کند:
+Aspose.Slides for PHP via Java متن را به صورت سلسله‌مراتبی از فریم‌های متن، پاراگراف‌ها و بخش‌ها (Portion) نمایش می‌دهد:
 
-* [TextFrame](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/) نمایانگر محفظه متن در یک شکل است و دسترسی به مجموعه پاراگراف‌های آن را فراهم می‌کند.
-* [Paragraph](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/) نمایانگر یک پاراگراف در یک فریم متنی است و دسترسی به بخش‌ها و قالب‌بندی سطح پاراگراف را فراهم می‌کند.
-* [Portion](https://reference.aspose.com/slides/php-java/aspose.slides/portion/) نمایانگر یک بخش متن درون یک پاراگراف است. هر بخش می‌تواند متن و قالب‌بندی کاراکتری خود را داشته باشد.
+* [TextFrame](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/) نمایشگر محفظه متن در یک شکل است و دسترسی به مجموعه پاراگراف‌های آن را فراهم می‌کند.
+* [Paragraph](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/) نمایشگر یک پاراگراف در فریم متن است و دسترسی به بخش‌های آن و قالب‌بندی در سطح پاراگراف را فراهم می‌کند.
+* [Portion](https://reference.aspose.com/slides/php-java/aspose.slides/portion/) نمایشگر یک اجرای متن درون یک پاراگراف است. هر بخش می‌تواند متن و قالب‌بندی کاراکتری خود را داشته باشد.
 
-بنابراین یک پاراگراف می‌تواند متن با فونت‌ها، رنگ‌ها، اندازه‌ها و قالب‌بندی‌های مختلف را با استفاده از چندین بخش (Portion) در خود داشته باشد.
+بنابراین یک پاراگراف می‌تواند متن با قلم‌ها، رنگ‌ها، اندازه‌ها و قالب‌بندی‌های مختلف را با استفاده از بخش‌های متعدد در خود داشته باشد.
 
 ## **ایجاد و قالب‌بندی پاراگراف‌ها**
 
-پاراگراف‌ها را در فریم متنی یک شکل ایجاد کنید و از بخش‌ها برای قالب‌بندی اجرای‌های منفرد متن استفاده کنید. این بخش نشان می‌دهد چگونه می‌توان چندین بخش را در هر پاراگراف ترکیب کرد و رنگ‌ها، اندازه‌های قلم و سبک‌های متفاوتی اعمال کرد.
+پاراگراف‌ها را در فریم متن یک شکل ایجاد کنید و از بخش‌ها برای قالب‌بندی اجرای‌های منفرد متن استفاده کنید. این بخش نحوه ترکیب چندین بخش در هر پاراگراف و اعمال رنگ‌ها، اندازه‌های قلم و سبک‌های متفاوت را نشان می‌دهد.
 
-### **ایجاد پاراگراف‌ها با چندین بخش**
+### **ایجاد پاراگراف‌ها با بخش‌های متعدد**
 
-مثال PHP زیر، سه پاراگراف ایجاد می‌کند که هر کدام شامل سه اجرای متن در مجموعه‌ای است که توسط [Paragraph::getPortions](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getPortions) برگردانده می‌شود. این مثال پاراگراف پیش‌فرض و بخش خالی آن را مجدداً استفاده می‌کند، سپس پاراگراف‌ها و بخش‌های باقیمانده را اضافه می‌کند. قالب‌بندی از طریق [Portion::getPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getPortionFormat) اعمال می‌شود: اولین بخش در هر پاراگراف قرمز، توپر (Bold) و ۱۵ نقطه است؛ دومین بخش آبی، کج (Italic) و ۱۸ نقطه؛ بخش سوم قالب‌بندی پیش‌فرض خود را حفظ می‌کند:
+مثال PHP زیر سه پاراگراف ایجاد می‌کند که هر یک شامل سه اجرای متن در مجموعه‌ای هستند که توسط [Paragraph::getPortions](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getPortions) برگردانده می‌شود. این مثال پاراگراف پیش‌فرض و بخش خالی آن را مجدداً استفاده می‌کند، سپس پاراگراف‌ها و بخش‌های باقی‌مانده را اضافه می‌کند. قالب‌بندی از طریق [Portion::getPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getPortionFormat) اعمال می‌شود: اولین بخش در هر پاراگراف قرمز، ضخیم و ۱۵ پوینت است؛ دومین بخش آبی، ایتالیک و ۱۸ پوینت؛ بخش سوم قالب‌بندی پیش‌فرض خود را حفظ می‌کند:
 
 ```php
 use aspose\slides\FillType;
@@ -109,15 +109,15 @@ try {
 }
 ```
 
-## **ایجاد فهرست‌های نقطه‌دار و شماره‌دار**
+## **ایجاد فهرست‌های نقطه‌ای و شماره‌دار**
 
-متن پاراگراف را به فهرست‌های نمادین، عددی یا با تصویر سفارشی سازماندهی کنید. مثال‌های این بخش شامل قالب‌بندی گلوله (Bullet)، فهرست‌های چندسطحی و تنظیم اعداد آغازین سفارشی است.
+متن پاراگراف‌ها را به فهرست‌هایی با نمادها، اعداد یا تصاویر سفارشی سازماندهی کنید. مثال‌های این بخش شامل قالب‌بندی گلوله‌ها، فهرست‌های چندسطحی و شماره‌های شروع سفارشی است.
 
-### **ایجاد فهرست نقطه‌دار یا شماره‌دار**
+### **ایجاد فهرست نقطه‌ای یا شماره‌دار**
 
-گلوله‌ها و شماره‌گذاری موارد مرتبط را برای اسکن راحت‌تر می‌کنند. در Aspose.Slides تنظیمات فهرست از طریق [BulletFormat](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/) تعریف می‌شوند.
+گلوله‌ها و شماره‌گذاری باعث می‌شوند آیتم‌های مرتبط راحت‌تر اسکن شوند. در Aspose.Slides، تنظیمات فهرست از طریق [BulletFormat](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/) تعریف می‌شوند.
 
-این مثال PHP یک گلوله نمادین و یک مورد شماره‌دار را به همان فریم متنی اضافه می‌کند. [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) نوع گلوله را انتخاب می‌کند، در حالی که [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) نماد را فراهم می‌کند و [BulletFormat::setNumberedBulletStyle](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStyle) سبک شماره‌گذاری را انتخاب می‌کند. هر دو مورد از گلوله‌های سیاه با ارتفاع ۱۰۰ درصد و تورفتگی پاراگراف ۲۵ نقطه استفاده می‌کنند:
+مثال PHP زیر یک گلوله نمادین و یک آیتم شماره‌دار را به همان فریم متن اضافه می‌کند. [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) نوع گلوله را انتخاب می‌کند، در حالی که [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) نماد را فراهم می‌کند و [BulletFormat::setNumberedBulletStyle](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStyle) سبک شماره‌گذاری را انتخاب می‌کند. هر دو آیتم از گلوله‌های سیاه با ارتفاع ۱۰۰ درصد و تورفتگی پاراگراف ۲۵ پوینت استفاده می‌کنند:
 
 ```php
 use aspose\slides\BulletType;
@@ -167,9 +167,9 @@ try {
 
 ### **استفاده از گلوله‌های تصویری**
 
-گلوله‌های تصویری به شما امکان می‌دهند به جای نماد یا عدد، از تصویر سفارشی استفاده کنید.
+گلوله‌های تصویری به شما امکان می‌دهند به جای نماد یا عدد از یک تصویر سفارشی استفاده کنید.
 
-این مثال PHP یک تصویر را به مجموعه تصویرهای ارائه به عنوان یک [PPImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/) اضافه می‌کند و آن را به‌عنوان گلوله پاراگراف استفاده می‌کند. برای استفاده از گلوله تصویری، [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) فراخوانی می‌شود و تصویر از طریق [BulletFormat::getPicture](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#getPicture) اختصاص داده می‌شود. [BulletFormat::setHeight](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setHeight) بر ۱۰۰ درصد تنظیم می‌شود تا اندازه گلوله نسبت به متن پاراگراف تنظیم شود:
+مثال PHP زیر یک تصویر را به مجموعه تصاویر ارائه به عنوان یک [PPImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/) اضافه می‌کند و آن را به عنوان گلوله پاراگراف استفاده می‌کند. این مثال [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) را برای استفاده از گلوله تصویری فراخوانی می‌کند و تصویر را از طریق [BulletFormat::getPicture](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#getPicture) اختصاص می‌دهد. [BulletFormat::setHeight](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setHeight) بر روی ۱۰۰ درصد تنظیم شده تا اندازه گلوله نسبت به متن پاراگراف تنظیم شود:
 
 ```php
 use aspose\slides\BulletType;
@@ -210,9 +210,9 @@ try {
 
 ### **ایجاد فهرست چندسطحی**
 
-[ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) را تنظیم کنید تا پاراگراف‌ها را در سطوح مختلف یک فهرست قرار دهید. سطح بالا عمق `0` دارد.
+[ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) را تنظیم کنید تا پاراگراف‌ها در سطوح مختلف فهرست قرار بگیرند. سطح بالایی عمق `0` دارد.
 
-این مثال PHP مقادیر [ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) را از ۰ تا ۳ به چهار پاراگراف اختصاص می‌دهد و یک سلسله‌مراتب در یک فریم متنی ایجاد می‌کند. هر پاراگراف از گلوله نمادین استفاده می‌کند؛ با [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) بین گلوله گرد و خط تیره برای تمایز سطوح مجاور چرخش می‌کند:
+مثال PHP زیر مقادیر [ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) را از ۰ تا ۳ به چهار پاراگراف اختصاص می‌دهد و یک سلسله‌مراتب در یک فریم متن ایجاد می‌کند. هر پاراگراف از یک گلوله نمادین استفاده می‌کند که با [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) بین یک گلوله گرد و یک خط تیره تغییر می‌یابد تا سطوح مجاور را متمایز کند:
 
 ```php
 use aspose\slides\BulletType;
@@ -273,11 +273,11 @@ try {
 }
 ```
 
-### **شروع موارد فهرست شماره‌دار با مقادیر سفارشی**
+### **شروع آیتم‌های فهرست شماره‌دار با مقادیر سفارشی**
 
-از [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) برای تنظیم شماره اولیه نمایش داده‌شده برای یک پاراگراف شماره‌دار استفاده کنید.
+از [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) برای تعیین شماره اولیه نمایش داده شده برای یک پاراگراف شماره‌دار استفاده کنید.
 
-این مثال PHP [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) را برای استفاده از شماره‌گذاری برای سه پاراگراف تنظیم می‌کند و مقادیر [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) را به ترتیب ۲، ۳ و ۷ اختصاص می‌دهد. مقدار شروع به‌صورت جداگانه برای هر پاراگراف پیکربندی می‌شود تا اعداد نمایش داده‌شده مقادیر خاصی را رد کنند:
+مثال PHP زیر [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) را برای استفاده از شماره‌گذاری در سه پاراگراف تنظیم می‌کند و مقادیر [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) را به ترتیب ۲، ۳ و ۷ اختصاص می‌دهد. مقدار شروع برای هر پاراگراف به طور جداگانه پیکربندی می‌شود و اجازه می‌دهد شماره‌های نمایش داده شده مقادیر را رد کنند:
 
 ```php
 use aspose\slides\BulletType;
@@ -318,17 +318,17 @@ try {
 }
 ```
 
-## **کنترل چیدمان پاراگراف و ویژگی‌های انتهای پاراگراف**
+## **کنترل طرح‌بندی پاراگراف و ویژگی‌های پایان**
 
-مارجین‌ها و تورفتگی‌های پاراگراف را تنظیم کنید تا موقعیت خط اول و خطوط بسته‌شده را کنترل کنید. می‌توانید علامت انتهای پاراگراف را به‌صورت جداگانه از بخش‌های متنی قابل مشاهده قالب‌بندی کنید.
+حاشیه‌ها و تورفتگی‌های پاراگراف را تنظیم کنید تا موقعیت خط اول و خطوط پیچیده‌شده را کنترل کنید. همچنین می‌توانید علامت پایان پاراگراف را جدا از بخش‌های متنی قابل مشاهده قالب‌بندی کنید.
 
 ### **تنظیم تورفتگی خط اول**
 
-از متد [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) برای کنترل تورفتگی خط اول یک پاراگراف استفاده کنید. این تنظیم فقط خط اول را نسبت به حاشیه چپ پاراگراف جابه‌جا می‌کند. مقدار مثبت خط اول را به سمت راست می‌برد، در حالی که خطوط باقی‌مانده به حاشیه بدنه پاراگراف هم‌راستا می‌مانند.
+از متد [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) برای کنترل تورفتگی خط اول یک پاراگراف استفاده کنید. این تنظیم فقط خط اول را نسبت به حاشیه چپ پاراگراف جابه‌جا می‌کند. مقدار مثبت خط اول را به راست جابه‌جا می‌کند، در حالی که خطوط باقی‌مانده به بدنه پاراگراف تراز می‌شوند.
 
-از [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) زمانی که نیاز به جابه‌جایی کل پاراگراف دارید، استفاده کنید. از [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) زمانی که فقط خط اول را می‌خواهید جابه‌جا کنید، استفاده کنید.
+وقتی نیاز به جابجایی کل پاراگراف دارید از [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) استفاده کنید. وقتی فقط نیاز به جابجایی خط اول دارید از [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) استفاده کنید.
 
-مثال زیر سه پاراگراف را با همان [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) برابر ۲۰ نقطه و مقادیر [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) برابر ۰، ۲۰ و ۴۰ نقطه تنظیم می‌کند. خطوط اول به‌صورت پیش‌رونده در آفست‌های بزرگتری شروع می‌شوند، در حالی که خطوط بسته‌شده همان حاشیه چپ را حفظ می‌کنند:
+مثال زیر سه پاراگراف را با [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) برابر ۲۰ پوینت و مقادیر [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) برابر ۰، ۲۰ و ۴۰ پوینت تنظیم می‌کند. خطوط اول به تدریج با افست‌های بزرگتری شروع می‌شوند، در حالی که خطوط پیچیده‌شده همان حاشیه چپ را حفظ می‌کنند:
 
 ```php
 use aspose\slides\FillType;
@@ -386,15 +386,15 @@ try {
 
 ![تورفتگی خط اول پاراگراف‌ها](first_line_indent.png)
 
-### **تنظیم تورفتگی آویزان**
+### **تنظیم تورفتگی معلق**
 
-تورفتگی آویزان یک چیدمان پاراگراف است که در آن خط اول در سمت چپ خطوط دیگر شروع می‌شود. در Aspose.Slides این اثر را با ویژگی [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) ایجاد می‌کنید. مقدار `Indent` را به مقدار منفی تنظیم کنید تا خط اول نسبت به بدنه پاراگراف به سمت چپ حرکت کند.
+تورفتگی معلق طرح‌بندی پاراگرافی است که در آن خط اول به سمت چپ خطوط باقی‌مانده شروع می‌شود. در Aspose.Slides این اثر را با خصوصیت [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) ایجاد می‌کنید. `Indent` را به مقدار منفی تنظیم کنید تا خط اول نسبت به بدنه پاراگراف به چپ جابه‌جا شود.
 
-در عمل، [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) موقعیت چپ بدنه پاراگراف را تعیین می‌کند و [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) موقعیت خط اول را نسبت به آن حاشیه تنظیم می‌کند. برای ایجاد تورفتگی آویزان، مقدار مثبت `MarginLeft` و مقدار منفی `Indent` را تنظیم کنید.
+در عمل، [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) موقعیت چپ بدنه پاراگراف را تعریف می‌کند و [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) موقعیت خط اول را نسبت به آن حاشیه مشخص می‌کند. برای ایجاد تورفتگی معلق، مقدار `MarginLeft` را مثبت و `Indent` را منفی تنظیم کنید.
 
-این قالب‌بندی برای کتابشناسی‌ها، مراجع، ورودی‌های واژه‌نامه و سایر پاراگراف‌هایی که خطوط بسته‌شده باید زیر بدنه پاراگراف نه زیر اولین کاراکتر خط اول قرار گیرند مفید است.
+این قالب‌بندی برای کتاب‌نامه‌ها، مراجع، ورودی‌های واژه‌نامه و سایر پاراگراف‌هایی که خطوط پیچیده‌شده باید زیر بدنه پاراگراف نه زیر اولین کاراکتر خط اول تراز شوند مفید است.
 
-مثال PHP زیر مقادیر [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) برابر ۴۰ و ۶۰ نقطه را با مقادیر [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) برابر –۲۰ و –۳۰ نقطه جفت می‌کند. در هر پاراگراف، خط اول به سمت چپ خطوط بسته‌شده شروع می‌شود؛ پاراگراف دوم تورفتگی آویزان عمیق‌تری دارد:
+مثال PHP زیر مقادیر [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) برابر ۴۰ و ۶۰ پوینت را با مقادیر [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) برابر -۲۰ و -۳۰ پوینت ترکیب می‌کند. در هر پاراگراف، خط اول به سمت چپ خطوط پیچیده‌شده شروع می‌شود؛ پاراگراف دوم تورفتگی معلق عمیق‌تری دارد:
 
 ```php
 use aspose\slides\FillType;
@@ -442,11 +442,11 @@ try {
 
 نتیجه:
 
-![تورفتگی آویزان پاراگراف‌ها](hanging_indent.png)
+![تورفتگی معلق پاراگراف‌ها](hanging_indent.png)
 
-### **تنظیم ویژگی‌های انتهای پاراگراف**
+### **تنظیم خصوصیات پایان اجرای پاراگراف**
 
-متد [Paragraph::setEndParagraphPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) قالب‌بندی علامت انتهای پاراگراف را کنترل می‌کند. مثال زیر یک [PortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portionformat/) ایجاد می‌کند که در آن [BasePortionFormat::setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) برابر ۴۸ نقطه و [BasePortionFormat::setLatinFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLatinFont) برابر Times New Roman تنظیم شده‌اند. این قالب به علامت انتهای پاراگراف دوم اختصاص می‌یابد و بخش‌های متنی قابل مشاهده دست نخورده می‌مانند:
+متد [Paragraph::setEndParagraphPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) قالب‌بندی علامت پایان پاراگراف را کنترل می‌کند. مثال زیر یک [PortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portionformat/) ایجاد می‌کند که در آن [BasePortionFormat::setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) روی ۴۸ پوینت و [BasePortionFormat::setLatinFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLatinFont) روی Times New Roman تنظیم شده‌اند. این قالب به علامت پایان پاراگراف دوم اعمال می‌شود، در حالی که بخش‌های متنی قابل مشاهده بدون تغییر می‌مانند:
 
 ```php
 use aspose\slides\FontData;
@@ -485,15 +485,15 @@ try {
 }
 ```
 
-## **شمارش خطوط رندر شده**
+## **شماردن خطوط رندر شده**
 
-برای قوانین پاراگراف که بر بسته شدن خودکار خطوط و نقطه‌گذاری در انتهای خطوط تأثیر می‌گذارند، به بخش‌های [Control Line Breaking](/slides/fa/php-java/text-formatting/#control-line-breaking) و [Control Hanging Punctuation](/slides/fa/php-java/text-formatting/#control-hanging-punctuation) مراجعه کنید.
+برای قواعد پاراگراف که بر بسته‌بندی خودکار و نقطه‌گذاری در انتهای خطوط تأثیر می‌گذارند، به بخش‌های [Control Line Breaking](/slides/fa/php-java/text-formatting/#control-line-breaking) و [Control Hanging Punctuation](/slides/fa/php-java/text-formatting/#control-hanging-punctuation) رجوع کنید.
 
-از [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) برای شمارش خطوط اشغالی یک پاراگراف پس از چیدمان متن، شامل بسته شدن خودکار، استفاده کنید. این روش برای بررسی طول متن و چیدمان در قالب‌های ارائه مفید است.
+از [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) برای شماردن خطوطی که پس از چیدمان متن یک پاراگراف اشغال می‌کند، شامل بسته‌بندی خودکار، استفاده کنید. این برای بررسی طول متن و چیدمان در قالب‌های ارائه مفید است.
 
-یک پاراگراف یک مورد در [TextFrame::getParagraphs](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParagraphs) است و می‌تواند چندین خط رندر شده را اشغال کند. یک شکست خط صریح درون یک پاراگراف خط جدیدی ایجاد می‌کند بدون اینکه پاراگراف دیگری ساخته شود. بسته شدن خودکار خطوط را بر اساس عرض موجود ایجاد می‌کند بدون آنکه شکست‌های صریح خط به متن اضافه شوند. بنابراین شمارش پاراگراف‌ها یا کاراکترهای شکست خط، شمارش خط‌های رندر شده را نمی‌دهد.
+یک پاراگراف یک مورد در [TextFrame::getParagraphs](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParagraphs) است و می‌تواند چندین خط رندر شده را اشغال کند. یک شکست خط صریح درون پاراگراف یک خط جدید ایجاد می‌کند بدون اینکه پاراگراف دیگری ایجاد شود. بسته‌بندی خودکار خطوط را بر اساس عرض در دسترس ایجاد می‌کند بدون اینکه شکست‌خط صریحی به متن اضافه شود. بنابراین شمارش پاراگراف‌ها یا کاراکترهای شکست خط، شمارش خطوط رندر شده را نمی‌دهد.
 
-مثال زیر یک شکل متنی ایجاد می‌کند، خطوط آن را می‌شمارد، شکل را باریک می‌کند و سپس متن را با یک رشته کوتاه‌تر جایگزین می‌کند. این مثال با استفاده از [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) بسته شدن متن را فعال می‌کند و با [TextFrameFormat::setAutofitType](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setAutofitType) حالت خودتنظیم را غیرفعال می‌سازد تا عرض شکل کنترل بسته شدن را بدون کوچک‌سازی خودکار متن یا تغییر اندازه شکل انجام دهد. هر اندازه‌گیری با [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) انجام می‌شود. ابعاد شکل بر حسب نقطه است. در نهایت، مثال یک پاراگراف دیگر اضافه می‌کند و مجموع خطوط را در سراسر فریم متنی محاسبه می‌کند.
+مثال زیر یک شکل متنی ایجاد می‌کند، خطوط آن را می‌شمارد، شکل را باریک می‌کند و سپس متن را با رشته‌ای کوتاه‌تر جایگزین می‌کند. مثال با فعال کردن بسته‌بندی از طریق [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) و غیرفعال‌سازی autofit از طریق [TextFrameFormat::setAutofitType](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setAutofitType) اطمینان می‌دهد که عرض شکل بسته‌بندی را کنترل می‌کند بدون اینکه متن به طور خودکار کوچک یا شکل تغییر اندازه دهد. هر اندازه‌گیری از [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) استفاده می‌کند. ابعاد شکل بر حسب پوینت است. در نهایت، مثال یک پاراگراف دیگر اضافه می‌کند و مجموع شمارش خطوط را در سراسر فریم متن محاسبه می‌کند:
 
 ```php
 use aspose\slides\NullableBool;
@@ -538,19 +538,19 @@ try {
 }
 ```
 
-با این متن و این ابعاد، باریک‌تر کردن شکل تعداد خطوط را افزایش می‌دهد، در حالی که جایگزینی متن با رشته کوتاه تعداد خطوط را کاهش می‌دهد. شمارش دقیق می‌تواند بسته به در دسترس بودن فونت و جایگزینی، اندازه قلم، حاشیه‌ها، تورفتگی، بسته شدن و تنظیمات خودتنظیم متفاوت باشد. هنگام بررسی یک قالب، از فونت‌ها و تنظیمات چیدمان مورد انتظار در محیط هدف استفاده کنید.
+با این متن و این ابعاد، باریک‌سازی شکل شمارش خطوط را افزایش می‌دهد، در حالی که جایگزینی متن با رشته کوتاه‌تر آن را کاهش می‌دهد. شمارش دقیق می‌تواند بسته به دسترس‌پذیری قلم، جایگزینی، اندازه قلم، حاشیه‌ها، تورفتگی، بسته‌بندی و تنظیمات autofit متفاوت باشد. هنگام بررسی یک قالب، از قلم‌ها و تنظیمات چیدمان موردنظر برای محیط هدف استفاده کنید.
 
-تعداد خطوط به تنهایی تعیین نمی‌کند که متن از محفظه‌اش سرریز می‌شود یا نه. ارتفاع موجود، ارتفاع خطوط، فاصله پاراگراف و خط، و رفتار خودتنظیم نیز مهم‌اند؛ حتی یک خط واحد می‌تواند عرض موجود را در حالت غیر فعال بودن بسته شدن تجاوز کند.
+تک‌تنهایی شمارش خطوط تعیین نمی‌کند که آیا متن بیش از ظرف خود می‌ریزد یا خیر. ارتفاع در دسترس، ارتفاع خطوط، فاصله پاراگراف و خط، و رفتار autofit نیز مهم‌اند؛ حتی یک خط می‌تواند عرض در دسترس را هنگام غیرفعال‌سازی بسته‌بندی تجاوز کند.
 
-## **واردات و خروجی محتوای پاراگراف**
+## **واردات و صادرات محتوای پاراگراف**
 
-از HTML برای وارد کردن متن به ارائه یا خروجی‌گیری از پاراگراف‌های موجود برای استفاده خارج از آن بهره بگیرید. این بخش همچنین نحوه رندر کردن پاراگراف‌های منفرد به عنوان تصویر، شامل پاراگراف‌های داخل سلول‌های جدول را نشان می‌دهد.
+از HTML برای وارد کردن متن به یک ارائه یا صادرات پاراگراف‌های موجود برای استفاده خارج از آن استفاده کنید. این بخش همچنین نشان می‌دهد چگونه می‌توان پاراگراف‌های منفرد را به عنوان تصویر رندر کرد، از جمله پاراگراف‌های موجود در سلول‌های جدول.
 
 ### **وارد کردن متن HTML به پاراگراف‌ها**
 
-از [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) برای تبدیل نشانه‌گذاری HTML به پاراگراف‌ها و بخش‌ها در یک فریم متنی استفاده کنید.
+از [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) برای تبدیل نشانه‌گذاری HTML به پاراگراف‌ها و بخش‌ها در یک فریم متن استفاده کنید.
 
-این مثال PHP، HTML را از یک فایل می‌خواند و نشانه‌گذاری را به [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) می‌گذارد. پاراگراف پیش‌فرض فریم متنی را پاک می‌کند تا فریم فقط شامل محتوای وارد شده باشد. شکل مستطیلی حاشیه ۱۰ نقطه‌ای در هر طرف اسلاید می‌گذارد:
+مثال PHP زیر HTML را از یک فایل می‌خواند و نشانه‌گذاری را به [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) پاس می‌دهد. این مثال پاراگراف پیش‌فرض فریم متن را پاک می‌کند تا فریم فقط شامل محتوای وارد شده باشد. شکل مستطیلی حاشیه ۱۰ پوینت در هر طرف اسلاید را حفظ می‌کند:
 
 ```php
 use aspose\slides\FillType;
@@ -580,18 +580,18 @@ try {
 }
 ```
 
-### **خروجی متن پاراگراف به HTML**
+### **صادر کردن متن پاراگراف به HTML**
 
-از [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) برای خروجی‌گیری یک بازه انتخابی از پاراگراف‌ها به صورت HTML استفاده کنید. هنگام استفاده مجدد از متن ارائه در یک وب‌سایت، ممکن است بخواهید تأکیدهای محلی را بدون انتقال فونت، اندازه یا سبک‌های جعبه متن ارائه حفظ کنید. با تنظیم [TextToHtmlConversionOptions::setTextInheritanceLimit](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) می‌توانید کنترل کنید که مبدل تا چه حد قواعد ارث‌بری قالب‌بندی را دنبال می‌کند.
+از [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) برای صادرات یک بازه انتخاب شده از پاراگراف‌ها به HTML استفاده کنید. هنگام استفاده مجدد از متن ارائه در یک وب‌سایت، ممکن است بخواهید تأکید محلی را حفظ کنید بدون اینکه قلم، اندازه یا سبک‌های جعبه‌متن ارائه را به همراه داشته باشد. برای کنترل میزان ارث‌بری قالب‌بندی، [TextToHtmlConversionOptions::setTextInheritanceLimit](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) را تنظیم کنید.
 
-نمونه ارائه را از [text-inheritance.pptx](text-inheritance.pptx) دانلود کنید و در پوشه کاری برنامه قرار دهید. اسلاید اول آن شامل یک شکل متنی با متن «Inherited text; explicit red 18pt» است. ورودی به‌صورت عمدی از چندین سطح قالب‌بندی استفاده می‌کند:
+[نمونه ارائه](text-inheritance.pptx) را دانلود کنید و در دایرکتوری کاری برنامه قرار دهید. اسلاید اول آن شامل یک شکل متنی است که متن «متن ارث‌بری؛ قرمز ۱۸pt صریح» را دارد. ورودی عمداً از چندین سطح قالب‌بندی استفاده می‌کند:
 
-- سبک متن پیش‌فرض ارائه Calibri با اندازه ۲۸ pt را فراهم می‌کند.
-- سبک متن سطح اول فریم متنی متن آبی و کج را فراهم می‌کند.
-- پاراگراف به‌صورت صریح متن توپر را تنظیم می‌کند.
-- بخش دوم، «explicit red 18pt»، به‌صورت صریح متن قرمز و اندازه ۱۸ pt را تنظیم می‌کند.
+- سبک متن پیش‌فرض ارائه Calibri با اندازه ۲۸ پوینت را تأمین می‌کند.
+- سبک متن سطح اول فریم متن متن آبی و ایتالیک را ارائه می‌دهد.
+- پاراگراف به‌صورت صریح متن ضخیم را تنظیم می‌کند.
+- بخش دوم، «قرمز ۱۸pt صریح»، به‌صورت صریح متن قرمز و اندازه ۱۸ پوینت را تنظیم می‌کند.
 
-مثال کامل زیر همان پاراگراف‌ها را سه بار خروجی می‌گیرد. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/) به متد خروجی پاس داده می‌شود و هر نتیجه به‌عنوان یک فایل HTML UTF‑8 جداگانه ذخیره می‌شود:
+مثال کامل زیر همان پاراگراف‌ها را سه بار صادر می‌کند. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/) به متد صادرات پاس داده می‌شود و هر نتیجه به عنوان یک فایل HTML UTF‑8 جداگانه نوشته می‌شود:
 
 ```php
 use aspose\slides\Presentation;
@@ -630,23 +630,53 @@ try {
 }
 ```
 
-HTML تولید شده CSS زیر را برای اولین بخش «Inherited text; » شامل می‌شود. جدول مربوطه اعلامیه‌های CSS مرتبط را فهرست می‌کند؛ سایر ویژگی‌های تولید شده برای وضوح حذف شده‌اند.
+HTML تولید شده شامل CSS زیر برای اولین بخش، «متن ارث‌بری؛ » است. جدول موارد مربوطه را فهرست می‌کند؛ سایر خصوصیات تولید شده برای وضوح حذف شده‌اند.
 
-| خروجی | CSS مرتبط برای اولین بخش | ظاهر |
+| خروجی | CSS مرتبط با بخش اول | ظاهر |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، توپر، کج با ۲۸ pt در Calibri، اگر این فونت در دسترس باشد. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، توپر، کج؛ صفحه یا مرورگر میزبان فونت و اندازه را فراهم می‌کند. |
-| `ParagraphOnly.html` | `font-weight:bold` | متن توپر؛ صفحه یا مرورگر فونت، اندازه، رنگ و سبک کج را تأمین می‌کند. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، ضخیم، ایتالیک با ۲۸ پوینت در Calibri (اگر این قلم موجود باشد). |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، ضخیم، ایتالیک؛ قلم و اندازه توسط صفحه یا مرورگر فراهم می‌شود. |
+| `ParagraphOnly.html` | `font-weight:bold` | متن ضخیم؛ قلم، اندازه، رنگ و سبک ایتالیک توسط صفحه یا مرورگر فراهم می‌شود. |
 
-بخش دوم `color:#ff0000`، `font-size:18pt` و `font-weight:bold` را در هر سه خروجی حفظ می‌کند. همچنین ایتالیک در خروجی‌های `All` و `TextBox` حفظ می‌شود اما در `ParagraphOnly` نیست. محدود کردن ارث‌بری بنابراین قالب‌بندی صریح اختصاص داده‌شده به پاراگراف یا بخش را حذف نمی‌کند.
+بخش دوم `color:#ff0000`، `font-size:18pt` و `font-weight:bold` را در هر سه خروجی حفظ می‌کند. همچنین ایتالیک را در `All` و `TextBox` حفظ می‌کند، اما در `ParagraphOnly` نیست. محدود کردن ارث‌بری بنابراین قالب‌بندی صریح اختصاص داده‌شده به پاراگراف یا بخش را حذف نمی‌کند.
 
-فایل‌ها را در یک مرورگر باز کنید تا مقایسه کنید. در دو حالت محدود، ویژگی‌های CSS حذف‌شده توسط سبک‌های صفحه مقصد یا پیش‌فرض مرورگر حل می‌شوند، بنابراین ظاهر نهایی به محل استفاده HTML وابسته است.
+فایل‌ها را در همان مرورگر باز کنید تا آنها را مقایسه کنید. در دو حالت محدود شده، خصوصیات CSS حذف‌شده توسط سبک‌های صفحه مقصد یا پیش‌فرض‌های مرورگر حل می‌شوند، بنابراین ظاهر نهایی به محل استفاده HTML وابسته است.
 
-### **تولید یک قطعه کلیپ‌بورد HTML**
+### **ذخیره پاراگراف‌های صادراتی به صورت HTML UTF‑8**
 
-از [TextToHtmlConversionOptions::setAddClipboardFragmentHeader](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) برای انتخاب خروجی از [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) استفاده کنید. با مقدار `false`، متد HTML معمولی برمی‌گرداند. با مقدار `true`، رشتهٔ بازگشتی با یک سرآیند کلیپ‌بورد ویندوز شروع می‌شود. فیلدهای `StartHTML` و `EndHTML` بایت‑آفست‌های UTF‑8 HTML را می‌دهند، در حالی که `StartFragment` و `EndFragment` محتوای قابل چسباندن را مشخص می‌کنند.
+[TextToHtmlConversionOptions::setEncodingName](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) charset اعلام‌شده در HTML بازگشتی توسط [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) را تنظیم می‌کند. اسکریپت PHP را به صورت UTF‑8 ذخیره کنید تا مقدار متنی چندزبانه به‌درستی رمزگذاری شود. مثال UTF‑8 را در HTML صادر شده اعلان می‌کند و رشته UTF‑8 را مستقیماً از PHP/Java Bridge به فایل می‌نویسد:
 
-این مثال دو پاراگراف قالب‌بندی‌شده را به‌صورت HTML معمولی (`$html`) و به‌صورت قطعه کلیپ‌بورد HTML (`$clipboardHtml`) خروجی می‌گیرد. سپس برنامه می‌تواند این قطعه را به کلیپ بورد سیستم بنویسد. اگر API کلیپ‌بورد بیت‌های خام انتظار دارد، قطعه را به‌صورت UTF‑8 بدون علامت ترتیب بایت (BOM) فراهم کنید.
+```php
+use aspose\slides\Presentation;
+use aspose\slides\ShapeType;
+use aspose\slides\TextToHtmlConversionOptions;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+    $shape->getTextFrame()->setText("Café | Ωω | 日本語 | 😀");
+
+    $options = new TextToHtmlConversionOptions();
+    $options->setEncodingName("UTF-8");
+    $options->setAddClipboardFragmentHeader(false);
+
+    $paragraphs = $shape->getTextFrame()->getParagraphs();
+    $html = $paragraphs->exportToHtml(0, $paragraphs->getCount(), $options);
+    file_put_contents("paragraphs.html", java_values($html));
+} finally {
+    $presentation->dispose();
+}
+```
+
+`paragraphs.html` را در مرورگر باز کنید. این فایل UTF‑8 را اعلان می‌کند و شامل بایت‌های UTF‑8 است، بنابراین متن به صورت «Café | Ωω | 日本語 | 😀» نمایش می‌یابد.
+
+### **تولید بخش کلیپ‌بورد HTML**
+
+از [TextToHtmlConversionOptions::setAddClipboardFragmentHeader](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) برای انتخاب خروجی از [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) استفاده کنید. با `false` متد HTML معمولی برمی‌گرداند. با `true` رشته برگشتی با یک سرآیند کلیپ‌بورد ویندوزی شروع می‌شود. فیلدهای `StartHTML` و `EndHTML` آفست بایت‌های UTF‑8 HTML را می‌دهند، در حالی که `StartFragment` و `EndFragment` محتوای قابل چسباندن را شناسایی می‌کنند.
+
+این مثال دو پاراگراف قالب‌بندی‌شده را به عنوان HTML معمولی (`$html`) و به عنوان بخش کلیپ‌بورد HTML (`$clipboardHtml`) صادر می‌کند. سپس برنامه می‌تواند این بخش را به کلیپ‌بورد سیستم بنویسد. اگر API کلیپ‌بورد انتظار بایت‌های خام داشته باشد، بخش را به‌صورت UTF‑8 بدون BOM ارائه دهید.
 
 ```php
 use aspose\slides\Presentation;
@@ -673,19 +703,19 @@ try {
 }
 ```
 
-### **رندر یک پاراگراف به عنوان تصویر**
+### **رندر کردن یک پاراگراف به عنوان تصویر**
 
-[Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) یک پاراگراف منفرد را به‌صورت مستقیم رندر می‌کند و یک [IImage](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/) باز می‌گرداند. نتیجه را با [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) در یک فایل یا جریان ذخیره کنید. نیازی به رندر شکل حاوی آن یا برش دستی بیت‌مپ ندارید.
+[Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) یک پاراگراف منفرد را مستقیماً رندر می‌کند و یک [IImage](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/) برمی‌گرداند. نتیجه را می‌توانید با [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) در یک فایل یا جریان ذخیره کنید. نیازی به رندر کل شکل یا کراپ دستی بیت‌مپ نیست.
 
-[Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) ممکن است `null` برگرداند اگر پاراگراف در مجموعه والد پیدا نشود، مرزهای رندر معتبری نداشته باشد یا قابل رندر نباشد. پیش از ذخیره‌سازی نتیجه را بررسی کنید و پس از استفاده تصویر بازگردانده‌شده را آزاد کنید.
+[Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) ممکن است `null` برگرداند اگر پاراگراف در مجموعه والد خود پیدا نشود، مرزهای رندر معتبری نداشته باشد یا نتواند رندر شود. قبل از ذخیره نتیجه را بررسی کنید و پس از استفاده تصویر بازگردانده‌شده را آزاد کنید.
 
-#### **رندر پاراگراف با مقیاس پیش‌فرض**
+#### **رندر کردن پاراگراف با مقیاس پیش‌فرض**
 
-مثال از یک ارائه با یک اسلاید استفاده می‌کند که شکل اولین آن یک جعبه متنی با سه پاراگراف است.
+این مثال از یک ارائه با یک اسلاید استفاده می‌کند که اولین شکل آن یک جعبه متن شامل سه پاراگراف است.
 
-![جعبه متنی با سه پاراگراف](paragraph_to_image_input.png)
+![جعبه متن با سه پاراگراف](paragraph_to_image_input.png)
 
-مثال زیر پاراگراف دوم را با ایندکس ۱ انتخاب می‌کند و بدون پارامترهای مقیاس به [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) فراخوانی می‌کند. ابتدا بررسی می‌کند که شکل پاراگراف مورد نیاز را دارد و رندر یک تصویر برمی‌گرداند، سپس با [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) آن را در قالب PNG ذخیره می‌کند. بلوک `finally` تصویر را پس از استفاده آزاد می‌کند.
+مثال زیر پاراگراف دوم را با اندیس ۱ انتخاب می‌کند و بدون پارامترهای مقیاس [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) را فراخوانی می‌کند. ابتدا بررسی می‌کند که شکل پاراگراف موردنظر را دارد و رندر تصویر را قبل از فراخوانی [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) برای ذخیره به صورت PNG بررسی می‌کند. بلوک `finally` پس از استفاده تصویر را آزاد می‌کند.
 
 ```php
 use aspose\slides\ImageFormat;
@@ -725,9 +755,9 @@ try {
 
 ![تصویر پاراگراف](paragraph_to_image_output.png)
 
-#### **رندر پاراگراف در سلول جدول با مقیاس‌بندی**
+#### **رندر کردن پاراگر در یک سلول جدول با مقیاس‌بندی**
 
-از overload متد [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) که پارامترهای `$scaleX` و `$scaleY` را می‌پذیرد، برای تعیین عوامل مقیاس افقی و عمودی استفاده کنید. مثال زیر یک جدول می‌سازد، پاراگراف را در اولین سلول آن با دو برابر عرض و ارتفاع پیش‌فرض رندر می‌کند و نتیجه را به عنوان تصویر PNG ذخیره می‌کند.
+از نسخهٔ overloadی [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) که پارامترهای `$scaleX` و `$scaleY` را می‌پذیرد، برای تنظیم عوامل مقیاس افقی و عمودی استفاده کنید. مثال زیر یک جدول ایجاد می‌کند، پاراگراف را در اولین سلول آن با عرض و ارتفاع دو برابر مقدار پیش‌فرض رندر می‌کند و نتیجه را به عنوان تصویر PNG ذخیره می‌کند.
 
 ```php
 use aspose\slides\ImageFormat;
@@ -759,26 +789,26 @@ try {
 }
 ```
 
-عامل مقیاس `1` آن محور را با اندازه پیکسل پیش‌فرض حفظ می‌کند. به‌عنوان مثال، `2` برای هر دو عامل تصویری می‌سازد که عرض و ارتفاع آن تقریباً دو برابر ابعاد پیش‌فرض باشد و به این ترتیب چهار برابر پیکسل داشته باشد. عوامل بزرگ‌تر معمولاً متن شفاف‌تری برای بزرگ‌نمایی یا خروجی با وضوح بالا تولید می‌کنند، اما مصرف حافظه و حجم فایل را نیز افزایش می‌دهند. عوامل زیر `1` تصاویر کوچکتر با جزئیات کمتر تولید می‌کنند. برای حفظ نسبت ابعاد پاراگراف از عوامل برابر استفاده کنید؛ عوامل متفاوت افقی و عمودی خروجی را به‌طور مستقل کش می‌دهند.
+یک عامل مقیاس `1` آن محور را در اندازه پیکسل پیش‌فرض نگه می‌دارد. برای مثال، `2` برای هر دو عامل تصویری تولید می‌کند که عرض و ارتفاع آن تقریباً دو برابر ابعاد پیش‌فرض است و چهار برابر پیکسل دارد. عوامل بزرگتر معمولاً متن را برای بزرگ‌نمایی یا خروجی با رزولوشن بالا شارپ‌تر می‌سازند، اما حافظه و حجم فایل را نیز افزایش می‌دهند. عوامل زیر `1` تصاویر کوچکتر با جزئیات کمتر تولید می‌کنند. برای حفظ نسبت ابعاد پاراگراف از عوامل برابر استفاده کنید؛ عوامل متفاوت افقی و عمودی خروجی را به‌طور مستقل کش می‌دهند.
 
-رندر کل شکل با [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) همچنان مفید است وقتی خروجی باید پر، مرز یا سایر زمینه‌های بصری شکل را شامل شود. برای تصویر صرفاً شامل پاراگراف، از [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) استفاده کنید.
+رندر کل یک شکل با [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) زمانی مفید است که خروجی باید پرکننده، حاشیه یا سایر زمینه‌های بصری شکل را شامل شود. برای تصویری فقط شامل پاراگراف، از [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) استفاده کنید.
 
 ## **پرسش‌های متداول**
 
-**آیا می‌توانم بسته شدن خطوط داخل یک فریم متنی را کاملاً غیر فعال کنم؟**
+**آیا می‌توانم بسته‌بندی خطوط را به‌طور کامل داخل یک فریم متن غیرفعال کنم؟**
 
-بله. با تنظیم [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) بسته شدن را غیرفعال کنید تا خطوط در لبه‌های فریم متنی شکسته نشوند.
+بله. با تنظیم [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) می‌توانید بسته‌بندی را غیرفعال کنید تا خطوط در لبه‌های فریم متن شکسته نشوند.
 
-**چگونه می‌توانم محدوده دقیق پاراگراف خاصی روی اسلاید را به دست آورم؟**
+**چگونه می‌توانم مرزهای دقیق روی اسلاید یک پاراگراف خاص را به‌دست آورم؟**
 
-از [Paragraph::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getRect) برای دریافت مستطیل محاطی پاراگراف استفاده کنید. [Portion::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getRect) مرزهای یک بخش منفرد را فراهم می‌کند.
+از [Paragraph::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getRect) برای دریافت مستطیل مرزهای پاراگراف استفاده کنید. [Portion::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getRect) مرزهای یک بخش منفرد را فراهم می‌کند.
 
-**کنترل تراز پاراگراف (چپ، راست، مرکز یا توجیه) در کجا انجام می‌شود؟**
+**کنترل تراز پاراگراف (چپ، راست، وسط یا توجیه) در کجا انجام می‌شود؟**
 
-[ParagraphFormat::setAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setAlignment) یک تنظیم سطح پاراگراف است و بر تمام پاراگراف اعمال می‌شود، صرف‌نظر از قالب‌بندی بخش‌های منفرد.
+[ParagraphFormat::setAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setAlignment) یک تنظیم سطح پاراگراف است و بر کل پاراگراف اعمال می‌شود بدون در نظر گرفتن قالب‌بندی هر بخش جداگانه.
 
 برای تراز عمودی بخش‌های مختلف با اندازه‌های قلم متفاوت در هر خط، به [Align Fonts Within a Line](/slides/fa/php-java/text-formatting/#align-fonts-within-a-line) مراجعه کنید.
 
-**آیا می‌توانم زبان اثبات برای بخشی از پاراگراف تنظیم کنم؟**
+**آیا می‌توانم زبان تصحیح املایی را برای بخشی از یک پاراگراف تعیین کنم؟**
 
-بله. با تنظیم [BasePortionFormat::setLanguageId](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLanguageId) برای بخش‌های منفرد، می‌توانید در یک پاراگراف متن را به چندین زبان داشته باشید.
+بله. با تنظیم [BasePortionFormat::setLanguageId](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLanguageId) برای بخش‌های منفرد، می‌توانید یک پاراگراف را شامل متنی با چندین زبان کنید.

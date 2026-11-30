@@ -1,5 +1,5 @@
 ---
-title: PowerPoint szövegbekezdések kezelése Pythonon keresztül Java segítségével
+title: PowerPoint szöveg bekezdések kezelése Pythonon keresztül Java-val
 linktitle: Bekezdés kezelése
 type: docs
 weight: 40
@@ -12,16 +12,16 @@ keywords:
 - bekezdés hozzáadása
 - szöveg kezelése
 - bekezdés kezelése
-- felsorolás kezelése
-- bekezdés behúzása
+- listaelemek kezelése
+- bekezdés behúzás
 - függő behúzás
-- bekezdés felsorolás
+- bekezdés pont
 - számozott lista
-- felsorolásos lista
+- pontozott lista
 - bekezdés tulajdonságai
 - HTML importálása
-- szöveg HTML-be
-- bekezdés HTML-be
+- szöveg HTML-re
+- bekezdés HTML-re
 - bekezdés képre
 - szöveg képre
 - bekezdés exportálása
@@ -30,25 +30,25 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, szakaszokat, felsorolásokat, számozott listákat, behúzásokat, HTML tartalmakat és bekezdésképeket az Aspose.Slides for Python via Java segítségével."
+description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, részeket, pontokat, számozott listákat, behúzásokat, HTML‑tartalmat és bekezdés képeket az Aspose.Slides for Python via Java segítségével."
 ---
 ## **Áttekintés**
 
-Aspose.Slides for Python via Java a szöveget szövegkeretek, bekezdések és szakaszok hierarchiájában ábrázolja:
+Az Aspose.Slides for Python via Java a szöveget szövegdobozok, bekezdések és szövegrésszek hierarchiájában ábrázolja:
 
-* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) a szövegtároló egy alakzatban, és hozzáférést biztosít a bekezdésgyűjteményéhez.
-* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) egy bekezdést ábrázol egy szövegkeretben, és hozzáférést biztosít a szakaszaihoz és a bekezdés szintű formázáshoz.
-* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) egy szövegrészt jelöl egy bekezdésen belül. Minden szakasz saját szöveggel és karakter szintű formázással rendelkezhet.
+* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) a szövegkonténert egy alakzatban képviseli, és hozzáférést biztosít a bekezdésgyűjteményéhez.
+* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) egy bekezdést képvisel egy szövegdobozban, és hozzáférést biztosít a szövegrésszeihez és a bekezdés szintű formázáshoz.
+* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) egy szövegfutást ábrázol egy bekezdésen belül. Minden résznek lehet saját szövege és karakter szintű formázása.
 
-Ezáltal egy bekezdés több szakasz használatával különböző betűtípusú, színű, méretű és egyéb formázású szöveget tartalmazhat.
+Egy bekezdés tehát különböző betűtípusokkal, színekkel, méretekkel és egyéb formázással rendelkező szöveget tartalmazhat több szövegrésszel.
 
 ## **Bekezdések létrehozása és formázása**
 
-Hozzon létre bekezdéseket egy alakzat szövegkeretében, és használja a szakaszokat az egyedi szövegrészek formázásához. Ez a rész azt mutatja be, hogyan kombinálhat több szakaszt egy bekezdésen belül, és alkalmazhat különböző színeket, betűméreteket és stílusokat.
+Hozzon létre bekezdéseket egy alakzat szövegdobozában, és használjon szövegrésszeket az egyes szövegfuttatások formázásához. Ez a szakasz bemutatja, hogyan kombináljon több szövegrésszt minden bekezdésben, és hogyan alkalmazzon különböző színeket, betűméreteket és stílusokat.
 
-### **Bekezdések létrehozása több szakaszzal**
+### **Több szövegrészletű bekezdések létrehozása**
 
-Az alábbi Python‑példa három bekezdést hoz létre, mindegyik három szövegrészt tartalmaz a [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions) által visszaadott gyűjteményben. Az alapértelmezett bekezdést és annak üres szakaszát újra felhasználja, majd hozzáadja a maradék bekezdéseket és szakaszokat. A formázást a [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat) segítségével alkalmazza: az első szakasz minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik szakasz az alapértelmezett formázást megtartja:
+A következő Python‑példa három bekezdést hoz létre, mindegyik három szövegfuttatást tartalmazva a [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions) által visszaadott gyűjteményben. Újra használja az alapértelmezett bekezdést és annak üres részét, majd hozzáadja a maradék bekezdéseket és részeket. A formázást a [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat) segítségével alkalmazza: az első rész minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik rész az alapértelmezett formázást őrzi meg:
 
 ```python
 import jpype
@@ -107,15 +107,15 @@ finally:
     presentation.dispose()
 ```
 
-## **Felsorolás- és számozott listák létrehozása**
+## **Pontozott és számozott listák létrehozása**
 
-Szervezze a bekezdésszöveget listákká szimbólumok, számok vagy egyéni képek segítségével. Ebben a szakaszban a felsorolás formázását, a többszintű listákat és az egyéni kezdőszámokat mutatjuk be.
+Szervezze a bekezdés szövegét listákká szimbólumok, számok vagy egyedi képek segítségével. Ebben a szakaszban a pontozás, több szintű listák és az egyedi kezdőszámok beállítása szerepel.
 
-### **Felsorolás vagy számozott lista létrehozása**
+### **Pontozott vagy számozott lista létrehozása**
 
-A felsorolások és a számozás megkönnyíti a kapcsolódó elemek áttekintését. Az Aspose.Slides‑ben a lista beállításait a [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/) definiálja.
+A pontok és a számok segítik a kapcsolódó elemek gyors áttekintését. Az Aspose.Slides‑ben a lista beállításait a [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/) definiálja.
 
-Ez a Python‑példa egy szimbólum‑felsorolást és egy számozott elemet ad ugyanahhoz a szövegkerethez. A [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) választja ki a felsorolás típusát, a [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) adja meg a szimbólumot, a [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) választja ki a számozási stílust. Mindkét elem fekete felsorolásokat használ, magasságuk a 100 % és a bekezdés behúzása 25 pont:
+Ez a Python‑példa egy szimbólum pontot és egy számozott elemet ad ugyanahhoz a szövegdobozhoz. A [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) kiválasztja a pont típusát, a [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) adja meg a szimbólumot, a [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) a számozási stílust. Mindkét elem fekete pontot használ 100 % magassággal és 25 pont bekezdésbehúzással:
 
 ```python
 import jpype
@@ -162,11 +162,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Képes felsorolás használata**
+### **Képes pontok használata**
 
-A képes felsorolás lehetővé teszi, hogy egy egyéni képet használjon szimbólum vagy szám helyett.
+A képes pontokkal egy egyedi képet használhat szimbólum vagy szám helyett.
 
-Ez a Python‑példa egy képet ad a prezentáció képgyűjteményéhez [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) formájában, és bekezdésfelsorolásként használja. A [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) meghívásával képes felsorolást választ, és a képet a [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture) adja meg. A [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) 100 %-ra van állítva, hogy a felsorolás mérete a bekezdés szövegéhez viszonyítva legyen:
+Ez a Python‑példa egy képet ad a prezentáció képgyűjteményéhez [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/)‑ként, és bekezdés­pontként használja. A [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) segítségével képes pontot választ, majd a képet a [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture) adja át. A [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) 100 %-ra van állítva, hogy a pont a bekezdés szövegéhez viszonylag méreteződjön:
 
 ```python
 import jpype
@@ -206,9 +206,9 @@ finally:
 
 ### **Többszintű lista létrehozása**
 
-A [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) beállításával rendelhet bekezdéseket a lista különböző szintjeihez. A legfelső szint mélysége `0`.
+Állítsa be a [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) értékét, hogy a bekezdéseket a lista különböző szintjeire helyezze. A legfelső szint mélysége `0`.
 
-Ez a Python‑példa a [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) értékét 0‑tól 3‑ig állítja négy bekezdésnél, így egy hierarchiát hoz létre egy szövegkeretben. Minden bekezdés szimbólum‑felsorolást használ, a [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) váltogatva a kör alakú felsorolás és a kötőjel között a szintkülönbségek jelzésére:
+Ez a Python‑példa a [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) értékét 0‑tól 3‑ig állítja négy bekezdésre, így egy hierarchiát hoz létre egy szövegdobozban. Minden bekezdés szimbólum pontot használ, a [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) váltogatva kerek pont és egy kötőjel között a szomszédos szintek megkülönböztetésére:
 
 ```python
 import jpype
@@ -270,11 +270,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Számozott listaelemek indítása egyéni értékekkel**
+### **Számozott listaelemek egyedi kezdőértékkel**
 
-Használja a [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) metódust a számozott bekezdés kezdőszámának beállításához.
+Használja a [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) metódust a számozott bekezdés kezdeti számának beállításához.
 
-Ez a Python‑példa a [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) beállításával három bekezdéshez számozást ad, és a [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) értékét 2, 3 és 7‑re állítja. A kezdőérték minden bekezdésnél külön van konfigurálva, így a megjelenő számok átugorhatják az értékeket:
+Ez a Python‑példa a [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) értékét a számozásra állítja három bekezdésnél, majd a [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) értékeit 2, 3 és 7‑re. A kiinduló érték minden bekezdésnél külön van konfigurálva, így a megjelenített számok kihagyhatnak értékeket:
 
 ```python
 import jpype
@@ -317,17 +317,17 @@ finally:
     presentation.dispose()
 ```
 
-## **Bekezdés elrendezésének és végjellemzőinek vezérlése**
+## **Bekezdéselrendezés és befejezési tulajdonságok vezérlése**
 
-Állítsa be a bekezdés margóit és behúzásait a első sor és a sortörött sorok helyzetének szabályozásához. A bekezdés végjelét is formázhatja a látható szövegrészektől függetlenül.
+Állítson be bekezdésmargókat és behúzásokat az első sor és a sortörés pozíciójának szabályozásához. A bekezdés végét is formázhatja külön a látható szövegrésszektől.
 
 ### **Első sor behúzásának beállítása**
 
-Használja a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) metódust a bekezdés első sorának behúzásához. Ez a beállítás csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdés testhez igazodik.
+Használja a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) metódust az első sor behúzásának szabályozásához. Ez a beállítás csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolják az első sort, míg a többi sor a bekezdéstörzshez igazodik.
 
-Használja a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft)‑t, ha a teljes bekezdést kell elmozdítani. Használja a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent)‑t, ha csak az első sort kell áthelyezni.
+Használja a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft)‑t, ha a teljes bekezdést szeretné mozgatni. Használja a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent)‑t, ha csak az első sort kívánja eltolni.
 
-Az alábbi példa három bekezdést ugyanazzal a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) 20 pont értékkel és [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) 0, 20 és 40 pont értékekkel látnak el. Az első sorok fokozatosan nagyobb eltolással indulnak, míg a sortörött sorok megtartják ugyanazt a bal margót:
+Az alábbi példa három bekezdésnek ugyanazt a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) 20 pont értéket és a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) 0, 20 és 40 pont értékeket adja. Az első sorok fokozatosan nagyobb eltolással kezdődnek, míg a sortöréses sorok megtartják ugyanazt a bal margót:
 
 ```python
 import jpype
@@ -384,17 +384,17 @@ finally:
 
 Az eredmény:
 
-![Az első sor behúzása a bekezdéseknél](first_line_indent.png)
+![A bekezdések első sorának behúzása](first_line_indent.png)
 
 ### **Függő behúzás beállítása**
 
-A függő behúzás egy olyan bekezdéselrendezés, ahol az első sor a többi sor bal oldalán kezdődik. Az Aspose.Slides‑ben ezt a hatást a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) tulajdonságával hozhatja létre. Állítsa az **Indent**‑et negatív értékre, hogy az első sor balra mozduljon a bekezdés testhez képest.
+A függő behúzás olyan bekezdéselrendezés, amelyben az első sor a többi sor bal oldalán kezdődik. Az Aspose.Slides‑ben ezt a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) tulajdonsággal hozhatja létre. Állítsa az `Indent` értékét negatívra, hogy az első sor balra tolódjon a bekezdés testehez képest.
 
-A gyakorlatban a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) határozza meg a bekezdés test bal pozícióját, a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) pedig az első sor pozícióját ehhez a margóhoz képest. A függő behúzás létrehozásához állítsa a **MarginLeft**‑et pozitív értékre, az **Indent**‑et pedig negatív értékre.
+Gyakorlatban a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) határozza meg a bekezdés testének bal pozícióját, a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) pedig az első sor helyzetét ehhez a margóhoz képest. Függő behúzás létrehozásához állítson pozitív `MarginLeft` értéket és negatív `Indent` értéket.
 
-Ez a formázás hasznos bibliográfiákhoz, hivatkozásokhoz, szócikkekhez és más bekezdésekhez, ahol a sortörött soroknak a bekezdés test alá kell illeszkedniük, nem pedig az első sor első karaktere alá.
+Ez a formázás hasznos például bibliográfiák, hivatkozások, szószedet-bejegyzések és más olyan bekezdések esetén, ahol a sortöréses soroknak a bekezdés teste alatt kell igazodniuk, nem pedig az első sor első karaktere alatt.
 
-Az alábbi Python‑példa a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) 40  és 60 pont értékeket párosítja a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) –20  és –30 pont értékekkel. Minden bekezdésnél az első sor a sortörött sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzást kap:
+Az alábbi Python‑példa a [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) 40 és 60 pont értékeket párosítja a [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) ‑20 és ‑30 pont értékekkel. Minden bekezdésben az első sor a sortöréses sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzással rendelkezik:
 
 ```python
 import jpype
@@ -428,7 +428,7 @@ try:
 
     second_paragraph = Paragraph()
     second_paragraph.setText("This second example uses a deeper hanging indent so the difference between the first line and the wrapped lines is easier to compare.")
-    second_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     second_paragraph.getParagraphFormat().setMarginLeft(60.0)
     second_paragraph.getParagraphFormat().setIndent(-30.0)
@@ -445,9 +445,9 @@ Az eredmény:
 
 ![A bekezdések függő behúzása](hanging_indent.png)
 
-### **Bekezdés végjátékának tulajdonságainak beállítása**
+### **Befejező bekezdésfutás tulajdonságainak beállítása**
 
-A [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) metódus szabályozza a bekezdés végjelének formázását. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) objektumot hoz létre, amelyben a [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) 48 pontra, a [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) pedig Times New Romanra van állítva. Ezt a formátumot a második bekezdés végjelére alkalmazza, míg a látható szövegrészek változatlanok maradnak:
+A [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) metódus a bekezdés befejező jelének formázását vezérli. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) objektumot hoz létre, amelynek a [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) 48 pont, a [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) pedig Times New Roman értékre van állítva. Ezt a formátumot a második bekezdés befejező jelére rendeli, a látható szövegrésszeket változatlanul hagyva:
 
 ```python
 import jpype
@@ -490,13 +490,13 @@ finally:
 
 ## **Megjelenített sorok számlálása**
 
-A bekezdés‑szabályok, amelyek az automatikus sortörést és a sorvégeknél lévő írásjelek kezelését befolyásolják, megtalálhatók a [Control Line Breaking](/slides/hu/python-java/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/python-java/text-formatting/#control-hanging-punctuation) oldalon.
+A bekezdésre vonatkozó szabályok, amelyek az automatikus sortörést és a sortörésnél lévő írásjeleket érintik, lásd a [Control Line Breaking](/slides/hu/python-java/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/python-java/text-formatting/#control-hanging-punctuation) cikkeket.
 
-Használja a [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount)‑t a bekezdés által elfoglalt sorok számának meghatározásához a szöveg elrendezése után, beleértve az automatikus sortörést. Ez hasznos a szöveghossz és az elrendezés ellenőrzésénél prezentációs sablonok esetén.
+Használja a [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) metódust a bekezdés által elfoglalt sorok számának meghatározásához a szöveg elrendezése után, beleértve az automatikus sortörést. Ez hasznos a szöveg hossza és az elrendezés ellenőrzéséhez prezentációs sablonokban.
 
-Egy bekezdés a [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) egyik eleme, és több megjelenített sort is elfoglalhat. Egy explicit sortörés egy bekezdésen belül új sort kényszerít anélkül, hogy új bekezdést hozna létre. Az automatikus sortörés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicit sortöréseket illesztene a szövegbe. Ezért a bekezdések vagy sortörés‑karakterek számlálása nem adja meg a megjelenített sorok számát.
+Egy bekezdés egy elem a [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) gyűjteményben, és több megjelenített sorba is kerülhet. Egy explicit sortörés egy bekezdésen belül új sort hoz létre anélkül, hogy új bekezdést hozna létre. Az automatikus sortörés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicit sortörés karaktereket helyezne a szövegbe. Ezért a bekezdések vagy sortörés karakterek számlálása nem adja meg a megjelenített sorok számát.
 
-Az alábbi példa egy szöveges alakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd egy rövidebb karakterlánccal helyettesíti a szöveget. A példa a [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText)‑et használja a sortörés engedélyezéséhez, és a [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType)‑et a automatikus méretezés letiltásához, így az alakzat szélessége szabályozza a sortörést anélkül, hogy a szöveg vagy az alakzat automatikusan méreteződne. Minden mérés a [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount)‑t használja. Az alakzat méretei pontokban vannak. Végül a példa egy újabb bekezdést ad hozzá, és összeadja a sorok számát a teljes szövegkeretben.
+Az alábbi példa egy szövegalakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd egy rövidebb szöveggel helyettesíti azt. A példa engedélyezi a sortörést a [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) segítségével, és letiltja az automatikus illesztést a [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) segítségével, hogy a forma szélessége szabályozza a sortörést anélkül, hogy automatikusan zsugorítaná a szöveget vagy átméretezné az alakzatot. Minden mérés a [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) használatával történik. A forma méretei pontban vannak megadva. Végül a példa egy újabb bekezdést ad hozzá, és összeadja a sorok számát a szövegdobozban.
 
 ```python
 import jpype
@@ -540,19 +540,19 @@ finally:
     presentation.dispose()
 ```
 
-Ezzel a szöveggel és ezekkel a méretekkel a alakzat szűkítése növeli a sorok számát, míg a szöveg rövidebb változatra cserélése csökkenti azt. A pontos számok változhatnak a betűtípus‑elérhetőség, helyettesítés, betűméret, margók, behúzás, sortörés és autofit beállítások függvényében. Használja a célkörnyezethez tervezett betűtípusokat és elrendezési beállításokat a sablon ellenőrzésekor.
+Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a rövid szövegre cserélése csökkenti azt. A pontos számok betűkészlet elérhetőségtől, helyettesítéstől, betűmérettől, margóktól, behúzástól, sortöréstől és az automatikus illesztés beállításaitól függnek. Használja a célnak megfelelő betűkészleteket és elrendezési beállításokat a sablon ellenőrzésekor.
 
-A sorok száma önmagában nem határozza meg, hogy a szöveg kilóg-e a tárolóból. A rendelkezésre álló magasság, sormagasságok, bekezdés‑ és sorköz, valamint az autofit viselkedése is számít; még egyetlen sor is túllépheti a rendelkezésre álló szélességet, ha a sortörés le van tiltva.
+A sorok száma önmagában nem határozza meg, hogy a szöveg túllépi-e a konténerét. A rendelkezésre álló magasság, sormagasság, bekezdés‑ és sorköz, valamint az automatikus illesztés viselkedése is számít; még egyetlen sor is meghaladhatja a rendelkezésre álló szélességet, ha a sortörés le van tiltva.
 
 ## **Bekezdés tartalmának importálása és exportálása**
 
-Használja a HTML‑t a szöveg prezentációba történő beviteléhez vagy a meglévő bekezdések exportálásához külső felhasználásra. Ebben a részben bemutatjuk, hogyan renderelhet egyedi bekezdéseket képként, beleértve a táblázatcellákban lévő bekezdéseket is.
+Használjon HTML‑t a szöveg prezentációba hozásához vagy a meglévő bekezdések exportálásához külső felhasználásra. Ez a szakasz bemutatja, hogyan renderelhet egyedi bekezdéseket képeként, beleértve a táblázatcellák bekezdéseit is.
 
-### **HTML szöveg importálása bekezdésekbe**
+### **HTML‑szöveg importálása bekezdésekbe**
 
-Használja a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml)‑t HTML‑jelölés konvertálásához bekezdésekké és szakaszokká egy szövegkeretben.
+Használja a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) metódust a HTML‑jelölés bekezdésekké és szövegrésszekké konvertálásához egy szövegdobozban.
 
-Ez a Python‑példa HTML‑t olvas be egy fájlból, és átadja a jelölést a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml)‑nek. Törli a szövegkeret alapértelmezett bekezdését, hogy csak a importált tartalom maradjon a keretben. A téglalap alakzat minden diára 10 pont margót hagy:
+Ez a Python‑példa beolvassa a HTML‑t egy fájlból, és átadja a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml)‑nek. Törli a szövegdoboz alapértelmezett bekezdését, így a doboz csak a importált tartalmat tartalmazza. A téglalap alakzat minden dián 10 pont margót hagy mindkét oldalra:
 
 ```python
 import jpype
@@ -588,16 +588,16 @@ finally:
 
 ### **Bekezdés szövegének exportálása HTML‑be**
 
-Használja a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml)‑t a kiválasztott bekezdéssorozat HTML‑ként való exportálásához. Amikor egy prezentáció szövegét egy weboldalon kívánja újra felhasználni, szeretheti megőrizni a helyi hangsúlyt anélkül, hogy a prezentáció betűtípusa, mérete vagy szövegdoboz‑stílusa átkerülnének. A [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) segítségével szabályozhatja, hogy a exportáló meddig kövesse a formázási öröklődést.
+Használja a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) metódust a kiválasztott bekezdéstartomány HTML‑ként történő exportálásához. Amikor egy prezentáció szövegét egy weboldalon kívánja újra felhasználni, előfordulhat, hogy meg akarja őrizni a helyi kiemeléseket anélkül, hogy a prezentáció betűtípusát, méretét vagy szövegdoboz-stílusait átviné. Állítsa a [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) értékét, hogy szabályozza, mennyire követi a exportáló a formázási öröklődést.
 
-Töltse le a [példaprezentációt](text-inheritance.pptx), és helyezze az alkalmazás munkakönyvtárába. Az első dián egy szövegdoboz tartalmazza a „Inherited text; explicit red 18pt” szöveget. A bemenet szándékosan több formázási szintet használ:
+Töltse le a [mintaprezentációt](text-inheritance.pptx), és helyezze el az alkalmazás munkakönyvtárában. Az első dián egy szövegalakzat található a “Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet használ:
 
 - A prezentáció alapértelmezett szövegstílusa Calibri‑t és 28 pt méretet ad.
-- A szövegkeret első‑szintű stílusa kék szöveget és dőlt betűt biztosít.
+- A szövegdoboz első‑szintű stílusa kék szöveget és dőlt betűt ad.
 - A bekezdés félkövér szöveget állít be kifejezetten.
-- A második szakasz, „explicit red 18pt”, kifejezetten piros szöveget és 18 pt méretet állít be.
+- A második rész, “explicit red 18pt”, piros szöveget és 18 pt méretet állít be kifejezetten.
 
-Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/)‑t átadja az exportálási metódusnak, és minden eredményt külön UTF‑8 HTML‑fájlba ír:
+Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) objektumot adja át az exportálási metódusnak, és minden eredményt külön UTF‑8 HTML‑fájlként ír ki:
 
 ```python
 import jpype
@@ -638,23 +638,60 @@ finally:
     presentation.dispose()
 ```
 
-A generált HTML a következő CSS‑t tartalmazza az első szakaszhoz, „Inherited text; “. A táblázat a releváns deklarációkat sorolja; a többi generált tulajdonságot a tisztaság kedvéért elhagyjuk.
+A generált HTML a következő CSS‑t tartalmazza az első részhez, “Inherited text; ”. A táblázat a releváns deklarációkat mutatja; a többi generált tulajdonság a tisztaság kedvéért ki van hagyva.
 
-| Kimenet | Az első szakaszhoz releváns CSS | Megjelenés |
+| Kimenet | Az első részhez tartozó releváns CSS | Megjelenés |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt Calibri‑ban, ha az a betűtípus elérhető. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző adja a betűtípust és méretet. |
-| `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző adja a betűtípust, méretet, színt és dőlt stílust. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt Calibri‑ban, ha a betűkészlet elérhető. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot és a méretet. |
+| `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot, méretet, színt és dőlt stílust. |
 
-A második szakasz minden három kimenetben megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` beállításokat. Az `All` és `TextBox` esetén dőlt is marad, a `ParagraphOnly`‑nál nem. Az öröklődés korlátozása ezért nem távolítja el a bekezdéshez vagy szakaszhoz kifejezetten hozzárendelt formázást.
+A második rész megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` értékeket mindhárom kimenetben. Az `All` és a `TextBox` esetén megmarad a dőlt formázás, a `ParagraphOnly` esetén nem. Az öröklődés korlátozása ezért nem távolítja el a bekezdéshez vagy részhez kifejezetten hozzárendelt formázást.
 
-Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban az elhagyott CSS‑tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései oldják meg, így a végeredmény megjelenése attól függ, ahol a HTML‑t használja.
+Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban a kihagyott CSS‑tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései oldják fel, ezért a végeredmény megjelenése attól függ, hol használják a HTML‑t.
 
-### **HTML vágólap‑fragment generálása**
+### **Exportált bekezdések mentése UTF‑8 HTML‑ként**
 
-Használja a [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader)‑t, hogy megválassza a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) kimeneti formátumát. **False** esetén a metódus hagyományos HTML‑t ad vissza. **True** esetén Windows‑vágólap‑fejlécet fűz hozzá. A `StartHTML` és `EndHTML` mezők az HTML UTF‑8 bájtpozícióit tartalmazzák. A `StartFragment` és `EndFragment` mezők határolják a beillesztendő tartalmat.
+A [TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) beállítja a HTML‑sztringben deklarált karakterkódolást, amelyet a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) ad vissza. Használja ugyanazt a kódolást a sztring fájlba írásakor, hogy a böngésző helyesen tudja dekódolni a többnyelvű szöveget.
 
-Ez a példa két formázott bekezdést exportál egyszerű HTML‑ként (`html`) és HTML‑vágólap‑fragmentként (`clipboard_html`). Egy alkalmazás ezután a fragmentet a rendszer vágólapjára írhatja. Ha a vágólap‑API nyers bájtokat vár, használja a `clipboard_html.encode("utf-8")`‑t a fragment kódolásához BOM nélkül.
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+A mentett fájl UTF‑8‑at deklarál és UTF‑8 bájtokat tartalmaz. A `paragraphs.html` böngészőben megnyitva a “Café | Ωω | 日本語 | 😀” szöveget jeleníti meg.
+
+### **HTML‑vágólap fragmentum generálása**
+
+Használja a [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) metódust a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) kimeneti formátumának kiválasztásához. `False` esetén a metódus egyszerű HTML‑t ad vissza. `True` esetén egy Windows vágólap‑fejlécet fűz hozzá. A `StartHTML` és `EndHTML` mezők a HTML UTF‑8 bájteltolásait adják, a `StartFragment` és `EndFragment` a beillesztendő tartalmat jelölik.
+
+Ez a példa két formázott bekezdést exportál egyszerű HTML‑ként (`html`) és HTML‑vágólap‑fragmentumként (`clipboard_html`). Egy alkalmazás ezután a fragmentumot a rendszer‑vágólapra írhatja. Ha a vágólap‑API nyers bájtokat vár, használja a `clipboard_html.encode("utf-8")`‑t a fragmentum BOM‑ nélküli kódolásához.
 
 ```python
 import jpype
@@ -686,17 +723,17 @@ finally:
 
 ### **Bekezdés renderelése képként**
 
-A [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) közvetlenül egyedi bekezdést renderel és képtárgyat ad vissza. A `save` metódussal mentse fájlba vagy folyamatszabványba. Nem szükséges a tartalmazó alakzatot renderelni vagy bitmapet manuálisan vágni.
+A [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) közvetlenül renderel egy egyedi bekezdést, és képtárgyat ad vissza. Az eredményt a `save` metódussal mentheti fájlba vagy streambe. Nem szükséges a környező alakzatot renderelni vagy bitmapet manuálisan kivágni.
 
-A [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) `None`‑t adhat vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Ellenőrizze az eredményt a mentés előtt, és használat után szabadítsa fel a visszakapott képet.
+A [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) `None`‑t adhat vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Ellenőrizze az eredményt mentés előtt, és használat után szabadítsa fel a visszakapott képet.
 
-#### **Bekezdés renderelése alapértelmezett méretezésben**
+#### **Bekezdés renderelése alapértelmezett mérettel**
 
-A példa egy egyetlen diát tartalmazó prezentációt használ, melynek első alakzata egy három bekezdést tartalmazó szövegdoboz.
+A példa egy olyan prezentációt használ, amelynek egy diája van, és az első alakzata egy három bekezdést tartalmazó szövegdoboz.
 
 ![A három bekezdést tartalmazó szövegdoboz](paragraph_to_image_input.png)
 
-Az alábbi példa a második bekezdést (index 1) választja ki, és a [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/)‑t skálaparaméterek nélkül hívja meg. Ellenőrzi, hogy az alakzat tartalmazza‑e a szükséges bekezdést, és a renderelés képet ad‑e vissza, mielőtt a `save`‑et PNG formátumban meghívná. A `finally` blokk a használat után felszabadítja a képet.
+Az alábbi példa a második bekezdést (index 1) választja ki, és a [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/)‑et paraméterek nélkül hívja. Ellenőrzi, hogy az alakzat tartalmazza-e a kívánt bekezdést, és hogy a renderelés képet ad-e vissza, mielőtt a `save` metódussal PNG‑ként mentené. A `finally` blokk a kép felhasználás után felszabadítja azt.
 
 ```python
 import jpype
@@ -737,9 +774,9 @@ Az eredmény:
 
 ![A bekezdés képe](paragraph_to_image_output.png)
 
-#### **Bekezdés renderelése táblázatcellában skálázással**
+#### **Bekezdés renderelése táblázatcellában méretezéssel**
 
-Használja a [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) olyan túlterhelését, amely `scale_x` és `scale_y` paramétereket fogad a vízszintes és függőleges méretezési tényezők beállításához. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában a standard szélesség és magasság kétszeresére rendereli, majd PNG képként menti az eredményt.
+Használja a [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) olyan túlterhelését, amely `scale_x` és `scale_y` paramétereket fogad, a vízszintes és függőleges méretezési tényezők beállításához. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában kétszeres alap szélességgel és magassággal rendereli, és PNG‑képként menti az eredményt.
 
 ```python
 import jpype
@@ -774,26 +811,26 @@ finally:
     presentation.dispose()
 ```
 
-Az `1` érték megtartja az adott tengelyt az alapértelmezett pixelméretben. Például a `2` mindkét tényezőnél képet eredményez, amelynek szélessége és magassága körülbelül kétszerese az alapértelmezett méreteknek, így a pixelek száma négyszeresre nő. A nagyobb tényezők általában élesebb szöveget eredményeznek nagyítás vagy nagy felbontású kimenet esetén, de növelik a memória‑ és fájlméretet is. Az `1`‑nél kisebb tényezők kisebb, kevésbé részletes képeket adnak. Használjon egyenlő tényezőket a bekezdés képarányának megtartásához; a különböző vízszintes és függőleges tényezők függetlenül nyújtják a kimenetet.
+Az `1` méretarány az adott tengelyt az alap pixelméretén tartja. Például a `2` mindkét tényező esetén olyan képet eredményez, amelynek szélessége és magassága körülbelül kétszerese az alapméreteknek, így a pixel szám négyszeres lesz. Nagyobb tényezők általában élesebb szöveget eredményeznek nagyítás vagy nagy felbontású kimenet esetén, de több memóriát és nagyobb fájlméretet is igényelnek. Az `1`‑nél kisebb tényezők kisebb, kevésbé részletgazdag képeket adnak. Azonos tényezők használata megőrzi a bekezdés képarányát; eltérő vízszintes és függőleges tényezők függetlenül nyújtják a kimenetet.
 
-Egy teljes alakzat renderelése a [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage)‑val még mindig hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy egyéb vizuális kontextusát. Egy kizárólag bekezdés‑képnél használja a [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/)‑t.
+Egy teljes alakzat renderelése a [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) segítségével akkor hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy egyéb vizuális kontextusát. Egy csak bekezdést tartalmazó képhez használja a [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/)‑t.
 
 ## **GYIK**
 
-**Teljesen letilthatom a sortörést egy szövegkereten belül?**
+**Teljesen le lehet tiltani a sortörést egy szövegdobozon belül?**
 
-Igen. Állítsa a [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) értékét a sortörés letiltásához, így a sorok nem törnek a szövegkeret szélén.
+Igen. Állítsa a [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText)‑t a sortörés letiltásához, így a sorok nem törnek a szövegdoboz szélén.
 
-**Hogyan kapom meg egy adott bekezdés pontos dián belüli határait?**
+**Hogyan kaphatom meg egy adott bekezdés pontos dián belüli határait?**
 
-Használja a [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect)‑t a bekezdés határoló téglalapjának lekéréséhez. A [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) egy adott szakasz határait adja.
+Használja a [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect)‑et a bekezdés körülhatároló téglalap lekéréséhez. A [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) egy egyedi rész határait adja vissza.
 
-**Hol van szabályozva a bekezdés igazítása (balra, jobbra, középre vagy sorkizárásra)?**
+**Hol szabályozható a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt)?**
 
-A [ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) bekezdés‑szintű beállítás, amely a teljes bekezdésre vonatkozik, függetlenül az egyes szakaszok formázásától.
+A [ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) bekezdés‑szintű beállítás, amely a teljes bekezdésre vonatkozik, függetlenül az egyes részek formázásától.
 
-A soron belül különböző betűméretű szakaszok függőleges igazításához lásd a [Align Fonts Within a Line](/slides/hu/python-java/text-formatting/#align-fonts-within-a-line) oldalt.
+A különböző betűméretű részek függőleges igazításához egy soron belül lásd a [Align Fonts Within a Line](/slides/hu/python-java/text-formatting/#align-fonts-within-a-line) cikket.
 
-**Beállíthatok helyesírási nyelvet a bekezdés egy részére?**
+**Beállítható-e a helyesírási nyelv egy bekezdés egy részére?**
 
-Igen. Állítsa a [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId)‑t egyes szakaszoknál, így egy bekezdés több nyelven is tartalmazhat szöveget.
+Igen. Állítsa a [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId)‑t egyedi részekhez, így egy bekezdés több nyelven is tartalmazhat szöveget.

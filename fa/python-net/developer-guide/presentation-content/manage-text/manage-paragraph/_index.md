@@ -1,5 +1,5 @@
 ---
-title: مدیریت پاراگراف‌های متنی پاورپوینت در پایتون
+title: مدیریت پاراگراف‌های متن PowerPoint در پایتون
 linktitle: مدیریت پاراگراف
 type: docs
 weight: 40
@@ -12,12 +12,12 @@ keywords:
 - افزودن پاراگراف
 - مدیریت متن
 - مدیریت پاراگراف
-- مدیریت بولت
+- مدیریت نقطه‌چین
 - تورفتگی پاراگراف
 - تورفتگی معلق
-- بولت پاراگراف
+- نقطه‌چین پاراگراف
 - فهرست شماره‌دار
-- فهرست نقطه‌دار
+- فهرست نقطه‌چین
 - ویژگی‌های پاراگراف
 - واردات HTML
 - متن به HTML
@@ -25,29 +25,29 @@ keywords:
 - پاراگراف به تصویر
 - متن به تصویر
 - صادرات پاراگراف
-- پاورپوینت
+- PowerPoint
 - ارائه
-- پایتون
+- Python
 - Aspose.Slides
-description: "یاد بگیرید چگونه پاراگراف‌ها، بخش‌ها، بولت‌ها، فهرست‌های شماره‌دار، تورفتگی‌ها، محتوای HTML و تصاویر پاراگراف را با Aspose.Slides برای پایتون از طریق .NET ایجاد و قالب‌بندی کنید."
+description: "یاد بگیرید چگونه پاراگراف‌ها، بخش‌ها، نقطه‌چین‌ها، فهرست‌های شماره‌دار، تورفتگی‌ها، محتوای HTML و تصاویر پاراگراف را با Aspose.Slides برای پایتون از طریق .NET ایجاد و قالب‌بندی کنید."
 ---
-## **نگاه کلی**
+## **مرور کلی**
 
-Aspose.Slides برای Python از طریق .NET متن را به صورت سلسله‌مراتبی از فریم‌های متنی، پاراگراف‌ها و بخش‌ها نشان می‌دهد:
+Aspose.Slides for Python via .NET متن را به‌صورت سلسله‌مراتبی از فریم‌های متن، پاراگراف‌ها و Portionها نمایش می‌دهد:
 
-* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) فریم متنی در یک شکل را نشان می‌دهد و دسترسی به مجموعه پاراگراف‌های آن را فراهم می‌کند.
-* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) یک پاراگراف در فریم متنی را نمایش می‌دهد و دسترسی به بخش‌ها و قالب‌بندی سطح پاراگراف را فراهم می‌کند.
-* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) یک بخش متن درون پاراگراف را نشان می‌دهد. هر بخش می‌تواند متن و قالب‌بندی سطح کاراکتر خود را داشته باشد.
+* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) نمایانگر محفظه متن در یک شکل است و دسترسی به مجموعه پاراگراف‌های آن را فراهم می‌کند.
+* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) نمایانگر یک پاراگراف در یک فریم متن است و دسترسی به Portionها و قالب‌بندی سطح پاراگراف را فراهم می‌کند.
+* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) نمایانگر یک بخش متن در داخل یک پاراگراف است. هر Portion می‌تواند متن و قالب‌بندی سطح کاراکتر خود را داشته باشد.
 
-بنابراین یک پاراگراف می‌تواند متن با فونت‌ها، رنگ‌ها، اندازه‌ها و قالب‌بندی‌های متفاوت را با استفاده از چندین بخش در خود داشته باشد.
+بنابراین یک پاراگراف می‌تواند متن با قلم‌های مختلف، رنگ‌ها، اندازه‌ها و سایر قالب‌بندی‌ها را با استفاده از چندین Portion شامل شود.
 
 ## **ایجاد و قالب‌بندی پاراگراف‌ها**
 
-پاراگراف‌ها را در فریم متنی یک شکل ایجاد کنید و از بخش‌ها برای قالب‌بندی اجرای‌های متن استفاده کنید. این بخش نشان می‌دهد چگونه چندین بخش را در هر پاراگراف ترکیب کنید و رنگ‌ها، اندازه‌های قلم و سبک‌های متفاوت را اعمال کنید.
+پاراگراف‌ها را در فریم متن یک شکل ایجاد کنید و از Portionها برای قالب‌بندی اجرای‌های متن جداگانه استفاده کنید. این بخش نشان می‌دهد چگونه چندین Portion را در هر پاراگراف ترکیب کنید و رنگ‌ها، اندازه‌های قلم و سبک‌های مختلف را اعمال کنید.
 
-### **ایجاد پاراگراف‌ها با چندین بخش**
+### **ایجاد پاراگراف‌ها با چندین Portion**
 
-مثال زیر در پایتون سه پاراگراف ایجاد می‌کند که هر یک شامل سه اجرای متن در مجموعه [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/) خود هستند. این مثال پاراگراف پیش‌فرض و بخش خالی آن را دوباره استفاده می‌کند، سپس پاراگراف‌ها و بخش‌های باقی‌مانده را اضافه می‌کند. قالب‌بندی از طریق [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/) اعمال می‌شود: اولین بخش در هر پاراگراف قرمز، پررنگ و 15 پوینت است؛ دومین بخش آبی، کج و 18 پوینت؛ بخش سوم قالب‌بندی پیش‌فرض خود را حفظ می‌کند:
+مثال زیر در پایتون سه پاراگراف ایجاد می‌کند که هر کدام شامل سه Portion متن در مجموعه [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/) خود هستند. این مثال پاراگراف پیش‌فرض و Portion خالی آن را مجدداً استفاده می‌کند، سپس پاراگراف‌ها و Portionهای باقی‌مانده را اضافه می‌کند. قالب‌بندی از طریق [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/) اعمال می‌شود: اولین Portion در هر پاراگراف قرمز، توپر و 15 نقطه است؛ دومین Portion آبی، کج و 18 نقطه؛ سومین Portion قالب‌بندی پیش‌فرض خود را حفظ می‌کند:
 
 ```python
 import aspose.pydrawing as draw
@@ -95,15 +95,15 @@ with slides.Presentation() as presentation:
     presentation.save("paragraphs_with_portions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **ایجاد فهرست‌های نقطه‌دار و شماره‌دار**
+## **ایجاد فهرست‌های نقطه‌چین و شماره‌دار**
 
-متن پاراگراف‌ها را به فهرست‌های دارای نماد، عدد یا تصویر سفارشی سازماندهی کنید. مثال‌های این بخش شامل قالب‌بندی نشانه‌گذاری، فهرست‌های چندسطحی و اعداد شروع سفارشی می‌باشند.
+متن پاراگراف‌ها را به فهرست‌هایی با نمادها، اعداد یا تصاویر سفارشی سازماندهی کنید. مثال‌های این بخش شامل قالب‌بندی نقطه‌چین، فهرست‌های چندسطحی و عددهای شروع سفارشی هستند.
 
-### **ایجاد فهرست نقطه‌دار یا شماره‌دار**
+### **ایجاد فهرست نقطه‌چین یا شماره‌دار**
 
-نشانه‌های نقطه‌ای و شماره‌گذاری موارد مرتبط را برای اسکن راحت‌تر می‌سازند. در Aspose.Slides تنظیمات فهرست از طریق [BulletFormat](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/) تعریف می‌شود.
+نقطه‌چین‌ها و شماره‌گذاری موارد مرتبط را برای اسکن سریع‌تر می‌کند. در Aspose.Slides، تنظیمات فهرست از طریق [BulletFormat](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/) تعریف می‌شوند.
 
-این مثال پایتون یک نشانه نمادین و یک آیتم شماره‌دار را به همان فریم متنی اضافه می‌کند. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) نوع نشانه را انتخاب می‌کند، در حالی که [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) نماد را فراهم می‌کند و [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) سبک شماره‌گذاری را انتخاب می‌کند. هر دو آیتم از نشانه‌های مشکی با ارتفاع 100 درصد و تورفتگی پاراگراف 25 پوینت استفاده می‌کنند:
+این مثال پایتون یک نقطه‌چین نمادین و یک مورد شماره‌دار را به همان فریم متن اضافه می‌کند. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) نوع نقطه‌چین را انتخاب می‌کند، در حالی که [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) نماد را فراهم می‌کند و [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) سبک شماره‌گذاری را انتخاب می‌کند. هر دو مورد از نقطه‌چین‌های سیاه با ارتفاع 100 درصد و تورفتگی پاراگراف 25 نقطه استفاده می‌کنند:
 
 ```python
 import aspose.pydrawing as draw
@@ -141,11 +141,11 @@ with slides.Presentation() as presentation:
     presentation.save("bulleted_and_numbered_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **استفاده از نشانه‌های تصویری**
+### **استفاده از نقطه‌چین تصویری**
 
-نشانه‌های تصویری به شما اجازه می‌دهند به جای نماد یا عدد از یک تصویر سفارشی استفاده کنید.
+نقطه‌چین‌های تصویری به شما اجازه می‌دهند به‌جای نماد یا عدد از یک تصویر سفارشی استفاده کنید.
 
-این مثال نیاز به `bullets.png` در پوشه کاری دارد. این مثال پایتون تصویری را به مجموعه تصاویر ارائه اضافه می‌کند به عنوان یک [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/) و آن را به عنوان نشانه پاراگراف استفاده می‌کند. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) به استفاده از نشانه تصویری تنظیم می‌شود و تصویر از طریق [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/) اختصاص داده می‌شود. [BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) بر روی 100 درصد تنظیم شده تا اندازه نشانه نسبت به متن پاراگراف باشد:
+این مثال نیاز به `bullets.png` در پوشه کاری دارد. این مثال پایتون یک تصویر را به مجموعه تصاویر ارائه به عنوان یک [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/) اضافه می‌کند و از آن به‌عنوان نقطه‌چین پاراگراف استفاده می‌کند. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) برای استفاده از نقطه‌چین تصویری تنظیم می‌شود و تصویر از طریق [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/) اختصاص داده می‌شود. [BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) روی 100 درصد تنظیم می‌شود تا اندازه نقطه‌چین نسبت به متن پاراگراف تنظیم شود:
 
 ```python
 import aspose.slides as slides
@@ -173,9 +173,9 @@ with slides.Presentation() as presentation:
 
 ### **ایجاد فهرست چندسطحی**
 
-[ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) را تنظیم کنید تا پاراگراف‌ها در سطوح مختلف فهرست قرار گیرند. سطح بالایی عمق `0` دارد.
+[ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) را تنظیم کنید تا پاراگراف‌ها را در سطوح مختلف یک فهرست قرار دهید. سطح بالایی عمق `0` دارد.
 
-این مثال پایتون مقادیر [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) را از 0 تا 3 به چهار پاراگراف اختصاص می‌دهد و یک سلسله‌مراتب در یک فریم متنی ایجاد می‌کند. هر پاراگراف از نشانه نمادین استفاده می‌کند، به‌طوری که [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) بین یک نشانه دایره‌ای و یک خط تیره برای تمایز سطوح مجاور چرخش می‌کند:
+این مثال پایتون مقادیر [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) را از 0 تا 3 به چهار پاراگراف اختصاص می‌دهد و یک سلسله‌مراتب در یک فریم متن ایجاد می‌کند. هر پاراگراف از نقطه‌چین نمادین استفاده می‌کند، به‌طوری که [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) بین یک نقطه‌چین گرد و یک خط تیره برای تمایز سطوح مجاور تغییر می‌کند:
 
 ```python
 import aspose.pydrawing as draw
@@ -228,11 +228,11 @@ with slides.Presentation() as presentation:
     presentation.save("multilevel_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **شروع آیتم‌های فهرست شماره‌دار با مقادیر سفارشی**
+### **شروع گزینه‌های فهرست شماره‌دار با مقادیر سفارشی**
 
-از [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) برای تنظیم عدد اولیه نمایش داده شده برای پاراگراف شماره‌دار استفاده کنید.
+از [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) برای تعیین عدد اولیه نمایش داده شده برای یک پاراگراف شماره‌دار استفاده کنید.
 
-این مثال پایتون [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) را برای استفاده از شماره‌گذاری برای سه پاراگراف تنظیم می‌کند و مقادیر [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) را به ترتیب 2، 3 و 7 اختصاص می‌دهد. مقدار شروع به‌صورت جداگانه برای هر پاراگراف پیکربندی می‌شود تا اعداد نمایش داده شده مقادیر را رد کنند:
+این مثال پایتون [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) را برای استفاده از شماره‌گذاری برای سه پاراگراف تنظیم می‌کند و مقادیر [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) برابر 2، 3 و 7 اختصاص می‌دهد. مقدار شروع به‌صورت جداگانه برای هر پاراگراف پیکربندی می‌شود تا اعداد نمایش داده شده مقادیر را رد کنند:
 
 ```python
 import aspose.slides as slides
@@ -265,17 +265,17 @@ with slides.Presentation() as presentation:
     presentation.save("custom_numbered_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **کنترل چیدمان پاراگراف و ویژگی‌های انتهایی**
+## **کنترل طرح‌بندی پاراگراف و ویژگی‌های انتها**
 
-حاشیه‌ها و تورفتگی‌های پاراگراف را تنظیم کنید تا موقعیت خط اول و خطوط پیچیده را کنترل کنید. همچنین می‌توانید علامت پایان پاراگراف را به‌صورت جداگانه از بخش‌های متنی قابل مشاهده قالب‌بندی کنید.
+حاشیه‌ها و تورفتگی‌های پاراگراف را تنظیم کنید تا موقعیت خط اول و خطوط بسته‌شده را کنترل کنید. همچنین می‌توانید علامت پایان پاراگراف را جدا از Portionهای متن دیده‌شده قالب‌بندی کنید.
 
 ### **تنظیم تورفتگی خط اول**
 
-از ویژگی [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) برای کنترل تورفتگی خط اول یک پاراگراف استفاده کنید. این ویژگی تنها خط اول را نسبت به حاشیه چپ پاراگراف جابه‌جا می‌کند. مقدار مثبت خط اول را به سمت راست حرکت می‌دهد، در حالی که خطوط باقی‌مانده به بدنه پاراگراف تراز می‌شوند.
+از خاصیت [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) برای کنترل تورفتگی خط اول یک پاراگراف استفاده کنید. این خاصیت تنها خط اول را نسبت به حاشیه چپ پاراگراف جابه‌جا می‌کند. مقدار مثبت خط اول را به راست می‌برد، در حالی که خطوط باقی‌مانده به بدنه پاراگراف هم‌راستا می‌مانند.
 
-از [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) زمانی استفاده کنید که نیاز به جابه‌جایی کل پاراگراف دارید. از [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) زمانی استفاده کنید که فقط خط اول را می‌خواهید جابه‌جا کنید.
+از [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) زمانی که نیاز به جابه‌جایی تمام پاراگراف دارید، استفاده کنید. از [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) زمانی که فقط نیاز به جابه‌جایی خط اول دارید، استفاده کنید.
 
-مثال زیر سه پاراگراف را با همان [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) برابر 20 پوینت و مقادیر [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) برابر 0، 20 و 40 پوینت تنظیم می‌کند. خطوط اول به‌تدریج با افست‌های بزرگتر شروع می‌شوند، در حالی که خطوط پیچیده همان حاشیه چپ را حفظ می‌کنند:
+مثال زیر سه پاراگراف را دارای همان [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) برابر 20 نقطه و مقادیر [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) برابر 0، 20 و 40 نقطه می‌دهد. خطوط اول به‌صورت تدریجی در افست‌های بزرگ‌تری شروع می‌شوند، در حالی که خطوط بسته‌شده همان حاشیه چپ را حفظ می‌کنند:
 
 ```python
 import aspose.pydrawing as draw
@@ -323,17 +323,17 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The first-line indent of the paragraphs](first_line_indent.png)
+![تورفتگی خط اول پاراگراف‌ها](first_line_indent.png)
 
 ### **تنظیم تورفتگی معلق**
 
-تورفتگی معلق چیدمان پاراگرافی است که در آن خط اول نسبت به خطوط باقی‌مانده به سمت چپ شروع می‌شود. در Aspose.Slides، این اثر را با ویژگی [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) ایجاد می‌کنید. مقدار `indent` را منفی کنید تا خط اول نسبت به بدنه پاراگراف به سمت چپ جابه‌جا شود.
+تورفتگی معلق یک طرح‌بندی پاراگراف است که در آن خط اول به سمت چپ خطوط باقی‌مانده شروع می‌شود. در Aspose.Slides این اثر را با خاصیت [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) ایجاد می‌کنید. `indent` را به مقدار منفی تنظیم کنید تا خط اول نسبت به بدنه پاراگراف به سمت چپ جابه‌جا شود.
 
-در عمل، [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) موقعیت چپ بدنه پاراگراف را تعیین می‌کند و [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) موقعیت خط اول را نسبت به آن حاشیه تعریف می‌کند. برای ایجاد تورفتگی معلق، مقدار مثبت `margin_left` و مقدار منفی `indent` تنظیم کنید.
+در عمل، [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) موقعیت چپ بدنه پاراگراف را تعریف می‌کند و [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) موقعیت خط اول نسبت به آن حاشیه را تعیین می‌کند. برای ایجاد تورفتگی معلق، مقدار `margin_left` را مثبت و مقدار `indent` را منفی تنظیم کنید.
 
-این قالب‌بندی برای کتاب‌شناسی‌ها، مراجع، ورودی‌های واژه‌نامه و سایر پاراگراف‌هایی که خطوط پیچیده باید زیر بدنه پاراگراف تراز شوند مفید است.
+این قالب‌بندی برای کتاب‌شناسی‌ها، مراجع، ورودی‌های واژگان و سایر پاراگراف‌هایی که خطوط بسته‌شده باید زیر بدنه پاراگراف نه زیر اولین کاراکتر خط اول هم‌راستا شوند، مفید است.
 
-مثال پایتون زیر مقادیر [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) برابر 40 و 60 پوینت را با مقادیر [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) برابر -20 و -30 پوینت ترکیب می‌کند. در هر پاراگراف، خط اول نسبت به خطوط پیچیده به سمت چپ شروع می‌شود؛ پاراگراف دوم تورفتگی معلق عمیق‌تری دارد:
+مثال پایتون زیر مقادیر [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) برابر 40 و 60 نقطه را با مقادیر [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) برابر -20 و -30 نقطه جفت می‌کند. در هر پاراگراف، خط اول به سمت چپ خطوط بسته‌شده شروع می‌شود؛ پاراگراف دوم تورفتگی معلق عمیق‌تری دارد:
 
 ```python
 import aspose.pydrawing as draw
@@ -373,11 +373,11 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The hanging indent of the paragraphs](hanging_indent.png)
+![تورفتگی معلق پاراگراف‌ها](hanging_indent.png)
 
-### **تنظیم ویژگی‌های انتهای پاراگراف**
+### **تنظیم ویژگی‌های پایان اجرای پاراگراف**
 
-ویژگی [Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) قالب‌بندی علامت پایان پاراگراف را کنترل می‌کند. مثال `Test.pptx` را بارگذاری می‌کند که باید حداقل یک اسلاید داشته باشد و یک [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) با [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) برابر 48 پوینت و [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) برابر Times New Roman ایجاد می‌کند. این قالب به علامت پایان پاراگرف دوم اختصاص می‌یابد، در حالی که بخش‌های متنی قابل مشاهده بدون تغییر می‌مانند:
+خاصیت [Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) قالب‌بندی علامت پایان پاراگراف را کنترل می‌کند. مثال `Test.pptx` را بارگذاری می‌کند که باید حداقل یک اسلاید داشته باشد و یک [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) با [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) برابر 48 نقطه و [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) برابر Times New Roman ایجاد می‌کند. این قالب به علامت پایان پاراگراف دوم اختصاص داده می‌شود، در حالی که Portionهای متن قابل مشاهده بدون تغییر می‌مانند:
 
 ```python
 import aspose.slides as slides
@@ -406,15 +406,15 @@ with slides.Presentation("Test.pptx") as presentation:
     presentation.save("end_paragraph_format.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **شمارش خطوط رندرسازی شده**
+## **شمارش خطوط رندر شده**
 
-برای قواعد پاراگراف که بر شکست خودکار خطوط و علامت‌های نگارشی در انتهای خطوط تأثیر می‌گذارند، به [Control Line Breaking](/slides/fa/python-net/text-formatting/#control-line-breaking) و [Control Hanging Punctuation](/slides/fa/python-net/text-formatting/#control-hanging-punctuation) مراجعه کنید.
+برای قواعد پاراگراف که بسته‌بندی خودکار و نقطه‌گذاری در پایان خطوط را تحت تأثیر قرار می‌دهند، به [کنترل شکست خط](/slides/fa/python-net/text-formatting/#control-line-breaking) و [کنترل نقطه‌گذاری معلق](/slides/fa/python-net/text-formatting/#control-hanging-punctuation) مراجعه کنید.
 
-از [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) برای شمارش خطوطی که یک پاراگراف پس از چیدمان متن اشغال می‌کند، شامل شکست خودکار، استفاده کنید. این برای بررسی طول متن و چیدمان در قالب‌های ارائه مفید است.
+از [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) برای شمارش خطوطی که یک پاراگراف پس از چیدمان متن اشغال می‌کند استفاده کنید، از جمله بسته‌بندی خودکار. این برای بررسی طول متن و چیدمان در قالب‌های ارائه مفید است.
 
-یک پاراگراف یک مورد در [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/) است و می‌تواند چندین خط رندرسازی شده اشغال کند. یک شکست خط صریح داخل پاراگراف یک خط جدید ایجاد می‌کند بدون اینکه پاراگراف جدیدی ساخته شود. بسته‌بندی خودکار خطوط بر اساس عرض موجود بدون افزودن شکست‌های صریح به متن ایجاد می‌شود. بنابراین شمارش پاراگراف‌ها یا کاراکترهای شکست خط، تعداد خطوط رندرسازی شده را نمی‌دهد.
+یک پاراگراف یک مورد در [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/) است و می‌تواند چندین خط رندر شده اشغال کند. یک شکست خط صریح داخل پاراگراف باعث ایجاد خط جدید می‌شود بدون اینکه پاراگراف دیگری ایجاد شود. بسته‌بندی خودکار خطوط را بر اساس عرض موجود ایجاد می‌کند بدون اینکه شکست خط صریح در متن وارد شود. بنابراین شمارش پاراگراف‌ها یا کاراکترهای شکست خط عدد خطوط رندر شده را نمی‌دهد.
 
-مثال زیر یک شکل متنی ایجاد می‌کند، خطوط آن را می‌شمارد، شکل را باریک می‌کند و سپس متن را با رشته کوتاه‌تری جایگزین می‌کند. مثال [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) را فعال می‌کند و [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) را غیرفعال می‌سازد تا عرض شکل کنترل‌کننده بسته‌بندی باشد بدون اینکه متن به‌صورت خودکار کوچک یا شکل تغییر اندازه دهد. هر اندازه‌گیری از [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) استفاده می‌کند. ابعاد شکل بر حسب پوینت است. در پایان، مثال یک پاراگراف دیگر اضافه می‌کند و تعداد خطوط را در کل فریم متنی جمع می‌کند.
+مثال زیر یک شکل متن ایجاد می‌کند، خطوط آن را می‌شمارد، شکل را باریک می‌کند و سپس متن را با رشته کوتاه‌تری جایگزین می‌کند. مثال [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) را فعال و [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) را غیرفعال می‌کند تا عرض شکل کنترل بسته‌بندی را داشته باشد بدون اینکه متن به‌صورت خودکار縮小 شود یا شکل تغییر اندازه دهد. هر اندازه‌گیری از [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) استفاده می‌کند. ابعاد شکل بر حسب نقطه هستند. در نهایت، مثال یک پاراگراف دیگر اضافه می‌کند و تعداد خطوط را در سراسر فریم متن جمع می‌کند:
 
 ```python
 import aspose.slides as slides
@@ -449,19 +449,19 @@ with slides.Presentation() as presentation:
     print(f"Total lines in the text frame: {total_line_count}")
 ```
 
-با این متن و این ابعاد، باریک کردن شکل تعداد خطوط را افزایش می‌دهد، در حالی که جایگزینی متن با رشته کوتاه تعداد آن را کاهش می‌دهد. شمارش دقیق می‌تواند بسته به در دسترس بودن فونت و جایگزینی، اندازه قلم، حاشیه‌ها، تورفتگی، بسته‌بندی و تنظیمات autofit متفاوت باشد. برای بررسی قالب، از فونت‌ها و تنظیمات چیدمان مورد نظر برای محیط هدف استفاده کنید.
+با این متن و این ابعاد، باریک‌سازی شکل تعداد خطوط را افزایش می‌دهد، در حالی که جایگزینی متن با رشته کوتاه تعداد خطوط را کاهش می‌دهد. شمارش دقیق می‌تواند بسته به در دسترس بودن قلم، جایگزینی، اندازه قلم، حاشیه‌ها، تورفتگی، بسته‌بندی و تنظیمات autofit متفاوت باشد. برای بررسی یک قالب از قلم‌ها و تنظیمات چیدمان هدف استفاده کنید.
 
-تعداد خطوط به تنهایی تعیین نمی‌کند که متن از ظرف خود عبور می‌کند یا نه. ارتفاع موجود، ارتفاع خطوط، فاصله پاراگراف و خط، و رفتار autofit نیز مهم هستند؛ حتی یک خط واحد می‌تواند عرض موجود را وقتی بسته‌بندی غیرفعال باشد، تجاوز کند.
+تنها تعداد خطوط تعیین‌کننده این نیست که آیا متن از محفظه‌اش فراتر می‌رود یا نه. ارتفاع در دسترس، ارتفاع خطوط، فاصله بین پاراگراف و خطوط، و رفتار autofit نیز مهمند؛ حتی یک خط واحد می‌تواند عرض در دسترس را در صورتی که بسته‌بندی غیرفعال باشد، تجاوز کند.
 
-## **واردات و صادرات محتوای پاراگراف**
+## **وارد کردن و صادر کردن محتوای پاراگراف**
 
-از HTML برای وارد کردن متن به ارائه یا صادرات پاراگراف‌های موجود برای استفاده خارج از آن استفاده کنید. این بخش همچنین نشان می‌دهد چگونه پاراگراف‌های جداگانه را به عنوان تصویر رندر کنید، از جمله پاراگراف‌ها در سلول‌های جدول.
+از HTML برای آوردن متن به یک ارائه یا صادر کردن پاراگراف‌های موجود برای استفاده خارج از آن استفاده کنید. این بخش همچنین نشان می‌دهد چگونه پاراگراف‌های جداگانه را به‌صورت تصویر رندر کنید، از جمله پاراگراف‌ها در سلول‌های جدول.
 
 ### **وارد کردن متن HTML به پاراگراف‌ها**
 
-از [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) برای تبدیل نشانه‌گذاری HTML به پاراگراف‌ها و بخش‌ها در یک فریم متنی استفاده کنید.
+از [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) برای تبدیل نشانه‌گذاری HTML به پاراگراف‌ها و Portionها در یک فریم متن استفاده کنید.
 
-این مثال پایتون HTML را از `file.html` در پوشه کاری می‌خواند و نشانه‌گذاری را به [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) می‌فرستد. پاراگراف پیش‌فرض فریم متنی را پاک می‌کند تا فریم فقط شامل محتوای وارد شده باشد. شکل مستطیلی حاشیه 10 پوینتی در هر سمت اسلاید باقی می‌گذارد:
+این مثال پایتون HTML را از `file.html` در پوشه کاری می‌خواند و نشانه‌گذاری را به [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) می‌سپارد. پاراگراف پیش‌فرض فریم متن را پاک می‌کند تا فریم فقط شامل محتوای وارد شده باشد. شکل مستطیلی حاشیه 10 نقطه‌ای در هر سمت اسلاید باقی می‌گذارد:
 
 ```python
 import aspose.slides as slides
@@ -482,18 +482,18 @@ with slides.Presentation() as presentation:
     presentation.save("html_text.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **صادرات متن پاراگراف به HTML**
+### **صادر کردن متن پاراگراف به HTML**
 
-از [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) برای صادرات محدوده‌ای انتخابی از پاراگراف‌ها به شکل HTML استفاده کنید. وقتی متن ارائه را برای یک وب‌سایت دوباره استفاده می‌کنید، ممکن است بخواهید تأکید محلی را بدون انتقال قلم، اندازه یا سبک جعبه متن ارائه حفظ کنید. [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) را تنظیم کنید تا میزان ارث‌بری قالب‌بندی توسط خروجی‌کننده کنترل شود.
+از [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) برای صادر کردن یک بازه انتخابی از پاراگراف‌ها به HTML استفاده کنید. زمانی که متن ارائه را در یک وب‌سایت مجدداً استفاده می‌کنید، ممکن است بخواهید تأکید محلی را بدون حمل قلم، اندازه یا سبک‌های جعبه متن ارائه حفظ کنید. [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) را تنظیم کنید تا کنترل کنید صادرکننده تا چه حد از ارث‌بری قالب‌بندی پیروی می‌کند.
 
-نمونه ارائه را دانلود کنید ([نمونه ارائه](text-inheritance.pptx)). اسلاید اول آن شامل یک شکل متنی با متن «متن ارث‌دار؛ قرمز واضح 18pt» است. ورودی به‌صورت عمدی چندین سطح قالب‌بندی دارد:
+[نمونه ارائه](text-inheritance.pptx) را دانلود کنید و در پوشه کاری برنامه قرار دهید. اسلاید اول آن شامل یک شکل متن با متن «Inherited text; explicit red 18pt» است. ورودی عمداً از چندین سطح قالب‌بندی استفاده می‌کند:
 
-- سبک متنی پیش‌فرض ارائه قلم Calibri و اندازه 28 pt را فراهم می‌کند.
-- سبک متنی سطح اول فریم متنی متن آبی و کج را فراهم می‌کند.
-- پاراگراف به‌صورت صریح متن پررنگ را تنظیم می‌کند.
-- بخش دوم، «قرمز واضح 18pt»، به‌صورت صریح متن قرمز و اندازه 18 pt را تنظیم می‌کند.
+- سبک متن پیش‌فرض ارائه Calibri را با اندازه 28 pt فراهم می‌کند.
+- سبک متن سطح اول فریم متن متن آبی و کج را فراهم می‌کند.
+- پاراگراف به‌طور صریح متن توپر (bold) را تنظیم می‌کند.
+- Portion دوم، «explicit red 18pt»، به‌صورت صریح متن قرمز و اندازه 18 pt را تنظیم می‌کند.
 
-مثال کامل زیر همان پاراگراف‌ها را سه بار صادر می‌کند. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) به روش صادرات پاس داده می‌شود و هر نتیجه به‌صورت یک فایل HTML UTF‑8 جداگانه نوشته می‌شود:
+مثال کامل زیر همان پاراگراف‌ها را سه بار صادر می‌کند. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) را به متد صادرات می‌سپارد و هر نتیجه را به‌صورت یک فایل HTML UTF-8 جداگانه می‌نویسد:
 
 ```python
 import aspose.slides as slides
@@ -517,23 +517,48 @@ with slides.Presentation("text-inheritance.pptx") as presentation:
             html_stream.write(html)
 ```
 
-HTML تولید شده CSS زیر را برای اولین بخش، «متن ارث‌دار؛ » شامل می‌شود. جدول اعلامیات مربوطه را نشان می‌دهد؛ سایر ویژگی‌های تولید شده برای وضوح حذف شده‌اند.
+HTML تولید شده شامل CSS زیر برای اولین Portion، «Inherited text; » است. جدول اعلان‌های مربوطه را فهرست می‌کند؛ سایر ویژگی‌های تولید شده برای وضوح حذف شده‌اند.
 
-| خروجی | CSS مرتبط برای اولین بخش | ظاهر |
+| خروجی | CSS مرتبط برای اولین Portion | ظاهر |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، پررنگ، کج در 28 پوینت با Calibri، اگر آن قلم موجود باشد. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، پررنگ، کج؛ قلم و اندازه توسط صفحه یا مرورگر اطراف تامین می‌شود. |
-| `ParagraphOnly.html` | `font-weight:bold` | متن پررنگ؛ قلم، اندازه، رنگ و سبک کج توسط صفحه یا مرورگر اطراف تامین می‌شود. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، توپر، کج با اندازه 28 pt در Calibri، اگر آن قلم موجود باشد. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | متن آبی، توپر، کج؛ صفحه یا مرورگر پیرامون قلم و اندازه را فراهم می‌کند. |
+| `ParagraphOnly.html` | `font-weight:bold` | متن توپر؛ صفحه یا مرورگر قلم، اندازه، رنگ و سبک کج را فراهم می‌کند. |
 
-بخش دوم `color:#ff0000`، `font-size:18pt` و `font-weight:bold` را در هر سه خروجی حفظ می‌کند. همچنین ایتالیك در `ALL` و `TEXT_BOX` حفظ می‌شود، اما در `PARAGRAPH_ONLY` نیست. محدود کردن ارث‌بری بنابراین قالب‌بندی اختصاصی به پاراگراف یا بخش را حذف نمی‌کند.
+Portion دوم `color:#ff0000`، `font-size:18pt` و `font-weight:bold` را در هر سه خروجی حفظ می‌کند. همچنین کج بودن را در `ALL` و `TEXT_BOX` حفظ می‌کند، اما در `PARAGRAPH_ONLY` نه. محدود کردن ارث‌بری بنابراین قالب‌بندی صریحی که به یک پاراگراف یا Portion اختصاص داده شده است را حذف نمی‌کند.
 
-فایل‌ها را در همان مرورگر باز کنید تا آن‌ها را مقایسه کنید. در دو حالت محدود، ویژگی‌های CSS حذف‌شده توسط سبک‌های صفحه مقصد یا پیش‌فرض مرورگر حل می‌شوند، بنابراین ظاهر نهایی به محلی که HTML استفاده می‌شود بستگی دارد.
+فایل‌ها را در یک مرورگر باز کنید تا مقایسه کنید. در دو حالت محدود، ویژگی‌های CSS حذف‌شده توسط سبک‌های صفحه مقصد یا پیش‌فرض‌های مرورگر حل می‌شوند، لذا ظاهر نهایی به مکان استفاده HTML بستگی دارد.
 
-### **تولید یک قطعه کلیپ‌بورد HTML**
+### **ذخیره پاراگراف‌های صادر شده به صورت HTML UTF-8**
 
-[ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) یک رشته HTML برمی‌گرداند. [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) را به `False` برای HTML عادی یا به `True` برای گنجاندن سرآیند کلیپ‌بورد ویندوز تنظیم کنید. سرآیند آفستهای بایتی UTF‑8 HTML پیرامون (`StartHTML` و `EndHTML`) و قطعه‌ای که باید چسبانده شود (`StartFragment` و `EndFragment`) را می‌دهد.
+[TextToHtmlConversionOptions.encoding_name](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/encoding_name/) مجموعه کاراکتری را که در رشته HTML برگشتی توسط [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) اعلام می‌شود تنظیم می‌کند. هنگام ذخیرهٔ این رشته، آرگومان `encoding` در تابع `open` پایتون تعیین می‌کند متن چگونه بر روی دیسک نوشته شود. برای هر دو از UTF-8 استفاده کنید تا مرورگر بتواند متن چندزبانه را به‌درستی رمزگشایی کند.
 
-این مثال دو پاراگراف قالب‌بندی‌شده را به‌عنوان HTML عادی (`html`) و به‌عنوان یک قطعه کلیپ‌بورد HTML (`clipboard_html`) صادر می‌کند. نوشتن قطعه به کلیپ‌بورد سیستم یک گام برنامه‌ای جداگانه است. اگر API کلیپ‌بورد انتظار بایت‌های خام داشته باشد، قطعه را به‌صورت UTF‑8 بدون BOM رمزگذاری کنید.
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+    
+    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 0, 0, 400, 100)
+    shape.text_frame.text = "Café | Ωω | 日本語 | 😀"
+
+    options = slides.export.TextToHtmlConversionOptions()
+    options.encoding_name = "utf-8"
+    options.add_clipboard_fragment_header = False
+
+    paragraphs = shape.text_frame.paragraphs
+    html = paragraphs.export_to_html(0, paragraphs.count, options)
+    with open("paragraphs.html", "w", encoding="utf-8") as html_stream:
+        html_stream.write(html)
+```
+
+فایل ذخیره‌شده `charset=utf-8` را اعلام می‌کند و شامل بایت‌های UTF-8 است. باز کردن `paragraphs.html` در یک مرورگر متن «Café | Ωω | 日本語 | 😀» را حفظ می‌کند.
+
+### **تولید برش کلیپ‌بورد HTML**
+
+[ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) یک رشته HTML برمی‌گرداند. برای HTML عادی [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) را روی `False` و برای شامل کردن سرآیند کلیپ‌بورد ویندوز روی `True` تنظیم کنید. سرآیند موقعیت بایت‌های UTF-8 HTML پیرامون (`StartHTML` و `EndHTML`) و برش برای چسباندن (`StartFragment` و `EndFragment`) را می‌دهد.
+
+این مثال دو پاراگراف قالب‌بندی‌شده را به‌صورت HTML عادی (`html`) و به‌صورت برش کلیپ‌بورد HTML (`clipboard_html`) صادر می‌کند. نوشتن برش به کلیپ‌بورد سیستم یک گام جداگانهٔ برنامه‌ای است. اگر API کلیپ‌بورد بیت‌های خام می‌خواهد، برش را به‌صورت UTF-8 بدون BOM رمزگذاری کنید.
 
 ```python
 import aspose.slides as slides
@@ -554,19 +579,19 @@ with slides.Presentation() as presentation:
     clipboard_html = paragraphs.export_to_html(0, paragraphs.count, options)
 ```
 
-### **رندر یک پاراگراف به عنوان تصویر**
+### **رندر کردن یک پاراگراف به‌صورت تصویر**
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) پاراگراف فردی را مستقیماً رندر می‌کند و یک [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/) برمی‌گرداند. نتیجه را با [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) به فایل یا جریان ذخیره کنید. نیازی به رندر شکل حاوی آن یا برش بیت‌مپ به‌صورت دستی نیست.
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) یک پاراگراف واحد را مستقیماً رندر می‌کند و یک [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/) برمی‌گرداند. نتیجه را با [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) به فایل یا جریان ذخیره کنید. نیازی به رندر شکل حاوی آن یا قطع‌کردن بیت‌مپ به‌صورت دستی ندارید.
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) می‌تواند `None` بازگرداند اگر پاراگراف در مجموعه والد خود پیدا نشود، مرزهای رندر معتبری نداشته باشد یا نتواند رندر شود. پیش از ذخیره نتیجه را بررسی کنید و پس از استفاده تصویر بازگردانده‌شده را آزاد کنید.
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) می‌تواند `None` برگرداند اگر پاراگراف در مجموعه والد یافت نشود، مرزی معتبر برای رندر نداشته باشد یا قابل رندر نباشد. قبل از ذخیره‌سازی نتیجه را بررسی کنید و پس از استفاده تصویر برگشتی را آزاد کنید.
 
-#### **رندر پاراگراف در مقیاس پیش‌فرض**
+#### **رندر کردن یک پاراگراف با مقیاس پیش‌فرض**
 
-مثال از `sample.pptx` استفاده می‌کند، یک ارائه با یک اسلاید که اولین شکل آن یک کادر متنی شامل سه پاراگراف است.
+مثال از `sample.pptx` استفاده می‌کند، یک ارائه با یک اسلاید که اولین شکل آن یک جعبه متن با سه پاراگراف است.
 
-![کادر متنی با سه پاراگراف](paragraph_to_image_input.png)
+![جعبه متن با سه پاراگراف](paragraph_to_image_input.png)
 
-مثال زیر پاراگراف دوم را در ایندکس 1 انتخاب می‌کند و بدون پارامترهای مقیاس [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) را فراخوانی می‌کند. بررسی می‌کند که شکل پاراگراف مورد نیاز را دارد و رندر تصویر را قبل از فراخوانی [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) برای ذخیره به فرمت PNG بررسی می‌کند. مدیر زمینه پس از استفاده منابع تصویر را آزاد می‌کند.
+مثال زیر پاراگراف دوم را در ایندکس 1 انتخاب می‌کند و بدون پارامترهای مقیاس به [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) فراخوانی می‌کند. بررسی می‌کند که شکل پاراگراف مورد نیاز را دارد و رندر تصویر را قبل از فراخوانی [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) برای ذخیره به فرمت PNG بررسی می‌کند. مدیر زمینه پس از استفاده منابع تصویر را آزاد می‌کند.
 
 ```python
 import aspose.slides as slides
@@ -591,9 +616,9 @@ with slides.Presentation("sample.pptx") as presentation:
 
 ![تصویر پاراگراف](paragraph_to_image_output.png)
 
-#### **رندر پاراگراف در یک سلول جدول با مقیاس‌بندی**
+#### **رندر کردن یک پاراگراف در سلول جدول با مقیاس‌بندی**
 
-از فراخوانی [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) که پارامترهای `scale_x` و `scale_y` را می‌پذیرد استفاده کنید تا عوامل مقیاس افقی و عمودی را تنظیم کنید. مثال زیر یک جدول ایجاد می‌کند، پاراگراف را در اولین سلول دو برابر عرض و ارتفاع پیش‌فرض رندر می‌کند و نتیجه را به‌صورت تصویر PNG ذخیره می‌کند.
+از بارگذاری [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) که پارامترهای `scale_x` و `scale_y` را می‌پذیرد برای تنظیم عوامل مقیاس افقی و عمودی استفاده کنید. مثال زیر یک جدول ایجاد می‌کند، پاراگراف را در اولین سلول آن با دو برابر عرض و ارتفاع پیش‌فرض رندر می‌کند و نتیجه را به‌صورت تصویر PNG ذخیره می‌کند.
 
 ```python
 import aspose.slides as slides
@@ -616,26 +641,26 @@ with slides.Presentation() as presentation:
         print("The paragraph could not be rendered.")
 ```
 
-عامل مقیاس `1` آن محور را در اندازه پیکسل پیش‌فرض نگه می‌دارد. به‌عنوان مثال، `2` برای هر دو عامل تصویری تولید می‌کند که عرض و ارتفاع آن تقریباً دو برابر ابعاد پیش‌فرض است و بنابراین چهار برابر پیکسل دارد. عوامل بزرگتر معمولاً متن واضح‌تری برای بزرگ‌نمایی یا خروجی با وضوح بالا تولید می‌کنند، اما میزان حافظه و حجم فایل را نیز افزایش می‌دهند. عوامل زیر `1` تصاویر کوچکتری با جزئیات کمتر تولید می‌کنند. برای حفظ نسبت ابعاد پاراگراف از عوامل مساوی استفاده کنید؛ عوامل افقی و عمودی متفاوت خروجی را به‌صورت مستقل کش می‌سازند.
+عامل مقیاس `1` آن محور را در اندازه پیکسل پیش‌فرض خود نگه می‌دارد. به‌عنوان مثال `2` برای هر دو عامل تصویری با عرض و ارتفاع تقریباً دو برابر ابعاد پیش‌فرض تولید می‌کند که چهار برابر پیکسل دارد. عوامل بزرگ‌تر معمولاً متن واضح‌تری برای بزرگ‌نمایی یا خروجی با وضوح بالا تولید می‌کنند، اما حجم حافظه و فایل را نیز افزایش می‌دهند. عوامل زیر `1` تصاویر کوچکتری با جزئیات کمتر تولید می‌کنند. برای حفظ نسبت تصویر پاراگراف از عوامل مساوی استفاده کنید؛ عوامل افقی و عمودی متفاوت خروجی را به‌صورت مستقل کش می‌دهند.
 
-رندر تمام شکل با [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) زمانی مفید است که خروجی باید شامل پر کردن، حاشیه یا سایر زمینه‌های بصری شکل باشد. برای تصویر فقط پاراگراف، از [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) استفاده کنید.
+رندر کل شکل با [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) هنوز مفید است وقتی خروجی باید شامل پر، حاشیه یا سایر زمینه‌های تصویری شکل باشد. برای تصویر فقط پاراگراف، از [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) استفاده کنید.
 
-## **سوالات متداول**
+## **پرسش‌های متداول**
 
-**آیا می‌توانم بسته‌بندی خطوط داخل فریم متنی را به‌طور کامل غیرفعال کنم؟**
+**آیا می‌توانم کاملاً بسته‌بندی خطوط داخل یک فریم متن را غیرفعال کنم؟**
 
-بله. [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) را تنظیم کنید تا بسته‌بندی غیرفعال شود و خطوط در لبه‌های فریم متنی شکسته نشوند.
+بله. [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) را برای غیرفعال‌سازی بسته‌بندی تنظیم کنید تا خطوط در لبه‌های فریم متن بشکنند.
 
-**چگونه می‌توانم حدود دقیق یک پاراگراف خاص روی اسلاید را به‌دست آورم؟**
+**چگونه می‌توانم مرزهای دقیق روی اسلاید یک پاراگراف خاص را به‌دست آورم؟**
 
-از [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) برای بازیابی مستطیل محدوده پاراگراف استفاده کنید. [Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) حدود یک بخش فرد را فراهم می‌کند.
+از [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) برای دریافت مستطیل حاشیه ای پاراگراف استفاده کنید. [Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) مرزهای یک Portion جداگانه را فراهم می‌کند.
 
-**کنترل تراز پاراگراف (چپ، راست، مرکز یا توزیع) در کجا قرار دارد؟**
+**کنترل هم‌ترازی پاراگراف (چپ، راست، مرکز یا توزیع) در کجا انجام می‌شود؟**
 
-[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) یک تنظیم سطح پاراگراف است و بر تمام پاراگراف اعمال می‌شود، صرف‌نظر از قالب‌بندی بخش‌های فردی.
+[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) یک تنظیم سطح پاراگراف است و بر کل پاراگراف اعمال می‌شود صرف‌نظر از قالب‌بندی Portionهای جداگانه.
 
-برای تراز عمودی بخش‌های با اندازه قلم متفاوت در هر خط، به [Align Fonts Within a Line](/slides/fa/python-net/text-formatting/#align-fonts-within-a-line) مراجعه کنید.
+برای هم‌ترازی عمودی Portionهای با اندازه‌های قلم متفاوت در هر خط، به [هم‌ترازی قلم‌ها در یک خط](/slides/fa/python-net/text-formatting/#align-fonts-within-a-line) مراجعه کنید.
 
-**آیا می‌توانم زبان اصلاح‌گری را برای بخشی از یک پاراگراف تنظیم کنم؟**
+**آیا می‌توانم زبان صحت‌یابی را برای بخشی از یک پاراگراف تنظیم کنم؟**
 
-بله. برای هر بخش [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) را تنظیم کنید تا یک پاراگراف بتواند متن در چندین زبان مختلف داشته باشد.
+بله. برای Portionهای جداگانه [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) را تنظیم کنید تا یک پاراگراف بتواند متنی با چندین زبان داشته باشد.

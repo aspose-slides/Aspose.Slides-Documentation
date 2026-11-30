@@ -1,5 +1,5 @@
 ---
-title: C++ ile PowerPoint Metin Paragraflarını Yönetme
+title: PowerPoint Metin Paragraflarını C++'ta Yönet
 linktitle: Paragrafı Yönet
 type: docs
 weight: 40
@@ -10,11 +10,11 @@ aliases:
 keywords:
 - metin ekle
 - paragraf ekle
-- metni yönet
-- paragrafı yönet
-- madde işaretini yönet
+- metin yönet
+- paragraf yönet
+- madde işareti yönet
 - paragraf girintisi
-- sarkan girinti
+- askı girintisi
 - paragraf madde işareti
 - numaralı liste
 - madde işaretli liste
@@ -22,32 +22,32 @@ keywords:
 - HTML içe aktar
 - metni HTML'ye
 - paragrafı HTML'ye
-- paragrafı görsele
-- metni görsele
+- paragrafı resme
+- metni resme
 - paragrafı dışa aktar
 - PowerPoint
 - sunum
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++ kullanarak paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görselleri oluşturma ve biçimlendirme konularını öğrenin."
+description: "Aspose.Slides for C++ ile paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görüntüleri oluşturmayı ve biçimlendirmeyi öğrenin."
 ---
 ## **Genel Bakış**
 
-Aspose.Slides for C++ metni metin çerçeveleri, paragraflar ve bölümler hiyerarşisi olarak temsil eder:
+Aspose.Slides for C++ metni, metin çerçeveleri, paragraflar ve bölümler hiyerarşisi olarak temsil eder:
 
-* [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) bir şeklin içindeki metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
+* [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) bir şeklin içindeki metin konteynerini temsil eder ve paragraf koleksiyonuna erişim sağlar.
 * [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) bir metin çerçevesindeki bir paragrafı temsil eder ve bölümlerine ve paragraf düzeyinde biçimlendirmeye erişim sağlar.
-* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) bir paragraftaki metin yürütmesini temsil eder. Her bölüm kendi metnine ve karakter düzeyinde biçimlendirmeye sahip olabilir.
+* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) bir paragraftaki metin akışını temsil eder. Her bölüm kendi metnine ve karakter düzeyinde biçimlendirmeye sahip olabilir.
 
-Bu şekilde bir paragraf, birden çok bölüm kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içerebilir.
+Bu nedenle bir paragraf, birden çok bölüm kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içeren metinler içerebilir.
 
 ## **Paragrafları Oluşturma ve Biçimlendirme**
 
-Bir şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri kullanarak tek tek metin yürütmelerini biçimlendirin. Bu bölüm, her paragrafta birden çok bölümü birleştirip farklı renkler, punto boyutları ve stiller uygulamayı gösterir.
+Bir şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri kullanarak bireysel metin akışlarını biçimlendirin. Bu bölüm, her paragrafta birden çok bölümü birleştirerek farklı renkler, yazı tipi boyutları ve stiller uygulamayı gösterir.
 
 ### **Birden Çok Bölüm İçeren Paragraflar Oluşturma**
 
-Aşağıdaki C++ örneği, her biri [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/) koleksiyonunda üç metin yürütmesi bulunan üç paragraf oluşturur. Varsayılan paragrafı ve boş bölümünü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikinci bölüm mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimlendirmesini korur:
+Aşağıdaki C++ örneği, her birinin [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/) koleksiyonunda üç metin akışı içeren üç paragraf oluşturur. Varsayılan paragrafı ve boş bölümünü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikincisi mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimlendirmesini korur:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -124,13 +124,13 @@ presentation->Dispose();
 
 ## **Madde İşaretli ve Numaralı Listeler Oluşturma**
 
-Paragraf metnini semboller, sayılar veya özel görüntülerle listelere dönüştürün. Bu bölümde madde işareti biçimlendirme, çok seviyeli listeler ve özel başlangıç numaraları örneklenir.
+Paragraf metnini semboller, sayılar veya özel görsellerle listelere düzenleyin. Bu bölümdeki örnekler madde işareti biçimlendirmesini, çok seviyeli listeleri ve özel başlangıç sayılarını kapsar.
 
-### **Madde İşaretli veya Numaralı Bir Liste Oluşturma**
+### **Madde İşaretli veya Numaralı Liste Oluşturma**
 
-Madde işaretleri ve numaralar ilgili öğelerin daha kolay taranmasını sağlar. Aspose.Slides'te liste ayarları [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/) üzerinden tanımlanır.
+Madde işaretleri ve numaralar ilgili öğelerin taranmasını kolaylaştırır. Aspose.Slides'ta, liste ayarları [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/) aracılığıyla tanımlanır.
 
-Bu C++ örneği aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) madde işareti tipini, [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) sembolü ve [IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) numaralandırma stilini seçer. Her iki öğe de %100 yükseklikte siyah madde işareti ve 25 puan girinti ile kullanılır:
+Bu C++ örneği aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) madde işareti türünü seçer, [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) sembolü sağlar ve [IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) numaralandırma stilini seçer. Her iki öğe de yüksekliği yüzde 100 olan ve paragraf girintisi 25 puan olan siyah madde işaretleri kullanır:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -186,9 +186,9 @@ presentation->Dispose();
 
 ### **Resim Madde İşaretleri Kullanma**
 
-Resim madde işaretleri, bir sembol veya sayı yerine özel bir görüntü kullanmanızı sağlar.
+Resim madde işaretleri, bir sembol veya sayı yerine özel bir görüntü kullanmanıza izin verir.
 
-Örnek, çalışma dizininde `bullets.png` dosyasının bulunmasını gerektirir. Bu C++ örneği bir [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/) olarak sunumun görüntü koleksiyonuna bir resim ekler ve bunu paragraf madde işareti olarak kullanır. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) resim madde işareti olarak ayarlar ve görüntüyü [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/) aracılığıyla atar. [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) %100 olarak ayarlanır, böylece madde işareti paragraf metnine göre boyutlandırılır:
+Örnek, çalışma dizininde `bullets.png` gerektirir. Bu C++ örneği, sunumun görüntü koleksiyonuna bir [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/) olarak bir resim ekler ve bunu paragraf madde işareti olarak kullanır. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) bir resim madde işareti kullanılacak şekilde ayarlar ve resmi [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/) aracılığıyla atar. [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) madde işaretinin paragraf metnine göre boyutlandırılması için yüzde 100 olarak ayarlanır:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -229,11 +229,11 @@ presentation->Save(u"picture_bullet.ppt", SaveFormat::Ppt);
 presentation->Dispose();
 ```
 
-### **Çok Seviyeli Bir Liste Oluşturma**
+### **Çok Seviyeli Liste Oluşturma**
 
-[IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) ayarı, paragrafları bir listenin farklı seviyelerine yerleştirir. En üst seviye `0` derinliğe sahiptir.
+[IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) ayarıyla paragrafları bir listenin farklı seviyelerine yerleştirin. Üst seviye derinliği `0` dır.
 
-Bu C++ örneği, dört paragraf için [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) değerlerini 0’dan 3’e atayarak tek bir metin çerçevesinde bir hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır; [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) yuvarlak madde işareti ve tire arasında geçiş yaparak bitişik seviyeleri ayırt eder:
+Bu C++ örneği, dört paragrafa 0'dan 3'e kadar [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) değerleri atar ve tek bir metin çerçevesinde bir hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır; [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) yuvarlak madde işareti ve tire arasında geçiş yaparak yan yana seviyeleri ayırır:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -302,9 +302,9 @@ presentation->Dispose();
 
 ### **Numaralı Liste Öğelerini Özel Değerlerle Başlatma**
 
-[IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) kullanarak numaralı bir paragrafın başlangıç numarasını ayarlayabilirsiniz.
+Numaralı bir paragraf için gösterilen başlangıç sayısını ayarlamak üzere [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) kullanın.
 
-Bu C++ örneği, üç paragraf için numaralandırmayı etkinleştirmek üzere [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) ayarlar ve [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) değerlerini sırasıyla 2, 3 ve 7 olarak belirler. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır, böylece görüntülenen sayılar atlanabilir:
+Bu C++ örneği üç paragraf için numaralandırma kullanmak üzere [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) ayarlar ve [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır; böylece gösterilen sayılar bazı değerleri atlayabilir:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -348,17 +348,17 @@ presentation->Save(u"custom_numbered_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Paragraf Düzeni ve Son Özelliklerini Kontrol Etme**
+## **Paragraf Düzeni ve Bitiş Özelliklerini Kontrol Etme**
 
-Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satır ve kaydırılan satırların konumunu kontrol edin. Paragraf son işaretini görünür metin bölümlerinden ayrı biçimlendirebilirsiniz.
+Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satır ve satır sonlarının konumunu kontrol edin. Ayrıca paragraf bitiş işaretini görünür metin bölümlerinden ayrı biçimlendirebilirsiniz.
 
 ### **İlk Satır Girintisi Ayarlama**
 
-[IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) yöntemini kullanarak bir paragrafın ilk satır girintisini kontrol edebilirsiniz. Bu yöntem yalnızca paragrafın sol kenar boşluğuna göre ilk satırı hareket ettirir. Pozitif bir değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
+Paragrafın ilk satır girintisini kontrol etmek için [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) yöntemini kullanın. Bu yöntem sadece ilk satırı paragrafın sol kenar boşluğuna göre hareket ettirir. Pozitif bir değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
 
-Tüm paragrafı taşımak gerektiğinde [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) kullanın. Yalnızca ilk satırı taşımak istediğinizde [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) kullanın.
+Tüm paragrafı taşımak istediğinizde [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) kullanın. Sadece ilk satırı taşımak istediğinizde [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) kullanın.
 
-Aşağıdaki örnek üç paragrafa aynı [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) değeri 20 puan ve [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) değerlerini 0, 20 ve 40 puan verir. İlk satırlar artan ofsetlerde başlarken, kaydırılan satırlar aynı sol kenar boşluğunu korur:
+Aşağıdaki örnek, üç paragrafa aynı [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) değeri (20 puan) ve [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) değerleri (0, 20 ve 40 puan) verir. İlk satırlar giderek daha büyük ofsetlerle başlar, satır sonları ise aynı sol kenar boşluğunu korur:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -421,15 +421,15 @@ Sonuç:
 
 ![Paragrafların ilk satır girintisi](first_line_indent.png)
 
-### **Sarkan Girinti Ayarlama**
+### **Askı Girintisi Ayarlama**
 
-Sarkan girinti, ilk satırın kalan satırların solunda başladığı bir paragraf düzenidir. Aspose.Slides'te bu etkiyi [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) yöntemiyle oluşturursunuz. Negatif bir değer vererek ilk satırı paragraf gövdesine göre sola kaydırırsınız.
+Askı girintisi, ilk satırın diğer satırların solunda başladığı bir paragraf düzenidir. Aspose.Slides'ta bu etkiyi [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) yöntemiyle oluşturursunuz. İlk satırı paragraf gövdesine göre sola hareket ettirmek için negatif bir değer girin.
 
-Pratikte, [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) paragraf gövdesinin sol konumunu, [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) ise ilk satırın bu kenar boşluğuna göre konumunu tanımlar. Sarkan bir girinti oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
+Uygulamada, [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) paragraf gövdesinin sol konumunu, [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) ise ilk satırın bu kenar boşluğuna göre konumunu tanımlar. Askı girintisi oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
 
-Bu biçimlendirme bibliyografiler, referanslar, sözlük girişleri ve kaydırılan satırların paragraf gövdesinin altında, ilk satırın ilk karakterinin altında hizalanması gereken diğer paragraflar için faydalıdır.
+Bu biçimlendirme, kaynakça, referans, sözlük girdileri ve satır sonlarının paragraf gövdesi altında hizalanması gereken diğer paragraflar için faydalıdır; ilk satırın ilk karakterinin altında değil.
 
-Aşağıdaki C++ örneği, [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) değerlerini 40 ve 60 puan, [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) değerlerini -20 ve -30 puan olarak eşleştirir. Her paragrafta ilk satır kaydırılan satırların solunda başlar; ikinci paragrafta daha derin bir sarkan girinti bulunur:
+Aşağıdaki C++ örneği, 40 ve 60 puanlık [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) değerlerini -20 ve -30 puanlık [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) değerleriyle eşleştirir. Her paragrafta, ilk satır satır sonlarının solunda başlar; ikinci paragrafta daha derin bir askı girintisi vardır:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -482,11 +482,11 @@ presentation->Dispose();
 
 Sonuç:
 
-![Paragrafların sarkan girintisi](hanging_indent.png)
+![Paragrafların askı girintisi](hanging_indent.png)
 
-### **Paragraf Sonu Çalışma Özelliklerini Ayarlama**
+### **Paragraf Son Çalıştırma Özelliklerini Ayarlama**
 
-[IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) yöntemi paragraf son işaretinin biçimlendirmesini kontrol eder. Örnek, en az bir slayt içeren `Test.pptx` dosyasını yükler. Aşağıdaki örnek, [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) oluşturur ve [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) 48 puan, [IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) Times New Roman olarak ayarlar. Bu biçim, ikinci paragrafın son işaretine atanır; görünür metin bölümleri değişmez:
+[IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) yöntemi paragraf bitiş işaretinin biçimlendirmesini kontrol eder. Örnek, en az bir slayt içeren `Test.pptx` dosyasını yükler. Aşağıdaki örnek, [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) oluşturur; [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) 48 puan, [IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) Times New Roman olarak ayarlanır. Bu biçim, ikinci paragrafın bitiş işaretine atanır, görünür metin bölümleri değişmeden kalır:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -531,13 +531,13 @@ presentation->Dispose();
 
 ## **Render Edilen Satırları Sayma**
 
-Satır sonlarındaki otomatik kaydırma ve noktalama kurallarını görmek için [Control Line Breaking](/slides/tr/cpp/text-formatting/#control-line-breaking) ve [Control Hanging Punctuation](/slides/tr/cpp/text-formatting/#control-hanging-punctuation) bölümlerine bakın.
+Satır sonlarındaki otomatik kaydırma ve noktalama işaretlerini etkileyen paragraf kuralları için [Control Line Breaking](/slides/tr/cpp/text-formatting/#control-line-breaking) ve [Control Hanging Punctuation](/slides/tr/cpp/text-formatting/#control-hanging-punctuation) bölümlerine bakın.
 
-[IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) yöntemi, metin yerleşiminden sonra bir paragrafın kapladığı satırları, otomatik kaydırmayı da dahil ederek sayar. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken kullanışlıdır.
+Bir paragrafın metin yerleşiminden sonra kapladığı satır sayısını, otomatik kaydırma dahil, saymak için [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) kullanın. Bu, sunum şablonlarında metin uzunluğunu ve düzenini kontrol ederken faydalıdır.
 
-Bir paragraf, [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/) içinde bir öğedir ve birkaç render edilmiş satır kaplayabilir. Paragraf içinde açık bir satır sonu, başka bir paragraf oluşturmadan yeni bir satır başlatır. Otomatik kaydırma, mevcut genişliğe göre satırları oluşturur; metne açık satır sonu eklemez. Bu yüzden paragraf saymak ya da satır sonu karakterlerini saymak render edilmiş satır sayısını vermez.
+Bir paragraf, [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/) içinde bir öğedir ve birden çok render edilmiş satır kaplayabilir. Paragraf içinde açık bir satır sonu yeni bir satır zorlar ancak başka bir paragraf oluşturmaz. Otomatik kaydırma, metne açık satır sonları eklemeden mevcut genişliğe göre satırlar oluşturur. Bu nedenle paragrafları veya satır sonu karakterlerini saymak render edilmiş satır sayısını vermez.
 
-Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şekli daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) etkinleştirir ve [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) devre dışı bırakır; böylece şekil genişliği, metni otomatik küçültmeden kaydırmayı kontrol eder. Her ölçüm [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) kullanır. Şekil ölçüleri puan cinsindendir. Son olarak, örnek bir paragraf daha ekler ve metin çerçevesindeki satır sayılarını toplar.
+Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şekli daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, şekil genişliğinin metni otomatik olarak küçültmeden veya şekli yeniden boyutlandırmadan kaydırmayı kontrol etmesi için [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) etkinleştirir ve [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) devre dışı bırakır. Her ölçüm [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) kullanır. Şekil boyutları puan cinsindendir. Son olarak, örnek başka bir paragraf ekler ve metin çerçevesi boyunca satır sayısını toplar:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -585,19 +585,19 @@ Console::WriteLine(u"Total lines in the text frame: {0}", totalLineCount);
 presentation->Dispose();
 ```
 
-Bu metin ve ölçülerle şeklin daraltılması satır sayısını artırırken, metni kısa dizeyle değiştirmek azaltır. Kesin sayılar yazı tipi bulunabilirliği, ikame, boyut, kenar boşlukları, girinti, kaydırma ve otomatik uyarlama ayarlarıyla değişebilir. Şablonu kontrol ederken hedef ortama yönelik yazı tiplerini ve düzen ayarlarını kullanın.
+Bu metin ve bu boyutlarla, şekli daraltmak satır sayısını artırırken, metni kısa dizeyle değiştirmek onu azaltır. Kesin sayılar, kullanılabilir yazı tipi ve ikamesi, yazı tipi boyutu, kenar boşlukları, girinti, kaydırma ve otomatik sığdırma ayarlarıyla değişebilir. Bir şablonu kontrol ederken hedef ortam için öngörülen yazı tiplerini ve düzen ayarlarını kullanın.
 
-Satır sayısı yalnız başına metnin kapsayıcısının dışına taşıp taşmadığını belirlemez. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralığı ve otomatik uyarlama davranışı da önemlidir; kaydırma devre dışı bırakıldığında tek bir satır bile mevcut genişliği aşabilir.
+Satır sayısı tek başına, metnin kapsayıcısını aşması konusunda yeterli değildir. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralığı ve otomatik sığdırma davranışı da önemlidir; kaydırma devre dışı ise tek bir satır bile mevcut genişliği aşabilir.
 
-## **Paragraf İçeriğini İçe/Dışa Aktarma**
+## **Paragraf İçeriğini İçe ve Dışa Aktarma**
 
-HTML kullanarak metni bir sunuma getirebilir veya mevcut paragrafları dışarıda kullanım için dışa aktarabilirsiniz. Bu bölüm ayrıca tablolar içindeki paragraflar dahil bireysel paragrafları görsel olarak nasıl oluşturacağınızı gösterir.
+Metni bir sunuma getirmek veya mevcut paragrafları dışarıda kullanmak için HTML kullanın. Bu bölüm ayrıca bireysel paragrafları resim olarak render etmeyi, tablo hücrelerindeki paragraflar dahil, gösterir.
 
 ### **HTML Metnini Paragraflara İçe Aktarma**
 
-[ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) yöntemi, HTML işaretlemesini bir metin çerçevesindeki paragraf ve bölümlere dönüştürür.
+[ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) kullanarak HTML işaretlemesini bir metin çerçevesindeki paragraflara ve bölümlere dönüştürün.
 
-Bu C++ örneği bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) yöntemine geçirir. Metin çerçevesinin varsayılan paragrafını temizler, böylece çerçeve yalnızca içe aktarılan içeriği içerir. Dikdörtgen şekil, slaytın her iki kenarında 10 puanlık bir kenar boşluğu bırakır:
+Bu C++ örneği bir dosyadan HTML okur ve işaretlemesini [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) metoduna gönderir. Metin çerçevesinin varsayılan paragrafını temizler, böylece çerçeve yalnızca içe aktarılan içeriği içerir. Dikdörtgen şekil, slaytın her iki yanında 10 puanlık bir kenar boşluğu bırakır:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -633,16 +633,16 @@ presentation->Dispose();
 
 ### **Paragraf Metnini HTML'ye Dışa Aktarma**
 
-[ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) yöntemi, seçili paragraf aralığını HTML olarak dışa aktarır. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun yazı tipi, boyutu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) ayarı, ihracatcının biçimlendirme kalıtımını ne kadar takip edeceğini kontrol eder.
+[ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) kullanarak seçili paragraf aralığını HTML olarak dışa aktarın. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun yazı tipi, boyutu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) ayarı, dönüştürücünün biçimlendirme mirasını ne kadar takip edeceğini kontrol eder.
 
-[örnek sunumu](text-inheritance.pptx) indirin ve uygulamanın çalışma dizinine yerleştirin. İlk slaytı, içinde "Inherited text; explicit red 18pt" metni bulunan bir metin şekli içerir. Giriş, kasıtlı olarak birkaç biçimlendirme seviyesini kullanır:
+[the sample presentation](text-inheritance.pptx) dosyasını indirin ve uygulamanın çalışma dizinine yerleştirin. İlk slaytı, "Inherited text; explicit red 18pt" metniyle bir metin şekli içerir. Giriş, bilinçli olarak birkaç biçimlendirme seviyesi kullanır:
 
-- Sunumun varsayılan metin stili Calibri ve 28 pt boyutunu sağlar.
+- Sunumun varsayılan metin stili Calibri ve 28 pt boyut sağlar.
 - Metin çerçevesinin birinci seviye metin stili mavi metin ve italik sağlar.
-- Paragraf açıkça kalın metin ayarlar.
-- İkinci bölüm, "explicit red 18pt", kırmızı metin ve 18 pt boyutunu açıkça ayarlar.
+- Paragraf, kalın metni açıkça ayarlar.
+- İkinci bölüm, "explicit red 18pt", kırmızı metni ve 18 pt boyutu açıkça ayarlar.
 
-Aşağıdaki örnek aynı paragrafları üç kez dışa aktarır. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) nesnesi dışa aktarım metoduna geçirilir ve her sonuç ayrı bir UTF-8 HTML dosyasına yazılır:
+Aşağıdaki örnek aynı paragrafları üç kez dışa aktarır. Dışa aktarma yöntemine [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) geçirir ve her sonucu ayrı bir UTF-8 HTML dosyası olarak yazar:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -689,23 +689,61 @@ else
 presentation->Dispose();
 ```
 
-Oluşturulan HTML, ilk bölüm için aşağıdaki CSS'i içerir, "Inherited text; ". Tablo ilgili bildirimleri listeler; diğer oluşturulan özellikler açıklık için dışlanmıştır.
+Oluşturulan HTML, ilk bölüm için aşağıdaki CSS'i içerir, "Inherited text; ". Tablo ilgili bildirimleri listeler; diğer oluşturulan özellikler açıklık için çıkarılmıştır.
 
 | Çıktı | İlk bölüm için ilgili CSS | Görünüm |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Calibri mevcutsa 28 pt, mavi, kalın, italik metin. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; sayfa veya tarayıcı yazı tipi ailesi ve boyutunu sağlar. |
-| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; sayfa veya tarayıcı yazı tipi ailesi, boyutu, rengi ve italik stilini sağlar. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin, Calibri'de 28 pt, eğer bu yazı tipi mevcutsa. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; çevre sayfa veya tarayıcı yazı tipi ailesi ve boyutunu sağlar. |
+| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; çevre sayfa veya tarayıcı yazı tipi ailesi, boyutu, rengi ve italik stili sağlar. |
 
-İkinci bölüm tüm üç çıktıda `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini korur. Ayrıca `All` ve `TextBox` ile italik kalır, `ParagraphOnly` ile değildir. Kalıtımı kısıtlamak, bir paragraf veya bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
+İkinci bölüm, üç çıktının tamamında `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini korur. Ayrıca `All` ve `TextBox` ile italik stilini korur, ancak `ParagraphOnly` ile korumaz. Mirası kısıtlamak, bir paragraf veya bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
 
-Dosyaları aynı tarayıcıda açarak karşılaştırın. Kısıtlanmış iki modda, eksik CSS özellikleri hedef sayfanın stilleri veya tarayıcı varsayılanları tarafından çözülür; bu nedenle ortaya çıkan görünüm HTML'nin nerede kullanıldığına bağlıdır.
+Dosyaları aynı tarayıcıda açarak karşılaştırın. İki kısıtlı modda, atlanan CSS özellikleri hedef sayfanın stilleri veya tarayıcı varsayılanları tarafından çözülür; bu nedenle ortaya çıkan görünüm HTML'nin nerede kullanıldığına bağlıdır.
 
-### **HTML Pano Parçası Oluşturma**
+### **Dışa Aktarılan Paragrafları UTF-8 HTML Olarak Kaydetme**
 
-[TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) ayarını `false` olarak normal HTML, `true` olarak pano başlığı içerecek şekilde ayarlayın. Başlık, çevredeki HTML'nin (`StartHTML` ve `EndHTML`) ve yapıştırılacak parçanın (`StartFragment` ve `EndFragment`) UTF-8 byte offsetlerini verir.
+[ITextToHtmlConversionOptions::set_EncodingName](https://reference.aspose.com/slides/cpp/aspose.slides.export/itexttohtmlconversionoptions/set_encodingname/) [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) tarafından döndürülen HTML dizesinde bildirilen karakter setini ayarlar. Bu dizeyi kaydettiğinizde, [File::WriteAllText](https://reference.aspose.com/slides/cpp/system.io/file/writealltext/) metoduna verdiğiniz kodlama, diske yazılan baytları belirler. Örnek, her ikisi için de UTF-8 kullanır, böylece tarayıcılar çok dilli metni doğru şekilde çözer.
 
-Bu örnek iki biçimlendirilmiş paragrafı normal HTML (`html`) ve bir HTML pano parçası (`clipboardHtml`) olarak dışa aktarır. Parçayı sistem panosuna yazmak ayrı bir uygulama adımıdır. Ham HTML pano baytlarını kabul eden bir pano API'si, BOM olmadan UTF-8 gerektirir.
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraphCollection.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/TextToHtmlConversionOptions.h>
+#include <system/io/file.h>
+#include <system/text/utf8_encoding.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System;
+using namespace System::IO;
+using namespace System::Text;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+shape->get_TextFrame()->set_Text(u"Café | Ωω | 日本語 | 😀");
+
+auto options = MakeObject<TextToHtmlConversionOptions>();
+options->set_EncodingName(u"utf-8");
+options->set_AddClipboardFragmentHeader(false);
+
+auto paragraphs = shape->get_TextFrame()->get_Paragraphs();
+auto html = paragraphs->ExportToHtml(0, paragraphs->get_Count(), options);
+File::WriteAllText(u"paragraphs.html", html, MakeObject<UTF8Encoding>(false));
+
+presentation->Dispose();
+```
+
+Kaydedilen dosya `charset=utf-8` bildirir ve bayt sırası işareti olmadan UTF-8 baytları içerir. `paragraphs.html` dosyasını bir tarayıcıda açmak “Café | Ωω | 日本語 | 😀” gösterir.
+
+### **HTML Panoya Parçacık Oluşturma**
+
+[TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) ayarını normal HTML için `false`, panoya başlık eklemek için `true` yapın. Başlık, çevre HTML'nin (`StartHTML` ve `EndHTML`) ve yapıştırılacak parçacığın (`StartFragment` ve `EndFragment`) UTF-8 bayt ofsetlerini verir.
+
+Bu örnek, iki biçimlendirilmiş paragrafı normal HTML (`html`) ve bir HTML panoya parçacık (`clipboardHtml`) olarak dışa aktarır. Parçacığı sistem panosuna yazmak ayrı bir uygulama adımıdır. Ham HTML panoya baytlarını kabul eden bir panoya API'si, BOM olmadan UTF-8 gerektirir.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -738,19 +776,19 @@ auto clipboardHtml = paragraphs->ExportToHtml(0, paragraphs->get_Count(), option
 presentation->Dispose();
 ```
 
-### **Paragrafı Görsel Olarak Oluşturma**
+### **Bir Paragrafı Resim Olarak Render Etme**
 
-[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) bireysel paragrafı doğrudan oluşturur ve bir [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/) döndürür. Sonucu bir dosyaya veya akışa [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) ile kaydedebilirsiniz. İçeren şekli oluşturmanıza veya bitmap'i manuel olarak kırpmanıza gerek yoktur.
+[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) doğrudan bireysel bir paragrafı render eder ve bir [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/) döndürür. Sonucu bir dosyaya veya akışa [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) ile kaydedin. İçeren şekli render etmenize veya bitmap'i manual olarak kırpmanıza gerek yoktur.
 
-[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) paragraf bulunamazsa, geçerli bir render sınırı yoksa veya oluşturulamıyorsa `nullptr` döndürebilir. Kaydetmeden önce sonucu kontrol edin ve kullanılan görüntüyü işlem sonrası yok edin.
+[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) paragraf, üst koleksiyonda bulunamazsa, geçerli bir render sınırı yoksa veya render edilemiyorsa `nullptr` döndürebilir. Kaydetmeden önce sonucu kontrol edin ve kullanım sonrası döndürülen görüntüyü serbest bırakın.
 
-#### **Varsayılan Ölçekte Paragraf Oluşturma**
+#### **Paragrafı Varsayılan Ölçekte Render Etme**
 
-Örnek `sample.pptx` adlı bir sunumu kullanır; bu sunumun ilk şekli üç paragraf içeren bir metin kutusudur.
+Örnek, bir slaytı olan ve ilk şekli üç paragraf içeren bir metin kutusu olan `sample.pptx` dosyasını kullanır.
 
 ![Üç paragraf içeren metin kutusu](paragraph_to_image_input.png)
 
-Aşağıdaki örnek, indeks 1'deki ikinci paragrafı seçer ve ölçek parametreleri olmadan [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) çağırır. Şeklin gerekli paragrafı içerdiğini ve render'ın bir görüntü döndürdüğünü doğrular, ardından [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) ile PNG formatında kaydeder. Görüntü kaydedildikten sonra yok edilir.
+Aşağıdaki örnek, indeks 1'deki ikinci paragrafı seçer ve [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) metodunu ölçek parametreleri olmadan çağırır. Şeklin gerekli paragrafı içerdiğini ve render işleminin bir görüntü döndürdüğünü kontrol eder, ardından [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) ile PNG formatında kaydeder. Örnek, kaydettikten sonra görüntüyü serbest bırakır.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -793,11 +831,11 @@ presentation->Dispose();
 
 Sonuç:
 
-![Paragraf görseli](paragraph_to_image_output.png)
+![Paragraf görüntüsü](paragraph_to_image_output.png)
 
-#### **Tablo Hücresinde Ölçekli Paragraf Oluşturma**
+#### **Bir Tablo Hücresinde Paragrafı Ölçeklendirme ile Render Etme**
 
-`float scaleX` ve `float scaleY` parametrelerini kabul eden [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) aşırı yüklemesini kullanarak yatay ve dikey ölçek faktörlerini ayarlayın. Aşağıdaki örnek bir tablo oluşturur, paragrafı ilk hücresinde varsayılan genişlik ve yüksekliğinin iki katı boyutta render eder ve sonucu PNG görüntüsü olarak kaydeder.
+[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) metodunun `float scaleX` ve `float scaleY` parametrelerini kabul eden aşırı yüklemesini kullanarak yatay ve düşey ölçek faktörlerini ayarlayın. Aşağıdaki örnek bir tablo oluşturur, paragrafı ilk hücresinde varsayılan genişliğinin ve yüksekliğinin iki katı olarak render eder ve sonucu PNG görüntüsü olarak kaydeder.
 
 ```cpp
 #include <DOM/IParagraph.h>
@@ -835,26 +873,26 @@ else
 presentation->Dispose();
 ```
 
-`1` faktörü ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişlik ve yüksekliği yaklaşık iki katına çıkarır ve piksel sayısını dört katına yükseltir. Daha büyük faktörler, yakınlaştırma veya yüksek çözünürlük çıktısı için daha keskin metin üretir, ancak bellek kullanımı ve dosya boyutunu artırır. `1` altındaki faktörler daha az detaylı, daha küçük görüntüler üretir. En boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak uzatır.
+`1` ölçek faktörü, ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişliği ve yüksekliği yaklaşık iki kat olan bir görüntü üretir, bu da piksel sayısını dört kat artırır. Daha büyük faktörler, yakınlaştırma veya yüksek çözünürlüklü çıktı için genellikle daha keskin metin üretir, ancak bellek kullanımı ve dosya boyutunu da artırır. `1`'in altındaki faktörler, daha az ayrıntılı daha küçük görüntüler üretir. Paragrafın en‑boy oranını korumak için eşit faktörler kullanın; farklı yatay ve düşey faktörler çıktıyı bağımsız olarak uzatır.
 
-[IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) ile tüm bir şekli render etmek, çıktının şeklin doldurması, kenarlığı veya diğer görsel bağlamı içermesi gerektiğinde kullanışlıdır. Yalnızca paragraf görseli için [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) kullanın.
+Çıktının şeklin doldurmasını, kenarlığını veya diğer görsel bağlamını içermesi gerektiğinde, [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) ile bütün bir şekli render etmek hâlâ faydalıdır. Yalnızca paragraf görüntüsü için [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) kullanın.
 
 ## **SSS**
 
-**Metin çerçevesi içinde satır kaydırmayı tamamen devre dışı bırakabilir miyim?**
+**Bir metin çerçevesi içinde satır kaydırmayı tamamen devre dışı bırakabilir miyim?**
 
-Evet. [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) yöntemini kullanarak kaydırmayı devre dışı bırakabilirsiniz; böylece satırlar metin çerçevesinin kenarlarında kırılmaz.
+Evet. Satırların metin çerçevesinin kenarlarında kırılmaması için kaydırmayı devre dışı bırakmak üzere [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) kullanın.
 
-**Belirli bir paragrafın slayt üzerindeki kesin sınırlarını nasıl elde edebilirim?**
+**Belirli bir paragrafın slayt üzerindeki tam sınırlamalarını nasıl alabilirim?**
 
-[IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) yöntemiyle paragrafın sınırlayıcı dikdörtgenini alabilirsiniz. [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) ise tek bir bölümün sınırlarını verir.
+[IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) kullanarak paragrafın sınırlayıcı dikdörtgenini alın. [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) bireysel bir bölümün sınırlarını sağlar.
 
-**Paragraf hizalaması (sol, sağ, orta veya iki taraflı) nerede kontrol edilir?**
+**Paragraf hizalaması (sol, sağ, orta veya iki kenara yaslama) nerede kontrol edilir?**
 
-[IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) paragraf düzeyinde bir ayardır ve bireysel bölüm biçimlendirmesinden bağımsız olarak tüm paragrafa uygulanır.
+[IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) paragraf düzeyinde bir ayardır ve bireysel bölüm biçimlendirmesine bakılmaksızın tüm paragrafa uygulanır.
 
 Her satır içinde farklı yazı tipi boyutlarına sahip bölümleri dikey olarak hizalamak için [Align Fonts Within a Line](/slides/tr/cpp/text-formatting/#align-fonts-within-a-line) bölümüne bakın.
 
-**Paragrafın bir kısmı için denetleme dilini ayarlayabilir miyim?**
+**Bir paragrafın bir bölümü için denetleme dilini ayarlayabilir miyim?**
 
-Evet. [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) tek tek bölümlere uygulanabilir; böylece bir paragrafta birden fazla dilde metin bulunabilir.
+Evet. Bireysel bölümler için [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) kullanın; böylece bir paragraf birden çok dilde metin içerebilir.

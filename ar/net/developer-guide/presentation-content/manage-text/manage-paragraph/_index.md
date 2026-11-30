@@ -12,10 +12,10 @@ keywords:
 - إضافة فقرة
 - إدارة النص
 - إدارة الفقرة
-- إدارة النقطة
-- إزاحة الفقرة
-- إزاحة متدلية
-- نقطة الفقرة
+- إدارة الرصاصة
+- تراجع الفقرة
+- تراجع معلق
+- رصاصة الفقرة
 - قائمة مرقمة
 - قائمة نقطية
 - خصائص الفقرة
@@ -30,25 +30,25 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "تعلم كيفية إنشاء وتنسيق الفقرات، الأقسام، النقاط، القوائم المرقمة، الإزاحات، محتوى HTML، وصور الفقرات باستخدام Aspose.Slides for .NET."
+description: "تعرف على كيفية إنشاء وتنسيق الفقرات، والجزءات، والرصاص، والقوائم المرقمة، والمسافات البادئة، ومحتوى HTML، وصور الفقرات باستخدام Aspose.Slides لـ .NET."
 ---
 ## **نظرة عامة**
 
-تمثل Aspose.Slides for .NET النص كهرمية من إطارات النص، الفقرات، والأقسام:
+Aspose.Slides for .NET تمثل النص كهرمية من إطارات النص، الفقرات، والجزءات:
 
-* [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) يمثل حاوية النص داخل الشكل ويوفر إمكانية الوصول إلى مجموعة الفقرات الخاصة به.
-* [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) يمثل فقرة واحدة في إطار النص ويوفر إمكانية الوصول إلى أقسامها وتنسيق مستوى الفقرة.
-* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) يمثل وحدة تشغيل نص داخل الفقرة. يمكن لكل قسم أن يحتوي على نصه الخاص وتنسيق على مستوى الأحرف.
+* [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) يمثل حاوية النص داخل الشكل ويوفر الوصول إلى مجموعة الفقرة الخاصة به.
+* [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) يمثل فقرة واحدة داخل إطار النص ويوفر الوصول إلى الجزءات وتنسيق مستوى الفقرة.
+* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) يمثل تشغيل نص داخل الفقرة. يمكن لكل جزء أن يحتوي على نصه الخاص وتنسيق مستوى الأحرف.
 
-يمكن للفقرة بذلك أن تحتوي على نص بخطوط، ألوان، أحجام، وتنسيقات أخرى مختلفة باستخدام أقسام متعددة.
+وبالتالي يمكن للفقرة أن تحتوي على نص بخطوط، ألوان، أحجام، وتنسيقات أخرى مختلفة باستخدام عدة جزءات.
 
 ## **إنشاء وتنسيق الفقرات**
 
-إنشاء فقرات في إطار النص الخاص بالشكل واستخدام الأقسام لتنسيق وحدات تشغيل النص الفردية. يوضح هذا القسم كيفية دمج أقسام متعددة داخل كل فقرة وتطبيق ألوان، أحجام خطوط، وأنماط مختلفة.
+إنشاء فقرات داخل إطار النص الخاص بالشكل واستخدام الجزءات لتنسيق تشغيلات النص الفردية. يوضح هذا القسم كيفية دمج عدة جزءات داخل كل فقرة وتطبيق ألوان، أحجام خطوط، وأنماط مختلفة.
 
-### **إنشاء فقرات مع أقسام متعددة**
+### **إنشاء فقرات مع عدة جزءات**
 
-يقوم المثال التالي بلغة C# بإنشاء ثلاث فقرات، كل منها يحتوي على ثلاث وحدات تشغيل نص في مجموعة [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/) . يعيد استخدام الفقرة الافتراضية وقسمها الفارغ، ثم يضيف الفقرات والأقسام المتبقية. يتم تطبيق التنسيق عبر [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/): القسم الأول في كل فقرة يكون أحمر، غامق، وبحجم 15 نقطة؛ الثاني أزرق، مائل، وبحجم 18 نقطة. يحتفظ القسم الثالث بتنسيقه الافتراضي:
+المثال التالي بلغة C# ينشئ ثلاث فقرات، كل منها يحتوي على ثلاث تشغيلات نصية في مجموعة [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/). يعيد استخدام الفقرة الافتراضية والجزء الفارغ، ثم يضيف الفقرات والجزءات المتبقية. يتم تطبيق التنسيق عبر [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/): الجزء الأول في كل فقرة أحمر، غامق، وبحجم 15 نقطة؛ الثاني أزرق، مائل، وبحجم 18 نقطة. الجزء الثالث يحتفظ بالتنسيق الافتراضي:
 
 ```csharp
 using System.Drawing;
@@ -107,15 +107,15 @@ for (var paragraphIndex = 0; paragraphIndex < paragraphCount; paragraphIndex++)
 presentation.Save("paragraphs_with_portions.pptx", SaveFormat.Pptx);
 ```
 
-## **إنشاء القوائم النقطية والمرقمة**
+## **إنشاء قوائم نقطية ومرقمة**
 
-تنظيم نص الفقرة في قوائم باستخدام الرموز أو الأرقام أو الصور المخصصة. تغطي الأمثلة في هذا القسم تنسيق النقاط، القوائم المتدرجة، وتحديد أرقام بدء مخصصة.
+تنظيم نص الفقرة في قوائم باستخدام رموز، أرقام، أو صور مخصصة. تغطي الأمثلة في هذا القسم تنسيق النقاط، القوائم المتعددة المستويات، وأعداد البدء المخصصة.
 
 ### **إنشاء قائمة نقطية أو مرقمة**
 
-تجعل النقاط والترقيم العناصر ذات الصلة أسهل للقراءة. في Aspose.Slides، يتم تعريف إعدادات القائمة عبر [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/).
+تسهل النقاط والترقيم قراءة العناصر ذات الصلة. في Aspose.Slides يتم تعريف إعدادات القوائم عبر [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/).
 
-يضيف هذا المثال بلغة C# نقطة رمزية وعنصر مرقم إلى نفس إطار النص. يحدد [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) نوع النقطة، بينما يزود [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) الرمز و [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) يحدد نمط الترقيم. يستخدم العنصران نقاطًا سوداء بارتفاع 100 بالمائة وإزاحة فقرة 25 نقطة:
+يضيف هذا المثال بلغة C# نقطة رمزية وعنصر مرقم إلى نفس إطار النص. [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) يحدد نوع النقطة، بينما [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) يوفر الرمز و[IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) يحدد نمط الترقيم. يستخدم العنصران نقاطًا سوداء بارتفاع 100 بالمئة وتراجع فقرة 25 نقطة:
 
 ```csharp
 using System;
@@ -155,9 +155,9 @@ presentation.Save("bulleted_and_numbered_list.pptx", SaveFormat.Pptx);
 
 ### **استخدام نقاط صورة**
 
-تتيح لك نقاط الصورة استخدام صورة مخصصة بدلاً من رمز أو رقم.
+تتيح نقاط الصورة استخدام صورة مخصصة بدلاً من رمز أو رقم.
 
-يضيف هذا المثال بلغة C# صورة إلى مجموعة صور العرض التقديمي كـ [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) ويستخدمها كقائمة نقطية للفقرة. يضبط [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) لاستخدام نقطة صورة ويعين الصورة عبر [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/). يتم ضبط [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) على 100 بالمائة لتحديد حجم النقطة نسبة إلى نص الفقرة:
+يضيف هذا المثال بلغة C# صورة إلى مجموعة صور العرض كـ [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) ويستخدمها كنقطة فقرة. يضبط [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) لاستخدام نقطة صورة ويعين الصورة عبر [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/). يتم ضبط [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) على 100 بالمئة لتحديد حجم النقطة نسبةً إلى نص الفقرة:
 
 ```csharp
 using Aspose.Slides;
@@ -185,9 +185,9 @@ presentation.Save("picture_bullet.ppt", SaveFormat.Ppt);
 
 ### **إنشاء قائمة متعددة المستويات**
 
-قم بتعيين [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) لتحديد الفقرات في مستويات مختلفة من القائمة. المستوى العلوي له عمق `0`.
+اضبط [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) لتحديد مستويات الفقرات داخل القائمة. المستوى العلوي له عمق `0`.
 
-يحدد هذا المثال بلغة C# قيم [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) من 0 إلى 3 لأربع فقرات، مما ينشئ تسلسلًا هرميًا داخل إطار نص واحد. تستخدم كل فقرة نقطة رمزية، مع تبديل [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) بين نقطة دائرية وواصلة لتمييز المستويات المتجاورة:
+يعين هذا المثال بلغة C# قيم [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) من 0 إلى 3 لأربع فقرات، مكونًا هرماً داخل إطار نص واحد. تستخدم كل فقرة نقطة رمز، مع تبديل [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) بين نقطة دائرية وواصلة لتمييز المستويات المتجاورة:
 
 ```csharp
 using System;
@@ -240,9 +240,9 @@ presentation.Save("multilevel_list.pptx", SaveFormat.Pptx);
 
 ### **بدء عناصر القائمة المرقمة بقيم مخصصة**
 
-استخدم [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) لتعيين الرقم الأولي المعروض للفقرة المرقمة.
+استخدم [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) لتحديد الرقم الأول المعروض لفقرة مرقمة.
 
-يحدد هذا المثال بلغة C# [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) لاستخدام الترقيم لثلاث فقرات ويعين قيم [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) بـ 2، 3، و7. يتم تكوين القيمة الابتدائية بشكل منفصل لكل فقرة، مما يسمح للرقم المعروض بتخطي القيم:
+هذا المثال بلغة C# يضبط [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) لاستخدام الترقيم لثلاث فقرات ويعين قيم [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) 2، 3، و7. يتم تكوين القيمة الابتدائية بشكل منفصل لكل فقرة، مما يسمح بتخطي الأرقام المعروضة:
 
 ```csharp
 using Aspose.Slides;
@@ -275,15 +275,15 @@ presentation.Save("custom_numbered_list.pptx", SaveFormat.Pptx);
 
 ## **التحكم في تخطيط الفقرة وخصائص النهاية**
 
-ضبط هوامش الفقرة والمسافات لتحديد موضع السطر الأول والأسطر المتدفقة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن أقسام النص الظاهرة.
+ضبط هوامش الفقرة وتراجعاتها للتحكم في موضع السطر الأول والأسطر المغلفة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن جزءات النص المرئية.
 
-### **تعيين إزاحة السطر الأول**
+### **تعيين تراجع السطر الأول**
 
-استخدم الخاصية [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) للتحكم في إزاحة السطر الأول للفقرة. هذه الخاصية تحرك السطر الأول فقط بالنسبة إلى الهامش الأيسر للفقرة. القيمة الموجبة تحرك السطر الأول إلى اليمين، بينما تبقى الأسطر المتبقية محاذاة إلى جسم الفقرة.
+استخدم الخاصية [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) للتحكم في تراجع السطر الأول للفقرة. هذه الخاصية تحرك السطر الأول فقط بالنسبة لهامش الفقرة الأيسر. القيمة الموجبة تنقل السطر الأول إلى اليمين، بينما تبقى الأسطر المتبقية محاذاة إلى جسم الفقرة.
 
-استخدم [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) عندما تحتاج إلى تحريك الفقرة بأكملها. استخدم [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) عندما تحتاج إلى تحريك السطر الأول فقط.
+استخدم [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) عندما تحتاج إلى نقل الفقرة بالكامل. استخدم [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) عندما تحتاج إلى نقل السطر الأول فقط.
 
-يعطي المثال التالي ثلاث فقرات نفس قيمة [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) وهي 20 نقطة و قيم [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) بـ 0، 20، و40 نقطة. تبدأ الأسطر الأولى بفواصل متزايدة تدريجيًا، بينما تحتفظ الأسطر المتدفقة بنفس الهامش الأيسر:
+يعطي المثال التالي ثلاث فقرات نفس قيمة [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) البالغة 20 نقطة وقيم [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) 0، 20، و40 نقطة. تبدأ الأسطر الأولى عند إزاحات متزايدة تدريجيًا، بينما تحتفظ الأسطر المغلفة بنفس الهامش الأيسر:
 
 ```csharp
 using System.Drawing;
@@ -327,18 +327,19 @@ textFrame.Paragraphs.Add(thirdParagraph);
 presentation.Save("paragraph_indent.pptx", SaveFormat.Pptx);
 ```
 
-The result:
-![إزاحة السطر الأول للفقرات](first_line_indent.png)
+النتيجة:
 
-### **تعيين إزاحة متدلية**
+![The first-line indent of the paragraphs](first_line_indent.png)
 
-إزاحة متدلية هي تنسيق فقرة يبدأ فيه السطر الأول إلى اليسار من الأسطر المتبقية. في Aspose.Slides، يمكنك إنشاء هذا التأثير باستخدام الخاصية [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/). اضبط `Indent` على قيمة سالبة لتحريك السطر الأول إلى اليسار نسبة إلى جسم الفقرة.
+### **تعيين تراجع معلق**
 
-عمليًا، تحدد [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) موضع الجهة اليسرى لجسم الفقرة، وتحدد [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) موضع السطر الأول بالنسبة إلى ذلك الهامش. لإنشاء إزاحة متدلية، اضبط قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
+التراجع المعلق هو تخطيط فقرة يبدأ فيه السطر الأول إلى اليسار من الأسطر المتبقية. في Aspose.Slides يمكنك إنشاء هذا التأثير باستخدام الخاصية [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/). اضبط `Indent` إلى قيمة سالبة لنقل السطر الأول إلى اليسار بالنسبة إلى جسم الفقرة.
 
-هذا التنسيق مفيد للمراجع، الاقتباسات، مداخل القاموس، وغيرها من الفقرات التي يجب أن تكون الأسطر المتدفقة محاذية تحت جسم الفقرة بدلاً من الحرف الأول للسطر الأول.
+في الواقع، [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) يحدد الموضع الأيسر لجسم الفقرة، و[IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) يحدد موضع السطر الأول نسبةً إلى ذلك الهامش. لإنشاء تراجع معلق، اضبط قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
 
-يجمع المثال التالي بلغة C# قيم [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) بـ 40 و60 نقطة مع قيم [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) بـ -20 و-30 نقطة. في كل فقرة، يبدأ السطر الأول إلى اليسار من الأسطر المتدفقة؛ الفقرة الثانية لديها إزاحة متدلية أعمق:
+هذا التنسيق مفيد للمراجع، الفهارس، مداخل القاموس، وفقرات أخرى حيث يجب محاذاة الأسطر المغلفة تحت جسم الفقرة وليس تحت الحرف الأول للسطر.
+
+يماثل المثال التالي بلغة C# قيم [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) 40 و60 نقطة مع قيم [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) -20 و-30 نقطة. في كل فقرة يبدأ السطر الأول إلى اليسار من الأسطر المغلفة؛ الفقرة الثانية لها تراجع معلق أعمق:
 
 ```csharp
 using System.Drawing;
@@ -375,12 +376,13 @@ textFrame.Paragraphs.Add(secondParagraph);
 presentation.Save("hanging_indent.pptx", SaveFormat.Pptx);
 ```
 
-The result:
-![إزاحة متدلية للفقرات](hanging_indent.png)
+النتيجة:
+
+![The hanging indent of the paragraphs](hanging_indent.png)
 
 ### **تعيين خصائص تشغيل نهاية الفقرة**
 
-تتحكم الخاصية [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) في تنسيق علامة نهاية الفقرة. ينشئ المثال التالي [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) مع تعيين [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) إلى 48 نقطة و[IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) إلى Times New Roman. يعيّن هذا التنسيق إلى علامة النهاية للفقرة الثانية، مع ترك أقسام النص الظاهرة دون تغيير:
+تتحكم الخاصية [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) في تنسيق علامة نهاية الفقرة. ينشئ المثال التالي [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) مع ضبط [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) على 48 نقطة و[IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) على Times New Roman. يطبّق هذا التنسيق على علامة النهاية للفقرة الثانية، دون تغيير الجزءات النصية المرئية:
 
 ```csharp
 using Aspose.Slides;
@@ -410,15 +412,15 @@ textFrame.Paragraphs.Add(secondParagraph);
 presentation.Save("end_paragraph_format.pptx", SaveFormat.Pptx);
 ```
 
-## **إحصاء الأسطر المرسومة**
+## **عدد الأسطر التي يتم عرضها**
 
-لقواعد الفقرة التي تؤثر على الالتفاف التلقائي وعلامات الترقيم في نهايات الأسطر، راجع [التحكم في فاصل الأسطر](/slides/ar/net/text-formatting/#control-line-breaking) و[التحكم في علامات الترقيم المتدلية](/slides/ar/net/text-formatting/#control-hanging-punctuation).
+للقواعد المتعلقة بتغليف النص التلقائي وعلامات الترقيم عند نهايات الأسطر، راجع [Control Line Breaking](/slides/ar/net/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/net/text-formatting/#control-hanging-punctuation).
 
-استخدم [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) لعد الأسطر التي يشغلها الفقرة بعد تنسيق النص، بما في ذلك الالتفاف التلقائي. هذا مفيد عند فحص طول النص وتنسيقه في قوالب العروض التقديمية.
+استخدم [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) لحساب عدد الأسطر التي تحتلها الفقرة بعد تخطيط النص، بما في ذلك التغليف التلقائي. هذا مفيد عند فحص طول النص وتخطيط القوالب التقديمية.
 
-الفقرة هي عنصر واحد في [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/)، ويمكنها شغل عدة أسطر مرسومة. فاصل السطر الصريح داخل الفقرة يجبر على سطر جديد دون إنشاء فقرة أخرى. يخلق الالتفاف التلقائي أسطرًا استنادًا إلى العرض المتاح دون إدراج فواصل أسطر صريحة في النص. لذا لا يعطي عد الفقرات أو أحرف الفواصل عدد الأسطر المرسومة.
+الفقرة هي عنصر واحد في [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/)، ويمكن أن تحتل عدة أسطر معروضة. يُحدث كسر سطر صريح داخل الفقرة سطرًا جديدًا دون إنشاء فقرة إضافية. يُنشئ التغليف التلقائي أسطرًا بناءً على العرض المتاح دون إدراج كسر سطر صريح في النص. وبالتالي، عد الفقرات أو الأحرف الخاصة بكسور السطر لا يعطي عدد الأسطر المعروضة.
 
-ينشئ المثال التالي شكل نص، يُعد أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يمكّن المثال [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) ويعطل [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) بحيث يتحكم عرض الشكل في الالتفاف دون تصغير النص أو تغيير حجم الشكل تلقائيًا. يستخدم كل قياس [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). أبعاد الشكل بالنقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
+ينشئ المثال التالي شكل نص، يحسب أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يفعّل المثال [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) ويعطل [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) بحيث يتحكم عرض الشكل في التغليف دون تصغير النص أو تغيير حجم الشكل تلقائيًا. كل قياس يستخدم [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). أبعاد الشكل بالنقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
 
 ```csharp
 using System;
@@ -455,19 +457,19 @@ foreach (var currentParagraph in textFrame.Paragraphs)
 Console.WriteLine($"Total lines in the text frame: {totalLineCount}");
 ```
 
-مع هذا النص وهذه الأبعاد، يؤدي تضييق الشكل إلى زيادة عدد الأسطر، بينما يقلل استبدال النص بالسلسلة القصيرة عددها. قد تختلف الأعداد الدقيقة حسب توفر الخطوط والاستبدال، حجم الخط، الهوامش، الإزاحة، الالتفاف، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المتوقعة للبيئة المستهدفة عند فحص القالب.
+مع هذا النص وهذه الأبعاد، يؤدي تضييق الشكل إلى زيادة عدد الأسطر، بينما يقلل استبدال النص بالسلسلة القصيرة منه. قد تختلف الأعداد الدقيقة تبعًا لتوافر الخطوط والاستبدال، حجم الخط، الهوامش، التراجعات، التغليف، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المقصودة للبيئة المستهدفة عند فحص القالب.
 
-عدد الأسطر وحده لا يحدد ما إذا كان النص سيتعدى حاويته. الارتفاع المتاح، ارتفاعات الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة التلقائية مهم أيضًا؛ حتى سطر واحد قد يتجاوز العرض المتاح عندما يكون الالتفاف معطلاً.
+لا يحدد عدد الأسطر وحده ما إذا كان النص سيتجاوز الحاوية. ارتفاع المتاح، ارتفاع الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة التلقائية أيضًا مهم؛ حتى سطر واحد يمكن أن يتجاوز العرض المتاح عندما يكون التغليف معطلًا.
 
 ## **استيراد وتصدير محتوى الفقرة**
 
-استخدم HTML لجلب النص إلى عرض تقديمي أو لتصدير الفقرات الحالية للاستخدام خارجها. توضح هذه القسم أيضًا كيفية تحويل الفقرات الفردية إلى صور، بما في ذلك الفقرات داخل خلايا الجداول.
+استخدم HTML لإدخال النص إلى عرض تقديمي أو لتصدير الفقرات الحالية للاستخدام خارجها. يوضح هذا القسم أيضًا كيفية عرض الفقرات الفردية كصور، بما في ذلك الفقرات داخل خلايا الجداول.
 
-### **استيراد نص HTML إلى فقرات**
+### **استيراد نص HTML إلى الفقرات**
 
-استخدم [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) لتحويل ترميز HTML إلى فقرات وأقسام في إطار نص.
+استخدم [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) لتحويل ترميز HTML إلى فقرات وجزءات داخل إطار النص.
 
-يقوم هذا المثال بلغة C# بقراءة HTML من ملف ويمرر الترميز إلى [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/). يزيل الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل هامشًا قدره 10 نقاط على كل جانب من الشريحة:
+يقرأ هذا المثال بلغة C# HTML من ملف ويمرّر الترميز إلى [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/). يزيل الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل هامشًا يبلغ 10 نقاط على كل جانب من الشريحة:
 
 ```csharp
 using System.IO;
@@ -492,16 +494,16 @@ presentation.Save("html_text.pptx", SaveFormat.Pptx);
 
 ### **تصدير نص الفقرة إلى HTML**
 
-استخدم [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) لتصدير نطاق مختار من الفقرات كـ HTML. عند إعادة استخدام نص العرض التقديمي على موقع ويب، قد ترغب في الحفاظ على التنسيق المحلي دون نقل خط العرض أو حجمه أو أنماط صندوق النص. اضبط [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) للتحكم في مدى اتباع المُصدّر لتوارث التنسيق.
+استخدم [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) لتصدير مجموعة محددة من الفقرات كـ HTML. عند إعادة استخدام نص العرض على موقع ويب، قد ترغب في الحفاظ على التنسيق المحلي دون نقل خط العرض، الحجم، أو أنماط صندوق النص. اضبط [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) للتحكم في مدى متابعة المُصدّر للوراثة التنسيقية.
 
-قم بتنزيل [the sample presentation](text-inheritance.pptx) وضعه في دليل العمل للتطبيق. تحتوي شريحته الأولى على شكل نصي واحد بالنص "Inherited text; explicit red 18pt". يستخدم الإدخال عمدًا عدة مستويات تنسيق:
+حمّل [العرض التمثيلي](text-inheritance.pptx) وضعه في دليل عمل التطبيق. يحتوي شريحة العرض الأولى على شكل نص يحتوي على النص "Inherited text; explicit red 18pt". يستخدم الإدخال مستويات تنسيق متعددة عمدًا:
 
-- يوفّر نمط النص الافتراضي للعرض خط Calibri وحجم 28 نقطة.
-- يوفّر نمط النص من المستوى الأول لإطار النص نصًا أزرق ومائل.
-- تحدد الفقرة صراحة نصًا غامقًا.
-- يحدد القسم الثاني، "explicit red 18pt"، صراحة نصًا أحمر وحجم 18 نقطة.
+- النمط النصي الافتراضي للعرض يزود بـ Calibri وحجم 28 pt.
+- نمط النص من المستوى الأول لإطار النص يزود بنص أزرق ومائل.
+- الفقرة تحدد النص غامقًا صراحة.
+- الجزء الثاني، "explicit red 18pt"، يحدد نصًا أحمر وحجم 18 pt صراحة.
 
-يصدّر المثال الكامل التالي الفقرات نفسها ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML منفصل بترميز UTF-8:
+يصدّر المثال الكامل التالي الفقرات نفسها ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML UTF-8 منفصل:
 
 ```csharp
 using System.IO;
@@ -524,23 +526,52 @@ foreach (var mode in modes)
 }
 ```
 
-يحتوي HTML الناتج على CSS التالي للقسم الأول، "Inherited text; ". تُظهر الجدول التصريحات ذات الصلة؛ تم حذف الخصائص الأخرى المُنشأة للوضوح.
+يحتوي HTML الناتج على CSS التالي للجزء الأول، "Inherited text; ". تُظهر الجدول التعليمات ذات الصلة؛ تم حذف الخصائص الأخرى لتوضيح الهدف.
 
-| الإخراج | CSS ذو الصلة للقسم الأول | المظهر |
+| المخرجات | CSS ذات الصلة للجزء الأول | المظهر |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، غامق، مائل بحجم 28 نقطة في Calibri، إذا كان الخط متاحًا. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، غامق، مائل؛ تزوّد الصفحة أو المتصفح المحيط بخط العائلة والحجم. |
-| `ParagraphOnly.html` | `font-weight:bold` | نص غامق؛ تزوّد الصفحة أو المتصفح المحيط بخط العائلة، الحجم، اللون، والنمط المائل. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، غامق، مائل بحجم 28 pt بخط Calibri، إذا كان الخط متاحًا. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، غامق، مائل؛ الصفحة أو المتصفح يحدد خط العائلة والحجم. |
+| `ParagraphOnly.html` | `font-weight:bold` | نص غامق؛ الصفحة أو المتصفح يحدد خط العائلة، الحجم، اللون، والنمط المائل. |
 
-القسم الثاني يحتفظ بـ `color:#ff0000`، `font-size:18pt`، و`font-weight:bold` في جميع المخرجات الثلاثة. كما يحتفظ بالمائل مع `All` و`TextBox`، ولكن ليس مع `ParagraphOnly`. لذلك لا يؤدي تقييد التوارث إلى إزالة التنسيق الذي تم تعيينه صراحةً لفقرة أو قسم.
+يحتفظ الجزء الثاني بـ `color:#ff0000`، `font-size:18pt`، و`font-weight:bold` في جميع المخرجات الثلاث. كما يحتفظ بالمائل في `All` و`TextBox`، لكن ليس في `ParagraphOnly`. لذا فإن تقييد الوراثة لا يزيل التنسيق المحدد صراحةً للفقرة أو الجزء.
 
-افتح الملفات في نفس المتصفح للمقارنة بينها. في الوضعين المقيدين، تُحل الخصائص CSS المحذوفة بواسطة أنماط الصفحة الهدف أو إعدادات المتصفح الافتراضية، لذا يعتمد المظهر الناتج على مكان استخدام HTML.
+افتح الملفات في المتصفح نفسه للمقارنة. في الوضعين المقيدين، يتم حل خصائص CSS المحذوفة بواسطة أنماط صفحة الوجهة أو إعدادات المتصفح الافتراضية، لذا يعتمد المظهر النهائي على مكان استخدام HTML.
 
-### **إنشاء مقطع HTML من الحافظة**
+### **حفظ الفقرات المصدرة كـ HTML UTF-8**
 
-قم بتعيين [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) إلى `false` للحصول على HTML عادي أو `true` لتضمين رأس الحافظة. كلا الإستدعائين يعيدان سلسلة. يقدم الرأس إزاحات البايت UTF-8 للـ HTML المحيط (`StartHTML` و`EndHTML`) والمحتوى الذي سيُلصق (`StartFragment` و`EndFragment`).
+تحدد الخاصية [ITextToHtmlConversionOptions.EncodingName](https://reference.aspose.com/slides/net/aspose.slides.export/itexttohtmlconversionoptions/encodingname/) مجموعة الأحرف المعلن عنها في سلسلة HTML التي تُعيدها [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/). عند حفظ تلك السلسلة، يحدد الترميز الذي تمرره إلى `File.WriteAllText` البايتات الفعلية. استخدم نفس الترميز لكلا العملية حتى يتمكن المتصفح من فك تشفير النص متعدد اللغات بشكل صحيح.
 
-يصدّر هذا المثال فقرتين منسقتين كـ HTML عادي (`html`) وكمقطع HTML للحافظة (`clipboardHtml`). كتابة المقطع إلى حافظة النظام خطوة تطبيق منفصلة. تتطلب واجهة برمجة الحافظة التي تقبل بايتات HTML الخام UTF-8 بدون BOM.
+```csharp
+using System.IO;
+using System.Text;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+shape.TextFrame.Text = "Café | Ωω | 日本語 | 😀";
+
+var options = new TextToHtmlConversionOptions 
+{ 
+    EncodingName = "utf-8", 
+    AddClipboardFragmentHeader = false 
+};
+
+var paragraphs = shape.TextFrame.Paragraphs;
+var html = paragraphs.ExportToHtml(0, paragraphs.Count, options);
+File.WriteAllText("paragraphs.html", html, new UTF8Encoding(false));
+```
+
+يعلن الملف المحفوظ عن `charset=utf-8` ويحتوي على بايتات UTF-8. فتح `paragraphs.html` في المتصفح يحافظ على النص “Café | Ωω | 日本語 | 😀”.
+
+### **إنشاء مقطع HTML للضغط على الحافظة**
+
+اضبط [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) على `false` للحصول على HTML عادي أو `true` لإضافة رأس الحافظة. كلا الاستدعاءين يعيدان سلسلة. يضيف الرأس إزاحات بايت UTF-8 للـ HTML المحيط (`StartHTML` و`EndHTML`) والمحتوى المراد لصقه (`StartFragment` و`EndFragment`).
+
+يصدّر هذا المثال فقرتين منسقتين كـ HTML عادي (`html`) وكـ مقطع HTML للضغط على الحافظة (`clipboardHtml`). كتابة المقطع إلى الحافظة النظامية خطوة تطبيق منفصلة. تتطلب واجهة برمجة الحافظة التي تقبل بايتات HTML الخام UTF-8 بدون BOM.
 
 ```cs
 using Aspose.Slides;
@@ -561,19 +592,19 @@ options.AddClipboardFragmentHeader = true;
 var clipboardHtml = paragraphs.ExportToHtml(0, paragraphs.Count, options);
 ```
 
-### **تحويل فقرة إلى صورة**
+### **عرض الفقرة كصورة**
 
-يقوم [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) برسم فقرة فردية مباشرة ويعيد [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/). احفظ النتيجة إلى ملف أو تدفق باستخدام [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/). لست بحاجة إلى رسم الشكل المحتوي أو قص صورة bitmap يدويًا.
+يُعيد [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) صورة للفقرة الفردية مباشرةً ويُعيد كائنًا من نوع [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/). احفظ النتيجة إلى ملف أو تدفق باستخدام [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/). لا تحتاج إلى عرض الشكل المحتوي أو قص صورة يدوية.
 
-قد يعيد [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) `null` إذا لم يتم العثور على الفقرة في المجموعة الأصلية، أو لا تمتلك حدود عرض صالحة، أو لا يمكن رسمها. تحقق من النتيجة قبل حفظها وتخلص من الصورة المعادة بعد الاستخدام.
+يمكن أن يُعيد [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) قيمة `null` إذا لم تُعثر الفقرة في مجموعتها الأصلية، أو لا توجد حدود عرض صالحة، أو لا يمكن عرضها. افحص النتيجة قبل حفظها وتخلص من الصورة المرتجعة بعد الاستخدام.
 
-#### **رسم فقرة بالمقياس الافتراضي**
+#### **عرض الفقرة بالمقياس الافتراضي**
 
-يستخدم المثال عرضًا تقديميًا بشريحة واحدة حيث الشكل الأول هو صندوق نص يحتوي على ثلاث فقرات.
+يستخدم المثال عرضًا يحتوي شريحة واحدة، وشكلها الأول هو مربع نص يحتوي على ثلاث فقرات.
 
-![صندوق النص مع ثلاث فقرات](paragraph_to_image_input.png)
+![The text box with three paragraphs](paragraph_to_image_input.png)
 
-يختار المثال التالي الفقرة الثانية عند الفهرس 1 ويستدعي [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) دون معلمات المقياس. يتحقق من أن الشكل يحتوي على الفقرة المطلوبة وأن عملية الرسم تُعيد صورة قبل استدعاء [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) لحفظها بصيغة PNG. يحرّر تصريح `using` الصورة بعد الاستخدام.
+يختار المثال الفقرة الثانية بالمؤشر 1 ويستدعي [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) بدون معامل مقياس. يتحقق من أن الشكل يحتوي على الفقرة المطلوبة وأن العرض أعاد صورة قبل استدعاء [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) لحفظها بتنسيق PNG. يقوم بيان `using` بالتخلص من الصورة بعد الاستخدام.
 
 ```csharp
 using System;
@@ -604,12 +635,13 @@ else
 }
 ```
 
-The result:
-![صورة الفقرة](paragraph_to_image_output.png)
+النتيجة:
 
-#### **رسم فقرة في خلية جدول مع التحجيم**
+![The paragraph image](paragraph_to_image_output.png)
 
-استخدم نسخة [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) التي تقبل معلمات `float scaleX` و `float scaleY` لتعيين عوامل التحجيم الأفقي والرأسي. ينشئ المثال التالي جدولًا، يرسم الفقرة في خليةه الأولى بمقدار مرتين عرضها وارتفاعها الافتراضي، ويحفظ النتيجة كصورة PNG.
+#### **عرض الفقرة في خلية جدول مع المقياس**
+
+استخدم التحميل الزائد لـ [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) الذي يتقبل معاملات `float scaleX` و `float scaleY` لتحديد عوامل المقياس الأفقي والرأسي. ينشئ المثال جدولًا، ويعرض الفقرة في خليةه الأولى بعرض وارتفاع مضاعفين، ثم يحفظ النتيجة كصورة PNG.
 
 ```csharp
 using System;
@@ -636,24 +668,26 @@ else
 }
 ```
 
-العامل `1` يحافظ على هذا المحور بحجمه البكسلي الافتراضي. على سبيل المثال، `2` لكلا العاملين ينتج صورة عرضها وارتفاعها تقريبًا ضعف الأبعاد الافتراضية، ما يعني أربع مرات عدد البكسلات. عادةً ما تُنتج العوامل الأكبر نصًا أكثر حدة للتكبير أو الإخراج عالي الدقة، لكنها أيضًا تزيد من استهلاك الذاكرة وحجم الملف. العوامل أقل من `1` تُنتج صورًا أصغر مع تفاصيل أقل. استخدم عوامل متساوية للحفاظ على نسبة عرض الفقرة إلى ارتفاعها؛ العوامل الأفقية والرأسية المختلفة تمدّد الناتج بشكل مستقل.
+عامل المقياس `1` يحافظ على البكسل الافتراضي لهذا المحور. على سبيل المثال، `2` لكل العاملين ينتج صورة بعرض وارتفاع تقريبًا ضعف الأبعاد الافتراضية، أي أربعة أضعاف عدد البكسلات. العوامل الأكبر عمومًا تُنتج نصًا أكثر حدة للتكبير أو الإخراج عالي الدقة، لكنّها تزيد أيضًا من استهلاك الذاكرة وحجم الملف. العوامل الأقل من `1` تنتج صورًا أصغر بتفاصيل أقل. استخدم عوامل مساوية للحفاظ على نسبة أبعاد الفقرة؛ العوامل الأفقية والرأسية المختلفة تقوم بتمديد الناتج بشكل مستقل.
 
-لا يزال رسم شكل كامل باستخدام [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) مفيدًا عندما يجب أن يتضمن الناتج تعبئة الشكل، حدوده، أو سياقًا بصريًا آخر. للحصول على صورة للفقرة فقط، استخدم [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/).
+ما يزال عرض الشكل بالكامل باستخدام [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) مفيدًا عندما يجب أن يتضمن الإخراج تعبئة الشكل، حدوده، أو سياقه البصري الآخر. بالنسبة لصورة تحتوي على الفقرة فقط، استخدم [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/).
 
-## **الأسئلة الشائعة**
+## **الأسئلة المتكررة**
 
-**هل يمكنني تعطيل التفاف الأسطر داخل إطار النص تمامًا؟**
+**هل يمكن تعطيل التغليف داخل إطار النص تمامًا؟**
 
-نعم. اضبط [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) لتعطيل الالتفاف بحيث لا تنكسر الأسطر عند حواف إطار النص.
+نعم. اضبط [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) لتعطيل التغليف بحيث لا تنكسر الأسطر عند حواف إطار النص.
 
-**كيف يمكنني الحصول على الحدود الدقيقة على الشريحة لفقرة محددة؟**
+**كيف يمكن الحصول على حدود الفقرة المحددة داخل الشريحة؟**
 
-استخدم [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) لاسترجاع مستطيل الحد للفقرة. يوفر [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) حدود قسم فردي.
+استخدم [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) لاسترداد المستطيل المحيط بالفقرة. يوفر [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) حدود الجزء الفردي.
 
-**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، وسط، أو ضبط)؟**
+**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، وسط أو ضبط)؟**
 
-[IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) هو إعداد على مستوى الفقرة ويطبق على الفقرة بأكملها بغض النظر عن تنسيق الأقسام الفردية. لرؤية محاذاة الخطوط داخل السطر، راجع [محاذاة الخطوط داخل السطر](/slides/ar/net/text-formatting/#align-fonts-within-a-line).
+[IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) هو إعداد على مستوى الفقرة ويطبق على الفقرة بأكملها بغض النظر عن تنسيق الجزءات الفردية.
 
-**هل يمكنني تعيين لغة التدقيق لجزء من الفقرة؟**
+لضبط محاذاة الخطوط ذات الأحجام المختلفة داخل كل سطر، راجع [Align Fonts Within a Line](/slides/ar/net/text-formatting/#align-fonts-within-a-line).
 
-نعم. اضبط [IBasePortionFormat.LanguageId](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/languageid/) للأقسام الفردية، بحيث يمكن لفقرة واحدة أن تحتوي نصًا بأكثر من لغة.
+**هل يمكن تعيين لغة التدقيق لجزء من الفقرة؟**
+
+نعم. اضبط [IBasePortionFormat.LanguageId](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/languageid/) للجزءات الفردية، بحيث يمكن لفقرة واحدة احتواء نصوص بعدة لغات.

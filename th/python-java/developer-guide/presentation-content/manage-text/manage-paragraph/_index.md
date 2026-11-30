@@ -1,5 +1,5 @@
 ---
-title: จัดการย่อหน้าข้อความ PowerPoint ใน Python ผ่าน Java
+title: จัดการย่อหน้าข้อความ PowerPoint ด้วย Python ผ่าน Java
 linktitle: จัดการย่อหน้า
 type: docs
 weight: 40
@@ -8,47 +8,47 @@ aliases:
   - /python-java/paragraph/
   - /python-java/portion/
 keywords:
-- เพิ่มข้อความ
-- เพิ่มย่อหน้า
-- จัดการข้อความ
-- จัดการย่อหน้า
-- จัดการ bullet
-- เยื้องย่อหน้า
-- เยื้องห้อย
-- bullet ย่อหน้า
-- รายการลำดับเลข
-- รายการ bullet
-- คุณสมบัติของย่อหน้า
-- นำเข้า HTML
-- ข้อความเป็น HTML
-- ย่อหน้าเป็น HTML
-- ย่อหน้าเป็นภาพ
-- ข้อความเป็นภาพ
-- ส่งออกย่อหน้า
-- PowerPoint
-- งานนำเสนอ
-- Python
-- Java
-- Aspose.Slides
-description: "เรียนรู้วิธีสร้างและจัดรูปแบบย่อหน้า, portion, bullet, รายการลำดับเลข, การเยื้อง, เนื้อหา HTML, และภาพย่อหน้าด้วย Aspose.Slides สำหรับ Python ผ่าน Java."
+  - เพิ่มข้อความ
+  - เพิ่มย่อหน้า
+  - จัดการข้อความ
+  - จัดการย่อหน้า
+  - จัดการสัญลักษณ์หัวข้อ
+  - การเยื้องย่อหน้า
+  - เยื้องแขวน
+  - สัญลักษณ์หัวข้อย่อหน้า
+  - รายการเลขลำดับ
+  - รายการสัญลักษณ์หัวข้อ
+  - คุณสมบัติย่อหน้า
+  - นำเข้า HTML
+  - ข้อความเป็น HTML
+  - ย่อหน้าเป็น HTML
+  - ย่อหน้าเป็นภาพ
+  - ข้อความเป็นภาพ
+  - ส่งออกย่อหน้า
+  - PowerPoint
+  - งานนำเสนอ
+  - Python
+  - Java
+  - Aspose.Slides
+description: "เรียนรู้วิธีสร้างและกำหนดรูปแบบย่อหน้า ส่วนข้อความ สัญลักษณ์หัวข้อ รายการเลขลำดับ การเยื้อง เนื้อหา HTML และภาพย่อหน้าด้วย Aspose.Slides สำหรับ Python ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides for Python via Java แสดงข้อความเป็นลำดับชั้นของ text frames, paragraphs, และ portions:
+Aspose.Slides for Python via Java แสดงข้อความเป็นลำดับชั้นของกรอบข้อความ ย่อหน้า และส่วนข้อความ:
 
-* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) เป็นตัวเก็บข้อความในรูปร่างและให้เข้าถึงคอลเลกชันของ paragraph
-* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) แทนย่อหน้าหนึ่งใน text frame และให้เข้าถึง portions และการจัดรูปแบบระดับ paragraph
-* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) แทนการไหลของข้อความภายใน paragraph แต่ละ portion สามารถมีข้อความของตนเองและการจัดรูปแบบระดับอักขระได้
+* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) เป็นคอนเทนเนอร์ข้อความในรูปทรงและให้เข้าถึงคอลเลกชันของย่อหน้า
+* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) แทนย่อหน้าเดียวในกรอบข้อความและให้เข้าถึงส่วนข้อความและการจัดรูปแบบระดับย่อหน้า
+* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) แทนการไหลของข้อความภายในย่อหน้า ส่วนแต่ละส่วนสามารถมีข้อความและการจัดรูปแบบระดับอักษรของตนเองได้
 
-ดังนั้นย่อหน้าจึงสามารถบรรจุข้อความที่มีฟอนต์ สี ขนาด และการจัดรูปแบบอื่น ๆ ที่แตกต่างกันโดยใช้หลาย portion
+ดังนั้นย่อหน้าจึงสามารถมีข้อความที่มีแบบอักษร สี ขนาด และการจัดรูปแบบอื่น ๆ ที่แตกต่างกันได้โดยใช้หลายส่วน
 
 ## **สร้างและจัดรูปแบบย่อหน้า**
 
-สร้างย่อหน้าใน text frame ของรูปร่างและใช้ portion เพื่อจัดรูปแบบการไหลของข้อความแต่ละส่วน ส่วนนี้แสดงวิธีการรวมหลาย portion ภายในแต่ละย่อหน้าและใช้สี ฟอนต์ขนาด และสไตล์ที่แตกต่างกัน
+สร้างย่อหน้าในกรอบข้อความของรูปร่างและใช้ส่วนข้อความเพื่อจัดรูปแบบการไหลของข้อความแต่ละส่วน ส่วนนี้แสดงวิธีผสานหลายส่วนภายในแต่ละย่อหน้าและใช้สี ขนาดอักษร และสไตล์ที่แตกต่างกัน
 
-### **สร้างย่อหน้าด้วยหลาย Portion**
+### **สร้างย่อหน้าด้วยหลายส่วน**
 
-ตัวอย่าง Python ด้านล่างสร้างย่อหน้า 3 ย่อหน้า แต่ละย่อหน้ามี portion 3 ส่วนในคอลเลกชันที่ส่งคืนโดย [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions) ตัวอย่างใช้ paragraph เริ่มต้นและ portion ว่างของมัน แล้วเพิ่ม paragraph และ portion ที่เหลือ การจัดรูปแบบทำผ่าน [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): portion แรกในแต่ละย่อหน้ามีสีแดง, ตัวหนา, ขนาด 15 pt; ส่วนที่สองมีสีน้ำเงิน, ตัวเอียง, ขนาด 18 pt; ส่วนที่สามคงการจัดรูปแบบเริ่มต้นไว้:
+ตัวอย่าง Python ต่อไปนี้สร้างย่อหน้า 3 ย่อหน้า โดยแต่ละย่อหน้ามีส่วนข้อความ 3 ส่วนในคอลเลกชันที่ส่งคืนโดย [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions) ตัวอย่างใช้ย่อหน้าเริ่มต้นและส่วนข้อความเปล่าเดิม จากนั้นเพิ่มย่อหน้าและส่วนข้อความที่เหลือ การจัดรูปแบบทำผ่าน [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): ส่วนแรกของแต่ละย่อหน้าจะเป็นสีแดง เน้นกลาง และขนาด 15 จุด; ส่วนที่สองจะเป็นสีน้ำเงิน ตัวเอียง และขนาด 18 จุด ส่วนที่สามคงการจัดรูปแบบเริ่มต้นไว้:
 
 ```python
 import jpype
@@ -107,15 +107,15 @@ finally:
     presentation.dispose()
 ```
 
-## **สร้างรายการแบบ Bulleted และ Numbered**
+## **สร้างรายการแบบมีสัญลักษณ์และหมายเลข**
 
-จัดข้อความย่อหน้าเป็นรายการที่มีสัญลักษณ์ ตัวเลข หรือภาพกำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบ bullet, รายการหลายระดับ, และการกำหนดหมายเลขเริ่มต้นแบบกำหนดเอง
+จัดระเบียบข้อความย่อหน้าเป็นรายการโดยใช้สัญลักษณ์ หมายเลข หรือภาพที่กำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบสัญลักษณ์รายการ รายการหลายระดับ และการกำหนดหมายเลขเริ่มต้นแบบกำหนดเอง
 
-### **สร้างรายการ Bulleted หรือ Numbered**
+### **สร้างรายการแบบมีสัญลักษณ์หรือหมายเลข**
 
-Bullet และการจัดลำดับทำให้การสแกนรายการที่เกี่ยวข้องง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการกำหนดผ่าน [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/)
+สัญลักษณ์และการจัดลำดับทำให้การสแกนรายการที่เกี่ยวข้องง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการกำหนดผ่าน [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/)
 
-ตัวอย่าง Python นี้เพิ่ม bullet สัญลักษณ์และรายการเลขลำดับใน text frame เดียวกัน [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) เลือกประเภท bullet, ขณะเดียวกัน [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) ระบุสัญลักษณ์และ [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) เลือกสไตล์การจัดลำดับ ทั้งสองรายการใช้ bullet สีดำ ความสูง 100% และการเยื้องย่อหน้าที่ 25 pt:
+ตัวอย่าง Python นี้เพิ่มสัญลักษณ์สัญลักษณ์หัวข้อและรายการหมายเลขในกรอบข้อความเดียวกัน [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) เลือกประเภทสัญลักษณ์ขณะ [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) กำหนดสัญลักษณ์และ [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) เลือกสไตล์การจัดลำดับ ทั้งสองรายการใช้สัญลักษณ์สีดำ สูง 100% และย่อหน้ามีการเยื้อง 25 จุด:
 
 ```python
 import jpype
@@ -162,11 +162,11 @@ finally:
     presentation.dispose()
 ```
 
-### **ใช้ Picture Bullets**
+### **ใช้สัญลักษณ์รูปภาพ**
 
-Picture bullets ให้คุณใช้ภาพกำหนดเองแทนสัญลักษณ์หรือหมายเลข
+สัญลักษณ์รูปภาพทำให้คุณใช้ภาพที่กำหนดเองแทนสัญลักษณ์หรือหมายเลข
 
-ตัวอย่าง Python นี้เพิ่มภาพลงในคอลเลกชันภาพของงานนำเสนอเป็น [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) และใช้เป็น bullet ของ paragraph โดยเรียก [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) เพื่อใช้ picture bullet และกำหนดภาพผ่าน [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture) [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) ตั้งเป็น 100% เพื่อกำหนดขนาด bullet ให้สัมพันธ์กับข้อความย่อหน้า:
+ตัวอย่าง Python นี้เพิ่มภาพลงในคอลเลกชันภาพของงานนำเสนอเป็น [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) และใช้เป็นสัญลักษณ์ย่อหน้า โดยเรียก [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) เพื่อใช้สัญลักษณ์รูปภาพและกำหนดภาพผ่าน [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture) [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) ถูกตั้งเป็น 100% เพื่อกำหนดขนาดสัญลักษณ์สัมพันธ์กับข้อความของย่อหน้า:
 
 ```python
 import jpype
@@ -206,9 +206,9 @@ finally:
 
 ### **สร้างรายการหลายระดับ**
 
-ตั้งค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) เพื่อวางย่อหน้าในระดับต่าง ๆ ของรายการ ระดับบนสุดมี depth เป็น `0`
+ตั้งค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) เพื่อวางย่อหน้าในระดับต่าง ๆ ของรายการ ระดับบนสุดมีความลึก `0`
 
-ตัวอย่าง Python นี้กำหนดค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) ตั้งแต่ 0 ถึง 3 ให้กับย่อหน้า 4 ย่อหน้า สร้างลำดับชั้นภายใน text frame เดียวกัน แต่ละย่อหน้าใช้ bullet สัญลักษณ์ โดย [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) สลับกันระหว่าง bullet แบบกลมและ hyphen เพื่อแยกระดับที่อยู่ติดกัน:
+ตัวอย่าง Python นี้กำหนดค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) ตั้งแต่ 0 ถึง 3 ให้กับย่อหน้า 4 ย่อหน้า สร้างลำดับชั้นภายในกรอบข้อความเดียว แต่ละย่อหน้าใช้สัญลักษณ์หัวข้อ โดย [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) สลับระหว่างสัญลักษณ์กลมและขีดเพื่อแยกระดับที่อยู่ใกล้เคียง:
 
 ```python
 import jpype
@@ -270,11 +270,11 @@ finally:
     presentation.dispose()
 ```
 
-### **กำหนดค่าเริ่มต้นของรายการ Numbered ให้เป็นค่ากำหนดเอง**
+### **เริ่มรายการหมายเลขด้วยค่าที่กำหนดเอง**
 
-ใช้ [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) เพื่อกำหนดหมายเลขเริ่มต้นที่แสดงสำหรับย่อหน้าแบบ numbered
+ใช้ [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) เพื่อตั้งค่าตัวเลขเริ่มต้นที่แสดงสำหรับย่อหน้าแบบหมายเลข
 
-ตัวอย่าง Python นี้ตั้งค่า [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) ให้ใช้การจัดลำดับสำหรับย่อหน้า 3 รายการและกำหนดค่า [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) เป็น 2, 3, และ 7 ค่าการเริ่มต้นตั้งค่าแยกต่างหากในแต่ละย่อหน้า ทำให้หมายเลขที่แสดงสามารถข้ามค่าได้:
+ตัวอย่าง Python นี้ตั้งค่า [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) เพื่อใช้การจัดลำดับสำหรับย่อหน้า 3 ย่อหน้าและกำหนดค่า [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) เป็น 2, 3, และ 7 ค่าการเริ่มต้นถูกตั้งแยกสำหรับแต่ละย่อหน้า ทำให้ตัวเลขที่แสดงข้ามค่าที่กำหนด:
 
 ```python
 import jpype
@@ -317,17 +317,17 @@ finally:
     presentation.dispose()
 ```
 
-## **ควบคุมการจัดวางย่อหน้าและคุณสมบัติ End**
+## **ควบคุมการจัดวางและคุณสมบัติสิ้นสุดของย่อหน้า**
 
-ปรับระยะขอบและการเยื้องของย่อหน้าเพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดที่ห่อหุ้ม คุณยังสามารถจัดรูปแบบเครื่องหมายจบย่อหน้าแยกจากส่วนข้อความที่มองเห็นได้
+ปรับระยะขอบและเยื้องของย่อหน้าเพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดที่ต่อเนื่อง คุณยังสามารถจัดรูปแบบสัญลักษณ์สิ้นสุดของย่อหน้าแยกจากส่วนข้อความที่มองเห็นได้
 
-### **ตั้งค่า Indent ของบรรทัดแรก**
+### **ตั้งค่าเยื้องบรรทัดแรก**
 
-ใช้เมธอด [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เพื่อควบคุมการเยื้องบรรทัดแรกของย่อหน้า การตั้งค่านี้ย้ายเฉพาะบรรทัดแรกเทียบกับระยะขอบซ้ายของย่อหน้า ค่าเป็นบวกจะเลื่อนบรรทัดแรกไปทางขวา ส่วนบรรทัดที่เหลือคงตำแหน่งตามเนื้อหาย่อหน้า
+ใช้เมธอด [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เพื่อควบคุมเยื้องบรรทัดแรกของย่อหน้า การตั้งค่านี้จะย้ายบรรทัดแรกเท่านั้นสัมพันธ์กับระยะขอบซ้ายของย่อหน้า ค่าเป็นบวกจะเลื่อนบรรทัดแรกไปด้านขวา ส่วนบรรทัดที่เหลือคงอยู่ตรงกับเนื้อหาย่อหน้า
 
 ใช้ [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) เมื่อคุณต้องการย้ายย่อหน้าทั้งหมด ใช้ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เมื่อคุณต้องการย้ายเฉพาะบรรทัดแรก
 
-ตัวอย่างต่อไปนี้ให้ย่อหน้า 3 ย่อหน้ามี [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) เดียวกันที่ 20 pt และค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เป็น 0, 20, และ 40 pt บรรทัดแรกเริ่มที่ระยะห่างที่เพิ่มขึ้นเรื่อย ๆ ขณะที่บรรทัดที่ห่อหุ้มคงระยะขอบซ้ายเท่าเดิม:
+ตัวอย่างต่อไปนี้ให้ย่อหน้า 3 ย่อหน้ามี [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) เท่ากับ 20 จุดและค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เป็น 0, 20, และ 40 จุด บรรทัดแรกเริ่มที่ระยะที่เพิ่มขึ้นอย่างต่อเนื่อง ขณะที่บรรทัดที่ต่อเนื่องคงระยะขอบซ้ายเท่าเดิม:
 
 ```python
 import jpype
@@ -361,14 +361,14 @@ try:
 
     second_paragraph = Paragraph()
     second_paragraph.setText("First-line indent of 20 points. The first line moves to the right, while wrapped lines remain aligned to the paragraph body.")
-    second_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     second_paragraph.getParagraphFormat().setMarginLeft(20.0)
     second_paragraph.getParagraphFormat().setIndent(20.0)
 
     third_paragraph = Paragraph()
     third_paragraph.setText("First-line indent of 40 points. This paragraph shows a larger first-line offset to make the effect easier to see.")
-    third_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    third_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     third_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     third_paragraph.getParagraphFormat().setMarginLeft(20.0)
     third_paragraph.getParagraphFormat().setIndent(40.0)
@@ -386,15 +386,15 @@ finally:
 
 ![การเยื้องบรรทัดแรกของย่อหน้า](first_line_indent.png)
 
-### **ตั้งค่า Hanging Indent**
+### **ตั้งค่าเยื้องแขวน**
 
-Hanging indent คือการจัดวางย่อหน้าที่บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยคุณสมบัติ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) ตั้งค่า `Indent` เป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายเทียบกับเนื้อหาย่อหน้า
+เยื้องแขวนคือการจัดวางย่อหน้าที่บรรทัดแรกเริ่มอยู่ด้านซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยคุณสมบัติ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) ตั้งค่า `Indent` เป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายสัมพันธ์กับเนื้อหาย่อหน้า
 
-โดยปฏิบัติการ [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) กำหนดตำแหน่งซ้ายของเนื้อหาย่อหน้า และ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) กำหนดตำแหน่งของบรรทัดแรกเทียบกับระยะขอบนั้น เพื่อสร้าง hanging indent ให้ตั้งค่า `MarginLeft` เป็นบวกและ `Indent` เป็นลบ
+โดยปฏิบัติการ [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) กำหนดตำแหน่งซ้ายของเนื้อหาย่อหน้า และ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) กำหนดตำแหน่งของบรรทัดแรกสัมพันธ์กับระยะขอบนั้น เพื่อสร้างเยื้องแขวน ให้ตั้งค่า `MarginLeft` เป็นบวกและ `Indent` เป็นลบ
 
-การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม, อ้างอิง, บันทึกศัพท์, และย่อหน้าอื่น ๆ ที่ต้องการให้บรรทัดที่ห่อหุ้มเรียงใต้เนื้อหาย่อหน้า แทนที่จะอยู่ใต้ตัวอักษรแรกของบรรทัดแรก
+การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม, การอ้างอิง, รายการศัพท์, และย่อหน้าอื่น ๆ ที่บรรทัดต่อเนื่องต้องจัดชิดใต้เนื้อหาย่อหน้าแทนที่จะชิดกับอักขระแรกของบรรทัดแรก
 
-ตัวอย่าง Python ด้านล่างจับคู่ค่า [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) เป็น 40 และ 60 pt กับค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เป็น -20 และ -30 pt ในแต่ละย่อหน้า บรรทัดแรกของแต่ละย่อหน้าเริ่มอยู่ทางซ้ายของบรรทัดที่ห่อหุ้ม ย่อหน้าที่สองมี hanging indent ที่ลึกกว่าที่หนึ่ง:
+ตัวอย่าง Python ต่อไปนี้จับคู่ค่า [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) เป็น 40 และ 60 จุดกับค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) เป็น -20 และ -30 จุด ในแต่ละย่อหน้าบรรทัดแรกเริ่มอยู่ด้านซ้ายของบรรทัดต่อเนื่อง; ย่อหน้าที่สองมีเยื้องแขวนลึกกว่า:
 
 ```python
 import jpype
@@ -428,7 +428,7 @@ try:
 
     second_paragraph = Paragraph()
     second_paragraph.setText("This second example uses a deeper hanging indent so the difference between the first line and the wrapped lines is easier to compare.")
-    second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
+    second_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
     second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     second_paragraph.getParagraphFormat().setMarginLeft(60.0)
     second_paragraph.getParagraphFormat().setIndent(-30.0)
@@ -443,11 +443,11 @@ finally:
 
 ผลลัพธ์:
 
-![การเยื้องแบบ hanging ของย่อหน้า](hanging_indent.png)
+![การเยื้องแขวนของย่อหน้า](hanging_indent.png)
 
-### **ตั้งค่าคุณสมบัติ End Paragraph Run**
+### **ตั้งค่าคุณสมบัติการทำงานของส่วนสิ้นสุดย่อหน้า**
 
-เมธอด [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) ควบคุมการจัดรูปแบบของเครื่องหมายจบย่อหน้า ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) โดยตั้งค่า [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) เป็น 48 pt และ [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) เป็น Times New Roman แล้วกำหนดฟอร์แมตนี้ให้กับเครื่องหมายจบของย่อหน้าที่สองโดยไม่กระทบส่วนข้อความที่มองเห็น:
+เมธอด [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) ควบคุมการจัดรูปแบบของสัญลักษณ์สิ้นสุดย่อหน้า ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) โดยตั้งค่า [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) เป็น 48 จุดและ [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) เป็น Times New Roman แล้วกำหนดรูปแบบนี้ให้กับสัญลักษณ์สิ้นสุดของย่อหน้าที่สอง โดยไม่เปลี่ยนส่วนข้อความที่มองเห็นได้:
 
 ```python
 import jpype
@@ -490,13 +490,13 @@ finally:
 
 ## **นับจำนวนบรรทัดที่แสดงผล**
 
-สำหรับกฎของย่อหน้าที่ส่งผลต่อการห่อหุ้มอัตโนมัติและการวางเครื่องหมายจุลภาคที่จบบรรทัด ดูที่ [Control Line Breaking](/slides/th/python-java/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/python-java/text-formatting/#control-hanging-punctuation)
+สำหรับกฎของย่อหน้าที่ส่งผลต่อการห่ออัตโนมัติและเครื่องหมายวรรคตอนที่จบบรรทัด ดูที่ [Control Line Breaking](/slides/th/python-java/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/python-java/text-formatting/#control-hanging-punctuation)
 
-ใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) เพื่อคำนวณจำนวนบรรทัดที่ย่อหน้าใช้หลังจากการจัดวางข้อความ รวมการห่อหุ้มอัตโนมัติ ซึ่งเป็นประโยชน์เมื่อเช็คความยาวของข้อความและการจัดวางในเทมเพลตพรีเซนเทชัน
+ใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) เพื่อคำนวณจำนวนบรรทัดที่ย่อหน้าใช้หลังจากการจัดตำแหน่งข้อความรวมถึงการห่ออัตโนมัติ สิ่งนี้เป็นประโยชน์เมื่อตรวจสอบความยาวและการจัดวางข้อความในแม่แบบงานนำเสนอ
 
-ย่อหน้าเป็นรายการหนึ่งใน [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) และอาจครอบคลุมหลายบรรทัดที่แสดงผล การใส่ line break แบบชัดเจนภายในย่อหน้าจะบังคับให้ขึ้นบรรทัดใหม่โดยไม่สร้างย่อหน้าใหม่ การห่อหุ้มอัตโนมัติสร้างบรรทัดตามความกว้างที่มีอยู่โดยไม่แทรก line break ลงในข้อความ ดังนั้นการนับย่อหน้าหรืออักขระ line‑break จะไม่ให้จำนวนบรรทัดที่แสดงผลได้
+ย่อหน้าเป็นรายการหนึ่งใน [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) และอาจใช้หลายบรรทัดที่แสดงผล การตัดบรรทัดแบบชัดเจนภายในย่อหน้าจะบังคับให้ลงบรรทัดใหม่โดยไม่สร้างย่อหน้าใหม่ การห่ออัตโนมัติสร้างบรรทัดตามความกว้างที่มีอยู่โดยไม่แทรกการตัดบรรทัดลงในข้อความ ดังนั้นการนับย่อหน้าหรืออักขระตัดบรรทัดไม่ได้ให้จำนวนบรรทัดที่แสดงผล
 
-ตัวอย่างต่อไปนี้สร้าง shape ของข้อความ, นับบรรทัด, ลดความกว้างของ shape, จากนั้นแทนข้อความด้วยสตริงที่สั้นลง ตัวอย่างเปิดใช้งานการห่อหุ้มด้วย [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) และปิดการ autofit ด้วย [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) เพื่อให้ความกว้างของ shape ควบคุมการห่อหุ้มโดยไม่ทำให้ข้อความหดหรือปรับขนาด shape ทุกการวัดใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) มิติของ shape อยู่ในหน่วย point สุดท้ายตัวอย่างเพิ่มย่อหน้าอีกหนึ่งบรรทัดและรวมจำนวนบรรทัดของทุกย่อหน้าใน text frame:
+ตัวอย่างต่อไปนี้สร้างรูปร่างข้อความ, นับบรรทัด, ลดความกว้างของรูปร่าง, แล้วแทนที่ข้อความด้วยสตริงสั้นลง ตัวอย่างเปิดใช้งานการห่อด้วย [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) และปิดการปรับอัตโนมัติด้วย [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) เพื่อให้ความกว้างของรูปร่างควบคุมการห่อโดยไม่บีบอัดข้อความหรือปรับขนาดรูปร่างแต่ละการวัดใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) มิติของรูปเป็นจุด สุดท้ายตัวอย่างเพิ่มย่อหน้าอีกหนึ่งย่อหน้าและรวมจำนวนบรรทัดทั้งหมดของกรอบข้อความ
 
 ```python
 import jpype
@@ -540,19 +540,19 @@ finally:
     presentation.dispose()
 ```
 
-ด้วยข้อความและมิติข้างต้น การลดความกว้างของ shape จะเพิ่มจำนวนบรรทัด ส่วนการแทนที่ข้อความด้วยสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่แน่นอนอาจแตกต่างตามการมีฟอนต์และการแทนที่, ขนาดฟอนต์, ระยะขอบ, การเยื้อง, การห่อหุ้ม, และการตั้งค่า autofit ใช้ฟอนต์และการตั้งค่าการจัดวางที่ตั้งใจสำหรับสภาพแวดล้อมเป้าหมายเมื่อทำการตรวจสอบเทมเพลต
+ด้วยข้อความและมิติเหล่านี้ การลดความกว้างของรูปร่างจะเพิ่มจำนวนบรรทัด ในขณะที่การแทนที่ข้อความด้วยสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่แม่นยำอาจแตกต่างตามความพร้อมใช้งานของแบบอักษรและการแทนที่, ขนาดแบบอักษร, ระยะขอบ, การเยื้อง, การห่อ, และการตั้งค่าการปรับอัตโนมัติ ใช้แบบอักษรและการตั้งค่าการจัดวางที่ตั้งใจสำหรับสภาพแวดล้อมเป้าหมายเมื่อทดสอบแม่แบบ
 
-จำนวนบรรทัดเพียงอย่างเดียวไม่บ่งบอกว่าข้อความล้นจากคอนเทนเนอร์หรือไม่ ความสูงที่มีอยู่, ความสูงของบรรทัด, ระยะห่างของย่อหน้าและบรรทัด, และพฤติกรรม autofit ก็มีผลเช่นกัน; แม้บรรทัดเดียวก็อาจเกินความกว้างที่มีเมื่อปิดการห่อหุ้ม
+จำนวนบรรทัดเพียงอย่างเดียวไม่ได้บ่งบอกว่าข้อความล้นจากคอนเทนเนอร์หรือไม่ ความสูงที่ใช้ได้, ความสูงของบรรทัด, ระยะห่างของย่อหน้าและบรรทัด, และพฤติกรรมการปรับอัตโนมัติก็สำคัญ; แม้แต่บรรทัดเดียวก็อาจเกินความกว้างที่ใช้ได้เมื่อปิดการห่อ
 
 ## **นำเข้าและส่งออกเนื้อหาย่อหน้า**
 
-ใช้ HTML เพื่อนำข้อความเข้าสู่พรีเซนเทชันหรือส่งออกย่อหน้าที่มีอยู่เพื่อใช้ภายนอก ส่วนนี้ยังแสดงวิธีการเรนเดอร์ย่อหน้าแต่ละอันเป็นภาพ รวมถึงย่อหน้าในเซลล์ตาราง
+ใช้ HTML เพื่อดึงข้อความเข้าสู่งานนำเสนอหรือส่งออกย่อหน้าที่มีอยู่เพื่อใช้ภายนอกส่วนนี้ยังแสดงวิธีการเรนเดอร์ย่อหน้าแต่ละส่วนเป็นภาพ รวมถึงย่อหน้าในเซลล์ตารางด้วย
 
-### **นำเข้า HTML Text เข้าไปย่อหน้า**
+### **นำเข้าข้อความ HTML ไปยังย่อหน้า**
 
-ใช้ [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) เพื่อแปลง markup HTML เป็นย่อหน้าและ portion ใน text frame
+ใช้ [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) เพื่อแปลง markup HTML เป็นย่อหน้าและส่วนข้อความในกรอบข้อความ
 
-ตัวอย่าง Python นี้อ่าน HTML จากไฟล์และส่ง markup ไปยัง [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) มันล้าง paragraph เริ่มต้นของ text frame เพื่อให้ frame มีเฉพาะเนื้อหาที่นำเข้า รูปร่างสี่เหลี่ยมจะเหลือมาร์จิน 10 pt ทุกด้านของสไลด์:
+ตัวอย่าง Python นี้อ่าน HTML จากไฟล์และส่ง markup ให้กับ [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) มันล้างย่อหน้าเริ่มต้นของกรอบข้อความเพื่อให้กรอบมีเพียงเนื้อหาที่นำเข้าเท่านั้น รูปร่างสี่เหลี่ยมทิ้งระยะขอบ 10 จุดในแต่ละด้านของสไลด์:
 
 ```python
 import jpype
@@ -588,16 +588,16 @@ finally:
 
 ### **ส่งออกข้อความย่อหน้าเป็น HTML**
 
-ใช้ [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) เพื่อส่งออกช่วงของย่อหน้าที่เลือกเป็น HTML เมื่อใช้ข้อความพรีเซนเทชันบนเว็บไซต์ คุณอาจต้องการรักษาการเน้นแบบ local โดยไม่ต้องพกฟอนต์, ขนาด หรือสไตล์ของกล่องข้อความของพรีเซนเทชัน ตั้งค่า [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) เพื่อควบคุมว่าตัวส่งออกจะตามการสืบทอดการจัดรูปแบบไกลแค่ไหน
+ใช้ [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) เพื่อส่งออกช่วงย่อหน้าที่เลือกเป็น HTML เมื่อใช้ข้อความงานนำเสนอซ้ำบนเว็บไซต์ คุณอาจต้องการรักษาการเน้นแบบท้องถิ่นโดยไม่พาแบบอักษร ขนาด หรือสไตล์กล่องข้อความของงานนำเสนอไปด้วย ตั้งค่า [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) เพื่อควบคุมระดับที่ตัวส่งออกสืบทอดการจัดรูปแบบ
 
-ดาวน์โหลด [ตัวอย่างพรีเซนเทชัน](text-inheritance.pptx) และวางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกมี shape ของข้อความหนึ่งอันที่มีข้อความ "Inherited text; explicit red 18pt" อินพุตใช้หลายระดับการจัดรูปแบบโดยเจตนา:
+ดาวน์โหลด [ตัวอย่างงานนำเสนอ](text-inheritance.pptx) และวางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกของมันมีรูปข้อความหนึ่งรูปที่มีข้อความ “Inherited text; explicit red 18pt” อินพุตตั้งใจใช้หลายระดับการจัดรูปแบบ:
 
-- สไตล์ข้อความเริ่มต้นของพรีเซนเทชันให้ฟอนต์ Calibri ขนาด 28 pt
-- สไตล์ข้อความระดับแรกของ text frame ให้สีฟ้าและตัวเอียง
+- สไตล์ข้อความเริ่มต้นของงานนำเสนอใช้ Calibri ขนาด 28 pt
+- สไตล์ข้อความระดับแรกของกรอบข้อความใช้ข้อความสีน้ำเงินและตัวเอียง
 - ย่อหน้ากำหนดตัวหนาอย่างชัดเจน
-- Portion ที่สอง "explicit red 18pt" กำหนดสีแดงและขนาด 18 pt อย่างชัดเจน
+- ส่วนที่สอง “explicit red 18pt” กำหนดสีแดงและขนาด 18 pt อย่างชัดเจน
 
-ตัวอย่างเต็มต่อไปนี้ส่งออกย่อหน้าเดียวกันสามครั้ง โดยส่งผ่าน [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) ไปยังเมธอดส่งออกและเขียนผลลัพธ์แต่ละอันเป็นไฟล์ HTML UTF‑8 แยกกัน:
+ตัวอย่างเต็มต่อไปนี้ส่งออกย่อหน้าเดียวกันสามครั้ง มันส่งผ่าน [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) ไปยังเมธอดส่งออกและเขียนผลลัพธ์แต่ละไฟล์เป็นไฟล์ HTML UTF‑8 แยกกัน:
 
 ```python
 import jpype
@@ -638,23 +638,60 @@ finally:
     presentation.dispose()
 ```
 
-HTML ที่สร้างขึ้นมี CSS ต่อไปนี้สำหรับ portion แรก "Inherited text; " ตารางแสดงการประกาศที่เกี่ยวข้อง; คุณสมบัติที่สร้างอื่น ๆ ถูกละเว้นเพื่อความกระจ่าง
+HTML ที่สร้างมี CSS ต่อไปนี้สำหรับส่วนแรก “Inherited text; ” ตารางแสดงการประกาศที่เกี่ยวข้อง; รายการคุณสมบัติที่สร้างอื่น ๆ ถูกละไว้เพื่อความกระชับ
 
 | Output | Relevant CSS for the first portion | Appearance |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีฟ้า, ตัวหนา, ตัวเอียง ขนาด 28 pt ใน Calibri หากฟอนต์นั้นมี |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีฟ้า, ตัวหนา, ตัวเอียง; ฟอนต์และขนาดจะมาจากหน้าเว็บหรือเบราว์เซอร์ |
-| `ParagraphOnly.html` | `font-weight:bold` | ตัวหนา; ฟอนต์, ขนาด, สี, และสไตล์เอียงจะมาจากหน้าเว็บหรือเบราว์เซอร์ |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน หนา ตัวเอียง ขนาด 28 pt ใน Calibri หากฟอนต์นั้นมีอยู่ |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน หนา ตัวเอียง; ฟอนต์และขนาดถูกกำหนดโดยหน้าเว็บหรือเบราว์เซอร์ |
+| `ParagraphOnly.html` | `font-weight:bold` | ข้อความหนา; ฟอนต์, ขนาด, สีและสไตล์อักษรเอียงถูกกำหนดโดยหน้าเว็บหรือเบราว์เซอร์ |
 
-Portion ที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทั้งสามผลลัพธ์ นอกจากนี้ยังคงตัวเอียงใน `All` และ `TextBox` แต่ไม่คงใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ลบการจัดรูปแบบที่กำหนดให้กับย่อหน้าหรือ portion อย่างชัดเจน
+ส่วนที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทุก ๆ เอาต์พุต ทั้งยังคงตัวเอียงใน `All` และ `TextBox` แต่ไม่คงใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ลบการจัดรูปแบบที่กำหนดโดยตรงให้กับย่อหน้าหรือส่วน
 
-เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในสองโหมดที่จำกัด CSS ที่ละเว้นจะถูกกำหนดโดยสไตล์ของหน้าเป้าหมายหรือค่าเริ่มต้นของเบราว์เซอร์ ดังนั้นลักษณะสุดท้ายขึ้นกับที่ HTML ถูกใช้
+เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในสองโหมดที่จำกัด คุณสมบัติ CSS ที่ละออกจะถูกแก้โดยสไตล์ของหน้าปลายทางหรือค่าตั้งต้นของเบราว์เซอร์ ดังนั้นลักษณะที่แสดงจะขึ้นอยู่กับที่ใช้ HTML
 
-### **สร้าง HTML Clipboard Fragment**
+### **บันทึกย่อหน้าที่ส่งออกเป็น HTML UTF‑8**
 
-ใช้ [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) เพื่อเลือกรูปแบบผลลัพธ์ของ [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) กำหนด `False` เมธอดจะคืน HTML ธรรมดา กำหนด `True` จะเพิ่มหัวส่วนคลิปบอร์ดของ Windows ฟิลด์ `StartHTML` และ `EndHTML` ให้ค่าออฟเซ็ตไบต์ของ HTML ฟิลด์ `StartFragment` และ `EndFragment` กำหนดส่วนที่ต้องวาง
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) ตั้งค่า charset ที่ประกาศในสตริง HTML ที่ส่งคืนโดย [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) ใช้การเข้ารหัสเดียวกันเมื่อเขียนสตริงไปไฟล์เพื่อให้เบราว์เซอร์ถอดรหัสข้อความหลายภาษาได้อย่างถูกต้อง
 
-ตัวอย่างนี้ส่งออกสองย่อหน้าที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็นส่วนคลิปบอร์ด HTML (`clipboard_html`) แอปพลิเคชันสามารถเขียน fragment นี้ไปยังคลิปบอร์ดของระบบ หาก API ของคลิปบอร์ดคาดหวังไบต์ดิบ ให้ใช้ `clipboard_html.encode("utf-8")` เพื่อเข้ารหัส fragment โดยไม่ใส่ BOM
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+ไฟล์ที่บันทึกประกาศ UTF‑8 และมีไบต์ UTF‑8 การเปิด `paragraphs.html` ในเบราว์เซอร์จะแสดง “Café | Ωω | 日本語 | 😀”
+
+### **สร้างส่วนคลิปบอร์ด HTML**
+
+ใช้ [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) เพื่อเลือกรูปแบบเอาต์พุตของ [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) เมื่อเป็น `False` เมธอดจะคืนค่า HTML ธรรมดา เมื่อเป็น `True` จะเพิ่มส่วนหัวคลิปบอร์ดของ Windows ฟิลด์ `StartHTML` และ `EndHTML` ให้ตำแหน่งไบต์ UTF‑8 ของ HTML ฟิลด์ `StartFragment` และ `EndFragment` กำหนดช่วงเนื้อหาที่จะวาง
+
+ตัวอย่างนี้ส่งออกสองย่อหน้าที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็นส่วนคลิปบอร์ด HTML (`clipboard_html`) แอปพลิเคชันสามารถเขียนส่วนนี้ไปยังคลิปบอร์ดของระบบได้ หาก API ของคลิปบอร์ดต้องการไบต์ดิบ ให้ใช้ `clipboard_html.encode("utf-8")` เพื่อเข้ารหัสส่วนโดยไม่มี BOM
 
 ```python
 import jpype
@@ -686,17 +723,17 @@ finally:
 
 ### **เรนเดอร์ย่อหน้าเป็นภาพ**
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) เรนเดอร์ย่อหน้าแต่ละอันโดยตรงและคืนอ็อบเจ็กต์ภาพ บันทึกผลลัพธ์เป็นไฟล์หรือสตรีมด้วยเมธอด `save` ไม่จำเป็นต้องเรนเดอร์ shape ที่บรรจุหรือครอปบิตแมพด้วยตนเอง
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) เรนเดอร์ย่อหน้าเดี่ยวโดยตรงและคืนอ็อบเจ็กต์ภาพ บันทึกผลลัพธ์เป็นไฟล์หรือสตรีมด้วยเมธอด `save` ของมัน ไม่จำเป็นต้องเรนเดอร์รูปร่างที่บรรจุหรือครอปบิตแมพด้วยตนเอง
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) อาจคืน `None` หากไม่พบย่อหน้าในคอลเลกชันแม่, ไม่มีขอบเขตการเรนเดอร์ที่ถูกต้อง, หรือไม่สามารถเรนเดอร์ได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายภาพที่คืนหลังการใช้งาน
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) อาจคืนค่า `None` หากไม่พบย่อหน้าในคอลเลกชันแม่, ไม่มีขอบเขตการเรนเดอร์ที่ถูกต้อง, หรือไม่สามารถเรนเดอร์ได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและปล่อยภาพที่คืนค่าเมื่อใช้เสร็จ
 
-#### **เรนเดอร์ย่อหน้าที่สเกลค่าเริ่มต้น**
+#### **เรนเดอร์ย่อหน้าในสเกลเริ่มต้น**
 
-ตัวอย่างใช้พรีเซนเทชันหนึ่งสไลด์ที่มี shape แรกเป็นกล่องข้อความที่มีสามย่อหน้า
+ตัวอย่างใช้งานนำเสนอที่มีสไลด์หนึ่งสไลด์โดยรูปร่างแรกเป็นกล่องข้อความที่มีสามย่อหน้า
 
 ![กล่องข้อความที่มีสามย่อหน้า](paragraph_to_image_input.png)
 
-ตัวอย่างต่อไปนี้เลือกย่อหน้าที่สองที่ตำแหน่ง index 1 และเรียก [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) โดยไม่ระบุพารามิเตอร์สเกล ตรวจสอบว่า shape มีย่อหน้าที่ต้องการและการเรนเดอร์คืนภาพก่อนเรียกเมธอด `save` เพื่อบันทึกเป็น PNG บล็อก `finally` ทำลายภาพหลังการใช้
+ตัวอย่างต่อไปนี้เลือกย่อหน้าที่สองที่ตำแหน่งดัชนี 1 และเรียก [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) โดยไม่มีพารามิเตอร์สเกล มันตรวจสอบว่ารูปร่างมีย่อหน้าที่ต้องการและการเรนเดอร์คืนภาพก่อนเรียกเมธอด `save` เพื่อบันทึกเป็น PNG บล็อก `finally` ปล่อยภาพหลังการใช้
 
 ```python
 import jpype
@@ -737,9 +774,9 @@ finally:
 
 ![ภาพย่อหน้า](paragraph_to_image_output.png)
 
-#### **เรนเดอร์ย่อหน้าในเซลล์ตารางพร้อมสเกล**
+#### **เรนเดอร์ย่อหน้าในเซลล์ตารางพร้อมสเกลล่าง**
 
-ใช้การโอเวอร์โหลดของ [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) ที่รับพารามิเตอร์ `scale_x` และ `scale_y` เพื่อตั้งค่าสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตาราง, เรนเดอร์ย่อหน้าในเซลล์แรกที่กว้างและสูงเป็นสองเท่าของค่าเริ่มต้น, แล้วบันทึกผลลัพธ์เป็น PNG
+ใช้การโอเวอร์โหลดของ [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) ที่รับพารามิเตอร์ `scale_x` และ `scale_y` เพื่อกำหนดค่าปัจจัยสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตารางและเรนเดอร์ย่อหน้าในเซลล์แรกที่กว้างและสูงสองเท่าของค่าเริ่มต้น แล้วบันทึกผลเป็นภาพ PNG
 
 ```python
 import jpype
@@ -774,26 +811,26 @@ finally:
     presentation.dispose()
 ```
 
-สเกลแฟกเตอร์ `1` คงแกนที่ขนาดพิกเซลเริ่มต้น ตัวอย่างเช่น `2` สำหรับทั้งสองแฟกเตอร์จะให้ภาพที่กว้างและสูงประมาณสองเท่าของมิติเริ่มต้น ทำให้มีพิกเซลสี่เท่า แฟกเตอร์ที่ใหญ่กว่าจะให้ข้อความคมชัดมากขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ แฟกเตอร์ที่ต่ำกว่า `1` จะให้ภาพที่เล็กลงและรายละเอียดน้อยลง ใช้แฟกเตอร์เท่ากันเพื่อคงอัตราส่วนของย่อหน้า; แฟกเตอร์แนวนอนและแนวตั้งที่แตกต่างกันจะยืดผลลัพธ์แยกจากกัน
+ค่าปัจจัยสเกล `1` ทำให้แกนนั้นคงขนาดพิกเซลเริ่มต้น ตัวอย่างเช่น `2` สำหรับทั้งสองแกนทำให้ความกว้างและความสูงของภาพประมาณสองเท่าของมิติเริ่มต้น ส่งผลให้มีพิกเซลสี่เท่า สเกลที่ใหญ่กว่าจะให้ข้อความคมชัดขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ ปัจจัยต่ำกว่า `1` ให้ภาพเล็กลงและรายละเอียดน้อยลง ใช้ปัจจัยเท่ากันเพื่อรักษาอัตราส่วนของย่อหน้า; ปัจจัยแนวนอนและแนวตั้งต่างกันจะยืดเอาต์พุตแยกกัน
 
-การเรนเดอร์ shape ทั้งหมดด้วย [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) ยังมีประโยชน์เมื่อผลลัพธ์ต้องรวมการเติมสี, เส้นขอบ, หรือบริบทภาพอื่นของ shape สำหรับภาพเฉพาะย่อหน้า ให้ใช้ [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/)
+การเรนเดอร์รูปร่างทั้งหมดด้วย [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) ยังคงมีประโยชน์เมื่อเอาต์พุตต้องรวมการเติม, เส้นขอบ, หรือบริบทภาพอื่นของรูปร่าง สำหรับภาพเฉพาะย่อหน้า ให้ใช้ [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/)
 
 ## **FAQ**
 
-**สามารถปิดการห่อหุ้มบรรทัดใน text frame ได้ทั้งหมดหรือไม่?**
+**ฉันสามารถปิดการห่อบรรทัดในกรอบข้อความได้ทั้งหมดหรือไม่?**
 
-ได้. ตั้งค่า [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) เพื่อปิดการห่อหุ้มให้บรรทัดไม่ตัดที่ขอบของ text frame
+ได้ ตั้งค่า [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) เพื่อปิดการห่อบรรทัดเพื่อไม่ให้บรรทัดแตกขอบของกรอบข้อความ
 
-**จะรับค่าขอบเขตบนสไลด์ของย่อหน้าเฉพาะได้อย่างแม่นยำอย่างไร?**
+**ฉันจะดึงขอบเขตบนสไลด์ของย่อหน้าเฉพาะได้อย่างแม่นยำอย่างไร?**
 
-ใช้ [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) เพื่อดึงสี่เหลี่ยมขอบของย่อหน้า [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) ให้ขอบของ portion แยกแต่ละอัน
+ใช้ [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) เพื่อรับสี่เหลี่ยมบังเอิญของย่อหน้า [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) ให้ขอบเขตของส่วนข้อความเดี่ยว
 
-**การจัดแนวของย่อหน้า (ซ้าย, ขวา, กลาง, หรือเต็ม) ถูกควบคุมที่ไหน?**
+**การจัดแนวย่อหน้า (ซ้าย, ขวา, กลาง, หรือจัดเต็ม) ถูกควบคุมที่ใด?**
 
-[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) เป็นการตั้งค่าระดับย่อหน้าและใช้กับย่อหน้าทั้งหมดโดยไม่คำนึงถึงการจัดรูปแบบของ portion แยก
+[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) เป็นการตั้งค่าระดับย่อหน้าและใช้กับย่อหน้าทั้งหมดโดยไม่คำนึงถึงการจัดรูปแบบส่วนข้อความแยกกัน
 
-เพื่อจัดแนวแนวตั้งของ portion ที่มีขนาดฟอนต์ต่างกันภายในบรรทัดเดียวกัน ดูที่ [Align Fonts Within a Line](/slides/th/python-java/text-formatting/#align-fonts-within-a-line)
+เพื่อจัดแนวส่วนข้อความที่มีขนาดแบบอักษรต่างกันในแต่ละบรรทัด ให้ดูที่ [Align Fonts Within a Line](/slides/th/python-java/text-formatting/#align-fonts-within-a-line)
 
-**สามารถตั้งค่าภาษา proofing ให้กับบางส่วนของย่อหน้าได้หรือไม่?**
+**ฉันสามารถตั้งค่าภาษา proofing สำหรับส่วนของย่อหน้าได้หรือไม่?**
 
-ได้. ตั้งค่า [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) สำหรับ portion แยก เพื่อให้ย่อหน้าสามารถมีข้อความหลายภาษาได้
+ได้ ตั้งค่า [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) สำหรับส่วนข้อความแต่ละส่วน เพื่อให้ย่อหน้าเดียวสามารถมีข้อความหลายภาษาได้.

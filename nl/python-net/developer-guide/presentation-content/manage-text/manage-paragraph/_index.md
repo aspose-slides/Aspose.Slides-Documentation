@@ -33,21 +33,21 @@ description: "Leer hoe u paragrafen, porties, opsommingstekens, genummerde lijst
 ---
 ## **Overzicht**
 
-Aspose.Slides for Python via .NET vertegenwoordigt tekst als een hiërarchie van tekstframes, alinea’s en porties:
+Aspose.Slides voor Python via .NET vertegenwoordigt tekst als een hiërarchie van tekstkaders, alinea’s en porties:
 
-* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) is de tekstopslag in een vorm en biedt toegang tot de alinea‑collectie.
-* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) staat voor één alinea in een tekstframe en biedt toegang tot de porties en alinea‑opmaak.
-* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) is een tekstrun binnen een alinea. Elke portie kan eigen tekst en teken‑niveau opmaak hebben.
+* [Tekstkader](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) vertegenwoordigt de tekstcontainer in een vorm en geeft toegang tot de alinea‑collectie.
+* [Alinea](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) vertegenwoordigt één alinea in een tekstkader en geeft toegang tot de porties en alinea‑niveau opmaak.
+* [Portie](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) vertegenwoordigt een tekstrun binnen een alinea. Elke portie kan zijn eigen tekst en teken‑niveau opmaak hebben.
 
-Een alinea kan dus tekst met verschillende lettertypen, kleuren, groottes en andere opmaak bevatten door meerdere porties te gebruiken.
+Een alinea kan dus tekst bevatten met verschillende lettertypen, kleuren, groottes en andere opmaak door gebruik te maken van meerdere porties.
 
-## **Paragrafen maken en opmaken**
+## **Alinea’s maken en opmaken**
 
-Maak alinea’s in het tekstframe van een vorm en gebruik porties om individuele tekstruns op te maken. Deze sectie laat zien hoe je meerdere porties binnen elke alinea combineert en verschillende kleuren, lettergrootten en stijlen toepast.
+Maak alinea’s in het tekstkader van een vorm en gebruik porties om individuele tekstruns op te maken. Deze sectie laat zien hoe je meerdere porties binnen elke alinea combineert en verschillende kleuren, lettergroottes en stijlen toepast.
 
-### **Paragrafen maken met meerdere porties**
+### **Alinea’s maken met meerdere porties**
 
-Het volgende Python‑voorbeeld maakt drie alinea’s, elk met drie tekstruns in de [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/)‑collectie. Het hergebruikt de standaardalinea en haar lege portie, voegt daarna de resterende alinea’s en porties toe. Opmaak wordt toegepast via [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/): de eerste portie in elke alinea is rood, vet en 15 pts; de tweede is blauw, cursief en 18 pts. De derde portie behoudt de standaardopmaak:
+Het volgende Python‑voorbeeld maakt drie alinea’s, elk met drie tekstruns in de [Alinea.porties](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/)‑collectie. Het hergebruikt de standaardalinea en zijn lege portie, voegt daarna de overige alinea’s en porties toe. Opmaak wordt toegepast via [Portie.portie_formaat](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/): de eerste portie in elke alinea is rood, vet en 15 pt; de tweede is blauw, cursief en 18 pt. De derde portie behoudt de standaardopmaak:
 
 ```python
 import aspose.pydrawing as draw
@@ -95,15 +95,15 @@ with slides.Presentation() as presentation:
     presentation.save("paragraphs_with_portions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Genummerde en opsommingstekst maken**
+## **Opsommingstekens en genummerde lijsten maken**
 
-Orden alinea‑tekst in lijsten met symbolen, cijfers of aangepaste afbeeldingen. De voorbeelden in deze sectie behandelen opsommingsteken‑opmaak, meerlagige lijsten en aangepaste startnummers.
+Organiseer alinea‑tekst in lijsten met symbolen, cijfers of aangepaste afbeeldingen. De voorbeelden in deze sectie behandelen opsommingsteken‑opmaak, meerlagige lijsten en aangepaste startnummers.
 
-### **Genummerde of opsommingstekst maken**
+### **Een opsomming of genummerde lijst maken**
 
 Opsommingstekens en nummering maken gerelateerde items makkelijker scanbaar. In Aspose.Slides worden lijstinstellingen gedefinieerd via [BulletFormat](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/).
 
-Dit Python‑voorbeeld voegt een symbool‑opsommingsteken en een genummerd item toe aan hetzelfde tekstframe. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) bepaalt het type opsommingsteken, [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) levert het symbool en [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) kiest de nummeringsstijl. Beide items gebruiken zwarte opsommingstekens met een hoogte van 100 % en een alinea‑insprong van 25 pts:
+Dit Python‑voorbeeld voegt een symbool‑opsommingsteken en een genummerd item toe aan hetzelfde tekstkader. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) selecteert het type opsommingsteken, terwijl [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) het symbool levert en [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) de nummeringsstijl selecteert. Beide items gebruiken zwarte opsommingstekens met een hoogte van 100 % en een alinea‑insprong van 25 pt:
 
 ```python
 import aspose.pydrawing as draw
@@ -143,9 +143,9 @@ with slides.Presentation() as presentation:
 
 ### **Afbeeldings‑opsommingstekens gebruiken**
 
-Afbeeldings‑opsommingstekens laten je een aangepaste afbeelding gebruiken in plaats van een symbool of nummer.
+Afbeeldings‑opsommingstekens laten je een aangepaste afbeelding gebruiken in plaats van een symbool of cijfer.
 
-Het voorbeeld vereist `bullets.png` in de werkmap. Dit Python‑voorbeeld voegt een afbeelding toe aan de afbeeldingencollectie van de presentatie als een [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/) en gebruikt deze als alinea‑opsommingsteken. Het stelt [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) in op een afbeelding‑opsommingsteken en wijst de afbeelding toe via [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/). [BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) wordt op 100 % gezet om de opsommingsteken relatief tot de alinea‑tekst te schalen:
+Het voorbeeld vereist `bullets.png` in de werkmap. Dit Python‑voorbeeld voegt een afbeelding toe aan de afbeeldings‑collectie van de presentatie als een [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/) en gebruikt deze als alinea‑opsommingsteken. Het zet [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) op afbeeldings‑opsommingsteken en wijst de afbeelding toe via [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/). [BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) wordt ingesteld op 100 % om het opsommingsteken relatief tot de alinea‑tekst te schalen:
 
 ```python
 import aspose.slides as slides
@@ -171,11 +171,11 @@ with slides.Presentation() as presentation:
     presentation.save("picture_bullet.ppt", slides.export.SaveFormat.PPT)
 ```
 
-### **Meerlagige lijst maken**
+### **Een meerlagige lijst maken**
 
-Stel [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) in om alinea’s op verschillende niveaus van een lijst te plaatsen. Het bovenste niveau heeft een diepte van `0`.
+Stel [AlineaFormaat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) in om alinea’s op verschillende niveaus van een lijst te plaatsen. Het hoogste niveau heeft een diepte van `0`.
 
-Dit Python‑voorbeeld kent [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/)‑waarden van 0 tot 3 toe aan vier alinea’s, waardoor een hiërarchie ontstaat binnen één tekstframe. Elke alinea gebruikt een symbool‑opsommingsteken, waarbij [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) afwisselt tussen een ronde bullet en een koppelteken om aangrenzende niveaus te onderscheiden:
+Dit Python‑voorbeeld kent [AlineaFormaat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) waarden van 0 tot 3 toe aan vier alinea’s, waardoor een hiërarchie ontstaat binnen één tekstkader. Elke alinea gebruikt een symbool‑opsommingsteken, waarbij [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) afwisselt tussen een rond opsommingsteken en een koppelteken om naburige niveaus te onderscheiden:
 
 ```python
 import aspose.pydrawing as draw
@@ -230,9 +230,9 @@ with slides.Presentation() as presentation:
 
 ### **Genummerde lijstitems starten met aangepaste waarden**
 
-Gebruik [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) om het beginnummer van een genummerde alinea in te stellen.
+Gebruik [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) om het initiële nummer voor een genummerde alinea in te stellen.
 
-Dit Python‑voorbeeld stelt [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) in op nummeren voor drie alinea’s en kent [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) waarden 2, 3 en 7 toe. De startwaarde wordt afzonderlijk per alinea geconfigureerd, waardoor de weergegeven nummers waarden kunnen overslaan:
+Dit Python‑voorbeeld zet [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) op nummering voor drie alinea’s en kent [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) de waarden 2, 3 en 7 toe. De startwaarde wordt afzonderlijk voor elke alinea geconfigureerd, waardoor de weergegeven nummers waarden kunnen overslaan:
 
 ```python
 import aspose.slides as slides
@@ -265,17 +265,17 @@ with slides.Presentation() as presentation:
     presentation.save("custom_numbered_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Alinea‑lay‑out en eind‑eigenschappen regelen**
+## **Alinea‑lay‑out en eind‑eigenschappen beheersen**
 
-Pas alinea‑marges en inspringingen aan om de positie van de eerste regel en de ingesprongen regels te controleren. Je kunt ook het alinea‑eindteken apart opmaken van de zichtbare tekstdelen.
+Pas alinea‑marges en inspringingen aan om de positie van de eerste regel en ingesprongen regels te regelen. Je kunt het alinea‑eindteken ook apart opmaken ten opzichte van de zichtbare tekstporties.
 
-### **Eerste‑regel‑insprong instellen**
+### **Een eerste‑regelinspanning instellen**
 
-Gebruik de eigenschap [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) om de eerste‑regel‑insprong van een alinea te bepalen. Deze eigenschap verplaatst alleen de eerste regel ten opzichte van de linkermarge van de alinea. Een positieve waarde verschuift de eerste regel naar rechts, terwijl de overige regels uitgelijnd blijven op het alinea‑lichaam.
+Gebruik de eigenschap [AlineaFormaat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) om de eerste‑regelinspanning van een alinea te regelen. Deze eigenschap verplaatst alleen de eerste regel ten opzichte van de linkermarge van de alinea. Een positieve waarde verschuift de eerste regel naar rechts, terwijl de overige regels uitgelijnd blijven met het alinea‑lichaam.
 
-Gebruik [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) als je de hele alinea wilt verplaatsen. Gebruik [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) als je alleen de eerste regel wilt verplaatsen.
+Gebruik [AlineaFormaat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) wanneer je de hele alinea wilt verplaatsen. Gebruik [AlineaFormaat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) wanneer je alleen de eerste regel wilt verplaatsen.
 
-Het volgende voorbeeld geeft drie alinea’s dezelfde [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) van 20 pts en [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) waarden van 0, 20 en 40 pts. De eerste regels beginnen steeds verder naar rechts, terwijl ingesprongen regels dezelfde linkermarge behouden:
+Het volgende voorbeeld geeft drie alinea’s dezelfde [AlineaFormaat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) van 20 pt en [AlineaFormaat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) waarden van 0, 20 en 40 pt. De eerste regels beginnen steeds verder naar rechts, terwijl ingesprongen regels dezelfde linkermarge behouden:
 
 ```python
 import aspose.pydrawing as draw
@@ -323,17 +323,17 @@ with slides.Presentation() as presentation:
 
 Het resultaat:
 
-![De eerste regelinspringing van de paragrafen](first_line_indent.png)
+![De eerste‑regelinspanning van de alinea’s](first_line_indent.png)
 
-### **Hangende insprong instellen**
+### **Een hang‑insprong instellen**
 
-Een hangende insprong is een alinea‑lay‑out waarbij de eerste regel links van de overige regels start. In Aspose.Slides creëer je dit effect met de eigenschap [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/). Stel `indent` in op een negatieve waarde om de eerste regel naar links te verplaatsen ten opzichte van het alinea‑lichaam.
+Een hang‑insprong is een alinea‑lay‑out waarbij de eerste regel links van de overige regels start. In Aspose.Slides creëer je dit effect met de eigenschap [AlineaFormaat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/). Stel `indent` in op een negatieve waarde om de eerste regel naar links te verplaatsen ten opzichte van het alinea‑lichaam.
 
-In de praktijk bepaalt [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) de linkse positie van het alinea‑lichaam, en bepaalt [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) de positie van de eerste regel ten opzichte van die marge. Om een hangende insprong te maken, stel je een positieve `margin_left`‑waarde en een negatieve `indent`‑waarde in.
+In de praktijk definieert [AlineaFormaat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) de linkse positie van het alinea‑lichaam, en [AlineaFormaat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) de positie van de eerste regel ten opzichte van die marge. Om een hang‑insprong te maken, stel je een positieve `margin_left` in en een negatieve `indent`.
 
-Deze opmaak is nuttig voor bibliografieën, referenties, begrippenlijsten en andere alinea’s waarbij ingesprongen regels onder het alinea‑lichaam moeten uitgelijnd worden in plaats van onder het eerste teken van de eerste regel.
+Deze opmaak is handig voor bibliografieën, referenties, begrippenlijsten en andere alinea’s waar ingesprongen regels onder het alinea‑lichaam moeten uitlijnen in plaats van onder het eerste teken van de eerste regel.
 
-Het volgende Python‑voorbeeld combineert [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) waarden van 40 en 60 pts met [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) waarden van -20 en -30 pts. In elke alinea start de eerste regel links van de ingesprongen regels; de tweede alinea heeft een diepere hangende insprong:
+Het volgende Python‑voorbeeld combineert [AlineaFormaat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) waarden van 40 en 60 pt met [AlineaFormaat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) waarden van -20 en -30 pt. In elke alinea start de eerste regel links van de ingesprongen regels; de tweede alinea heeft een diepere hang‑insprong:
 
 ```python
 import aspose.pydrawing as draw
@@ -373,11 +373,11 @@ with slides.Presentation() as presentation:
 
 Het resultaat:
 
-![De hangende insprong van de paragrafen](hanging_indent.png)
+![De hang‑insprong van de alinea’s](hanging_indent.png)
 
 ### **Eind‑alinea‑run‑eigenschappen instellen**
 
-De eigenschap [Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) bepaalt de opmaak van het alinea‑eindteken. Het voorbeeld laadt `Test.pptx`, dat minstens één dia moet bevatten, en maakt een [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) met [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) ingesteld op 48 pts en [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) op Times New Roman. Het kent dit formaat toe aan het eindteken van de tweede alinea, terwijl de zichtbare tekstdelen ongewijzigd blijven:
+De eigenschap [Alinea.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) bepaalt de opmaak van het alinea‑eindteken. Het voorbeeld laadt `Test.pptx`, dat minimaal één dia moet bevatten, en maakt een [PortieFormaat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) met [PortieFormaat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) op 48 pt en [PortieFormaat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) op Times New Roman. Het wijst dit formaat toe aan het eindteken van de tweede alinea, zonder de zichtbare tekstporties te wijzigen:
 
 ```python
 import aspose.slides as slides
@@ -408,13 +408,13 @@ with slides.Presentation("Test.pptx") as presentation:
 
 ## **Aantal gerenderde regels tellen**
 
-Voor alinea‑regels die invloed hebben op automatische regelomslag en interpunctie aan het einde van regels, zie [Control Line Breaking](/slides/nl/python-net/text-formatting/#control-line-breaking) en [Control Hanging Punctuation](/slides/nl/python-net/text-formatting/#control-hanging-punctuation).
+Voor alinea‑regels die automatische regelafbreking en interpunctie aan het einde van regels beïnvloeden, zie [Control Line Breaking](/slides/nl/python-net/text-formatting/#control-line-breaking) en [Control Hanging Punctuation](/slides/nl/python-net/text-formatting/#control-hanging-punctuation).
 
-Gebruik [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) om het aantal regels te tellen dat een alinea inneemt na tekstlay‑out, inclusief automatische omslag. Handig bij het controleren van tekstlengte en lay‑out in presentatiesjablonen.
+Gebruik [Alinea.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) om het aantal regels te tellen dat een alinea inneemt na tekstlay‑out, inclusief automatische afbreking. Dit is nuttig bij het controleren van tekstdikte en lay‑out in presentatiesjablonen.
 
-Een alinea is één element in [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/), en kan over meerdere gerenderde regels lopen. Een expliciete regeleinde‑invoeging in een alinea dwingt een nieuwe regel af zonder een extra alinea te maken. Automatische omslag maakt regels op basis van de beschikbare breedte zonder expliciete regeleinde‑tekens in de tekst in te voegen. Het tellen van alinea’s of regeleinde‑tekens levert dus niet het gerenderde aantal regels op.
+Een alinea is één item in [Tekstkader.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/), en kan meerdere gerenderde regels innemen. Een expliciete regeleinde‑invoer in een alinea dwingt een nieuwe regel zonder een extra alinea te creëren. Automatische afbreking maakt regels op basis van de beschikbare breedte zonder expliciete regeleindes in de tekst in te voegen. Het tellen van alinea’s of regeleindekarakters geeft daarom niet het gerenderde regel‑aantal.
 
-Het volgende voorbeeld maakt een tekstvorm, telt de regels, vernauwt de vorm, en vervangt daarna de tekst door een kortere string. Het voorbeeld schakelt [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) in en [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) uit zodat de vormbreedte de omslag aanstuurt zonder de tekst automatisch te verkleinen of de vorm te herschalen. Elke meting gebruikt [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/). Vormafmetingen worden in punten opgegeven. Tenslotte voegt het voorbeeld nog een alinea toe en somt de regel‑aantallen over het hele tekstframe op.
+Het volgende voorbeeld maakt een tekstvorm, telt de regels, maakt de vorm smaller en vervangt daarna de tekst door een kortere string. Het voorbeeld activeert [TekstkaderFormaat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) en deactiveert [TekstkaderFormaat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) zodat de vormbreedte de afbreking bepaalt zonder de tekst automatisch te verkleinen of de vorm te herschalen. Elke meting gebruikt [Alinea.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/). Vormafmetingen worden in punten opgegeven. Ten slotte voegt het voorbeeld een extra alinea toe en telt de regels in het gehele tekstkader op.
 
 ```python
 import aspose.slides as slides
@@ -449,19 +449,19 @@ with slides.Presentation() as presentation:
     print(f"Total lines in the text frame: {total_line_count}")
 ```
 
-Met deze tekst en afmetingen verhoogt het vernauwen van de vorm het aantal regels, terwijl het vervangen van de tekst door de korte string het aantal vermindert. Exacte aantallen kunnen variëren afhankelijk van beschikbare en vervangende lettertypen, lettergrootte, marges, inspringing, omslag en autofit‑instellingen. Gebruik de lettertypen en lay‑out‑instellingen die voor de doenomgeving bedoeld zijn bij het controleren van een sjabloon.
+Met deze tekst en afmetingen leidt het smaller maken van de vorm tot meer regels, terwijl het vervangen door de korte string het aantal vermindert. Precieze tellingen kunnen variëren afhankelijk van beschikbare lettertypen en vervangingen, lettergrootte, marges, inspringingen, afbreking en autofit‑instellingen. Gebruik de lettertypen en lay‑out‑instellingen die bedoeld zijn voor de doelsituatie bij het testen van een sjabloon.
 
-Het aantal regels alleen bepaalt niet of tekst buiten de container stroomt. De beschikbare hoogte, regelhoogtes, alinea‑ en regel‑interlinie, en autofit‑gedrag zijn eveneens van belang; zelfs één regel kan de beschikbare breedte overschrijden wanneer omslag is uitgeschakeld.
+Het aantal regels alleen bepaalt niet of tekst buiten de container stroomt. De beschikbare hoogte, regelhoogte, alinea‑ en regelafstand, en autofit‑gedrag zijn eveneens van belang; zelfs één regel kan de beschikbare breedte overschrijden wanneer afbreking uitgeschakeld is.
 
-## **Paragraafinhoud importeren en exporteren**
+## **Alinea‑inhoud importeren en exporteren**
 
-Gebruik HTML om tekst in een presentatie te brengen of bestaande alinea’s te exporteren voor gebruik elders. Deze sectie laat ook zien hoe je individuele alinea’s als afbeeldingen rendert, inclusief alinea’s in tabelcellen.
+Gebruik HTML om tekst in een presentatie te importeren of bestaande alinea’s te exporteren voor gebruik buiten de presentatie. Deze sectie laat ook zien hoe je individuele alinea’s als afbeeldingen rendert, inclusief alinea’s in tabelcellen.
 
 ### **HTML‑tekst importeren in alinea’s**
 
-Gebruik [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) om HTML‑markup om te zetten in alinea’s en porties in een tekstframe.
+Gebruik [AlineaCollectie.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) om HTML‑markering om te zetten in alinea’s en porties in een tekstkader.
 
-Dit Python‑voorbeeld leest HTML uit `file.html` in de werkmap en geeft de markup door aan [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/). Het wist de standaardalinea van het tekstframe zodat alleen de geïmporteerde inhoud overblijft. De rechthoekige vorm laat een marge van 10 pts aan elke kant van de dia:
+Dit Python‑voorbeeld leest HTML uit `file.html` in de werkmap en geeft de markering door aan [AlineaCollectie.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/). Het wist de standaardalinea van het tekstkader zodat alleen de geïmporteerde inhoud aanwezig is. De rechthoekige vorm laat een marge van 10 pt aan elke kant van de dia vrij:
 
 ```python
 import aspose.slides as slides
@@ -484,16 +484,16 @@ with slides.Presentation() as presentation:
 
 ### **Alinea‑tekst exporteren naar HTML**
 
-Gebruik [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) om een geselecteerd bereik alinea’s als HTML te exporteren. Wanneer je presentatietekst opnieuw wilt gebruiken op een website, wil je mogelijk lokale nadruk behouden zonder de lettertype‑, grootte‑ of tekstvak‑stijlen van de presentatie mee te nemen. Stel [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) in om te bepalen hoe ver de exporteur format‑overerving volgt.
+Gebruik [AlineaCollectie.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) om een geselecteerd bereik van alinea’s als HTML te exporteren. Bij hergebruik van presentatietekst op een website wil je mogelijk lokale nadruk behouden zonder de lettertype‑, grootte‑ of tekstvak‑stijlen van de presentatie mee te nemen. Stel [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) in om te bepalen hoe ver de exporteur de opmaak‑erfenis volgt.
 
 Download [de voorbeeldpresentatie](text-inheritance.pptx) en plaats deze in de werkmap van de applicatie. De eerste dia bevat één tekstvorm met de tekst “Inherited text; explicit red 18pt”. De invoer gebruikt opzettelijk verschillende opmaakniveaus:
 
-- De standaardtekststijl van de presentatie levert Calibri en een grootte van 28 pt.
-- De eerste‑niveau‑tekststijl van het tekstframe levert blauwe tekst en cursief.
-- De alinea stelt expliciet vet in.
+- De standaardstijl van de presentatie levert Calibri en een grootte van 28 pt.
+- De eerste‑niveau‑tekststijl van het tekstkader levert blauwe tekst en cursief.
+- De alinea stelt expliciet vetgedrukte tekst in.
 - De tweede portie, “explicit red 18pt”, stelt expliciet rode tekst en een grootte van 18 pt in.
 
-Het volgende volledige voorbeeld exporteert dezelfde alinea’s drie keer. Het geeft een [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) door aan de exportmethode en schrijft elk resultaat naar een apart UTF‑8 HTML‑bestand:
+Het volgende volledige voorbeeld exporteert dezelfde alinea’s drie keer. Het geeft [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) door aan de export‑methode en schrijft elk resultaat naar een apart UTF‑8 HTML‑bestand:
 
 ```python
 import aspose.slides as slides
@@ -517,23 +517,48 @@ with slides.Presentation("text-inheritance.pptx") as presentation:
             html_stream.write(html)
 ```
 
-De gegenereerde HTML bevat de volgende CSS voor de eerste portie, “Inherited text;”. De tabel toont de relevante declaraties; andere gegenereerde eigenschappen zijn weggelaten voor overzichtelijkheid.
+De gegenereerde HTML bevat de volgende CSS voor de eerste portie, “Inherited text;”. De tabel toont de relevante declaraties; andere gegenereerde eigenschappen zijn weggelaten voor de duidelijkheid.
 
-| Uitvoer | Relevante CSS voor de eerste portie | Uiterlijk |
+| Output | Relevante CSS voor de eerste portie | Uiterlijk |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Blauwe, vette, cursieve tekst op 28 pt in Calibri, indien dat lettertype beschikbaar is. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Blauwe, vette, cursieve tekst van 28 pt in Calibri, indien dat lettertype beschikbaar is. |
 | `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Blauwe, vette, cursieve tekst; de omringende pagina of browser levert het lettertype en de grootte. |
-| `ParagraphOnly.html` | `font-weight:bold` | Vette tekst; de omringende pagina of browser levert lettertype, grootte, kleur en cursieve stijl. |
+| `ParagraphOnly.html` | `font-weight:bold` | Vette tekst; de omringende pagina of browser levert lettertype, grootte, kleur en cursief. |
 
-De tweede portie behoudt `color:#ff0000`, `font-size:18pt` en `font-weight:bold` in alle drie de uitvoeren. Hij behoudt ook cursief bij `ALL` en `TEXT_BOX`, maar niet bij `PARAGRAPH_ONLY`. Het beperken van overerving verwijdert dus niet de opmaak die expliciet aan een alinea of portie is toegewezen.
+De tweede portie behoudt `color:#ff0000`, `font-size:18pt` en `font-weight:bold` in alle drie de uitvoerbestanden. Het behoudt ook cursief in `ALL` en `TEXT_BOX`, maar niet in `PARAGRAPH_ONLY`. Het beperken van de erfenis verwijdert dus niet de expliciet toegewezen opmaak van een alinea of portie.
 
-Open de bestanden in dezelfde browser om ze te vergelijken. In de twee beperkte modi worden weggelaten CSS‑eigenschappen opgelost door de stijlen van de bestemmingspagina of browser‑standaarden, waardoor het uiteindelijke uiterlijk afhangt van waar de HTML wordt gebruikt.
+Open de bestanden in dezelfde browser om ze te vergelijken. In de twee beperkte modi worden weggelaten CSS‑eigenschappen opgelost door de stijlen van de bestemmingspagina of de standaardinstellingen van de browser, waardoor de uiteindelijke weergave afhangt van waar de HTML wordt gebruikt.
 
-### **HTML‑klembord‑fragment genereren**
+### **Geëxporteerde alinea’s opslaan als UTF‑8 HTML**
+
+[TextToHtmlConversionOptions.encoding_name](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/encoding_name/) bepaalt de charset‑declaratie in de HTML‑string die wordt geretourneerd door [AlineaCollectie.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/). Wanneer je die string opslaat, bepaalt het `encoding`‑argument van Python‑`open` hoe de tekst op schijf wordt geschreven. Gebruik UTF‑8 voor beide zodat de browser meertalige tekst correct kan decoderen.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+    
+    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 0, 0, 400, 100)
+    shape.text_frame.text = "Café | Ωω | 日本語 | 😀"
+
+    options = slides.export.TextToHtmlConversionOptions()
+    options.encoding_name = "utf-8"
+    options.add_clipboard_fragment_header = False
+
+    paragraphs = shape.text_frame.paragraphs
+    html = paragraphs.export_to_html(0, paragraphs.count, options)
+    with open("paragraphs.html", "w", encoding="utf-8") as html_stream:
+        html_stream.write(html)
+```
+
+Het opgeslagen bestand declareert `charset=utf-8` en bevat UTF‑8‑bytes. Het openen van `paragraphs.html` in een browser behoudt de tekst “Café | Ωω | 日本語 | 😀”.
+
+### **Een HTML‑klembordfragment genereren**
 
 [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) retourneert een HTML‑string. Stel [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) in op `False` voor gewone HTML of op `True` om de Windows‑klembord‑header toe te voegen. De header geeft de UTF‑8‑byte‑offsets van de omringende HTML (`StartHTML` en `EndHTML`) en van het fragment dat geplakt moet worden (`StartFragment` en `EndFragment`).
 
-Dit voorbeeld exporteert twee opgemaakte alinea’s als gewone HTML (`html`) en als een HTML‑klembord‑fragment (`clipboard_html`). Het fragment naar het systeem‑klembord schrijven is een afzonderlijke applicatiestap. Als de klembord‑API ruwe bytes verwacht, codeer dan het fragment als UTF‑8 zonder BOM.
+Dit voorbeeld exporteert twee geformatteerde alinea’s als gewone HTML (`html`) en als een HTML‑klembordfragment (`clipboard_html`). Het fragment naar het systeem‑klembord schrijven is een aparte applicatiestap. Als de klembord‑API ruwe bytes verwacht, codeer je het fragment als UTF‑8 zonder BOM.
 
 ```python
 import aspose.slides as slides
@@ -556,17 +581,17 @@ with slides.Presentation() as presentation:
 
 ### **Een alinea als afbeelding renderen**
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) rendert een individuele alinea direct en retourneert een [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/). Sla het resultaat op in een bestand of stream met [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/). Je hoeft de omvattende vorm niet te renderen of een bitmap handmatig bij te snijden.
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) rendert een individuele alinea rechtstreeks en retourneert een [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/). Sla het resultaat op in een bestand of stream met [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/). Je hoeft de omvattende vorm niet te renderen of een bitmap handmatig bij te snijden.
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) kan `None` teruggeven als de alinea niet gevonden wordt in de bovenliggende collectie, geen geldige render‑bounds heeft, of niet gerenderd kan worden. Controleer het resultaat vóór het opslaan en maak de geretourneerde afbeelding na gebruik vrij.
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) kan `None` retourneren als de alinea niet in de bovenliggende collectie wordt gevonden, geen geldige render‑grenzen heeft of niet kan worden gerenderd. Controleer het resultaat voordat je het opslaat en maak het teruggegeven beeld vrij na gebruik.
 
-#### **Een alinea renderen op de standaard‑schaal**
+#### **Een alinea renderen op de standaardschaal**
 
-Het voorbeeld gebruikt `sample.pptx`, een presentatie met één dia waarvan de eerste vorm een tekstvak is met drie alinea’s.
+Het voorbeeld gebruikt `sample.pptx`, een presentatie met één dia waarvan de eerste vorm een tekstvak met drie alinea’s is.
 
 ![Het tekstvak met drie alinea’s](paragraph_to_image_input.png)
 
-Het volgende voorbeeld selecteert de tweede alinea (index 1) en roept [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) aan zonder schaal‑parameters. Het controleert dat de vorm de vereiste alinea bevat en dat de render een afbeelding teruggeeft voordat [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) de afbeelding in PNG‑formaat opslaat. De context‑manager geeft de afbeeldings‑bronnen na gebruik vrij.
+Het volgende voorbeeld selecteert de tweede alinea op index 1 en roept [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) aan zonder schaalparameters. Het controleert dat de vorm de vereiste alinea bevat en dat de rendering een afbeelding oplevert voordat [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) wordt aangeroepen om deze als PNG op te slaan. De contextmanager geeft de afbeeldingsbronnen vrij na gebruik.
 
 ```python
 import aspose.slides as slides
@@ -591,9 +616,9 @@ Het resultaat:
 
 ![De alinea‑afbeelding](paragraph_to_image_output.png)
 
-#### **Een alinea in een tabelcel renderen met schaal**
+#### **Een alinea in een tabelcel renderen met schaling**
 
-Gebruik de overload van [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) die `scale_x` en `scale_y` accepteert om de horizontale en verticale schaalfactoren in te stellen. Het volgende voorbeeld maakt een tabel, rendert de alinea in de eerste cel op het dubbele van de standaard breedte en hoogte, en slaat het resultaat op als PNG‑afbeelding.
+Gebruik de overload van [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) die `scale_x` en `scale_y` parameters accepteert om de horizontale en verticale schaalfactoren in te stellen. Het volgende voorbeeld maakt een tabel, rendert de alinea in de eerste cel op twee keer de standaardbreedte en -hoogte, en slaat het resultaat op als PNG‑afbeelding.
 
 ```python
 import aspose.slides as slides
@@ -616,26 +641,26 @@ with slides.Presentation() as presentation:
         print("The paragraph could not be rendered.")
 ```
 
-Een schaalfactor van `1` houdt die as op de standaard pixelgrootte. Bijvoorbeeld, `2` voor beide factoren produceert een afbeelding waarvan breedte en hoogte ongeveer het dubbele zijn van de standaardafmetingen, met vier keer zoveel pixels. Grotere factoren geven doorgaans scherpere tekst voor inzoomen of hoge‑resolutie‑output, maar ze verhogen ook het geheugen‑ en bestandsgroottegebruik. Factoren onder `1` geven kleinere afbeeldingen met minder detail. Gebruik gelijke factoren om de aspect‑ratio van de alinea te behouden; verschillende horizontale en verticale factoren rekken de uitvoer onafhankelijk uit.
+Een schaalfactor van `1` behoudt die as op de standaardpixelgrootte. Bijvoorbeeld `2` voor beide factoren levert een afbeelding waarvan breedte en hoogte ongeveer het dubbele zijn van de standaardafmetingen, wat vier keer zoveel pixels oplevert. Grotere factoren geven doorgaans scherpere tekst voor inzoomen of hoge‑resolutie‑output, maar verhogen ook het geheugen‑ en bestandsgrootteverbruik. Factoren onder `1` produceren kleinere afbeeldingen met minder detail. Gebruik gelijke factoren om de beeldverhouding van de alinea te behouden; verschillende horizontale en verticale factoren rekken de output onafhankelijk uit.
 
 Het renderen van een volledige vorm met [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) blijft nuttig wanneer de output de vulling, rand of andere visuele context van de vorm moet bevatten. Voor een afbeelding die alleen de alinea bevat, gebruik je [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/).
 
 ## **FAQ**
 
-**Kan ik het regelomslag binnen een tekstframe volledig uitschakelen?**
+**Kan ik de automatische regelafbreking in een tekstkader volledig uitschakelen?**
 
-Ja. Stel [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) in om omslag uit te schakelen zodat regels niet breken aan de randen van het tekstframe.
+Ja. Stel [TekstkaderFormaat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) in om afbreking uit te schakelen zodat regels niet bij de randen van het tekstkader worden afgebroken.
 
-**Hoe krijg ik de exacte on‑dia‑afmetingen van een specifieke alinea?**
+**Hoe krijg ik de exacte positie‑afmetingen van een specifieke alinea op de dia?**
 
-Gebruik [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) om de omhullende rechthoek van de alinea op te halen. [Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) geeft de afmetingen van een individuele portie.
+Gebruik [Alinea.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) om de begrenzende rechthoek van de alinea op te halen. [Portie.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) geeft de afmetingen van een individuele portie.
 
-**Waar wordt uitlijning van alinea’s (links, rechts, gecentreerd of uitgevuld) geregeld?**
+**Waar wordt de alinea‑uitlijning (links, rechts, gecentreerd of uitgevuld) geregeld?**
 
-[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) is een alinea‑niveau instelling en wordt toegepast op de gehele alinea, ongeacht de opmaak van individuele porties.
+[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) is een alinea‑niveau instelling en geldt voor de volledige alinea, ongeacht eventuele individuele portie‑opmaak.
 
-Om porties met verschillende lettergroottes binnen elke regel verticaal uit te lijnen, zie [Align Fonts Within a Line](/slides/nl/python-net/text-formatting/#align-fonts-within-a-line).
+Om porties met verschillende lettergroottes verticaal uit te lijnen binnen elke regel, zie [Align Fonts Within a Line](/slides/nl/python-net/text-formatting/#align-fonts-within-a-line).
 
-**Kan ik de proefleestoets voor een deel van een alinea instellen?**
+**Kan ik de taal voor proeflezen instellen voor een deel van een alinea?**
 
-Ja. Stel [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) in voor individuele porties, zodat één alinea tekst in meerdere talen kan bevatten.
+Ja. Stel [PortieFormaat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) in voor individuele porties, zodat één alinea tekst in meerdere talen kan bevatten.

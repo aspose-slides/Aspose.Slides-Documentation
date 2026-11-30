@@ -5,10 +5,10 @@ type: docs
 weight: 40
 url: /tr/java/manage-paragraph/
 aliases:
-  - /java/paragraf/
-  - /java/bolum/
   - /java/paragraph/
   - /java/portion/
+  - /java/paragraf/
+  - /java/bolum/
 keywords:
 - metin ekle
 - paragraf ekle
@@ -16,7 +16,7 @@ keywords:
 - paragrafı yönet
 - madde işaretini yönet
 - paragraf girintisi
-- sarkan girinti
+- asılı girinti
 - paragraf madde işareti
 - numaralı liste
 - madde işaretli liste
@@ -24,32 +24,32 @@ keywords:
 - HTML içe aktar
 - metni HTML'ye
 - paragrafı HTML'ye
-- paragrafı görüntüye
-- metni görüntüye
+- paragrafı görsele
+- metni görsele
 - paragrafı dışa aktar
 - PowerPoint
 - sunum
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java ile paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görüntüleri oluşturmayı ve biçimlendirmeyi öğrenin."
+description: "Aspose.Slides for Java ile paragraflar, kısımlar, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görselleri oluşturmayı ve biçimlendirmeyi öğrenin."
 ---
 ## **Genel Bakış**
 
-Aspose.Slides for Java, metni metin çerçeveleri, paragraflar ve bölümler hiyerarşisi olarak temsil eder:
+Aspose.Slides for Java, metni metin çerçeveleri, paragraflar ve kısımların (portion) bir hiyerarşisi olarak temsil eder:
 
-* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) şekil içinde metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
-* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) bir metin çerçevesindeki bir paragrafı temsil eder ve bölümlerine ve paragraf düzeyinde biçimlendirmeye erişim sağlar.
-* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) bir paragrafta metin akışını temsil eder. Her bölüm, kendi metni ve karakter düzeyinde biçimlendirmesi olabilir.
+* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) bir şekilde metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
+* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) bir metin çerçevesindeki tek bir paragrafı temsil eder ve kısımlarına ve paragraf‑seviyesi biçimlendirmesine erişim sağlar.
+* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) bir paragraftaki metin yürütmesini (run) temsil eder. Her kısım kendi metnini ve karakter‑seviyesi biçimlendirmesini içerebilir.
 
-Bu nedenle bir paragraf, birden fazla bölüm kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içeren metin içerebilir.
+Bu nedenle bir paragraf, birden fazla kısım kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içeren metin içerebilir.
 
 ## **Paragrafları Oluşturma ve Biçimlendirme**
 
-Şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri kullanarak tek tek metin akışlarını biçimlendirin. Bu bölüm, her paragrafta birden fazla bölümü birleştirerek farklı renkler, yazı boyutları ve stiller uygulamayı gösterir.
+Şeklin metin çerçevesinde paragraflar oluşturun ve kısımları kullanarak tek tek metin yürütmelerini biçimlendirin. Bu bölüm, her paragrafta birden fazla kısmı birleştirip farklı renkler, yazı tipi boyutları ve stiller uygulamayı gösterir.
 
-### **Birden Çok Bölüm İçeren Paragraflar Oluşturma**
+### **Birden Çok Kısım İçeren Paragraflar Oluşturma**
 
-Aşağıdaki Java örneği, [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--) koleksiyonunda dönen üç paragraf oluşturur; her biri üç metin akışı içerir. Varsayılan paragrafı ve boş bölümünü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikinci bölüm mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimini korur:
+Aşağıdaki Java örneği, [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--) koleksiyonundan döndürülen koleksiyonda üç metin yürütmesi içeren üç paragraf oluşturur. Varsayılan paragrafı ve boş kısmını yeniden kullanır, ardından kalan paragrafları ve kısımları ekler. Biçimlendirme, [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--) aracılığıyla uygulanır: her paragraftaki ilk kısım kırmızı, kalın ve 15 puan; ikinci kısım mavi, italik ve 18 puan. Üçüncü kısım varsayılan biçimini korur:
 
 ```java
 import com.aspose.slides.*;
@@ -106,15 +106,15 @@ try {
 }
 ```
 
-## **Madde İşaretli ve Numara Listeleri Oluşturma**
+## **Madde İşaretli ve Numaralı Listeler Oluşturma**
 
-Paragraf metnini semboller, sayılar veya özel görsellerle listelere dönüştürün. Bu bölümde madde işaretleme biçimlendirmesi, çok seviyeli listeler ve özel başlangıç numaraları örneklenir.
+Paragraf metnini simgeler, sayılar veya özelleştirilmiş görsellerle listelere organize edin. Bu bölümdeki örnekler madde işareti biçimlendirmesi, çok seviyeli listeler ve özel başlangıç numaralarını kapsar.
 
-### **Madde İşaretli veya Numara Listesi Oluşturma**
+### **Madde İşaretli veya Numaralı Liste Oluşturma**
 
-Madde işaretleri ve numaralar, ilgili öğelerin daha kolay taranmasını sağlar. Aspose.Slides’te liste ayarları, [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/) aracılığıyla tanımlanır.
+Madde işaretleri ve numaralar ilgili öğelerin taranmasını kolaylaştırır. Aspose.Slides içinde, liste ayarları [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/) aracılığıyla tanımlanır.
 
-Bu Java örneği aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) madde işareti türünü seçerken, [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) sembolü sağlar ve [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) numaralandırma stilini seçer. Her iki öğe de %100 yükseklikte siyah madde işaretleri ve 25 puan paragraf girintisi kullanır:
+Bu Java örneği aynı metin çerçevesine bir simge madde işareti ve bir numaralı öğe ekler. [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) madde işareti türünü seçerken, [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) simgeyi sağlar ve [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) numaralandırma stilini seçer. Her iki öğe de yüksekliği %100 olan siyah madde işaretleri ve 25 puan paragraf girintisi kullanır:
 
 ```java
 import com.aspose.slides.*;
@@ -158,9 +158,9 @@ try {
 
 ### **Resim Madde İşaretleri Kullanma**
 
-Resim madde işaretleri, bir sembol veya sayı yerine özel bir görsel kullanmanıza olanak tanır.
+Resim madde işaretleri, bir simge ya da sayı yerine özelleştirilmiş bir görsel kullanmanızı sağlar.
 
-Bu Java örneği, sunumun görsel koleksiyonuna bir [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) ekler ve bunu paragraf madde işareti olarak kullanır. [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) ile resim madde işareti seçilir ve görüntü, [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--) aracılığıyla atanır. [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) %100 olarak ayarlanarak madde işaretinin paragraf metnine göre boyutu belirlenir:
+Bu Java örneği bir [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) olarak sunumun görsel koleksiyonuna bir görsel ekler ve bunu paragraf madde işareti olarak kullanır. [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) ile resim madde işareti seçilir ve görsel, [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--) aracılığıyla atanır. [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) %100 olarak ayarlanır, böylece madde işareti paragraf metnine göre boyutlandırılır:
 
 ```java
 import com.aspose.slides.*;
@@ -197,9 +197,9 @@ try {
 
 ### **Çok Seviyeli Liste Oluşturma**
 
-[IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) ayarlanarak paragraflar bir listenin farklı seviyelerine yerleştirilir. En üst seviye derinliği `0` dır.
+[IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) ayarlanarak paragraflar bir listenin farklı seviyelerine yerleştirilir. Üst seviye derinliği `0` dır.
 
-Bu Java örneği, dört paragraf için [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) değerlerini 0‑3 arasında atayarak tek bir metin çerçevesinde bir hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır; [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) yuvarlak madde işareti ve kısa çizgi arasında geçiş yaparak komşu seviyeleri ayırır:
+Bu Java örneği, bir metin çerçevesi içinde dört paragraf için 0‑3 arasında [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) değerleri atayarak bir hiyerarşi oluşturur. Her paragraf bir simge madde işareti kullanır; [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) iki seviyede yuvarlak madde işareti, diğerinde tire olarak değişir:
 
 ```java
 import com.aspose.slides.*;
@@ -258,9 +258,9 @@ try {
 
 ### **Numaralı Liste Öğelerini Özel Değerlerle Başlatma**
 
-[IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) kullanılarak numaralı bir paragrafın başlangıç numarası belirlenir.
+[IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) kullanılarak numaralı paragraf için başlangıç numarası ayarlanır.
 
-Bu Java örneği, üç paragraf için numaralandırma kullanmak üzere [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) ayarlar ve [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır, bu da görüntülenen sayıların atlamasını sağlar:
+Bu Java örneği, üç paragraf için numaralandırma seçmek üzere [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) ayarlar ve [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır; böylece görüntülenen sayılar atlamalı olur:
 
 ```java
 import com.aspose.slides.*;
@@ -299,15 +299,15 @@ try {
 
 ## **Paragraf Düzeni ve Bitiş Özelliklerini Kontrol Etme**
 
-Paragraf kenar boşlukları ve girintileri ayarlanarak ilk satır ve sarma satırlarının konumu kontrol edilir. Paragraf bitiş işaretini görünür metin bölümlerinden ayrı biçimlendirebilirsiniz.
+Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satırın ve sarmalanan satırların konumunu kontrol edin. Paragraf bitiş işaretini görünür metin kısımlarından ayrı biçimlendirebilirsiniz.
 
 ### **İlk Satır Girintisi Ayarlama**
 
-[IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) yöntemiyle bir paragrafın ilk satır girintisi kontrol edilir. Bu ayar yalnızca ilk satırı paragrafın sol kenar boşluğuna göre hareket ettirir. Pozitif bir değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
+[IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) yöntemiyle bir paragrafın ilk satır girintisini kontrol edin. Bu ayar yalnızca ilk satırı paragrafın sol kenar boşluğuna göre hareket ettirir. Pozitif değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
 
-Tüm paragrafı taşımak gerektiğinde [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) kullanın. Yalnızca ilk satırı taşımak istediğinizde ise [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) kullanın.
+Tam paragrafı hareket ettirmeniz gerektiğinde [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) kullanın. Yalnızca ilk satırı hareket ettirmek istediğinizde [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) kullanın.
 
-Aşağıdaki örnek, üç paragrafın aynı [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) değerini 20 puan ve [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini 0, 20 ve 40 puan olarak ayarlar. İlk satırlar giderek daha büyük ofsetlerde başlarken, sarma satırları aynı sol kenar boşluğunu korur:
+Aşağıdaki örnek, üç paragrafa aynı [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) değeri 20 puan ve [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini sırasıyla 0, 20 ve 40 puan olarak verir. İlk satırlar giderek daha büyük ofsetlerle başlarken, sarmalanan satırlar aynı sol kenar boşluğunu korur:
 
 ```java
 import com.aspose.slides.*;
@@ -361,15 +361,15 @@ Sonuç:
 
 ![Paragrafların ilk satır girintisi](first_line_indent.png)
 
-### **Sarkan Girinti Ayarlama**
+### **Asılı Girinti Ayarlama**
 
-Sarkan girinti, ilk satırın kalan satırların solunda başladığı bir paragraf düzenidir. Aspose.Slides’te bu etki, [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) özelliğiyle oluşturulur. `Indent` değerini negatif yaparak ilk satırı paragraf gövdesine göre sola kaydırırsınız.
+Asılı girinti, ilk satırın kalan satırların solunda başladığı bir paragraf düzenidir. Aspose.Slides içinde bu etki, [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) özelliğiyle oluşturulur. `Indent` değerini negatif yaparak ilk satırı paragraf gövdesine göre sola kaydırabilirsiniz.
 
-Pratikte, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) paragraf gövdesinin sol konumunu, [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) ise ilk satırın bu kenar boşluğuna göre konumunu belirler. Sarkan bir girinti oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
+Uygulamada, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) paragraf gövdesinin sol konumunu belirler, [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) ise ilk satırın bu kenar boşluğuna göre konumunu tanımlar. Asılı girinti oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
 
-Bu biçimlendirme, bibliyografiler, referanslar, sözlük girişleri ve sarma satırlarının paragraf gövdesinin altında hizalanması gereken diğer paragraflar için faydalıdır.
+Bu biçimlendirme, bibliyografiler, referanslar, sözlük girişleri ve sarmalanan satırların paragraf gövdesi altında hizalanması gereken diğer paragraflar için yararlıdır.
 
-Aşağıdaki Java örneği, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) değerlerini 40 ve 60 puan, [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini -20 ve -30 puan olarak eşleştirir. Her paragrafta ilk satır sarma satırlarının solunda başlar; ikinci paragraf daha derin bir sarkan girintiye sahiptir:
+Aşağıdaki Java örneği, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) değerlerini 40 ve 60 puan, [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini ise -20 ve -30 puan olarak eşleştirir. Her paragrafta ilk satır, sarmalanan satırların solunda başlar; ikinci paragraf daha derin bir asılı girintiye sahiptir:
 
 ```java
 import com.aspose.slides.*;
@@ -413,11 +413,11 @@ try {
 
 Sonuç:
 
-![Paragrafların sarkan girintisi](hanging_indent.png)
+![Paragrafların asılı girintisi](hanging_indent.png)
 
-### **Paragraf Bitiş Çalışma Özelliklerini Ayarlama**
+### **Paragraf Bitiş Koşul Özelliklerini Ayarlama**
 
-[IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) yöntemi, paragraf bitiş işaretinin biçimlendirmesini kontrol eder. Aşağıdaki örnek, [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) oluşturur; [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 puan, [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) Times New Roman olarak ayarlar. Bu format ikinci paragrafın bitiş işaretine atanır, görünür metin bölümleri değişmeden kalır:
+[IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) yöntemi, paragraf bitiş işaretinin biçimlendirmesini kontrol eder. Aşağıdaki örnek, [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 puan ve [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) Times New Roman olarak ayarlanmış bir [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) oluşturur. Bu biçim ikinci paragrafın bitiş işaretine atanır; görünür metin kısımları değişmeden kalır:
 
 ```java
 import com.aspose.slides.*;
@@ -450,15 +450,15 @@ try {
 }
 ```
 
-## **Render Edilen Satırları Sayma**
+## **Çizilen Satır Sayısını Sayma**
 
-Satır sonlarında otomatik sarma ve noktalama üzerine etki eden paragraf kuralları için [Control Line Breaking](/slides/tr/java/text-formatting/#control-line-breaking) ve [Control Hanging Punctuation](/slides/tr/java/text-formatting/#control-hanging-punctuation) bölümlerine bakın.
+Satır sonlarındaki otomatik sarmalama ve noktalama ile ilgili paragraf kuralları için, [Control Line Breaking](/slides/tr/java/text-formatting/#control-line-breaking) ve [Control Hanging Punctuation](/slides/tr/java/text-formatting/#control-hanging-punctuation) bölümlerine bakın.
 
-[IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) yöntemi, metin yerleşimi sonrasında bir paragrafın kapladığı satır sayısını, otomatik sarma dahil, sayar. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken faydalıdır.
+[IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) yöntemi, metin yerleşiminden sonra bir paragrafın kapladığı satır sayısını (otomatik sarmalamayı dahil) sayar. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken faydalıdır.
 
-Bir paragraf, [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) içinde bir öğedir ve birkaç render edilen satır kaplayabilir. Paragraf içinde açık bir satır sonu, başka bir paragraf oluşturmadan yeni bir satır başlatır. Otomatik sarma, metnin içine ek bir satır sonu karakteri eklemeden mevcut genişliğe göre satır oluşturur. Bu yüzden paragraf sayısını veya satır sonu karakterlerini saymak render edilen satır sayısını vermez.
+Bir paragraf, [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) içinde bir öğedir ve birkaç çizilen satır kaplayabilir. Paragraf içinde açık bir satır sonu, başka bir paragraf oluşturmadan yeni bir satır zorlar. Otomatik sarmalama, mevcut genişliğe göre satır oluşturur ve metne açık satır sonu karakteri eklemez. Bu yüzden paragraf sayısını ya da satır‑sonu karakterlerini saymak, çizilen satır sayısını vermez.
 
-Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şeklin genişliğini daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) ile sarma etkinleştirir ve [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) ile otomatik sığdırmayı devre dışı bırakır; böylece şekil genişliği sarma kontrol eder, metin otomatik küçülmez veya şekil yeniden boyutlandırılmaz. Her ölçüm, [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) kullanır. Şekil boyutları puan cinsindendir. Son olarak örnek bir paragraf daha ekler ve metin çerçevesi boyunca satır sayılarını toplar.
+Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şekli daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) ile sarmalamayı etkinleştirir ve [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) ile otomatik sığdırmayı devre dışı bırakır; böylece şekil genişliği, otomatik metin küçültme ya da şekil yeniden boyutlandırma olmadan sarmalamayı kontrol eder. Her ölçüm, [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) kullanır. Şekil boyutları puan cinsindendir. Son olarak örnek bir paragraf daha ekler ve metin çerçevesi boyunca satır sayılarını toplar.
 
 ```java
 import com.aspose.slides.*;
@@ -498,19 +498,19 @@ try {
 }
 ```
 
-Bu metin ve bu boyutlarla şeklin daraltılması satır sayısını artırırken, kısa dizeyle değiştirildiğinde azaltır. Kesin sayılar, kullanılan yazı tipine, yedeklemeye, yazı boyutuna, kenar boşluklarına, girintilere, sarma ve otomatik sığdırma ayarlarına göre değişebilir. Şablon kontrolü yaparken hedef ortam için planlanan yazı tipleri ve yerleşim ayarlarını kullanın.
+Bu metin ve bu boyutlarla, şekli daraltmak satır sayısını artırırken, kısa dizeye değiştirmek azaltır. Kesin sayılar, kullanılan yazı tipine, font altına, kenar boşluklarına, girintilere, sarmalamaya ve otomatik sığdırma ayarlarına göre değişebilir. Şablonu kontrol ederken hedef ortam için planlanan yazı tiplerini ve yerleşim ayarlarını kullanın.
 
-Satır sayısı tek başına metnin kapsayıcısını aşıp aşmadığını belirlemez. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralığı ve otomatik sığdırma davranışı da önemlidir; sarma devre dışı bırakıldığında tek bir satır bile kullanılabilir genişliği aşabilir.
+Satır sayısı yalnız başına metnin kapsayıcısını aşıp aşmadığını belirlemez. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralıkları ve otomatik sığdırma davranışı da önemlidir; sarmalama devre dışı olduğunda tek bir satır bile genişliği aşabilir.
 
-## **Paragraf İçeriğini İçeri/Dışarı Aktarma**
+## **Paragraf İçeriğini İçe/Dışa Aktarma**
 
-HTML kullanarak metni bir sunuma getirebilir veya mevcut paragrafları dışarıda kullanım için dışa aktarabilirsiniz. Bu bölüm ayrıca tablo hücrelerindeki paragraflar dahil bireysel paragrafları resim olarak nasıl oluşturacağınızı gösterir.
+HTML kullanarak metni bir sunuma getirebilir veya mevcut paragrafları dışarıda kullanmak üzere dışa aktarabilirsiniz. Bu bölüm ayrıca bireysel paragrafları görsellere dönüştürmeyi, tablo hücrelerindeki paragrafları da kapsayacak şekilde gösterir.
 
 ### **HTML Metnini Paragraflara İçe Aktarma**
 
-[ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) yöntemi, HTML işaretlemesini bir metin çerçevesindeki paragraflara ve bölümlere dönüştürür.
+[ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) yöntemi, HTML işaretlemesini bir metin çerçevesindeki paragraf ve kısımlara dönüştürür.
 
-Bu Java örneği, bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metoduna iletir. Metin çerçevesinin varsayılan paragrafı temizlenir, böylece çerçeve yalnızca içe aktarılan içeriği içerir. Dikdörtgen şekil, slaytın her iki tarafında 10 puanlık bir kenar boşluğu bırakır:
+Bu Java örneği bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metoduna geçirir. Metin çerçevesinin varsayılan paragrafını temizleyerek çerçevenin yalnızca içe aktarılmış içeriği içermesini sağlar. Dikdörtgen şekil, slaytın her iki tarafında 10 puanlık bir kenar boşluğu bırakır:
 
 ```java
 import com.aspose.slides.*;
@@ -542,18 +542,18 @@ try {
 }
 ```
 
-### **Paragraf Metnini HTML’ye Dışa Aktarma**
+### **Paragraf Metnini HTML Olarak Dışa Aktarma**
 
-[ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) yöntemi, seçilen paragraf aralığını HTML olarak dışa aktarır. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun yazı tipi, boyutu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) ayarı, dışa aktarıcının biçimlendirme kalıtımını ne kadar takip edeceğini kontrol eder.
+[ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) yöntemi, seçili paragraf aralığını HTML olarak dışa aktarır. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun yazı tipi, boyutu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) ayarı, dışa aktarımcının biçimlendirme mirasını ne kadar takip edeceğini denetler.
 
-[örnek sunumu](text-inheritance.pptx) indirin ve uygulamanın çalışma dizinine yerleştirin. İlk slayt, “Inherited text; explicit red 18pt” metnini içeren bir metin şekli barındırır. Girdi kasıtlı olarak birkaç biçimlendirme seviyesini kullanır:
+[örnek sunumu](text-inheritance.pptx) indirin ve uygulamanın çalışma dizinine yerleştirin. İlk slaytı, “Inherited text; explicit red 18pt” metnini içeren bir metin şekli barındırır. Giriş, kasıtlı olarak birkaç biçimlendirme seviyesini gösterir:
 
-- Sunumun varsayılan metin stili Calibri ve 28 pt sağlar.
-- Metin çerçevesinin birinci düzey metin stili mavi metin ve italik sağlar.
-- Paragraf kalın metin olarak ayarlanır.
-- İkinci bölüm “explicit red 18pt”, kırmızı metin ve 18 pt boyutunu açıkça ayarlar.
+- Sunumun varsayılan metin stili Calibri ve 28 pt boyut sağlar.
+- Metin çerçevesinin birinci‑seviye metin stili mavi metin ve italik sağlar.
+- Paragraf açıkça kalın metin ayarlar.
+- İkinci kısım, “explicit red 18pt”, kırmızı metin ve 18 pt boyutunu açıkça ayarlar.
 
-Aşağıdaki tam örnek, aynı paragrafları üç kez dışa aktarır. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) dışa aktarma metoduna geçirilir ve her sonuç ayrı bir UTF‑8 HTML dosyasına yazılır:
+Aşağıdaki tam örnek aynı paragrafları üç kez dışa aktarır. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) dışa aktarım metoduna geçirilir ve her sonuç ayrı bir UTF‑8 HTML dosyası olarak yazılır:
 
 ```java
 import com.aspose.slides.*;
@@ -598,23 +598,54 @@ try {
 }
 ```
 
-Oluşturulan HTML, ilk bölüm “Inherited text; ” için aşağıdaki CSS’i içerir. Tablo ilgili bildirimleri listeler; diğer üretilen özellikler açıklık için atlanmıştır.
+Oluşturulan HTML, ilk kısım “Inherited text; ” için aşağıdaki CSS’i içerir. Tablo ilgili bildirimleri listeler; diğer oluşturulan özellikler açıklık için dışlanmıştır.
 
-| Çıktı | İlk bölüm için ilgili CSS | Görünüm |
+| Çıktı | İlk Kısım için İlgili CSS | Görünüm |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Calibri mevcutsa 28 pt, mavi, kalın, italik metin. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; sayfa veya tarayıcı yazı tipi ve boyutunu sağlar. |
-| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; sayfa veya tarayıcı yazı tipi, boyutu, rengi ve italik stilini sağlar. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kalibri mevcutsa 28 pt, mavi, kalın, italik metin. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; çevresel sayfa ya da tarayıcı yazı tipi ailesi ve boyutunu sağlar. |
+| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; çevresel sayfa ya da tarayıcı yazı tipi ailesi, boyutu, rengi ve italik stilini sağlar. |
 
-İkinci bölüm, tüm üç çıktıda `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini korur. `All` ve `TextBox` için italik stilini de korur, `ParagraphOnly` için korumaz. Kalıtımı kısıtlamak, bir paragraf veya bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
+İkinci kısım, tüm üç çıktıda `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini korur. `All` ve `TextBox`’da italik de korunur, `ParagraphOnly`’da ise korunmaz. Mirası kısıtlamak, bir paragraf ya da kısma açıkça atanmış biçimlendirmeyi kaldırmaz.
 
-Dosyaları aynı tarayıcıda açarak karşılaştırın. İki kısıtlı modda atlanmış CSS özellikleri, hedef sayfanın stilleri veya tarayıcı varsayılanları tarafından çözülür; bu nedenle ortaya çıkan görünüm HTML’nin nerede kullanıldığına bağlıdır.
+Dosyaları aynı tarayıcıda açıp karşılaştırın. İki kısıtlı modda, atlanan CSS özellikleri hedef sayfanın stilleri ya da tarayıcı varsayılanlarıyla çözülür; bu yüzden ortaya çıkan görünüm HTML’nin nerede kullanıldığına bağlıdır.
 
-### **HTML Pano Parçası Oluşturma**
+### **Dışa Aktarılan Paragrafları UTF‑8 HTML Olarak Kaydetme**
 
-[TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) ile [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) çıktısı seçilir. `false` ise yöntem normal HTML döndürür. `true` ise dönen dize Windows pano başlığıyla başlar. `StartHTML` ve `EndHTML` alanları HTML’nin UTF‑8 bayt ofsetlerini, `StartFragment` ve `EndFragment` ise yapıştırılacak içeriği gösterir.
+[ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/java/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) yöntemi, [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) tarafından döndürülen HTML dizesinde bildirilen karakter kümesini ayarlar. Bu karakter kümesini dosyaya yazarken de aynı şekilde kullanın; böylece tarayıcı çok‑dilli metni doğru çözer. Bu örnek iki adımda da `StandardCharsets.UTF_8` kullanır.
 
-Bu örnek, iki biçimlendirilmiş paragrafı normal HTML (`html`) ve HTML pano parçacığı (`clipboardHtml`) olarak dışa aktarır. Uygulama ardından parçacığı sistem panosuna yazabilir. Pano API’si ham baytları bekliyorsa, parçacığı BOM‑siz UTF‑8 olarak kodlayın.
+```java
+import com.aspose.slides.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+    shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+    TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+    options.setEncodingName(StandardCharsets.UTF_8.name());
+    options.setAddClipboardFragmentHeader(false);
+
+    IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+    String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+    Files.write(Paths.get("paragraphs.html"), html.getBytes(StandardCharsets.UTF_8));
+} finally {
+    presentation.dispose();
+}
+```
+
+Kaydedilen dosya UTF‑8 bildirir ve UTF‑8 baytlarını içerir. `paragraphs.html` dosyasını bir tarayıcıda açtığınızda “Café | Ωω | 日本語 | 😀” görüntülenir.
+
+### **HTML Pano Fragmenti Oluşturma**
+
+[TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) yöntemi, [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) çıktısını seçmenizi sağlar. `false` ise yöntem sıradan HTML döndürür. `true` ise dönen dize bir Windows pano başlığıyla başlar. `StartHTML` ve `EndHTML` alanları HTML’nin UTF‑8 bayt konumlarını, `StartFragment` ve `EndFragment` ise yapıştırılacak içeriği gösterir.
+
+Bu örnek iki biçimlendirilmiş paragrafı sıradan HTML (`html`) ve bir HTML pano fragmenti (`clipboardHtml`) olarak dışa aktarır. Uygulama daha sonra fragmenti sistem panosuna yazabilir. Pano API’si ham baytları bekliyorsa, fragmenti BOM’suz UTF‑8 olarak kodlayın.
 
 ```java
 import com.aspose.slides.*;
@@ -639,19 +670,19 @@ try {
 }
 ```
 
-### **Paragrafı Görüntü Olarak Oluşturma**
+### **Bir Paragrafı Görsel Olarak Oluşturma**
 
-[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) tek bir paragrafı doğrudan render eder ve bir [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/) döndürür. Sonucu [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) ile dosyaya veya akışa kaydedin. İçeren şekli render etmenize veya bitmap’i manuel olarak kırpmanıza gerek yoktur.
+[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) bir paragrafı doğrudan render eder ve bir [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/) döndürür. Sonucu bir dosyaya ya da akıma [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) ile kaydedebilirsiniz. İçeren şekli render etmenize ya da bitmap’i manuel olarak kırpmanıza gerek yoktur.
 
-[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) paragraf, ebeveyn koleksiyonunda bulunamazsa, geçerli bir renderleme sınırı yoksa veya renderlanamazsa `null` döndürebilir. Kaydetmeden önce sonucu kontrol edin ve kullanım sonrası döndürülen resmi serbest bırakın.
+[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) paragraf ana koleksiyonunda bulunamazsa, geçerli bir render alanı yoksa ya da render edilemezse `null` döndürebilir. Kaydetmeden önce sonucu kontrol edin ve kullanım sonrası döndürülen görseli serbest bırakın.
 
 #### **Varsayılan Ölçekte Paragraf Render Etme**
 
-Örnek, üç paragraf içeren bir metin kutusu olan tek bir slaytlı bir sunum kullanır.
+Örnek, ilk şekli üç paragraf içeren bir metin kutusu olan tek slaytlı bir sunum kullanır.
 
 ![Üç paragraf içeren metin kutusu](paragraph_to_image_input.png)
 
-Aşağıdaki örnek, indeks 1’deki ikinci paragrafı seçer ve ölçek parametresi olmadan [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) çağırır. Şeklin gerekli paragrafı içerdiğini ve renderlamanın bir görüntü döndürdüğünü kontrol ettikten sonra, görüntüyü PNG formatında kaydetmek için [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) kullanır. `finally` bloğu, kullanım sonrası görüntüyü serbest bırakır.
+Aşağıdaki örnek, index 1’deki ikinci paragrafı seçer ve ölçek parametreleri olmadan [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) çağırır. Şeklin gerekli paragrafı içerdiğini ve render’ın bir görsel döndürdüğünü kontrol ettikten sonra, görseli PNG formatında kaydetmek için [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) kullanır. `finally` bloğu, kullanım sonrası görseli serbest bırakır.
 
 ```java
 import com.aspose.slides.*;
@@ -689,11 +720,11 @@ try {
 
 Sonuç:
 
-![Paragraf görüntüsü](paragraph_to_image_output.png)
+![Paragraf görseli](paragraph_to_image_output.png)
 
 #### **Tablo Hücresinde Ölçekli Paragraf Render Etme**
 
-`float scaleX` ve `float scaleY` parametrelerini kabul eden [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) aşırı yüklemesi kullanılabilir. Aşağıdaki örnek bir tablo oluşturur, ilk hücresindeki paragrafı varsayılan genişliğinin ve yüksekliğinin iki katına ölçekleyerek render eder ve sonucu PNG olarak kaydeder.
+`float scaleX` ve `float scaleY` parametrelerini kabul eden [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) aşırı yüklemesini kullanarak yatay ve dikey ölçek faktörlerini ayarlayın. Aşağıdaki örnek bir tablo oluşturur, ilk hücresindeki paragrafı varsayılan genişliğinin iki katı ve yüksekliğinin iki katı olarak render eder ve sonucu PNG görseli olarak kaydeder.
 
 ```java
 import com.aspose.slides.*;
@@ -724,26 +755,26 @@ try {
 }
 ```
 
-`1` ölçek faktörü eksen başına varsayılan piksel boyutunu korur. Örneğin, iki faktör için `2` girildiğinde, genişlik ve yükseklik yaklaşık olarak varsayılan boyutların iki katı olur ve piksel sayısı dört katına çıkar. Daha büyük faktörler, yakınlaştırma veya yüksek çözünürlüklü çıktı için daha keskin metin üretir, ancak bellek kullanımını ve dosya boyutunu da artırır. `1`’in altındaki faktörler, daha az detay içeren daha küçük görüntüler üretir. Paragrafın en/boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak uzatır.
+`1` ölçek faktörü, ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişliği ve yüksekliği yaklaşık iki katına çıkarır; bu da piksel sayısını dört katına çıkartır. Daha büyük faktörler, yakınlaştırma ya da yüksek çözünürlük çıktısı için daha keskin metin üretir, ancak bellek kullanımı ve dosya boyutunu da artırır. `1`’in altındaki faktörler daha az detaylı, daha küçük görseller üretir. Paragrafın en‑boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak uzatır.
 
-[IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) ile tüm bir şekli render etmek, çıktının şeklin doldurmasını, kenarlığını veya diğer görsel bağlamını içermesi gerektiğinde yararlıdır. Sadece paragraf görüntüsü için [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) kullanın.
+[IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) ile bütün bir şekli render etmek, çıktının şeklin doldurması, kenarlığı ya da diğer görsel bağlamını içermesi gerektiğinde hâlâ faydalıdır. Sadece paragraf görseli için [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) kullanın.
 
 ## **SSS**
 
-**Bir metin çerçevesi içinde satır sarma tamamen devre dışı bırakılabilir mi?**
+**Bir metin çerçevesi içinde satır sarmalamasını tamamen devre dışı bırakabilir miyim?**
 
-Evet. [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) değerini `false` yaparak sarma devre dışı bırakılır, böylece satırlar metin çerçevesinin kenarlarında kırılmaz.
+Evet. [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) değerini `false` yaparak sarmalamayı devre dışı bırakabilir, böylece satırlar metin çerçevesinin kenarlarında kırılmaz.
 
-**Belirli bir paragrafın slayt üzerindeki kesin sınırları nasıl elde edebilirim?**
+**Belirli bir paragrafın slayt üzerindeki kesin sınırlarını nasıl alabilirim?**
 
-[IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) yöntemi, paragrafın sınırlayıcı dikdörtgenini döndürür. [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) ise tek bir bölümün sınırlarını sağlar.
+Paragrafın sınırlayıcı dikdörtgenini almak için [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) metodunu kullanın. Bireysel bir kısmın sınırlarını almak için [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) metodunu kullanın.
 
-**Paragraf hizalaması (sol, sağ, ortalanmış veya iki yana yaslanmış) nerede kontrol edilir?**
+**Paragraf hizalaması (sol, sağ, orta, iki yana yaslama) nerede kontrol edilir?**
 
-[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) bir paragraf‑düzeyi ayardır ve bireysel bölüm biçimlendirmesinden bağımsız olarak bütün paragrafı etkiler.
+[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) bir paragraf‑seviyesi ayardır ve bireysel kısım biçimlendirmesinden bağımsız olarak tüm paragrafa uygulanır.
 
-Her satır içinde farklı yazı tipi boyutlarına sahip bölümleri dikey hizalamak için [Align Fonts Within a Line](/slides/tr/java/text-formatting/#align-fonts-within-a-line) bölümüne bakın.
+Her satır içinde farklı yazı tipi boyutlarına sahip kısımları dikey olarak hizalamak için [Align Fonts Within a Line](/slides/tr/java/text-formatting/#align-fonts-within-a-line) bölümüne bakın.
 
-**Paragrafın bir kısmı için doğrulama dili ayarlanabilir mi?**
+**Paragrafın bir kısmı için denetleme dilini ayarlayabilir miyim?**
 
-Evet. [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) tek tek bölümlere uygulanabilir; böylece bir paragraf birden fazla dilde metin içerebilir.
+Evet. Bireysel kısımlar için [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) ayarlanabilir; böylece bir paragraf birden çok dilde metin içerebilir.
