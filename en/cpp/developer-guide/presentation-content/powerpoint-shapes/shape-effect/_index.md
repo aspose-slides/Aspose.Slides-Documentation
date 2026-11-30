@@ -414,6 +414,63 @@ presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 
 Shape blur affects the fill and outline together. A soft edges effect fades the shape's edges, while shadow blur softens only the shadow. Image transformation effects operate on image content; this example applies blur directly to the shape's effect format without converting the shape to an image.
 
+## **Apply a Fill Overlay**
+
+A shape's [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) method returns its base fill format. Call [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) to add a second fill. Use [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) on the overlay returned by [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) to set the overlay color. Pass a [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) value to [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) to control how the two fills combine.
+
+The example keeps the original blue rectangle for comparison. It applies a solid coral overlay to a copy, then changes only the blend mode on the next copy. On the last copy, [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) removes the overlay to reveal the base fill.
+
+```cpp
+#include <DOM/Effects/IFillOverlay.h>
+#include <DOM/FillBlendMode.h>
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto original = shapes->AddAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+original->get_FillFormat()->set_FillType(FillType::Solid);
+original->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(80, 140, 200));
+original->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+auto multiply = shapes->AddClone(original);
+multiply->set_X(170);
+multiply->get_EffectFormat()->EnableFillOverlayEffect();
+auto overlay = multiply->get_EffectFormat()->get_FillOverlayEffect();
+overlay->get_FillFormat()->set_FillType(FillType::Solid);
+overlay->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(200, 100, 80));
+overlay->set_Blend(FillBlendMode::Multiply);
+
+auto screen = shapes->AddClone(multiply);
+screen->set_X(330);
+screen->get_EffectFormat()->get_FillOverlayEffect()->set_Blend(FillBlendMode::Screen);
+
+auto removed = shapes->AddClone(multiply);
+removed->set_X(490);
+removed->get_EffectFormat()->DisableFillOverlayEffect();
+
+presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
+```
+
+In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. After the overlay is removed, the last rectangle matches the original.
+
+![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**

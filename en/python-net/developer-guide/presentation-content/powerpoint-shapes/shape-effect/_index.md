@@ -283,6 +283,46 @@ with slides.Presentation() as presentation:
 
 Shape blur affects the fill and outline together. A soft edges effect fades the shape's edges, while shadow blur softens only the shadow. Image transformation effects operate on image content; this example applies blur directly to the shape's effect format without converting the shape to an image.
 
+## **Apply a Fill Overlay**
+
+A shape's [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) defines its base fill. Call [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) to add a second fill. Use the [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) of the [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) to set the overlay color. Its [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) property takes a [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) value that controls how the two fills combine.
+
+The example keeps the original blue rectangle for comparison. It applies a solid coral overlay to a copy, then changes only the blend mode on the next copy. On the last copy, [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) removes the overlay to reveal the base fill.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
+
+    original = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 10, 15, 140, 90)
+    original.fill_format.fill_type = slides.FillType.SOLID
+    original.fill_format.solid_fill_color.color = slides.Color.from_argb(80, 140, 200)
+    original.line_format.fill_format.fill_type = slides.FillType.NO_FILL
+
+    multiply = shapes.add_clone(original)
+    multiply.x = 170
+    multiply.effect_format.enable_fill_overlay_effect()
+    overlay = multiply.effect_format.fill_overlay_effect
+    overlay.fill_format.fill_type = slides.FillType.SOLID
+    overlay.fill_format.solid_fill_color.color = slides.Color.from_argb(200, 100, 80)
+    overlay.blend = slides.FillBlendMode.MULTIPLY
+
+    screen = shapes.add_clone(multiply)
+    screen.x = 330
+    screen.effect_format.fill_overlay_effect.blend = slides.FillBlendMode.SCREEN
+
+    removed = shapes.add_clone(multiply)
+    removed.x = 490
+    removed.effect_format.disable_fill_overlay_effect()
+
+    presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
+```
+
+In PowerPoint, `MULTIPLY` darkens the blue rectangle and `SCREEN` lightens it. After the overlay is removed, the last rectangle matches the original.
+
+![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**
