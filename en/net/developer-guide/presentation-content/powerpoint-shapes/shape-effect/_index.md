@@ -212,6 +212,63 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![Reflection effect](reflection_effect.png)
 
+### **Control the Reflection Fade**
+
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) and [EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) specify **where** the fade starts and ends, as percentages of the distance along the gradient. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) and [EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) specify **how opaque** the reflection is at those positions. For example, with positions of 0% and 50% and opacities of 80% and 0%, the reflection starts at 80% opacity and becomes fully transparent halfway along the gradient.
+
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) sets the angle at which the reflection is offset from the shape. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) sets the angle along which the opacity changes. The example places all five reflections below their rectangles and keeps their scale, distance, and blur identical.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![Five labeled rectangles in one row. The first four reflections fade downward and the last fades to the right.](reflection_fade.png)
+
+The illustration shows the five settings from left to right.
+
+- **Baseline.** Opacity decreases from 80% to 0% over the full height of the reflection.
+- **Later start.** The upper half stays at 80% opacity. The fade begins halfway down.
+- **Earlier end.** The reflection reaches 0% opacity halfway down, leaving the lower half transparent.
+- **Different opacities.** The fade spans the full height, starting at 50% opacity and ending at 25%, so the bottom edge remains visible.
+- **Horizontal fade.** Compare the last rectangle with the baseline at the far left. Both reflections are offset downward at 90°. Changing the fade angle from 90° to 0° turns the gradient to the right.
+
 ## **Apply a Glow Effect**
 
 To apply a glow effect to a shape in Aspose.Slides for .NET, you can add a soft, luminous aura around shapes, adjusting properties like color and size. This effect helps make shapes stand out and adds an attractive, eye-catching visual element to your presentation. It's easy to implement with minimal code, enhancing the overall look of your slides.

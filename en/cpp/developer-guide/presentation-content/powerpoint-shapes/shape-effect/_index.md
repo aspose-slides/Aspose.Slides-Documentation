@@ -292,6 +292,83 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![Reflection effect](reflection_effect.png)
 
+### **Control the Reflection Fade**
+
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) and [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) specify **where** the fade starts and ends, as percentages of the distance along the gradient. [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) and [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) specify **how opaque** the reflection is at those positions. For example, with positions of 0% and 50% and opacities of 80% and 0%, the reflection starts at 80% opacity and becomes fully transparent halfway along the gradient.
+
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) sets the angle at which the reflection is offset from the shape. [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) sets the angle along which the opacity changes. The example places all five reflections below their rectangles and keeps their scale, distance, and blur identical.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Five labeled rectangles in one row. The first four reflections fade downward and the last fades to the right.](reflection_fade.png)
+
+The illustration shows the five settings from left to right.
+
+- **Baseline.** Opacity decreases from 80% to 0% over the full height of the reflection.
+- **Later start.** The upper half stays at 80% opacity. The fade begins halfway down.
+- **Earlier end.** The reflection reaches 0% opacity halfway down, leaving the lower half transparent.
+- **Different opacities.** The fade spans the full height, starting at 50% opacity and ending at 25%, so the bottom edge remains visible.
+- **Horizontal fade.** Compare the last rectangle with the baseline at the far left. Both reflections are offset downward at 90°. Changing the fade angle from 90° to 0° turns the gradient to the right.
+
 ## **Apply a Glow Effect**
 
 To apply a glow effect to a shape in Aspose.Slides for C++, you can add a soft, luminous aura around shapes, adjusting properties like color and size. This effect helps make shapes stand out and adds an attractive, eye-catching visual element to your presentation. It's easy to implement with minimal code, enhancing the overall look of your slides.

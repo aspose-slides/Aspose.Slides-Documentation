@@ -173,6 +173,8 @@ The resulting text:
 
 ![The Reflection effect](reflection_effect.png)
 
+For a visual comparison of gradient positions, opacity values, and fade angles, see [Control the Reflection Fade](/slides/python-net/shape-effect/#control-the-reflection-fade).
+
 ### **Apply Glow Effects**
 
 A glow adds a soft colored outline around the text. Adjust its color, opacity, and radius to control the effect.

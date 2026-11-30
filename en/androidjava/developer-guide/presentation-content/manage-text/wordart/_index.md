@@ -199,6 +199,8 @@ The resulting text:
 
 ![The Reflection effect](reflection_effect.png)
 
+For a visual comparison of gradient positions, opacity values, and fade angles, see [Control the Reflection Fade](/slides/androidjava/shape-effect/#control-the-reflection-fade).
+
 ### **Apply Glow Effects**
 
 A glow adds a soft colored outline around the text. Adjust its color, opacity, and radius to control the effect.
@@ -238,7 +240,7 @@ The resulting text:
 
 WordArt transformations bend, stretch, or warp a block of text.
 
-Set [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) to [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) to curve the entire text frame upward:
+Set [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) to [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) to curve the entire text frame upward:
 
 ```java
 import com.aspose.slides.*;
