@@ -1,5 +1,5 @@
 ---
-title: Управление текстовыми абзацами PowerPoint в Python через Java
+title: Управление абзацами PowerPoint в Python через Java
 linktitle: Управление абзацем
 type: docs
 weight: 40
@@ -8,47 +8,47 @@ aliases:
   - /python-java/paragraph/
   - /python-java/portion/
 keywords:
-  - добавить текст
-  - добавить абзац
-  - управлять текстом
-  - управлять абзацем
-  - управлять маркером
-  - отступ абзаца
-  - висячий отступ
-  - маркер абзаца
-  - нумерованный список
-  - маркированный список
-  - свойства абзаца
-  - импорт HTML
-  - текст в HTML
-  - абзац в HTML
-  - абзац в изображение
-  - текст в изображение
-  - экспортировать абзац
-  - PowerPoint
-  - презентация
-  - Python
-  - Java
-  - Aspose.Slides
-description: "Узнайте, как создавать и форматировать абзацы, части, маркеры, нумерованные списки, отступы, HTML‑контент и изображения абзацев с помощью Aspose.Slides для Python через Java."
+- добавить текст
+- добавить абзац
+- управлять текстом
+- управлять абзацем
+- управлять маркером
+- отступ абзаца
+- висячий отступ
+- маркер абзаца
+- нумерованный список
+- маркированный список
+- свойства абзаца
+- импорт HTML
+- текст в HTML
+- абзац в HTML
+- абзац в изображение
+- текст в изображение
+- экспортировать абзац
+- PowerPoint
+- презентация
+- Python
+- Java
+- Aspose.Slides
+description: "Узнайте, как создавать и форматировать абзацы, фрагменты, маркеры, нумерованные списки, отступы, HTML‑контент и изображения абзацев с помощью Aspose.Slides для Python через Java."
 ---
 ## **Обзор**
 
-Aspose.Slides for Python via Java представляет текст как иерархию текстовых фреймов, абзацев и частей:
+Aspose.Slides for Python via Java представляет текст как иерархию текстовых рамок, абзацев и фрагментов:
 
-* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) представляет контейнер текста в фигуре и предоставляет доступ к её коллекции абзацев.
-* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) представляет один абзац в текстовом фрейме и предоставляет доступ к его частям и форматированию уровня абзаца.
-* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) представляет текстовый фрагмент внутри абзаца. Каждый фрагмент может иметь собственный текст и форматирование на уровне символов.
+* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) представляет контейнер текста в фигуре и предоставляет доступ к коллекции её абзацев.
+* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) представляет один абзац в текстовой рамке и предоставляет доступ к его фрагментам и форматированию уровня абзаца.
+* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) представляет фрагмент текста внутри абзаца. Каждый фрагмент может иметь собственный текст и форматирование символов.
 
-Таким образом, абзац может содержать текст с разными шрифтами, цветами, размерами и другим форматированием, используя несколько частей.
+Таким образом, абзац может содержать текст с разными шрифтами, цветами, размерами и другим форматированием, используя несколько фрагментов.
 
 ## **Создание и форматирование абзацев**
 
-Создавайте абзацы в текстовом фрейме фигуры и используйте части для форматирования отдельных фрагментов текста. Этот раздел показывает, как комбинировать несколько частей внутри каждого абзаца и применять разные цвета, размеры шрифта и стили.
+Создавайте абзацы в текстовой рамке фигуры и используйте фрагменты для форматирования отдельных участков текста. В этом разделе показано, как комбинировать несколько фрагментов внутри каждого абзаца и применять разные цвета, размеры шрифта и стили.
 
-### **Создание абзацев с несколькими частями**
+### **Создание абзацев с несколькими фрагментами**
 
-The following Python example creates three paragraphs, each containing three text runs in the collection returned by [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions). It reuses the default paragraph and its empty portion, then adds the remaining paragraphs and portions. Formatting is applied through [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): the first portion in each paragraph is red, bold, and 15 points; the second is blue, italic, and 18 points. The third portion retains its default formatting:
+Следующий пример на Python создаёт три абзаца, каждый из которых содержит три текстовых фрагмента в коллекции, возвращаемой [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions). Он переиспользует абзац по умолчанию и его пустой фрагмент, затем добавляет остальные абзацы и фрагменты. Форматирование применяется через [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): первый фрагмент в каждом абзаце красный, полужирный и 15 пунктов; второй — синий, курсив и 18 пунктов. Третий фрагмент сохраняет форматирование по умолчанию:
 
 ```python
 import jpype
@@ -109,13 +109,13 @@ finally:
 
 ## **Создание маркированных и нумерованных списков**
 
-Organize paragraph text into lists with symbols, numbers, or custom images. The examples in this section cover bullet formatting, multilevel lists, and custom starting numbers.
+Организуйте текст абзацев в списки с символами, цифрами или пользовательскими изображениями. Примеры в этом разделе охватывают форматирование маркеров, многоуровневые списки и пользовательские начальные номера.
 
 ### **Создание маркированного или нумерованного списка**
 
-Bullets and numbering make related items easier to scan. In Aspose.Slides, list settings are defined through [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/).
+Марки и нумерация упрощают восприятие связанных пунктов. В Aspose.Slides настройки списка определяются через [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/).
 
-This Python example adds a symbol bullet and a numbered item to the same text frame. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) selects the bullet type, while [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) supplies the symbol and [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) selects the numbering style. Both items use black bullets with a height of 100 percent and a paragraph indent of 25 points:
+Этот пример на Python добавляет символ‑маркер и нумерованный пункт в одну и ту же текстовую рамку. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) выбирает тип маркера, а [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) задаёт символ, и [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) выбирает стиль нумерации. Оба пункта используют чёрные маркеры высотой 100 % и отступ абзаца 25 пунктов:
 
 ```python
 import jpype
@@ -162,11 +162,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Использование графических маркеров**
+### **Использовать изображённые маркеры**
 
-Picture bullets let you use a custom image instead of a symbol or number.
+Изображённые маркеры позволяют использовать пользовательское изображение вместо символа или номера.
 
-This Python example adds an image to the presentation's image collection as an [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) and uses it as a paragraph bullet. It calls [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) to use a picture bullet and assigns the image through [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture). [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) is set to 100 percent to size the bullet relative to the paragraph text:
+Этот пример на Python добавляет изображение в коллекцию изображений презентации как [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) и использует его в качестве маркера абзаца. Он вызывает [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType), чтобы использовать изображённый маркер, и назначает изображение через [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture). [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) устанавливается в 100 % для масштабирования маркера относительно текста абзаца:
 
 ```python
 import jpype
@@ -206,9 +206,9 @@ finally:
 
 ### **Создание многоуровневого списка**
 
-Set [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) to place paragraphs at different levels of a list. The top level has a depth of `0`.
+Установите [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth), чтобы разместить абзацы на разных уровнях списка. Верхний уровень имеет глубину `0`.
 
-This Python example assigns [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) values from 0 to 3 to four paragraphs, creating a hierarchy within one text frame. Each paragraph uses a symbol bullet, with [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) alternating between a round bullet and a hyphen to distinguish adjacent levels:
+Этот пример на Python присваивает [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) значения от 0 до 3 четырём абзацам, создавая иерархию внутри одной текстовой рамки. Каждый абзац использует символ‑маркер, при этом [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) чередуется между круглым маркером и дефисом для различения соседних уровней:
 
 ```python
 import jpype
@@ -270,11 +270,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Начало нумерованных элементов списка со пользовательских значений**
+### **Задание пользовательских значений начала нумерованных пунктов**
 
-Use [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) to set the initial number displayed for a numbered paragraph.
+Используйте [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith), чтобы установить начальное число, отображаемое для нумерованного абзаца.
 
-This Python example sets [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) to use numbering for three paragraphs and assigns [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) values of 2, 3, and 7. The starting value is configured separately for each paragraph, allowing the displayed numbers to skip values:
+Этот пример на Python задает [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) для нумерации трёх абзацев и присваивает [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) значения 2, 3 и 7. Начальное значение настраивается отдельно для каждого абзаца, позволяя пропускать номера:
 
 ```python
 import jpype
@@ -317,17 +317,17 @@ finally:
     presentation.dispose()
 ```
 
-## **Управление макетом абзаца и свойствами конца**
+## **Управление размещением абзаца и свойствами конца**
 
-Adjust paragraph margins and indents to control the position of the first line and wrapped lines. You can also format the paragraph end mark separately from the visible text portions.
+Регулируйте поля и отступы абзаца, чтобы контролировать позицию первой строки и строк переноса. Вы также можете форматировать знак конца абзаца отдельно от видимых фрагментов текста.
 
 ### **Установка отступа первой строки**
 
-Use the [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) method to control the first-line indent of a paragraph. This setting moves only the first line relative to the paragraph's left margin. A positive value shifts the first line to the right, while the remaining lines stay aligned to the paragraph body.
+Используйте метод [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) для контроля отступа первой строки абзаца. Эта настройка смещает только первую строку относительно левого поля абзаца. Положительное значение сдвигает первую строку вправо, остальные строки остаются выровненными по телу абзаца.
 
-Use [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) when you need to move the whole paragraph. Use [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) when you need to move only the first line.
+Используйте [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft), когда нужно переместить весь абзац. Используйте [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent), когда нужно сместить только первую строку.
 
-The following example gives three paragraphs the same [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) of 20 points and [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) values of 0, 20, and 40 points. The first lines start at progressively larger offsets, while wrapped lines retain the same left margin:
+В следующем примере три абзаца получают одинаковое [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) в 20 пунктов и значения [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) = 0, 20 и 40 пунктов. Первые строки начинаются с постепенно увеличивающихся смещений, а строки переноса сохраняют одинаковое левое поле:
 
 ```python
 import jpype
@@ -382,19 +382,19 @@ finally:
     presentation.dispose()
 ```
 
-The result:
+Результат:
 
 ![Отступ первой строки абзацев](first_line_indent.png)
 
 ### **Установка висячего отступа**
 
-A hanging indent is a paragraph layout in which the first line starts to the left of the remaining lines. In Aspose.Slides, you create this effect with the [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) property. Set `Indent` to a negative value to move the first line to the left relative to the paragraph body.
+Висячий отступ — это расположение абзаца, при котором первая строка начинается левее остальных строк. В Aspose.Slides вы создаёте этот эффект с помощью свойства [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent). Установите `Indent` в отрицательное значение, чтобы сдвинуть первую строку влево относительно тела абзаца.
 
-In practice, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) defines the left position of the paragraph body, and [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) defines the position of the first line relative to that margin. To create a hanging indent, set a positive `MarginLeft` value and a negative `Indent` value.
+На практике [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) определяет левую позицию тела абзаца, а [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) — позицию первой строки относительно этого поля. Чтобы создать висячий отступ, задайте положительное значение `MarginLeft` и отрицательное значение `Indent`.
 
-This formatting is useful for bibliographies, references, glossary entries, and other paragraphs where wrapped lines must align under the paragraph body rather than under the first character of the first line.
+Это форматирование полезно для библиографий, ссылок, статей глоссария и других абзацев, где строки переноса должны выравниваться под телом абзаца, а не под первым символом первой строки.
 
-The following Python example pairs [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) values of 40 and 60 points with [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) values of -20 and -30 points. In each paragraph, the first line starts to the left of the wrapped lines; the second paragraph has a deeper hanging indent:
+В следующем примере на Python сочетает значения [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) = 40 и 60 пунктов с значениями [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) = -20 и -30 пунктов. В каждом абзаце первая строка начинается левее строк переноса; во втором абзаце висячий отступ глубже:
 
 ```python
 import jpype
@@ -441,13 +441,13 @@ finally:
     presentation.dispose()
 ```
 
-The result:
+Результат:
 
 ![Висячий отступ абзацев](hanging_indent.png)
 
-### **Установка свойств конечного фрагмента абзаца**
+### **Установка свойств конца абзаца**
 
-The [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) method controls the formatting of the paragraph end mark. The following example creates a [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) with [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) set to 48 points and [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) set to Times New Roman. It assigns this format to the second paragraph's end mark, leaving the visible text portions unchanged:
+Метод [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) управляет форматированием знака конца абзаца. В следующем примере создаётся [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) с [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) = 48 пунктов и [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) = Times New Roman. Этот формат назначается знаку конца второго абзаца, оставляя видимые фрагменты текста без изменений:
 
 ```python
 import jpype
@@ -488,15 +488,15 @@ finally:
     presentation.dispose()
 ```
 
-## **Подсчет отрисованных строк**
+## **Подсчёт отрисованных строк**
 
-For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/ru/python-java/text-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/ru/python-java/text-formatting/#control-hanging-punctuation).
+Для правил абзаца, влияющих на автоматический перенос и пунктуацию в конце строк, см. [Control Line Breaking](/slides/ru/python-java/text-formatting/#control-line-breaking) и [Control Hanging Punctuation](/slides/ru/python-java/text-formatting/#control-hanging-punctuation).
 
-Use [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) to count the lines occupied by a paragraph after text layout, including automatic wrapping. This is useful when checking text length and layout in presentation templates.
+Используйте [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount), чтобы подсчитать количество строк, занимаемых абзацем после раскладки текста, включая автоматический перенос. Это полезно при проверке длины текста и макета в шаблонах презентаций.
 
-A paragraph is one item in [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs), and it can occupy several rendered lines. An explicit line break within a paragraph forces a new line without creating another paragraph. Automatic wrapping creates lines based on the available width without inserting explicit line breaks into the text. Counting paragraphs or line-break characters therefore does not give the rendered line count.
+Абзац — это один элемент в [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs), и он может занимать несколько отрисованных строк. Явный разрыв строки внутри абзаца принуждает переход на новую строку без создания нового абзаца. Автоматический перенос создаёт строки исходя из доступной ширины без вставки явных разрывов в текст. Поэтому подсчёт абзацев или символов разрыва строк не даёт количества отрисованных строк.
 
-The following example creates a text shape, counts its lines, narrows the shape, and then replaces the text with a shorter string. The example enables wrapping with [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) and disables autofit with [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) so that the shape width controls wrapping without automatically shrinking the text or resizing the shape. Each measurement uses [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount). Shape dimensions are in points. Finally, the example adds another paragraph and sums the line counts across the text frame.
+В следующем примере создаётся текстовая фигура, подсчитываются её строки, уменьшается ширина фигуры, а затем текст заменяется более короткой строкой. Пример включает перенос с помощью [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) и отключает автоподбор с помощью [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType), чтобы ширина фигуры контролировала перенос без автоматического уменьшения текста или изменения размеров фигуры. Каждый замер использует [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount). Размеры фигуры указаны в пунктах. В конце пример добавляет ещё один абзац и суммирует количество строк по всей текстовой рамке.
 
 ```python
 import jpype
@@ -540,19 +540,19 @@ finally:
     presentation.dispose()
 ```
 
-With this text and these dimensions, narrowing the shape increases the line count, while replacing the text with the short string reduces it. Exact counts can vary with font availability and substitution, font size, margins, indentation, wrapping, and autofit settings. Use the fonts and layout settings intended for the target environment when checking a template.
+С этими текстом и размерами уменьшение ширины фигуры увеличивает количество строк, а замена текста короткой строкой уменьшает его. Точные подсчёты могут различаться в зависимости от доступных шрифтов и их замен, размера шрифта, полей, отступов, переноса и настроек автоподбора. Используйте шрифты и параметры макета, предназначенные для целевой среды, при проверке шаблона.
 
-The line count alone does not determine whether text overflows its container. The available height, line heights, paragraph and line spacing, and autofit behavior also matter; even a single line can exceed the available width when wrapping is disabled.
+Само количество строк не определяет, переполняет ли текст контейнер. Важны доступная высота, высота строк, интервалы между абзацами и строками, а также поведение автоподбора; даже одна строка может превышать доступную ширину при отключённом переносе.
 
-## **Импорт и экспорт содержимого абзаца**
+## **Импорт и экспорт содержимого абзацев**
 
-Use HTML to bring text into a presentation or export existing paragraphs for use outside it. This section also shows how to render individual paragraphs as images, including paragraphs in table cells.
+Используйте HTML для импорта текста в презентацию или экспорта существующих абзацев для использования за её пределами. Этот раздел также показывает, как отрисовывать отдельные абзацы как изображения, включая абзацы в ячейках таблиц.
 
 ### **Импорт HTML‑текста в абзацы**
 
-Use [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) to convert HTML markup into paragraphs and portions in a text frame.
+Используйте [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) для преобразования разметки HTML в абзацы и фрагменты в текстовой рамке.
 
-This Python example reads HTML from a file and passes the markup to [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml). It clears the text frame's default paragraph so that the frame contains only the imported content. The rectangular shape leaves a 10-point margin on each side of the slide:
+Этот пример на Python читает HTML из файла и передаёт разметку в [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml). Он очищает абзац по умолчанию в текстовой рамке, чтобы рамка содержала только импортированный контент. Прямоугольная фигура оставляет поле в 10 пунктов по каждому краю слайда:
 
 ```python
 import jpype
@@ -588,16 +588,16 @@ finally:
 
 ### **Экспорт текста абзаца в HTML**
 
-Use [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) to export a selected range of paragraphs as HTML. When reusing presentation text on a website, you may want to preserve local emphasis without carrying over the presentation's font, size, or text box styles. Set [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) to control how far the exporter follows formatting inheritance.
+Используйте [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) для экспорта выбранного диапазона абзацев в HTML. При повторном использовании текста презентации на веб‑сайте вы можете захотеть сохранить локальное выделение без переноса шрифтов, размеров или стилей текстовых полей презентации. Установите [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit), чтобы контролировать, насколько далеко экспортёр следует наследованию форматирования.
 
-Download [the sample presentation](text-inheritance.pptx) and place it in the application's working directory. Its first slide contains one text shape with the text "Inherited text; explicit red 18pt". The input deliberately uses several formatting levels:
+Скачайте [пример презентации](text-inheritance.pptx) и поместите его в рабочий каталог приложения. На первом слайде он содержит одну текстовую фигуру с текстом «Inherited text; explicit red 18pt». Входные данные намеренно используют несколько уровней форматирования:
 
-- Стиль текста по умолчанию в презентации задаёт Calibri размером 28 pt.
-- Текстовый фрейм первого уровня задаёт синий цвет текста и курсив.
+- Стиль текста по умолчанию презентации задаёт Calibri размером 28 pt.
+- Стиль текста первого уровня текстовой рамки задаёт синий цвет и курсив.
 - Абзац явно задаёт полужирный текст.
-- Вторая часть, "explicit red 18pt", явно задаёт красный цвет текста и размер 18 pt.
+- Второй фрагмент «explicit red 18pt» явно задаёт красный цвет и размер 18 pt.
 
-The following complete example exports the same paragraphs three times. It passes [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) to the export method and writes each result as a separate UTF-8 HTML file:
+Следующий полный пример экспортирует те же абзацы три раза. Он передаёт [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) в метод экспорта и записывает каждый результат в отдельный UTF‑8 файл HTML:
 
 ```python
 import jpype
@@ -638,23 +638,60 @@ finally:
     presentation.dispose()
 ```
 
-The generated HTML contains the following CSS for the first portion, "Inherited text; ". The table lists the relevant declarations; other generated properties are omitted for clarity.
+Сгенерированный HTML содержит следующий CSS для первого фрагмента «Inherited text; ». Таблица перечисляет соответствующие объявления; другие сгенерированные свойства опущены для наглядности.
 
-| Вывод | Соответствующий CSS для первой части | Вид |
+| Вывод | Соответствующий CSS для первой части | Внешний вид |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст размером 28 pt в Calibri, если этот шрифт доступен. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст; шрифтовое семейство и размер обеспечивает окружающая страница или браузер. |
-| `ParagraphOnly.html` | `font-weight:bold` | Полужирный текст; шрифтовое семейство, размер, цвет и курсив предоставляет окружающая страница или браузер. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст размером 28 pt в Calibri, если доступен этот шрифт. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст; шрифт и размер задаёт окружающая страница или браузер. |
+| `ParagraphOnly.html` | `font-weight:bold` | Полужирный текст; шрифт, размер, цвет и курсив задают окружающая страница или браузер. |
 
-The second portion retains `color:#ff0000`, `font-size:18pt`, and `font-weight:bold` in all three outputs. It also retains italics with `All` and `TextBox`, but not with `ParagraphOnly`. Restricting inheritance therefore does not remove formatting explicitly assigned to a paragraph or portion.
+Второй фрагмент сохраняет `color:#ff0000`, `font-size:18pt` и `font-weight:bold` во всех трёх выводах. Он также сохраняет курсив в `All` и `TextBox`, но не в `ParagraphOnly`. Ограничение наследования поэтому не удаляет явно назначенное форматирование абзаца или фрагмента.
 
-Open the files in the same browser to compare them. In the two restricted modes, omitted CSS properties are resolved by the destination page's styles or browser defaults, so the resulting appearance depends on where the HTML is used.
+Откройте файлы в одном браузере для сравнения. В двух ограниченных режимах опущенные свойства CSS берутся из стилей целевой страницы или из настроек браузера, поэтому итоговый вид зависит от места использования HTML.
+
+### **Сохранение экспортированных абзацев как UTF‑8 HTML**
+
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) задаёт кодировку, объявленную в HTML‑строке, возвращаемой [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). Используйте ту же кодировку при записи строки в файл, чтобы браузер мог корректно декодировать многоязычный текст.
+
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+Сохранённый файл объявляет UTF‑8 и содержит байты UTF‑8. Открытие `paragraphs.html` в браузере отображает “Café | Ωω | 日本語 | 😀”.
 
 ### **Генерация фрагмента HTML для буфера обмена**
 
-Use [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) to choose the output format of [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). With `False`, the method returns ordinary HTML. With `True`, it prepends a Windows clipboard header. The `StartHTML` and `EndHTML` fields give the UTF-8 byte offsets of the HTML. The `StartFragment` and `EndFragment` fields delimit the content to paste.
+Используйте [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader), чтобы выбрать формат вывода [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). При `False` метод возвращает обычный HTML. При `True` к нему добавляется заголовок буфера обмена Windows. Поля `StartHTML` и `EndHTML` указывают смещения в байтах UTF‑8 для HTML. Поля `StartFragment` и `EndFragment` ограничивают содержимое, которое следует вставить.
 
-This example exports two formatted paragraphs as ordinary HTML (`html`) and as an HTML clipboard fragment (`clipboard_html`). An application can then write the fragment to the system clipboard. If the clipboard API expects raw bytes, use `clipboard_html.encode("utf-8")` to encode the fragment without a byte order mark (BOM).
+Этот пример экспортирует два отформатированных абзаца как обычный HTML (`html`) и как фрагмент буфера обмена HTML (`clipboard_html`). Приложение затем может записать фрагмент в системный буфер обмена. Если API буфера ожидает необработанные байты, используйте `clipboard_html.encode("utf-8")`, чтобы закодировать фрагмент без маркера порядка байтов (BOM).
 
 ```python
 import jpype
@@ -686,17 +723,17 @@ finally:
 
 ### **Отрисовка абзаца как изображения**
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) renders an individual paragraph directly and returns an image object. Save the result to a file or stream with its `save` method. You do not need to render the containing shape or crop a bitmap manually.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) отрисовывает отдельный абзац напрямую и возвращает объект изображения. Сохраните результат в файл или поток с помощью его метода `save`. Нет необходимости отрисовывать содержащую фигуру или вручную обрезать bitmap.
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) can return `None` if the paragraph cannot be found in its parent collection, has no valid rendering bounds, or cannot be rendered. Check the result before saving it and dispose of the returned image after use.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) может вернуть `None`, если абзац не найден в родительской коллекции, не имеет действительных границ отрисовки или не может быть отрисован. Проверьте результат перед сохранением и освободите полученное изображение после использования.
 
-#### **Отрисовка абзаца в масштабе по умолчанию**
+#### **Отрисовка абзаца с масштабом по умолчанию**
 
-The example uses a presentation with one slide whose first shape is a text box containing three paragraphs.
+Пример использует презентацию с одним слайдом, в котором первая фигура — текстовое поле с тремя абзацами.
 
 ![Текстовое поле с тремя абзацами](paragraph_to_image_input.png)
 
-The following example selects the second paragraph at index 1 and calls [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) without scale parameters. It checks that the shape contains the required paragraph and that rendering returns an image before calling its `save` method to save it in PNG format. The `finally` block disposes of the image after use.
+Следующий пример выбирает второй абзац с индексом 1 и вызывает [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) без параметров масштаба. Он проверяет, что фигура содержит требуемый абзац и что отрисовка вернула изображение, прежде чем вызвать его метод `save` для сохранения в формате PNG. Блок `finally` освобождает изображение после использования.
 
 ```python
 import jpype
@@ -733,13 +770,13 @@ finally:
     presentation.dispose()
 ```
 
-The result:
+Результат:
 
 ![Изображение абзаца](paragraph_to_image_output.png)
 
 #### **Отрисовка абзаца в ячейке таблицы с масштабированием**
 
-Use the [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) overload that accepts `scale_x` and `scale_y` parameters to set the horizontal and vertical scale factors. The following example creates a table, renders the paragraph in its first cell at twice its default width and height, and saves the result as a PNG image.
+Используйте перегрузку [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/), принимающую параметры `scale_x` и `scale_y`, чтобы задать горизонтальные и вертикальные коэффициенты масштабирования. Следующий пример создаёт таблицу, отрисовывает абзац в её первой ячейке с двойной шириной и высотой относительно значений по умолчанию и сохраняет результат как PNG‑изображение.
 
 ```python
 import jpype
@@ -774,24 +811,26 @@ finally:
     presentation.dispose()
 ```
 
-A scale factor of `1` keeps that axis at its default pixel size. For example, `2` for both factors produces an image whose width and height are approximately twice the default dimensions, resulting in four times as many pixels. Larger factors generally produce sharper text for zooming or high-resolution output, but they also increase memory use and file size. Factors below `1` produce smaller images with less detail. Use equal factors to preserve the paragraph's aspect ratio; different horizontal and vertical factors stretch the output independently.
+Коэффициент масштаба `1` сохраняет соответствующую ось на её обычном размере в пикселях. Например, `2` для обеих осей создаёт изображение, ширина и высота которого приблизительно вдвое больше стандартных размеров, что приводит к четырём раз большим количествам пикселей. Большие коэффициенты, как правило, дают более чёткий текст для увеличения или вывода в высоком разрешении, но также увеличивают использование памяти и размер файла. Коэффициенты ниже `1` дают более мелкие изображения с меньшим деталированием. Используйте одинаковые коэффициенты, чтобы сохранить соотношение сторон абзаца; разные горизонтальный и вертикальный коэффициенты растягивают вывод независимо.
 
-Rendering a whole shape with [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) remains useful when the output must include the shape's fill, border, or other visual context. For a paragraph-only image, use [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/).
+Отрисовка всей фигуры с помощью [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) остаётся полезной, когда требуется включить заливку, границу или другой визуальный контекст фигуры. Для изображения только абзаца используйте [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/).
 
 ## **FAQ**
 
-**Можно ли полностью отключить перенос строк внутри текстового фрейма?**
+**Можно ли полностью отключить перенос строк внутри текстовой рамки?**
 
-Да. Установите [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) чтобы отключить перенос, чтобы строки не разрывались у границ текстового фрейма.
+Да. Установите [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText), чтобы отключить перенос, и строки не будут разбиваться у краёв рамки.
 
 **Как получить точные границы конкретного абзаца на слайде?**
 
-Use [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) to retrieve the paragraph's bounding rectangle. [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) provides the bounds of an individual portion.
+Используйте [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) для получения ограничивающего прямоугольника абзаца. [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) предоставляет границы отдельного фрагмента.
 
-**Где контролируется выравнивание абзаца (по левому, правому, по центру или по ширине)?**
+**Где контролируется выравнивание абзаца (по левому, правому краю, по центру или по ширине)?**
 
-[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) is a paragraph-level setting and applies to the whole paragraph regardless of individual portion formatting. To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/ru/python-java/text-formatting/#align-fonts-within-a-line).
+[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) — настройка уровня абзаца и применяется ко всему абзацу независимо от форматирования отдельных фрагментов.
 
-**Можно ли установить язык проверки правописания для части абзаца?**
+Чтобы вертикально выровнять фрагменты разного размера шрифта в каждой строке, см. [Align Fonts Within a Line](/slides/ru/python-java/text-formatting/#align-fonts-within-a-line).
 
-Yes. Set [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) for individual portions, so one paragraph can contain text in multiple languages.
+**Можно ли задать язык проверки правописания для части абзаца?**
+
+Да. Установите [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) для отдельных фрагментов, чтобы один абзац мог содержать текст на нескольких языках.

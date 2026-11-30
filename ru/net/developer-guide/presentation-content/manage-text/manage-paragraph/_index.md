@@ -1,5 +1,5 @@
 ---
-title: Управление текстовыми абзацами PowerPoint в .NET
+title: Управление абзацами PowerPoint в .NET
 linktitle: Управление абзацем
 type: docs
 weight: 40
@@ -34,21 +34,21 @@ description: "Узнайте, как создавать и форматиров�
 ---
 ## **Обзор**
 
-Aspose.Slides для .NET представляет текст как иерархию текстовых фреймов, абзацев и фрагментов:
+Aspose.Slides for .NET представляет текст как иерархию текстовых фреймов, абзацев и фрагментов:
 
-* [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) представляет контейнер текста в фигуре и предоставляет доступ к её коллекции абзацев.
+* [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) представляет контейнер текста в фигуре и предоставляет доступ к его коллекции абзацев.
 * [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) представляет один абзац в текстовом фрейме и предоставляет доступ к его фрагментам и форматированию уровня абзаца.
-* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) представляет текстовый отрезок внутри абзаца. Каждый фрагмент может иметь собственный текст и форматирование на уровне символов.
+* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) представляет текстовый фрагмент внутри абзаца. Каждый фрагмент может иметь собственный текст и форматирование символов.
 
-Таким образом, абзац может содержать текст с различными шрифтами, цветами, размерами и другим форматированием, используя несколько фрагментов.
+Таким образом, абзац может содержать текст с разными шрифтами, цветами, размерами и прочим форматированием, используя несколько фрагментов.
 
 ## **Создание и форматирование абзацев**
 
-Создавайте абзацы в текстовом фрейме фигуры и используйте фрагменты для форматирования отдельных текстовых отрезков. В этом разделе показано, как комбинировать несколько фрагментов в каждом абзаце и применять разные цвета, размеры шрифтов и стили.
+Создавайте абзацы в текстовом фрейме фигуры и используйте фрагменты для форматирования отдельных текстовых последовательностей. В этом разделе показано, как объединять несколько фрагментов в каждом абзаце и применять разные цвета, размеры шрифта и стили.
 
 ### **Создание абзацев с несколькими фрагментами**
 
-Следующий пример на C# создает три абзаца, каждый из которых содержит три текстовых отрезка в своей коллекции [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/) . Он повторно использует абзац по умолчанию и его пустой фрагмент, затем добавляет оставшиеся абзацы и фрагменты. Форматирование применяется через [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/): первый фрагмент в каждом абзаце красный, полужирный и 15 пунктов; второй — синий, курсив и 18 пунктов. Третий фрагмент сохраняет форматирование по умолчанию:
+Следующий пример на C# создает три абзаца, каждый из которых содержит три текстовых фрагмента в своей коллекции [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/). Он переиспользует абзац по умолчанию и его пустой фрагмент, затем добавляет оставшиеся абзацы и фрагменты. Форматирование применяется через [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/): первый фрагмент в каждом абзаце — красный, полужирный, 15 пунктов; второй — синий, курсив, 18 пунктов. Третий фрагмент сохраняет форматирование по умолчанию:
 
 ```csharp
 using System.Drawing;
@@ -109,13 +109,13 @@ presentation.Save("paragraphs_with_portions.pptx", SaveFormat.Pptx);
 
 ## **Создание маркированных и нумерованных списков**
 
-Организуйте текст абзацев в списки с символами, цифрами или пользовательскими изображениями. Примеры в этом разделе охватывают форматирование маркеров, многомерные списки и пользовательские стартовые номера.
+Организуйте текст абзацев в списки с символами, цифрами или пользовательскими изображениями. Примеры в этом разделе охватывают форматирование маркеров, многоуровневые списки и пользовательские начальные номера.
 
 ### **Создание маркированного или нумерованного списка**
 
-Маркеры и нумерация упрощают восприятие связанных пунктов. В Aspose.Slides настройки списка определяются через [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/).
+Марки и нумерация делают связанные элементы более удобными для визуального восприятия. В Aspose.Slides настройки списка определяются через [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/).
 
-В этом примере на C# добавляются символический маркер и нумерованный элемент в один и тот же текстовый фрейм. [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) выбирает тип маркера, в то время как [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) задаёт символ, а [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) выбирает стиль нумерации. Оба элемента используют чёрные маркеры высотой 100 % и отступ абзаца 25 пунктов:
+Этот пример на C# добавляет маркер‑символ и нумерованный элемент в один и тот же текстовый фрейм. [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) выбирает тип маркера, [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) задаёт символ, а [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) выбирает стиль нумерации. Оба элемента используют черные маркеры высотой 100 % и отступ абзаца 25 пунктов:
 
 ```csharp
 using System;
@@ -153,11 +153,11 @@ textFrame.Paragraphs.Add(numberedParagraph);
 presentation.Save("bulleted_and_numbered_list.pptx", SaveFormat.Pptx);
 ```
 
-### **Использование изображений в качестве маркеров**
+### **Использование маркеров‑картинок**
 
-Маркированные изображения позволяют использовать пользовательское изображение вместо символа или цифры.
+Марки‑картинки позволяют использовать пользовательское изображение вместо символа или цифры.
 
-В этом примере на C# изображение добавляется в коллекцию изображений презентации как [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) и используется в качестве маркера абзаца. Он устанавливает [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) для использования маркера‑изображения и задаёт изображение через [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/). [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) устанавливается в 100 % для масштабирования маркера относительно текста абзаца:
+Этот пример на C# добавляет изображение в коллекцию изображений презентации как [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) и использует его в качестве маркера абзаца. Он задаёт [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) для использования маркера‑картинки и назначает изображение через [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/). [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) устанавливается в 100 % для масштабирования маркера относительно текста абзаца:
 
 ```csharp
 using Aspose.Slides;
@@ -185,9 +185,9 @@ presentation.Save("picture_bullet.ppt", SaveFormat.Ppt);
 
 ### **Создание многоуровневого списка**
 
-Установите [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) , чтобы разместить абзацы на разных уровнях списка. Верхний уровень имеет глубину `0`.
+Установите [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) для размещения абзацев на разных уровнях списка. Верхний уровень имеет глубину `0`.
 
-В этом примере на C# значения [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) от 0 до 3 назначаются четырём абзацам, создавая иерархию в одном текстовом фрейме. Каждый абзац использует символический маркер, при этом [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) чередуется между круглым маркером и дефисом для различения смежных уровней:
+Этот пример на C# присваивает значения [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) от 0 до 3 четырём абзацам, создавая иерархию в одном текстовом фрейме. Каждый абзац использует маркер‑символ, при этом [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) чередуется между круглым маркером и дефисом для различения соседних уровней:
 
 ```csharp
 using System;
@@ -238,11 +238,11 @@ textFrame.Paragraphs.Add(fourthParagraph);
 presentation.Save("multilevel_list.pptx", SaveFormat.Pptx);
 ```
 
-### **Начало нумерованных пунктов списка со пользовательских значений**
+### **Начать нумерованные элементы списка с пользовательских значений**
 
-Используйте [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) , чтобы задать начальное число, отображаемое для нумерованного абзаца.
+Используйте [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) для задания начального номера, отображаемого в нумерованном абзаце.
 
-В этом примере на C# [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) устанавливается для использования нумерации в трёх абзацах, а [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) получает значения 2, 3 и 7. Начальное значение задаётся отдельно для каждого абзаца, позволяя пропускать числа в отображаемой нумерации:
+Этот пример на C# задаёт [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) для использования нумерации в трёх абзацах и присваивает [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) значения 2, 3 и 7. Начальное значение задаётся отдельно для каждого абзаца, позволяя пропускать номера:
 
 ```csharp
 using Aspose.Slides;
@@ -273,17 +273,17 @@ textFrame.Paragraphs.Add(thirdParagraph);
 presentation.Save("custom_numbered_list.pptx", SaveFormat.Pptx);
 ```
 
-## **Управление макетом абзаца и свойствами окончания**
+## **Управление расположением абзаца и свойствами его конца**
 
-Регулируйте поля и отступы абзаца, чтобы управлять позицией первой строки и перенесённых строк. Вы также можете форматировать знак конца абзаца отдельно от видимых фрагментов текста.
+Регулируйте отступы и поля абзаца, чтобы контролировать позицию первой строки и строк переноса. Вы также можете форматировать знак конца абзаца отдельно от видимых текстовых фрагментов.
 
 ### **Установка отступа первой строки**
 
-Используйте свойство [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) для управления отступом первой строки абзаца. Это свойство смещает только первую строку относительно левого поля абзаца. Положительное значение смещает первую строку вправо, в то время как остальные строки остаются выровненными по телу абзаца.
+Используйте свойство [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) для управления отступом первой строки абзаца. Это свойство смещает только первую строку относительно левого поля абзаца. Положительное значение сдвигает первую строку вправо, а остальные строки остаются выровненными по телу абзаца.
 
-Используйте [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) , когда требуется переместить весь абзац. Используйте [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) , когда необходимо переместить только первую строку.
+Используйте [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) когда нужно переместить весь абзац. Используйте [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) когда нужно переместить только первую строку.
 
-В следующем примере трём абзацам задаётся одинаковый [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) в 20 пунктов и значения [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) 0, 20 и 40 пунктов. Первые строки начинаются с постепенно увеличивающихся смещений, в то время как перенесённые строки сохраняют тот же левый отступ:
+Следующий пример задаёт трём абзацам одинаковый [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) = 20 пунктов и значения [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) = 0, 20 и 40 пунктов. Первые строки начинаются с всё более больших смещений, в то время как строки‑переносы сохраняют тот же левый отступ:
 
 ```csharp
 using System.Drawing;
@@ -333,13 +333,13 @@ presentation.Save("paragraph_indent.pptx", SaveFormat.Pptx);
 
 ### **Установка висячего отступа**
 
-Висячий отступ — это макет абзаца, при котором первая строка начинается левее остальных строк. В Aspose.Slides этот эффект создаётся с помощью свойства [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/). Установите `Indent` в отрицательное значение, чтобы переместить первую строку влево относительно тела абзаца.
+Висячий отступ — это оформление абзаца, при котором первая строка начинается левее остальных строк. В Aspose.Slides этот эффект достигается с помощью свойства [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/). Установите `Indent` в отрицательное значение, чтобы сдвинуть первую строку влево относительно тела абзаца.
 
-На практике [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) определяет левую позицию тела абзаца, а [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) задаёт позицию первой строки относительно этого поля. Чтобы создать висячий отступ, установите положительное значение `MarginLeft` и отрицательное значение `Indent`.
+На практике [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) определяет левую позицию тела абзаца, а [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) — позицию первой строки относительно этого поля. Чтобы создать висячий отступ, задайте положительное значение `MarginLeft` и отрицательное значение `Indent`.
 
-Такое форматирование полезно для библиографий, ссылок, глоссариев и других абзацев, где перенесённые строки должны выравниваться под телом абзаца, а не под первым символом первой строки.
+Это оформление полезно для библиографий, ссылок, глоссариев и других абзацев, где строки‑переносы должны выравниваться под телом абзаца, а не под первым символом первой строки.
 
-В следующем примере на C# значения [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) 40 и 60 пунктов сочетаются со значениями [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) -20 и -30 пунктов. В каждом абзаце первая строка начинается левее перенесённых строк; второй абзац имеет более глубокий висячий отступ:
+Следующий пример на C# сочетает значения [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) = 40 и 60 пунктов с [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) = -20 и -30 пунктов. В каждом абзаце первая строка начинается левее строк‑переносов; во втором абзаце висячий отступ более глубокий:
 
 ```csharp
 using System.Drawing;
@@ -380,9 +380,9 @@ presentation.Save("hanging_indent.pptx", SaveFormat.Pptx);
 
 ![Висячий отступ абзацев](hanging_indent.png)
 
-### **Установка свойств завершающего фрагмента абзаца**
+### **Установка свойств знака конца абзаца**
 
-Свойство [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) управляет форматированием знака окончания абзаца. В следующем примере создаётся [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) с [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) , установленным в 48 пунктов, и [IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) , установленным в Times New Roman. Этот формат применяется к знаку окончания второго абзаца, при этом видимые фрагменты текста остаются без изменений:
+Свойство [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) управляет форматированием знака конца абзаца. Следующий пример создаёт [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) с [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) = 48 пунктов и [IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) = Times New Roman. Этот формат назначается знаку конца второго абзаца, оставляя видимые текстовые фрагменты без изменений:
 
 ```csharp
 using Aspose.Slides;
@@ -414,13 +414,13 @@ presentation.Save("end_paragraph_format.pptx", SaveFormat.Pptx);
 
 ## **Подсчёт отрисованных строк**
 
-Для правил абзаца, влияющих на автоматический перенос и пунктуацию в конце строк, см. [Управление разрывом строк](/slides/ru/net/text-formatting/#control-line-breaking) и [Управление висячей пунктуацией](/slides/ru/net/text-formatting/#control-hanging-punctuation).
+Для правил абзаца, влияющих на автоматический перенос и пунктуацию в конце строки, см. [Control Line Breaking](/slides/ru/net/text-formatting/#control-line-breaking) и [Control Hanging Punctuation](/slides/ru/net/text-formatting/#control-hanging-punctuation).
 
-Используйте [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) , чтобы подсчитать количество строк, занимаемых абзацем после расположения текста, включая автоматический перенос. Это полезно при проверке длины текста и макета в шаблонах презентаций.
+Используйте [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) для подсчёта строк, занимаемых абзацем после трассировки текста, включая автоматический перенос. Это полезно при проверке длины текста и разметки в шаблонах презентаций.
 
-Абзац — это один элемент в [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/) , и он может занимать несколько отрисованных строк. Явный разрыв строки внутри абзаца принудительно создает новую строку без создания отдельного абзаца. Автоматический перенос формирует строки на основе доступной ширины без вставки явных разрывов строки в текст. Поэтому подсчёт абзацев или символов разрыва строк не дает количество отрисованных строк.
+Абзац — один элемент в [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/), и он может занимать несколько отрисованных строк. Явный разрыв строки внутри абзаца заставляет начать новую строку без создания нового абзаца. Автоматический перенос создаёт строки на основе доступной ширины, не вставляя явные разрывы в текст. Поэтому подсчёт абзацев или символов разрыва строки не дает количества отрисованных строк.
 
-В следующем примере создаётся текстовая фигура, подсчитываются её строки, затем фигура сужается, и текст заменяется более короткой строкой. Пример включает [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) и отключает [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) , чтобы ширина фигуры контролировала перенос без автоматического уменьшения текста или изменения размеров фигуры. Каждый замер использует [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). Размеры фигуры указаны в пунктах. В конце пример добавляет ещё один абзац и суммирует количество строк по всему текстовому фрейму.
+Следующий пример создаёт текстовую фигуру, считает её строки, сужает фигуру, а затем заменяет текст более короткой строкой. Пример включает включение [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) и отключение [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/), чтобы ширина фигуры контролировала перенос без автоматического уменьшения текста или изменения размеров фигуры. Каждое измерение использует [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). Размеры фигуры указаны в пунктах. В конце пример добавляет ещё один абзац и суммирует количество строк по всему текстовому фрейму.
 
 ```csharp
 using System;
@@ -457,19 +457,19 @@ foreach (var currentParagraph in textFrame.Paragraphs)
 Console.WriteLine($"Total lines in the text frame: {totalLineCount}");
 ```
 
-При таком тексте и этих размерах сужение фигуры увеличивает количество строк, а замена текста короткой строкой уменьшает его. Точные подсчёты могут варьироваться в зависимости от доступности и подстановки шрифтов, размера шрифта, полей, отступов, переноса и настроек автоподгонки. При проверке шаблона используйте шрифты и настройки макета, предназначенные для целевой среды.
+При данном тексте и указанных размерах сужение фигуры увеличивает количество строк, а замена текста на короткую строку уменьшает его. Точные подсчёты могут различаться в зависимости от доступных шрифтов и их подстановки, размера шрифта, полей, отступов, переноса и настроек автоподгонки. Используйте шрифты и параметры разметки, предназначенные для целевой среды, при проверке шаблона.
 
-Только количество строк не определяет, выходит ли текст за пределы контейнера. Важны также доступная высота, высота строк, интервалы между абзацами и строками и поведение автоподгонки; даже одна строка может превышать доступную ширину, если перенос отключён.
+Само количество строк не определяет, переполняет ли текст контейнер. Важны доступная высота, высота строк, межабзацный и межстрочный интервал, а также поведение автоподгонки; даже одна строка может превышать доступную ширину при отключённом переносе.
 
-## **Импорт и экспорт содержимого абзаца**
+## **Импорт и экспорт содержимого абзацев**
 
-Используйте HTML для импорта текста в презентацию или экспорта существующих абзацев для использования за её пределами. Этот раздел также показывает, как рендерить отдельные абзацы в виде изображений, включая абзацы в ячейках таблиц.
+Используйте HTML для импорта текста в презентацию или экспорта существующих абзацев для внешнего использования. Этот раздел также показывает, как отрисовывать отдельные абзацы как изображения, включая абзацы в ячейках таблиц.
 
-### **Импорт текста HTML в абзацы**
+### **Импорт HTML‑текста в абзацы**
 
-Используйте [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) для преобразования разметки HTML в абзацы и фрагменты в текстовом фрейме.
+Используйте [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) для преобразования HTML‑разметки в абзацы и фрагменты в текстовом фрейме.
 
-В этом примере на C# HTML читается из файла и передаётся в [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/). Он очищает абзац по умолчанию в текстовом фрейме, чтобы фрейм содержал только импортированное содержимое. Прямоугольная фигура оставляет отступ в 10 пунктов по каждому краю слайда:
+Этот пример на C# читает HTML из файла и передаёт разметку в [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/). Он очищает абзац по умолчанию в текстовом фрейме, чтобы фрейм содержал только импортированный контент. Прямоугольная фигура оставляет отступ 10 пунктов со всех сторон слайда:
 
 ```csharp
 using System.IO;
@@ -494,16 +494,16 @@ presentation.Save("html_text.pptx", SaveFormat.Pptx);
 
 ### **Экспорт текста абзаца в HTML**
 
-Используйте [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) для экспорта выбранного диапазона абзацев в HTML. При повторном использовании текста презентации на веб‑сайте вы можете захотеть сохранить локальное выделение без переноса шрифта, размера или стилей текстового поля презентации. Установите [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) , чтобы контролировать, насколько глубоко экспортировщик следует наследованию форматирования.
+Используйте [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) для экспорта выбранного диапазона абзацев в HTML. При повторном использовании текста презентации на веб‑сайте вы можете захотеть сохранить локальное выделение без переноса шрифта, размера или стилей текстового контейнера. Задайте [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) для управления глубиной наследования форматирования экспортёром.
 
-Скачайте [пример презентации](text-inheritance.pptx) и разместите его в рабочем каталоге приложения. Его первый слайд содержит одну текстовую фигуру с текстом "Inherited text; explicit red 18pt". Ввод специально использует несколько уровней форматирования:
+Скачайте [пример презентации](text-inheritance.pptx) и поместите её в рабочий каталог приложения. На первом слайде она содержит одну текстовую фигуру с текстом «Inherited text; explicit red 18pt». Входные данные намеренно используют несколько уровней форматирования:
 
-- Стиль текста по умолчанию в презентации задаёт Calibri размером 28 pt.
-- Текстовый стиль первого уровня в текстовом фрейме задаёт синий цвет текста и курсив.
+- Стиль текста по умолчанию презентации задаёт шрифт Calibri и размер 28 pt.
+- Стиль первого уровня текстового фрейма задаёт синий цвет текста и курсив.
 - Абзац явно задаёт полужирный текст.
-- Второй фрагмент, "explicit red 18pt", явно задаёт красный цвет текста и размер 18 pt.
+- Второй фрагмент «explicit red 18pt» явно задаёт красный цвет и размер 18 pt.
 
-В следующем полном примере те же абзацы экспортируются трижды. В метод экспорта передаётся [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) , и каждый результат записывается в отдельный файл HTML в кодировке UTF‑8:
+Следующий полный пример экспортирует одинаковые абзацы три раза. Он передаёт [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) в метод экспорта и записывает каждый результат в отдельный UTF‑8 HTML‑файл:
 
 ```csharp
 using System.IO;
@@ -526,23 +526,52 @@ foreach (var mode in modes)
 }
 ```
 
-Сформированный HTML содержит следующий CSS для первого фрагмента, "Inherited text; ". Таблица перечисляет соответствующие объявления; другие сгенерированные свойства оп omitted for clarity.
+Сгенерированный HTML содержит следующий CSS для первого фрагмента «Inherited text; ». Таблица перечисляет соответствующие декларации; остальные сгенерированные свойства опущены для наглядности.
 
 | Вывод | Соответствующий CSS для первого фрагмента | Внешний вид |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст размером 28 pt в шрифте Calibri, если он доступен. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст; семейство шрифтов и размер предоставляются окружающей страницей или браузером. |
-| `ParagraphOnly.html` | `font-weight:bold` | Полужирный текст; семейство шрифтов, размер, цвет и курсив предоставляются окружающей страницей или браузером. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст 28 pt в Calibri, если этот шрифт доступен. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Синий, полужирный, курсивный текст; шрифт и размер задаются страницей или браузером. |
+| `ParagraphOnly.html` | `font-weight:bold` | Полужирный текст; шрифт, размер, цвет и курсив задаются страницей или браузером. |
 
-Второй фрагмент сохраняет `color:#ff0000`, `font-size:18pt` и `font-weight:bold` во всех трёх выводах. Он также сохраняет курсив в `All` и `TextBox`, но не в `ParagraphOnly`. Ограничение наследования поэтому не удаляет форматирование, явно назначенное абзацу или фрагменту.
+Второй фрагмент сохраняет `color:#ff0000`, `font-size:18pt` и `font-weight:bold` во всех трёх выводах. Он также сохраняет курсив в `All` и `TextBox`, но не в `ParagraphOnly`. Ограничение наследования поэтому не удаляет явно заданное форматирование абзаца или фрагмента.
 
-Откройте файлы в одном и том же браузере для сравнения. В двух ограниченных режимах опущенные свойства CSS разрешаются стилями целевой страницы или настройками браузера по умолчанию, поэтому итоговый вид зависит от того, где используется HTML.
+Откройте файлы в одном браузере для сравнения. В двух ограниченных режимах опущенные CSS‑свойства разрешаются стилями целевой страницы или настройками браузера, поэтому конечный вид зависит от места использования HTML.
 
-### **Создание фрагмента HTML для буфера обмена**
+### **Сохранение экспортированных абзацев как UTF‑8 HTML**
 
-Установите [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) в `false` для обычного HTML или в `true` для включения заголовка буфера обмена. Оба вызова возвращают строку. Заголовок содержит смещения в байтах UTF‑8 окружающего HTML (`StartHTML` и `EndHTML`) и содержимого для вставки (`StartFragment` и `EndFragment`).
+[ITextToHtmlConversionOptions.EncodingName](https://reference.aspose.com/slides/net/aspose.slides.export/itexttohtmlconversionoptions/encodingname/) задаёт набор символов, объявленный в HTML‑строке, возвращаемой [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/). При сохранении этой строки кодировка, передаваемая в `File.WriteAllText`, определяет фактические байты. Используйте одну и ту же кодировку для обоих шагов, чтобы браузер мог правильно декодировать многоязычный текст.
 
-В этом примере два отформатированных абзаца экспортируются как обычный HTML (`html`) и как фрагмент HTML для буфера обмена (`clipboardHtml`). Запись фрагмента в системный буфер обмена — отдельный шаг приложения. API буфера обмена, принимающий необработанные байты HTML, требует UTF‑8 без BOM.
+```csharp
+using System.IO;
+using System.Text;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+shape.TextFrame.Text = "Café | Ωω | 日本語 | 😀";
+
+var options = new TextToHtmlConversionOptions 
+{ 
+    EncodingName = "utf-8", 
+    AddClipboardFragmentHeader = false 
+};
+
+var paragraphs = shape.TextFrame.Paragraphs;
+var html = paragraphs.ExportToHtml(0, paragraphs.Count, options);
+File.WriteAllText("paragraphs.html", html, new UTF8Encoding(false));
+```
+
+Сохранённый файл объявляет `charset=utf-8` и содержит байты UTF‑8. Открытие `paragraphs.html` в браузере сохраняет текст «Café | Ωω | 日本語 | 😀».
+
+### **Генерация фрагмента HTML для буфера обмена**
+
+Установите [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) в `false` для обычного HTML либо в `true` для включения заголовка буфера обмена. Оба вызова возвращают строку. Заголовок содержит смещения байтов UTF‑8 для окружающего HTML (`StartHTML` и `EndHTML`) и содержимого для вставки (`StartFragment` и `EndFragment`).
+
+Этот пример экспортирует два отформатированных абзаца как обычный HTML (`html`) и как фрагмент HTML буфера обмена (`clipboardHtml`). Запись фрагмента в системный буфер обмена – отдельный шаг приложения. API буфера обмена, принимающий «сырые» HTML‑байты, требует UTF‑8 без BOM.
 
 ```cs
 using Aspose.Slides;
@@ -563,19 +592,19 @@ options.AddClipboardFragmentHeader = true;
 var clipboardHtml = paragraphs.ExportToHtml(0, paragraphs.Count, options);
 ```
 
-### **Рендеринг абзаца в виде изображения**
+### **Отрисовка абзаца как изображения**
 
-[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) рендерит отдельный абзац напрямую и возвращает [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/). Сохраните результат в файл или поток с помощью [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/). Нет необходимости рендерить содержащую фигуру или вручную обрезать bitmap.
+[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) отрисовывает отдельный абзац напрямую и возвращает [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/). Сохраните результат в файл или поток с помощью [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/). Нет необходимости отрисовывать содержащую фигуру или вручную обрезать растровое изображение.
 
-[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) может вернуть `null`, если абзац не найден в родительской коллекции, не имеет допустимых границ рендеринга или не может быть отрисован. Проверьте результат перед сохранением и освободите возвращённое изображение после использования.
+[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) может вернуть `null`, если абзац не найден в родительской коллекции, не имеет корректных границ отрисовки или не может быть отрисован. Проверьте результат перед сохранением и освободите полученное изображение после использования.
 
-#### **Рендеринг абзаца в масштабе по умолчанию**
+#### **Отрисовка абзаца в масштабе по умолчанию**
 
-В примере используется презентация с одним слайдом, первая фигура которого — текстовое поле, содержащее три абзаца.
+Пример использует презентацию с одним слайдом, где первая фигура — текстовый блок с тремя абзацами.
 
-![Текстовое поле с тремя абзацами](paragraph_to_image_input.png)
+![Текстовый блок с тремя абзацами](paragraph_to_image_input.png)
 
-В следующем примере выбирается второй абзац с индексом 1 и вызывается [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) без параметров масштаба. Проверяется, что фигура содержит требуемый абзац и что рендеринг возвращает изображение, после чего вызывается [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) для сохранения в формате PNG. Оператор `using` освобождает изображение после использования.
+Следующий пример выбирает второй абзац с индексом 1 и вызывает [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) без параметров масштаба. Он проверяет, что фигура содержит требуемый абзац и что отрисовка возвращает изображение, прежде чем вызвать [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) для сохранения в формате PNG. Оператор `using` освобождает изображение после использования.
 
 ```csharp
 using System;
@@ -610,9 +639,9 @@ else
 
 ![Изображение абзаца](paragraph_to_image_output.png)
 
-#### **Рендеринг абзаца в ячейке таблицы с масштабированием**
+#### **Отрисовка абзаца в ячейке таблицы с масштабированием**
 
-Используйте перегрузку [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) , принимающую параметры `float scaleX` и `float scaleY` для задания горизонтального и вертикального коэффициентов масштабирования. В следующем примере создаётся таблица, абзац рендерится в первой её ячейке с двойной шириной и высотой относительно значения по умолчанию, и результат сохраняется как PNG‑изображение.
+Используйте перегрузку [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/), принимающую параметры `float scaleX` и `float scaleY` для задания горизонтального и вертикального коэффициентов масштаба. Следующий пример создаёт таблицу, отрисовывает абзац в её первой ячейке с двойной шириной и высотой относительно значения по умолчанию и сохраняет результат в PNG‑изображение.
 
 ```csharp
 using System;
@@ -639,24 +668,26 @@ else
 }
 ```
 
-Коэффициент масштабирования `1` сохраняет ось с размером пикселя по умолчанию. Например, `2` для обоих коэффициентов даёт изображение, ширина и высота которого примерно вдвое больше стандартных размеров, что приводит к вчетвёро большему количеству пикселей. Большие коэффициенты обычно дают более чёткий текст при масштабировании или выводе в высоком разрешении, но также увеличивают расход памяти и размер файла. Коэффициенты ниже `1` создают более мелкие изображения с меньшим уровнем детализации. Используйте одинаковые коэффициенты, чтобы сохранить соотношение сторон абзаца; разные горизонтальные и вертикальные коэффициенты растягивают вывод независимо друг от друга.
+Коэффициент масштаба `1` сохраняет размер оси в пикселях по умолчанию. Например, `2` для обеих осей даёт изображение, ширина и высота которого примерно вдвое больше стандартных размеров, что приводит к четырёхкратному количеству пикселей. Большие коэффициенты, как правило, дают более чёткий текст для масштабирования или вывода в высоком разрешении, но также увеличивают использование памяти и размер файла. Коэффициенты ниже `1` дают более мелкие изображения с меньшей детализацией. Используйте одинаковые коэффициенты, чтобы сохранить соотношение сторон абзаца; разные горизонтальные и вертикальные коэффициенты растягивают вывод независимо друг от друга.
 
-Рендеринг всей фигуры с помощью [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) остаётся полезным, когда необходимо включить заполнение, границу или другой визуальный контекст фигуры. Для изображения, содержащего только абзац, используйте [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/).
+Отрисовка всей фигуры с помощью [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) остаётся полезной, когда вывод должен включать заливку, границу или иной визуальный контекст фигуры. Для изображения только абзаца используйте [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/).
 
-## **Часто задаваемые вопросы**
+## **FAQ**
 
-**Могу ли я полностью отключить перенос строк внутри текстового фрейма?**
+**Можно ли полностью отключить перенос строк внутри текстового фрейма?**
 
-Да. Установите [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) , чтобы отключить перенос, и строки не будут разрываться у границ текстового фрейма.
+Да. Установите [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) в `false`, чтобы отключить перенос, и строки не будут разрываться у краёв текстового фрейма.
 
 **Как получить точные границы конкретного абзаца на слайде?**
 
-Используйте [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) , чтобы получить ограничивающий прямоугольник абзаца. [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) предоставляет границы отдельного фрагмента.
+Используйте [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) для получения ограничивающего прямоугольника абзаца. [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) даёт границы отдельного фрагмента.
 
 **Где управляется выравнивание абзаца (по левому, правому краю, по центру или по ширине)?**
 
-[IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) — это настройка уровня абзаца и применяется ко всему абзацу независимо от форматирования отдельных фрагментов. Чтобы вертикально выравнить фрагменты с разными размерами шрифтов в каждой строке, см. [Выравнивание шрифтов в пределах строки](/slides/ru/net/text-formatting/#align-fonts-within-a-line).
+[IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) — настройка уровня абзаца, применяющаяся ко всему абзацу независимо от форматирования отдельных фрагментов.
 
-**Могу ли я задать язык проверки правописания для части абзаца?**
+Чтобы вертикально выровнять фрагменты разного размера шрифта в каждой строке, см. [Align Fonts Within a Line](/slides/ru/net/text-formatting/#align-fonts-within-a-line).
+
+**Можно ли задать язык проверки правописания для части абзаца?**
 
 Да. Установите [IBasePortionFormat.LanguageId](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/languageid/) для отдельных фрагментов, чтобы один абзац мог содержать текст на нескольких языках.

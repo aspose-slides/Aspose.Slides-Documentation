@@ -1,5 +1,5 @@
 ---
-title: จัดการย่อหน้าข้อความ PowerPoint ใน Java
+title: จัดการข้อความย่อหน้า PowerPoint ใน Java
 linktitle: จัดการย่อหน้า
 type: docs
 weight: 40
@@ -8,46 +8,46 @@ aliases:
   - /java/paragraph/
   - /java/portion/
 keywords:
-- เพิ่มข้อความ
-- เพิ่มย่อหน้า
-- จัดการข้อความ
-- จัดการย่อหน้า
-- จัดการ bullet
-- ระยะเยื้องย่อหน้า
-- ระยะเยื้องแบบ hanging
-- จุดหัวข้อย่อหน้า
-- รายการลำดับเลข
-- รายการหัวข้อ
-- คุณสมบัติย่อหน้า
-- นำเข้า HTML
-- ข้อความเป็น HTML
-- ย่อหน้าเป็น HTML
-- ย่อหน้าเป็นรูปภาพ
-- ข้อความเป็นรูปภาพ
-- ส่งออกย่อหน้า
-- PowerPoint
-- งานนำเสนอ
-- Java
-- Aspose.Slides
-description: "เรียนรู้วิธีสร้างและจัดรูปแบบย่อหน้า, portion, bullet, รายการลำดับเลข, ระยะเยื้อง, เนื้อหา HTML, และรูปภาพย่อหน้า ด้วย Aspose.Slides สำหรับ Java."
+  - เพิ่มข้อความ
+  - เพิ่มย่อหน้า
+  - จัดการข้อความ
+  - จัดการย่อหน้า
+  - จัดการจุดหัวข้อ
+  - ย่อหน้าเยื้อง
+  - เยื้องห้อย
+  - จุดหัวข้อย่อหน้า
+  - รายการลำดับเลข
+  - รายการหัวข้อ
+  - คุณสมบัติย่อหน้า
+  - นำเข้า HTML
+  - ข้อความเป็น HTML
+  - ย่อหน้าเป็น HTML
+  - ย่อหน้าเป็นภาพ
+  - ข้อความเป็นภาพ
+  - ส่งออกย่อหน้า
+  - PowerPoint
+  - งานนำเสนอ
+  - Java
+  - Aspose.Slides
+description: "เรียนรู้วิธีสร้างและจัดรูปแบบย่อหน้า, ส่วนย่อย, จุดหัวข้อ, รายการลำดับเลข, การเยื้อง, เนื้อหา HTML, และภาพย่อหน้าด้วย Aspose.Slides สำหรับ Java."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides for Java แสดงข้อความเป็นลำดับชั้นของ text frames, paragraphs, และ portions:
+Aspose.Slides for Java แสดงข้อความเป็นลำดับชั้นของกรอบข้อความ, ย่อหน้า และส่วนย่อย:
 
-* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) คือคอนเทนเนอร์ข้อความใน shape และให้เข้าถึง collection ของ paragraph
-* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) คือนามัยหนึ่งใน text frame และให้เข้าถึง portions และการจัดรูปแบบระดับ paragraph
-* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) คือการรันข้อความภายใน paragraph แต่ละส่วนสามารถมีการจัดรูปแบบข้อความและอักขระของตนเองได้
+* [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) เป็นคอนเทนเนอร์ข้อความในรูปร่างและให้การเข้าถึงคอลเลกชันย่อหน้า
+* [IParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/) เป็นย่อหน้าเดียวในกรอบข้อความและให้การเข้าถึงส่วนย่อยและการจัดรูปแบบระดับย่อหน้า
+* [IPortion](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/) เป็นชุดข้อความภายในย่อหน้า แต่ละส่วนย่อยสามารถมีข้อความและการจัดรูปแบบระดับอักขระของตนเองได้
 
-ดังนั้น paragraph สามารถมีข้อความที่มีฟอนต์, สี, ขนาด, และการจัดรูปแบบอื่น ๆ ที่แตกต่างกันได้โดยใช้หลาย portions
+ดังนั้นย่อหน้าจึงสามารถบรรจุข้อความที่มีแบบอักษร, สี, ขนาด, และการจัดรูปแบบอื่น ๆ ที่แตกต่างกันโดยใช้หลายส่วนย่อย
 
-## **สร้างและจัดรูปแบบ Paragraphs**
+## **สร้างและจัดรูปแบบย่อหน้า**
 
-สร้าง paragraph ใน text frame ของ shape และใช้ portions เพื่อจัดรูปแบบการรันข้อความแต่ละส่วน ส่วนนี้แสดงวิธีการรวมหลาย portions ภายในแต่ละ paragraph และใช้สี, ขนาดฟอนต์, และสไตล์ที่ต่างกัน
+สร้างย่อหน้าในกรอบข้อความของรูปร่างและใช้ส่วนย่อยเพื่อจัดรูปแบบชุดข้อความแต่ละชุด ส่วนนี้แสดงวิธีรวมหลายส่วนย่อยภายในแต่ละย่อหน้าและใช้สี, ขนาดฟอนต์, และสไตล์ที่ต่างกัน
 
-### **สร้าง Paragraphs ด้วยหลาย Portions**
+### **สร้างย่อหน้าด้วยหลายส่วนย่อย**
 
-ตัวอย่าง Java ด้านล่างสร้างสาม paragraph แต่ละ paragraph มีสาม text run ใน collection ที่คืนค่าจาก [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--)  มันใช้ paragraph เริ่มต้นและ portion ว่างเปล่าของมันซ้ำแล้วเพิ่ม paragraph และ portions ที่เหลือ การจัดรูปแบบทำผ่าน [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--)  portion แรกของแต่ละ paragraph มีสีแดง, เติมหนา, ขนาด 15 pt; portion ที่สองเป็นสีน้ำเงิน, ตัวเอียง, ขนาด 18 pt; portion ที่สามคงการจัดรูปแบบเริ่มต้นไว้:
+ตัวอย่าง Java ต่อไปนี้สร้างย่อหน้า 3 ย่อหน้า, แต่ละย่อหน้ามีส่วนย่อย 3 ส่วนในคอลเลกชันที่ได้จาก [IParagraph.getPortions](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getPortions--)  ตัวอย่างนี้ใช้ย่อหน้าเริ่มต้นและส่วนย่อยเปล่าของมันซ้ำ, จากนั้นเพิ่มย่อหน้าและส่วนย่อยที่เหลือ การจัดรูปแบบทำผ่าน [IPortion.getPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getPortionFormat--): ส่วนย่อยแรกในแต่ละย่อหน้าเป็นสีแดง, ตัวหนา, ขนาด 15 จุด; ส่วนที่สองเป็นสีน้ำเงิน, ตัวเอียง, ขนาด 18 จุด; ส่วนที่สามคงการจัดรูปแบบเริ่มต้นไว้:
 
 ```java
 import com.aspose.slides.*;
@@ -104,15 +104,15 @@ try {
 }
 ```
 
-## **สร้างรายการแบบ Bulleted และ Numbered**
+## **สร้างรายการแบบมีจุดหัวข้อและลำดับเลข**
 
-จัดระเบียบข้อความ paragraph เป็นรายการที่มีสัญลักษณ์, ตัวเลข, หรือรูปภาพกำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบ bullet, รายการหลายระดับ, และการกำหนดหมายเลขเริ่มต้นแบบกำหนดเอง
+จัดข้อความย่อหน้าเป็นรายการที่มีสัญลักษณ์, ตัวเลข, หรือรูปภาพกำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบจุดหัวข้อ, รายการหลายระดับ, และการตั้งค่าตัวเลขเริ่มต้นแบบกำหนดเอง
 
-### **สร้าง Bulleted หรือ Numbered List**
+### **สร้างรายการแบบมีจุดหัวข้อหรือเลขลำดับ**
 
-Bullet และการใส่หมายเลขทำให้รายการที่เกี่ยวข้องอ่านง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการกำหนดโดยผ่าน [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/)
+จุดหัวข้อและการนับเลขทำให้รายการที่เกี่ยวข้องอ่านง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการกำหนดผ่าน [IBulletFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/)
 
-ตัวอย่าง Java นี้เพิ่ม bullet สัญลักษณ์และรายการหมายเลขใน text frame เดียวกัน [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) เลือกประเภท bullet, while [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) กำหนดสัญลักษณ์และ [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) เลือกสไตล์การนับเลข รายการทั้งสองใช้ bullet สีดำ ความสูง 100 % และการเยื้อง paragraph 25 pt:
+ตัวอย่าง Java นี้เพิ่มจุดหัวข้อสัญลักษณ์และรายการหมายเลขในกรอบข้อความเดียวกัน [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) เลือกประเภทจุดหัวข้อ, ขณะ [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) กำหนดสัญลักษณ์และ [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) เลือกสไตล์การนับเลข รายการทั้งสองใช้จุดหัวข้อสีดำ ความสูง 100% และระยะเยื้องย่อหน้า 25 จุด:
 
 ```java
 import com.aspose.slides.*;
@@ -154,11 +154,11 @@ try {
 }
 ```
 
-### **ใช้ Picture Bullets**
+### **ใช้จุดหัวข้อภาพ**
 
-Picture bullets ให้คุณใช้รูปภาพกำหนดเองแทนสัญลักษณ์หรือหมายเลข
+จุดหัวข้อภาพให้คุณใช้รูปภาพกำหนดเองแทนสัญลักษณ์หรือหมายเลข
 
-ตัวอย่าง Java นี้เพิ่มรูปภาพลงใน collection ของภาพของงานนำเสนอเป็น [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) แล้วใช้เป็น bullet ของ paragraph มันเรียก [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) เพื่อใช้ picture bullet และกำหนดรูปภาพผ่าน [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--)  [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) ตั้งเป็น 100 % เพื่อกำหนดขนาด bullet ให้สัมพันธ์กับข้อความ paragraph:
+ตัวอย่าง Java นี้เพิ่มรูปภาพลงในคอลเลกชันรูปภาพของงานนำเสนอเป็น [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) และใช้เป็นจุดหัวข้อย่อหน้า โดยเรียก [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) เพื่อใช้จุดหัวข้อรูปภาพและกำหนดรูปภาพผ่าน [IBulletFormat.getPicture](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#getPicture--)  [IBulletFormat.setHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setHeight-float-) ตั้งค่าเป็น 100% เพื่อกำหนดขนาดจุดหัวข้อสัมพันธ์กับข้อความย่อหน้า:
 
 ```java
 import com.aspose.slides.*;
@@ -193,11 +193,11 @@ try {
 }
 ```
 
-### **สร้าง Multilevel List**
+### **สร้างรายการหลายระดับ**
 
-ตั้งค่า [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) เพื่อวาง paragraph ในระดับต่าง ๆ ของรายการ ระดับบนสุดมี depth `0`
+ตั้งค่า [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) เพื่อวางย่อหน้าในระดับต่าง ๆ ของรายการ ระดับบนสุดมีความลึก `0`
 
-ตัวอย่าง Java นี้กำหนดค่า [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) ตั้งแต่ 0 ถึง 3 ให้กับสี่ paragraph สร้างโครงสร้างลำดับชั้นใน text frame เดียว แต่ละ paragraph ใช้ bullet สัญลักษณ์ โดยที่ [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) สลับกันระหว่าง bullet กลมและ hyphen เพื่อบ่งชี้ระดับที่อยู่ถัดกัน:
+ตัวอย่าง Java นี้กำหนดค่า [IParagraphFormat.setDepth](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setDepth-short-) ตั้งแต่ 0 ถึง 3 ให้กับย่อหน้า 4 ย่อหน้า, สร้างโครงสร้างชั้นในกรอบข้อความเดียว แต่ละย่อหน้าใช้จุดหัวข้อสัญลักษณ์, โดย [IBulletFormat.setChar](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setChar-char-) สลับระหว่างจุดกลมและเครื่องหมายยัติภังค์เพื่อแยกระดับที่อยู่ติดกัน:
 
 ```java
 import com.aspose.slides.*;
@@ -254,11 +254,11 @@ try {
 }
 ```
 
-### **กำหนดค่าเริ่มต้นของ Numbered List Items ให้เป็นค่ากำหนดเอง**
+### **ตั้งค่าเลขรายการเริ่มต้นด้วยค่ากำหนดเอง**
 
-ใช้ [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) เพื่อกำหนดหมายเลขเริ่มต้นที่แสดงสำหรับ paragraph ที่มีการนับเลข
+ใช้ [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) เพื่อตั้งค่าตัวเลขเริ่มต้นที่แสดงสำหรับย่อหน้าแบบมีเลขลำดับ
 
-ตัวอย่าง Java นี้ตั้งค่า [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) ให้ใช้การนับเลขสำหรับสาม paragraph และกำหนดค่า [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) เป็น 2, 3, และ 7 ค่าที่เริ่มต้นกำหนดแยกกันสำหรับแต่ละ paragraph ทำให้หมายเลขที่แสดงข้ามค่า:
+ตัวอย่าง Java นี้ตั้งค่า [IBulletFormat.setType](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setType-byte-) เพื่อใช้การนับเลขสำหรับย่อหน้า 3 ย่อหน้าและกำหนดค่า [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/java/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) เป็น 2, 3, และ 7 ค่าเริ่มต้นกำหนดแยกตามแต่ละย่อหน้า ทำให้เลขที่แสดงข้ามค่าได้:
 
 ```java
 import com.aspose.slides.*;
@@ -295,17 +295,17 @@ try {
 }
 ```
 
-## **ควบคุมการจัดวาง Paragraph และคุณสมบัติ End**
+## **ควบคุมการจัดวางและคุณสมบัติของจุดสิ้นสุดย่อหน้า**
 
-ปรับ margin และ indent ของ paragraph เพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดที่ตัดต่อ นอกจากนี้คุณยังสามารถจัดรูปแบบเครื่องหมายจบ paragraph แยกจากส่วนข้อความที่มองเห็นได้
+ปรับระยะขอบและเยื้องของย่อหน้าเพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดที่ต่อเนื่อง คุณสามารถจัดรูปแบบเครื่องหมายสิ้นสุดย่อหน้าแยกต่างหากจากส่วนข้อความที่มองเห็น
 
-### **ตั้งค่า First-Line Indent**
+### **ตั้งค่าเยื้องบรรทัดแรก**
 
-ใช้เมธอด [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) เพื่อควบคุมการเยื้องบรรทัดแรกของ paragraph การตั้งค่านี้จะเคลื่อนย้ายเฉพาะบรรทัดแรกเทียบกับ margin ซ้ายของ paragraph ค่าบวกจะเลื่อนบรรทัดแรกไปทางขวา ส่วนบรรทัดที่เหลือยังคงจัดตำแหน่งกับเนื้อหา paragraph
+ใช้เมธอด [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) เพื่อควบคุมเยื้องบรรทัดแรกของย่อหน้า การตั้งค่านี้ย้ายบรรทัดแรกเท่านั้นเทียบกับระยะขอบซ้ายของย่อหน้า ค่าเป็นบวกจะเลื่อนบรรทัดแรกไปทางขวา ส่วนบรรทัดที่เหลือคงตำแหน่งตามเนื้อหาย่อหน้า
 
-ใช้ [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) เมื่อคุณต้องการย้ายทั้ง paragraph ใช้ [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) เมื่อคุณต้องการย้ายเฉพาะบรรทัดแรก
+ใช้ [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) เมื่อคุณต้องการย้ายย่อหน้าทั้งหมด ใช้ [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) เมื่อคุณต้องการย้ายเฉพาะบรรทัดแรก
 
-ตัวอย่างต่อไปนี้ให้สาม paragraph มี [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) เท่ากับ 20 pt และค่า [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) เป็น 0, 20, และ 40 pt ตามลำดับ บรรทัดแรกเริ่มที่ระยะที่เพิ่มขึ้นในขณะที่บรรทัดต่อเนื่องคง margin ซ้ายเท่าเดิม:
+ตัวอย่างต่อไปนี้ให้ย่อหน้า 3 ย่อหน้ามี [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) เท่ากับ 20 จุดและค่า [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) เป็น 0, 20, และ 40 จุด บรรทัดแรกเริ่มที่ระยะที่เพิ่มขึ้นเรื่อย ๆ ส่วนบรรทัดที่ต่อเนื่องคงระยะขอบซ้ายเดียวกัน:
 
 ```java
 import com.aspose.slides.*;
@@ -357,17 +357,17 @@ try {
 
 ผลลัพธ์:
 
-![ระยะเยื้องบรรทัดแรกของย่อหน้า](first_line_indent.png)
+![การเว้นระยะบรรทัดแรกของย่อหน้า](first_line_indent.png)
 
-### **ตั้งค่า Hanging Indent**
+### **ตั้งค่าเยื้องห้อย**
 
-Hanging indent คือการจัดวาง paragraph ที่บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วย property [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) ตั้งค่า `Indent` เป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายเมื่อเทียบกับเนื้อหา paragraph
+เยื้องห้อยคือการจัดวางย่อหน้าที่บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยคุณสมบัติ [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) ตั้งค่า `Indent` เป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายเทียบกับเนื้อหาย่อหน้า
 
-โดยทั่วไป [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) กำหนดตำแหน่งซ้ายของเนื้อหา paragraph, ส่วน [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) กำหนดตำแหน่งของบรรทัดแรกสัมพันธ์กับ margin นั้น เพื่อตั้งค่า hanging indent ให้ตั้งค่า `MarginLeft` เป็นบวกและ `Indent` เป็นลบ
+โดยปฏิบัติ, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) กำหนดตำแหน่งซ้ายของเนื้อหาย่อหน้า, และ [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) กำหนดตำแหน่งของบรรทัดแรกเทียบกับระยะขอบนั้น เพื่อสร้างเยื้องห้อย ให้ตั้งค่า `MarginLeft` เป็นบวกและ `Indent` เป็นลบ
 
-การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม, การอ้างอิง, รายการอักษรย่อ, และ paragraph อื่น ๆ ที่บรรทัดต่อเนื่องต้องจัดแนวใต้เนื้อหา paragraph แทนที่จะจัดแนวใต้ตัวอักษรแรกของบรรทัดแรก
+การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม, การอ้างอิง, รายการพจนานุกรม, และย่อหน้าอื่น ๆ ที่บรรทัดต่อเนื่องต้องเรียงตรงใต้เนื้อหาย่อหน้าไม่ใช่ใต้ตัวอักษรแรกของบรรทัดแรก
 
-ตัวอย่าง Java ด้านล่างจับคู่ค่า [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 40 pt และ 60 pt กับค่า [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) -20 pt และ -30 pt ในแต่ละ paragraph บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดต่อเนื่อง; paragraph ที่สองมี hanging indent ที่ลึกกว่า:
+ตัวอย่าง Java ต่อไปนี้จับคู่ค่า [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) ที่ 40 และ 60 จุดกับค่า [IParagraphFormat.setIndent](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setIndent-float-) ที่ -20 และ -30 จุด ในแต่ละย่อหน้า บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดที่ต่อเนื่อง; ย่อหน้าที่สองมีเยื้องห้อยลึกกว่า:
 
 ```java
 import com.aspose.slides.*;
@@ -411,11 +411,11 @@ try {
 
 ผลลัพธ์:
 
-![Hanging indent ของย่อหน้า](hanging_indent.png)
+![การเยื้องห้อยของย่อหน้า](hanging_indent.png)
 
-### **ตั้งค่า End Paragraph Run Properties**
+### **ตั้งค่าคุณสมบัติการรันของย่อหน้าสิ้นสุด**
 
-เมธอด [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) ควบคุมการจัดรูปแบบของเครื่องหมายจบ paragraph ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) ที่มี [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) ตั้งเป็น 48 pt และ [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) ตั้งเป็น Times New Roman จากนั้นกำหนดรูปแบบนี้ให้กับเครื่องหมายจบของ paragraph ที่สอง โดยไม่กระทบต่อ portion ที่มองเห็น:
+เมธอด [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) ควบคุมการจัดรูปแบบของเครื่องหมายสิ้นสุดย่อหน้า ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/java/com.aspose.slides/portionformat/) โดยตั้งค่า [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) เป็น 48 จุดและ [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) เป็น Times New Roman แล้วกำหนดรูปแบบนี้ให้กับเครื่องหมายสิ้นสุดของย่อหน้าที่สอง, โดยไม่มีการเปลี่ยนแปลงส่วนข้อความที่มองเห็น:
 
 ```java
 import com.aspose.slides.*;
@@ -450,13 +450,13 @@ try {
 
 ## **นับจำนวนบรรทัดที่แสดงผล**
 
-สำหรับกฎของ paragraph ที่มีผลต่อการตัดบรรทัดอัตโนมัติและเครื่องหมายวรรคตอนที่ด้านท้ายบรรทัด ดูที่ [Control Line Breaking](/slides/th/java/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/java/text-formatting/#control-hanging-punctuation)
+สำหรับกฎของย่อหน้าที่มีผลต่อการตัดบรรทัดอัตโนมัติและเครื่องหมายวรรคตอนที่ส่วนท้ายบรรทัด, ดูที่ [Control Line Breaking](/slides/th/java/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/java/text-formatting/#control-hanging-punctuation)
 
-ใช้เมธอด [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) เพื่อนับจำนวนบรรทัดที่ paragraph ใช้หลังจากการจัดวางข้อความ รวมถึงการตัดบรรทัดอัตโนมัติ สิ่งนี้เป็นประโยชน์เมื่อคุณต้องตรวจสอบความยาวของข้อความและการจัดวางในเท็มเพลตงานนำเสนอ
+ใช้ [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--) เพื่อนับจำนวนบรรทัดที่ย่อหน้าใช้หลังจากการจัดรูปแบบข้อความ, รวมถึงการตัดบรรทัดอัตโนมัติ ซึ่งเป็นประโยชน์เมื่อเช็คความยาวและการจัดวางข้อความในเทมเพลตพรีเซนเทชัน
 
-paragraph เป็นรายการหนึ่งใน [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) และอาจครอบคลุมหลายบรรทัดที่แสดงผล การใส่ line break อย่างชัดเจนภายใน paragraph จะบังคับให้เริ่มบรรทัดใหม่โดยไม่สร้าง paragraph ใหม่ การตัดบรรทัดอัตโนมัติสร้างบรรทัดตามความกว้างที่มีอยู่โดยไม่แทรก line break ลงในข้อความ ดังนั้นการนับ paragraph หรืออักขระ line‑break ไม่ได้ให้จำนวนบรรทัดที่แสดงผล
+ย่อหน้าเป็นรายการหนึ่งใน [ITextFrame.getParagraphs](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParagraphs--) และอาจครอบคลุมหลายบรรทัดที่แสดงผล การใส่การตัดบรรทัดโดยตรงภายในย่อหน้าจะบังคับให้สร้างบรรทัดใหม่โดยไม่ต้องสร้างย่อหน้าใหม่ การตัดบรรทัดอัตโนมัติสร้างบรรทัดตามความกว้างที่มีอยู่โดยไม่แทรกการตัดบรรทัดในข้อความ การนับย่อหน้าหรืออักขระตัดบรรทัดจึงไม่ได้ให้จำนวนบรรทัดที่แสดงผล
 
-ตัวอย่างต่อไปนี้สร้าง shape ข้อความ, นับบรรทัด, ทำให้ shape แคบลง, แล้วเปลี่ยนข้อความเป็นสตริงสั้นกว่า ตัวอย่างเปิดใช้งานการตัดบรรทัดด้วย [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) และปิดการ Autofit ด้วย [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) เพื่อให้ความกว้างของ shape ควบคุมการตัดบรรทัดโดยไม่ย่อข้อความหรือปรับขนาด shape โดยอัตโนมัติ การวัดแต่ละครั้งใช้ [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--)  มิติของ shape อยู่ในหน่วย point สุดท้าย ตัวอย่างเพิ่ม paragraph อีกหนึ่งและรวมจำนวนบรรทัดทั้งหมดของ text frame:
+ตัวอย่างต่อไปนี้สร้างรูปร่างข้อความ, นับบรรทัด, ลดความกว้างของรูปร่าง, แล้วเปลี่ยนข้อความเป็นสตริงสั้นกว่า ตัวอย่างเปิดใช้งานการตัดบรรทัดด้วย [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) และปิดการปรับขนาดอัตโนมัติด้วย [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setAutofitType-byte-) เพื่อให้ความกว้างของรูปร่างควบคุมการตัดบรรทัดโดยไม่ย่อข้อความหรือลดขนาดรูปร่าง การวัดแต่ละครั้งใช้ [IParagraph.getLinesCount](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getLinesCount--)  มิติของรูปร่างเป็นจุด ท้ายที่สุด ตัวอย่างเพิ่มย่อหน้าอีกหนึ่งย่อหน้าและรวมจำนวนบรรทัดทั้งหมดในกรอบข้อความ
 
 ```java
 import com.aspose.slides.*;
@@ -496,19 +496,19 @@ try {
 }
 ```
 
-กับข้อความและมิติเหล่านี้ การทำให้ shape แคบลงจะเพิ่มจำนวนบรรทัด ในขณะที่การเปลี่ยนเป็นสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่แท้จริงอาจแตกต่างกันตามฟอนต์ที่มีอยู่และการแทนที่, ขนาดฟอนต์, margin, การเยื้อง, การตัดบรรทัด, และการตั้งค่า Autofit ใช้ฟอนต์และการตั้งค่าการจัดวางที่ใช้ในสภาพแวดล้อมเป้าหมายเมื่อทำการตรวจสอบเท็มเพลต
+ด้วยข้อความและมิติเหล่านี้ การทำให้รูปร่างแคบลงจะเพิ่มจำนวนบรรทัด, ในขณะที่การเปลี่ยนเป็นสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่แน่นอนอาจแตกต่างตามการใช้ฟอนต์และการทดแทน, ขนาดฟอนต์, ระยะขอบ, การเยื้อง, การตัดบรรทัด, และการตั้งค่า autofit ใช้ฟอนต์และการตั้งค่าการจัดวางที่ตั้งใจสำหรับสภาพแวดล้อมเป้าหมายเมื่อเช็คเทมเพลต
 
-จำนวนบรรทัดเพียงอย่างเดียวไม่ได้บ่งบอกว่าข้อความล้นจากคอนเทนเนอร์หรือไม่ ความสูงที่ใช้ได้, ความสูงของบรรทัด, ระยะห่างระหว่าง paragraph และบรรทัด, รวมถึงพฤติกรรม Autofit ก็มีผลเช่นกัน; แม้บรรทัดเดียวก็อาจเกินกว่าความกว้างที่มีเมื่อปิดการตัดบรรทัด
+เพียงจำนวนบรรทัดไม่สามารถบ่งบอกว่าข้อความล้นพื้นที่หรือไม่ ความสูงที่ใช้ได้, ความสูงของบรรทัด, ระยะห่างของย่อหน้าและบรรทัด, และพฤติกรรม autofit ก็มีส่วนสำคัญ; แม้บรรทัดเดียวก็อาจเกินความกว้างที่ใช้ได้เมื่อปิดการตัดบรรทัด
 
-## **นำเข้าและส่งออกเนื้อหา Paragraph**
+## **นำเข้าและส่งออกเนื้อหาย่อหน้า**
 
-ใช้ HTML เพื่อนำข้อความเข้าสู่งานนำเสนอหรือส่งออก paragraph ที่มีอยู่เพื่อใช้ภายนอก ส่วนนี้ยังแสดงวิธีการแสดงผล paragraph แยกเป็นภาพ รวมถึง paragraph ในเซลล์ตารางด้วย
+ใช้ HTML เพื่อนำข้อความเข้าสู่พรีเซนเทชันหรือส่งออกย่อมาที่มีอยู่เพื่อใช้ภายนอก ส่วนนี้ยังแสดงวิธีเรนเดอร์ย่อหน้าเป็นภาพ, รวมถึงย่อหน้าในเซลล์ตาราง
 
-### **นำเข้า HTML Text ไปยัง Paragraphs**
+### **นำเข้าข้อความ HTML ลงในย่อหน้า**
 
-ใช้เมธอด [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) เพื่อแปลง HTML markup ให้เป็น paragraph และ portion ใน text frame
+ใช้ [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) เพื่อแปลงเครื่องหมาย HTML ให้เป็นย่อหน้าและส่วนย่อยในกรอบข้อความ
 
-ตัวอย่าง Java นี้อ่าน HTML จากไฟล์และส่ง markup ไปยัง [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-)  มันลบ paragraph เริ่มต้นของ text frame เพื่อให้ frame มีเฉพาะเนื้อหาที่นำเข้า รูปสี่เหลี่ยมเว้น margin 10 pt ทั้งสี่ด้านของสไลด์:
+ตัวอย่าง Java นี้อ่าน HTML จากไฟล์และส่งเครื่องหมายไปยัง [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-)  มันลบย่อหน้าเริ่มต้นของกรอบข้อความเพื่อให้กรอบมีเฉพาะเนื้อหาที่นำเข้า รูปร่างสี่เหลี่ยมเว้นระยะขอบ 10 จุดทุกด้านของสไลด์:
 
 ```java
 import com.aspose.slides.*;
@@ -540,18 +540,18 @@ try {
 }
 ```
 
-### **ส่งออกข้อความ Paragraph เป็น HTML**
+### **ส่งออกข้อความย่อหน้าเป็น HTML**
 
-ใช้เมธอด [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) เพื่อส่งออกช่วง paragraph ที่เลือกเป็น HTML เมื่อใช้ข้อความจากงานนำเสนอบนเว็บไซต์ คุณอาจต้องการเก็บการเน้นแบบท้องถิ่นโดยไม่พกฟอนต์, ขนาด, หรือสไตล์ของ TextBox ไปด้วย ตั้งค่า [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) เพื่อควบคุมความลึกที่ตัวแปลงจะสืบทอดการจัดรูปแบบ
+ใช้ [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) เพื่อส่งออกช่วงย่อหน้าที่เลือกเป็น HTML เมื่อใช้ข้อความพรีเซนเทชันบนเว็บไซต์ คุณอาจต้องการเก็บการเน้นแบบท้องถิ่นโดยไม่ต้องพกฟอนต์, ขนาด, หรือสไตล์ของกล่องข้อความในพรีเซนเทชัน ตั้งค่า [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) เพื่อควบคุมความลึกที่ตัวแปลงตามการสืบทอดรูปแบบ
 
-ดาวน์โหลด [ตัวอย่างงานนำเสนอ](text-inheritance.pptx) แล้ววางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกมีรูปข้อความหนึ่งรูปที่มีข้อความ “Inherited text; explicit red 18pt”  อินพุตใช้หลายระดับการจัดรูปแบบโดยเจตนา:
+ดาวน์โหลด [ตัวอย่างพรีเซนเทชัน](text-inheritance.pptx) และวางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกมีรูปร่างข้อความหนึ่งรูปที่มีข้อความ "Inherited text; explicit red 18pt" อินพุตตั้งใจใช้ระดับการจัดรูปแบบหลายระดับ:
 
-- สไตล์ข้อความเริ่มต้นของงานนำเสนอใช้ Calibri และขนาด 28 pt
-- สไตล์ข้อความระดับแรกของ text frame ใช้ข้อความสีน้ำเงินและตัวเอียง
-- paragraph ตั้งค่าตัวหนาอย่างชัดเจน
-- portion ที่สอง “explicit red 18pt” ตั้งค่าสีแดงและขนาด 18 pt อย่างชัดเจน
+- สไตล์ข้อความเริ่มต้นของพรีเซนเทชันกำหนด Calibri ขนาด 28 pt
+- สไตล์ข้อความระดับแรกของกรอบข้อความกำหนดข้อความสีน้ำเงินและตัวเอียง
+- ย่อหน้ากำหนดข้อความตัวหนาอย่างชัดเจน
+- ส่วนย่อยที่สอง, "explicit red 18pt", กำหนดข้อความสีแดงและขนาด 18 pt อย่างชัดเจน
 
-ตัวอย่างเต็มด้านล่างส่งออก paragraph เดียวกันสามครั้ง มันส่งค่า [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) ไปยังเมธอดส่งออกและบันทึกแต่ละผลลัพธ์เป็นไฟล์ HTML UTF‑8 แยกไฟล์:
+ตัวอย่างเต็มต่อไปนี้ส่งออกย่อหน้าเดียวกันสามครั้ง โดยส่ง [TextToHtmlConversionOptions](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/) ไปยังเมธอดส่งออกและบันทึกผลแต่ละรายการเป็นไฟล์ HTML UTF-8 แยกกัน:
 
 ```java
 import com.aspose.slides.*;
@@ -596,23 +596,54 @@ try {
 }
 ```
 
-HTML ที่สร้างขึ้นมี CSS ดังต่อไปนี้สำหรับ portion แรก “Inherited text; ” ตารางแสดงการประกาศที่เกี่ยวข้อง; คุณสมบัติที่สร้างเพิ่มเติมถูกละเว้นเพื่อความกระชับ
+HTML ที่สร้างขึ้นมี CSS ต่อไปนี้สำหรับส่วนแรก, "Inherited text; ". ตารางแสดงคำประกาศที่เกี่ยวข้อง; คุณสมบัติอื่นที่สร้างขึ้นจะถูกละเว้นเพื่อความชัดเจน
 
-| Output | Relevant CSS for the first portion | Appearance |
+| ผลลัพธ์ | CSS ที่เกี่ยวข้องสำหรับส่วนแรก | ลักษณะที่ปรากฏ |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, ตัวหนา, ตัวเอียง ขนาด 28 pt ใน Calibri หากฟอนต์นั้นมี |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, ตัวหนา, ตัวเอียง; หน้าเว็บหรือเบราว์เซอร์จะกำหนดฟอนต์และขนาด |
-| `ParagraphOnly.html` | `font-weight:bold` | ตัวหนา; ฟอนต์, ขนาด, สี, และสไตล์เอียงจะมาจากหน้าเว็บหรือเบราว์เซอร์ |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, ตัวหนา, ตัวเอียง ขนาด 28 pt ใน Calibri หากฟอนต์นี้สามารถใช้ได้ |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, ตัวหนา, ตัวเอียง; หน้าเว็บหรือเบราว์เซอร์ที่ล้อมรอบจะจัดหาฟอนต์และขนาด |
+| `ParagraphOnly.html` | `font-weight:bold` | ข้อความตัวหนา; หน้าเว็บหรือเบราว์เซอร์ที่ล้อมรอบจะจัดหาฟอนต์, ขนาด, สี, และสไตล์เอียง |
 
-portion ที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทุกผลลัพธ์ ทั้งยังคงเอียงใน `All` และ `TextBox` แต่ไม่อยู่ใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ได้ลบการจัดรูปแบบที่กำหนดโดยตรงให้กับ paragraph หรือ portion
+ส่วนย่อยที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในผลลัพธ์ทั้งสาม อีกทั้งยังคงเอียงใน `All` และ `TextBox` แต่ไม่คงใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ลบการจัดรูปแบบที่กำหนดโดยตรงให้กับย่อหน้าหรือส่วนย่อย
 
-เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในสองโหมดที่จำกัด คุณสมบัติ CSS ที่ถูกละเว้นจะถูกกำหนดโดยสไตล์ของหน้าเป้าหมายหรือค่าตั้งต้นของเบราว์เซอร์ ดังนั้นลักษณะที่แสดงผลจะขึ้นกับที่ใช้ HTML
+เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในสองโหมดที่จำกัด, คุณสมบัติ CSS ที่ละเว้นจะได้รับการกรอกโดยสไตล์ของหน้าปลายทางหรือค่าเริ่มต้นของเบราว์เซอร์ ดังนั้นการแสดงผลสุดท้ายขึ้นกับสถานที่ที่ใช้ HTML
 
-### **สร้าง HTML Clipboard Fragment**
+### **บันทึกย่อหน้าที่ส่งออกเป็น HTML UTF-8**
 
-ใช้เมธอด [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) เพื่อเลือกผลลัพธ์จาก [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-)  หากตั้งค่าเป็น `false` เมธอดจะคืนค่า HTML ปกติ หากตั้งค่าเป็น `true` สตริงที่คืนค่าจะเริ่มด้วยส่วนหัวของคลิปบอร์ด Windows ฟิลด์ `StartHTML` และ `EndHTML` ให้ตำแหน่งไบต์ของ HTML ส่วน `StartFragment` และ `EndFragment` ระบุเนื้อหาที่จะวางลงคลิปบอร์ด
+[ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/java/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) ตั้งชื่อชุดอักขระที่ประกาศในสตริง HTML ที่ส่งกลับโดย [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) ใช้ชุดอักขระเดียวกันเมื่อเขียนสตริงไปไฟล์เพื่อให้เบราว์เซอร์ถอดรหัสข้อความหลายภาษาได้อย่างถูกต้อง ตัวอย่างนี้ใช้ `StandardCharsets.UTF_8` ทั้งสองขั้นตอน
 
-ตัวอย่างนี้ส่งออกสอง paragraph ที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็น HTML Clipboard Fragment (`clipboardHtml`)  จากนั้นแอปพลิเคชันสามารถเขียน fragment ไปยังคลิปบอร์ดของระบบ หาก API ของคลิปบอร์ดคาดหวังไบต์ดิบ ให้เข้ารหัส fragment เป็น UTF‑8 โดยไม่มี BOM
+```java
+import com.aspose.slides.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+    shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+    TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+    options.setEncodingName(StandardCharsets.UTF_8.name());
+    options.setAddClipboardFragmentHeader(false);
+
+    IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+    String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+    Files.write(Paths.get("paragraphs.html"), html.getBytes(StandardCharsets.UTF_8));
+} finally {
+    presentation.dispose();
+}
+```
+
+ไฟล์ที่บันทึกประกาศ UTF-8 และมีไบท์ UTF-8 เปิด `paragraphs.html` ในเบราว์เซอร์จะแสดง “Café | Ωω | 日本語 | 😀”
+
+### **สร้างส่วนคลิปบอร์ด HTML**
+
+ใช้ [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/java/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) เพื่อเลือกผลลัพธ์จาก [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-)  โดย `false` เมธอดคืนค่า HTML ธรรมดา; `true` สตริงที่คืนค่าจะเริ่มด้วยหัวข้อคลิปบอร์ดของ Windows ฟิลด์ `StartHTML` และ `EndHTML` ให้ค่าไบท์ออฟเซ็ต UTF-8 ของ HTML, ส่วน `StartFragment` และ `EndFragment` ระบุเนื้อหาที่จะวาง
+
+ตัวอย่างนี้ส่งออกสองย่อหน้าที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็นส่วนคลิปบอร์ด HTML (`clipboardHtml`) แอปพลิเคชันจึงสามารถเขียนส่วนนี้ลงคลิปบอร์ดของระบบ หาก API ของคลิปบอร์ดคาดหวังไบท์ดิบ ให้เข้ารหัสส่วนเป็น UTF-8 โดยไม่มีเครื่องหมาย BOM
 
 ```java
 import com.aspose.slides.*;
@@ -637,19 +668,19 @@ try {
 }
 ```
 
-### **แสดง Paragraph เป็นรูปภาพ**
+### **เรนเดอร์ย่อหน้าเป็นภาพ**
 
-เมธอด [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) แสดงผล paragraph เดี่ยวโดยตรงและคืนค่า [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/)  บันทึกผลลัพธ์เป็นไฟล์หรือสตรีมด้วย [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-)  ไม่จำเป็นต้องแสดง shape ทั้งหมดหรือครอบตัด bitmap ด้วยตนเอง
+[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) เรนเดอร์ย่อหน้าเดี่ยวโดยตรงและคืนค่า [IImage](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/)  สามารถบันทึกผลลัพธ์เป็นไฟล์หรือสตรีมด้วย [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) ไม่จำเป็นต้องเรนเดอร์รูปร่างที่บรรจุหรือครอปบิตแมพด้วยตนเอง
 
-[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) อาจคืนค่า `null` หากไม่พบ paragraph ใน collection พ่อแม่, ไม่มีขอบเขตการแสดงผลที่ถูกต้อง, หรือไม่สามารถเรนเดอร์ได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายภาพที่คืนค่าหลังใช้
+[IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) อาจคืนค่า `null` หากไม่พบย่อหน้าในคอลเลกชันพาเรนต์, ไม่มีขอบเขตการเรนเดอร์ที่ถูกต้อง, หรือไม่สามารถเรนเดอร์ได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายภาพที่คืนค่าหลังใช้
 
-#### **แสดง Paragraph ที่อัตราส่วนเริ่มต้น**
+#### **เรนเดอร์ย่อหน้าที่สเกลค่าเริ่มต้น**
 
-ตัวอย่างใช้งานนำเสนอหนึ่งสไลด์ที่มี shape แรกเป็น TextBox ที่มีสาม paragraph
+ตัวอย่างใช้พรีเซนเทชันที่มีหนึ่งสไลด์ที่รูปร่างแรกเป็นกล่องข้อความที่มีย่อหน้า 3 ย่อหน้า
 
-![TextBox พร้อมสาม paragraph](paragraph_to_image_input.png)
+![กล่องข้อความที่มีย่อหน้า 3 ย่อหน้า](paragraph_to_image_input.png)
 
-ตัวอย่างต่อไปนี้เลือก paragraph ที่สองที่ดัชนี 1 แล้วเรียก [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) โดยไม่ระบุพารามิเตอร์อัตราส่วน  ตรวจสอบว่า shape มี paragraph ที่ต้องการและการเรนเดอร์คืนภาพก่อนเรียก [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) เพื่อบันทึกเป็น PNG  บล็อก `finally` ทำลายภาพหลังใช้
+ตัวอย่างต่อไปนี้เลือกย่อหน้าที่สองที่ตำแหน่งดัชนี 1 และเรียก [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) โดยไม่ระบุพารามิเตอร์สเกล ตรวจสอบว่ารูปร่างมีย่อหน้าที่ต้องการและการเรนเดอร์ได้ภาพก่อนเรียก [IImage.save](https://reference.aspose.com/slides/java/com.aspose.slides/iimage/#save-java.lang.String-int-) เพื่อบันทึกเป็น PNG ส่วน `finally` ทำลายภาพหลังใช้
 
 ```java
 import com.aspose.slides.*;
@@ -687,11 +718,11 @@ try {
 
 ผลลัพธ์:
 
-![ภาพของ paragraph](paragraph_to_image_output.png)
+![รูปภาพย่อหน้า](paragraph_to_image_output.png)
 
-#### **แสดง Paragraph ในเซลล์ตารางพร้อมการสเกล**
+#### **เรนเดอร์ย่อหน้าในเซลล์ตารางพร้อมสเกล**
 
-ใช้ overload ของ [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) ที่รับพารามิเตอร์ `float scaleX` และ `float scaleY` เพื่อกำหนดอัตราส่วนแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตาราง, แสดง paragraph ในเซลล์แรกด้วยความกว้างและสูงสองเท่าของค่าเริ่มต้น, แล้วบันทึกผลเป็น PNG
+ใช้โอเวอร์โหลดของ [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage-float-float-) ที่รับพารามิเตอร์ `float scaleX` และ `float scaleY` เพื่อตั้งค่าสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตาราง, เรนเดอร์ย่อหน้าในเซลล์แรกโดยสเกลกว้างและสูงเป็นสองเท่าของค่าเริ่มต้น, และบันทึกผลเป็นภาพ PNG
 
 ```java
 import com.aspose.slides.*;
@@ -722,26 +753,26 @@ try {
 }
 ```
 
-ค่าอัตราส่วน `1` รักษาขนาดพิกเซลเริ่มต้นของแกนนั้น ตัวอย่างเช่น `2` สำหรับทั้งสองอัตราส่วนจะสร้างภาพที่กว้างและสูงประมาณสองเท่าของมิติเริ่มต้น ทำให้จำนวนพิกเซลเพิ่มเป็นสี่เท่า ค่าอัตราส่วนที่ใหญ่กว่าจะให้ข้อความคมชัดขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ ค่าอัตราส่วนต่ำกว่า `1` จะให้ภาพขนาดเล็กลงและรายละเอียดน้อยลง ใช้อัตราส่วนเท่ากันเพื่อคงอัตราส่วนภาพของ paragraph; อัตราส่วนแนวนอนและแนวตั้งที่ต่างกันจะยืดภาพออกอย่างอิสระ
+ค่าสเกล `1` คงขนาดพิกเซลเริ่มต้นของแกนนั้นไว้ ตัวอย่างเช่น `2` สำหรับทั้งสองค่า จะทำให้ภาพที่ได้มีความกว้างและความสูงประมาณสองเท่าของมิติเริ่มต้น, ส่งผลให้พิกเซลเพิ่มเป็นสี่เท่า สเกลที่ใหญ่กว่าโดยทั่วไปทำให้ข้อความคมชัดขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง, แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ สเกลที่ต่ำกว่า `1` จะสร้างภาพที่เล็กลงและรายละเอียดน้อยลง ใช้สเกลที่เท่ากันเพื่อรักษาอัตราส่วนของย่อหน้า; สเกลแนวนอนและแนวตั้งที่ต่างกันจะยืดเอาต์พุตอย่างอิสระ
 
-การแสดงภาพของ shape ทั้งหมดด้วย [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) ยังมีประโยชน์เมื่อผลลัพธ์ต้องรวมการเติม, เส้นขอบ, หรือบริบทภาพอื่นของ shape  สำหรับภาพเฉพาะ paragraph ให้ใช้ [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--) เท่านั้น
+การเรนเดอร์รูปร่างทั้งหมดด้วย [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) ยังคงมีประโยชน์เมื่อเอาต์พุตต้องรวมการเติมสี, เส้นขอบ, หรือบริบทภาพอื่นของรูปร่าง สำหรับภาพที่มีเฉพาะย่อหน้า ให้ใช้ [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--)
 
 ## **FAQ**
 
-**ฉันสามารถปิดการตัดบรรทัดภายใน text frame ได้ทั้งหมดหรือไม่?**
+**ฉันสามารถปิดการตัดบรรทัดอัตโนมัติในกรอบข้อความได้หรือไม่?**
 
-ได้. ตั้งค่า [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) เพื่อปิดการตัดบรรทัดเพื่อให้บรรทัดไม่ตัดที่ขอบของ text frame
+ได้. ตั้งค่า [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/java/com.aspose.slides/itextframeformat/#setWrapText-byte-) เพื่อปิดการตัดบรรทัดเพื่อให้บรรทัดไม่แตกที่ขอบของกรอบข้อความ
 
-**ฉันจะรับขอบเขตบนสไลด์ของ paragraph เฉพาะได้อย่างไร?**
+**ฉันจะรับขอบเขตบนสไลด์ของย่อหน้าเฉพาะได้อย่างแม่นยำอย่างไร?**
 
-ใช้เมธอด [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) เพื่อดึงสี่เหลี่ยมขอบของ paragraph  [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) ให้ขอบเขตของ portion เดี่ยว
+ใช้ [IParagraph.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getRect--) เพื่อดึงสี่เหลี่ยมขอบของย่อหน้า [IPortion.getRect](https://reference.aspose.com/slides/java/com.aspose.slides/iportion/#getRect--) ให้ขอบเขตของส่วนย่อยแต่ละส่วน
 
-**การจัดแนวของ paragraph (ซ้าย, ขวา, กลาง, หรือจัดเต็ม) ถูกควบคุมที่ไหน?**
+**การจัดแนวย่อหน้า (ซ้าย, ขวา, กลาง, หรือจัดเต็ม) ถูกควบคุมที่ไหน?**
 
-[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) เป็นการตั้งค่าระดับ paragraph และใช้กับ paragraph ทั้งหมดโดยไม่คำนึงถึงการจัดรูปแบบของ portion แยกแต่ละอัน
+[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setAlignment-int-) เป็นการตั้งค่าระดับย่อหน้าและใช้กับทั้งย่อหน้าไม่ว่ามีการจัดรูปแบบส่วนย่อยแยกต่างหากอย่างไร
 
-เพื่อจัดแนวแนวตั้งของ portion ที่มีขนาดฟอนต์ต่างกันในแต่ละบรรทัด โปรดดูที่ [Align Fonts Within a Line](/slides/th/java/text-formatting/#align-fonts-within-a-line)
+หากต้องการจัดแนวฟอนต์ที่มีขนาดต่างกันในแต่ละบรรทัด ให้ดูที่ [Align Fonts Within a Line](/slides/th/java/text-formatting/#align-fonts-within-a-line)
 
-**ฉันสามารถตั้งค่าภาษา proofing สำหรับส่วนหนึ่งของ paragraph ได้หรือไม่?**
+**ฉันสามารถตั้งค่าภาษาการตรวจสอบสำหรับส่วนหนึ่งของย่อหน้าได้หรือไม่?**
 
-ได้. ตั้งค่า [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) สำหรับ portion 個 ละเพื่อให้ paragraph หนึ่งสามารถมีข้อความหลายภาษาได้.
+ได้. ตั้งค่า [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) สำหรับส่วนย่อยแต่ละส่วน, เพื่อให้ย่อหน้าเดียวสามารถมีข้อความหลายภาษาได้

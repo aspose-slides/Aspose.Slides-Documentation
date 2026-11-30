@@ -8,47 +8,47 @@ aliases:
   - /net/paragraph/
   - /net/portion/
 keywords:
-  - เพิ่มข้อความ
-  - เพิ่มย่อหน้า
-  - จัดการข้อความ
-  - จัดการย่อหน้า
-  - จัดการหัวข้อ
-  - เยื้องย่อหน้า
-  - เยื้องล้อย
-  - หัวข้อย่อหน้า
-  - รายการลำดับเลข
-  - รายการหัวข้อ
-  - คุณสมบัติย่อหน้า
-  - นำเข้า HTML
-  - ข้อความเป็น HTML
-  - ย่อหน้าเป็น HTML
-  - ย่อหน้าเป็นภาพ
-  - ข้อความเป็นภาพ
-  - ส่งออกย่อหน้า
-  - PowerPoint
-  - การนำเสนอ
-  - .NET
-  - C#
-  - Aspose.Slides
-description: "เรียนรู้วิธีสร้างและจัดรูปแบบย่อหน้า ส่วนย่อย หัวข้อ รายการลำดับเลข เยื้อง เนื้อหา HTML และภาพย่อหน้าด้วย Aspose.Slides สำหรับ .NET"
+- เพิ่มข้อความ
+- เพิ่มย่อหน้า
+- จัดการข้อความ
+- จัดการย่อหน้า
+- จัดการหัวข้อแบบจุด
+- ย่อหน้าตั้งเยื้อง
+- ย่อหน้าแบบแขวน
+- ย่อหน้าหัวข้อจุด
+- รายการลำดับเลข
+- รายการหัวข้อจุด
+- คุณสมบัติของย่อหน้า
+- นำเข้า HTML
+- ข้อความเป็น HTML
+- ย่อหน้าเป็น HTML
+- ย่อหน้าเป็นภาพ
+- ข้อความเป็นภาพ
+- ส่งออกย่อหน้า
+- PowerPoint
+- การนำเสนอ
+- .NET
+- C#
+- Aspose.Slides
+description: "เรียนรู้วิธีสร้างและจัดรูปแบบย่อหน้า, portion, bullet, รายการนับเลข, การเยื้อง, เนื้อหา HTML, และภาพย่อหน้าด้วย Aspose.Slides สำหรับ .NET."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides for .NET แสดงข้อความเป็นลำดับชั้นของกรอบข้อความ ย่อหน้า และส่วนย่อย:
+Aspose.Slides for .NET แสดงข้อความเป็นลำดับขั้นของ text frames, paragraphs, และ portions:
 
-* [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) เป็นตัวเก็บข้อความในรูปทรงและให้เข้าถึงคอลเลกชันของย่อหน้า
-* [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) เป็นย่อหน้าเดียวในกรอบข้อความและให้เข้าถึงส่วนย่อยและการจัดรูปแบบระดับย่อหน้า
-* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) เป็นการรันข้อความภายในย่อหน้า แต่ละส่วนย่อยสามารถมีข้อความและการจัดรูปแบบระดับอักขระของตนเอง
+* [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) แสดงคอนเทนเนอร์ข้อความในรูปร่างและให้การเข้าถึงคอลเลกชันของ paragraph
+* [IParagraph](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/) แสดง paragraph หนึ่งใน text frame และให้การเข้าถึง portions ของมันพร้อมการจัดรูปแบบระดับ paragraph
+* [IPortion](https://reference.aspose.com/slides/net/aspose.slides/iportion/) แสดง text run ภายใน paragraph แต่ละ portion สามารถมีข้อความและการจัดรูปแบบระดับอักขระของตนเองได้
 
-ดังนั้น ย่อหน้าจึงสามารถมีข้อความที่มีฟอนต์ สี ขนาด และการจัดรูปแบบอื่น ๆ แตกต่างกันโดยใช้หลายส่วนย่อย
+ดังนั้น paragraph จึงสามารถมีข้อความที่ใช้ฟอนต์ สี ขนาด และการจัดรูปแบบอื่น ๆ ที่แตกต่างกันได้โดยใช้หลาย portion
 
 ## **สร้างและจัดรูปแบบย่อหน้า**
 
-สร้างย่อหน้าในกรอบข้อความของรูปทรงและใช้ส่วนย่อยเพื่อจัดรูปแบบการรันข้อความแต่ละอัน ส่วนนี้แสดงวิธีรวมหลายส่วนย่อยภายในแต่ละย่อหน้าและใช้สี ขนาดฟอนต์ และสไตล์ที่ต่างกัน
+สร้างย่อหน้าใน text frame ของรูปร่างและใช้ portions เพื่อจัดรูปแบบ text run แยกแต่ละส่วน ส่วนนี้จะแสดงวิธีการรวมหลาย portion ภายในแต่ละ paragraph และใช้สี ขนาดฟอนต์ และสไตล์ที่ต่างกัน
 
-### **สร้างย่อหน้าด้วยหลายส่วนย่อย**
+### **สร้างย่อหน้าด้วยหลาย Portion**
 
-ตัวอย่าง C# ด้านล่างสร้างย่อหน้า 3 ย่อหน้า แต่ละย่อหน้ามีส่วนย่อย 3 ตัวในคอลเลกชัน [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/) มันใช้ย่อหน้าเริ่มต้นและส่วนย่อยว่างเปล่า จากนั้นเพิ่มย่อหน้าและส่วนย่อยที่เหลือ การจัดรูปแบบทำผ่าน [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/) : ส่วนย่อยแรกของแต่ละย่อหน้าเป็นสีแดง หนาและขนาด 15 จุด ; ส่วนที่สองเป็นสีน้ำเงิน เอียงและขนาด 18 จุด ; ส่วนที่สามคงการจัดรูปแบบเริ่มต้นไว้:
+ตัวอย่าง C# ด้านล่างสร้างสาม paragraph โดยแต่ละ paragraph มีสาม text run อยู่ในคอลเลกชัน [IParagraph.Portions](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/portions/) ของมัน ตัวอย่างนี้ใช้ paragraph เริ่มต้นและ portion ที่ว่างเปล่าเป็นฐาน แล้วเพิ่ม paragraph และ portion ที่เหลือ การจัดรูปแบบทำผ่าน [IPortion.PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iportion/portionformat/) โดย portion แรกของแต่ละ paragraph มีสีแดง ตัวหนา และขนาด 15 pt; portion ที่สองมีสีน้ำเงิน ตัวเอียง และขนาด 18 pt; ส่วนที่สามคงการจัดรูปแบบเริ่มต้นไว้:
 
 ```csharp
 using System.Drawing;
@@ -107,15 +107,15 @@ for (var paragraphIndex = 0; paragraphIndex < paragraphCount; paragraphIndex++)
 presentation.Save("paragraphs_with_portions.pptx", SaveFormat.Pptx);
 ```
 
-## **สร้างรายการแบบหัวข้อและลำดับเลข**
+## **สร้างรายการหัวข้อและรายการลำดับเลข**
 
-จัดระเบียบข้อความย่อหน้าเป็นรายการด้วยสัญลักษณ์ ตัวเลข หรือภาพที่กำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบหัวข้อ รายการหลายระดับ และการกำหนดเลขเริ่มต้นแบบกำหนดเอง
+จัดข้อความในย่อหน้าให้เป็นรายการที่ใช้สัญลักษณ์ ตัวเลข หรือรูปภาพแบบกำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบ bullet รายการหลายระดับ และการกำหนดหมายเลขเริ่มต้นแบบกำหนดเอง
 
-### **สร้างรายการแบบหัวข้อหรือเลขลำดับ**
+### **สร้างรายการหัวข้อหรือรายการลำดับเลข**
 
-หัวข้อและการเรียงเลขทำให้รายการที่เกี่ยวข้องอ่านง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการกำหนดโดยผ่าน [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/) 
+Bullet และการนับเลขช่วยให้มองรายการที่เกี่ยวข้องได้ง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการถูกกำหนดผ่าน [IBulletFormat](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/)
 
-ตัวอย่าง C# นี้เพิ่มหัวข้อสัญลักษณ์และรายการเลขในกรอบข้อความเดียวกัน [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) เลือกประเภทหัวข้อ ขณะที่ [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) ระบุสัญลักษณ์และ [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) เลือกสไตล์การนับเลข ทั้งสองรายการใช้หัวข้อสีดำ ความสูง 100 เปอร์เซ็นต์ และการเยื้องย่อหน้าที่ 25 จุด:
+ตัวอย่าง C# นี้เพิ่ม bullet แบบสัญลักษณ์และรายการนับเลขลงใน text frame เดียวกัน [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) ระบุประเภทของ bullet, [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) ให้สัญลักษณ์, และ [IBulletFormat.NumberedBulletStyle](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstyle/) เลือกสไตล์การนับเลข ทั้งสองรายการใช้ bullet สีดำ สูง 100 % และมีการเยื้อง paragraph 25 pt:
 
 ```csharp
 using System;
@@ -153,11 +153,11 @@ textFrame.Paragraphs.Add(numberedParagraph);
 presentation.Save("bulleted_and_numbered_list.pptx", SaveFormat.Pptx);
 ```
 
-### **ใช้หัวข้อภาพ**
+### **ใช้ Picture Bullets**
 
-หัวข้อภาพให้คุณใช้ภาพกำหนดเองแทนสัญลักษณ์หรือเลข
+Picture bullets ทำให้คุณใช้รูปภาพกำหนดเองแทนสัญลักษณ์หรือหมายเลข
 
-ตัวอย่าง C# นี้เพิ่มรูปภาพลงในคอลเลกชันรูปภาพของงานนำเสนอเป็น [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) และใช้เป็นหัวข้อย่อหน้า มันตั้งค่า [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) ให้ใช้หัวข้อภาพและกำหนดภาพผ่าน [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/) [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) ตั้งเป็น 100 เปอร์เซ็นต์เพื่อกำหนดขนาดหัวข้อสัมพันธ์กับข้อความย่อหน้า:
+ตัวอย่าง C# นี้เพิ่มรูปภาพลงในคอลเลกชันภาพของงานนำเสนอเป็น [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) แล้วใช้เป็น bullet ของ paragraph มันตั้งค่า [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) ให้ใช้ picture bullet และกำหนดภาพผ่าน [IBulletFormat.Picture](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/picture/) [IBulletFormat.Height](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/height/) ถูกตั้งเป็น 100 % เพื่อกำหนดขนาด bullet ให้สัมพันธ์กับข้อความของ paragraph:
 
 ```csharp
 using Aspose.Slides;
@@ -185,9 +185,9 @@ presentation.Save("picture_bullet.ppt", SaveFormat.Ppt);
 
 ### **สร้างรายการหลายระดับ**
 
-ตั้งค่า [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) เพื่อวางย่อหน้าในระดับต่าง ๆ ของรายการ ระดับบนสุดมีความลึก `0`
+ตั้งค่า [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) เพื่อวาง paragraph ไว้ในระดับต่าง ๆ ของรายการ ระดับบนสุดมีค่า depth เป็น `0`
 
-ตัวอย่าง C# นี้กำหนดค่า [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) จาก 0 ถึง 3 ให้กับย่อสี่ย่อหน้า สร้างลำดับชั้นภายในกรอบข้อความเดียว แต่ละย่อหน้าใช้หัวข้อสัญลักษณ์ โดยที่ [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) สลับระหว่างหัวข้อวงกลมและขีด เพื่อแยกระดับที่อยู่ติดกัน:
+ตัวอย่าง C# นี้กำหนดค่า [IParagraphFormat.Depth](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/depth/) ตั้งแต่ 0 ถึง 3 ให้กับสี่ paragraph เพื่อสร้างลำดับชั้นภายใน text frame หนึ่ง paragraph ใช้ bullet แบบสัญลักษณ์โดย [IBulletFormat.Char](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/char/) สลับระหว่าง bullet วงกลมและ hyphen เพื่อแยกระดับที่อยู่ติดกัน:
 
 ```csharp
 using System;
@@ -238,11 +238,11 @@ textFrame.Paragraphs.Add(fourthParagraph);
 presentation.Save("multilevel_list.pptx", SaveFormat.Pptx);
 ```
 
-### **เริ่มรายการเลขที่ค่าที่กำหนดเอง**
+### **กำหนดค่าเริ่มต้นของรายการนับเลขแบบกำหนดเอง**
 
-ใช้ [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) เพื่อตั้งค่าตัวเลขเริ่มต้นของย่อหน้าที่เป็นเลขลำดับ
+ใช้ [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) เพื่อตั้งค่าตัวเลขเริ่มต้นที่แสดงสำหรับ paragraph ที่นับเลข
 
-ตัวอย่าง C# นี้ตั้งค่า [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) ให้ใช้การนับเลขสำหรับสามย่อหน้าและกำหนดค่า [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) เป็น 2, 3, และ 7 ค่าเริ่มต้นกำหนดแยกสำหรับแต่ละย่อหน้า ทำให้เลขที่แสดงข้ามค่าได้:
+ตัวอย่าง C# นี้ตั้งค่า [IBulletFormat.Type](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/type/) ให้ใช้การนับเลขสำหรับสาม paragraph และกำหนดค่า [IBulletFormat.NumberedBulletStartWith](https://reference.aspose.com/slides/net/aspose.slides/ibulletformat/numberedbulletstartwith/) เป็น 2, 3, และ 7 ค่าต่าง ๆ นี้กำหนดแยกกันสำหรับแต่ละ paragraph ทำให้ตัวเลขที่แสดงข้ามค่าได้:
 
 ```csharp
 using Aspose.Slides;
@@ -273,17 +273,17 @@ textFrame.Paragraphs.Add(thirdParagraph);
 presentation.Save("custom_numbered_list.pptx", SaveFormat.Pptx);
 ```
 
-## **ควบคุมการจัดวางและคุณสมบัติการจบของย่อหน้า**
+## **ควบคุมการจัดวางและคุณสมบัติสิ้นสุดของ Paragraph**
 
-ปรับระยะขอบและการเยื้องของย่อหน้าเพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดหุ้ม คุณยังสามารถจัดรูปแบบเครื่องหมายจบย่อหน้าแยกจากส่วนข้อความที่มองเห็นได้
+ปรับระยะห่างและการเยื้องของ paragraph เพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดที่ต่อเนื่อง คุณยังสามารถจัดรูปแบบสัญลักษณ์สิ้นสุดของ paragraph แยกจากส่วนข้อความที่มองเห็นได้
 
-### **ตั้งค่าเยื้องบรรทัดแรก**
+### **ตั้งค่า First-Line Indent**
 
-ใช้คุณสมบัติ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) เพื่อควบคุมเยื้องบรรทัดแรกของย่อหน้า คุณสมบัตินี้ย้ายบรรทัดแรกเท่านั้นสัมพันธ์กับระยะขอบซ้ายของย่อหน้า ค่าเป็นบวกจะย้ายบรรทัดแรกไปทางขวา ส่วนบรรทัดที่เหลือคงอยู่ตามตำแหน่งของย่อหน้า
+ใช้คุณสมบัติ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) เพื่อควบคุมการเยื้องบรรทัดแรกของ paragraph คุณสมบัตินี้ย้ายเฉพาะบรรทัดแรกสัมพันธ์กับ margin ด้านซ้ายของ paragraph ค่าเป็นบวกจะเลื่อนบรรทัดแรกไปทางขวา ส่วนบรรทัดที่เหลือยังคงอยู่ในแนวกับเนื้อหา paragraph
 
-ใช้ [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) เมื่อคุณต้องการย้ายย่อหน้าทั้งหมด ใช้ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) เมื่อคุณต้องการย้ายเฉพาะบรรทัดแรก
+ใช้ [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) เมื่อคุณต้องการย้ายทั้ง paragraph ใช้ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) เมื่อต้องการย้ายเฉพาะบรรทัดแรกเท่านั้น
 
-ตัวอย่างต่อไปนี้ให้ย่อหน้า 3 ย่อหน้ามี [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) เท่ากับ 20 จุดและค่า [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) เป็น 0, 20, และ 40 จุด บรรทัดแรกเริ่มที่ระยะห่างเพิ่มขึ้นเรื่อย ๆ ในขณะที่บรรทัดหุ้มคงระยะขอบซ้ายเดิม:
+ตัวอย่างต่อไปนี้ให้สาม paragraph มี [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) เท่ากับ 20 pt และค่า [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) เป็น 0, 20, และ 40 pt บรรทัดแรกเริ่มต้นที่การเยื้องเพิ่มขึ้นทีละขั้น ในขณะที่บรรทัดที่ต่อเนื่องยังคง margin ด้านซ้ายเหมือนเดิม:
 
 ```csharp
 using System.Drawing;
@@ -331,15 +331,15 @@ presentation.Save("paragraph_indent.pptx", SaveFormat.Pptx);
 
 ![การเยื้องบรรทัดแรกของย่อหน้า](first_line_indent.png)
 
-### **ตั้งค่าเยื้องล้อย**
+### **ตั้งค่า Hanging Indent**
 
-เยื้องล้อยคือการจัดวางย่อหน้าที่บรรทัดแรกเริ่มอยู่ซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยคุณสมบัติ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) ตั้งค่า `Indent` เป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายสัมพันธ์กับเนื้อหาย่อหน้า
+Hanging indent คือการจัดวาง paragraph ที่บรรทัดแรกเริ่มอยู่ด้านซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยคุณสมบัติ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) ตั้งค่า `Indent` ให้เป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายสัมพันธ์กับเนื้อหา paragraph
 
-โดยปกติ [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) กำหนดตำแหน่งซ้ายของเนื้อหาย่อหน้า และ [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) กำหนดตำแหน่งของบรรทัดแรกสัมพันธ์กับระยะขอบนั้น เพื่อสร้างเยื้องล้อย ให้ตั้งค่า `MarginLeft` เป็นบวกและ `Indent` เป็นลบ
+โดยปฏิบัติ, [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) กำหนดตำแหน่งซ้ายของเนื้อหา paragraph, ส่วน [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) กำหนดตำแหน่งของบรรทัดแรกสัมพันธ์กับ margin นั้น เพื่อสร้าง hanging indent ให้ตั้งค่า `MarginLeft` เป็นบวกและ `Indent` เป็นลบ
 
-การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม อ้างอิง รายการอภิธานศัพท์ และย่อหน้าอื่น ๆ ที่บรรทัดหุ้มต้องจัดแนวใต้เนื้อหาย่อหน้าแทนที่จะอยู่ใต้ตัวอักษรแรกของบรรทัดแรก
+การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม, การอ้างอิง, รายการอภิธานศัพท์, และ paragraph อื่น ๆ ที่บรรทัดต่อเนื่องต้องเรียงกันภายใต้เนื้อหา paragraph แทนที่จะอยู่ใต้ตัวอักษรแรกของบรรทัดแรก
 
-ตัวอย่าง C# ต่อไปนี้จับคู่ค่า [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) ที่ 40 และ 60 จุดกับค่า [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) ที่ -20 และ -30 จุด ในแต่ละย่อหน้า บรรทัดแรกเริ่มอยู่ซ้ายของบรรทัดหุ้ม; ย่อหน้าที่สองมีเยื้องล้อยที่ลึกกว่า:
+ตัวอย่าง C# ด้านล่างจับคู่ค่า [IParagraphFormat.MarginLeft](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/marginleft/) 40 และ 60 pt กับค่า [IParagraphFormat.Indent](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/indent/) –20 และ –30 pt ในแต่ละ paragraph บรรทัดแรกของแต่ละ paragraph เริ่มต้นซ้ายของบรรทัดต่อเนื่อง; paragraph ที่สองมี hanging indent ลึกกว่า:
 
 ```csharp
 using System.Drawing;
@@ -378,11 +378,11 @@ presentation.Save("hanging_indent.pptx", SaveFormat.Pptx);
 
 ผลลัพธ์:
 
-![การเยื้องล้อยของย่อหน้า](hanging_indent.png)
+![การเยื้องแบบ hanging ของย่อหน้า](hanging_indent.png)
 
-### **ตั้งค่าคุณสมบัติการรันย่อหน้าสิ้นสุด**
+### **ตั้งค่าคุณสมบัติสิ้นสุดของ Paragraph Run**
 
-คุณสมบัติ [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) ควบคุมการจัดรูปแบบของเครื่องหมายจบย่อหน้า ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) ที่ตั้งค่า [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) เป็น 48 จุดและ [IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) เป็น Times New Roman จากนั้นกำหนดรูปแบบนี้ให้กับเครื่องหมายจบของย่อหน้าที่สองโดยไม่กระทบส่วนข้อความที่มองเห็น:
+คุณสมบัติ [IParagraph.EndParagraphPortionFormat](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/endparagraphportionformat/) ควบคุมการจัดรูปแบบของสัญลักษณ์สิ้นสุด paragraph ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/net/aspose.slides/portionformat/) โดยกำหนด [IBasePortionFormat.FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) เป็น 48 pt และ [IBasePortionFormat.LatinFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/latinfont/) เป็น Times New Roman จากนั้นนำรูปแบบนี้ไปใช้กับสัญลักษณ์สิ้นสุดของ paragraph ที่สองโดยไม่กระทบต่อ portion ที่มองเห็นได้:
 
 ```csharp
 using Aspose.Slides;
@@ -414,13 +414,13 @@ presentation.Save("end_paragraph_format.pptx", SaveFormat.Pptx);
 
 ## **นับจำนวนบรรทัดที่แสดงผล**
 
-สำหรับกฎย่อหน้าที่ส่งผลต่อการห่ออัตโนมัติและเครื่องหมายวรรคตอนที่ท้ายบรรทัด ดู [Control Line Breaking](/slides/th/net/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/net/text-formatting/#control-hanging-punctuation)
+สำหรับกฎของ paragraph ที่ส่งผลต่อการห่ออัตโนมัติและเครื่องหมายวรรคตอนที่จบบรรทัด ดูที่ [Control Line Breaking](/slides/th/net/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/net/text-formatting/#control-hanging-punctuation)
 
-ใช้ [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) เพื่อหารจำนวนบรรทัดที่ย่อหน้าใช้หลังจากการวางข้อความรวมถึงการห่ออัตโนมัติ ซึ่งเป็นประโยชน์เมื่อพิจารณาความยาวและการจัดวางข้อความในเทมเพลตงานนำเสนอ
+ใช้ [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) เพื่อวัดจำนวนบรรทัดที่ paragraph ใช้หลังจากการจัดวางข้อความ รวมถึงการห่ออัตโนมัติ ซึ่งเป็นประโยชน์เมื่อทำการตรวจสอบความยาวของข้อความและการจัดวางในเทมเพลตการนำเสนอ
 
-ย่อหน้าเป็นหนึ่งรายการใน [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/) และอาจใช้หลายบรรทัดที่แสดงผล การใส่การตัดบรรทัดอย่างชัดเจนในย่อหน้าให้บรรทัดใหม่โดยไม่ต้องสร้างย่อหน้าใหม่ การห่ออัตโนมัติสร้างบรรทัดโดยอิงความกว้างที่มีอยู่โดยไม่ต้องแทรกอักขระตัดบรรทัด การนับย่อหน้าหรืออักขระ \n จึงไม่ให้จำนวนบรรทัดที่แสดงผล
+paragraph เป็นรายการหนึ่งใน [ITextFrame.Paragraphs](https://reference.aspose.com/slides/net/aspose.slides/itextframe/paragraphs/) และอาจใช้หลายบรรทัดที่แสดงผล การขึ้นบรรทัดใหม่โดยเจตนาใน paragraph จะบังคับให้เกิดบรรทัดใหม่โดยไม่สร้าง paragraph ใหม่ การห่ออัตโนมัติจะสร้างบรรทัดตามความกว้างที่มีอยู่โดยไม่แทรกตัวอักษรขึ้นบรรทัดใหม่ในข้อความ ดังนั้นการนับจำนวน paragraph หรืออักขระการขึ้นบรรทัดไม่ได้ให้จำนวนบรรทัดที่แสดงผล
 
-ตัวอย่างต่อไปนี้สร้างรูปแบบข้อความ นับบรรทัดของมัน แคบรูปทรงลง แล้วแทนที่ข้อความด้วยสตริงสั้นกว่า ตัวอย่างเปิดใช้ [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) และปิด [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) เพื่อให้ความกว้างรูปทรงควบคุมการห่อโดยไม่ย่อข้อความหรือปรับขนาดรูปทรง การวัดแต่ละครั้งใช้ [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) มิติของรูปทรงเป็นจุด สุดท้าย ตัวอย่างเพิ่มย่อหน้าอีกหนึ่งย่อหน้าและรวมจำนวนบรรทัดทั้งหมดในกรอบข้อความ
+ตัวอย่างต่อไปนี้สร้างรูปข้อความ, นับบรรทัด, ลดความกว้างของรูป, แล้วแทนที่ข้อความด้วยสตริงสั้นกว่า ตัวอย่างเปิดใช้งาน [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) และปิด [ITextFrameFormat.AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) เพื่อให้ความกว้างของรูปควบคุมการห่อโดยไม่ให้ข้อความหดหรือรูปเปลี่ยนขนาด การวัดแต่ละครั้งใช้ [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/). ขนาดของรูประบุเป็นจุด สุดท้ายตัวอย่างเพิ่ม paragraph อีกหนึ่งและรวมจำนวนบรรทัดทั้งหมดของ text frame:
 
 ```csharp
 using System;
@@ -457,19 +457,19 @@ foreach (var currentParagraph in textFrame.Paragraphs)
 Console.WriteLine($"Total lines in the text frame: {totalLineCount}");
 ```
 
-ด้วยข้อความและมิติเหล่านี้ การแคบรูปทรงเพิ่มจำนวนบรรทัด ส่วนการแทนที่ด้วยสตริงสั้นลดจำนวนบรรทัด จำนวนที่แน่นอนอาจแตกต่างตามฟอนต์ที่ใช้และการทดแทน ขนาดฟอนต์ ระยะขอบ การเยื้อง การห่อ และการตั้งค่า autofit ใช้ฟอนต์และการตั้งค่าการจัดวางที่ตั้งใจสำหรับสภาพแวดล้อมเป้าหมายเมื่อทดสอบเทมเพลต
+ด้วยข้อความและขนาดเหล่านี้ การทำให้รูปแคบลงจะเพิ่มจำนวนบรรทัด ส่วนการแทนที่ข้อความด้วยสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่ได้อาจแตกต่างตามฟอนต์ที่มีและการแทนที่, ขนาดฟอนต์, margin, การเยื้อง, การห่อ, และการตั้งค่า autofit ใช้ฟอนต์และการตั้งค่าการจัดวางที่ตั้งใจให้สอดคล้องกับสภาพแวดล้อมเป้าหมายเมื่อทำการตรวจสอบเทมเพลต
 
-จำนวนบรรทัดเพียงอย่างเดียวไม่บ่งบอกว่าข้อความจะล้นขอบหรือไม่ ความสูงที่มี, ความสูงบรรทัด, ระยะห่างย่อหน้าและบรรทัด, และพฤติกรรม autofit ก็มีผลเช่นกัน; แม้บรรทัดเดียวก็อาจเกินความกว้างที่มีเมื่อปิดการห่อ
+จำนวนบรรทัดเพียงอย่างเดียวไม่บ่งบอกว่าข้อความล้นคอนเทนเนอร์หรือไม่ ความสูงที่มี, ความสูงของบรรทัด, ระยะห่างของ paragraph และบรรทัด, รวมถึงพฤติกรรม autofit ก็มีผลด้วย; แม้บรรทัดเดียวก็อาจเกินความกว้างที่มีเมื่อปิดการห่อ
 
-## **นำเข้าและส่งออกเนื้อหาย่อหน้า**
+## **นำเข้าและส่งออกเนื้อหา Paragraph**
 
-ใช้ HTML เพื่อนำข้อความเข้าสู่การนำเสนอหรือส่งออกย่อมาที่มีอยู่เพื่อใช้ภายนอก ส่วนนี้ยังแสดงวิธีเรนเดอร์ย่อหน้าแต่ละอันเป็นภาพ รวมถึงย่อหน้าในเซลล์ตาราง
+ใช้ HTML นำข้อความเข้าสู่การนำเสนอหรือส่งออก paragraph ที่มีอยู่เพื่อใช้นอกงานนำเสนอ ส่วนนี้ยังแสดงวิธีการเรนเดอร์ paragraph แยกเป็นภาพ รวมถึง paragraph ในเซลล์ตาราง
 
-### **นำเข้า HTML ไปยังย่อหน้า**
+### **นำเข้า HTML Text ไปยัง Paragraphs**
 
-ใช้ [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) เพื่อแปลง HTML ให้เป็นย่อหน้าและส่วนย่อยในกรอบข้อความ
+ใช้ [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) เพื่อแปลง markup HTML ไปเป็น paragraph และ portion ใน text frame
 
-ตัวอย่าง C# นี้อ่าน HTML จากไฟล์และส่งต่อ markup ให้กับ [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) มันล้างย่อหน้าเริ่มต้นของกรอบข้อความเพื่อให้กรอบประกอบด้วยเนื้อหาที่นำเข้าเท่านั้น รูปร่างสี่เหลี่ยมจะเว้นระยะขอบ 10 จุดในแต่ละด้านของสไลด์:
+ตัวอย่าง C# นี้อ่าน HTML จากไฟล์แล้วส่ง markup ให้กับ [ParagraphCollection.AddFromHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/addfromhtml/) มันล้าง paragraph เริ่มต้นของ text frame เพื่อให้ฟิลด์มีเฉพาะเนื้อหาที่นำเข้า รูปสี่เหลี่ยมทิ้ง margin 10 pt ไว้ด้านทุกด้านของสไลด์:
 
 ```csharp
 using System.IO;
@@ -492,18 +492,18 @@ shape.TextFrame.Paragraphs.AddFromHtml(html);
 presentation.Save("html_text.pptx", SaveFormat.Pptx);
 ```
 
-### **ส่งออกข้อความย่อหน้าเป็น HTML**
+### **ส่งออกข้อความ Paragraph เป็น HTML**
 
-ใช้ [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) เพื่อส่งออกช่วงย่อหน้าที่เลือกเป็น HTML เมื่อใช้ข้อความงานนำเสนอบนเว็บไซต์ คุณอาจต้องการเก็บการเน้นแบบท้องถิ่นโดยไม่ต้องนำฟอนต์ ขนาด หรือสไตล์กล่องข้อความของงานนำเสนอไปด้วย ตั้งค่า [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) เพื่อควบคุมระดับที่ตัวส่งออกสืบทอดรูปแบบ
+ใช้ [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) เพื่อส่งออกช่วง paragraph ที่เลือกเป็น HTML เมื่อต้องการใช้ข้อความจากงานนำเสนอบนเว็บไซต์อาจต้องการรักษา emphasis ที่กำหนดไว้ในระดับ local โดยไม่ต้องนำฟอนต์, ขนาด หรือสไตล์ของกล่องข้อความของงานนำเข้ามาด้วย ตั้งค่า [TextToHtmlConversionOptions.TextInheritanceLimit](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/textinheritancelimit/) เพื่อควบคุมความลึกของการสืบทอดรูปแบบของตัวส่งออก
 
-ดาวน์โหลด [the sample presentation](text-inheritance.pptx) และวางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกมีรูปข้อความหนึ่งรูปที่มีข้อความ “Inherited text; explicit red 18pt” อินพุตใช้หลายระดับการจัดรูปแบบโดยเจตนา:
+ดาวน์โหลด [ตัวอย่างงานนำเสนอ](text-inheritance.pptx) แล้ววางไว้ในไดเรกทอรีการทำงานของแอปพลิเคชัน สไลด์แรกของไฟล์นี้มีรูปข้อความหนึ่งที่มีข้อความ “Inherited text; explicit red 18pt”. อินพุตใช้หลายระดับการจัดรูปแบบอย่างเจตนา:
 
-- สไตล์ข้อความเริ่มต้นของงานนำเสนอใช้ Calibri ขนาด 28 pt
-- สไตล์ข้อความระดับแรกของกรอบข้อความใช้ข้อความสีน้ำเงินและเอียง
-- ย่อหน้ากำหนดให้ข้อความเป็นหนาอย่างชัดเจน
-- ส่วนที่สอง “explicit red 18pt” กำหนดสีแดงและขนาด 18 pt อย่างชัดเจน
+- สไตล์ข้อความเริ่มต้นของงานนำเสนอใช้ฟอนต์ Calibri ขนาด 28 pt
+- สไตล์ข้อความระดับแรกของ text frame ใช้ข้อความสีน้ำเงินและตัวเอียง
+- paragraph ตั้งค่าให้ข้อความเป็นตัวหนาอย่างชัดเจน
+- portion ที่สอง “explicit red 18pt” ตั้งค่าสีแดงและขนาด 18 pt อย่างชัดเจน
 
-ตัวอย่างเต็มต่อไปนี้ส่งออกย่อหน้าเดียวกันสามครั้ง โดยส่งผ่าน [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) ไปยังเมธ็อดส่งออกและเขียนผลลัพธ์แต่ละอันเป็นไฟล์ HTML UTF-8 แยกกัน:
+ตัวอย่างเต็มต่อไปนี้ส่งออก paragraph เดียวกันสามครั้ง ส่งผ่าน [TextToHtmlConversionOptions](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/) ไปยังเมธอดส่งออกและเขียนผลลัพธ์แต่ละไฟล์เป็นไฟล์ HTML UTF‑8 แยกกัน:
 
 ```csharp
 using System.IO;
@@ -526,23 +526,52 @@ foreach (var mode in modes)
 }
 ```
 
-HTML ที่สร้างจะมี CSS ต่อไปนี้สำหรับส่วนแรก “Inherited text; ” ตารางแสดงการประกาศที่เกี่ยวข้อง; คุณสมบัติที่สร้างอื่น ๆ จะถูกละเว้นเพื่อความกระชับ
+HTML ที่สร้างขึ้นมี CSS ต่อไปนี้สำหรับ portion แรก “Inherited text; ” ตารางแสดงการประกาศที่เกี่ยวข้อง; ค่าที่สร้างอื่น ๆ ถูกละเว้นเพื่อความกระชับ
 
-| ผลลัพธ์ | CSS ที่เกี่ยวข้องสำหรับส่วนแรก | ลักษณะ |
+| Output | Relevant CSS for the first portion | Appearance |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน หนา เอียง ขนาด 28 pt ใน Calibri หากมีฟอนต์นั้น |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน หนา เอียง; หน้า หรือเบราว์เซอร์จะให้ฟอนต์และขนาด |
-| `ParagraphOnly.html` | `font-weight:bold` | ข้อความหนา; หน้า หรือเบราว์เซอร์จะให้ฟอนต์ ขนาด สี และสไตล์เอียง |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีฟ้า ตัวหนา ตัวเอียง ขนาด 28 pt ในฟอนต์ Calibri หากฟอนต์นั้นมีในระบบ |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีฟ้า ตัวหนา ตัวเอียง; ฟอนต์และขนาดจะถูกกำหนดโดยหน้าเว็บหรือเบราว์เซอร์ |
+| `ParagraphOnly.html` | `font-weight:bold` | ข้อความตัวหนา; ฟอนต์, ขนาด, สี, และสไตล์อักษรเอียงจะต้องมาจากหน้าเว็บหรือเบราว์เซอร์ |
 
-ส่วนที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทั้งสามไฟล์ รวมทั้งเอียงใน `All` และ `TextBox` แต่ไม่ใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ได้ลบรูปแบบที่กำหนดโดยตรงให้กับย่อหน้าหรือส่วนย่อย
+portion ที่สองยังคงมี `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทุก ๆ ผลลัพธ์ และยังคงเป็นตัวเอียงใน `All` และ `TextBox` แต่ไม่ใช่ใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ลบการจัดรูปแบบที่กำหนดโดยตรงให้กับ paragraph หรือ portion
 
-เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในโหมดที่จำกัด การละเว้นคุณสมบัติ CSS จะได้รับการแก้โดยสไตล์ของหน้าเป้าหมายหรือค่าเริ่มต้นของเบราว์เซอร์ ดังนั้นลักษณะผลลัพธ์ขึ้นกับที่ใช้ HTML
+เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในสองโหมดที่จำกัด CSS ที่ถูกละเว้นจะถูกแทนที่ด้วยสไตล์ของหน้าเป้าหมายหรือค่าเริ่มต้นของเบราว์เซอร์ ดังนั้นลักษณะที่ปรากฏจะขึ้นกับที่ใช้ HTML
+
+### **บันทึก Paragraph ที่ส่งออกเป็น HTML UTF‑8**
+
+[ITextToHtmlConversionOptions.EncodingName](https://reference.aspose.com/slides/net/aspose.slides.export/itexttohtmlconversionoptions/encodingname/) กำหนด charset ที่ประกาศในสตริง HTML ที่คืนค่าจาก [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/) เมื่อคุณบันทึกสตริงนั้น การเข้ารหัสที่ส่งให้ `File.WriteAllText` จะกำหนดไบต์จริง ใช้การเข้ารหัสเดียวกันสำหรับทั้งสองขั้นตอนเพื่อให้เบราว์เซอร์สามารถถอดรหัสข้อความหลายภาษาได้อย่างถูกต้อง
+
+```csharp
+using System.IO;
+using System.Text;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+shape.TextFrame.Text = "Café | Ωω | 日本語 | 😀";
+
+var options = new TextToHtmlConversionOptions 
+{ 
+    EncodingName = "utf-8", 
+    AddClipboardFragmentHeader = false 
+};
+
+var paragraphs = shape.TextFrame.Paragraphs;
+var html = paragraphs.ExportToHtml(0, paragraphs.Count, options);
+File.WriteAllText("paragraphs.html", html, new UTF8Encoding(false));
+```
+
+ไฟล์ที่บันทึกประกาศ `charset=utf-8` และมีไบต์ UTF‑8 เปิด `paragraphs.html` ในเบราว์เซอร์จะแสดงข้อความ “Café | Ωω | 日本語 | 😀”
 
 ### **สร้าง HTML Clipboard Fragment**
 
-ตั้งค่า [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) เป็น `false` สำหรับ HTML ธรรมดา หรือ `true` เพื่อรวมส่วนหัวของคลิปบอร์ด ทั้งสองการเรียกคืนสตริง ส่วนหัวจะให้ค่าออฟเซ็ตไบต์ UTF-8 ของ HTML รอบ ๆ (`StartHTML` และ `EndHTML`) และเนื้อหาที่จะวาง (`StartFragment` และ `EndFragment`)
+ตั้งค่า [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) เป็น `false` เพื่อสร้าง HTML ธรรมดา หรือ `true` เพื่อเพิ่มส่วนหัวของคลิปบอร์ด ทั้งสองการเรียกคืนสตริง ส่วนหัวให้ค่าออฟเซ็ตไบต์ UTF‑8 ของ HTML รอบ ๆ (`StartHTML` และ `EndHTML`) และส่วนเนื้อหาที่จะวาง (`StartFragment` และ `EndFragment`)
 
-ตัวอย่างนี้ส่งออกสองย่อหน้าที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็นคลิปบอร์ด HTML fragment (`clipboardHtml`) การเขียน fragment ไปยังคลิปบอร์ดระบบเป็นขั้นตอนแอปพลิเคชันแยกต่างหาก API ของคลิปบอร์ดที่รับไบต์ HTML ดิบต้องเป็น UTF-8 โดยไม่มี BOM
+ตัวอย่างนี้ส่งออกสอง paragraph ที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็น HTML Clipboard Fragment (`clipboardHtml`) การเขียน fragment ไปยังคลิปบอร์ดของระบบเป็นขั้นตอนแอปพลิเคชันแยกต่างหาก API ของคลิปบอร์ดที่รับไบต์ HTML แบบดิบต้องเป็น UTF‑8 โดยไม่มี BOM
 
 ```cs
 using Aspose.Slides;
@@ -563,19 +592,19 @@ options.AddClipboardFragmentHeader = true;
 var clipboardHtml = paragraphs.ExportToHtml(0, paragraphs.Count, options);
 ```
 
-### **เรนเดอร์ย่อหน้าเป็นภาพ**
+### **เรนเดอร์ Paragraph เป็นภาพ**
 
-[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) เรนเดอร์ย่อหน้าเดี่ยวโดยตรงและคืนค่า [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/) บันทึกผลลัพธ์เป็นไฟล์หรือสตรีมด้วย [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) คุณไม่จำเป็นต้องเรนเดอร์รูปทรงที่บรรจุหรือครอบตัดบิตแมพด้วยตนเอง
+[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) เรนเดอร์ paragraph เดี่ยวโดยตรงและคืนค่าเป็น [IImage](https://reference.aspose.com/slides/net/aspose.slides/iimage/) บันทึกผลลัพธ์ไปยังไฟล์หรือสตรีมด้วย [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) ไม่จำเป็นต้องเรนเดอร์รูปร่างที่บรรจุหรือครอบครองบิตแมปด้วยตนเอง
 
-[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) สามารถคืนค่า `null` หากไม่พบย่อหน้าในคอลเลกชันแม่ ไม่มีขอบเขตการเรนเดอร์ที่ถูกต้อง หรือไม่สามารถเรนเดอร์ได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายภาพที่คืนค่าหลังใช้งาน
+[IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) อาจคืนค่า `null` หากไม่พบ paragraph ในคอลเลกชันแม่, ไม่มีขอบเขตการเรนเดอร์ที่ถูกต้อง, หรือไม่สามารถเรนเดอร์ได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายอ็อบเจกต์ภาพที่คืนค่าเมื่อใช้เสร็จ
 
-#### **เรนเดอร์ย่อหน้าในสเกลเริ่มต้น**
+#### **เรนเดอร์ Paragraph ที่สเกลเริ่มต้น**
 
-ตัวอย่างใช้งานนำเสนอที่มีสไลด์หนึ่งสไลด์ที่รูปแรกเป็นกล่องข้อความที่มีย่อหน้า 3 ย่อหน้า
+ตัวอย่างใช้งานนำเสนอที่มีสไลด์หนึ่งซึ่งรูปแรกเป็น text box ที่มีสาม paragraph
 
-![กล่องข้อความที่มีสามย่อหน้า](paragraph_to_image_input.png)
+![ข้อความใน text box ที่มีสาม paragraph](paragraph_to_image_input.png)
 
-ตัวอย่างต่อไปนี้เลือกย่อหน้าที่สองที่ตำแหน่งดัชนี 1 และเรียก [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) โดยไม่มีพารามิเตอร์สเกล ตรวจสอบว่ารูปทรงมีย่อหน้าที่ต้องการและการเรนเดอร์คืนภาพก่อนเรียก [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) เพื่อบันทึกเป็น PNG คำสั่ง `using` ทำลายภาพหลังการใช้
+ตัวอย่างต่อไปนี้เลือก paragraph ที่สอง (ดัชนี 1) แล้วเรียก [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) โดยไม่ระบุตัวแปรสเกล ตรวจสอบว่ารูปร่างมี paragraph ที่ต้องการและการเรนเดอร์ได้ภาพก่อนเรียก [IImage.Save](https://reference.aspose.com/slides/net/aspose.slides/iimage/save/) เพื่อบันทึกเป็น PNG การประกาศ `using` จะทำลายภาพหลังการใช้
 
 ```csharp
 using System;
@@ -608,11 +637,11 @@ else
 
 ผลลัพธ์:
 
-![ภาพย่อหน้า](paragraph_to_image_output.png)
+![ภาพของ paragraph](paragraph_to_image_output.png)
 
-#### **เรนเดอร์ย่อหน้าในเซลล์ตารางพร้อมสเกล**
+#### **เรนเดอร์ Paragraph ในเซลล์ตารางพร้อมสเกล**
 
-ใช้การโอเวอร์โหลดของ [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) ที่รับพารามิเตอร์ `float scaleX` และ `float scaleY` เพื่อกำหนดสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตารางเรนเดอร์ย่อหน้าในเซลล์แรกโดยขยายความกว้างและความสูงเป็นสองเท่าและบันทึกผลเป็นไฟล์ PNG
+ใช้ overload ของ [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/) ที่รับพารามิเตอร์ `float scaleX` และ `float scaleY` เพื่อตั้งค่าตัวคูณสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตาราง, เรนเดอร์ paragraph ในเซลล์แรกโดยขยายกว้างและสูงเป็นสองเท่าจากขนาดเริ่มต้น, แล้วบันทึกผลเป็นภาพ PNG
 
 ```csharp
 using System;
@@ -639,26 +668,26 @@ else
 }
 ```
 
-สเกลค่า `1` ทำให้แกนนั้นคงขนาดพิกเซลเริ่มต้น ตัวอย่าง `2` สำหรับทั้งสองสเกลทำให้ภาพที่ได้มีความกว้างและความสูงประมาณสองเท่าของมิติเริ่มต้น ส่งผลให้มีพิกเซลสี่เท่า ปัจจัยที่ใหญ่กว่าจะให้ข้อความคมชัดขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง แต่อาจเพิ่มการใช้หน่วยความจำและขนาดไฟล์ ปัจจัยต่ำกว่า `1` จะให้ภาพขนาดเล็กพร้อมรายละเอียดน้อยลง ใช้ค่าที่เท่ากันเพื่อรักษาอัตราส่วนภาพของย่อหน้า; ค่าแนวนอนและแนวตั้งที่ต่างกันจะยืดผลลัพธ์แยกกัน
+ตัวคูณสเกล `1` รักษาขนาดพิกเซลเริ่มต้นของแกนนั้น ตัวอย่างเช่น `2` สำหรับทั้งสองแกนจะให้ภาพที่กว้างและสูงประมาณสองเท่าของขนาดเริ่มต้น ทำให้จำนวนพิกเซลเพิ่มเป็นสี่เท่า ค่าใหญ่กว่าจะให้ข้อความคมชัดขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ ค่าใต `1` จะให้ภาพเล็กลงและรายละเอียดน้อยลง ใช้ค่าเท่ากันเพื่รักษาอัตราส่วนของ paragraph; ค่าที่แตกต่างกันระหว่างแกนแนวนอนและแนวตั้งจะทำให้ภาพยืดตามแกนนั้น
 
-การเรนเดอร์รูปทรงทั้งหมดด้วย [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) ยังคงมีประโยชน์เมื่อผลลัพธ์ต้องรวมการเติมสี เส้นขอบ หรือบริบทภาพอื่นของรูปทรง สำหรับภาพที่มีแค่ย่อหน้าให้ใช้ [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/)
+การเรนเดอร์รูปร่างทั้งหมดด้วย [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) ยังมีประโยชน์เมื่อผลลัพธ์ต้องรวมการเติมสี, เส้นขอบ, หรือบริบทภาพอื่นของรูปร่าง สำหรับภาพที่มีเพียง paragraph ให้ใช้ [IParagraph.GetImage](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getimage/)
 
-## **FAQ**
+## **คำถามที่พบบ่อย**
 
-**ฉันสามารถปิดการห่อบรรทัดในกรอบข้อความได้ทั้งหมดหรือไม่?**
+**ฉันสามารถปิดการห่อบรรทัดใน text frame ได้ทั้งหมดหรือไม่?**
 
-ได้ เรียกใช้ [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) เพื่อปิดการห่อบรรทัด so บรรทัดจะไม่ตัดที่ขอบของกรอบข้อความ
+ได้. ตั้งค่า [ITextFrameFormat.WrapText](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/wraptext/) เพื่อปิดการห่อบรรทัด ทำให้บรรทัดไม่แตกที่ขอบของ text frame
 
-**ฉันจะวิธีรับขอบเขตบนสไลด์ของย่อหน้าเฉพาะได้อย่างแม่นยำ?**
+**ทำอย่างไรจึงจะได้ขอบเขตบนสไลด์ที่แม่นยำของ paragraph ใด ๆ?**
 
-ใช้ [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) เพื่อดึงสี่เหลี่ยมขอบของย่อหน้า [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) ให้ขอบของส่วนย่อยแต่ละอัน
+ใช้ [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getrect/) เพื่อรับสี่เหลี่ยมขอบของ paragraph ส่วน [IPortion.GetRect](https://reference.aspose.com/slides/net/aspose.slides/iportion/getrect/) ให้ขอบของ portion แยกแต่ละส่วน
 
-**การจัดแนวย่อหน้า (ซ้าย, ขวา, ศูนย์, หรือจัดเต็ม) ถูกควบคุมที่ไหน?**
+**การจัดแนวของ paragraph (ซ้าย, ขวา, กลาง หรือจัดเต็ม) ถูกควบคุมที่ไหน?**
 
-[IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) เป็นการตั้งค่าระดับย่อหน้าและใช้กับย่อหน้าทั้งหมดไม่ว่าการจัดรูปแบบส่วนย่อยจะเป็นอย่างไร
+[IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) เป็นการตั้งค่าระดับ paragraph และใช้กับทั้ง paragraph ไม่ว่า portion แต่ละส่วนจะมีการจัดรูปแบบอย่างไร
 
-เพื่อจัดแนวส่วนย่อยของฟอนต์ขนาดต่างกันในแต่ละบรรทัด ดู [Align Fonts Within a Line](/slides/th/net/text-formatting/#align-fonts-within-a-line)
+เพื่อจัดแนวส่วนของฟอนต์ที่มีขนาดต่างกันในแต่ละบรรทัด ดูที่ [Align Fonts Within a Line](/slides/th/net/text-formatting/#align-fonts-within-a-line)
 
-**ฉันสามารถตั้งค่าภาษาการตรวจสอบการสะกดสำหรับบางส่วนของย่อหน้าได้หรือไม่?**
+**ฉันสามารถตั้งค่าภาษา proofing ให้กับส่วนของ paragraph ได้หรือไม่?**
 
-ได้ ตั้งค่า [IBasePortionFormat.LanguageId](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/languageid/) สำหรับส่วนย่อยแต่ละอัน เพื่อให้ย่อหน้าหนึ่งสามารถมีข้อความหลายภาษาได้
+ได้. ตั้งค่า [IBasePortionFormat.LanguageId](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/languageid/) สำหรับ portion แยกแต่ละส่วน เพื่อให้ paragraph หนึ่งสามารถมีข้อความหลายภาษาได้

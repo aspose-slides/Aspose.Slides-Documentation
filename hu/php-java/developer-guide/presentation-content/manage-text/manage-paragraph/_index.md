@@ -1,5 +1,5 @@
 ---
-title: PowerPoint szöveg bekezdések kezelése PHP-ben
+title: PowerPoint szövegbekezdések kezelése PHP-ben
 linktitle: Bekezdés kezelése
 type: docs
 weight: 40
@@ -17,8 +17,8 @@ keywords:
   - függő behúzás
   - bekezdés felsorolás
   - számozott lista
-  - felsorolásos lista
-  - bekezdés tulajdonságai
+  - felsoroláslista
+  - bekezdés tulajdonságok
   - HTML importálása
   - szöveg HTML-re
   - bekezdés HTML-re
@@ -29,25 +29,25 @@ keywords:
   - prezentáció
   - PHP
   - Aspose.Slides
-description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, szakaszokat, felsorolásjeleket, számozott listákat, behúzásokat, HTML‑tartalmat és bekezdés képeket az Aspose.Slides for PHP via Java segítségével."
+description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, részleteket, felsorolásokat, számozott listákat, behúzásokat, HTML tartalmat, és bekezdésképeket az Aspose.Slides for PHP via Java segítségével."
 ---
 ## **Áttekintés**
 
-Aspose.Slides for PHP via Java a szöveget a szövegkeretek, bekezdések és szakaszok (Portion) hierarchiájaként ábrázolja:
+Az Aspose.Slides for PHP via Java a szöveget szövegkeretek, bekezdések és részletek hierarchiájaként ábrázolja:
 
-* [TextFrame](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/) a szöveget egy alakzatban tartalmazó konténer, és hozzáférést biztosít a bekezdések gyűjteményéhez.
-* [Paragraph](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/) egy bekezdést képvisel egy szövegkeretben, és hozzáférést ad a szakaszokhoz és a bekezdés szintű formázáshoz.
-* [Portion](https://reference.aspose.com/slides/php-java/aspose.slides/portion/) egy szövegrészt (run) képvisel egy bekezdésen belül. Minden szakasz saját szöveget és karakter szintű formázást tartalmazhat.
+* [TextFrame](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/) a szövegtárolót képviseli egy alakzatban, és hozzáférést biztosít a bekezdésgyűjteményéhez.
+* [Paragraph](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/) egy bekezdést jelöl egy szövegkereten belül, és hozzáférést biztosít a részleteihez és a bekezdés szintű formázáshoz.
+* [Portion](https://reference.aspose.com/slides/php-java/aspose.slides/portion/) egy szövegtöredéket jelent egy bekezdésen belül. Minden részlet saját szöveggel és karakter szintű formázással rendelkezhet.
 
-Egy bekezdés ezért több szakasz használatával különböző betűtípusú, színű, méretű és egyéb formázású szöveget tartalmazhat.
+Egy bekezdés ezért több különböző betűtípust, színt, méretet és egyéb formázást tartalmazhat, ha több részletet használ.
 
-## **Bebe​dzések létrehozása és formázása**
+## **Bekezdések létrehozása és formázása**
 
-Bekédzéseket hozunk létre egy alakzat szövegkeretében, és szakaszokkal formázzuk az egyes szövegrészeket. Ez a szakasz bemutatja, hogyan kombináljunk több szakaszt minden bekezdésben, és alkalmazzunk különböző színeket, betűméreteket és stílusokat.
+Hozzon létre bekezdéseket egy alakzat szövegkeretében, és használja a részleteket az egyes szövegtöredékek formázásához. Ez a szakasz bemutatja, hogyan kombinálhat több részletet minden bekezdésben, és alkalmazhat különböző színeket, betűméreteket és stílusokat.
 
-### **Bebe​dzések létrehozása több szakaszzal**
+### **Több részletet tartalmazó bekezdések létrehozása**
 
-Az alábbi PHP példakód három bekezdést hoz létre, mindegyik három szövegrészt (run) tartalmaz a [Paragraph::getPortions](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getPortions) által visszaadott gyűjteményben. Az alapértelmezett bekezdést és annak üres szakaszát újra felhasználja, majd hozzáadja a maradék bekezdéseket és szakaszokat. A formázás a [Portion::getPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getPortionFormat) segítségével történik: az első szakasz minden bekezdésben piros, félkövér és 15 pt; a második kék, dőlt és 18 pt. A harmadik szakasz az alapértelmezett formázást megtartja:
+Az alábbi PHP példa három bekezdést hoz létre, mindegyik három szövegtöredéket tartalmaz a [Paragraph::getPortions](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getPortions) által visszaadott gyűjteményben. Újra felhasználja az alapértelmezett bekezdést és annak üres részletét, majd hozzáadja a többi bekezdést és részletet. A formázást a [Portion::getPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getPortionFormat) biztosítja: az első részlet minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik részlet megőrzi az alapértelmezett formázást:
 
 ```php
 use aspose\slides\FillType;
@@ -109,15 +109,15 @@ try {
 }
 ```
 
-## **Felsorolásos és számozott listák létrehozása**
+## **Felsorolás- és számozott listák létrehozása**
 
-Rendezzük a bekezdésszöveget listákká szimbólumokkal, számokkal vagy egyedi képekkel. Ebben a szakaszban a felsorolás formázását, többszintű listákat és egyedi kezdőszámokat tárgyaljuk.
+Rendezze a bekezdés szövegét listákba szimbólumokkal, számokkal vagy egyedi képekkel. Ebben a szakaszban a felsorolás formázását, a többszintű listákat és az egyedi kezdőszámokat mutatjuk be.
 
-### **Felsorolásos vagy számozott lista létrehozása**
+### **Felsorolás vagy számozott lista létrehozása**
 
-A felsorolások és a számozás segítik a kapcsolódó elemek gyors áttekintését. Az Aspose.Slides-ben a lista beállításait a [BulletFormat](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/) definiálja.
+A felsorolások és a számozás megkönnyítik a kapcsolódó elemek átláthatóságát. Az Aspose.Slides-ben a lista beállításait a [BulletFormat](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/) definiálja.
 
-Ez a PHP példa egy szimbólum felsorolást és egy számozott elemet ad hozzá ugyanahhoz a szövegkerethez. A [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) kiválasztja a felsorolás típusát, a [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) a szimbólumot adja meg, a [BulletFormat::setNumberedBulletStyle](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStyle) pedig a számozási stílust. Mindkét elem fekete felsorolást használ 100 százalékos magassággal és 25 point bekezdés behúzással:
+Ez a PHP példa egy szimbólum felsorolást és egy számozott elemet ad ugyanahhoz a szövegkerethez. A [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) választja ki a felsorolás típusát, a [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) adja meg a szimbólumot, a [BulletFormat::setNumberedBulletStyle](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStyle) választja ki a számozási stílust. Mindkét elem fekete felsorolást használ 100 % magassággal és 25 pont bekezdésbehúzással:
 
 ```php
 use aspose\slides\BulletType;
@@ -165,11 +165,11 @@ try {
 }
 ```
 
-### **Kép alapú felsorolások használata**
+### **Képes felsorolások használata**
 
-A kép alapú felsorolások lehetővé teszik egy egyedi kép használatát szimbólum vagy szám helyett.
+A képes felsorolások lehetővé teszik egy egyedi kép használatát szimbólum vagy szám helyett.
 
-Ez a PHP példa egy képet ad a bemutató képgyűjteményéhez, mint egy [PPImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/), és azt használja bekezdés felsorolásként. A [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) hívással képfelsorolást állít be, és a képet a [BulletFormat::getPicture](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#getPicture) segítségével rendeli hozzá. A [BulletFormat::setHeight](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setHeight) 100 százalékra van állítva, hogy a felsorolás mérete a bekezdés szövegéhez viszonyítva legyen:
+Ez a PHP példa egy képet ad a bemutató képgyűjteményéhez [PPImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/) formájában, és beállítja bekezdésfelsorolásként. A [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) meghívásával képes felsorolást használ, és a képet a [BulletFormat::getPicture](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#getPicture) adja át. A [BulletFormat::setHeight](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setHeight) 100 % értékre van állítva, hogy a felsorolás mérete a bekezdés szövegéhez viszonyítva legyen:
 
 ```php
 use aspose\slides\BulletType;
@@ -210,9 +210,9 @@ try {
 
 ### **Többszintű lista létrehozása**
 
-A [ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) beállítása lehetővé teszi a bekezdések elhelyezését a lista különböző szintjein. A legfelső szint mélysége `0`.
+Állítsa be a [ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) értékét, hogy a bekezdéseket a lista különböző szintjeire helyezze. A legfelső szint mélysége `0`.
 
-Ez a PHP példa a [ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) értékét 0‑tól 3‑ig állítja négy bekezdésre, egy hierarchiát hozva létre egy szövegkeretben. Minden bekezdés szimbólum felsorolást használ, a [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) váltogatva egy kört és egy kötőjelet a szintkülönbségek jelzésére:
+Ez a PHP példa a [ParagraphFormat::setDepth](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setDepth) értékeit 0‑tól 3‑ig állítja négy bekezdéshez, így egy hierarchiát hoz létre egy szövegkeretben. Minden bekezdés szimbólum felsorolást használ, a [BulletFormat::setChar](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setChar) váltogatja a kör alakú felsorolást és a kötőjelet a szomszédos szintek megkülönböztetéséhez:
 
 ```php
 use aspose\slides\BulletType;
@@ -275,9 +275,9 @@ try {
 
 ### **Számozott listaelemek indítása egyedi értékekkel**
 
-A [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) segítségével beállítható a számozott bekezdés kezdeti száma.
+Használja a [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) metódust a számozott bekezdés kezdőszámának beállításához.
 
-Ez a PHP példa a [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) beállításával három bekezdéshez számozást ad, majd a [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) értékét 2, 3 és 7‑re állítja. A kezdőérték minden bekezdésnél külön konfigurálható, lehetővé téve a számok kihagyását:
+Ez a PHP példa a [BulletFormat::setType](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setType) értékkel számozást állít be három bekezdéshez, és a [BulletFormat::setNumberedBulletStartWith](https://reference.aspose.com/slides/php-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) értékeire 2, 3 és 7. A kezdőérték minden bekezdésnél külön konfigurálható, így a megjelenő számok átugorhatják a köztes értékeket:
 
 ```php
 use aspose\slides\BulletType;
@@ -318,17 +318,17 @@ try {
 }
 ```
 
-## **A bekezdés elrendezésének és végjellemzőinek vezérlése**
+## **Bekezdés elrendezésének és végpontjainak vezérlése**
 
-A bekezdés margóinak és behúzásainak módosításával szabályozható az első sor és a tördelés utáni sorok helyzete. A bekezdés végjelét is külön formázhatjuk a látható szövegszakaszoktól.
+Állítsa be a bekezdés margóit és behúzásait a első sor és a tördelés további sorainak pozíciójának irányításához. A bekezdés végjelet is formázhatja külön a látható szövegtöredékektől.
 
-### **Első sor behúzásának beállítása**
+### **Első sor behúzás beállítása**
 
-A [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) metódussal szabályozható egy bekezdés első sorának behúzása. Ez a beállítás csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdés testhez igazodik.
+Használja a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) metódust a bekezdés első sortól való behúzás szabályozásához. Ez a beállítás csak az első sort mozgatja el a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdéstesthez igazodik.
 
-Használja a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) metódust, ha az egész bekezdést szeretné elmozgatni. Használja a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) metódust, ha csak az első sort szeretné elmozgatni.
+Használja a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) metódust, ha a teljes bekezdést szeretné eltolni. Használja a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) metódust, ha csak az első sort szeretné eltolni.
 
-Az alábbi példa három bekezdésnek ugyanazt a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) 20 point értéket és a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) 0, 20, 40 point értékeket adja. Az első sorok fokozatosan nagyobb eltolással indulnak, míg a tördelés utáni sorok ugyanazt a bal margót tartják:
+Az alábbi példa három bekezdésnek ugyanazt a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) 20 pont értékét és [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) 0, 20 és 40 pont értékét adja meg. Az első sorok fokozatosan nagyobb eltolással indulnak, míg a tördelés utáni sorok ugyanazt a bal margót tartják:
 
 ```php
 use aspose\slides\FillType;
@@ -388,13 +388,13 @@ Az eredmény:
 
 ### **Függő behúzás beállítása**
 
-A függő behúzás olyan bekezdéselrendezés, ahol az első sor balra helyezkedik a maradék sorokhoz képest. Az Aspose.Slides-ben ezt a hatást a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) tulajdonsággal hozhatja létre. Az `Indent` negatív értékével az első sor balra tolódik a bekezdés törzséhez képest.
+A függő behúzás egy olyan bekezdéselrendezés, ahol az első sor balra indul a többi sorhoz képest. Az Aspose.Slides-ben ezt a hatást a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) tulajdonságával hozhatja létre. Állítsa az `Indent` értékét negatívra, hogy az első sor balra mozduljon a bekezdéstesthez képest.
 
-Gyakorlatban a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) határozza meg a bekezdés törzsének bal pozícióját, a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) pedig az első sor pozícióját ehhez a margóhoz képest. Függő behúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
+Gyakorlatban a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) határozza meg a bekezdéstest bal pozícióját, a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) pedig az első sor pozícióját ehhez a margóhoz képest. Függő behúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
 
-Ez a formázás hasznos bibliográfiák, hivatkozások, szószedetek és más bekezdések esetén, ahol a tördelés utáni sorok a bekezdés törzsének alá kell, hogy illeszkedjenek, nem pedig az első sor első karakteréhez.
+Ez a formázás hasznos bibliográfiákhoz, hivatkozásokhoz, szójegyzékekhez és egyéb bekezdésekhez, ahol a tördelés utáni soroknak a bekezdéstest alatt kell elhelyezkedniük, nem pedig az első karakter alatt.
 
-Az alábbi PHP példa a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) 40 és 60 point értékeit párosítja a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) -20 és -30 point értékeivel. Minden bekezdésnél az első sor balra indul a tördelés utáni sorokhoz képest; a második bekezdés mélyebb függő behúzást mutat:
+Az alábbi PHP példa a [ParagraphFormat::setMarginLeft](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setMarginLeft) 40  és 60 pont értékeit párosítja a [ParagraphFormat::setIndent](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setIndent) –20  és -30 pont értékeivel. Minden bekezdésben az első sor balra indul a tördelés utáni sorokhoz képest; a második bekezdés mélyebb függő behúzást kap:
 
 ```php
 use aspose\slides\FillType;
@@ -442,11 +442,11 @@ try {
 
 Az eredmény:
 
-![A bekezdések függő behúzása](hanging_indent.png)
+![A függő behúzás a bekezdésekben](hanging_indent.png)
 
-### **A bekezdés végjellemzőinek beállítása**
+### **A bekezdés végjelenetének beállítása**
 
-A [Paragraph::setEndParagraphPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) metódus szabályozza a bekezdés végjellemzőjének formázását. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portionformat/) objektumot hoz létre, amelynek [BasePortionFormat::setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) értéke 48 point, és [BasePortionFormat::setLatinFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLatinFont) értéke Times New Roman. Ezt a formátumot a második bekezdés végjellemzőjéhez rendeli, a látható szövegszakaszokat változatlanul hagyva:
+A [Paragraph::setEndParagraphPortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) metódus szabályozza a bekezdés végjelet. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/php-java/aspose.slides/portionformat/) objektumot hoz létre, amelynek a [BasePortionFormat::setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) 48 pont, a [BasePortionFormat::setLatinFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLatinFont) pedig Times New Roman. Ezt a formátumot a második bekezdés végejelére alkalmazza, a látható szövegtöredékek formázását változatlanul hagyva:
 
 ```php
 use aspose\slides\FontData;
@@ -485,15 +485,15 @@ try {
 }
 ```
 
-## **Renderelt sorok számlálása**
+## **Megjelenített sorok számlálása**
 
-A bekezdés szabályairól, amelyek az automatikus tördelést és a sorvégi írásjeleket befolyásolják, lásd a [Control Line Breaking](/slides/hu/php-java/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/php-java/text-formatting/#control-hanging-punctuation) oldalakat.
+A sorok automatikus tördelését és a sortörésnél megjelenő írásjelek szabályait lásd a [Sort törés vezérlése](/slides/hu/php-java/text-formatting/#control-line-breaking) és a [Akadásos írásjelek vezérlése](/slides/hu/php-java/text-formatting/#control-hanging-punctuation) című tartalmakban.
 
-A [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) metódus segítségével megszámolhatók a bekezdés által elfoglalt sorok a szöveg elrendezése után, beleértve az automatikus tördelést. Ez hasznos a szöveg hossza és elrendezése ellenőrzésénél prezentációs sablonokban.
+Használja a [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) metódust a bekezdés által elfoglalt sorok számának meghatározásához a szöveg elrendezése után, beleértve a automatikus tördelést is. Ez hasznos a szöveghossz és az elrendezés ellenőrzéséhez prezentációs sablonokban.
 
-Egy bekezdés egy elem a [TextFrame::getParagraphs](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParagraphs) gyűjteményben, és akár több renderelt sort is elfoglalhat. Egy expliciten beillesztett sortörés a bekezdésen belül új sort hoz létre anélkül, hogy új bekezdést generálna. Az automatikus tördelés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicit sortöréseket illesztene a szövegbe. Így a bekezdések vagy sortörés karakterek számlálása nem adja meg a renderelt sorok számát.
+Egy bekezdés egy elem a [TextFrame::getParagraphs](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParagraphs) gyűjteményben, és több megjelenített sorba is nyúlhat. Egy explicit sortörés a bekezdésen belül új sort indít anélkül, hogy új bekezdést hozna létre. Az automatikus tördelés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicit sortöréseket adna a szöveghez. A bekezdések vagy sortörő karakterek számlálása ezért nem adja meg a megjelenített sorok számát.
 
-Az alábbi példa létrehoz egy szövegalakzatot, megszámolja a sorait, szűkíti az alakzatot, majd egy rövidebb karakterlánccal helyettesíti a szöveget. A példa engedélyezi a tördelést a [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) használatával, és letiltja az autofit-et a [TextFrameFormat::setAutofitType](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setAutofitType) segítségével, így az alakzat szélessége szabályozza a tördelést anélkül, hogy automatikusan kicsinyítené a szöveget vagy átméretezné az alakzatot. Minden mérés a [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) metódusra épül. Az alakzat méretei pontban vannak megadva. Végül a példa egy újabb bekezdést ad hozzá, és összeadja a sorok számát a szövegkeretben.
+Az alábbi példa egy szövegalakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd a szöveget egy rövidebb karakterláncra cseréli. Az példa a [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) segítségével engedélyezi a tördelést, és a [TextFrameFormat::setAutofitType](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setAutofitType) segítségével letiltja az automatikus illesztést, így az alakzat szélessége szabályozza a tördelést anélkül, hogy a szöveget automatikusan zsugorítaná vagy az alakzatot átméretezné. Minden mérés a [Paragraph::getLinesCount](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getLinesCount) segítségével történik. Az alakzat méretei pontban vannak megadva. Végül a példa egy újabb bekezdést ad hozzá, és összeadja a sorok számát a teljes szövegkeretben.
 
 ```php
 use aspose\slides\NullableBool;
@@ -538,19 +538,19 @@ try {
 }
 ```
 
-Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a szöveg rövid karakterlánccal való cseréje csökkenti azt. A pontos számok változhatnak a betűtípus elérhetősége és helyettesítése, betűméret, margók, behúzások, tördelés és autofit beállítások függvényében. A célkörnyezethez szánt betűtípusok és elrendezési beállítások használata ajánlott sablonellenőrzéskor.
+Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a szöveg rövidebb karakterláncra cserélése csökkenti azt. A pontos számok betűtípus elérhetőségtől, helyettesítéstől, betűmérettől, margóktól, behúzásoktól, tördeléstől és automatikus illesztéstől függően változhatnak. Használja a célkörnyezetben tervezett betűtípusokat és elrendezési beállításokat a sablon ellenőrzésekor.
 
-A sorok száma önmagában nem határozza meg, hogy a szöveg túlcsordul‑e a tárolóján. A rendelkezésre álló magasság, sormagasság, bekezdés‑ és sorköz, valamint az autofit viselkedése is számít; még egyetlen sor is túllépheti a rendelkezésre álló szélességet, ha a tördelés ki van kapcsolva.
+A sorok száma önmagában nem határozza meg, hogy a szöveg túlcsordul‑e a tárolóban. A rendelkezésre álló magasság, sormagasságok, bekezdés‑ és sor‑köz, valamint az automatikus illesztés viselkedése is számít; akár egyetlen sor is túlcsordulhat a rendelkezésre álló szélességen, ha a tördelés le van tiltva.
 
-## **Bekédzések tartalmának importálása és exportálása**
+## **Bekezdés tartalom importálása és exportálása**
 
-Használjon HTML‑t a szöveg bemutatóba történő beviteléhez vagy a meglévő bekezdések exportálásához, hogy azokat a prezentáción kívül is felhasználhassa. Ez a szakasz bemutatja, hogyan rendereljünk egyedi bekezdéseket képként, beleértve a táblázatcellákban lévő bekezdéseket is.
+Használja a HTML‑t a szöveg prezentációba való beillesztéséhez vagy a meglévő bekezdések exportálásához külső felhasználáshoz. Ez a szakasz azt is bemutatja, hogyan renderelhet egyedi bekezdéseket képként, beleértve a táblázatcellákban levő bekezdéseket is.
 
-### **HTML‑szöveg importálása bekezdésekbe**
+### **HTML szöveg importálása bekezdésekbe**
 
-Használja a [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) metódust, hogy a HTML‑markupot bekezdésekké és szakaszokká konvertálja egy szövegkeretben.
+Használja a [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) metódust az HTML‑jelölés szövegkeret‑bekezdédekké és részletekké konvertálásához.
 
-Ez a PHP példa egy fájlból olvas be HTML‑t, és azt a [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) metódusnak adja át. Törli a szövegkeret alapértelmezett bekezdését, így a keret csak a importált tartalmat tartalmazza. A téglalap alakzat minden dián 10 point margót hagy a széleken:
+Ez a PHP példa egy fájlból olvas be HTML‑t, és átadja a jelölést a [ParagraphCollection::addFromHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#addFromHtml) metódusnak. Törli a szövegkeret alapértelmezett bekezdését, hogy a keret csak az importált tartalmat tartalmazza. A téglalap alakzat 10 pont margót hagy a dia minden oldalán:
 
 ```php
 use aspose\slides\FillType;
@@ -580,18 +580,18 @@ try {
 }
 ```
 
-### **Bekédzés szövegének exportálása HTML‑be**
+### **Bekezdés szöveg exportálása HTML‑be**
 
-Használja a [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) metódust, hogy a kiválasztott bekezdéstaranyagot HTML‑ként exportálja. Amikor egy prezentáció szövegét egy weboldalon szeretné újra felhasználni, megőrizheti a helyi hangsúlyt anélkül, hogy a prezentáció betűtípusát, méretét vagy szövegdoboz‑stílusait átvenné. Állítsa be a [TextToHtmlConversionOptions::setTextInheritanceLimit](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) értékét, hogy meghatározza, mennyire követi az exportáló a formázási öröklődést.
+Használja a [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) metódust a kiválasztott bekezdéstartomány HTML‑ként történő exportálásához. Amikor egy prezentáció szövegét egy weboldalon újra felhasználja, előfordulhat, hogy a helyi kiemelést meg szeretné őrizni anélkül, hogy a prezentáció betűtípusa, mérete vagy szövegdoboz‑stílusa is átkerülne. Állítsa be a [TextToHtmlConversionOptions::setTextInheritanceLimit](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) értékét, hogy meghatározza, mennyire követi az exportáló a formázás öröklődését.
 
-Töltse le a [példa‑prezentációt](text-inheritance.pptx), és helyezze az alkalmazás munkakönyvtárába. Az első dián egy szövegdoboz található a "Inherited text; explicit red 18pt" szöveggel. A bemenet szándékosan több formázási szintet használ:
+Töltse le a [példa prezentációt](text-inheritance.pptx), és helyezze el a program munkakönyvtárában. Az első dia egy szövegdobozt tartalmaz a „Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet is tartalmaz:
 
 - A prezentáció alapértelmezett szövegstílusa Calibri‑t és 28 pt méretet biztosít.
-- A szövegkeret első szintű szövegstílusa kék szöveget és dőlt formátumot ad.
-- A bekezdés expliciten félkövér szöveget állít be.
-- A második szakasz, "explicit red 18pt", expliciten piros szöveget és 18 pt méretet ad meg.
+- A szövegkeret első szintű stílusa kék és dőlt szöveget biztosít.
+- A bekezdés explicit módon félkövér szöveget állít be.
+- A második részlet, „explicit red 18pt”, explicit módon piros szöveget és 18 pt méretet állít be.
 
-Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/) objektumot átadja az exportálási metódusnak, és minden eredményt külön UTF‑8 HTML‑fájlba ír:
+Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/) objektumot átadja az exportáló metódusnak, és minden eredményt külön UTF‑8 HTML fájlként ír ki:
 
 ```php
 use aspose\slides\Presentation;
@@ -630,23 +630,53 @@ try {
 }
 ```
 
-A generált HTML a következő CSS‑t tartalmazza az első szakaszhoz, "Inherited text; ". A táblázat a releváns deklarációkat sorolja fel; a többi generált tulajdonság el van hagyva az egyszerűség kedvéért.
+A generált HTML‑ben a következő CSS található az első részlethez, „Inherited text; ”. A táblázat a releváns deklarációkat sorolja fel; a többi generált tulajdonság ki van hagyva az átláthatóság kedvéért.
 
-| Kimenet | Az első szakaszra vonatkozó releváns CSS | Megjelenés |
+| Kimenet | Az első részlet releváns CSS‑e | Megjelenés |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt Calibri betűtípussal, ha ez a betűtípus elérhető. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot és a méretet. |
-| `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot, méretet, színt és a dőlt stílust. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt‑ban Calibri‑val, ha a betűtípus elérhető. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűtípust és a méretet. |
+| `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző biztosítja a betűtípust, méretet, színt és dőlt stílust. |
 
-A második szakasz minden három kimenetben megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` beállításokat. Emellett az `All` és a `TextBox` esetén megtartja a dőlt stílust, de a `ParagraphOnly` nem. Az öröklődés korlátozása tehát nem távolítja el a bekezdéshez vagy szakaszhoz explicit módon hozzárendelt formázást.
+A második részlet `color:#ff0000`, `font-size:18pt` és `font-weight:bold` értékeit mindhárom kimenetben megtartja. Mindkét `All` és `TextBox` esetben megtartja a dőlt formátumot, a `ParagraphOnly` esetben nem. Az öröklődés korlátozása ezért nem távolítja el a bekezdésnek vagy részletnek kifejezetten hozzárendelt formázást.
 
-Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban a kihagyott CSS‑tulajdonságok a céloldal stílusai vagy a böngésző alapértékei alapján kerülnek feloldásra, így a végső megjelenés a HTML használati környezetétől függ.
+Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban a kihagyott CSS‑tulajdonságok a céloldal stílusa vagy a böngésző alapértelmezése alapján kerülnek feloldásra, így a megjelenés attól függ, hogy hol használják a HTML‑t.
 
-### **HTML‑vágólap‑fragmentum generálása**
+### **Exportált bekezdések mentése UTF‑8 HTML‑ként**
 
-Használja a [TextToHtmlConversionOptions::setAddClipboardFragmentHeader](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) beállítást, hogy kiválassza a [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) kimenet típusát. `false` esetén a metódus szokványos HTML‑t ad vissza. `true` esetén a visszaadott sztring egy Windows vágólap‑fejlécet tartalmaz. A `StartHTML` és `EndHTML` mezők a HTML UTF‑8 bájteltolását adják meg, míg a `StartFragment` és `EndFragment` a beillesztendő tartalmat jelöli.
+A [TextToHtmlConversionOptions::setEncodingName](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) metódus határozza meg a karakterkészletet, amelyet a [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) visszaad. Mentse a PHP‑szkriptet UTF‑8 kódolásúként, hogy a többnyelvű szöveg literál helyesen legyen kódolva. A példa UTF‑8‑at deklarál az exportált HTML‑ben, és a PHP/Java Bridge‑ből közvetlenül UTF‑8‑ként írja a fájlba.
 
-Ez a példa két formázott bekezdést exportál szokványos HTML‑ként (`$html`) és HTML‑vágólap‑fragmentumként (`$clipboardHtml`). Az alkalmazás ezután a fragmentumot a rendszer‑vágólapra írhatja. Ha a vágólap‑API nyers bájtokat vár, adja át a fragmentumot UTF‑8‑ként BOM nélkül.
+```php
+use aspose\slides\Presentation;
+use aspose\slides\ShapeType;
+use aspose\slides\TextToHtmlConversionOptions;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+    $shape->getTextFrame()->setText("Café | Ωω | 日本語 | 😀");
+
+    $options = new TextToHtmlConversionOptions();
+    $options->setEncodingName("UTF-8");
+    $options->setAddClipboardFragmentHeader(false);
+
+    $paragraphs = $shape->getTextFrame()->getParagraphs();
+    $html = $paragraphs->exportToHtml(0, $paragraphs->getCount(), $options);
+    file_put_contents("paragraphs.html", java_values($html));
+} finally {
+    $presentation->dispose();
+}
+```
+
+Nyissa meg a `paragraphs.html` fájlt egy böngészőben. A fájl UTF‑8‑at deklarál és UTF‑8 bájtokat tartalmaz, így a szöveg a következőképpen jelenik meg: “Café | Ωω | 日本語 | 😀”.
+
+### **HTML vágólap‑fragments generálása**
+
+Használja a [TextToHtmlConversionOptions::setAddClipboardFragmentHeader](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) metódust a [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml) kimenetének kiválasztásához. `false` esetén a metódus egyszerű HTML‑t ad vissza. `true` esetén a visszatérő karakterlánc Windows vágólap‑fejlécet tartalmaz. A `StartHTML` és `EndHTML` mezők a UTF‑8 bájtpozíciókat adják meg, a `StartFragment` és `EndFragment` pedig a beillesztendő tartalmat jelölik.
+
+Ez a példa két formázott bekezdést exportál egyszerű HTML‑ként (`$html`) és HTML‑vágólap‑fragmentként (`$clipboardHtml`). Az alkalmazás ezután a fragmentet a rendszer‑vágólapra írhatja. Ha a vágólap‑API nyers bájtokat vár, adja meg a fragmentet UTF‑8‑ként BOM nélkül.
 
 ```php
 use aspose\slides\Presentation;
@@ -673,19 +703,19 @@ try {
 }
 ```
 
-### **Bekédzés renderelése képként**
+### **Bekezdés megjelenítése képként**
 
-A [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) közvetlenül renderel egy egyedi bekezdést, és egy [IImage](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/) objektumot ad vissza. Az eredményt a [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) segítségével fájlba vagy streambe mentheti. Nem szükséges a környező alakzatot renderelni vagy kézzel bitmapet vágni.
+A [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) közvetlenül egyetlen bekezdést renderel, és [IImage](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/) objektumot ad vissza. Az eredményt a [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) segítségével fájlba vagy streambe mentheti. Nem szükséges a körülvevő alakzatot renderelni vagy bitmapet kézzel kivágni.
 
-A [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) `null`‑t adhat vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Ellenőrizze az eredményt a mentés előtt, és a felhasználás után szabadítsa fel a visszaadott képet.
+A [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) `null`‑t ad vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes megjelenítési határa, vagy nem renderelhető. Ellenőrizze az eredményt mentés előtt, és használat után szabadítsa fel a visszakapott képet.
 
-#### **Bekédzés renderelése az alapértelmezett méretezésben**
+#### **Bekezdés renderelése alapméretezésben**
 
-A példa egy egyetlen diát tartalmazó prezentációt használ, amelynek első alakzata egy három bekezdést tartalmazó szövegdoboz.
+A példa egy olyan prezentációt használ, amelynek egyetlen dia első alakzata egy három bekezdést tartalmazó szövegdoboz.
 
-![A három bekezdéses szövegdoboz](paragraph_to_image_input.png)
+![A szövegdoboz három bekezdéssel](paragraph_to_image_input.png)
 
-Az alábbi példa a második bekezdést (index 1) választja ki, és a [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) metódust skálaparaméterek nélkül hívja meg. Ellenőrzi, hogy az alakzat tartalmazza‑e a szükséges bekezdést, és a renderelés visszaad-e képet, mielőtt a [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) metódussal PNG formátumban mentené. A `finally` blokk a használat után felszabadítja a képet.
+Az alábbi példa a második bekezdést (index 1) választja ki, és paraméterek nélküli [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) hívást indít. Ellenőrzi, hogy az alakzat tartalmazza a szükséges bekezdést, és a renderelés image‑et ad vissza, mielőtt a [IImage::save](https://reference.aspose.com/slides/php-java/aspose.slides/iimage/#save) PNG‑ként mentené. A `finally` blokk a használat után felszabadítja a képet.
 
 ```php
 use aspose\slides\ImageFormat;
@@ -725,9 +755,9 @@ Az eredmény:
 
 ![A bekezdés képe](paragraph_to_image_output.png)
 
-#### **Bekédzés renderelése táblázat‑cellában skálázással**
+#### **Bekezdés renderelése táblázatcellában méretezéssel**
 
-Használja a [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) túltöltését, amely `$scaleX` és `$scaleY` paraméterekkel veszi a vízszintes és függőleges skálafaktorokat. Az alábbi példa egy táblázatot hoz létre, és a bekezdést az első cellájában a alapméret kétszeres szélességén és magasságán rendereli, majd PNG képként menti.
+Használja a [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) olyan túlterhelését, amely `$scaleX` és `$scaleY` paramétereket fogad a vízszintes és függőleges skálázási tényezők beállításához. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában a alapméret kétszeres szélességére és magasságára rendereli, és PNG‑ként menti az eredményt.
 
 ```php
 use aspose\slides\ImageFormat;
@@ -759,26 +789,26 @@ try {
 }
 ```
 
-Az `1` érték megtartja az adott tengelyt az alap pixelméretén. Például a `2` mindkét faktor esetén olyan képet eredményez, amelynek szélessége és magassága megközelítőleg kétszerese az alapméreteknek, így négyzet alakú pixelek keletkeznek. A nagyobb faktorok általában élesebb szöveget eredményeznek nagyítás vagy nagy felbontású kimenet esetén, de növelik a memóriahasználatot és a fájlméretet. Az `1` alatti faktorok kisebb képet hoznak kevesebb részlettel. A bekezdés arányának megőrzéséhez használjon azonos faktorokat; a különböző vízszintes és függőleges faktorok függetlenül nyújtják a kimenetet.
+Az `1` tényező az adott tengelyt az alap pixelméretén tartja. Például a `2` mindkét tényezőnél egy olyan képet eredményez, amelynek szélessége és magassága nagyjából kétszerese az alap méretnek, ami négyszeres pixel számot jelent. A nagyobb tényezők általában élesebb szöveget adnak nagyítás vagy nagy felbontású kimenet esetén, de nő a memóriahasználat és a fájlméret is. Az `1` alatti tényezők kisebb képet, kevesebb részletet eredményeznek. Egységes tényezőkkel megőrizhető a bekezdés arány; a különböző vízszintes és függőleges tényezők pedig külön-külön nyújtják a kimenetet.
 
-Az egész alakzat renderelése a [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) segítségével akkor hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy egyéb vizuális kontextusát. Egy csak bekezdés‑képre, a [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) használata a megfelelő megoldás.
+Egy egész alakzat renderelése a [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) segítségével még mindig hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, keretét vagy más vizuális kontextusát. Egy csak bekezdés‑képre van szükség, használja a [Paragraph::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getImage) metódust.
 
-## **GYIK**
+## **Gyakran Ismételt Kérdések**
 
-**Teljesen le szeretném tiltani a sorok automatikus tördelését egy szövegkereten belül?**
+**Teljesen le tudom tiltani a sortörést egy szövegkereten belül?**
 
-Igen. Állítsa a [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) értékét úgy, hogy letiltsa a tördelést, így a sorok nem szakadnak meg a szövegkeret szélein.
+Igen. Állítsa a [TextFrameFormat::setWrapText](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setWrapText) értékét a sortörés letiltásához, így a sorok nem törnek a szövegkeret szélein.
 
-**Hogyan kaphatom meg egy adott bekezdés pontos, dián lévő határait?**
+**Hogyan kaphatom meg egy adott bekezdés pontos diára vonatkozó határait?**
 
-Használja a [Paragraph::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getRect) metódust a bekezdés körülhatároló téglalap lekéréséhez. A [Portion::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getRect) egy egyedi szakasz határait adja vissza.
+Használja a [Paragraph::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/paragraph/#getRect) metódust a bekezdés körülhatároló téglalap lekéréséhez. A [Portion::getRect](https://reference.aspose.com/slides/php-java/aspose.slides/portion/#getRect) egy egyedi részlet határait adja vissza.
 
-**Hol vezérelhető a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt)?**
+**Hol szabályozható a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt)?**
 
-A [ParagraphFormat::setAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setAlignment) bekezdés‑szintű beállítás, amely a teljes bekezdésre vonatkozik, függetlenül az egyes szakaszok formázásától.
+A [ParagraphFormat::setAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setAlignment) egy bekezdés‑szintű beállítás, amely a teljes bekezdésre vonatkozik, függetlenül az egyedi részletformázástól.
 
-A különböző betűméretű szakaszok függőleges igazításához minden sorban lásd a [Align Fonts Within a Line](/slides/hu/php-java/text-formatting/#align-fonts-within-a-line) oldalt.
+A különböző betűméretű részletek függőleges igazításához lásd a [Betűk igazítása soron belül](/slides/hu/php-java/text-formatting/#align-fonts-within-a-line) szakaszt.
 
-**Beállíthatom a nyelvtani ellenőrzés nyelvét a bekezdés egy részére?**
+**Beállítható a helyesírási nyelv egy bekezdés részének?**
 
-Igen. Állítsa a [BasePortionFormat::setLanguageId](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLanguageId) értékét egyedi szakaszokra, így egy bekezdés több nyelven is tartalmazhat szöveget.
+Igen. Állítsa a [BasePortionFormat::setLanguageId](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setLanguageId) értékét egyedi részletekre, így egy bekezdés több nyelven is tartalmazhat szöveget.

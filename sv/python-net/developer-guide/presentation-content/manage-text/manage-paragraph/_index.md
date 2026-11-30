@@ -8,8 +8,8 @@ aliases:
   - /python-net/paragraph/
   - /python-net/portion/
 keywords:
-- lägg till text
-- lägg till stycke
+- lägga till text
+- lägga till stycke
 - hantera text
 - hantera stycke
 - hantera punkt
@@ -18,7 +18,7 @@ keywords:
 - styckepunkt
 - numrerad lista
 - punktlista
-- styckegenskaper
+- styckeegenskaper
 - importera HTML
 - text till HTML
 - stycke till HTML
@@ -33,21 +33,21 @@ description: "Lär dig hur du skapar och formaterar stycken, delar, punkter, num
 ---
 ## **Översikt**
 
-Aspose.Slides for Python via .NET representerar text som en hierarki av textramar, stycken och delar:
+Aspose.Slides för Python via .NET representerar text som en hierarki av textramar, stycken och delar:
 
-* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) representerar textbehållaren i en form och ger åtkomst till dess stycketsamling.
-* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) representerar ett stycke i en textram och ger åtkomst till dess delar och styckesnivåformatering.
-* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) representerar ett textkör i ett stycke. Varje del kan ha sin egen text och teckennivåformatering.
+* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) representerar textrümmen i en form och ger åtkomst till dess styckesamling.
+* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) representerar ett stycke i en textram och ger åtkomst till dess delar samt formatering på styckeenivå.
+* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) representerar en textkörning inom ett stycke. Varje del kan ha sin egen text och teckenformatering.
 
 Ett stycke kan därför innehålla text med olika teckensnitt, färger, storlekar och annan formatering genom att använda flera delar.
 
 ## **Skapa och formatera stycken**
 
-Skapa stycken i en formes textram och använd delar för att formatera enskilda textkör. Detta avsnitt visar hur man kombinerar flera delar inom varje stycke och tillämpar olika färger, teckenstorlekar och stilar.
+Skapa stycken i en forms textram och använd delar för att formatera enskilda textkörningar. Den här avsnittet visar hur man kombinerar flera delar inom varje stycke och tillämpar olika färger, teckenstorlekar och stilar.
 
 ### **Skapa stycken med flera delar**
 
-Följande Python‑exempel skapar tre stycken, var och en innehåller tre textkör i sin [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/)‑samling. Det återanvänder standardstycket och dess tomma del, lägger sedan till de återstående styckena och delarna. Formatering tillämpas via [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/): den första delen i varje stycke är röd, fet och 15 punkter; den andra är blå, kursiv och 18 punkter. Den tredje delen behåller sin standardformatering:
+Följande Python‑exempel skapar tre stycken, var och en innehåller tre textkörningar i sin [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/)‑samling. Det återanvänder standardstycket och dess tomma del, och lägger sedan till de återstående styckena och delarna. Formatering tillämpas via [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/): den första delen i varje stycke är röd, fet och 15 punkter; den andra är blå, kursiv och 18 punkter. Den tredje delen behåller sin standardformatering:
 
 ```python
 import aspose.pydrawing as draw
@@ -97,13 +97,13 @@ with slides.Presentation() as presentation:
 
 ## **Skapa punktlistor och numrerade listor**
 
-Organisera stycketext i listor med symboler, siffror eller egna bilder. Exemplen i detta avsnitt täcker punktformatering, flernivålistor och anpassade startnummer.
+Organisera stycketext i listor med symboler, siffror eller anpassade bilder. Exemplen i detta avsnitt täcker punktformatering, flernivålistor och anpassade startnummer.
 
 ### **Skapa en punkt- eller numrerad lista**
 
-Punkter och numrering gör relaterade objekt lättare att skanna. I Aspose.Slides definieras lista‑inställningar via [BulletFormat](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/).
+Punkter och numrering gör relaterade objekt enklare att skanna. I Aspose.Slides definieras listinställningar via [BulletFormat](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/).
 
-Detta Python‑exempel lägger till en symbolpunkt och ett numrerat objekt i samma textram. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) väljer punkttypen, medan [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) anger symbolen och [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) väljer numreringsstilen. Båda objekten använder svarta punkter med en höjd på 100 procent och ett styckeindrag på 25 punkter:
+Detta Python‑exempel lägger till en symbolpunkt och ett numrerat objekt i samma textram. [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) väljer punkttypen, medan [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) tillhandahåller symbolen och [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) väljer numreringsstilen. Båda objekten använder svarta punkter med en höjd på 100 procent och ett styckeindrag på 25 punkter:
 
 ```python
 import aspose.pydrawing as draw
@@ -143,9 +143,9 @@ with slides.Presentation() as presentation:
 
 ### **Använd bildpunkter**
 
-Bildpunkter låter dig använda en anpassad bild istället för en symbol eller ett nummer.
+Bildpunkter låter dig använda en anpassad bild istället för en symbol eller siffra.
 
-Exemplet kräver `bullets.png` i arbetskatalogen. Detta Python‑exempel lägger till en bild i presentationens bildsamling som en [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/) och använder den som en styckepunkt. Det ställer in [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) för att använda en bildpunkt och tilldelar bilden via [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/). [BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) sätts till 100 procent för att storleksanpassa punkten relativt stycketexten:
+Exemplet kräver `bullets.png` i arbetskatalogen. Detta Python‑exempel lägger till en bild i presentationens bildsamling som en [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/) och använder den som ett styckepunkt. Det sätter [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) för att använda en bildpunkt och tilldelar bilden via [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/). [BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) är satt till 100 procent för att storleksanpassa punkten relativt stycketexten:
 
 ```python
 import aspose.slides as slides
@@ -173,9 +173,9 @@ with slides.Presentation() as presentation:
 
 ### **Skapa en flernivålista**
 
-Ställ in [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) för att placera stycken på olika nivåer i en lista. Top‑nivån har ett djup på `0`.
+Ställ in [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) för att placera stycken på olika nivåer i en lista. Toppenivån har djupet `0`.
 
-Detta Python‑exempel tilldelar [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/)‑värden från 0 till 3 till fyra stycken och skapar en hierarki i en textram. Varje stycke använder en symbolpunkt, där [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) växlar mellan en rund punkt och ett bindestreck för att särskilja intilliggande nivåer:
+Detta Python‑exempel tilldelar [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/)‑värden från 0 till 3 till fyra stycken, och skapar en hierarki i en textram. Varje stycke använder en symbolpunkt, där [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) växlar mellan en rund punkt och ett bindestreck för att särskilja intilliggande nivåer:
 
 ```python
 import aspose.pydrawing as draw
@@ -228,11 +228,11 @@ with slides.Presentation() as presentation:
     presentation.save("multilevel_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Starta numrerade listobjekt med anpassade värden**
+### **Starta numrerade listaobjekt med anpassade värden**
 
 Använd [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) för att ange det inledande numret som visas för ett numrerat stycke.
 
-Detta Python‑exempel sätter [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) för att använda numrering för tre stycken och tilldelar [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/)‑värdena 2, 3 och 7. Startvärdet konfigureras separat för varje stycke, vilket gör att de visade siffrorna kan hoppa över värden:
+Detta Python‑exempel sätter [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) för att använda numrering för tre stycken och tilldelar [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/)‑värden 2, 3 och 7. Startvärdet konfigureras separat för varje stycke, vilket gör att de visade siffrorna kan hoppa över värden:
 
 ```python
 import aspose.slides as slides
@@ -265,17 +265,17 @@ with slides.Presentation() as presentation:
     presentation.save("custom_numbered_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Kontrollera stycke layout och slutegenskaper**
+## **Styr stycke layout och slutegenskaper**
 
-Justera styckesmått och indrag för att kontrollera placeringen av den första raden och radbrytna rader. Du kan också formatera styckets slutmarkering separat från de synliga textdelarna.
+Justera styckesmått och indrag för att styra positionen för den första raden och radbrytningar. Du kan också formatera styckets slutmarkering separat från de synliga textdelarna.
 
-### **Ställ in indrag för första raden**
+### **Ställ in ett första‑rad‑indrag**
 
-Använd egenskapen [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) för att kontrollera indraget för första raden i ett stycke. Denna egenskap flyttar endast den första raden i förhållande till styckets vänstra marginal. Ett positivt värde förskjuter den första raden åt höger, medan de återstående raderna förblir justerade med stycke­kroppen.
+Använd egenskapen [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) för att kontrollera första‑rad‑indraget i ett stycke. Denna egenskap flyttar endast den första raden relativt styckets vänstra marginal. Ett positivt värde förskjuter den första raden åt höger, medan de återstående raderna förblir justerade med styckets kropp.
 
-Använd [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) när du behöver flytta hela stycket. Använd [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) när du endast vill flytta den första raden.
+Använd [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) när du behöver flytta hela stycket. Använd [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) när du bara vill flytta den första raden.
 
-Följande exempel ger tre stycken samma [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) på 20 punkter och [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/)‑värden på 0, 20 och 40 punkter. Första raderna startar vid progressivt större avstånd, medan radbrytna rader behåller samma vänstra marginal:
+Följande exempel ger tre stycken samma [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) på 20 punkter och [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/)‑värden 0, 20 och 40 punkter. Första raderna startar med successivt större förskjutningar, medan radbrytade rader behåller samma vänstra marginal:
 
 ```python
 import aspose.pydrawing as draw
@@ -323,17 +323,17 @@ with slides.Presentation() as presentation:
 
 Resultatet:
 
-![Första-radsindraget för styckena](first_line_indent.png)
+![Det första radindraget för styckena](first_line_indent.png)
 
 ### **Ställ in hängande indrag**
 
-Ett hängande indrag är en stycke‑layout där den första raden startar till vänster om de återstående raderna. I Aspose.Slides skapar du denna effekt med egenskapen [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/). Sätt `indent` till ett negativt värde för att flytta den första raden åt vänster relativt styckekroppen.
+Ett hängande indrag är en stycke layout där den första raden startar till vänster om de återstående raderna. I Aspose.Slides skapar du denna effekt med egenskapen [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/). Sätt `indent` till ett negativt värde för att flytta den första raden åt vänster relativt styckets kropp.
 
-I praktiken definierar [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) den vänstra positionen för styckekroppen, och [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) definierar positionen för den första raden relativt den marginalen. För att skapa ett hängande indrag anger du ett positivt `margin_left`‑värde och ett negativt `indent`‑värde.
+I praktiken definierar [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) den vänstra positionen för styckets kropp, och [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) definierar positionen för den första raden relativt den marginalen. För att skapa ett hängande indrag, sätt ett positivt `margin_left`‑värde och ett negativt `indent`‑värde.
 
-Denna formatering är användbar för bibliografier, referenser, glossarposter och andra stycken där radbrytna rader måste justeras under styckekroppen snarare än under den första tecknet i den första raden.
+Denna formatering är användbar för bibliografier, referenser, förklaringsordlista‑poster och andra stycken där radbrytade rader måste ligga under styckets kropp snarare än under första tecknet i den första raden.
 
-Följande Python‑exempel parar ihop [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/)‑värden på 40 och 60 punkter med [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/)‑värden på –20 och –30 punkter. I varje stycke startar den första raden till vänster om de radbrytna raderna; det andra stycket har ett djupare hängande indrag:
+Följande Python‑exempel parar ihop [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/)‑värden på 40 och 60 punkter med [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/)‑värden -20 och -30 punkter. I varje stycke startar den första raden till vänster om de radbrytade raderna; det andra stycket har ett djupare hängande indrag:
 
 ```python
 import aspose.pydrawing as draw
@@ -375,9 +375,9 @@ Resultatet:
 
 ![Det hängande indraget för styckena](hanging_indent.png)
 
-### **Ställ in slutliga stycke‑körningsegenskaper**
+### **Ställ in slutet för styckekörningsegenskaper**
 
-[Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/)‑egenskapen styr formateringen av styckets slutmarkering. Exemplet läser in `Test.pptx`, som måste innehålla minst en bild, och skapar ett [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) med [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) satt till 48 punkter och [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) satt till Times New Roman. Det tilldelar detta format till den andra styckets slutmarkering, utan att ändra de synliga textdelarna:
+Egenskapen [Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) styr formateringen av styckets slutmarkering. Exemplet laddar `Test.pptx`, som måste innehålla minst en bild, och skapar ett [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) med [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) satt till 48 punkter och [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) satt till Times New Roman. Det tilldelar detta format till det andra styckets slutmarkering, medan de synliga textdelarna förblir oförändrade:
 
 ```python
 import aspose.slides as slides
@@ -408,13 +408,13 @@ with slides.Presentation("Test.pptx") as presentation:
 
 ## **Räkna renderade rader**
 
-För styckeregler som påverkar automatisk radbrytning och skiljetecken vid radslut, se [Styr radbrytning](/slides/sv/python-net/text-formatting/#control-line-breaking) och [Styr hängande skiljetecken](/slides/sv/python-net/text-formatting/#control-hanging-punctuation).
+För stycke‑regler som påverkar automatisk radbrytning och interpunktion vid radslut, se [Control Line Breaking](/slides/sv/python-net/text-formatting/#control-line-breaking) och [Control Hanging Punctuation](/slides/sv/python-net/text-formatting/#control-hanging-punctuation).
 
-Använd [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) för att räkna antalet rader som ett stycke upptar efter textlayout, inklusive automatisk radbrytning. Detta är användbart när du kontrollerar textlängd och layout i presentationsmallar.
+Använd [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) för att räkna antalet rader som ett stycke upptar efter textlayout, inklusive automatisk radbrytning. Detta är användbart när man kontrollerar textlängd och layout i presentationsmallar.
 
-Ett stycke är ett objekt i [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/), och det kan uppta flera renderade rader. En explicit radbrytning inom ett stycke tvingar en ny rad utan att skapa ett nytt stycke. Automatisk radbrytning skapar rader baserat på tillgänglig bredd utan att infoga explicita radbrytningstecken i texten. Att räkna stycken eller radbrytningstecken ger därför inte det renderade radantalet.
+Ett stycke är ett objekt i [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/) och kan uppta flera renderade rader. Ett explicit radbrytningstecken inom ett stycke tvingar en ny rad utan att skapa ett annat stycke. Automatisk radbrytning skapar rader baserat på tillgänglig bredd utan att infoga explicita radbrytningstecken i texten. Att räkna stycken eller radbrytningstecken ger därför inte den renderade radräkningen.
 
-Följande exempel skapar en textruta, räknar dess rader, smalnar av formen och ersätter sedan texten med en kortare sträng. Exemplet aktiverar [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) och inaktiverar [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) så att formens bredd styr radbrytning utan att automatiskt krympa texten eller ändra formens storlek. Varje mätning använder [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/). Formens dimensioner är i punkter. Slutligen lägger exemplet till ytterligare ett stycke och summerar radantalet över textramen:
+Följande exempel skapar en textrama, räknar dess rader, smalnar av ramen och ersätter sedan texten med en kortare sträng. Exemplet aktiverar [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) och inaktiverar [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) så att ramens bredd styr radbrytning utan att automatiskt krympa texten eller ändra ramens storlek. Varje mätning använder [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/). Ramens dimensioner är i punkter. Slutligen lägger exemplet till ett annat stycke och summerar radantalet över textramen.
 
 ```python
 import aspose.slides as slides
@@ -449,19 +449,19 @@ with slides.Presentation() as presentation:
     print(f"Total lines in the text frame: {total_line_count}")
 ```
 
-Med denna text och dessa dimensioner ökar radantalet när formen smalnar, medan ersättningen med den korta strängen minskar det. Exakta antal kan variera beroende på teckensnittstillgänglighet och -substitution, teckenstorlek, marginaler, indrag, radbrytning och autofit‑inställningar. Använd de teckensnitt och layoutinställningar som är avsedda för målmiljön när du kontrollerar en mall.
+Med denna text och dessa dimensioner ökar antalet rader när ramen smalnar, medan ersättning av texten med den korta strängen minskar det. Exakta siffror kan variera beroende på teckensnittstillgänglighet och ersättning, teckenstorlek, marginaler, indrag, radbrytning och autofit‑inställningar. Använd de teckensnitt och layoutinställningar som avses för målmiljön när du kontrollerar en mall.
 
-Radantalet i sig avgör inte om texten överskrider sin behållare. Tillgänglig höjd, radhöjder, stycke‑ och radavstånd samt autofit‑beteende spelar också in; även en enstaka rad kan överskrida den tillgängliga bredden när radbrytning är inaktiverad.
+Radantalet ensamt bestämmer inte om texten överskrider sin behållare. Tillgänglig höjd, radhöjder, stycke‑ och radavstånd samt autofit‑beteende spelar också roll; även en enskild rad kan överstiga tillgänglig bredd när radbrytning är inaktiverad.
 
 ## **Importera och exportera styckeinnehåll**
 
 Använd HTML för att föra in text i en presentation eller exportera befintliga stycken för användning utanför den. Detta avsnitt visar också hur man renderar enskilda stycken som bilder, inklusive stycken i tabellceller.
 
-### **Importera HTML‑text till stycken**
+### **Importera HTML‑text i stycken**
 
 Använd [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) för att konvertera HTML‑markup till stycken och delar i en textram.
 
-Detta Python‑exempel läser HTML från `file.html` i arbetskatalogen och skickar markupen till [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/). Det tömmer textramens standardstycke så att ramen endast innehåller det importerade innehållet. Den rektangulära formen lämnar en marginal på 10 punkter på varje sida av bilden:
+Detta Python‑exempel läser HTML från `file.html` i arbetskatalogen och vidarebefordrar markupen till [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/). Det rensar textrammans standardstycke så att ramen bara innehåller den importerade innehållet. Den rektangulära formen lämnar en 10‑punkts marginal på varje sida av bilden:
 
 ```python
 import aspose.slides as slides
@@ -484,16 +484,16 @@ with slides.Presentation() as presentation:
 
 ### **Exportera stycketext till HTML**
 
-Använd [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) för att exportera ett valt intervall av stycken som HTML. När du återanvänder presentations‑text på en webbplats kan du vilja bevara lokal betoning utan att ta med presentationens teckensnitt, storlek eller textrutestilar. Ställ in [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) för att kontrollera hur långt exportören följer format­arv.
+Använd [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) för att exportera ett valt intervall av stycken som HTML. När du återanvänder presentations‑text på en webbplats kan du vilja bevara lokal betoning utan att föra med dig presentationens teckensnitt, storlek eller textrutförhållanden. Sätt [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) för att kontrollera hur långt exportören följer format‑arv.
 
-Ladda ner [the sample presentation](text-inheritance.pptx) och placera den i applikationens arbetskatalog. Dess första bild innehåller en textruta med texten "Inherited text; explicit red 18pt". Inmatningen använder medvetet flera formateringsnivåer:
+Ladda ner [the sample presentation](text-inheritance.pptx) och placera den i applikationens arbetskatalog. Dess första bild innehåller en textruta med texten "Inherited text; explicit red 18pt". Inmatningen använder avsiktligt flera formateringsnivåer:
 
-- Presentationens standardtextstil använder Calibri och en storlek på 28 pt.
-- Textramens förstnivå‑textstil ger blå text och kursiv.
+- Presentationens standardtextstil tillhandahåller Calibri och en storlek på 28 pt.
+- Textrammans förstahands‑textstil tillhandahåller blå text och kursiv.
 - Stycket sätter explicit fet text.
 - Den andra delen, "explicit red 18pt", sätter explicit röd text och en storlek på 18 pt.
 
-Följande kompletta exempel exporterar samma stycken tre gånger. Det skickar [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) till export‑metoden och skriver varje resultat till en separat UTF‑8‑HTML‑fil:
+Följande kompletta exempel exporterar samma stycken tre gånger. Det passerar [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) till export‑metoden och skriver varje resultat som en separat UTF‑8‑HTML‑fil:
 
 ```python
 import aspose.slides as slides
@@ -519,21 +519,46 @@ with slides.Presentation("text-inheritance.pptx") as presentation:
 
 Den genererade HTML‑koden innehåller följande CSS för den första delen, "Inherited text; ". Tabellen listar de relevanta deklarationerna; andra genererade egenskaper har utelämnats för tydlighet.
 
-| Utdata | Relevant CSS för den första delen | Utseende |
+| Resultat | Relevant CSS för den första delen | Utseende |
 | --- | --- | --- |
 | `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Blå, fet, kursiv text på 28 pt i Calibri, om det teckensnittet är tillgängligt. |
 | `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Blå, fet, kursiv text; den omgivande sidan eller webbläsaren tillhandahåller teckensnittsfamiljen och storleken. |
-| `ParagraphOnly.html` | `font-weight:bold` | Fet text; den omgivande sidan eller webbläsaren tillhandahåller teckensnittsfamiljen, storlek, färg och kursiv stil. |
+| `ParagraphOnly.html` | `font-weight:bold` | Fet text; den omgivande sidan eller webbläsaren tillhandahåller teckensnittsfamiljen, storleken, färgen och kursiv stil. |
 
-Den andra delen behåller `color:#ff0000`, `font-size:18pt` och `font-weight:bold` i alla tre utdata. Den behåller också kursiv med `ALL` och `TEXT_BOX`, men inte med `PARAGRAPH_ONLY`. Att begränsa arv tar därför inte bort format som explicit tilldelats ett stycke eller en del.
+Den andra delen behåller `color:#ff0000`, `font-size:18pt` och `font-weight:bold` i alla tre utdelningar. Den behåller också kursiv med `ALL` och `TEXT_BOX`, men inte med `PARAGRAPH_ONLY`. Begränsning av arv tar därför inte bort formatering som uttryckligen tilldelats ett stycke eller en del.
 
-Öppna filerna i samma webbläsare för att jämföra dem. I de två begränsade lägena löses utelämnade CSS‑egenskaper av destinationssidans stilar eller webbläsarens standarder, så det slutgiltiga utseendet beror på var HTML‑koden används.
+Öppna filerna i samma webbläsare för att jämföra dem. I de två begränsade lägena löser den borttagna CSS‑egenskaperna upp av destinationssidans stilar eller webbläsarens standarder, så det slutgiltiga utseendet beror på var HTML‑koden används.
+
+### **Spara exporterade stycken som UTF‑8‑HTML**
+
+[TextToHtmlConversionOptions.encoding_name](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/encoding_name/) anger teckenkodningen som deklareras i HTML‑strängen som returneras av [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/). När du sparar den strängen bestämmer argumentet `encoding` till Pythons `open` hur texten skrivs till disk. Använd UTF‑8 för båda så att webbläsaren korrekt kan avkoda flerspråkig text.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+    
+    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 0, 0, 400, 100)
+    shape.text_frame.text = "Café | Ωω | 日本語 | 😀"
+
+    options = slides.export.TextToHtmlConversionOptions()
+    options.encoding_name = "utf-8"
+    options.add_clipboard_fragment_header = False
+
+    paragraphs = shape.text_frame.paragraphs
+    html = paragraphs.export_to_html(0, paragraphs.count, options)
+    with open("paragraphs.html", "w", encoding="utf-8") as html_stream:
+        html_stream.write(html)
+```
+
+Den sparade filen deklarerar `charset=utf-8` och innehåller UTF‑8‑byte. Att öppna `paragraphs.html` i en webbläsare bevarar texten “Café | Ωω | 日本語 | 😀”.
 
 ### **Generera ett HTML‑urklippsfragment**
 
-[ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) returnerar en HTML‑sträng. Ställ in [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) till `False` för vanlig HTML eller `True` för att inkludera Windows‑urklippsheadern. Headern ger UTF‑8‑byte‑offseten för den omgivande HTML‑koden (`StartHTML` och `EndHTML`) och fragmentet som ska klistras in (`StartFragment` och `EndFragment`).
+[ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) returnerar en HTML‑sträng. Sätt [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) till `False` för vanlig HTML eller `True` för att inkludera Windows‑urklipps‑headern. Headern ger UTF‑8‑byte‑offsetarna för den omgivande HTML‑koden (`StartHTML` och `EndHTML`) och fragmentet att klistra in (`StartFragment` och `EndFragment`).
 
-Detta exempel exporterar två formaterade stycken som vanlig HTML (`html`) och som ett HTML‑urklippsfragment (`clipboard_html`). Att skriva fragmentet till system‑urklippsbordet är ett separat applikationssteg. Om urklipps‑API:t förväntar sig råa byte, kodar du fragmentet som UTF‑8 utan BOM.
+Detta exempel exporterar två formaterade stycken som vanlig HTML (`html`) och som ett HTML‑urklipps‑fragment (`clipboard_html`). Att skriva fragmentet till systemurklippet är ett separat applikationssteg. Om urklipps‑API:t förväntar sig råa byte, koda fragmentet som UTF‑8 utan BOM.
 
 ```python
 import aspose.slides as slides
@@ -556,17 +581,17 @@ with slides.Presentation() as presentation:
 
 ### **Rendera ett stycke som en bild**
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) renderar ett enskilt stycke direkt och returnerar ett [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/). Spara resultatet till en fil eller ström med [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/). Du behöver inte rendera den omgivande formen eller beskära en bitmap manuellt.
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) renderar ett enskilt stycke direkt och returnerar en [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/). Spara resultatet till en fil eller ström med [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/). Du behöver inte rendera den omgivande formen eller beskära en bitmap manuellt.
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) kan returnera `None` om stycket inte kan hittas i sin föräldrasamling, saknar giltiga renderingsgränser eller inte kan renderas. Kontrollera resultatet innan du sparar och frigör den returnerade bilden efter användning.
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) kan returnera `None` om stycket inte kan hittas i sin föräldrasamling, saknar giltiga renderingsgränser eller inte kan renderas. Kontrollera resultatet innan du sparar det och frigör den returnerade bilden efter användning.
 
-#### **Rendera ett stycke i standardskala**
+#### **Rendera ett stycke med standardskala**
 
-Exemplet använder `sample.pptx`, en presentation med en bild där den första formen är en textruta med tre stycken.
+Exemplet använder `sample.pptx`, en presentation med en bild där den första formen är en textruta som innehåller tre stycken.
 
 ![Textrutan med tre stycken](paragraph_to_image_input.png)
 
-Följande exempel väljer det andra stycket på index 1 och anropar [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) utan skalningsparametrar. Det kontrollerar att formen innehåller det behövda stycket och att renderingen returnerar en bild innan [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) anropas för att spara den i PNG‑format. Kontext‑hanteraren frigör bildresurserna efter användning.
+Följande exempel väljer det andra stycket med index 1 och anropar [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) utan skala‑parametrar. Det kontrollerar att formen innehåller det erforderliga stycket och att renderingen returnerar en bild innan [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) anropas för att spara den i PNG‑format. Kontext‑hanteraren frigör bildresurserna efter användning.
 
 ```python
 import aspose.slides as slides
@@ -593,7 +618,7 @@ Resultatet:
 
 #### **Rendera ett stycke i en tabellcell med skalning**
 
-Använd [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/)-översättningen som accepterar parametrarna `scale_x` och `scale_y` för att ange horisontella och vertikala skalningsfaktorer. Följande exempel skapar en tabell, renderar stycket i dess första cell med dubbelt så stor standardbredd och -höjd, och sparar resultatet som en PNG‑bild.
+Använd overloaden av [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) som accepterar `scale_x` och `scale_y`‑parametrar för att sätta horisontella och vertikala skalfaktorer. Följande exempel skapar en tabell, renderar stycket i dess första cell med dubbelt så stor bredd och höjd som standard, och sparar resultatet som en PNG‑bild.
 
 ```python
 import aspose.slides as slides
@@ -616,26 +641,24 @@ with slides.Presentation() as presentation:
         print("The paragraph could not be rendered.")
 ```
 
-En skalningsfaktor på `1` behåller den axeln i sin standardpixelstorlek. Till exempel ger `2` för båda faktorerna en bild vars bredd och höjd är ungefär dubbelt så stora som standardmåtten, vilket ger fyra gånger så många pixlar. Större faktorer ger i regel skarpare text för zoomning eller högupplöst utskrift, men de ökar också minnesanvändning och filstorlek. Faktorer under `1` ger mindre bilder med mindre detalj. Använd lika faktorer för att bevara styckets proportioner; olika horisontella och vertikala faktorer sträcker bilden oberoende.
+En skalfaktor på `1` behåller den axeln på sin standardpixelstorlek. Till exempel ger `2` för båda faktorer en bild vars bredd och höjd är ungefär dubbelt så stora som standarddimensionerna, vilket ger fyra gånger så många pixlar. Större faktorer ger generellt skarpare text för zoomning eller högupplöst utskrift, men de ökar även minnesanvändning och filstorlek. Faktorer under `1` ger mindre bilder med mindre detaljrikedom. Använd lika faktorer för att bevara styckets bildförhållande; olika horisontella och vertikala faktorer sträcker utdata oberoende.
 
-Att rendera en hel form med [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) är fortfarande användbart när utdata måste inkludera formens fyllning, kantlinje eller annan visuell kontext. För enbart bild av ett stycke, använd [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/).
+Att rendera en hel form med [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) är fortfarande användbart när outputen måste inkludera formens fyllning, kant eller annan visuell kontext. För enbart ett stycke‑bild, använd [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/).
 
 ## **FAQ**
 
 **Kan jag helt inaktivera radbrytning i en textram?**
 
-Ja. Ställ in [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) för att inaktivera radbrytning så att rader inte bryts vid textrammens kanter.
+Ja. Ställ in [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) för att inaktivera radbrytning så att rader inte bryts vid textrammans kanter.
 
-**Hur kan jag få de exakta på‑sidan‑gränserna för ett specifikt stycke?**
+**Hur kan jag få de exakta avgränsningsrektanglarna på bilden för ett specifikt stycke?**
 
-Använd [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) för att hämta stycketets omgivande rektangel. [Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) ger gränserna för en enskild del.
+Använd [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) för att hämta styckets avgränsningsrektangel. [Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) ger gränserna för en enskild del.
 
-**Var styrs styckejustering (vänster, höger, centrerad eller justerad)?**
+**Var styrs styckejusteringen (vänster, höger, centrerad eller marginal) ?**
 
-[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) är en inställning på styckesnivå och gäller för hela stycket oavsett enskild del‑formatering.
+[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) är en stycke‑nivåinställning och gäller hela stycket oavsett individuell del‑formatering. För att vertikalt justera delar med olika teckenstorlekar inom varje rad, se [Align Fonts Within a Line](/slides/sv/python-net/text-formatting/#align-fonts-within-a-line).
 
-För att vertikalt justera delar med olika teckenstorlekar inom varje rad, se [Align Fonts Within a Line](/slides/sv/python-net/text-formatting/#align-fonts-within-a-line).
+**Kan jag sätta korrekturspråket för en del av ett stycke?**
 
-**Kan jag ange korrekturspråket för en del av ett stycke?**
-
-Ja. Ställ in [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) för enskilda delar, så kan ett stycke innehålla text på flera språk.
+Ja. Ställ in [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) för enskilda delar, så ett stycke kan innehålla text på flera språk.

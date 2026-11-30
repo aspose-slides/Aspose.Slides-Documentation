@@ -8,47 +8,47 @@ aliases:
   - /androidjava/paragraph/
   - /androidjava/portion/
 keywords:
-- szöveg hozzáadása
-- bekezdés hozzáadása
-- szöveg kezelése
-- bekezdés kezelése
-- listaelem kezelése
-- bekezdés behúzás
-- függő behúzás
-- bekezdés felsorolásjel
-- számozott lista
-- felsoroláslista
-- bekezdés tulajdonságok
-- HTML importálása
-- szöveg HTML-re
-- bekezdés HTML-re
-- bekezdés képbe
-- szöveg képre
-- bekezdés exportálása
-- PowerPoint
-- prezentáció
-- Android
-- Java
-- Aspose.Slides
-description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, részeket, felsorolásjeleket, számozott listákat, behúzásokat, HTML‑tartalmat és bekezdésképeket az Aspose.Slides for Android via Java használatával."
+  - szöveg hozzáadása
+  - bekezdés hozzáadása
+  - szöveg kezelése
+  - bekezdés kezelése
+  - felsorolás kezelése
+  - bekezdés behúzása
+  - függő behúzás
+  - bekezdés felsorolás
+  - számozott lista
+  - felsoroláslista
+  - bekezdés tulajdonságai
+  - HTML importálása
+  - szöveg HTML-be
+  - bekezdés HTML-be
+  - bekezdés képpé
+  - szöveg képpé
+  - bekezdés exportálása
+  - PowerPoint
+  - prezentáció
+  - Android
+  - Java
+  - Aspose.Slides
+description: "Tanulja meg, hogyan hozhat létre és formázhat bekezdéseket, szakaszokat, felsorolásjeleket, számozott listákat, behúzásokat, HTML-tartalmat és bekezdésképeket az Aspose.Slides for Android via Java segítségével."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides for Android via Java a szöveget szövegdobozok, bekezdések és részek hierarchiájaként ábrázolja:
+Aspose.Slides for Android via Java a szöveget egy szövegkeretek, bekezdések és szakaszok hierarchiájában ábrázolja:
 
-* [ITextFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/) a szöveg tárolója egy alakzatban, és hozzáférést biztosít a bekezdések gyűjteményéhez.
-* [IParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/) egy bekezdést képvisel egy szövegdobozban, és hozzáférést biztosít a részeihez és a bekezdés‑szintű formázáshoz.
-* [IPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/) egy szövegrészt képvisel egy bekezdésen belül. Minden résznek saját szövege és karakter‑szintű formázása lehet.
+* [ITextFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/) a forma szövegtárolója, és hozzáférést biztosít a bekezdésgyűjteményéhez.
+* [IParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/) egy bekezdést képvisel egy szövegkeretben, és hozzáférést biztosít a szakaszokhoz valamint a bekezdés szintű formázáshoz.
+* [IPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/) egy szövegrészletet képvisel egy bekezdésen belül. Minden szakasz saját szöveggel és karakter szintű formázással rendelkezhet.
 
-Ezért egy bekezdés tartalmazhat különböző betűtípusú, színű, méretű és egyéb formázású szöveget több rész használatával.
+Ezáltal egy bekezdés több szakasz használatával különböző betűtípusú, színű, méretű és egyéb formázású szöveget is tartalmazhat.
 
 ## **Bekezdések létrehozása és formázása**
 
-Bekezdések létrehozása egy alakzat szövegdobozában, és a részek használata az egyes szöveg‑futások formázásához. Ez a szakasz bemutatja, hogyan kombinálhatók több rész egy bekezdésen belül, és hogyan alkalmazhatók különböző színek, betűméretek és stílusok.
+Hozzon létre bekezdéseket egy alakzat szövegkeretében, és használja a szakaszokat az egyedi szövegrészletek formázásához. Ez a szakasz bemutatja, hogyan kombinálhat több szakaszt minden bekezdésben, és alkalmazhat különböző színeket, betűméreteket és stílusokat.
 
-### **Bekezdések létrehozása több résszel**
+### **Bekezdések létrehozása több szakaszzal**
 
-A következő Android via Java példa három bekezdést hoz létre, mindegyik három szövegrészt tartalmaz a [IParagraph.getPortions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getPortions--) által visszaadott gyűjteményben. Újra felhasználja az alapértelmezett bekezdést és annak üres részét, majd hozzáadja a maradék bekezdéseket és részeket. A formázás a [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--) segítségével kerül alkalmazásra: az első rész minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik rész megőrzi az alapértelmezett formázását:
+Az alábbi Android via Java példa három bekezdést hoz létre, mindegyik három szövegrészletet tartalmaz a [IParagraph.getPortions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getPortions--)-ból visszaadott gyűjteményben. Újra felhasználja az alapértelmezett bekezdést és annak üres szakaszát, majd hozzáadja a maradék bekezdéseket és szakaszokat. A formázást a [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--) használatával alkalmazzuk: az első szakasz minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik szakasz megtartja az alapértelmezett formázást:
 
 ```java
 import com.aspose.slides.*;
@@ -105,15 +105,15 @@ try {
 }
 ```
 
-## **Pontozott és számozott listák létrehozása**
+## **Felsorolás- és számozott listák létrehozása**
 
-Rendszerezze a bekezdés‑szöveget listákká szimbólumokkal, számokkal vagy egyedi képekkel. Ebben a részben a pontozás formázását, a többszintű listákat és az egyedi kezdőszámokat mutatjuk be.
+Szervezze a bekezdés szövegét listákká szimbólumok, számok vagy egyedi képek segítségével. Ebben a szakaszban a felsorolásformázást, több szintű listákat és egyedi kezdőszámokat mutatjuk be.
 
-### **Pontozott vagy számozott lista létrehozása**
+### **Felsorolás vagy számozott lista létrehozása**
 
-A pontok és a számozás megkönnyítik a kapcsolódó elemek áttekintését. Az Aspose.Slides‑ben a lista beállításait az [IBulletFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/) határozza meg.
+A felsorolások és a számozás megkönnyítik a kapcsolódó elemek áttekintését. Az Aspose.Slides‑ben a lista beállításait a [IBulletFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/) definiálja.
 
-Ez az Android via Java példa egy szimbólum‑pontot és egy számozott elemet ad ugyanahhoz a szövegdobozhoz. Az [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) választja ki a pont típusát, míg az [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) adja meg a szimbólumot, és az [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) választja ki a számozási stílust. Mindkét elem fekete pontot használ, 100 % magassággal és 25 pont bekezdés‑behúzással:
+Ez a Android via Java példa egy szimbólum felsorolást és egy számozott elemet ad hozzá ugyanabban a szövegkeretben. A [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) a felsorolás típusát, a [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) a szimbólumot, a [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) pedig a számozási stílust adja meg. Mindkét elem fekete felsorolást használ 100 %-os magassággal és 25 pont bekezdésbehúzással:
 
 ```java
 import com.aspose.slides.*;
@@ -155,11 +155,11 @@ try {
 }
 ```
 
-### **Képpontok használata**
+### **Képes felsorolásjelek használata**
 
-A képpontok lehetővé teszik egy egyedi kép használatát szimbólum vagy szám helyett.
+A képes felsorolásjelek lehetővé teszik egy egyedi kép használatát szimbólum vagy szám helyett.
 
-Ez az Android via Java példa egy képet ad a prezentáció képgyűjteményéhez [IPPImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ippimage/)‑ként, és bekezdés‑pontként használja. Az [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) hívásával képpontot állít be, és a képet az [IBulletFormat.getPicture](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#getPicture--) adja meg. Az [IBulletFormat.setHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setHeight-float-) 100 % értéke a pont méretét a bekezdés‑szöveghez viszonyítva állítja be:
+Ez a Android via Java példa egy képet ad hozzá a prezentáció képgyűjteményéhez [IPPImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ippimage/)‑ként, majd beállítja bekezdésfelsorolásként. A [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) a képes felsorolás típusát választja, a [IBulletFormat.getPicture](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#getPicture--) pedig hozzárendeli a képet. A [IBulletFormat.setHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setHeight-float-) értéke 100 % a felsorolás méretezéséhez a bekezdés szövegehez viszonyítva:
 
 ```java
 import com.aspose.slides.*;
@@ -196,9 +196,9 @@ try {
 
 ### **Többszintű lista létrehozása**
 
-Az [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) beállításával helyezhetjük a bekezdéseket a lista különböző szintjeire. A legfelső szint mélysége `0`.
+Állítsa be a [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) értékét a bekezdések különböző szinteken való elhelyezéséhez. A legfelső szint mélysége `0`.
 
-Ez az Android via Java példa az [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) értékeket 0‑tól 3‑ig állítja négy bekezdéshez, egy hierarchiát hozva létre egy szövegdobozban. Minden bekezdés szimbólum‑pontot használ, az [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) váltakozva kör alakú pont és kötőjel között a szomszédos szintek megkülönböztetéséhez:
+Ez a Android via Java példa a [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) értékét 0‑tól 3‑ig rendeli négy bekezdéshez, egy szövegkereten belül hierarchiát hozva létre. Minden bekezdés szimbólum felsorolást használ, a [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) váltogatja a kör alakú felsorolást és a kötőjelet a szomszédos szintek megkülönböztetésére:
 
 ```java
 import com.aspose.slides.*;
@@ -255,11 +255,11 @@ try {
 }
 ```
 
-### **Számozott listaelemek egyedi kezdőértékkel**
+### **Számozott listaelemek indítása egyedi értékekkel**
 
-Az [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) használatával állítható be a számozott bekezdés kezdeti száma.
+Használja a [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) metódust a számozott bekezdésnek megjelenő kezdőszám beállításához.
 
-Ez az Android via Java példa az [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) segítségével számozást állít be három bekezdéshez, és a [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) értékek 2, 3 és 7. A kezdőérték minden bekezdésnél külön konfigurálható, így a megjelenített számok kiugorhatnak:
+Ez a Android via Java példa a [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-)‑t állítja számozásra három bekezdésnél, és a [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) értékei 2, 3 és 7. A kezdőérték minden bekezdésnél külön kerül konfigurálásra, lehetővé téve a számok kihagyását:
 
 ```java
 import com.aspose.slides.*;
@@ -296,17 +296,17 @@ try {
 }
 ```
 
-## **Bekezdéselrendezés és befejező tulajdonságok szabályozása**
+## **Bekezdéselrendezés és végjellemzők vezérlése**
 
-Állítsa be a bekezdés margóit és behúzásait a első sor és a tördeltt sorok pozíciójának szabályozásához. A bekezdés befejező jelét is formázhatja a látható szövegrésszel külön.
+Állítsa be a bekezdés margókat és behúzásokat az első sor és a sortörött sorok pozíciójának szabályozásához. A bekezdés végjeleséget is formázhatja a látható szövegszakaszoktól külön.
 
 ### **Első sor behúzásának beállítása**
 
-Az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) metódussal szabályozhatja egy bekezdés első sorának behúzását. Ez a beállítás csak az első sort mozdítja el a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a további sorok a bekezdéstörzshez igazodnak.
+Használja az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) metódust a bekezdés első sorának behúzásának szabályozásához. Ez a beállítás csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdés törzséhez igazodik.
 
-Használja az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) metódust, ha a teljes bekezdést szeretné elmozgatni. Használja az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) metódust, ha csak az első sort szeretné elmozgatni.
+Használja az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-)‑t, ha az egész bekezdést el szeretné mozgatni. Használja az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-)‑t, ha csak az első sort szeretné eltolni.
 
-Az alábbi példa három bekezdésnek ugyanazt a [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 20 pont és a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) értékeket 0, 20 és 40 pont adja. Az első sorok fokozatosan nagyobb eltolással indulnak, míg a tördeltt sorok azonos bal margót tartanak meg:
+Az alábbi példa három bekezdésnek ugyanazt a [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 20 pontos értéket, valamint a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) 0, 20 és 40 pont értékeket adja. Az első sorok fokozatosan nagyobb eltolással indulnak, míg a sortörött sorok ugyanazt a bal margót megtartják:
 
 ```java
 import com.aspose.slides.*;
@@ -362,13 +362,13 @@ Az eredmény:
 
 ### **Függő behúzás beállítása**
 
-A függő behúzás olyan bekezdéselrendezés, amelyben az első sor a többi sor bal oldalán kezdődik. Az Aspose.Slides‑ben ezt a hatást az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) tulajdonsággal hozhatja létre. Állítsa az `Indent`‑et negatív értékre, hogy az első sor balra mozduljon a bekezdéstörzshöz képest.
+A függő behúzás egy bekezdéselrendezés, ahol az első sor a többi sor bal oldalán kezdődik. Az Aspose.Slides‑ben ezt a hatást a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) tulajdonsággal hozhatja létre. A `Indent` negatív értékre állítva az első sor balra mozdul a bekezdés törzséhez képest.
 
-Gyakorlatban az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) határozza meg a bekezdéstörzs bal pozícióját, az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) pedig az első sor pozícióját ahhoz a margóhoz képest. Függő behúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
+Gyakorlatban az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) határozza meg a bekezdés törzsének bal pozícióját, a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) pedig az első sor relatív pozícióját ehhez a margóhoz. Függő behúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
 
-Ez a formázás hasznos bibliográfiákhoz, hivatkozásokhoz, szószedet-bejegyzésekhez és más bekezdésekhez, ahol a tördeltt soroknak a bekezdéstörzs alatt kell igazodniuk, nem pedig az első sor első karaktere alatt.
+Ez a formázás hasznos bibliográfiák, hivatkozások, szószedet-bejegyzések és egyéb bekezdések esetén, ahol a sortörött soroknak a bekezdés törzsének alá kell igazodniuk, nem pedig az első sor első karakteréhez.
 
-Az alábbi Android via Java példa az [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 40 pont és 60 pont értékeit párosítja az [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) –20 pont és –30 pont értékeivel. Minden bekezdésben az első sor a tördeltt sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzást tartalmaz:
+Az alábbi Android via Java példa a [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 40  és 60 pont értékeket párosítja a [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) –20  és ‑30 pont értékeivel. Minden bekezdésben az első sor a sortörött sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzást kap:
 
 ```java
 import com.aspose.slides.*;
@@ -414,9 +414,9 @@ Az eredmény:
 
 ![A bekezdések függő behúzása](hanging_indent.png)
 
-### **Befejező bekezdés‑rész tulajdonságainak beállítása**
+### **Bekezdés végének formázásának beállítása**
 
-Az [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) metódus a bekezdés befejező jelének formázását szabályozza. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/portionformat/) objektumot hoz létre, ahol az [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 pont, az [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) pedig Times New Roman. Ezt a formátumot a második bekezdés befejező jelére alkalmazza, a látható szövegrésszek változatlanul hagyva:
+Az [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) metódus szabályozza a bekezdés végjeleségének formázását. Az alábbi példa egy [PortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/portionformat/)‑t hoz létre, ahol az [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 pontra, az [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) pedig Times New Romanra van állítva. Ezt a formátumot a második bekezdés végjeleséhez rendeli, miközben a látható szövegszakaszok változatlanok maradnak:
 
 ```java
 import com.aspose.slides.*;
@@ -451,13 +451,13 @@ try {
 
 ## **Megjelenített sorok számlálása**
 
-Az automatikus tördelést és a sorvégi írásjelek kezelését befolyásoló bekezdés‑szabályokért lásd a [Control Line Breaking](/slides/hu/androidjava/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/androidjava/text-formatting/#control-hanging-punctuation) témákat.
+A bekezdés szabályai, amelyek az automatikus sortörést és a sorvégi írásjelek kezelését befolyásolják, megtalálhatók a [Control Line Breaking](/slides/hu/androidjava/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/androidjava/text-formatting/#control-hanging-punctuation) cikkekben.
 
-A [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) metódussal számlálhatók a bekezdés által a szöveg elrendezése után elfoglalt sorok, beleértve az automatikus tördelést. Ez hasznos a szöveg‑hossz és elrendezés ellenőrzésénél prezentációs sablonokban.
+Használja az [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) metódust a bekezdés által elfoglalt sorok számának meghatározásához a szöveg elrendezése után, beleértve az automatikus sortörést. Ez hasznos a szöveg hosszának és elrendezésének ellenőrzéséhez prezentációs sablonokban.
 
-Egy bekezdés egy elem a [ITextFrame.getParagraphs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParagraphs--) gyűjteményben, és több megjelenített sort is elfoglalhat. Egy explicit sortörés egy bekezdésen belül új sort kényszerít anélkül, hogy új bekezdést hozna létre. Az automatikus tördelés a rendelkezésre álló szélesség alapján hoz létre sorokat, anélkül, hogy explicit sortöréseket illesztene a szövegbe. Így a bekezdések vagy sortörés‑karakterek számolása nem adja meg a megjelenített sorok számát.
+Egy bekezdés az [ITextFrame.getParagraphs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParagraphs--) eleme, és több megjelenített sorban is megjelenhet. Egy explicit sortörés egy bekezdésen belül új sort eredményez anélkül, hogy új bekezdést hozna létre. Az automatikus sortörés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicit sortörés karaktereket illesztene be a szövegbe. Ezért a bekezdések vagy sortörés karakterek számlálása nem adja meg a megjelenített sorok számát.
 
-Az alábbi példa egy szöveg‑alakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd rövidebb szövegre cseréli a tartalmat. A példa a [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) segítségével engedélyezi a tördelést, és a [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setAutofitType-byte-) segítségével letiltja az automatikus illesztést, hogy az alakzat szélessége a tördelést szabályozza anélkül, hogy automatikusan zsugorítaná a szöveget vagy az alakzatot. Minden mérés a [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) metódust használja. Az alakzat méretei pontban vannak megadva. Végül a példa egy újabb bekezdést ad hozzá, és összeadja a sorok számát a szövegdobozban.
+Az alábbi példa egy szövegalakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd a szöveget egy rövidebb karakterláncra cseréli. A példa engedélyezi a sortörést a [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-)‑vel, és letiltja az automatikus illesztést a [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setAutofitType-byte-)‑vel, így az alakzat szélessége szabályozza a sortörést anélkül, hogy a szöveget vagy az alakzatot automatikusan kicsinyítené. Minden mérés a [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--)‑t használja. Az alakzat méretei pontokban vannak megadva. Végül a példa egy újabb bekezdést ad hozzá, és összeadja a sorok számát a szövegkeretben.
 
 ```java
 import com.aspose.slides.*;
@@ -497,19 +497,19 @@ try {
 }
 ```
 
-Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a szöveg rövid karakterláncra cserélése csökkenti azt. A pontos számok a betűtípus‑elérhetőségtől, helyettesítéstől, betűmérettől, margóktól, behúzástól, tördeléstől és az automatikus illesztés beállításaitól függnek. A célkörnyezetben használt betűtípusokat és elrendezési beállításokat használja a sablon ellenőrzésekor.
+Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a szöveg rövid karakterláncra cserélése csökkenti azt. A pontos számok a betűtípus elérhetőségétől, a helyettesítéstől, a betűmérettől, a margóktól, a behúzástól, a sortöréstől és az automatikus illesztés beállításaitól függnek. A célkörnyezetben használni kívánt betűtípusok és elrendezési beállítások alapján ellenőrizze a sablont.
 
-A sorok száma önmagában nem határozza meg, hogy a szöveg kilépi-e a tárolóját. A rendelkezésre álló magasság, sormagasság, bekezdés‑ és sorköz, valamint az automatikus illesztés viselkedése is számít; még egyetlen sor is meghaladhatja a rendelkezésre álló szélességet, ha a tördelés ki van kapcsolva.
+A sorok száma önmagában nem határozza meg, hogy a szöveg kilóg-e a tárolóból. A rendelkezésre álló magasság, a sormagasságok, a bekezdés- és sorközök, valamint az automatikus illesztés viselkedése is számít; még egyetlen sor is túllépheti a rendelkezésre álló szélességet, ha a sortörés le van tiltva.
 
-## **Bekezdés‑tartalom importálása és exportálása**
+## **Bekezdés tartalmának importálása és exportálása**
 
-Használja a HTML‑t a szöveg prezentációba átviteléhez vagy a meglévő bekezdések exportálásához külső felhasználáshoz. Ebben a részben bemutatjuk, hogyan lehet egyedi bekezdéseket képekké renderelni, beleértve a táblázat‑cellákban lévő bekezdéseket is.
+Használja a HTML‑t a szöveg prezentációba történő beillesztéséhez vagy a meglévő bekezdések exportálásához, hogy azokat a prezentáción kívül is felhasználhassa. Ez a szakasz bemutatja, hogyan jeleníthet meg egyes bekezdéseket képként, beleértve a táblázatcellák bekezdéseit is.
 
-### **HTML‑szöveg importálása bekezdésekbe**
+### **HTML szöveg importálása bekezdésekbe**
 
-A [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) segítségével HTML‑jelölést konvertálhat bekezdésekké és részekké egy szövegdobozban.
+Használja a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metódust a HTML‑jelölés bekezdésekké és szakaszokká konvertálásához egy szövegkeretben.
 
-Ez az Android via Java példa egy fájlból olvas HTML‑t, és átadja a jelölést a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metódusnak. Törli a szövegdoboz alapértelmezett bekezdését, így a keret csak a importált tartalmat tartalmazza. A téglalap alakzat 10 pont margót hagy a dia minden oldalán:
+Ez az Android via Java példa fájlból olvas HTML‑t, és átadja a jelölést a [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-)‑nek. Kitörli a szövegkeret alapértelmezett bekezdését, hogy a keret csak az importált tartalmat tartalmazza. A téglalap alakzat a dia minden oldalán 10 pont margót hagy:
 
 ```java
 import com.aspose.slides.*;
@@ -541,18 +541,18 @@ try {
 }
 ```
 
-### **Bekezdés‑szöveg exportálása HTML‑be**
+### **Bekezdés szövegének exportálása HTML‑be**
 
-A [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) segítségével egy kiválasztott bekezdéstartomány exportálható HTML‑ként. Ha a prezentáció szövegét egy weboldalon szeretné újrahasználni, megőrizheti a helyi kiemeléseket anélkül, hogy a prezentáció betűtípusát, méretét vagy a szövegdoboz stílusát átvinné. A [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) beállítással szabályozhatja, hogy a exportáló milyen mélységig követi a formázási öröklődést.
+Használja a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) metódust a kiválasztott bekezdéstartomány HTML‑ként történő exportálásához. Ha a prezentáció szövegét újra felhasználja egy weboldalon, megőrizheti a helyi hangsúlyt anélkül, hogy a prezentáció betűtípusa, mérete vagy szövegdoboz‑stílusa átkerülne. Állítsa be a [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-)‑t, hogy szabályozza, milyen mértékben követi az exportáló a formázás öröklődését.
 
-Töltse le a [mintaprezentációt](text-inheritance.pptx), és helyezze az alkalmazás munkakönyvtárába. Az első dia egy szöveg‑alakzatot tartalmaz a „Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet használ:
+Töltse le a [minta prezentációt](text-inheritance.pptx) és helyezze a program munkakönyvtárába. Az első dia egy szövegalakzatot tartalmaz a „Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet használ:
 
 - A prezentáció alapértelmezett szövegstílusa Calibri‑t és 28 pt méretet biztosít.
-- A szövegdoboz első szintű szövegstílusa kék szöveget és dőlt betűt biztosít.
-- A bekezdés explicit módon félkövér szöveget állít be.
-- A második rész, „explicit red 18pt”, explicit módon piros szöveget és 18 pt méretet állít be.
+- A szövegkeret első szintű szövegstílusa kék szöveget és dőlt betűt ad.
+- A bekezdés expliciten félkövér szöveget állít be.
+- A második szakasz, „explicit red 18pt”, exponenciálisan piros szöveget és 18 pt méretet állít be.
 
-Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/) objektumot átadja az exportálási metódusnak, és az eredményt külön‑külön UTF‑8 HTML fájlként írja:
+Az alábbi teljes példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/)‑t adja át az exportálási metódusnak, és minden eredményt külön UTF‑8 HTML fájlba ír:
 
 ```java
 import com.aspose.slides.*;
@@ -597,23 +597,62 @@ try {
 }
 ```
 
-A generált HTML a következő CSS‑t tartalmazza az első részhez, „Inherited text; “. A táblázat a releváns deklarációkat sorolja; a többi generált tulajdonság a tisztaság kedvéért ki van hagyva.
+A generált HTML az első szakaszhoz a következő CSS‑t tartalmazza, „Inherited text; “. A táblázat a releváns deklarációkat sorolja fel; a további generált tulajdonságok a tisztaság kedvéért kihagyásra kerültek.
 
-| Output | Relevant CSS for the first portion | Appearance |
+| Kimenet | Az első szakasz releváns CSS‑e | Megjelenés |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt‑ben Calibri‑ben, ha az a betűtípus elérhető. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző adja a betűtípust és a méretet. |
-| `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző adja a betűtípust, méretet, színt és a dőlt stílust. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt‑on Calibri‑ban, ha a betűtípus elérhető. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűtípust és a méretet. |
+| `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző biztosítja a betűtípust, méretet, színt és dőlt stílust. |
 
-A második rész minden három kimenetben megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` értékeket. Az `All` és a `TextBox` esetén megmarad a dőlt formázás, de a `ParagraphOnly` esetében nem. Az öröklődés korlátozása ezért nem távolítja el a bekezdéshez vagy részhez explicit módon rendelt formázást.
+A második szakasz minden három kimenetben megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` beállításokat. A `All` és `TextBox` esetén a dőlt stílus is megmarad, a `ParagraphOnly` esetében nem. Az öröklődés korlátozása tehát nem távolítja el a bekezdéshez vagy szakaszhoz expliciten rendelt formázást.
 
-Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban a kihagyott CSS‑tulajdonságok a céloldal stílusai vagy a böngésző alapértelmezései alapján kerülnek feloldásra, így a megjelenés attól függ, hogy hol használják a HTML‑t.
+Nyissa meg a fájlokat ugyanabban a böngészőben a közös összehasonlításhoz. A két korlátozott módban a kihagyott CSS‑tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései oldják fel, ezért a végeredmény megjelenése attól függ, hol használják a HTML‑t.
 
-### **HTML‑vágólap‑töredék generálása**
+### **Exportált bekezdések mentése UTF‑8 HTML‑ként**
 
-A [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) beállítással választható a [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) kimenete. `false` esetén a metódus szokványos HTML‑t ad vissza. `true` esetén a visszatérő karakterlánc egy Windows vágólap‑fejlécet tartalmaz. A `StartHTML` és `EndHTML` mezők a HTML UTF‑8 bájteltolását adják meg, míg a `StartFragment` és `EndFragment` a beillesztendő tartalmat jelölik.
+Az [ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) beállítja a karakterkészletet, amelyet a [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) visszaadott HTML‑sztring tartalmaz. Használja ugyanazt a karakterkészletet a fájlba íráskor, hogy a böngésző helyesen dekódolja a többnyelvű szöveget. Ez a példa mindkét lépéshez a `StandardCharsets.UTF_8`‑t használja.
 
-Ez a példa két formázott bekezdést exportál szokványos HTML‑ként (`html`) és HTML‑vágólap‑töredékként (`clipboardHtml`). Az olyan alkalmazások, amelyek a Windows HTML‑vágólap‑formátumot támogatják, közvetlenül felhasználhatják a töredéket. Ha a vágólap‑API nyers bájtokat vár, kódolja a töredéket UTF‑8‑ban BOM‑nélkül.
+```java
+import com.aspose.slides.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+public class ParagraphExporter {
+    public static void save(File directory) throws IOException {
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
+            
+            IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+            shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+            TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+            options.setEncodingName(StandardCharsets.UTF_8.name());
+            options.setAddClipboardFragmentHeader(false);
+
+            IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+            String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+            File outputFile = new File(directory, "paragraphs.html");
+            try (FileOutputStream output = new FileOutputStream(outputFile)) {
+                output.write(html.getBytes(StandardCharsets.UTF_8));
+            }
+        } finally {
+            presentation.dispose();
+        }
+    }
+}
+```
+
+A mentett fájl UTF‑8‑at deklarál, és UTF‑8 bájtokat tartalmaz. A `paragraphs.html` böngészőben való megnyitása a „Café | Ωω | 日本語 | 😀” szöveget jeleníti meg.
+
+### **HTML vágólap fragmentum generálása**
+
+Használja a [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-)‑t a kimenet kiválasztásához a [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-)‑ből. `false` esetén a metódus szokványos HTML‑t ad vissza. `true` esetén a visszaadott sztring Windows vágólap‑fejlécet tartalmaz. A `StartHTML` és `EndHTML` mezők a HTML UTF‑8 bájteltolásait adják, míg a `StartFragment` és `EndFragment` a beillesztendő tartalmat azonosítja.
+
+Ez a példa két formázott bekezdést exportál szokványos HTML‑ként (`html`) és HTML vágólap‑fragmentként (`clipboardHtml`). Azok az alkalmazások, amelyek támogatják a Windows HTML vágólap‑formátumot, közvetlenül használhatják a fragmentumot. Ha a vágólap‑API nyers bájtokat vár, kódolja a fragmentumot UTF‑8‑ban BOM (byte order mark) nélkül.
 
 ```java
 import com.aspose.slides.*;
@@ -638,19 +677,19 @@ try {
 }
 ```
 
-### **Bekezdés renderelése képként**
+### **Bekezdés megjelenítése képként**
 
-Az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) közvetlenül rendereli az egyes bekezdéseket, és egy [IImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/) objektumot ad vissza. Az eredményt a [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) metódussal mentheti fájlba vagy folyamathoz. Nem szükséges a tartalmazó alakzatot renderelni vagy a bitmapet kézzel levágni.
+Az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) egy egyedi bekezdést renderel közvetlenül, és egy [IImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/)‑t ad vissza. Mentse az eredményt fájlba vagy adatfolyamba az [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-)‑vel. Nem szükséges a tartalmazó alakzatot renderelni vagy a bitmapet manuálisan körülvágni.
 
-Az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) `null`‑t adhat vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Ellenőrizze az eredményt a mentés előtt, és a használat után szabadítsa fel a visszakapott képet.
+Az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) `null`‑t adhat vissza, ha a bekezdést nem találja meg a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem renderelhető. Ellenőrizze az eredményt a mentés előtt, és a használat után dobja el a visszaadott képet.
 
-#### **Bekezdés renderelése alapméretezésben**
+#### **Bekezdés megjelenítése alap skálán**
 
-A példa egy olyan prezentációt használ, amelynek egyetlen diája van, és az első alakzata egy három bekezdést tartalmazó szövegmező.
+A példa egy egyetlen diát tartalmazó prezentációt használ, amelynek első alakzata egy három bekezdést tartalmazó szövegdoboz.
 
-![A három bekezdést tartalmazó szövegmező](paragraph_to_image_input.png)
+![A három bekezdéses szövegdoboz](paragraph_to_image_input.png)
 
-Az alábbi példa a második bekezdést (index 1) választja ki, és a [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) metódust skálaparaméterek nélkül hívja. Ellenőrizze, hogy az alakzat tartalmazza a szükséges bekezdést, és a renderelés képet ad vissza, mielőtt a [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) metódussal PNG‑ként mentené. A `finally` blokk a használat után felszabadítja a képet.
+Az alábbi példa a második bekezdést (index 1) választja, és a [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--)‑t skálaparaméterek nélkül hívja meg. Ellenőrzi, hogy az alakzat tartalmazza-e a szükséges bekezdést, és hogy a renderelés képet ad-e vissza, mielőtt az [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-)‑vel PNG‑ként mentene. A `finally` blokk a használat után eldobja a képet.
 
 ```java
 import com.aspose.slides.*;
@@ -690,9 +729,9 @@ Az eredmény:
 
 ![A bekezdés képe](paragraph_to_image_output.png)
 
-#### **Bekezdés renderelése táblázat‑cella‑méretarányos skálázással**
+#### **Bekezdés megjelenítése táblacellában skálázással**
 
-Használja az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage-float-float-) túlterhelést, amely `float scaleX` és `float scaleY` paramétereket fogad a vízszintes és függőleges skálafaktorok beállításához. Az alábbi példa táblázatot hoz létre, és a bekezdést az első cellájában a alapméret kétszeres szélességén és magasságán rendereli, majd PNG‑ként menti az eredményt.
+Használja az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage-float-float-) túlterhelést, amely elfogadja a `float scaleX` és `float scaleY` paramétereket a vízszintes és függőleges méretarányok beállításához. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában kétszeres alap szélességgel és magassággal rendereli, és PNG‑ként menti az eredményt.
 
 ```java
 import com.aspose.slides.*;
@@ -723,26 +762,26 @@ try {
 }
 ```
 
-Az 1‑es skálafaktor az adott tengelyen az alappixelméretet tartja meg. Például a 2‑es érték mindkét tényezőnél egy olyan képet eredményez, amelynek szélessége és magassága nagyjából kétszerese az alapméretnek, így a pixel szám négyszeres lesz. A nagyobb tényezők általában élesebb szöveget adnak nagyítás vagy magas felbontású kimenet esetén, de a memóriahasználatot és a fájlméretet is növelik. Az 1‑nél kisebb tényezők kisebb, kevésbé részletgazdag képeket eredményeznek. Egyenlő tényezők megőrzik a bekezdés méretarányát; a különböző vízszintes és függőleges tényezők önállóan nyújtják a kimenetet.
+Az `1` skálafaktor az adott tengelyt az alap pixelméretén tartja. Például a `2` mindkét tényező esetén olyan képet eredményez, amelynek szélessége és magassága nagyjából kétszerese az alap méretnek, ami négyszeres pixel számot jelent. A nagyobb tényezők általában élesebb szöveget adnak nagyítás vagy nagy felbontású kimenet esetén, de növelik a memóriafogyasztást és a fájlméretet. Az `1`‑nél kisebb tényezők kisebb részletességű képet hoznak. A bekezdés képarányának megőrzéséhez használjon egyenlő tényezőket; a különböző vízszintes és függőleges tényezők önállóan nyújtják a kimenetet.
 
-Egész alakzat renderelése az [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) segítségével akkor hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy egyéb vizuális kontextusát. Egy csak bekezdés‑képhez használja az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) metódust.
+Egy egész alakzat renderelése a [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--)‑vel akkor hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, keretét vagy egyéb vizuális kontextusát. Egy csak bekezdés‑képhez használja az [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--)‑t.
 
 ## **GYIK**
 
-**Teljesen letiltható a sorok tördelése egy szövegdobozban?**
+**Teljesen le tudom tiltani a sortörést egy szövegkeretben?**
 
-Igen. Az [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) beállításával letiltható a tördelés, így a sorok nem törnek meg a szövegdoboz szélén.
+Igen. Állítsa a [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) értékét a sortörés letiltásához, így a sorok nem törnek meg a szövegkeret szélén.
 
-**Hogyan kaphatom meg egy adott bekezdés pontos helyi határait a dián?**
+**Hogyan kaphatom meg egy adott bekezdés pontos dián lévő határait?**
 
-Használja az [IParagraph.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getRect--) metódust a bekezdés határoló téglalapjának lekéréséhez. Az [IPortion.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getRect--) egy egyedi rész határait adja vissza.
+Használja az [IParagraph.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getRect--) metódust a bekezdés határoló téglalapjának lekérdezéséhez. Az [IPortion.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getRect--) egy adott szakasz határait adja meg.
 
-**Hol szabályozható a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt)?**
+**Hol van a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt) vezérelve?**
 
-Az [IParagraphFormat.setAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setAlignment-int-) bekezdés‑szintű beállítás, amely a teljes bekezdésre vonatkozik, függetlenül az egyes részek formázásától.
+Az [IParagraphFormat.setAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setAlignment-int-) egy bekezdés‑szintű beállítás, amely a teljes bekezdésre vonatkozik, függetlenül az egyes szakaszok formázásától.
 
-A különböző betűméretű részek függőleges igazításához lásd a [Align Fonts Within a Line](/slides/hu/androidjava/text-formatting/#align-fonts-within-a-line) szakaszt.
+A különböző betűméretű szakaszok függőleges igazításához egy soron belül lásd a [Align Fonts Within a Line](/slides/hu/androidjava/text-formatting/#align-fonts-within-a-line) cikket.
 
-**Beállítható a nyelvi ellenőrzés csak a bekezdés egy részére?**
+**Beállíthatom a helyesírás-nyelvet a bekezdés egy részére?**
 
-Igen. Az [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) beállításával egyes részekhez meghatározható a nyelv, így egy bekezdés több nyelvet is tartalmazhat.
+Igen. Állítsa be az [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-)‑t az egyes szakaszokhoz, így egy bekezdés több nyelven is tartalmazhat szöveget.

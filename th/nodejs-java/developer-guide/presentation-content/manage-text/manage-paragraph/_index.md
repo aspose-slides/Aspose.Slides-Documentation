@@ -1,5 +1,5 @@
 ---
-title: จัดการย่อข้อความ PowerPoint ใน JavaScript
+title: จัดการย่อหน้าข้อความ PowerPoint ใน JavaScript
 linktitle: จัดการย่อหน้า
 type: docs
 weight: 40
@@ -8,47 +8,47 @@ aliases:
   - /nodejs-java/paragraph/
   - /nodejs-java/portion/
 keywords:
-- เพิ่มข้อความ
-- เพิ่มย่อหน้า
-- จัดการข้อความ
-- จัดการย่อหน้า
-- จัดการหัวข้อรายการ
-- การเยื้องย่อหน้า
-- การเยื้องห้อย
-- หัวข้อรายการย่อหน้า
-- รายการลำดับเลข
-- รายการหัวข้อ
-- คุณสมบัติย่อหน้า
-- นำเข้า HTML
-- ข้อความเป็น HTML
-- ย่อหน้าเป็น HTML
-- ย่อหน้าเป็นรูปภาพ
-- ข้อความเป็นรูปภาพ
-- ส่งออกย่อหน้า
-- PowerPoint
-- การนำเสนอ
-- Node.js
-- JavaScript
-- Aspose.Slides
-description: "เรียนรู้วิธีสร้างและกำหนดรูปแบบย่อหน้า, ส่วนย่อย, หัวข้อรายการ, รายการลำดับเลข, การเยื้อง, เนื้อหา HTML, และรูปภาพย่อหน้าด้วย Aspose.Slides สำหรับ Node.js ผ่าน Java."
+  - เพิ่มข้อความ
+  - เพิ่มย่อหน้า
+  - จัดการข้อความ
+  - จัดการย่อหน้า
+  - จัดการหัวข้อ
+  - ย่อหน้าการเยื้อง
+  - ย่อหน้ายืดห้อย
+  - หัวข้อย่อหน้า
+  - รายการลำดับเลข
+  - รายการหัวข้อ
+  - คุณสมบัติจัดรูปแบบย่อหน้า
+  - นำเข้า HTML
+  - ข้อความเป็น HTML
+  - ย่อหน้าเป็น HTML
+  - ย่อหน้าเป็นภาพ
+  - ข้อความเป็นภาพ
+  - ส่งออกย่อหน้า
+  - PowerPoint
+  - งานนำเสนอ
+  - Node.js
+  - JavaScript
+  - Aspose.Slides
+description: "เรียนรู้วิธีสร้างและกำหนดรูปแบบย่อหน้า, ส่วน, bullet, รายการลำดับเลข, การเยื้อง, เนื้อหา HTML, และรูปภาพย่อหน้าด้วย Aspose.Slides สำหรับ Node.js ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides สำหรับ Node.js ผ่าน Java แสดงข้อความเป็นโครงสร้างชั้นของกรอบข้อความ, ย่อหน้า, และส่วนย่อย:
+Aspose.Slides สำหรับ Node.js ผ่าน Java แสดงข้อความเป็นโครงสร้างของกรอบข้อความ, ย่อหน้า, และส่วน:
 
-* [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/) เป็นตัวบรรจุข้อความในรูปทรงและให้เข้าถึงคอลเลกชันย่อหน้า
-* [Paragraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/) แสดงย่อหน้าเดียวในกรอบข้อความและให้เข้าถึงส่วนย่อยและการกำหนดรูปแบบระดับย่อหน้า
-* [Portion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/) เป็นการทำงานของข้อความภายในย่อหน้า แต่ละส่วนย่อยสามารถมีข้อความและการกำหนดรูปแบบระดับอักขระของตนเองได้
+* [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/) แสดงถึงคอนเทนเนอร์ของข้อความในรูปทรงและให้เข้าถึงคอลเลกชันย่อหน้า
+* [Paragraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/) แสดงถึงย่อหน้าเดียวในกรอบข้อความและให้เข้าถึงส่วนและการจัดรูปแบบระดับย่อหน้า
+* [Portion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/) แสดงถึงการรันข้อความภายในย่อหน้า แต่ละส่วนสามารถมีข้อความและการจัดรูปแบบระดับอักขระของตนเอง
 
-ย่อหน้าจึงสามารถบรรจุข้อความที่มีแบบอักษร, สี, ขนาด, และการกำหนดรูปแบบอื่น ๆ ที่แตกต่างกันโดยใช้หลายส่วนย่อย
+ดังนั้น ย่อหน้าจึงสามารถมีข้อความที่มีแบบอักษร, สี, ขนาด, และการจัดรูปแบบอื่น ๆ ที่แตกต่างกันได้โดยใช้หลายส่วน
 
-## **สร้างและกำหนดรูปแบบย่อหน้า**
+## **สร้างและจัดรูปแบบย่อหน้า**
 
-สร้างย่อหน้าในกรอบข้อความของรูปทรงและใช้ส่วนย่อยเพื่อกำหนดรูปแบบการทำงานของข้อความแต่ละส่วน ข้อความนี้แสดงวิธีรวมหลายส่วนย่อยภายในแต่ละย่อหน้าและใช้สี, ขนาดแบบอักษร, และสไตล์ที่ต่างกัน
+สร้างย่อหน้าในกรอบข้อความของรูปทรงและใช้ส่วนเพื่อจัดรูปแบบการรันข้อความแต่ละส่วน ส่วนนี้จะแสดงวิธีการรวมหลายส่วนภายในแต่ละย่อหน้าและใช้สี, ขนาดแบบอักษร, และสไตล์ที่ต่างกัน
 
-### **สร้างย่อหน้าด้วยหลายส่วนย่อย**
+### **สร้างย่อหน้าด้วยหลายส่วน**
 
-ตัวอย่าง JavaScript ต่อไปนี้สร้างย่อหน้า 3 ย่อหน้า แต่ละย่อหน้าเป็นส่วนย่อยข้อความ 3 ส่วนในคอลเลกชันที่ส่งกลับโดย [Paragraph.getPortions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/getportions/) มันใช้ย่อหน้าเริ่มต้นและส่วนย่อยว่างเปล่าของมันซ้ำ แล้วเพิ่มย่อหน้าและส่วนย่อยที่เหลือ การกำหนดรูปแบบทำผ่าน [Portion.getPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getportionformat/) ส่วนแรกในแต่ละย่อหน้าเป็นสีแดง, หนา, ขนาด 15 จุด; ส่วนที่สองเป็นสีน้ำเงิน, ตัวเอียง, ขนาด 18 จุด; ส่วนที่สามคงรูปแบบเริ่มต้นไว้:
+ตัวอย่าง JavaScript ต่อไปนี้สร้างย่อหน้า 3 ย่อหน้า, แต่ละย่อหน้ามีการรันข้อความ 3 ส่วนในคอลเลกชันที่คืนค่าจาก [Paragraph.getPortions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getPortions) โดยใช้ย่อหน้าเริ่มต้นและส่วนเปล่าที่มีอยู่แล้ว, จากนั้นจึงเพิ่มย่อหน้าและส่วนที่เหลือ การจัดรูปแบบทำผ่าน [Portion.getPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getPortionFormat): ส่วนแรกของแต่ละย่อหน้าเป็นสีแดง, ตัวหนา, ขนาด 15 พอยต์; ส่วนที่สองเป็นสีน้ำเงิน, ตัวเอียง, ขนาด 18 พอยต์; ส่วนที่สามรักษาการจัดรูปแบบเริ่มต้นไว้:
 
 ```javascript
 var aspose = aspose || {};
@@ -108,13 +108,13 @@ try {
 
 ## **สร้างรายการแบบหัวข้อและลำดับเลข**
 
-จัดระเบียบข้อความย่อหน้าเป็นรายการโดยใช้สัญลักษณ์, ตัวเลข, หรือรูปภาพแบบกำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการกำหนดรูปแบบหัวข้อ, รายการหลายระดับ, และตัวเลขเริ่มต้นแบบกำหนดเอง
+จัดระเบียบข้อความย่อหน้าเป็นรายการด้วยสัญลักษณ์, ตัวเลข, หรือภาพที่กำหนดเอง ตัวอย่างในส่วนนี้ครอบคลุมการจัดรูปแบบหัวข้อ, รายการหลายระดับ, และการกำหนดหมายเลขเริ่มต้นแบบกำหนดเอง
 
 ### **สร้างรายการหัวข้อหรือรายการลำดับเลข**
 
-หัวข้อและการตั้งหมายเลขทำให้รายการที่เกี่ยวข้องอ่านง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการถูกกำหนดผ่าน [BulletFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/)
+หัวข้อและการนับลำดับทำให้รายการที่เกี่ยวข้องอ่านง่ายขึ้น ใน Aspose.Slides การตั้งค่ารายการกำหนดผ่าน [BulletFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/)
 
-ตัวอย่าง JavaScript นี้เพิ่มหัวข้อสัญลักษณ์และรายการลำดับเลขในกรอบข้อความเดียวกัน [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/settype/) เลือกประเภทหัวข้อ, ขณะที่ [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setchar/) ระบุสัญลักษณ์และ [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setnumberedbulletstyle/) เลือกสไตล์การลำดับเลข รายการทั้งสองใช้หัวข้อสีดำ มีความสูง 100% และเยื้องย่อหน้า 25 จุด:
+ตัวอย่าง JavaScript นี้เพิ่มหัวข้อสัญลักษณ์และรายการลำดับเลขในกรอบข้อความเดียวกัน [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setType) เลือกประเภทหัวข้อ, ขณะที่ [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setChar) ระบุสัญลักษณ์และ [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setNumberedBulletStyle) เลือกสไตล์การนับเลข ทั้งสองรายการใช้หัวข้อสีดำความสูง 100% และระยะย่อหน้าตั้งค่าเป็น 25 พอยต์:
 
 ```javascript
 var aspose = aspose || {};
@@ -157,11 +157,11 @@ try {
 }
 ```
 
-### **ใช้หัวข้อรูปภาพ**
+### **ใช้หัวข้อภาพ**
 
-หัวข้อรูปภาพทำให้คุณใช้รูปภาพกำหนดเองแทนสัญลักษณ์หรือหมายเลข
+หัวข้อภาพให้คุณใช้ภาพกำหนดเองแทนสัญลักษณ์หรือหมายเลข
 
-ตัวอย่าง JavaScript นี้โหลด `image.png` จากไดเรกทอรีทำงานของแอปพลิเคชัน, เพิ่มรูปภาพไปยังคอลเลกชันรูปภาพของงานนำเสนอเป็น [PPImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ppimage/) และใช้เป็นหัวข้อย่อหน้า มันเรียก [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/settype/) เพื่อใช้หัวข้อรูปภาพและกำหนดรูปภาพผ่าน [BulletFormat.getPicture](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/getpicture/) [BulletFormat.setHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setheight/) ตั้งค่าเป็น 100% เพื่อกำหนดขนาดหัวข้อสัมพันธ์กับข้อความย่อหน้า:
+ตัวอย่าง JavaScript นี้โหลด `image.png` จากไดเรกทอรีทำงานของแอปพลิเคชัน, เพิ่มภาพลงในคอลเลกชันภาพของงานนำเสนอเป็น [PPImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ppimage/) และใช้เป็นหัวข้อย่อหน้า มันเรียก [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setType) เพื่อใช้หัวข้อภาพและกำหนดภาพผ่าน [BulletFormat.getPicture](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#getPicture) [BulletFormat.setHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setHeight) ตั้งค่าเป็น 100% เพื่อกำหนดขนาดหัวข้อสัมพันธ์กับข้อความย่อหน้า:
 
 ```javascript
 var aspose = aspose || {};
@@ -200,9 +200,9 @@ try {
 
 ### **สร้างรายการหลายระดับ**
 
-ตั้งค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setdepth/) เพื่อจัดย่อหน้าให้อยู่ที่ระดับต่าง ๆ ของรายการ ระดับบนสุดมีความลึก `0`
+กำหนดค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setDepth) เพื่อวางย่อหน้าในระดับต่าง ๆ ของรายการ ระดับบนสุดมีความลึก `0`
 
-ตัวอย่าง JavaScript นี้กำหนดค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setdepth/) จาก 0 ถึง 3 ให้กับย่อหน้า 4 ย่อหน้า สร้างโครงสร้างชั้นภายในกรอบข้อความเดียวกัน ย่อหน้าแต่ละข้อใช้หัวข้อสัญลักษณ์, โดย [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setchar/) สลับระหว่างหัวข้อกลมและขีดเพื่อแยกระดับที่อยู่ถัดกัน:
+ตัวอย่าง JavaScript นี้กำหนดค่า [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setDepth) ตั้งแต่ 0 ถึง 3 ให้กับย่อหน้า 4 ย่อหน้า, สร้างโครงสร้างชั้นในกรอบข้อความเดียวแต่ละย่อหน้าใช้หัวข้อสัญลักษณ์, โดย [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setChar) สลับระหว่างหัวข้อกลมและขีดเพื่อแยกระดับที่อยู่ติดกัน:
 
 ```javascript
 var aspose = aspose || {};
@@ -260,11 +260,11 @@ try {
 }
 ```
 
-### **เริ่มรายการลำดับเลขด้วยค่ากำหนดเอง**
+### **เริ่มรายการลำดับเลขที่ค่ากำหนดเอง**
 
-ใช้ [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setnumberedbulletstartwith/) เพื่อกำหนดหมายเลขเริ่มต้นที่แสดงสำหรับย่อหน้าลำดับเลข
+ใช้ [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) เพื่อตั้งค่าตัวเลขเริ่มต้นที่แสดงสำหรับย่อหน้าแบบลำดับเลข
 
-ตัวอย่าง JavaScript นี้ตั้งค่า [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/settype/) ให้ใช้การลำดับเลขสำหรับย่อหน้า 3 ตัวและกำหนดค่า [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setnumberedbulletstartwith/) เป็น 2, 3, และ 7 ค่าที่เริ่มต้นถูกตั้งแยกตามแต่ละย่อหน้า ทำให้หมายเลขที่แสดงข้ามค่าได้:
+ตัวอย่าง JavaScript นี้ตั้งค่า [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setType) เพื่อใช้การนับเลขสำหรับย่อหน้า 3 ย่อหน้าและกำหนดค่า [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) เป็น 2, 3, และ 7 ค่าที่เริ่มต้นถูกกำหนดแยกต่างหากสำหรับแต่ละย่อหน้า ทำให้ตัวเลขที่แสดงข้ามค่าบางค่า:
 
 ```javascript
 var aspose = aspose || {};
@@ -303,17 +303,17 @@ try {
 }
 ```
 
-## **ควบคุมการจัดวางย่อหน้าและคุณสมบัติสิ้นสุด**
+## **ควบคุมการจัดวางและคุณสมบัติส่วนท้ายของย่อหน้า**
 
-ปรับระยะขอบและเยื้องของย่อหน้าเพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดที่ตัดบรรทัด คุณยังสามารถกำหนดรูปแบบเครื่องหมายสิ้นสุดของย่อหน้าแยกจากส่วนข้อความที่มองเห็นได้
+ปรับระยะขอบและดัชนีของย่อหน้าเพื่อควบคุมตำแหน่งของบรรทัดแรกและบรรทัดต่อเนื่อง คุณยังสามารถจัดรูปแบบสัญลักษณ์ส่วนท้ายของย่อหน้าแยกต่างหากจากส่วนข้อความที่มองเห็นได้
 
-### **ตั้งค่าเยื้องบรรทัดแรก**
+### **ตั้งค่าดัชนีบรรทัดแรก**
 
-ใช้เมธอด [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) เพื่อควบคุมเยื้องบรรทัดแรกของย่อหน้า การตั้งค่านี้จะย้ายบรรทัดแรกเท่านั้นตามระยะห่างจากขอบซ้ายของย่อหน้า ค่าบวกจะเลื่อนบรรทัดแรกไปทางขวา ส่วนบรรทัดที่เหลือคงอยู่ตามแนวของเนื้อย่อหน้า
+ใช้เมธอด [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) เพื่อควบคุมดัชนีบรรทัดแรกของย่อหน้า การตั้งค่านี้จะย้ายบรรทัดแรกเท่านั้นสัมพันธ์กับระยะขอบซ้ายของย่อหน้า ค่าเป็นบวกจะเลื่อนบรรทัดแรกไปขวา, ส่วนบรรทัดที่เหลือคงตำแหน่งเดิม
 
-ใช้ [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) เมื่อคุณต้องการย้ายย่อหน้าทั้งหมด ใช้ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) เมื่อคุณต้องการย้ายบรรทัดแรกเท่านั้น
+ใช้ [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) เมื่อคุณต้องการย้ายย่อหน้าทั้งหมด ใช้ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) เมื่อคุณต้องการย้ายเฉพาะบรรทัดแรก
 
-ตัวอย่างต่อไปนี้ให้ย่อหน้า 3 ย่อหน้ามี [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) ที่ 20 จุด และค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) ที่ 0, 20, และ 40 จุด บรรทัดแรกเริ่มที่ระยะห่างที่เพิ่มขึ้นเรื่อย ๆ ขณะที่บรรทัดตัดต่อคงระยะขอบซ้ายเท่าเดิม:
+ตัวอย่างต่อไปนี้ให้ย่อหน้า 3 ย่อหน้ามี [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) เท่ากับ 20 พอยต์และค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) เป็น 0, 20, และ 40 พอยต์บรรทัดแรกเริ่มที่ระยะห่างที่เพิ่มขึ้นเรื่อย ๆ ในขณะที่บรรทัดต่อเนื่องคงระยะขอบซ้ายเท่าเดิม:
 
 ```javascript
 var aspose = aspose || {};
@@ -366,17 +366,17 @@ try {
 
 ผลลัพธ์:
 
-![เยื้องบรรทัดแรกของย่อหน้า](first_line_indent.png)
+![การตั้งค่าดัชนีบรรทัดแรกของย่อหน้า](first_line_indent.png)
 
-### **ตั้งค่าเยื้องห้อย**
+### **ตั้งค่าดัชนีห้อย**
 
-เยื้องห้อยคือการจัดวางย่อหน้าโดยที่บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยเมธอด [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) ตั้งค่าเยื้องเป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายสัมพันธ์กับเนื้อย่อหน้า
+ดัชนีห้อยคือการจัดวางย่อหน้าโดยที่บรรทัดแรกเริ่มอยู่ด้านซ้ายของบรรทัดที่เหลือ ใน Aspose.Slides คุณสร้างเอฟเฟกต์นี้ด้วยเมธอด [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) ตั้งค่าดัชนีเป็นค่าลบเพื่อย้ายบรรทัดแรกไปทางซ้ายสัมพันธ์กับเนื้อหาย่อหน้า
 
-โดยปฏิบัติ, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) กำหนดตำแหน่งซ้ายของเนื้อย่อหน้า, และ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) กำหนดตำแหน่งของบรรทัดแรกสัมพันธ์กับขอบซ้ายนั้น เพื่อสร้างเยื้องห้อยให้ตั้งขอบซ้ายเป็นค่าบวกและเยื้องเป็นค่าลบ
+โดยปฏิบัติ, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) กำหนดตำแหน่งซ้ายของเนื้อหาย่อหน้า, และ [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) กำหนดตำแหน่งของบรรทัดแรกสัมพันธ์กับระยะขอบนั้น เพื่อตั้งดัชนีห้อย ให้ตั้งระยะขอบซ้ายเป็นบวกและดัชนีเป็นลบ
 
-การกำหนดรูปแบบนี้เป็นประโยชน์สำหรับบรรณานุกรม, การอ้างอิง, รายการอภิธานศัพท์, และย่อหน้าอื่น ๆ ที่ต้องการให้บรรทัดตัดต่อจัดชิดกับเนื้อย่อหน้าแทนที่จะชิดกับอักขระแรกของบรรทัดแรก
+การจัดรูปแบบนี้มีประโยชน์สำหรับบรรณานุกรม, อ้างอิง, รายการอภิธานศัพท์, และย่อหน้าอื่น ๆ ที่บรรทัดต่อเนื่องต้องจัดแนวอยู่ใต้เนื้อหาย่อหน้า ไม่ใช่ใต้ตัวอักษรแรกของบรรทัดแรก
 
-ตัวอย่าง JavaScript ต่อไปนี้จับคู่ค่า [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) ที่ 40 และ 60 จุด กับค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) ที่ -20 และ -30 จุด ในแต่ละย่อหน้า บรรทัดแรกเริ่มอยู่ทางซ้ายของบรรทัดที่ตัดต่อ; ย่อหน้าที่สองมีเยื้องห้อยลึกขึ้น:
+ตัวอย่าง JavaScript ต่อไปนี้จับคู่วค่า [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) 40 และ 60 พอยต์กับค่า [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) -20 และ -30 พอยต์ ในแต่ละย่อหน้า บรรทัดแรกเริ่มอยู่ด้านซ้ายของบรรทัดต่อเนื่อง; ย่อหน้าที่สองมีดัชนีห้อยลึกกว่า:
 
 ```javascript
 var aspose = aspose || {};
@@ -421,11 +421,11 @@ try {
 
 ผลลัพธ์:
 
-![เยื้องห้อยของย่อหน้า](hanging_indent.png)
+![การตั้งค่าดัชนีห้อยของย่อหน้า](hanging_indent.png)
 
-### **ตั้งค่าคุณสมบัติรันสิ้นสุดของย่อหน้า**
+### **ตั้งค่าคุณสมบัติส่วนท้ายของย่อหน้า**
 
-เมธอด [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/setendparagraphportionformat/) ควบคุมการกำหนดรูปแบบของเครื่องหมายสิ้นสุดย่อหน้า ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portionformat/) ที่มี [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) ตั้งเป็น 48 จุดและ [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLatinFont) ตั้งเป็น Times New Roman จากนั้นกำหนดรูปแบบนี้ให้กับเครื่องหมายสิ้นสุดของย่อหน้าที่สองโดยไม่กระทบต่อส่วนข้อความที่มองเห็นได้:
+เมธอด [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) ควบคุมการจัดรูปแบบของสัญลักษณ์ส่วนท้ายของย่อหน้า ตัวอย่างต่อไปนี้สร้าง [PortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portionformat/) โดยตั้งค่า [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) เป็น 48 พอยต์และ [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLatinFont) เป็น Times New Roman จากนั้นกำหนดรูปแบบนี้ให้กับสัญลักษณ์ส่วนท้ายของย่อหน้าที่สองโดยไม่กระทบส่วนข้อความที่มองเห็น:
 
 ```javascript
 var aspose = aspose || {};
@@ -459,15 +459,15 @@ try {
 }
 ```
 
-## **นับจำนวนบรรทัดที่เรนเดอร์**
+## **นับจำนวนบรรทัดที่แสดงผล**
 
-สำหรับกฎของย่อหน้าที่ส่งผลต่อการตัดบรรทัดอัตโนมัติและเครื่องหมายวรรคตอนที่ตำแหน่งสุดท้ายของบรรทัด ดู [Control Line Breaking](/slides/th/nodejs-java/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/nodejs-java/text-formatting/#control-hanging-punctuation)
+สำหรับกฎของย่อหน้าที่ส่งผลต่อการตัดบรรทัดอัตโนมัติและเครื่องหมายวรรคตอนที่ส่วนท้ายบรรทัด, ดู [Control Line Breaking](/slides/th/nodejs-java/text-formatting/#control-line-breaking) และ [Control Hanging Punctuation](/slides/th/nodejs-java/text-formatting/#control-hanging-punctuation)
 
-ใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) เพื่อคืนค่าจำนวนบรรทัดที่ย่อหน้าครอบครองหลังจากการวางตำแหน่งข้อความรวมถึงการตัดบรรทัดอัตโนมัติ สิ่งนี้มีประโยชน์เมื่อทำการตรวจสอบความยาวข้อความและการจัดวางในเทมเพลตพรีเซนเทชั่น
+ใช้เมธอด [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) เพื่อนับจำนวนบรรทัดที่ย่อหน้าใช้หลังจากการจัดวางข้อความ, รวมถึงการตัดบรรทัดอัตโนมัติ นี่เป็นประโยชน์เมื่อทำการตรวจสอบความยาวข้อความและการจัดวางในเทมเพลตพรีเซนเทชัน
 
-ย่อหน้าเป็นรายการหนึ่งใน [TextFrame.getParagraphs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/getparagraphs/) และอาจครอบคลุมหลายบรรทัดที่เรนเดอร์ การใส่การตัดบรรทัดโดยชัดเจนภายในย่อหน้าจะบังคับให้ขึ้นบรรทัดใหม่โดยไม่สร้างย่อหน้าใหม่ การตัดบรรทัดอัตโนมัติสร้างบรรทัดตามความกว้างที่มีโดยไม่แทรกอักขระตัดบรรทัดลงในข้อความ ดังนั้นการนับจำนวนย่อหน้าหรืออักขระตัดบรรทัดจึงไม่ให้จำนวนบรรทัดที่เรนเดอร์ได้
+ย่อหน้าเป็นรายการหนึ่งใน [TextFrame.getParagraphs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParagraphs) และอาจครอบคลุมหลายบรรทัดที่แสดง ผลลัพธ์ของการตัดบรรทัดแบบชัดเจนภายในย่อหน้าจะทำให้เกิดบรรทัดใหม่โดยไม่สร้างย่อหน้าใหม่ การตัดบรรทัดอัตโนมัติสร้างบรรทัดตามความกว้างที่มีอยู่โดยไม่ใส่โค้ดตัดบรรทัดในข้อความ ดังนั้นการนับย่อหน้าหรืออักขระตัดบรรทัดไม่ได้ให้จำนวนบรรทัดที่แสดงจริง
 
-ตัวอย่างต่อไปนี้สร้างรูปทรงข้อความ, นับบรรทัดของมัน, ลดความกว้างของรูปทรง, แล้วแทนที่ข้อความด้วยสตริงสั้นกว่า ตัวอย่างเปิดใช้การตัดบรรทัดด้วย [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setwraptext/) และปิดการปรับขนาดอัตโนมัติด้วย [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setautofittype/) เพื่อให้ความกว้างของรูปทรงควบคุมการตัดบรรทัดโดยไม่ย่อข้อความหรือปรับขนาดรูปทรงโดยอัตโนมัติ การวัดแต่ละครั้งใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) มิติของรูปทรงเป็นหน่วยจุด ในที่สุดตัวอย่างเพิ่มย่อหน้าอีกหนึ่งย่อหน้าและรวมจำนวนบรรทัดทั้งหมดของกรอบข้อความ:
+ตัวอย่างต่อไปนี้สร้างรูปร่างข้อความ, นับบรรทัด, ลดความกว้างของรูปร่าง, และจากนั้นแทนที่ข้อความด้วยสตริงสั้น ผลตัวอย่างเปิดการตัดบรรทัดด้วย [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setWrapText) และปิดการปรับอัตโนมัติด้วย [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setAutofitType) เพื่อให้ความกว้างของรูปร่างควบคุมการตัดบรรทัดโดยไม่ย่อหรือปรับขนาดรูปร่างอัตโนมัติ การวัดแต่ละครั้งใช้ [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) มิติของรูปร่างเป็นพอยต์ สุดท้ายตัวอย่างเพิ่มย่อหน้าอีกหนึ่งและรวมจำนวนบรรทัดทั้งหมดของกรอบข้อความ
 
 ```javascript
 var aspose = aspose || {};
@@ -510,19 +510,19 @@ try {
 }
 ```
 
-ด้วยข้อความและมิติเหล่านี้ การลดความกว้างของรูปทรงจะเพิ่มจำนวนบรรทัด, ขณะที่การแทนที่ข้อความด้วยสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่แน่นอนอาจแตกต่างตามความพร้อมใช้งานของแบบอักษรและการแทนที่, ขนาดแบบอักษร, ระยะขอบ, ระยะเยื้อง, การตัดบรรทัด, และการตั้งค่าการปรับขนาดอัตโนมัติ ใช้แบบอักษรและการตั้งค่าการจัดวางที่กำหนดสำหรับสภาพแวดล้อมเป้าหมายเมื่อทำการตรวจสอบเทมเพลต
+ด้วยข้อความและมิติเหล่านี้ การลดความกว้างของรูปร่างจะเพิ่มจำนวนบรรทัด, ขณะที่การแทนที่ข้อความด้วยสตริงสั้นจะลดจำนวนบรรทัด จำนวนที่แน่นอนอาจแตกต่างตามแบบอักษรที่พร้อมใช้งานและการแทนที่, ขนาดแบบอักษร, ระยะขอบ, การเยื้อง, การตัดบรรทัด, และการตั้งค่า Autofit ใช้แบบอักษรและการตั้งค่าการจัดวางที่ตั้งใจสำหรับสภาพแวดล้อมเป้าหมายเมื่อทำการตรวจสอบเทมเพลต
 
-จำนวนบรรทัดเพียงอย่างเดียวไม่ได้กำหนดว่าข้อความจะล้นคอนเทนเนอร์หรือไม่ ความสูงที่ใช้ได้, ความสูงของบรรทัด, ระยะห่างระหว่างย่อหน้าและบรรทัด, และพฤติกรรมการปรับขนาดอัตโนมัติทั้งหมดมีผล; แม้บรรทัดเดียวก็อาจเกินความกว้างที่ใช้ได้เมื่อปิดการตัดบรรทัด
+จำนวนบรรทัดเพียงอย่างเดียวไม่ได้บ่งบอกว่าข้อความล้นจากคอนเทนเนอร์หรือไม่ ความสูงที่พร้อมใช้งาน, ความสูงของบรรทัด, ระยะห่างระหว่างย่อหน้าและบรรทัด, และพฤติกรรม Autofit ก็มีผลเช่นกัน; แม้บรรทัดเดียวก็อาจเกินความกว้างที่พร้อมใช้งานเมื่อปิดการตัดบรรทัด
 
 ## **นำเข้าและส่งออกเนื้อหาย่อหน้า**
 
-ใช้ HTML เพื่อนำข้อความเข้าสู่พรีเซนเทชั่นหรือส่งออกย่อหน้าที่มีอยู่เพื่อใช้งานภายนอก ส่วนนี้ยังแสดงวิธีเรนเดอร์ย่อหน้าแต่ละรายการเป็นรูปภาพ รวมถึงย่อหน้าในเซลล์ตารางด้วย
+ใช้ HTML เพื่อนำข้อความเข้าสู่พรีเซนเทชันหรือส่งออกย่อมาที่มีอยู่เพื่อใช้นอกงานนี้ ส่วนนี้ยังแสดงวิธีการแสดงย่อหน้าต่าง ๆ เป็นภาพ, รวมถึงย่อหน้าในเซลล์ตาราง
 
-### **นำเข้า HTML เป็นข้อความในย่อหน้า**
+### **นำเข้า HTML ไปย่อหน้า**
 
-ใช้ [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/addfromhtml/) เพื่อแปลงมาร์กอัป HTML เป็นย่อหน้าและส่วนย่อยในกรอบข้อความ
+ใช้เมธอด [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#addFromHtml) เพื่อแปลงมาร์กอัป HTML เป็นย่อหน้าและส่วนในกรอบข้อความ
 
-ตัวอย่าง JavaScript นี้อ่าน HTML จาก `file.html` ในไดเรกทอรีทำงานของแอปพลิเคชันและส่งมาร์กอัปไปยัง [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/addfromhtml/) มันลบย่อหน้าเริ่มต้นของกรอบข้อความเพื่อให้กรอบมีเฉพาะเนื้อหาที่นำเข้า รูปทรงสี่เหลี่ยมทำให้มีขอบ 10 จุดในแต่ละด้านของสไลด์:
+ตัวอย่าง JavaScript นี้อ่าน HTML จาก `file.html` ในไดเรกทอรีทำงานของแอปพลิเคชันและส่งมาร์กอัปให้กับ [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#addFromHtml) มันลบย่อหน้าเริ่มต้นของกรอบข้อความเพื่อให้กรอบมีเพียงเนื้อหาที่นำเข้าเท่านั้น รูปร่างสี่เหลี่ยมทิ้งระยะขอบ 10 พอยต์ทุกด้านของสไลด์:
 
 ```javascript
 var aspose = aspose || {};
@@ -550,16 +550,16 @@ try {
 
 ### **ส่งออกข้อความย่อหน้าเป็น HTML**
 
-ใช้ [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/exporttohtml/) เพื่อส่งออกช่วงย่อหน้าที่เลือกเป็น HTML เมื่อใช้ข้อความพรีเซนเทชั่นบนเว็บไซต์ คุณอาจต้องการรักษาการเน้นในระดับท้องถิ่นโดยไม่ต้องนำฟอนต์, ขนาด, หรือสไตล์กล่องข้อความของพรีเซนเทชั่นไปด้วย ตั้งค่า [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/settextinheritancelimit/) เพื่อควบคุมว่าตัวแปลงจะสืบทอดการกำหนดรูปแบบไกลแค่ไหน
+ใช้เมธอด [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#exportToHtml) เพื่อส่งออกรายย่อหน้าที่เลือกเป็น HTML เมื่อนำข้อความพรีเซนเทชันไปใช้บนเว็บไซต์ คุณอาจต้องการรักษาความเน้นแบบท้องถิ่นโดยไม่ต้องพาแบบอักษร, ขนาด, หรือสไตล์ของกล่องข้อความของพรีเซนเทชันไปด้วย ตั้งค่า [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) เพื่อควบคุมระยะที่ตัวส่งออกตามการสืบทอดการจัดรูปแบบ
 
-ดาวน์โหลด [ตัวอย่างพรีเซนเทชั่น](text-inheritance.pptx) แล้ววางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกมีรูปทรงข้อความที่มีข้อความ "Inherited text; explicit red 18pt" อินพุตมีการใช้หลายระดับของการกำหนดรูปแบบอย่างเจตนา:
+ดาวน์โหลด [ตัวอย่างพรีเซนเทชัน](text-inheritance.pptx) และวางไว้ในไดเรกทอรีทำงานของแอปพลิเคชัน สไลด์แรกมีรูปทรงข้อความหนึ่งรูปที่มีข้อความ “Inherited text; explicit red 18pt”. อินพุตใช้งานหลายระดับการจัดรูปแบบโดยเจตนา:
 
-- สไตล์ข้อความเริ่มต้นของพรีเซนเทชั่นใช้ Calibri ขนาด 28 pt
-- สไตล์ข้อความระดับแรกของกรอบข้อความใช้ข้อความสีน้ำเงินและตัวเอียง
+- สไตล์ข้อความเริ่มต้นของพรีเซนเทชันกำหนด Calibri ขนาด 28 pt
+- สไตล์ข้อความระดับแรกของกรอบข้อความกำหนดข้อความสีน้ำเงินและอิตาลิก
 - ย่อหน้ากำหนดข้อความหนาอย่างชัดเจน
-- ส่วนที่สอง "explicit red 18pt" กำหนดข้อความสีแดงและขนาด 18 pt อย่างชัดเจน
+- ส่วนที่สอง, “explicit red 18pt”, ตั้งค่าสีแดงและขนาด 18 pt อย่างชัดเจน
 
-ตัวอย่างเต็มต่อไปนี้ส่งออกย่อหน้าเดียวกันสามครั้ง มันส่งผ่าน [TextToHtmlConversionOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/) ไปยังเมธอดส่งออกและเขียนผลลัพธ์แต่ละอันเป็นไฟล์ HTML UTF-8 แยกกัน:
+ตัวอย่างครบถ้วนต่อไปนี้ส่งออกย่อหน้าเดียวกันสามครั้ง มันส่งค่า [TextToHtmlConversionOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/) ให้กับเมธอดส่งออกและเขียนผลลัพธ์แต่ละอันเป็นไฟล์ HTML UTF‑8 แยกไฟล์:
 
 ```javascript
 var aspose = aspose || {};
@@ -597,23 +597,53 @@ try {
 }
 ```
 
-HTML ที่สร้างมี CSS ต่อไปนี้สำหรับส่วนแรก "Inherited text; " ตารางแสดงการประกาศที่เกี่ยวข้อง; คุณสมบัติเพิ่มเติมที่สร้างจะถูกละเว้นเพื่อความกระชับ
+HTML ที่สร้างขึ้นจะมี CSS ต่อไปนี้สำหรับส่วนแรก, “Inherited text; ” ตารางแสดงการประกาศที่เกี่ยวข้อง; คุณสมบัติเพิ่มเติมอื่น ๆ ถูกละเว้นเพื่อความกระจ่าง
 
-| ผลลัพธ์ | CSS ที่เกี่ยวข้องสำหรับส่วนแรก | ลักษณะการแสดงผล |
+| ผลลัพธ์ | CSS ที่เกี่ยวข้องสำหรับส่วนแรก | ลักษณะ |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, หนา, ตัวเอียง ขนาด 28 pt ใน Calibri หากฟอนต์พร้อมใช้งาน |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, หนา, ตัวเอียง; หน้าเว็บหรือเบราว์เซอร์กำหนดฟอนต์และขนาด |
-| `ParagraphOnly.html` | `font-weight:bold` | ข้อความหนา; หน้าเว็บหรือเบราว์เซอร์กำหนดฟอนต์, ขนาด, สี, และสไตล์ตัวเอียง |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, หนา, อิตาลิก ขนาด 28 pt ใน Calibri หากแบบอักษรนั้นมีอยู่ |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | ข้อความสีน้ำเงิน, หนา, อิตาลิก; หน้าเว็บหรือเบราว์เซอร์จะกำหนดแบบอักษรและขนาด |
+| `ParagraphOnly.html` | `font-weight:bold` | ข้อความหนา; หน้าเว็บหรือเบราว์เซอร์จะกำหนดแบบอักษร, ขนาด, สี, และสไตล์อิตาลิก |
 
-ส่วนที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทุก ๆ ผลลัพธ์ ทั้งสามไฟล์ยังคงตัวเอียงใน `All` และ `TextBox` แต่ไม่คงใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ลบการกำหนดรูปแบบที่ตั้งไว้โดยตรงสำหรับย่อหน้า或ส่วนย่อย
+ส่วนที่สองคง `color:#ff0000`, `font-size:18pt`, และ `font-weight:bold` ในทั้งสามผลลัพธ์ รวมถึงอิตาลิกใน `All` และ `TextBox` แต่ไม่ใน `ParagraphOnly` การจำกัดการสืบทอดจึงไม่ลบการจัดรูปแบบที่กำหนดให้กับย่อหน้าหรือส่วนโดยชัดเจน
 
-เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในสองโหมดที่จำกัด คุณสมบัติ CSS ที่ละเว้นจะถูกใช้โดยสไตล์ของหน้าเป้าหมายหรือค่าเริ่มต้นของเบราว์เซอร์ ดังนั้นลักษณะการแสดงผลจะขึ้นกับที่ใช้งาน HTML นั้น
+เปิดไฟล์ในเบราว์เซอร์เดียวกันเพื่อเปรียบเทียบ ในโหมดที่จำกัด, คุณสมบัติ CSS ที่ถูกละเว้นจะถูกจัดการโดยสไตล์ของหน้าปลายทางหรือค่าเริ่มต้นของเบราว์เซอร์ ดังนั้นลักษณะที่แสดงจะขึ้นอยู่กับที่ใช้ HTML
 
-### **สร้างส่วนคลิปบอร์ด HTML**
+### **บันทึกย่อหน้าที่ส่งออกเป็น HTML UTF‑8**
 
-ใช้ [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/setaddclipboardfragmentheader/) เพื่อเลือกผลลัพธ์จาก [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/exporttohtml/) เมื่อเป็น `false` เมธอดจะคืนค่า HTML ธรรมดา เมื่อเป็น `true` สตริงที่คืนค่าจะขึ้นต้นด้วยหัวข้อคลิปบอร์ดของ Windows ฟิลด์ `StartHTML` และ `EndHTML` ให้ตำแหน่งไบต์ UTF‑8 ของ HTML, ส่วน `StartFragment` และ `EndFragment` ระบุเนื้อหาที่จะวาง
+เมธอด [TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) กำหนด charset ที่ประกาศในสตริง HTML ที่ส่งคืนโดย [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#exportToHtml) การเข้ารหัสที่ส่งให้ `fs.writeFileSync` กำหนดจำนวนไบต์ที่เขียนลงดิสก์ ใช้ UTF‑8 ทั้งสองเพื่อให้เบราว์เซอร์ถอดรหัสข้อความหลายภาษาถูกต้อง
 
-ตัวอย่างนี้ส่งออกย่อหน้าที่มีการกำหนดรูปแบบสองย่อหน้าเป็น HTML ธรรมดา (`html`) และเป็นคลิปบอร์ด HTML (`clipboardHtml`) หลังจากนั้นแอปพลิเคชันสามารถเขียนคลิปบอร์ดไปยังระบบคลิปบอร์ดได้ หาก API ของคลิปบอร์ดคาดหวังไบต์ดิบ ใหเข้ารหัสคลิปบอร์ดเป็น UTF‑8 โดยไม่มี BOM
+```javascript
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    
+    const shape = slide.getShapes().addAutoShape(slides.ShapeType.Rectangle, 0, 0, 400, 100);
+    const textFrame = shape.getTextFrame();
+    textFrame.setText("Café | Ωω | 日本語 | 😀");
+
+    const options = new slides.TextToHtmlConversionOptions();
+    options.setEncodingName("utf-8");
+    options.setAddClipboardFragmentHeader(false);
+
+    const paragraphs = textFrame.getParagraphs();
+    const html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+    fs.writeFileSync("paragraphs.html", html, "utf8");
+} finally {
+    presentation.dispose();
+}
+```
+
+ไฟล์ที่บันทึกประกาศ `charset=utf-8` และมีไบต์ UTF‑8 เปิด `paragraphs.html` ในเบราว์เซอร์จะแสดง “Café | Ωω | 日本語 | 😀”
+
+### **สร้างส่วนหัวของคลิปบอร์ด HTML**
+
+ใช้เมธอด [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) เพื่อเลือกผลลัพธ์จาก [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#exportToHtml) เมื่อค่า `false` วิธีการคืนค่า HTML ธรรมดา เมื่อค่า `true` สตริงที่คืนค่าจะเริ่มด้วยหัวข้อคลิปบอร์ดของ Windows ฟิลด์ `StartHTML` และ `EndHTML` ให้ตำแหน่งไบต์ UTF‑8 ของ HTML, ส่วน `StartFragment` และ `EndFragment` ระบุตำแหน่งเนื้อหาที่ต้องวาง
+
+ตัวอย่างนี้ส่งออกสองย่อหน้าที่จัดรูปแบบเป็น HTML ธรรมดา (`html`) และเป็นส่วนหัวของคลิปบอร์ด HTML (`clipboardHtml`) แอปพลิเคชันสามารถเขียนส่วนหัวนี้ไปยังคลิปบอร์ดระบบ หาก API ของคลิปบอร์ดคาดหวังไบต์ดิบ ให้เข้ารหัสส่วนหัวเป็น UTF‑8 โดยไม่มี BOM
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -638,19 +668,19 @@ try {
 }
 ```
 
-### **เรนเดอร์ย่อหน้าเป็นรูปภาพ**
+### **แสดงย่อหน้าเป็นภาพ**
 
-[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) เรนเดอร์ย่อหน้าเดี่ยวโดยตรงและคืนค่าเป็น [IImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/) บันทึกผลลัพธ์ลงไฟล์หรือสตรีมด้วย [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) คุณไม่จำเป็นต้องเรนเดอร์รูปทรงโดยรวมหรือครอปบิตแมพด้วยตนเอง
+เมธอด [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) แสดงย่อหน้าเดี่ยวโดยตรงและคืนค่า [IImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/) บันทึกผลลัพธ์เป็นไฟล์หรือสตรีมด้วย [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) ไม่จำเป็นต้องแสดงรูปทรงที่บรรจุหรือครอปบิตแมพด้วยตนเอง
 
-[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) อาจคืนค่า `null` หากย่อหน้าไม่พบในคอลเลกชันแม่, ไม่มีขอบเขตการเรนเดอร์ที่ถูกต้อง, หรือไม่สามารถเรนเดอร์ได้ ให้ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายภาพที่คืนค่าหลังใช้งาน
+[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) อาจคืนค่า `null` หากย่อหน้าไม่พบในคอลเลกชันแม่, ไม่มีขอบเขตการแสดงผลที่ถูกต้อง, หรือไม่สามารถแสดงผลได้ ตรวจสอบผลลัพธ์ก่อนบันทึกและทำลายภาพที่คืนค่าหลังการใช้
 
-#### **เรนเดอร์ย่อหน้าที่อัตราส่วนเริ่มต้น**
+#### **แสดงย่อหน้าที่สเกลเริ่มต้น**
 
-ตัวอย่างนี้สร้างพรีเซนเทชั่นที่มีสไลด์หนึ่งสไลด์ที่รูปทรงแรกเป็นกล่องข้อความที่มีย่อหน้า 3 ย่อหน้า
+ตัวอย่างสร้างพรีเซนเทชันที่มีสไลด์หนึ่งซึ่งรูปทรงแรกเป็นกล่องข้อความที่มีย่อหน้า 3 ย่อหน้า
 
 ![กล่องข้อความที่มีย่อหน้า 3 ย่อหน้า](paragraph_to_image_input.png)
 
-ตัวอย่างต่อไปนี้เลือกย่อหน้าที่สองที่อินเด็กซ์ 1 และเรียก [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) โดยไม่มีพารามิเตอร์สเกล มันตรวจสอบว่ารูปทรงมีย่อหน้าที่ต้องการและการเรนเดอร์คืนภาพก่อนเรียก [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) เพื่อบันทึกเป็น PNG บล็อก `finally` ทำลายภาพหลังใช้งาน
+ตัวอย่างต่อไปนี้เลือกย่อหน้าที่สองที่ดัชนี 1 และเรียก [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) โดยไม่มีพารามิเตอร์สเกล ตรวจสอบว่ารูปร่างมีย่อหน้าที่ต้องการและการแสดงผลคืนภาพก่อนเรียก [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) เพื่อบันทึกเป็น PNG บล็อก `finally` ทำลายภาพหลังการใช้
 
 ```javascript
 var aspose = aspose || {};
@@ -701,9 +731,9 @@ try {
 
 ![ภาพย่อหน้า](paragraph_to_image_output.png)
 
-#### **เรนเดอร์ย่อหน้าในเซลล์ตารางพร้อมการสเกล**
+#### **แสดงย่อหน้าในเซลล์ตารางพร้อมสเกล**
 
-ใช้โอเวอร์โหลดของ [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) ที่รับพารามิเตอร์ `scaleX` และ `scaleY` เพื่อกำหนดปัจจัยสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตาราง, เรนเดอร์ย่อหน้าในเซลล์แรกที่กว้างและสูงเป็นสองเท่าของค่าเริ่มต้น, แล้วบันทึกผลเป็น PNG
+ใช้การ overload ของ [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) ที่รับพารามิเตอร์ `scaleX` และ `scaleY` เพื่อตั้งค่าปัจจัยสเกลแนวนอนและแนวตั้ง ตัวอย่างต่อไปนี้สร้างตาราง, แสดงย่อหน้าในเซลล์แรกโดยเพิ่มความกว้างและสูงเป็นสองเท่าของค่าเริ่มต้น, และบันทึกผลเป็นไฟล์ PNG
 
 ```javascript
 var aspose = aspose || {};
@@ -738,26 +768,26 @@ try {
 }
 ```
 
-ค่าปัจจัยสเกล `1` รักษาขนาดพิกเซลตามค่าเริ่มต้น ตัวอย่างเช่น `2` สำหรับทั้งสองปัจจัยจะได้ภาพที่ความกว้างและความสูงประมาณสองเท่าของมิติเริ่มต้น ทำให้พิกเซลเพิ่มเป็นสี่เท่า ปัจจัยที่ใหญ่กว่าให้ข้อความคมชัดยิ่งขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ ปัจจัยที่ต่ำกว่า `1` ให้ภาพขนาดเล็กลงพร้อมรายละเอียดน้อยลง ใช้ปัจจัยเท่ากันเพื่อคงอัตราส่วนของย่อหน้า; ปัจจัยแนวนอนและแนวตั้งที่ต่างกันจะยืดภาพอย่างอิสระ
+ปัจจัยสเกล `1` รักษาขนาดพิกเซลเริ่มต้นของแกนนั้น ตัวอย่างเช่น `2` สำหรับทั้งสองปัจจัยจะให้ภาพที่กว้างและสูงประมาณสองเท่าของมิติเริ่มต้น, ทำให้มีพิกเซลสี่เท่า ปัจจัยที่ใหญ่กว่าจะให้ข้อความคมชัดยิ่งขึ้นสำหรับการซูมหรือเอาต์พุตความละเอียดสูง, แต่ก็เพิ่มการใช้หน่วยความจำและขนาดไฟล์ ปัจจัยน้อยกว่า `1` จะให้ภาพเล็กลงและรายละเอียดน้อยลง ใช้ปัจจัยเท่ากันเพื่อรักษาอัตราส่วนของย่อหน้า; ปัจจัยแนวนอนและแนวตั้งที่ต่างกันจะยืดออกภาพอย่างอิสระ
 
-การเรนเดอร์รูปทรงทั้งหมดด้วย [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) ยังคงมีประโยชน์เมื่อเอาต์พุตต้องรวมพื้นหลัง, ขอบ, หรือบริบทภาพอื่น ๆ สำหรับภาพที่มีเพียงย่อหน้าให้ใช้ [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage)
+การแสดงผลรูปทรงทั้งหมดด้วย [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) ยังคงมีประโยชน์เมื่อผลลัพธ์ต้องรวมการเติมสี, เส้นขอบ, หรือบริบทภาพอื่นของรูปทรง สำหรับภาพที่มีเฉพาะย่อหน้า ให้ใช้ [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถปิดการตัดบรรทัดอัตโนมัติในกรอบข้อความได้หรือไม่?**
+**ฉันสามารถปิดการตัดบรรทัดภายในกรอบข้อความได้อย่างสมบูรณ์หรือไม่?**
 
-ได้. ตั้งค่า [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setwraptext/) เพื่อปิดการตัดบรรทัดเพื่อให้บรรทัดไม่ตัดที่ขอบของกรอบข้อความ
+ได้. ตั้งค่า [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setWrapText) เพื่อปิดการตัดบรรทัดเพื่อให้บรรทัดไม่แตกที่ขอบของกรอบข้อความ
 
-**ฉันจะรับขอบเขตบนสไลด์ที่แน่นอนของย่อหน้าเฉพาะได้อย่างไร?**
+**ฉันจะรับขอบเขตบนสไลด์ของย่อหน้าเฉพาะได้อย่างแม่นยำอย่างไร?**
 
-ใช้ [Paragraph.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/getrect/) เพื่อดึงสี่เหลี่ยมขอบของย่อหน้า ส่วน [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getrect/) ให้ขอบของส่วนย่อยแต่ละส่วน
+ใช้เมธอด [Paragraph.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getRect) เพื่อรับสี่เหลี่ยมขอบเขตของย่อหน้า [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getRect) ให้ขอบเขตของส่วนเดี่ยว
 
-**การจัดแนวย่อหน้า (ซ้าย, ขวา, กลาง, หรือจัดเต็ม) ถูกควบคุมที่ไหน?**
+**การจัดแนวของย่อหน้า (ซ้าย, ขวา, กลาง, หรือจัดเต็ม) ถูกควบคุมที่ไหน?**
 
-[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setalignment/) เป็นการตั้งค่าระดับย่อหน้าและใช้กับย่อหน้าทั้งหมดโดยไม่คำนึงถึงการกำหนดรูปแบบของส่วนย่อยแต่ละส่วน
+[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setAlignment) เป็นการตั้งค่าระดับย่อหน้าและใช้กับย่อหน้าทั้งหมดโดยไม่คำนึงถึงการจัดรูปแบบของส่วนเดี่ยว
 
-เพื่อจัดแนวแนวตั้งของส่วนย่อยที่มีขนาดฟอนต์ต่างกันภายในบรรทัดเดียวกัน ดู [Align Fonts Within a Line](/slides/th/nodejs-java/text-formatting/#align-fonts-within-a-line)
+เพื่อจัดแนวแนวตั้งของส่วนที่มีขนาดแบบอักษรต่างกันในแต่ละบรรทัด, ดู [Align Fonts Within a Line](/slides/th/nodejs-java/text-formatting/#align-fonts-within-a-line)
 
 **ฉันสามารถตั้งค่าภาษา proofing สำหรับส่วนหนึ่งของย่อหน้าได้หรือไม่?**
 
-ได้. ตั้งค่า [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLanguageId) สำหรับส่วนย่อยแต่ละส่วน เพื่อให้ย่อหน้าเดียวสามารถมีข้อความหลายภาษาผสมกัน
+ได้. ตั้งค่า [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLanguageId) สำหรับส่วนเดี่ยว, เพื่อให้ย่อหน้าเดียวสามารถมีข้อความหลายภาษาได้.

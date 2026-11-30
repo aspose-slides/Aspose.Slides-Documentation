@@ -33,21 +33,21 @@ description: "Pelajari cara membuat dan memformat paragraf, bagian, bullet, daft
 ---
 ## **Gambaran Umum**
 
-Aspose.Slides for C++ mewakili teks sebagai hierarki bingkai teks, paragraf, dan bagian:
+Aspose.Slides for C++ merepresentasikan teks sebagai hierarki bingkai teks, paragraf, dan bagian:
 
-* [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) mewakili wadah teks dalam sebuah bentuk dan menyediakan akses ke koleksi paragrafnya.
-* [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) mewakili satu paragraf dalam sebuah bingkai teks dan menyediakan akses ke bagian‑bagian serta pemformatan tingkat paragraf.
-* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) mewakili satu run teks dalam paragraf. Setiap bagian dapat memiliki teks dan pemformatan tingkat karakter sendiri.
+* [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) mewakili kontainer teks dalam sebuah bentuk dan menyediakan akses ke koleksi paragrafnya.
+* [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) mewakili satu paragraf dalam bingkai teks dan menyediakan akses ke bagian‑bagian serta pemformatan tingkat paragraf.
+* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) mewakili rangkaian teks dalam sebuah paragraf. Setiap bagian dapat memiliki teks dan pemformatan tingkat karakter masing‑masing.
 
-Dengan demikian, sebuah paragraf dapat berisi teks dengan font, warna, ukuran, dan pemformatan lain yang berbeda dengan menggunakan beberapa bagian.
+Dengan demikian, sebuah paragraf dapat berisi teks dengan font, warna, ukuran, dan pemformatan lain yang berbeda‑beda dengan menggunakan beberapa bagian.
 
-## **Buat dan Format Paragraf**
+## **Membuat dan Memformat Paragraf**
 
-Buat paragraf dalam bingkai teks sebuah bentuk dan gunakan bagian‑bagian untuk memformat run teks individual. Bagian ini menunjukkan cara menggabungkan beberapa bagian dalam setiap paragraf dan menerapkan warna, ukuran font, serta gaya yang berbeda.
+Buat paragraf dalam bingkai teks sebuah bentuk dan gunakan bagian untuk memformat rangkaian teks secara individual. Bagian ini menunjukkan cara menggabungkan beberapa bagian dalam setiap paragraf serta menerapkan warna, ukuran font, dan gaya yang berbeda.
 
-### **Buat Paragraf dengan Beberapa Bagian**
+### **Membuat Paragraf dengan Beberapa Bagian**
 
-Contoh C++ berikut membuat tiga paragraf, masing‑masing berisi tiga run teks dalam koleksi [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/). Contoh ini menggunakan kembali paragraf baku dan bagian kosongnya, lalu menambahkan paragraf serta bagian yang tersisa. Pemformatan diterapkan melalui [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/): bagian pertama di setiap paragraf berwarna merah, tebal, dan 15 poin; bagian kedua berwarna biru, miring, dan 18 poin. Bagian ketiga mempertahankan pemformatan bakunya:
+Contoh C++ berikut membuat tiga paragraf, masing‑masing berisi tiga rangkaian teks dalam koleksi [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/). Ia menggunakan kembali paragraf default dan bagian kosongnya, lalu menambahkan paragraf serta bagian yang tersisa. Pemformatan diterapkan melalui [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/): bagian pertama pada setiap paragraf berwarna merah, tebal, dan 15 poin; bagian kedua berwarna biru, miring, dan 18 poin. Bagian ketiga mempertahankan pemformatan defaultnya:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -122,15 +122,15 @@ presentation->Save(u"paragraphs_with_portions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Buat Daftar Bullet dan Nomor**
+## **Membuat Daftar Bertitik dan Bernomor**
 
-Atur teks paragraf menjadi daftar dengan simbol, nomor, atau gambar khusus. Contoh‑contoh dalam bagian ini mencakup pemformatan bullet, daftar berjenjang, dan penomoran mulai dari nilai khusus.
+Atur teks paragraf menjadi daftar dengan simbol, nomor, atau gambar khusus. Contoh‑contoh pada bagian ini mencakup pemformatan bullet, daftar berjenjang, dan penomoran mulai dari nilai khusus.
 
-### **Buat Daftar Bullet atau Nomor**
+### **Membuat Daftar Bertitik atau Bernomor**
 
 Bullet dan penomoran memudahkan pemindaian item terkait. Di Aspose.Slides, pengaturan daftar didefinisikan melalui [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/).
 
-Contoh C++ ini menambahkan bullet simbol dan item bernomor ke bingkai teks yang sama. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) memilih tipe bullet, sementara [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) menyediakan simbol dan [IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) memilih gaya penomoran. Kedua item menggunakan bullet hitam dengan tinggi 100 % dan indent paragraf 25 poin:
+Contoh C++ ini menambahkan bullet simbol dan item bernomor ke bingkai teks yang sama. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) memilih jenis bullet, sementara [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) menentukan simbol dan [IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) memilih gaya penomoran. Kedua item menggunakan bullet hitam dengan tinggi 100 % dan indentasi paragraf 25 poin:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -184,11 +184,11 @@ presentation->Save(u"bulleted_and_numbered_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Gunakan Bullet Gambar**
+### **Menggunakan Bullet Gambar**
 
 Bullet gambar memungkinkan Anda menggunakan gambar khusus alih‑alih simbol atau nomor.
 
-Contoh ini memerlukan `bullets.png` di direktori kerja. Contoh C++ ini menambahkan gambar ke koleksi gambar presentasi sebagai [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/) dan menggunakannya sebagai bullet paragraf. Ia menyetel [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) untuk menggunakan bullet gambar dan menetapkan gambar melalui [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/). [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) diatur ke 100 % untuk menyesuaikan ukuran bullet relatif terhadap teks paragraf:
+Contoh ini memerlukan `bullets.png` di direktori kerja. Contoh C++ ini menambahkan gambar ke koleksi gambar presentasi sebagai [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/) dan menggunakannya sebagai bullet paragraf. Ia menetapkan [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) untuk menggunakan bullet gambar dan menetapkan gambar melalui [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/). [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) diset ke 100 % untuk menyesuaikan ukuran bullet relatif terhadap teks paragraf:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -229,11 +229,11 @@ presentation->Save(u"picture_bullet.ppt", SaveFormat::Ppt);
 presentation->Dispose();
 ```
 
-### **Buat Daftar Berjenjang**
+### **Membuat Daftar Berjenjang**
 
-Setel [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) untuk menempatkan paragraf pada tingkat yang berbeda dalam sebuah daftar. Tingkat teratas memiliki kedalaman `0`.
+Setel [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) untuk menempatkan paragraf pada tingkat yang berbeda dalam sebuah daftar. Tingkat atas memiliki kedalaman `0`.
 
-Contoh C++ ini memberikan nilai [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) dari 0 hingga 3 pada empat paragraf, menciptakan hierarki dalam satu bingkai teks. Setiap paragraf menggunakan bullet simbol, dengan [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) berganti antara bullet bulat dan tanda hubung untuk membedakan tingkat yang berdekatan:
+Contoh C++ ini memberikan nilai [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) dari 0 hingga 3 pada empat paragraf, menciptakan hierarki dalam satu bingkai teks. Setiap paragraf menggunakan bullet simbol, dengan [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) bergantian antara bullet bulat dan tanda hubung untuk membedakan tingkat yang berdekatan:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -300,11 +300,11 @@ presentation->Save(u"multilevel_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Mulai Item Daftar Bernomor dengan Nilai Khusus**
+### **Memulai Item Daftar Bernomor dengan Nilai Kustom**
 
-Gunakan [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) untuk menetapkan nomor awal yang ditampilkan pada paragraf bernomor.
+Gunakan [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) untuk menentukan nomor awal yang ditampilkan pada paragraf bernomor.
 
-Contoh C++ ini menyetel [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) untuk menggunakan penomoran pada tiga paragraf dan memberikan nilai [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) masing‑masing 2, 3, dan 7. Nilai mulai dikonfigurasi secara terpisah untuk setiap paragraf, sehingga nomor yang ditampilkan dapat melompati nilai tertentu:
+Contoh C++ ini mengatur [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) untuk menggunakan penomoran pada tiga paragraf dan menetapkan nilai [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) masing‑masing 2, 3, dan 7. Nilai awal dikonfigurasi secara terpisah untuk setiap paragraf, sehingga nomor yang ditampilkan dapat melompati nilai tertentu:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -348,17 +348,17 @@ presentation->Save(u"custom_numbered_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Kontrol Tata Letak Paragraf dan Properti Akhir**
+## **Mengontrol Tata Letak Paragraf dan Properti Akhir**
 
-Sesuaikan margin dan indent paragraf untuk mengontrol posisi baris pertama dan baris yang dibungkus. Anda juga dapat memformat tanda akhir paragraf secara terpisah dari bagian teks yang terlihat.
+Sesuaikan margin dan indentasi paragraf untuk mengontrol posisi baris pertama dan baris yang dibungkus. Anda juga dapat memformat tanda akhir paragraf secara terpisah dari bagian teks yang terlihat.
 
-### **Setel Indentasi Baris Pertama**
+### **Menetapkan Indent Baris Pertama**
 
-Gunakan metode [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) untuk mengontrol indentasi baris pertama sebuah paragraf. Metode ini hanya memindahkan baris pertama relatif terhadap margin kiri paragraf. Nilai positif menggeser baris pertama ke kanan, sementara baris‑baris berikutnya tetap sejajar dengan tubuh paragraf.
+Gunakan metode [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) untuk mengontrol indent baris pertama sebuah paragraf. Metode ini hanya memindahkan baris pertama relatif terhadap margin kiri paragraf. Nilai positif menggeser baris pertama ke kanan, sementara baris lainnya tetap sejajar dengan badan paragraf.
 
-Gunakan [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) bila Anda perlu memindahkan seluruh paragraf. Gunakan [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) bila Anda hanya perlu memindahkan baris pertama.
+Gunakan [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) bila Anda perlu memindahkan seluruh paragraf. Gunakan [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) bila Anda hanya ingin memindahkan baris pertama.
 
-Contoh berikut memberikan tiga paragraf margin kiri [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) sebesar 20 poin dan nilai indentasi [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) masing‑masing 0, 20, dan 40 poin. Baris pertama mulai pada offset yang semakin besar, sementara baris yang dibungkus mempertahankan margin kiri yang sama:
+Contoh berikut memberikan tiga paragraf margin kiri yang sama melalui [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) sebesar 20 poin dan nilai [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) masing‑masing 0, 20, dan 40 poin. Baris pertama mulai pada offset yang semakin besar, sementara baris yang dibungkus tetap memiliki margin kiri yang sama:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -417,19 +417,19 @@ presentation->Save(u"paragraph_indent.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Hasil:
+Hasilnya:
 
-![Indentasi baris pertama paragraf](first_line_indent.png)
+![Indent baris pertama paragraf](first_line_indent.png)
 
-### **Setel Indentasi Menggantung**
+### **Menetapkan Indent Menggantung**
 
-Indentasi menggantung adalah tata letak paragraf di mana baris pertama mulai lebih ke kiri daripada baris‑baris berikutnya. Di Aspose.Slides, Anda membuat efek ini dengan metode [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/). Berikan nilai negatif untuk menggeser baris pertama ke kiri relatif terhadap tubuh paragraf.
+Indent menggantung adalah tata letak paragraf di mana baris pertama mulai di sebelah kiri baris lainnya. Di Aspose.Slides, Anda membuat efek ini dengan metode [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/). Berikan nilai negatif untuk menggeser baris pertama ke kiri relatif terhadap badan paragraf.
 
-Secara praktis, [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) menentukan posisi kiri tubuh paragraf, dan [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) menentukan posisi baris pertama relatif terhadap margin tersebut. Untuk membuat indentasi menggantung, setel nilai `MarginLeft` positif dan nilai `Indent` negatif.
+Secara praktik, [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) menentukan posisi kiri badan paragraf, dan [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) menentukan posisi baris pertama relatif terhadap margin tersebut. Untuk membuat indent menggantung, setel nilai `MarginLeft` positif dan nilai `Indent` negatif.
 
-Pemformatan ini berguna untuk bibliografi, referensi, entri glosarium, dan paragraf lain di mana baris‑baris yang dibungkus harus sejajar di bawah tubuh paragraf, bukan di bawah karakter pertama baris pertama.
+Pemformatan ini berguna untuk bibliografi, referensi, entri glosarium, dan paragraf lain di mana baris yang dibungkus harus sejajar di bawah badan paragraf, bukan di bawah karakter pertama baris pertama.
 
-Contoh C++ berikut memadukan nilai [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) 40 dan 60 poin dengan nilai [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) –20 dan –30 poin. Pada setiap paragraf, baris pertama mulai lebih ke kiri daripada baris yang dibungkus; paragraf kedua memiliki indentasi menggantung yang lebih dalam:
+Contoh C++ berikut memadukan nilai [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) 40 dan 60 poin dengan nilai [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) -20 dan -30 poin. Pada setiap paragraf, baris pertama mulai di sebelah kiri baris yang dibungkus; paragraf kedua memiliki indent menggantung yang lebih dalam:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -480,13 +480,13 @@ presentation->Save(u"hanging_indent.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Hasil:
+Hasilnya:
 
-![Indentasi menggantung paragraf](hanging_indent.png)
+![Indent menggantung paragraf](hanging_indent.png)
 
-### **Setel Properti Run Akhir Paragraf**
+### **Menetapkan Properti Akhir Run Paragraf**
 
-Metode [IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) mengontrol pemformatan tanda akhir paragraf. Contoh ini memuat `Test.pptx`, yang harus berisi setidaknya satu slide. Contoh berikut membuat sebuah [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) dengan [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) 48 poin dan [IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) Times New Roman. Format ini diterapkan pada tanda akhir paragraf kedua, sambil membiarkan bagian teks yang terlihat tidak berubah:
+Metode [IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) mengontrol pemformatan tanda akhir paragraf. Contoh memuat `Test.pptx`, yang harus berisi setidaknya satu slide. Contoh berikut membuat sebuah [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) dengan [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) 48 poin dan [IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) Times New Roman. Format ini diterapkan pada tanda akhir paragraf kedua, sementara bagian teks yang terlihat tidak berubah:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -529,15 +529,15 @@ presentation->Save(u"end_paragraph_format.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Hitung Baris yang Dihasilkan**
+## **Menghitung Baris yang Dirender**
 
-Untuk aturan paragraf yang memengaruhi pembungkus otomatis dan tanda baca di akhir baris, lihat [Kontrol Pemutusan Baris](/slides/id/cpp/text-formatting/#control-line-breaking) dan [Kontrol Tanda Baca Menggantung](/slides/id/cpp/text-formatting/#control-hanging-punctuation).
+Untuk aturan paragraf yang mempengaruhi pembungkus otomatis dan tanda baca pada akhir baris, lihat [Control Line Breaking](/slides/id/cpp/text-formatting/#control-line-breaking) dan [Control Hanging Punctuation](/slides/id/cpp/text-formatting/#control-hanging-punctuation).
 
 Gunakan [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) untuk menghitung baris yang ditempati oleh sebuah paragraf setelah tata letak teks, termasuk pembungkus otomatis. Ini berguna saat memeriksa panjang teks dan tata letak dalam templat presentasi.
 
-Sebuah paragraf adalah satu item dalam [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/), dan dapat menempati beberapa baris yang di‑render. Pemutusan baris eksplisit dalam paragraf memaksa baris baru tanpa membuat paragraf lain. Pembungkus otomatis menciptakan baris berdasarkan lebar yang tersedia tanpa menyisipkan pemutusan baris eksplisit ke dalam teks. Karena itu, menghitung paragraf atau karakter pemutusan baris tidak memberikan jumlah baris yang di‑render.
+Sebuah paragraf adalah satu item dalam [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/), dan dapat menempati beberapa baris yang dirender. Pecahan baris eksplisit di dalam paragraf memaksa baris baru tanpa membuat paragraf lain. Pembungkus otomatis menciptakan baris berdasarkan lebar yang tersedia tanpa menyisipkan karakter pecah baris secara eksplisit ke dalam teks. Oleh karena itu, menghitung paragraf atau karakter pecah baris tidak memberikan jumlah baris yang dirender.
 
-Contoh berikut membuat sebuah bentuk teks, menghitung barisnya, mempersempit bentuk, lalu mengganti teks dengan string yang lebih pendek. Contoh ini mengaktifkan [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) dan menonaktifkan [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) sehingga lebar bentuk mengontrol pembungkus tanpa secara otomatis memperkecil teks atau mengubah ukuran bentuk. Setiap pengukuran menggunakan [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/). Dimensi bentuk dalam poin. Akhirnya, contoh menambahkan paragraf lain dan menjumlahkan hitungan baris di seluruh bingkai teks.
+Contoh berikut membuat sebuah bentuk teks, menghitung barisnya, mempersempit bentuk, lalu mengganti teks dengan string yang lebih pendek. Contoh mengaktifkan [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) dan menonaktifkan [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) sehingga lebar bentuk mengontrol pembungkus tanpa secara otomatis mengecilkan teks atau mengubah ukuran bentuk. Setiap pengukuran menggunakan [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/). Dimensi bentuk dalam poin. Akhirnya, contoh menambahkan paragraf lain dan menjumlahkan jumlah baris di seluruh bingkai teks.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -585,19 +585,19 @@ Console::WriteLine(u"Total lines in the text frame: {0}", totalLineCount);
 presentation->Dispose();
 ```
 
-Dengan teks dan dimensi ini, mempersempit bentuk meningkatkan jumlah baris, sementara mengganti teks dengan string pendek menguranginya. Hitungan tepat dapat bervariasi tergantung pada ketersediaan font dan substitusi, ukuran font, margin, indentasi, pembungkus, serta pengaturan autofit. Gunakan font dan pengaturan tata letak yang ditujukan untuk lingkungan target saat memeriksa templat.
+Dengan teks dan dimensi ini, mempersempit bentuk meningkatkan jumlah baris, sementara mengganti teks dengan string pendek menguranginya. Hitungan tepat dapat bervariasi tergantung pada ketersediaan dan substitusi font, ukuran font, margin, indentasi, pembungkus, dan pengaturan autofit. Gunakan font dan pengaturan tata letak yang ditujukan untuk lingkungan target saat memeriksa templat.
 
-Hitungan baris saja tidak menentukan apakah teks melampaui wadahnya. Tinggi yang tersedia, tinggi baris, spasi paragraf dan baris, serta perilaku autofit juga berpengaruh; bahkan satu baris dapat melebihi lebar yang tersedia bila pembungkus dinonaktifkan.
+Jumlah baris saja tidak menentukan apakah teks meluap dari wadahnya. Tinggi yang tersedia, tinggi baris, jarak paragraf dan baris, serta perilaku autofit juga berpengaruh; bahkan satu baris dapat melampaui lebar yang tersedia bila pembungkus dinonaktifkan.
 
 ## **Impor dan Ekspor Konten Paragraf**
 
-Gunakan HTML untuk membawa teks ke dalam presentasi atau mengekspor paragraf yang ada untuk penggunaan di luar presentasi. Bagian ini juga menunjukkan cara merender paragraf individual sebagai gambar, termasuk paragraf dalam sel tabel.
+Gunakan HTML untuk memasukkan teks ke dalam presentasi atau mengekspor paragraf yang ada untuk digunakan di luar presentasi. Bagian ini juga menunjukkan cara merender paragraf individual sebagai gambar, termasuk paragraf dalam sel tabel.
 
-### **Impor Teks HTML ke dalam Paragraf**
+### **Mengimpor Teks HTML ke Paragraf**
 
 Gunakan [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) untuk mengonversi markup HTML menjadi paragraf dan bagian dalam sebuah bingkai teks.
 
-Contoh C++ ini membaca HTML dari sebuah berkas dan meneruskan markup ke [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/). Ia membersihkan paragraf baku bingkai teks sehingga bingkai hanya berisi konten yang diimpor. Bentuk persegi panjang meninggalkan margin 10 poin pada setiap sisi slide:
+Contoh C++ ini membaca HTML dari sebuah file dan meneruskan markup ke [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/). Ia mengosongkan paragraf default bingkai teks sehingga bingkai hanya berisi konten yang diimpor. Bentuk persegi panjang meninggalkan margin 10 poin pada setiap sisi slide:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -631,18 +631,18 @@ presentation->Save(u"html_text.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Ekspor Teks Paragraf ke HTML**
+### **Mengekspor Teks Paragraf ke HTML**
 
-Gunakan [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) untuk mengekspor rentang paragraf terpilih sebagai HTML. Saat menggunakan kembali teks presentasi di situs web, Anda mungkin ingin mempertahankan penekanan lokal tanpa membawa font, ukuran, atau gaya kotak teks presentasi. Setel [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) untuk mengontrol seberapa jauh pengekspor mengikuti pewarisan pemformatan.
+Gunakan [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) untuk mengekspor rentang paragraf terpilih sebagai HTML. Saat menggunakan kembali teks presentasi di situs web, Anda mungkin ingin mempertahankan penekanan lokal tanpa membawa font, ukuran, atau gaya kotak teks presentasi. Setel [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) untuk mengontrol sejauh mana pengekspor mengikuti warisan pemformatan.
 
-Unduh [contoh presentasi](text-inheritance.pptx) dan letakkan di direktori kerja aplikasi. Slide pertamanya berisi satu bentuk teks dengan teks "Inherited text; explicit red 18pt". Input sengaja menggunakan beberapa tingkat pemformatan:
+Unduh [presentasi contoh](text-inheritance.pptx) dan letakkan di direktori kerja aplikasi. Slide pertama berisi satu bentuk teks dengan teks “Inherited text; explicit red 18pt”. Input sengaja menggunakan beberapa tingkat pemformatan:
 
-- Gaya teks baku presentasi menyediakan Calibri dengan ukuran 28 pt.
+- Gaya teks default presentasi menyediakan Calibri dengan ukuran 28 pt.
 - Gaya teks tingkat pertama bingkai teks menyediakan teks biru dan miring.
 - Paragraf secara eksplisit mengatur teks tebal.
-- Bagian kedua, "explicit red 18pt", secara eksplisit mengatur teks merah dan ukuran 18 pt.
+- Bagian kedua, “explicit red 18pt”, secara eksplisit mengatur teks merah dan ukuran 18 pt.
 
-Contoh berikut mengekspor paragraf yang sama tiga kali. Ia meneruskan [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) ke metode ekspor dan menulis setiap hasil sebagai berkas HTML UTF‑8 terpisah:
+Contoh berikut mengekspor paragraf yang sama tiga kali. Ia meneruskan [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) ke metode ekspor dan menulis tiap hasil sebagai file HTML UTF‑8 terpisah:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -689,23 +689,61 @@ else
 presentation->Dispose();
 ```
 
-HTML yang dihasilkan berisi CSS berikut untuk bagian pertama, "Inherited text; ". Tabel menampilkan deklarasi yang relevan; properti yang dihasilkan lainnya dihilangkan demi kejelasan.
+HTML yang dihasilkan berisi CSS berikut untuk bagian pertama, “Inherited text; ”. Tabel menampilkan deklarasi yang relevan; properti lain yang dihasilkan dihilangkan demi kejelasan.
 
-| Output | CSS Relevan untuk Bagian Pertama | Penampilan |
+| Output | CSS Relevan untuk bagian pertama | Penampilan |
 | --- | --- | --- |
 | `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Teks biru, tebal, miring 28 pt dalam Calibri, bila font tersebut tersedia. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Teks biru, tebal, miring; halaman atau peramban menyediakan keluarga font dan ukuran. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Teks biru, tebal, miring; halaman atau peramban penyedia keluarga font dan ukuran. |
 | `ParagraphOnly.html` | `font-weight:bold` | Teks tebal; halaman atau peramban menyediakan keluarga font, ukuran, warna, dan gaya miring. |
 
-Bagian kedua tetap mempertahankan `color:#ff0000`, `font-size:18pt`, dan `font-weight:bold` di semua tiga output. Ia juga mempertahankan miring pada `All` dan `TextBox`, tetapi tidak pada `ParagraphOnly`. Membatasi pewarisan sehingga tidak menghapus pemformatan yang secara eksplisit ditetapkan pada paragraf atau bagian.
+Bagian kedua tetap memiliki `color:#ff0000`, `font-size:18pt`, dan `font-weight:bold` dalam ketiga output. Ia juga tetap miring pada `All` dan `TextBox`, tetapi tidak pada `ParagraphOnly`. Membatasi warisan sehingga tidak menghapus pemformatan yang secara eksplisit diberikan pada paragraf atau bagian.
 
-Buka berkas‑berkas tersebut di peramban yang sama untuk membandingkannya. Pada dua mode terbatas, properti CSS yang dihilangkan diselesaikan oleh gaya halaman tujuan atau default peramban, sehingga tampilan akhir bergantung pada tempat HTML tersebut digunakan.
+Buka file‑file tersebut di peramban yang sama untuk membandingkannya. Pada dua mode terbatas, properti CSS yang dihilangkan diselesaikan oleh gaya halaman tujuan atau default peramban, sehingga penampilan akhir tergantung pada tempat HTML digunakan.
 
-### **Buat Fragmen Clipboard HTML**
+### **Menyimpan Paragraf yang Diekspor sebagai HTML UTF‑8**
 
-Setel [TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) ke `false` untuk HTML biasa atau `true` untuk menyertakan header clipboard. Header memberikan offset byte UTF‑8 dari HTML di sekelilingnya (`StartHTML` dan `EndHTML`) serta fragmen yang akan ditempel (`StartFragment` dan `EndFragment`).
+[ITextToHtmlConversionOptions::set_EncodingName](https://reference.aspose.com/slides/cpp/aspose.slides.export/itexttohtmlconversionoptions/set_encodingname/) menetapkan charset yang dideklarasikan dalam string HTML yang dikembalikan oleh [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/). Saat Anda menyimpan string tersebut, enkoding yang Anda berikan ke [File::WriteAllText](https://reference.aspose.com/slides/cpp/system.io/file/writealltext/) menentukan byte yang ditulis ke disk. Contoh menggunakan UTF‑8 untuk keduanya agar peramban dapat mendekode teks multibahasa dengan benar.
 
-Contoh ini mengekspor dua paragraf terformat sebagai HTML biasa (`html`) dan sebagai fragmen clipboard HTML (`clipboardHtml`). Menulis fragmen ke clipboard sistem adalah langkah aplikasi terpisah. API clipboard yang menerima byte HTML mentah memerlukan UTF‑8 tanpa BOM.
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraphCollection.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/TextToHtmlConversionOptions.h>
+#include <system/io/file.h>
+#include <system/text/utf8_encoding.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System;
+using namespace System::IO;
+using namespace System::Text;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+shape->get_TextFrame()->set_Text(u"Café | Ωω | 日本語 | 😀");
+
+auto options = MakeObject<TextToHtmlConversionOptions>();
+options->set_EncodingName(u"utf-8");
+options->set_AddClipboardFragmentHeader(false);
+
+auto paragraphs = shape->get_TextFrame()->get_Paragraphs();
+auto html = paragraphs->ExportToHtml(0, paragraphs->get_Count(), options);
+File::WriteAllText(u"paragraphs.html", html, MakeObject<UTF8Encoding>(false));
+
+presentation->Dispose();
+```
+
+File yang disimpan mendeklarasikan `charset=utf-8` dan berisi byte UTF‑8 tanpa tanda order byte. Membuka `paragraphs.html` di peramban menampilkan “Café | Ωω | 日本語 | 😀”.
+
+### **Menghasilkan Fragmen Clipboard HTML**
+
+Setel [TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) ke `false` untuk HTML biasa atau `true` untuk menyertakan header clipboard. Header memberikan offset byte UTF‑8 untuk HTML di sekitarnya (`StartHTML` dan `EndHTML`) serta fragmen yang akan ditempel (`StartFragment` dan `EndFragment`).
+
+Contoh ini mengekspor dua paragraf terformat sebagai HTML biasa (`html`) dan sebagai fragmen clipboard HTML (`clipboardHtml`). Menulis fragmen ke clipboard sistem merupakan langkah aplikasi terpisah. API clipboard yang menerima byte HTML mentah memerlukan UTF‑8 tanpa BOM.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -738,19 +776,19 @@ auto clipboardHtml = paragraphs->ExportToHtml(0, paragraphs->get_Count(), option
 presentation->Dispose();
 ```
 
-### **Render Paragraf sebagai Gambar**
+### **Merender Paragraf sebagai Gambar**
 
-[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) merender paragraf individual secara langsung dan mengembalikan sebuah [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/). Simpan hasilnya ke berkas atau aliran dengan [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/). Anda tidak perlu merender bentuk yang berisi atau memotong bitmap secara manual.
+[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) merender paragraf individual secara langsung dan mengembalikan sebuah [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/). Simpan hasilnya ke file atau aliran dengan [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/). Anda tidak perlu merender bentuk yang memuatnya atau memotong bitmap secara manual.
 
-[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) dapat mengembalikan `nullptr` bila paragraf tidak ditemukan dalam koleksi induknya, tidak memiliki batas rendering yang valid, atau tidak dapat dirender. Periksa hasilnya sebelum menyimpan dan buang gambar yang dikembalikan setelah penggunaan.
+[IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) dapat mengembalikan `nullptr` bila paragraf tidak ditemukan dalam koleksi induknya, tidak memiliki batas render yang valid, atau tidak dapat dirender. Periksa hasil sebelum menyimpannya dan buang gambar yang dikembalikan setelah selesai digunakan.
 
-#### **Render Paragraf dengan Skala Default**
+#### **Merender Paragraf dengan Skala Baku**
 
-Contoh ini menggunakan `sample.pptx`, sebuah presentasi dengan satu slide yang bentuk pertamanya adalah kotak teks berisi tiga paragraf.
+Contoh menggunakan `sample.pptx`, sebuah presentasi dengan satu slide yang pertama bentuknya adalah kotak teks berisi tiga paragraf.
 
 ![Kotak teks dengan tiga paragraf](paragraph_to_image_input.png)
 
-Contoh berikut memilih paragraf kedua pada indeks 1 dan memanggil [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) tanpa parameter skala. Ia memeriksa bahwa bentuk berisi paragraf yang diperlukan dan bahwa rendering mengembalikan gambar sebelum memanggil [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) untuk menyimpannya dalam format PNG. Contoh tersebut membuang gambar setelah menyimpannya.
+Contoh berikut memilih paragraf kedua pada indeks 1 dan memanggil [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) tanpa parameter skala. Ia memeriksa bahwa bentuk berisi paragraf yang diperlukan dan bahwa render mengembalikan gambar sebelum memanggil [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) untuk menyimpannya dalam format PNG. Contoh membuang gambar setelah menyimpannya.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -791,13 +829,13 @@ else
 presentation->Dispose();
 ```
 
-Hasil:
+Hasilnya:
 
 ![Gambar paragraf](paragraph_to_image_output.png)
 
-#### **Render Paragraf dalam Sel Tabel dengan Skala**
+#### **Merender Paragraf dalam Sel Tabel dengan Skala**
 
-Gunakan overload [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) yang menerima parameter `float scaleX` dan `float scaleY` untuk menentukan faktor skala horizontal dan vertikal. Contoh berikut membuat tabel, merender paragraf dalam sel pertamanya dengan lebar dan tinggi dua kali lipat dari ukuran default, dan menyimpan hasilnya sebagai gambar PNG.
+Gunakan overload [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) yang menerima parameter `float scaleX` dan `float scaleY` untuk mengatur faktor skala horizontal dan vertikal. Contoh berikut membuat sebuah tabel, merender paragraf dalam sel pertama dengan lebar dan tinggi dua kali lipat ukuran baku, dan menyimpan hasilnya sebagai gambar PNG.
 
 ```cpp
 #include <DOM/IParagraph.h>
@@ -835,26 +873,26 @@ else
 presentation->Dispose();
 ```
 
-Faktor skala `1` mempertahankan ukuran piksel default pada sumbu tersebut. Misalnya, `2` untuk kedua faktor menghasilkan gambar dengan lebar dan tinggi kira‑kira dua kali dimensi default, menghasilkan empat kali lebih banyak piksel. Faktor yang lebih besar umumnya menghasilkan teks yang lebih tajam untuk zoom atau output resolusi tinggi, tetapi juga meningkatkan penggunaan memori dan ukuran berkas. Faktor di bawah `1` menghasilkan gambar yang lebih kecil dengan detail lebih sedikit. Gunakan faktor yang sama untuk mempertahankan rasio aspek paragraf; faktor horizontal dan vertikal yang berbeda akan meregangkan output secara terpisah.
+Faktor skala `1` mempertahankan sumbu pada ukuran piksel bakunya. Misalnya, `2` untuk kedua faktor menghasilkan gambar dengan lebar dan tinggi kira‑kira dua kali dimensi baku, menghasilkan empat kali lebih banyak piksel. Faktor yang lebih besar biasanya menghasilkan teks yang lebih tajam untuk zoom atau output resolusi tinggi, tetapi juga meningkatkan penggunaan memori dan ukuran file. Faktor di bawah `1` menghasilkan gambar lebih kecil dengan detail lebih sedikit. Gunakan faktor yang sama untuk mempertahankan aspek rasio paragraf; faktor horizontal dan vertikal yang berbeda akan meregangkan output secara terpisah.
 
-Merender seluruh bentuk dengan [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) tetap berguna ketika output harus menyertakan isi, batas, atau konteks visual lain dari bentuk. Untuk gambar hanya paragraf, gunakan [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/).
+Merender seluruh bentuk dengan [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) tetap berguna ketika output harus mencakup isi, batas, atau konteks visual bentuk. Untuk gambar hanya paragraf, gunakan [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/).
 
 ## **FAQ**
 
-**Apakah saya dapat sepenuhnya menonaktifkan pembungkus baris di dalam bingkai teks?**
+**Apakah saya dapat menonaktifkan pembungkus baris sepenuhnya di dalam bingkai teks?**
 
 Ya. Gunakan [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) untuk menonaktifkan pembungkus sehingga baris tidak terputus pada tepi bingkai teks.
 
 **Bagaimana cara mendapatkan batas tepat pada slide untuk paragraf tertentu?**
 
-Gunakan [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) untuk mengambil persegi panjang pembatas paragraf. [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) menyediakan batas bagian individu.
+Gunakan [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) untuk mengambil persegi batas paragraf. [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) memberikan batas bagian individual.
 
-**Di mana kontrol alignment paragraf (kiri, kanan, tengah, atau justify) diatur?**
+**Di mana kontrol perataan paragraf (kiri, kanan, tengah, atau rata) berada?**
 
-[IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) adalah pengaturan tingkat paragraf dan berlaku untuk seluruh paragraf terlepas dari pemformatan bagian individu.
+[IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) adalah pengaturan tingkat paragraf dan berlaku untuk seluruh paragraf terlepas dari pemformatan bagian individual.
 
-Untuk menyelaraskan vertikal bagian dengan ukuran font berbeda dalam tiap baris, lihat [Align Fonts Within a Line](/slides/id/cpp/text-formatting/#align-fonts-within-a-line).
+Untuk menyejajarkan bagian dengan ukuran font berbeda secara vertikal dalam tiap baris, lihat [Align Fonts Within a Line](/slides/id/cpp/text-formatting/#align-fonts-within-a-line).
 
-**Apakah saya dapat mengatur bahasa pemeriksaan ejaan untuk bagian dari paragraf?**
+**Bisakah saya menetapkan bahasa pemeriksaan ejaan untuk sebagian paragraf?**
 
-Ya. Gunakan [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) untuk bagian individu, sehingga satu paragraf dapat berisi teks dalam beberapa bahasa.
+Ya. Gunakan [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) untuk bagian individual, sehingga satu paragraf dapat berisi teks dalam beberapa bahasa.

@@ -22,32 +22,32 @@ keywords:
 - 匯入 HTML
 - 文字轉 HTML
 - 段落轉 HTML
-- 段落轉影像
-- 文字轉影像
+- 段落轉圖像
+- 文字轉圖像
 - 匯出段落
 - PowerPoint
 - 簡報
 - Python
 - Aspose.Slides
-description: "了解如何使用 Aspose.Slides for Python via .NET 建立與格式化段落、文字段、項目符號、編號清單、縮排、HTML 內容以及段落影像。"
+description: "了解如何使用 Aspose.Slides for Python via .NET 建立與格式化段落、部分、項目符號、編號清單、縮排、HTML 內容以及段落圖像。"
 ---
 ## **概觀**
 
-Aspose.Slides for Python via .NET 以文字框、段落和文字段的層級結構表示文字：
+Aspose.Slides for Python via .NET 將文字表示為文字框、段落和部分的層級結構：
 
-* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) 代表形狀中的文字容器，並提供對其段落集合的存取。
-* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) 代表文字框中的一個段落，並提供對其文字段及段落層級格式的存取。
-* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) 代表段落內的文字執行。每個文字段可以有自己的文字與字元層級格式。
+* [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) 代表形狀中的文字容器，並提供其段落集合的存取。
+* [Paragraph](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/) 代表文字框中的一個段落，提供其部分以及段落層級格式設定的存取。
+* [Portion](https://reference.aspose.com/slides/python-net/aspose.slides/portion/) 代表段落內的文字執行。每個部分可以擁有其自己的文字與字元層級格式設定。
 
-因此，一個段落可以透過使用多個文字段，包含字型、顏色、大小以及其他格式各異的文字。
+因此，一個段落可以透過使用多個部分，包含具有不同字型、顏色、大小和其他格式設定的文字。
 
 ## **建立與格式化段落**
 
-在形狀的文字框中建立段落，並使用文字段格式化個別的文字執行。本節說明如何在每個段落中結合多個文字段，並套用不同的顏色、字型大小與樣式。
+在形狀的文字框中建立段落，並使用部分來格式化個別的文字執行。本節說明如何在每個段落中結合多個部分，並套用不同的顏色、字型大小與樣式。
 
-### **使用多個文字段建立段落**
+### **使用多個部分建立段落**
 
-下列 Python 範例建立三個段落，每個段落在其 [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/) 集合中包含三個文字執行。它重新使用預設的段落及其空白文字段，然後加入剩餘的段落與文字段。格式化透過 [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/) 進行：每個段落的第一個文字段為紅色、粗體、15 點；第二個為藍色、斜體、18 點。第三個文字段保留預設格式：
+以下 Python 範例建立三個段落，每個段落的 [Paragraph.portions](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/portions/) 集合中包含三個文字執行。它重複使用預設的段落與空的部分，然後加入其餘的段落與部分。透過 [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/) 套用格式：每個段落的第一個部分為紅色、粗體、15 點；第二個為藍色、斜體、18 點。第三個部分保留其預設格式：
 
 ```python
 import aspose.pydrawing as draw
@@ -97,13 +97,13 @@ with slides.Presentation() as presentation:
 
 ## **建立項目符號與編號清單**
 
-將段落文字以符號、編號或自訂圖像組織成清單。本節的範例涵蓋項目符號格式、多層清單與自訂起始編號。
+將段落文字組織成使用符號、編號或自訂圖片的清單。本節的範例涵蓋項目符號格式設定、多層清單，以及自訂起始編號。
 
 ### **建立項目符號或編號清單**
 
 項目符號與編號讓相關項目更易於掃描。在 Aspose.Slides 中，清單設定透過 [BulletFormat](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/) 定義。
 
-此 Python 範例在同一文字框中加入符號項目符號與編號項目。 [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) 用來選取項目符號類型，[BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) 提供符號，而 [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) 選擇編號樣式。兩個項目皆使用黑色項目符號，高度為 100%，段落縮排為 25 點：
+此 Python 範例在同一文字框中加入符號項目符號與編號項目。[BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) 用於選取項目符號類型，而 [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) 提供符號， [BulletFormat.numbered_bullet_style](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_style/) 則選擇編號樣式。兩個項目皆使用黑色項目符號，厚度為 100%，段落縮排為 25 點：
 
 ```python
 import aspose.pydrawing as draw
@@ -143,9 +143,9 @@ with slides.Presentation() as presentation:
 
 ### **使用圖片項目符號**
 
-圖片項目符號允許使用自訂圖像取代符號或數字。
+圖片項目符號讓您以自訂圖片取代符號或編號。
 
-此範例需要工作目錄中存在 `bullets.png`。此 Python 範例將圖像加入簡報的圖像集合，作為 [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/)，並將其用作段落項目符號。它將 [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) 設為使用圖片項目符號，並透過 [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/) 指派圖像。[BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) 設為 100% 以依段落文字相對調整項目符號大小：
+此範例需要工作目錄中有 `bullets.png`。此 Python 範例將圖像加入簡報的圖像集合作為 [PPImage](https://reference.aspose.com/slides/python-net/aspose.slides/ppimage/)，並將其用作段落項目符號。它將 [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) 設為使用圖片項目符號，並透過 [BulletFormat.picture](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/picture/) 指定圖像。[BulletFormat.height](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/height/) 設為 100% 以相對段落文字調整項目符號大小：
 
 ```python
 import aspose.slides as slides
@@ -173,9 +173,9 @@ with slides.Presentation() as presentation:
 
 ### **建立多層清單**
 
-將 [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) 設為不同值，以在清單中放置不同層級的段落。最高層的深度為 `0`。
+設定 [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) 以將段落放置於清單的不同層級。最高層的深度為 `0`。
 
-此 Python 範例為四個段落分別指定 0 到 3 的 [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) 值，於同一文字框內建立層級結構。每個段落使用符號項目符號，[BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) 在圓形項目符號與連字號之間交替，以區分相鄰層級：
+此 Python 範例將 [ParagraphFormat.depth](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/depth/) 從 0 到 3 指派給四個段落，在同一文字框內建立層級結構。每個段落使用符號項目符號，透過 [BulletFormat.char](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/char/) 在圓形項目符號與連字號間交替，以區分相鄰層級：
 
 ```python
 import aspose.pydrawing as draw
@@ -230,9 +230,9 @@ with slides.Presentation() as presentation:
 
 ### **以自訂值開始編號清單項目**
 
-使用 [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) 來設定編號段落的起始號碼。
+使用 [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) 以設定編號段落的起始編號。
 
-此 Python 範例將 [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) 設為編號，並為三個段落分別指定 2、3、7 的 [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) 值。起始值分別設定於每個段落，使顯示的編號可跳過數字：
+此 Python 範例將 [BulletFormat.type](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/type/) 設為使用編號，並為三個段落分別指派 [BulletFormat.numbered_bullet_start_with](https://reference.aspose.com/slides/python-net/aspose.slides/bulletformat/numbered_bullet_start_with/) 為 2、3、7。每個段落的起始值分別設定，使顯示的編號可跳過數值：
 
 ```python
 import aspose.slides as slides
@@ -265,17 +265,17 @@ with slides.Presentation() as presentation:
     presentation.save("custom_numbered_list.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **控制段落版面配置與結束屬性**
+## **控制段落佈局與結束屬性**
 
-調整段落的邊距與縮排，以控制首行與換行後行的定位。您亦可將段落結束標記的格式獨立於可見文字段進行設定。
+調整段落的邊距與縮排，以控制第一行與換行行的定位。您也可以將段落結束標記的格式與可見文字的部分分開設定。
 
 ### **設定首行縮排**
 
-使用 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 屬性控制段落的首行縮排。此屬性僅移動首行相對於段落左邊界的距離。正值會將首行向右移動，剩餘行則保持與段落本體對齊。
+使用 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 屬性控制段落的首行縮排。此屬性僅會移動第一行相對於段落左邊距的距離。正值會將第一行向右移動，而其餘行則保持與段落正文對齊。
 
-當需要移動整個段落時，使用 [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/)；當只需移動首行時，使用 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/)。
+當需要移動整個段落時，請使用 [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/)。當只需要移動第一行時，請使用 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/)。
 
-以下範例將三個段落的 [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) 都設為 20 點，並分別將 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 設為 0、20、40 點。首行的起始位置逐漸向右偏移，而換行後的行保留相同左邊距：
+以下範例將三個段落的 [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) 設為 20 點，並將 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 設為 0、20、40 點。第一行的起始位置依次遞增，而換行行保持相同的左邊距：
 
 ```python
 import aspose.pydrawing as draw
@@ -327,13 +327,13 @@ with slides.Presentation() as presentation:
 
 ### **設定懸掛縮排**
 
-懸掛縮排是指首行位於其餘行左側的段落版面配置。在 Aspose.Slides 中，可使用 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 屬性實現。將 `indent` 設為負值，即可使首行相對於段落本體向左移動。
+懸掛縮排是指段落布局中，第一行位於其餘行左側的情況。在 Aspose.Slides 中，您可透過 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 屬性建立此效果。將 `indent` 設為負值，即可將第一行相對於段落正文向左移動。
 
-實務上，[ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) 定義段落本體的左側位置，而 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 定義首行相對於該左側邊距的位置。要產生懸掛縮排，請將 `margin_left` 設為正值，`indent` 設為負值。
+實務上，[ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) 定義段落正文的左側位置，而 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 定義第一行相對於該邊距的位置。要建立懸掛縮排，請將正的 `margin_left` 與負的 `indent` 同時設定。
 
-此版面配置常用於參考書目、引用、詞彙表條目等需要讓換行後的行與段落本體對齊，而非與首行第一個字元對齊的情況。
+此格式特別適用於書目、參考文獻、詞彙表條目等需要換行行對齊於段落正文而非首行第一個字元的段落。
 
-以下 Python 範例將 [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) 設為 40 與 60 點，並分別將 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 設為 -20 與 -30 點。每個段落的首行皆位於換行後行的左側；第二個段落的懸掛縮排更深：
+以下 Python 範例將 [ParagraphFormat.margin_left](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/margin_left/) 設為 40 與 60 點，並將 [ParagraphFormat.indent](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/indent/) 設為 -20 與 -30 點。每個段落的第一行皆位於換行行左側；第二個段落的懸掛縮排更深：
 
 ```python
 import aspose.pydrawing as draw
@@ -377,7 +377,7 @@ with slides.Presentation() as presentation:
 
 ### **設定段落結束執行屬性**
 
-[Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) 屬性控制段落結束標記的格式。範例載入 `Test.pptx`（必須至少包含一張投影片），並建立一個 [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) ，其 [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) 設為 48 點，且 [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) 設為 Times New Roman。將此格式指派給第二個段落的結束標記，保持可見文字段的格式不變：
+[Paragraph.end_paragraph_portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/end_paragraph_portion_format/) 屬性控制段落結束標記的格式。此範例載入必須至少包含一張投影片的 `Test.pptx`，並建立一個 [PortionFormat](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/) ，將 [PortionFormat.font_height](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/font_height/) 設為 48 點，將 [PortionFormat.latin_font](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/latin_font/) 設為 Times New Roman。然後將此格式指派給第二個段落的結束標記，保持可見文字的部分不變：
 
 ```python
 import aspose.slides as slides
@@ -408,13 +408,13 @@ with slides.Presentation("Test.pptx") as presentation:
 
 ## **計算已渲染的行數**
 
-有關會影響自動換行與行尾標點的段落規則，請參閱 [Control Line Breaking](/slides/zh-hant/python-net/text-formatting/#control-line-breaking) 與 [Control Hanging Punctuation](/slides/zh-hant/python-net/text-formatting/#control-hanging-punctuation)。
+有關影響自動換行與行末標點的段落規則，請參閱 [Control Line Breaking](/slides/zh-hant/python-net/text-formatting/#control-line-breaking) 與 [Control Hanging Punctuation](/slides/zh-hant/python-net/text-formatting/#control-hanging-punctuation)。
 
-使用 [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) 取得段落在文字佈局後所佔用的行數，包括自動換行。這在檢查投影片範本的文字長度與版面配置時相當有用。
+使用 [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) 可計算段落在文字佈局後佔用的行數，包含自動換行。這在檢查投影片範本的文字長度與佈局時很有用。
 
-段落是 [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/) 中的單一項目，可能占用多行已渲染的文字。段落內的明確換行會強制產生新行而不會建立新段落。自動換行則根據可用寬度產生行，且不會在文字中插入明確的換行字元。因此，僅計算段落或換行字元並不能得到已渲染的行數。
+段落是 [TextFrame.paragraphs](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/paragraphs/) 中的單一項目，可能佔用多行已渲染的行。一個明確的換行字元會在段落內強制換行，卻不會產生新段落。自動換行則根據可用寬度產生行，而不會在文字中插入明確的換行字元。因此，僅統計段落或換行字元無法得到已渲染的行數。
 
-以下範例建立一個文字形狀，計算其行數，然後縮小形狀，最後以較短的字串取代文字。範例同時啟用 [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) 並停用 [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/)，使形狀寬度控制換行，而不會自動縮小文字或調整形狀大小。每一次測量皆使用 [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/)。形狀尺寸以點 (pt) 為單位。最後，範例再新增一個段落，並將所有段落的行數總合。
+以下範例建立一個文字形狀，計算其行數，縮窄形狀後再以較短的字串取代文字。範例啟用 [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) 並停用 [TextFrameFormat.autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/)，使形狀寬度控制換行，而不會自動縮小文字或調整形狀大小。每次測量皆使用 [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/)。形狀尺寸以點為單位。最後，範例再加入另一段落，並將整個文字框的行數相加。
 
 ```python
 import aspose.slides as slides
@@ -449,19 +449,19 @@ with slides.Presentation() as presentation:
     print(f"Total lines in the text frame: {total_line_count}")
 ```
 
-在此文字與尺寸下，縮小形狀會增加行數，而以較短的字串取代文字則會減少行數。實際行數可能因字型可用性與替換、字型大小、邊距、縮排、換行與自動適應設定而異。檢查範本時，請使用目標環境所使用的字型與版面設定。
+使用此文字與這些尺寸時，縮窄形狀會增加行數，而以短字串取代文字則會減少行數。精確的計數會因字型可用性與替代、字型大小、邊距、縮排、換行與自動適應設定而異；請在檢查範本時使用目標環境的字型與佈局設定。
 
-僅行數並不足以判斷文字是否超出容器。可用高度、行高、段落與行距以及自動適應行為同樣重要；即使是一行文字，若停用換行，亦可能超出可用寬度。
+僅靠行數無法判斷文字是否超出容器。可用的高度、行高、段落與行間距以及自動適應行為同樣重要；即使只有一行，當關閉換行時也可能超過可用寬度。
 
 ## **匯入與匯出段落內容**
 
-使用 HTML 可將文字導入投影片，或將既有段落匯出供外部使用。本節亦說明如何將單一段落渲染為影像，包括表格儲存格內的段落。
+使用 HTML 可將文字帶入投影片，或將現有段落匯出供外部使用。本節同時說明如何將單一段落渲染為影像，包括表格儲存格中的段落。
 
 ### **將 HTML 文字匯入段落**
 
-使用 [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) 將 HTML 標記轉換為文字框中的段落與文字段。
+使用 [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/) 將 HTML 標記轉換為文字框中的段落與部分。
 
-此 Python 範例從工作目錄中的 `file.html` 讀取 HTML，並將其傳遞給 [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/)。它會清除文字框的預設段落，使框內僅包含匯入的內容。矩形形狀在投影片四周保留 10 點的邊距：
+此 Python 範例從工作目錄的 `file.html` 讀取 HTML，並將標記傳遞給 [ParagraphCollection.add_from_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/add_from_html/)。它會清除文字框的預設段落，使框中僅保留匯入的內容。矩形形狀在投影片的每一側留有 10 點的邊距：
 
 ```python
 import aspose.slides as slides
@@ -484,16 +484,16 @@ with slides.Presentation() as presentation:
 
 ### **將段落文字匯出為 HTML**
 
-使用 [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) 可將選取的段落範圍匯出為 HTML。當在網站上重用投影片文字時，您可能希望保留本地的強調效果，但不攜帶投影片的字型、大小或文字方塊樣式。可以設定 [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) 來控制匯出器追蹤格式繼承的深度。
+使用 [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) 匯出選取範圍的段落為 HTML。當在網站上重新使用投影片文字時，您可能希望保留本地強調效果，同時不帶入投影片的字型、大小或文字方塊樣式。將 [TextToHtmlConversionOptions.text_inheritance_limit](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/text_inheritance_limit/) 設為適當的值，以控制匯出器在格式繼承上的深度。
 
 下載 [範例投影片](text-inheritance.pptx) 並放置於應用程式的工作目錄。其第一張投影片包含一個文字形狀，文字為「Inherited text; explicit red 18pt」。輸入特意使用了多層格式：
 
 - 投影片的預設文字樣式提供 Calibri 字型與 28 pt 大小。
 - 文字框的第一層文字樣式提供藍色文字與斜體。
 - 段落明確設定為粗體。
-- 第二個文字段「explicit red 18pt」明確設定為紅色文字與 18 pt 大小。
+- 第二個部分「explicit red 18pt」明確設定為紅色文字與 18 pt 大小。
 
-以下完整範例將相同的段落匯出三次。它將 [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) 傳遞給匯出方法，並將每個結果寫入獨立的 UTF-8 HTML 檔案：
+以下完整範例將相同段落匯出三次。它將 [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/) 傳給匯出方法，並將每個結果寫入獨立的 UTF-8 HTML 檔案：
 
 ```python
 import aspose.slides as slides
@@ -517,31 +517,81 @@ with slides.Presentation("text-inheritance.pptx") as presentation:
             html_stream.write(html)
 ```
 
-產生的 HTML 在第一段的 CSS 如下所示。表格列出相關宣告；為了清晰，其他產生的屬性已省略。
+產生的 HTML 在第一個部分「Inherited text; 」中包含以下 CSS。表格列出相關宣告；其他產生的屬性為簡潔起見已省略。
 
-| 輸出 | 第一步段的相關 CSS | 外觀 |
+| 輸出 | 第一個部分的相關 CSS | 外觀 |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | 藍色、粗體、斜體文字，字型為 Calibri，大小 28 pt（若系統有此字型）。 |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | 藍色、粗體、斜體文字，字型為 Calibri、28 pt（若可用）。 |
 | `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | 藍色、粗體、斜體文字；字型與大小由所在頁面或瀏覽器提供。 |
 | `ParagraphOnly.html` | `font-weight:bold` | 粗體文字；字型、大小、顏色與斜體樣式由所在頁面或瀏覽器提供。 |
 
-第二段在所有三個輸出中皆保留 `color:#ff0000`、`font-size:18pt` 與 `font-weight:bold`。在 `ALL` 與 `TEXT_BOX` 中亦保留斜體，但在 `PARAGRAPH_ONLY` 中則不保留。限制繼承因此不會移除明確指派給段落或文字段的格式。
+第二個部分在所有三個輸出中皆保留 `color:#ff0000`、`font-size:18pt` 與 `font-weight:bold`。它在 `ALL` 與 `TEXT_BOX` 中亦保留斜體，但在 `PARAGRAPH_ONLY` 中不保留。限制繼承因此不會移除明確指派給段落或部分的格式。
 
-在相同的瀏覽器中開啟這些檔案以進行比較。於兩個受限制的模式中，省略的 CSS 屬性將由目標頁面的樣式或瀏覽器預設值解決，最終外觀取決於 HTML 使用的環境。
+在同一瀏覽器中開啟這些檔案以進行比較。在兩個受限制模式下，省略的 CSS 屬性將由目標頁面的樣式或瀏覽器預設值解析，最終外觀取決於 HTML 的使用環境。
+
+### **將匯出的段落儲存為 UTF-8 HTML**
+
+[TextToHtmlConversionOptions.encoding_name](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/encoding_name/) 會設定 [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) 回傳之 HTML 字串的編碼宣告。當您儲存該字串時，Python `open` 的 `encoding` 參數決定文字寫入磁碟的方式。兩者皆使用 UTF-8，以便瀏覽器正確解碼多語言文字。
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+    
+    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 0, 0, 400, 100)
+    shape.text_frame.text = "Café | Ωω | 日本語 | 😀"
+
+    options = slides.export.TextToHtmlConversionOptions()
+    options.encoding_name = "utf-8"
+    options.add_clipboard_fragment_header = False
+
+    paragraphs = shape.text_frame.paragraphs
+    html = paragraphs.export_to_html(0, paragraphs.count, options)
+    with open("paragraphs.html", "w", encoding="utf-8") as html_stream:
+        html_stream.write(html)
+```
+
+儲存的檔案宣告 `charset=utf-8`，且內容為 UTF-8 位元組。在瀏覽器中開啟 `paragraphs.html` 可保留文字 “Café | Ωω | 日本語 | 😀”。
+
+### **產生 HTML 剪貼簿片段**
+
+[ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) 會回傳 HTML 字串。將 [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) 設為 `False` 可取得普通 HTML，設為 `True` 則會包含 Windows 剪貼簿標頭。此標頭提供環繞 HTML 的 UTF-8 位元組偏移（`StartHTML` 與 `EndHTML`）以及要貼上的片段偏移（`StartFragment` 與 `EndFragment`）。
+
+此範例將兩個格式化段落分別匯出為普通 HTML（`html`）與 HTML 剪貼簿片段（`clipboard_html`）。將片段寫入系統剪貼簿是另一個應用步驟。若剪貼簿 API 期待原始位元組，請以 UTF-8（不含 BOM）編碼片段。
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 0, 0, 400, 100)
+    paragraphs = shape.text_frame.paragraphs
+    paragraphs.clear()
+    paragraphs.add_from_html("<p>Status: <b>Ready</b></p><p><i>Next steps</i></p>")
+
+    options = slides.export.TextToHtmlConversionOptions()
+    options.add_clipboard_fragment_header = False
+    html = paragraphs.export_to_html(0, paragraphs.count, options)
+
+    options.add_clipboard_fragment_header = True
+    clipboard_html = paragraphs.export_to_html(0, paragraphs.count, options)
+```
 
 ### **將段落渲染為影像**
 
-[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) 會直接渲染單一段落，並回傳一個 [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/)。可使用 [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) 將結果存檔或寫入串流。無需渲染所在形狀或自行裁切位圖。
+[Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) 直接渲染單一段落，回傳 [IImage](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/)。使用 [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) 可將結果儲存至檔案或串流。您不需要渲染包含的形狀或手動裁切位圖。
 
-如果段落在父集合中找不到、沒有有效的渲染邊界，或無法渲染，則 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) 會回傳 `None`。在保存之前請先檢查結果，使用後請釋放回傳的影像。
+若段落無法在其父集合中找到、沒有有效的渲染範圍，或無法渲染，則 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) 可能回傳 `None`。在儲存之前請檢查結果，並在使用完畢後釋放返回的影像。
 
 #### **以預設比例渲染段落**
 
-範例使用 `sample.pptx`，該投影片有一張投影片，其第一個形狀為包含三個段落的文字方塊。
+此範例使用 `sample.pptx`，該投影片僅有一張投影片，第一個形狀為包含三個段落的文字方塊。
 
 ![包含三個段落的文字方塊](paragraph_to_image_input.png)
 
-以下範例於索引為 1 的第二段落呼叫 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/)（未傳入比例參數），在確認形狀包含所需段落且渲染回傳影像後，使用 [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) 以 PNG 格式儲存。內容管理器在使用完畢後釋放影像資源。
+以下範例選取索引為 1 的第二段落，呼叫不帶比例參數的 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/)。它會先檢查形狀是否包含所需段落，且渲染返回影像後才呼叫 [IImage.save](https://reference.aspose.com/slides/python-net/aspose.slides/iimage/save/) 以 PNG 格式儲存。使用上下文管理器在使用完畢後釋放影像資源。
 
 ```python
 import aspose.slides as slides
@@ -566,9 +616,9 @@ with slides.Presentation("sample.pptx") as presentation:
 
 ![段落影像](paragraph_to_image_output.png)
 
-#### **在表格儲存格中以比例渲染段落**
+#### **在表格儲存格中以縮放比例渲染段落**
 
-使用接受 `scale_x` 與 `scale_y` 參數的 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) 重載，設定水平與垂直比例因子。下列範例建立表格，於第一個儲存格中將段落以兩倍寬度與高度渲染，並以 PNG 影像儲存。
+使用接受 `scale_x` 與 `scale_y` 參數的 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/) 重載，以設定水平與垂直縮放係數。以下範例建立表格，在第一個儲存格中以兩倍寬度與高度渲染段落，並將結果儲存為 PNG 影像。
 
 ```python
 import aspose.slides as slides
@@ -591,26 +641,26 @@ with slides.Presentation() as presentation:
         print("The paragraph could not be rendered.")
 ```
 
-比例因子為 `1` 時保持該軸的預設像素大小。例如，兩個因子皆為 `2` 時，產生的影像寬高約為預設尺寸的兩倍，像素數量約為四倍。較大的因子通常可在縮放或高解析度輸出時產生較銳利的文字，但同時會增加記憶體使用與檔案大小。小於 `1` 的因子會產生較小且細節較少的影像。使用相等的因子可保留段落的長寬比例；若水平與垂直因子不同，輸出會分別被拉伸。
+縮放係數 `1` 代表該軸保持預設像素大小。例如，兩個係數皆為 `2` 時，影像的寬度與高度大約為預設尺寸的兩倍，像素總數約為四倍。較大的係數通常可在縮放或高解析度輸出時產生更銳利的文字，但也會增加記憶體使用量與檔案大小。小於 `1` 的係數會產生較小且細節較少的影像。使用相同的係數可保留段落的長寬比例；不同的水平與垂直係數則會分別拉伸輸出。
 
-當輸出必須包含形狀的填色、邊框或其他視覺上下文時，使用 [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) 渲染整個形狀仍然有用。若僅需段落影像，請使用 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/)。
+在需要包含形狀填充、邊框或其他視覺上下文時，使用 [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) 渲染整個形狀仍然很有用。若僅需段落影像，請使用 [Paragraph.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_image/)。
 
-## **常見問題**
+## **常見問題集**
 
-**是否可以完全停用文字框內的自動換行？**
+**我可以完全停用文字框內的換行嗎？**
 
-可以。將 [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) 設為停用，即可避免行在文字框邊緣自動斷行。
+可以。將 [TextFrameFormat.wrap_text](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/wrap_text/) 設為停用，即可禁止換行，使行不會在文字框邊緣斷開。
 
-**如何取得特定段落在投影片上的精確邊界？**
+**我要如何取得特定段落在投影片上的精確邊界？**
 
-使用 [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) 可取得段落的外接矩形。[Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) 則提供個別文字段的邊界。
+使用 [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_rect/) 取得段落的外框矩形。[Portion.get_rect](https://reference.aspose.com/slides/python-net/aspose.slides/portion/get_rect/) 則提供單一部分的邊界。
 
-**段落的對齊方式（左、右、置中或兩端對齊）在何處設定？**
+**段落的對齊方式（左、右、置中或兩端對齊）在何處控制？**
 
-[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) 為段落層級設定，會套用於整個段落，與個別文字段的格式無關。
+[ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) 為段落層級設定，會套用於整個段落，不受單一部分格式影響。
 
-若想在每行中垂直對齊不同字型大小的文字段，請參閱 [Align Fonts Within a Line](/slides/zh-hant/python-net/text-formatting/#align-fonts-within-a-line)。
+如需在每行內依不同字型大小垂直對齊部分，請參閱 [Align Fonts Within a Line](/slides/zh-hant/python-net/text-formatting/#align-fonts-within-a-line)。
 
-**是否可以為段落的部分文字設定校對語言？**
+**我可以為段落的一部分設定校對語言嗎？**
 
-可以。將 [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) 設定於個別文字段，即可在同一段落中使用多種語言的校對功能。
+可以。將 [PortionFormat.language_id](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/language_id/) 設定於個別部分，即可讓同一段落包含多種語言的文字。

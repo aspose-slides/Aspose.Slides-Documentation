@@ -1,5 +1,5 @@
 ---
-title: Android'te PowerPoint Metin Paragraflarını Yönet
+title: Android'de PowerPoint Metin Paragraflarını Yönet
 linktitle: Paragrafı Yönet
 type: docs
 weight: 40
@@ -8,47 +8,47 @@ aliases:
   - /androidjava/paragraph/
   - /androidjava/portion/
 keywords:
-  - metin ekle
-  - paragraf ekle
-  - metni yönet
-  - paragrafı yönet
-  - madde işaretini yönet
-  - paragraf girintisi
-  - askı girintisi
-  - paragraf madde işareti
-  - numaralı liste
-  - madde işaretli liste
-  - paragraf özellikleri
-  - HTML içe aktar
-  - metni HTML'ye
-  - paragrafı HTML'ye
-  - paragrafı görüntüye
-  - metni görüntüye
-  - paragrafı dışa aktar
-  - PowerPoint
-  - sunum
-  - Android
-  - Java
-  - Aspose.Slides
-description: "Aspose.Slides for Android via Java ile paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görüntüleri oluşturmayı ve biçimlendirmeyi öğrenin."
+- metin ekle
+- paragraf ekle
+- metni yönet
+- paragrafı yönet
+- madde işaretini yönet
+- paragraf girintisi
+- asılı girinti
+- paragraf madde işareti
+- numaralı liste
+- madde işaretli liste
+- paragraf özellikleri
+- HTML içe aktar
+- metni HTML'ye
+- paragrafları HTML'ye
+- paragrafı görüntüye
+- metni görüntüye
+- paragrafı dışa aktar
+- PowerPoint
+- sunum
+- Android
+- Java
+- Aspose.Slides
+description: "Aspose.Slides for Android via Java ile paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görüntülerini oluşturmayı ve biçimlendirmeyi öğrenin."
 ---
 ## **Genel Bakış**
 
 Aspose.Slides for Android via Java, metni metin çerçeveleri, paragraflar ve bölümler hiyerarşisi olarak temsil eder:
 
-* [ITextFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/) bir şeklin içinde metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
-* [IParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/) bir metin çerçevesindeki tek bir paragrafı temsil eder ve bölümlerine ve paragraf düzeyinde biçimlendirmesine erişim sağlar.
-* [IPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/) bir paragraftaki metin yürütmesini (run) temsil eder. Her bölüm kendi metnine ve karakter düzeyinde biçimlendirmesine sahip olabilir.
+* [ITextFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/) şekil içindeki metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
+* [IParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/) bir metin çerçevesindeki bir paragrafı temsil eder ve bölümlerine ve paragraf düzeyinde biçimlendirmesine erişim sağlar.
+* [IPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/) bir paragraftaki metin yürütmesini temsil eder. Her bölüm kendi metnine ve karakter düzeyinde biçimlendirmeye sahip olabilir.
 
-Bu nedenle bir paragraf, birden fazla bölüm kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içeren metin içerebilir.
+Bu nedenle bir paragraf, birden fazla bölüm kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmelere sahip metin içerebilir.
 
 ## **Paragraflar Oluşturma ve Biçimlendirme**
 
-Bir şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri kullanarak tek tek metin yürütmelerini biçimlendirin. Bu bölüm, her paragrafta birden çok bölümü birleştirip farklı renkler, yazı tipi boyutları ve stiller uygulamayı gösterir.
+Bir şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri kullanarak bireysel metin yürütmelerini biçimlendirin. Bu bölüm, her paragrafta birden çok bölümü birleştirerek farklı renkler, yazı tipi boyutları ve stiller uygulamayı gösterir.
 
-### **Birçok Bölüm İçeren Paragraflar Oluşturma**
+### **Birden Çok Bölüm ile Paragraflar Oluşturma**
 
-Aşağıdaki Android via Java örneği, [IParagraph.getPortions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getPortions--) tarafından döndürülen koleksiyonda üç metin yürütmesi (run) içeren üç paragraf oluşturur. Varsayılan paragrafı ve boş bölümünü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikincisi mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimlendirmesini korur:
+Aşağıdaki Android via Java örneği, [IParagraph.getPortions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getPortions--) tarafından döndürülen koleksiyonda her biri üç metin yürütmesi içeren üç paragraf oluşturur. Varsayılan paragrafı ve boş bölümünü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikincisi mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimlendirmesini korur:
 
 ```java
 import com.aspose.slides.*;
@@ -107,13 +107,13 @@ try {
 
 ## **Madde İşaretli ve Numaralı Listeler Oluşturma**
 
-Paragraf metnini simgeler, sayılar veya özel görsellerle listeler halinde düzenleyin. Bu bölüme ait örnekler madde işareti biçimlendirmesini, çok seviyeli listeleri ve özel başlangıç sayıları oluşturmayı kapsar.
+Paragraf metnini semboller, sayılar veya özel görüntülerle listelere düzenleyin. Bu bölümdeki örnekler madde işareti biçimlendirmesini, çok seviyeli listeleri ve özel başlangıç sayılarını kapsar.
 
 ### **Madde İşaretli veya Numaralı Liste Oluşturma**
 
-Madde işaretleri ve numaralandırma, ilgili öğelerin daha kolay taranmasını sağlar. Aspose.Slides içinde, liste ayarları [IBulletFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/) aracılığıyla tanımlanır.
+Madde işaretleri ve numaralandırma, ilgili öğelerin taranmasını kolaylaştırır. Aspose.Slides'te, liste ayarları [IBulletFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/) aracılığıyla tanımlanır.
 
-Bu Android via Java örneği, aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) madde işareti tipini seçer, [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) sembolü sağlar ve [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) numaralandırma stilini seçer. Her iki öğe de %100 yükseklikte siyah madde işaretleri ve 25 puan paragraf girintisi kullanır:
+Bu Android via Java örneği, aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) madde işareti türünü seçer, [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) sembolü sağlar ve [IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) numaralandırma stilini seçer. Her iki öğe de yüksekliği %100 ve paragraf girintisi 25 puan olan siyah madde işaretleri kullanır:
 
 ```java
 import com.aspose.slides.*;
@@ -157,9 +157,9 @@ try {
 
 ### **Resim Madde İşaretleri Kullanma**
 
-Resim madde işaretleri, bir sembol veya sayı yerine özel bir görsel kullanmanıza izin verir.
+Resim madde işaretleri, bir sembol veya sayı yerine özel bir görüntü kullanmanıza olanak tanır.
 
-Bu Android via Java örneği, sunumun görsel koleksiyonuna bir [IPPImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ippimage/) olarak bir görsel ekler ve bunu paragraf madde işareti olarak kullanır. Resim madde işareti kullanmak için [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) çağrılır ve görsel [IBulletFormat.getPicture](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#getPicture--) aracılığıyla atanır. Madde işaretinin paragraf metnine göre boyutlandırılması için [IBulletFormat.setHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setHeight-float-) %100 olarak ayarlanır:
+Bu Android via Java örneği, sunumun görüntü koleksiyonuna bir [IPPImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ippimage/) olarak bir resim ekler ve bunu paragraf madde işareti olarak kullanır. Resim madde işareti kullanmak için [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) çağrılır ve görüntü [IBulletFormat.getPicture](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#getPicture--) aracılığıyla atanır. Madde işaretinin paragraf metnine göre boyutlandırılması için [IBulletFormat.setHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setHeight-float-) %100 olarak ayarlanır:
 
 ```java
 import com.aspose.slides.*;
@@ -196,9 +196,9 @@ try {
 
 ### **Çok Seviyeli Liste Oluşturma**
 
-[IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) ayarlanarak paragraflar bir listenin farklı seviyelerine konumlandırılır. Üst seviye derinliği `0` dır.
+[IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) ayarlanarak paragraflar bir listenin farklı seviyelerine yerleştirilebilir. En üst seviye `0` derinliğe sahiptir.
 
-Bu Android via Java örneği, dört paragraf için [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) değerlerini 0'dan 3'e atayarak tek bir metin çerçevesinde hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır ve [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) ile yuvarlak madde işareti ile tire arasında geçiş yaparak bitişik seviyeleri ayırır:
+Bu Android via Java örneği, dört paragrafa 0'dan 3'e kadar [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) değerleri atayarak tek bir metin çerçevesinde bir hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır; [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) sembolik olarak yuvarlak madde işareti ile tireyi değiştirerek yan yana seviyeleri ayırır:
 
 ```java
 import com.aspose.slides.*;
@@ -257,9 +257,9 @@ try {
 
 ### **Numaralı Liste Öğelerini Özel Değerlerle Başlatma**
 
-[IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) kullanarak numaralı bir paragraf için gösterilecek ilk numarayı ayarlayın.
+Numaralı bir paragrafta görüntülenecek ilk sayıyı ayarlamak için [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) kullanın.
 
-Bu Android via Java örneği, üç paragraf için numaralandırma kullanmak amacıyla [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) ayarlar ve [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır, böylece gösterilen sayılar atlanabilir:
+Bu Android via Java örneği, üç paragraf için numaralandırma kullanmak amacıyla [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) ayarlar ve [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır, böylece görüntülenen sayılar değerleri atlayabilir:
 
 ```java
 import com.aspose.slides.*;
@@ -298,15 +298,15 @@ try {
 
 ## **Paragraf Düzeni ve Son Özelliklerini Kontrol Etme**
 
-Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satırın ve satır içi satırların konumunu kontrol edin. Paragraf son işaretini görünür metin bölümlerinden ayrı biçimlendirebilirsiniz.
+Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satırın ve kaydırılmış satırların konumunu kontrol edin. Ayrıca paragraf son işaretini, görünen metin bölümlerinden ayrı biçimlendirebilirsiniz.
 
 ### **İlk Satır Girintisi Ayarlama**
 
-[IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) metodunu kullanarak bir paragrafın ilk satır girintisini kontrol edin. Bu ayar sadece ilk satırı paragrafın sol kenar boşluğuna göre hareket ettirir. Pozitif bir değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
+[IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) metodunu kullanarak bir paragrafın ilk satır girintisini kontrol edin. Bu ayar yalnızca ilk satırı paragrafın sol kenar boşluğuna göre hareket ettirir. Pozitif bir değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
 
-Tüm paragrafı taşımak gerektiğinde [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) kullanın. Sadece ilk satırı taşımak gerektiğinde ise [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) kullanın.
+Tüm paragrafı taşımak gerektiğinde [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) kullanın. Yalnızca ilk satırı taşımak gerektiğinde ise [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) kullanın.
 
-Aşağıdaki örnek, üç paragrafa aynı [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 20 puan değerini ve [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini 0, 20 ve 40 puan olarak verir. İlk satırlar giderek daha büyük ofsetlerde başlarken, satır içi satırlar aynı sol kenar boşluğunu korur:
+Aşağıdaki örnek, üç paragrafa aynı [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) 20 puan ve [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini 0, 20 ve 40 puan olarak verir. İlk satırlar giderek daha büyük ofsetlerle başlarken, kaydırılmış satırlar aynı sol kenar boşluğunu korur:
 
 ```java
 import com.aspose.slides.*;
@@ -356,19 +356,19 @@ try {
 }
 ```
 
-**Sonuç:**
+Sonuç:
 
 ![Paragrafların ilk satır girintisi](first_line_indent.png)
 
-### **Askı Girintisi Ayarlama**
+### **Asılı Girinti Ayarlama**
 
-Askı girintisi, ilk satırın kalan satırların solunda başladığı bir paragraf düzenidir. Aspose.Slides içinde bu etkiyi [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) özelliği ile oluşturursunuz. `Indent` değerini negatif bir değer olarak ayarlayarak ilk satırı paragraf gövdesine göre sola kaydırırsınız.
+Asılı girinti, ilk satırın kalan satırların soluna başladığı bir paragraf düzenidir. Aspose.Slides'te bu etkiyi [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) özelliği ile oluşturursunuz. `Indent` değerini negatif yaparak ilk satırı paragraf gövdesine göre sola kaydırırsınız.
 
-Pratikte, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) paragraf gövdesinin sol konumunu belirler ve [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) bu kenar boşluğuna göre ilk satırın konumunu belirler. Askı girintisi oluşturmak için pozitif bir `MarginLeft` değeri ve negatif bir `Indent` değeri ayarlayın.
+Pratikte, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) paragraf gövdesinin sol konumunu tanımlar ve [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) bu kenar boşluğuna göre ilk satırın konumunu belirler. Asılı bir girinti oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
 
-Bu biçimlendirme, bibliyografyalar, referanslar, sözlük girişleri ve satır içi satırların paragraf gövdesinin altında, ilk satırın ilk karakterinin altında hizalanması gereken diğer paragraflar için yararlıdır.
+Bu biçimlendirme, bibliyografyalar, referanslar, sözlük girişleri ve kaydırılmış satırların paragraf gövdesinin altında hizalanması gereken diğer paragraflar için kullanışlıdır.
 
-Aşağıdaki Android via Java örneği, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) değerlerini 40 ve 60 puan ile [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini -20 ve -30 puan olarak eşleştirir. Her paragrafta ilk satır satır içi satırların solunda başlar; ikinci paragraf daha derin bir askı girintisine sahiptir:
+Aşağıdaki Android via Java örneği, [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) değerlerini 40 ve 60 puan ile [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) değerlerini -20 ve -30 puan eşleştirir. Her paragrafta, ilk satır kaydırılmış satırların solunda başlar; ikinci paragrafta daha derin bir asılı girinti vardır:
 
 ```java
 import com.aspose.slides.*;
@@ -410,13 +410,13 @@ try {
 }
 ```
 
-**Sonuç:**
+Sonuç:
 
-![Paragrafların askı girintisi](hanging_indent.png)
+![Paragrafların asılı girintisi](hanging_indent.png)
 
-### **Paragraf Son Koşul Özelliklerini Ayarlama**
+### **Paragraf Sonu Çalıştırma Özelliklerini Ayarlama**
 
-[IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) yöntemi paragraf son işaretinin biçimlendirmesini kontrol eder. Aşağıdaki örnek, [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 puan ve [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) Times New Roman olarak ayarlanmış bir [PortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/portionformat/) oluşturur. Bu formatı ikinci paragrafın son işaretine atar ve görünür metin bölümlerini değiştirmez:
+[IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) metodu, paragraf son işaretinin biçimlendirmesini kontrol eder. Aşağıdaki örnek, [PortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/portionformat/) oluşturur; [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) 48 puan ve [IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) Times New Roman olarak ayarlanır. Bu biçim, ikinci paragrafın son işaretine atanır, görünür metin bölümleri değişmeden kalır:
 
 ```java
 import com.aspose.slides.*;
@@ -451,13 +451,13 @@ try {
 
 ## **Render Edilen Satırları Sayma**
 
-Otomatik satır bölme ve satır sonlarındaki noktalama işaretlerini etkileyen paragraf kuralları için bkz. [Control Line Breaking](/slides/tr/androidjava/text-formatting/#control-line-breaking) ve [Control Hanging Punctuation](/slides/tr/androidjava/text-formatting/#control-hanging-punctuation).
+Otomatik kaydırma ve satır sonlarında noktalama işaretlerini etkileyen paragraf kuralları için, [Satır Kesintisini Kontrol Etme](/slides/tr/androidjava/text-formatting/#control-line-breaking) ve [Asılı Noktalama İşaretlerini Kontrol Etme](/slides/tr/androidjava/text-formatting/#control-hanging-punctuation) bölümlerine bakın.
 
-[IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) kullanarak bir paragrafın metin yerleşiminden sonra kapladığı satır sayısını, otomatik satır bölmeyi de içerecek biçimde sayabilirsiniz. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken faydalıdır.
+[IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) metodunu kullanarak bir paragrafın metin yerleşiminden sonra kapladığı satır sayısını, otomatik kaydırma dahil, sayın. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken faydalıdır.
 
-Bir paragraf, [ITextFrame.getParagraphs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParagraphs--) içinde bir öğedir ve birkaç render edilen satırı kaplayabilir. Bir paragraftaki açık satır sonu, yeni bir satır başlatır ancak yeni bir paragraf oluşturmaz. Otomatik satır bölme, metnin içine açık satır sonu eklemeden mevcut genişliğe göre satırlar oluşturur. Bu nedenle paragraf saymak ya da satır sonu karakterlerini saymak render edilen satır sayısını vermez.
+Bir paragraf, [ITextFrame.getParagraphs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParagraphs--) içinde bir öğedir ve birden fazla render edilen satır kaplayabilir. Paragraf içinde açık bir satır sonu, başka bir paragraf oluşturmadan yeni bir satır zorlar. Otomatik kaydırma, mevcut genişliğe göre satırları oluşturur, metne açık satır sonları eklemez. Bu nedenle paragraf veya satır sonu karakterlerini saymak render edilen satır sayısını vermez.
 
-Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şekli daraltır ve ardından metni daha kısa bir diziyle değiştirir. Örnek, [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) ile satır bölmeyi etkinleştirir ve [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setAutofitType-byte-) ile otomatik sığdırmayı devre dışı bırakır; bu sayede şekil genişliği, metni otomatik olarak küçültmeden veya şekli yeniden boyutlandırmadan satır bölmeyi kontrol eder. Her ölçümde [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) kullanılır. Şekil boyutları puan cinsindendir. Son olarak, örnek başka bir paragraf ekler ve metin çerçevesindeki satır sayılarını toplar.
+Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şekli daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, kaydırmayı [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) ile etkinleştirir ve otomatik sığdırmayı [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setAutofitType-byte-) ile devre dışı bırakır; böylece şekil genişliği, metni otomatik küçültmeden veya şekli yeniden boyutlandırmadan kaydırmayı kontrol eder. Her ölçüm [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) kullanır. Şekil boyutları puan cinsindendir. Son olarak, örnek bir paragraf daha ekler ve metin çerçevesindeki satır sayısını toplar.
 
 ```java
 import com.aspose.slides.*;
@@ -497,19 +497,19 @@ try {
 }
 ```
 
-Bu metin ve bu boyutlarla, şekli daraltmak satır sayısını artırırken, metni kısa dizeyle değiştirmek azaltır. Tam sayılar, kullanılan yazı tipine ve ikameine, yazı tipi boyutuna, kenar boşluklarına, girintilere, satır bölmeye ve otomatik sığdırma ayarlarına göre değişebilir. Şablonu kontrol ederken hedef ortam için tasarlanmış yazı tiplerini ve yerleşim ayarlarını kullanın.
+Bu metin ve bu boyutlarla, şekli daraltmak satır sayısını artırırken, metni kısa dizeyle değiştirmek azaltır. Tam sayılar, font bulunabilirliği ve ikamesi, font boyutu, kenar boşlukları, girinti, kaydırma ve otomatik sığdırma ayarlarıyla değişebilir. Bir şablonu kontrol ederken hedef ortam için amaçlanan fontları ve yerleşim ayarlarını kullanın.
 
-Satır sayısı tek başına metnin kapsayıcısını aşmadığını belirlemez. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralığı ve otomatik sığdırma davranışı da önemlidir; hatta tek bir satır bile satır bölme devre dışı bırakıldığında kullanılabilir genişliği aşabilir.
+Sadece satır sayısı, metnin kapsayıcısını aşması durumunu belirlemez. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralığı ve otomatik sığdırma davranışı da önemlidir; kaydırma devre dışı bırakıldığında tek bir satır bile mevcut genişliği aşabilir.
 
-## **Paragraf İçeriğini İçe/Dışa Aktarma**
+## **Paragraf İçeriğini İçe ve Dışa Aktarma**
 
-HTML kullanarak metni bir sunuma ekleyebilir veya mevcut paragrafları dışarıda kullanmak üzere dışa aktarabilirsiniz. Bu bölüm ayrıca, tablo hücrelerindeki paragraflar da dahil, bireysel paragrafları görüntüler olarak oluşturmayı gösterir.
+Metni bir sunuma getirmek veya mevcut paragrafları dışarıda kullanmak için HTML kullanın. Bu bölüm ayrıca, tablo hücrelerindeki paragraflar dahil, bireysel paragrafları görüntü olarak render etme yöntemini gösterir.
 
 ### **HTML Metnini Paragraflara İçe Aktarma**
 
-[ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) kullanarak HTML işaretlemesini bir metin çerçevesindeki paragraflara ve bölümlere dönüştürün.
+HTML işaretlemesini bir metin çerçevesindeki paragraflara ve bölümlere dönüştürmek için [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) kullanın.
 
-Bu Android via Java örneği, bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) yöntemine geçirir. Metin çerçevesinin varsayılan paragrafını temizleyerek çerçevenin sadece içe aktarılan içeriği içermesini sağlar. Dikdörtgen şekil, slaytın her iki tarafında 10 puan kenar boşluğu bırakır:
+Bu Android via Java örneği, bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) metoduna geçirir. Metin çerçevesinin varsayılan paragrafını temizler, böylece çerçeve yalnızca içe aktarılmış içeriği içerir. Dikdörtgen şekil, slaytın her iki yanında 10 puanlık bir kenar boşluğu bırakır:
 
 ```java
 import com.aspose.slides.*;
@@ -543,16 +543,16 @@ try {
 
 ### **Paragraf Metnini HTML'ye Dışa Aktarma**
 
-[ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) kullanarak seçili bir paragraf aralığını HTML olarak dışa aktarın. Bir web sitesinde sunum metnini yeniden kullanırken, sunumun yazı tipi, boyut veya metin kutusu stillerini taşımadan yerel vurguyu korumak isteyebilirsiniz. Dönüştürücünün biçimlendirme kalıtımını ne kadar izleyeceğini kontrol etmek için [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) ayarlayın.
+Seçili bir paragraf aralığını HTML olarak dışa aktarmak için [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) metodunu kullanın. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun fontunu, boyutunu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. Dönüştürücünün biçimlendirme kalıtımını ne kadar takip edeceğini kontrol etmek için [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) ayarlayın.
 
-[örnek sunumu](text-inheritance.pptx) indirin ve uygulamanın çalışma dizinine yerleştirin. İlk slaytı, "Inherited text; explicit red 18pt" metniyle bir metin şekli içerir. Girdi kasıtlı olarak birkaç biçimlendirme seviyesini kullanır:
+[örnek sunum](text-inheritance.pptx) dosyasını indirin ve uygulamanın çalışma dizinine yerleştirin. İlk slaytı, "Inherited text; explicit red 18pt" metnini içeren bir metin şekli barındırır. Girdi bilinçli olarak birkaç biçimlendirme seviyesini kullanır:
 
 - Sunumun varsayılan metin stili Calibri ve 28 pt boyut sağlar.
 - Metin çerçevesinin birinci seviye metin stili mavi metin ve italik sağlar.
 - Paragraf açıkça kalın metin ayarlar.
 - İkinci bölüm, "explicit red 18pt", kırmızı metin ve 18 pt boyutunu açıkça ayarlar.
 
-Aşağıdaki tam örnek aynı paragrafları üç kez dışa aktarır. Dışa aktarım metoduna [TextToHtmlConversionOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/) geçirir ve her sonucu ayrı bir UTF-8 HTML dosyası olarak yazar:
+Aşağıdaki tam örnek aynı paragrafları üç kez dışa aktarır. Dönüştürme metoduna [TextToHtmlConversionOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/) geçirir ve her sonucu ayrı bir UTF-8 HTML dosyası olarak yazar:
 
 ```java
 import com.aspose.slides.*;
@@ -601,19 +601,58 @@ Oluşturulan HTML, ilk bölüm "Inherited text; " için aşağıdaki CSS'i içer
 
 | Çıktı | İlk bölüm için ilgili CSS | Görünüm |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin 28 pt Calibri'de, bu font mevcutsa. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; çevre sayfa ya da tarayıcı yazı tipi ailesi ve boyutunu sağlar. |
-| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; çevre sayfa ya da tarayıcı yazı tipi ailesi, boyutu, rengi ve italik stilini sağlar. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kalibre mevcutsa, 28 pt'de mavi, kalın, italik metin. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; çevreleyen sayfa veya tarayıcı font ailesi ve boyutunu sağlar. |
+| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; çevreleyen sayfa veya tarayıcı font ailesi, boyutu, rengi ve italik stilini sağlar. |
 
-İkinci bölüm, `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini tüm üç çıktıda korur. Ayrıca `All` ve `TextBox` ile italik kalır, ancak `ParagraphOnly` ile italik olmaz. Kalıtımı kısıtlamak, bir paragraf veya bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
+İkinci bölüm, tüm üç çıktıda `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini korur. Ayrıca `All` ve `TextBox` ile italik stilini korur, ancak `ParagraphOnly` ile korumaz. Kalıtımı kısıtlamak, bir paragraf veya bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
 
-Dosyaları aynı tarayıcıda açarak karşılaştırın. İki kısıtlı modda, atlanan CSS özellikleri hedef sayfanın stilleri veya tarayıcı varsayılanları tarafından çözülür, bu yüzden ortaya çıkan görünüm HTML'nin nerede kullanıldığına bağlıdır.
+Dosyaları aynı tarayıcıda açarak karşılaştırın. İki kısıtlı modda, atlanan CSS özellikleri hedef sayfanın stilleri veya tarayıcı varsayılanları tarafından çözülür; bu nedenle ortaya çıkan görünüm HTML'nin nerede kullanıldığına bağlıdır.
+
+### **Dışa Aktarılan Paragrafları UTF-8 HTML Olarak Kaydet**
+
+[ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) , [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) tarafından döndürülen HTML dizesinde bildirilen karakter kümesini ayarlar. Dizeyi bir dosyaya yazarken aynı karakter kümesini kullanın, böylece tarayıcı çok dilli metni doğru şekilde çözebilir. Bu örnek, her iki adım için de `StandardCharsets.UTF_8` kullanır.
+
+```java
+import com.aspose.slides.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+public class ParagraphExporter {
+    public static void save(File directory) throws IOException {
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
+            
+            IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+            shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+            TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+            options.setEncodingName(StandardCharsets.UTF_8.name());
+            options.setAddClipboardFragmentHeader(false);
+
+            IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+            String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+            File outputFile = new File(directory, "paragraphs.html");
+            try (FileOutputStream output = new FileOutputStream(outputFile)) {
+                output.write(html.getBytes(StandardCharsets.UTF_8));
+            }
+        } finally {
+            presentation.dispose();
+        }
+    }
+}
+```
+
+Kaydedilen dosya UTF-8 ilan eder ve UTF-8 baytları içerir. `paragraphs.html` dosyasını bir tarayıcıda açtığınızda “Café | Ωω | 日本語 | 😀” görüntülenir.
 
 ### **HTML Pano Parçası Oluşturma**
 
-[TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) kullanarak [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) çıktısını seçin. `false` olduğunda yöntem normal HTML döndürür. `true` olduğunda döndürülen dize Windows pano başlığıyla başlar. `StartHTML` ve `EndHTML` alanları HTML'nin UTF-8 bayt ofsetlerini, `StartFragment` ve `EndFragment` ise yapıştırılacak içeriği gösterir.
+[TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) kullanarak [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) çıktısını seçin. `false` ile yöntem normal HTML döndürür. `true` ile dönen dize bir Windows pano başlığıyla başlar. `StartHTML` ve `EndHTML` alanları HTML'nin UTF-8 bayt ofsetlerini, `StartFragment` ve `EndFragment` ise yapıştırılacak içeriği gösterir.
 
-Bu örnek, iki biçimlendirilmiş paragrafı normal HTML (`html`) ve bir HTML pano parçası (`clipboardHtml`) olarak dışa aktarır. Windows HTML pano formatını kabul eden uygulamalar parçayı doğrudan kullanabilir. Pano API'si ham baytlar bekliyorsa, parçayı BOM (Byte Order Mark) olmadan UTF-8 olarak kodlayın.
+Bu örnek, iki biçimlendirilmiş paragrafı normal HTML (`html`) ve bir HTML pano fragmenti (`clipboardHtml`) olarak dışa aktarır. Windows HTML pano formatını kabul eden uygulamalar fragmenti doğrudan kullanabilir. Pano API'si ham baytlar bekliyorsa, fragmenti BOM (Byte Order Mark) olmaksızın UTF-8 olarak kodlayın.
 
 ```java
 import com.aspose.slides.*;
@@ -638,19 +677,19 @@ try {
 }
 ```
 
-### **Paragrafı Görüntü Olarak Oluşturma**
+### **Paragrafı Görüntü Olarak Render Etme**
 
-[IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) tek bir paragrafı doğrudan render eder ve bir [IImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/) döndürür. Sonucu bir dosyaya veya akıma [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) ile kaydedin. İçeren şekli render etmenize veya bitmap'i elle kırpmanıza gerek yoktur.
+[IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) doğrudan bir paragrafı render eder ve bir [IImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/) döndürür. Sonucu bir dosyaya veya akışa [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) ile kaydedin. İçeren şekli render etmenize ya da bitmap'i manuel olarak kırpmanıza gerek yoktur.
 
-[IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) paragraf ebeveyn koleksiyonunda bulunamazsa, geçerli bir render sınırı yoksa veya render edilemezse `null` dönebilir. Sonucu kaydetmeden önce kontrol edin ve kullanımdan sonra döndürülen görüntüyü serbest bırakın.
+[IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) , paragraf ebeveyn koleksiyonunda bulunamazsa, geçerli bir render sınırı yoksa veya render edilemiyorsa `null` döndürebilir. Kaydetmeden önce sonucu kontrol edin ve kullanımdan sonra döndürülen görüntüyü serbest bırakın.
 
-#### **Paragrafı Varsayılan Ölçekte Oluşturma**
+#### **Paragrafı Varsayılan Ölçekte Render Etme**
 
-Örnek, bir slaytı olan ve ilk şekli üç paragraf içeren bir metin kutusu olan bir sunum kullanır.
+Örnek, ilk şekli üç paragraf içeren bir metin kutusu olan tek bir slayt içeren bir sunum kullanır.
 
 ![Üç paragraf içeren metin kutusu](paragraph_to_image_input.png)
 
-Aşağıdaki örnek, 1 indeksindeki ikinci paragrafı seçer ve [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) yöntemini ölçek parametreleri olmadan çağırır. Şeklin gerekli paragrafı içerdiğini ve render işleminin bir görüntü döndürdüğünü kontrol ettikten sonra, görüntüyü PNG formatında kaydetmek için [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) çağırır. `finally` bloğu, kullanım sonrası görüntüyü serbest bırakır.
+Aşağıdaki örnek, indeks 1'deki ikinci paragrafı seçer ve ölçek parametreleri olmadan [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) çağırır. Şeklin gereken paragrafı içerdiğini ve render sonucunun bir görüntü döndürdüğünü kontrol eder, ardından PNG formatında kaydetmek için [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) çağırır. `finally` bloğu, kullanım sonrası görüntüyü serbest bırakır.
 
 ```java
 import com.aspose.slides.*;
@@ -686,13 +725,13 @@ try {
 }
 ```
 
-**Sonuç:**
+Sonuç:
 
 ![Paragraf görüntüsü](paragraph_to_image_output.png)
 
-#### **Ölçekleme ile Tablo Hücresinde Paragraf Oluşturma**
+#### **Tablo Hücresinde Ölçeklendirme ile Paragraf Render Etme**
 
-[IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage-float-float-) metodunun `float scaleX` ve `float scaleY` parametrelerini kabul eden aşırı yüklemesini kullanarak yatay ve dikey ölçek faktörlerini ayarlayın. Aşağıdaki örnek bir tablo oluşturur, paragrafı ilk hücresinde varsayılan genişliğinin ve yüksekliğinin iki katı ölçeğinde render eder ve sonucu PNG görüntüsü olarak kaydeder.
+Yatay ve dikey ölçek faktörlerini ayarlamak için `float scaleX` ve `float scaleY` parametrelerini kabul eden [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage-float-float-) aşırı yüklemesini kullanın. Aşağıdaki örnek bir tablo oluşturur, paragrafı ilk hücresinde varsayılan genişliğinin ve yüksekliğinin iki katı olarak render eder ve sonucu PNG görüntüsü olarak kaydeder.
 
 ```java
 import com.aspose.slides.*;
@@ -723,26 +762,21 @@ try {
 }
 ```
 
-`1` ölçek faktörü, ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişliği ve yüksekliği yaklaşık iki kat olan bir görüntü oluşturur ve böylece piksel sayısı dört kat artar. Daha büyük faktörler genellikle yakınlaştırma veya yüksek çözünürlüklü çıktı için daha keskin metin üretir, ancak bellek kullanımını ve dosya boyutunu da artırır. `1`'in altındaki faktörler daha az detaylı, daha küçük görüntüler üretir. Paragrafın en‑boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak uzatır.
+`1` ölçek faktörü, ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişliği ve yüksekliği yaklaşık olarak varsayılan boyutların iki katı bir görüntü üretir ve piksel sayısını dört katına çıkarır. Daha büyük faktörler, genellikle yakınlaştırma veya yüksek çözünürlüklü çıktı için daha keskin metin üretir, ancak bellek kullanımını ve dosya boyutunu da artırır. `1`'in altındaki faktörler, daha az detayla daha küçük görüntüler üretir. Paragrafın en‑boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak uzatır.
 
-[IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) ile tüm bir şekli render etmek, çıktının şeklin dolgusunu, kenarlığını veya diğer görsel bağlamını içermesi gerektiğinde yararlıdır. Sadece paragraf görüntüsü için [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) kullanın.
+[IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) ile tüm bir şekli render etmek, çıktının şeklin doldurulması, kenarlığı veya diğer görsel bağlamı içermesi gerektiğinde yararlı kalır. Sadece paragraf görüntüsü için [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) kullanın.
 
 ## **SSS**
 
-**Metin çerçevesi içinde satır bölmeyi tamamen devre dışı bırakabilir miyim?**
+**Metin çerçevesi içinde satır kaydırmayı tamamen devre dışı bırakabilir miyim?**  
+Evet. Satırların metin çerçevesinin kenarlarında kırılmaması için kaydırmayı devre dışı bırakmak üzere [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) ayarlayın.
 
-Evet. Satırların metin çerçevesinin kenarlarında bölünmemesi için [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) ayarını devre dışı bırakarak sarma işlemini kapatın.
+**Belirli bir paragrafın slayt üzerindeki kesin sınırlarını nasıl alabilirim?**  
+Paragrafın sınırlayıcı dikdörtgenini almak için [IParagraph.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getRect--) kullanın. [IPortion.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getRect--) ise bireysel bir bölümün sınırlarını sağlar.
 
-**Belirli bir paragrafın slayt üzerindeki tam sınırlarını nasıl alabilirim?**
+**Paragraf hizalaması (sol, sağ, ortalanmış veya iki yana yaslanmış) nerede kontrol edilir?**  
+[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setAlignment-int-) paragraf düzeyinde bir ayardır ve bireysel bölüm biçimlendirmesinden bağımsız olarak tüm paragrafa uygulanır.  
+Her satır içinde farklı font boyutlarına sahip bölümleri dikey olarak hizalamak için, [Align Fonts Within a Line](/slides/tr/androidjava/text-formatting/#align-fonts-within-a-line) bölümüne bakın.
 
-Paragrafın sınırlayıcı dikdörtgenini almak için [IParagraph.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getRect--) kullanın. Tek bir bölümün sınırlarını elde etmek için [IPortion.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getRect--) kullanın.
-
-**Paragraf hizalaması (sol, sağ, merkez veya iki yana yaslama) nerede kontrol edilir?**
-
-[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setAlignment-int-) paragraf düzeyinde bir ayardır ve tek tek bölüm biçimlendirmesinden bağımsız olarak bütün paragrafı etkiler.
-
-Her satır içinde farklı yazı tipi boyutlarına sahip bölümleri dikey hizalamak için bkz. [Satır İçinde Yazı Tiplerini Hizalama](/slides/tr/androidjava/text-formatting/#align-fonts-within-a-line).
-
-**Paragrafın bir kısmı için doğrulama dilini ayarlayabilir miyim?**
-
-Evet. Tek tek bölümler için [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) ayarlayarak bir paragrafta birden fazla dilde metin bulunabilir.
+**Paragrafın bir kısmı için denetleme dilini ayarlayabilir miyim?**  
+Evet. Bireysel bölümler için [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) ayarlayarak, bir paragrafta birden çok dilde metin bulunabilir.

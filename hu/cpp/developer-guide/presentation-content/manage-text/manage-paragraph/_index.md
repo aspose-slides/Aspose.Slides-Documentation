@@ -1,6 +1,6 @@
 ---
-title: "PowerPoint szöveg bekezdések kezelése C++-ban"
-linktitle: "Bekezdés kezelése"
+title: PowerPoint szöveg bekezdések kezelése C++-ban
+linktitle: Bekezdés kezelése
 type: docs
 weight: 40
 url: /hu/cpp/manage-paragraph/
@@ -8,46 +8,46 @@ aliases:
   - /cpp/paragraph/
   - /cpp/portion/
 keywords:
-  - "szöveg hozzáadása"
-  - "bekezdés hozzáadása"
-  - "szöveg kezelése"
-  - "bekezdés kezelése"
-  - "felsorolás kezelése"
-  - "bekezdés behúzása"
-  - "függő behúzás"
-  - "bekezdés felsorolás"
-  - "számozott lista"
-  - "pontozott lista"
-  - "bekezdés tulajdonságai"
-  - "HTML importálása"
-  - "szöveg HTML-be"
-  - "bekezdés HTML-be"
-  - "bekezdés képpé"
-  - "szöveg képpé"
-  - "bekezdés exportálása"
-  - "PowerPoint"
-  - "prezentáció"
-  - "C++"
-  - "Aspose.Slides"
-description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, szakaszokat, felsorolásokat, számozott listákat, behúzásokat, HTML tartalmat és bekezdésképeket az Aspose.Slides for C++ segítségével."
+- szöveg hozzáadása
+- bekezdés hozzáadása
+- szöveg kezelése
+- bekezdés kezelése
+- felsorolás kezelése
+- bekezdés behúzása
+- függő behúzás
+- bekezdés felsorolás
+- számozott lista
+- pontozott lista
+- bekezdés tulajdonságok
+- HTML importálása
+- szöveg HTML-re
+- bekezdés HTML-re
+- bekezdés képre
+- szöveg képre
+- bekezdés exportálása
+- PowerPoint
+- prezentáció
+- C++
+- Aspose.Slides
+description: "Ismerje meg, hogyan hozhat létre és formázhat bekezdéseket, részeket, felsorolásjeleket, számozott listákat, behúzásokat, HTML‑tartalmat és bekezdésképeket az Aspose.Slides for C++ segítségével."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides for C++ a szöveget szövegkeretek, bekezdések és szakaszok hierarchiájaként ábrázolja:
+Az Aspose.Slides for C++ a szöveget a szövegkeretek, bekezdések és részek (portions) hierarchiájaként ábrázolja:
 
-* [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) a szövegkonténert képviseli egy alakzatban, és hozzáférést biztosít a bekezdésgyűjteményéhez.
-* [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) egy bekezdést képvisel egy szövegkeretben, és hozzáférést biztosít a szakaszaihoz és a bekezdés‑szintű formázáshoz.
-* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) egy szövegrészt képvisel egy bekezdésen belül. Minden szakasz saját szöveggel és karakter‑szintű formázással rendelkezhet.
+* [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) a szövegkonténert jeleníti meg egy alakzatban, és hozzáférést biztosít a bekezdésgyűjteményéhez.
+* [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) egy bekezdést képvisel egy szövegkeretben, és hozzáférést biztosít a részeihez és a bekezdés‑szintű formázáshoz.
+* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) egy szövegrészt (run) képvisel egy bekezdésen belül. Minden rész saját szöveggel és karakter‑szintű formázással rendelkezhet.
 
-Egy bekezdés ezért több szakaszt használva különböző betűtípusokkal, színekkel, méretekkel és egyéb formázással tartalmazhat szöveget.
+Ezáltal egy bekezdés különböző betűtípusokkal, színekkel, méretekkel és egyéb formázásokkal is tartalmazhat szöveget, több rész (portion) használatával.
 
 ## **Bekezdések létrehozása és formázása**
 
-Hozzon létre bekezdéseket egy alakzat szövegkeretében, és használja a szakaszokat az egyedi szövegrészek formázásához. Ez a szakasz bemutatja, hogyan lehet több szakaszt kombinálni minden bekezdésben, és különböző színeket, betűméreteket és stílusokat alkalmazni.
+Hozzon létre bekezdéseket egy alakzat szövegkeretében, és használjon részeket az egyes szövegrészek formázásához. Ez a rész bemutatja, hogyan kombináljon több részt minden bekezdésben, és hogyan alkalmazzon különböző színeket, betűméreteket és stílusokat.
 
-### **Több részt tartalmazó bekezdések létrehozása**
+### **Több részes bekezdések létrehozása**
 
-A következő C++ példa három bekezdést hoz létre, mindegyik három szövegrészt (portion) tartalmaz a [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/) gyűjteményében. Az alapértelmezett bekezdést és annak üres szakaszát újra felhasználja, majd hozzáadja a maradék bekezdéseket és szakaszokat. A formázást a [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/) segítségével alkalmazza: az első szakasz minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik szakasz megőrzi az alapértelmezett formázását:
+Az alábbi C++ példa három bekezdést hoz létre, mindegyik három szövegrészt tartalmaz a [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/) gyűjteményében. Az alapértelmezett bekezdést és annak üres részét újra felhasználja, majd hozzáadja a maradék bekezdéseket és részeket. A formázás a [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/) segítségével történik: az első rész minden bekezdésben piros, félkövér és 15 pont; a második kék, dőlt és 18 pont. A harmadik rész megtartja az alapértelmezett formázását:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -122,15 +122,15 @@ presentation->Save(u"paragraphs_with_portions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Pontozott és számozott listák létrehozása**
+## **Felsorolásos és számozott listák létrehozása**
 
-Szervezze a bekezdés szövegét listává szimbólumokkal, számokkal vagy egyedi képekkel. A jelen szakasz példái lefedik a pontformázást, a többszintű listákat és az egyedi kezdőszámokat.
+Szervezze a bekezdés szövegét listákba szimbólumok, számok vagy egyedi képek segítségével. A szakaszban bemutatott példák lefedik a felsorolásformázást, több szintű listákat és egyedi kezdőszámokat.
 
-### **Pontozott vagy számozott lista létrehozása**
+### **Felsorolásos vagy számozott lista létrehozása**
 
-A pontok és a számozás megkönnyítik a kapcsolódó elemek áttekintését. Az Aspose.Slides‑ben a lista beállításait az [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/) határozza meg.
+A felsorolások és számozás könnyebbé teszi a kapcsolódó elemek áttekintését. Az Aspose.Slides‑ben a lista beállításait a [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/) definiálja.
 
-Ez a C++ példa egy szimbólum pontot és egy számozott elemet ad ugyanahhoz a szövegkerethez. Az [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) kiválasztja a pont típusát, míg az [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) adja meg a szimbólumot, és az [IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) a számozási stílust. Mindkét elem fekete pontot használ 100 % magassággal és 25 pont bekezdésbehúzással:
+Ez a C++ példa egy szimbólum‑felfelé mutató pontot és egy számozott elemet ad hozzá ugyanahhoz a szövegkerethez. A [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) a pont típusát választja, a [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) a szimbólumot adja meg, a [IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) pedig a számozási stílust választja. Mindkét elem fekete pontot használ, 100 % magasra állítva, és a bekezdés behúzása 25 pont:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -186,9 +186,9 @@ presentation->Dispose();
 
 ### **Képes pontok használata**
 
-A képes pontok lehetővé teszik egy egyedi kép használatát szimbólum vagy szám helyett.
+Képes pontokkal egy egyéni képet használhat szimbólum vagy szám helyett.
 
-A példa a `bullets.png` fájlt igényli a munkakönyvtárban. Ez a C++ példa egy képet ad a prezentáció képgyűjteményéhez [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/)ként, és azt használja bekezdés pontként. Az [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) beállításával képes pontot választ, és a képet az [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/) adja át. Az [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) 100 %‑ra van állítva, hogy a pont a bekezdés szövegéhez viszonyítva méreteződjön:
+A példa a `bullets.png` fájlt igényli a munkakönyvtárban. Ez a C++ példa egy képet ad a prezentáció képgyűjteményéhez [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/)ként, és beállítja bekezdés‑pontként. A [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) értéke a képes pont, a kép pedig a [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/) segítségével kerül hozzárendelésre. A [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) 100 %‑ra van állítva, hogy a pont mérete a bekezdés szövegéhez viszonyítva legyen:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -231,9 +231,9 @@ presentation->Dispose();
 
 ### **Többszintű lista létrehozása**
 
-A [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) beállításával a bekezdéseket a lista különböző szintjeire helyezheti. A legfelső szint mélysége `0`.
+Állítsa be a [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) értékét, hogy a bekezdéseket a lista különböző szintjeire helyezze. A legfelső szint mélysége `0`.
 
-Ez a C++ példa a [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) értékeit 0‑tól 3‑ig rendeli négy bekezdéshez, egy szövegkereten belül hierarchiát hozva létre. Minden bekezdés szimbólum pontot használ, az [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) váltogatva a kör alakú pont és a kötőjel között, hogy megkülönböztesse az egymás melletti szinteket:
+Ez a C++ példa a [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) értékeit 0‑tól 3‑ig rendeli négy bekezdéshez, egy hierarchiát hozva létre egy szövegkeretben. Minden bekezdés szimbólum‑pontot használ, a [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) váltogat a kerek pont és a kötőjel között a szomszédos szintek megkülönböztetéséhez:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -300,11 +300,11 @@ presentation->Save(u"multilevel_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Számozott listaelemek indítása egyedi értékekkel**
+### **Számozott listaelemek egyéni kezdőértékekkel**
 
-A [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) segítségével az egyes számozott bekezdések kezdőszámát állíthatja be.
+Használja a [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) metódust a számozott bekezdés kezdeti számának beállításához.
 
-Ez a C++ példa a [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) beállítással számozást használ három bekezdésnél, és a [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) értékei 2, 3 és 7. A kezdőérték minden bekezdésnél külön van beállítva, így a megjelenített számok kihagyhatnak értékeket:
+Ez a C++ példa a [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) értékét számozásra állítja három bekezdésnél, és a [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) értékét 2, 3 és 7‑re állítja. A kezdőérték minden bekezdésnél külön van beállítva, így a megjelenített számok elhagyhatják a köztes értékeket:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -350,15 +350,15 @@ presentation->Dispose();
 
 ## **Bekezdéselrendezés és végjellemzők vezérlése**
 
-Állítsa be a bekezdés margóit és behúzásait, hogy szabályozza az első sor és a tördelődött sorok pozícióját. A bekezdés végjelét is formázhatja külön a látható szövegszakaszoktól.
+Állítsa be a bekezdés margóit és behúzásait a első sor és a sortörött sorok pozíciójának szabályozásához. A bekezdés végjelet is formázhatja külön a látható szövegrésszeként.
 
 ### **Első sor behúzásának beállítása**
 
-Használja az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) metódust a bekezdés első sorának behúzásának szabályozásához. Ez a metódus csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdés törzséhez igazodik.
+Használja az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) metódust az első sor behúzásának szabályozásához. Ez a metódus csak az első sort mozgatja a bekezdés bal margójához képest. A pozitív érték jobbra tolja az első sort, míg a többi sor a bekezdés törzséhez igazodik.
 
-Használja az [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) metódust, ha a teljes bekezdést kell eltolni. Használja az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) metódust, ha csak az első sort kell eltolni.
+Használja az [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/)‑t, ha az egész bekezdést szeretné eltolni. Használja az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/)‑t, ha csak az első sort kell eltolni.
 
-A következő példa három bekezdésnek ugyanazt a [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) értéket 20 pontban, valamint [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) értékeket 0, 20 és 40 pontban adja meg. Az első sorok fokozatosan nagyobb eltolással kezdődnek, míg a tördelődött sorok ugyanazt a bal margót megtartják:
+Az alábbi példa három bekezdésnek ugyanazt a [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) 20 pont értéket és [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) 0, 20 és 40 pont értékeket adja. Az első sorok fokozatosan nagyobb eltolásra kezdődnek, míg a sortörött sorok ugyanazt a bal margót tartják:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -423,13 +423,13 @@ Az eredmény:
 
 ### **Függő behúzás beállítása**
 
-A függő behúzás olyan bekezdéselrendezés, amelyben az első sor balra indul a többi sorhoz képest. Az Aspose.Slides‑ben ezt a hatást a [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) metódussal hozhatja létre. Negatív érték megadásával az első sor balra tolódik a bekezdéstörzshez képest.
+A függő behúzás egy bekezdéselrendezés, ahol az első sor a többi sor bal oldalán kezdődik. Az Aspose.Slides‑ben ezt a hatást az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) metódussal hozza létre. Negatív érték átadása balra tolja az első sort a bekezdés törzséhez képest.
 
-Gyakorlatban az [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) határozza meg a bekezdés törzs bal pozícióját, az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) pedig az első sor pozícióját ehhez a margóhoz képest. Függő behúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
+Gyakorlatban az [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) határozza meg a bekezdés törzs bal pozícióját, az [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) pedig az első sor pozícióját a margón belül. Függő behúzás létrehozásához állítson be pozitív `MarginLeft` értéket és negatív `Indent` értéket.
 
-Ez a formázás hasznos bibliográfiák, hivatkozások, szószedet-bejegyzések és más bekezdések esetén, ahol a tördelődött soroknak a bekezdéstörzs alá kell igazodni, nem pedig az első sor első karaktere alá.
+Ez a formázás hasznos bibliográfiákhoz, hivatkozásokhoz, szószedet bejegyzésekhez és más bekezdésekhez, ahol a sortörött soroknak a bekezdés törzsének alá kell illeszkedniük, nem pedig az első sor első karakterébe.
 
-A következő C++ példa a [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) értékeit 40 és 60 pontban párosítja a [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) –20 és ‑30 pont értékeivel. Minden bekezdésben az első sor a tördelődött sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzást kap:
+Az alábbi C++ példa a [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) 40 és 60 pont értékét párosítja a [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) –20 és -30 pont értékeivel. Minden bekezdésnél az első sor a sortörött sorok bal oldalán kezdődik; a második bekezdés mélyebb függő behúzást kap:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -484,9 +484,9 @@ Az eredmény:
 
 ![A bekezdések függő behúzása](hanging_indent.png)
 
-### **Bekezdés vége karakterformázásának beállítása**
+### **Bekezdés végjellemzőinek beállítása**
 
-Az [IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) metódus szabályozza a bekezdés végjellel (end paragraph mark) kapcsolatos formázást. A példa betölti a `Test.pptx` fájlt, amelynek legalább egy diát kell tartalmaznia. A következő példa egy [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) példányt hoz létre, amelynek [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) értéke 48 pont, és [IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) értéke Times New Roman. Ezt a formátumot a második bekezdés végjelére rendeli, a látható szövegszakaszokat változatlanul hagyva:
+Az [IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) metódus szabályozza a bekezdés végjelek formázását. A példa betölti a `Test.pptx`‑t, amelynek legalább egy diát kell tartalmaznia. A következő példa egy [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) objektumot hoz létre, amelynek a [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) 48 pont, a [IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) Times New Roman. Ezt a formátumot a második bekezdés végjelére rendeli, a látható szövegrésszek változatlanul hagyva:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -529,15 +529,15 @@ presentation->Save(u"end_paragraph_format.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Megjelenített sorok számolása**
+## **Megjelenített sorok számlálása**
 
-A bekezdésre vonatkozó szabályokért, amelyek az automatikus tördelést és a sorvégi írásjeleket befolyásolják, lásd a [Control Line Breaking](/slides/hu/cpp/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/cpp/text-formatting/#control-hanging-punctuation) oldalakat.
+A bekezdésre vonatkozó szabályok, amelyek az automatikus sortörést és a sorvégi írásjeleket befolyásolják, lásd a [Control Line Breaking](/slides/hu/cpp/text-formatting/#control-line-breaking) és a [Control Hanging Punctuation](/slides/hu/cpp/text-formatting/#control-hanging-punctuation) szakaszokat.
 
-Használja az [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) metódust a bekezdés által elfoglalt sorok számának meghatározására a szöveg elrendezése után, beleértve az automatikus tördelést. Ez hasznos a szöveghossz és az elrendezés ellenőrzéséhez a prezentációs sablonokban.
+Használja az [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) metódust a bekezdés által elfoglalt sorok számának meghatározásához a szöveg elrendezése után, beleértve az automatikus sortörést. Ez hasznos a szöveghossz és a elrendezés ellenőrzéséhez a prezentációs sablonokban.
 
-Egy bekezdés egy elem a [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/) gyűjteményben, és több megjelenített sort is elfoglalhat. Egy explicit sortörés egy bekezdésen belül új sort hoz létre anélkül, hogy új bekezdést generálna. Az automatikus tördelés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicit sortöréseket illesztene a szövegbe. Ezért a bekezdések vagy sortörés‑karakterek megszámolása nem adja meg a megjelenített sorok számát.
+Egy bekezdés egy elem a [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/) gyűjteményben, és több megjelenített sort is elfoglalhat. Egy explicit sortörés a bekezdésen belül új sort hoz létre anélkül, hogy új bekezdést képezne. Az automatikus sortörés a rendelkezésre álló szélesség alapján hoz létre sorokat anélkül, hogy explicite sortörés karaktereket illesztene a szövegbe. Így a bekezdések vagy a sortörés‑karakterek számlálása nem adja meg a megjelenített sorok számát.
 
-A következő példa egy szövegalakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd egy rövidebb szövegre cseréli a tartalmat. A példa engedélyezi az [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) beállítást, és letiltja az [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) opciót, hogy a forma szélessége szabályozza a tördelést anélkül, hogy a szöveget automatikusan kicsinyítené vagy a formát átméretezné. Minden mérés az [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) metódust használja. A forma méretei pontban vannak megadva. Végül a példa egy további bekezdést ad hozzá, és összeadja a sorok számát a szövegkeretben.
+Az alábbi példa egy szöveges alakzatot hoz létre, megszámolja a sorait, szűkíti az alakzatot, majd a szöveget egy rövidebb karakterláncra cseréli. A példa engedélyezi az [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) beállítást, és letiltja az [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/)‑t, hogy a forma szélessége szabályozza a sortörést automatikus szöveg- vagy alakzatformálás nélkül. Minden mérés az [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) segítségével történik. A forma méretei pontban vannak megadva. Végül a példa egy további bekezdést ad hozzá, és összeadja a sorok számát a szövegkeretben.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -585,19 +585,19 @@ Console::WriteLine(u"Total lines in the text frame: {0}", totalLineCount);
 presentation->Dispose();
 ```
 
-Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a rövidebb szövegre cserélés csökkenti azt. A pontos számok a betűtípus elérhetőségétől és helyettesítésétől, a betűmérettől, a margóktól, a behúzástól, a tördeléstől és az automatikus méretezés beállításaitól függően változhatnak. Használja a célkörnyezethez tervezett betűtípusokat és elrendezési beállításokat a sablon ellenőrzésekor.
+Ezzel a szöveggel és ezekkel a méretekkel a forma szűkítése növeli a sorok számát, míg a szöveg rövid karakterláncra cserélése csökkenti azt. A pontos számok a betűkészlet elérhetőségétől és helyettesítésétől, a betűmérettől, a margóktól, a behúzásoktól, a sortöréstől és az autofit beállításoktól függnek. Használja a célkörnyezetben tervezett betűkészleteket és elrendezési beállításokat a sablon ellenőrzésekor.
 
-A sorok száma önmagában nem határozza meg, hogy a szöveg túllépi‑e a tárolóját. A rendelkezésre álló magasság, sormagasságok, bekezdés‑ és sor‑köz, valamint az automatikus méretezés viselkedése is számít; még egyetlen sor is túlléphet a rendelkezésre álló szélességen, ha a tördelés le van tiltva.
+A sorok száma önmagában nem határozza meg, hogy a szöveg túltolja-e a konténert. A rendelkezésre álló magasság, a sormagasságok, a bekezdés‑ és sorköz, valamint az autofit viselkedése is számít; még egyetlen sor is meghaladhatja a rendelkezésre álló szélességet, ha a sortörés le van tiltva.
 
-## **Bekezdés tartalmának importálása és exportálása**
+## **Bekezdés tartalom importálása és exportálása**
 
-Használjon HTML‑t a szöveg prezentációba történő beillesztéséhez, vagy exportálja a meglévő bekezdéseket a prezentáción kívüli felhasználáshoz. Ez a szakasz azt is bemutatja, hogyan lehet egyedi bekezdéseket képként leképezni, beleértve a táblázatcellákban lévő bekezdéseket is.
+Használjon HTML‑t a szöveg prezentációba hozatalához vagy a meglévő bekezdések exportálásához más környezetben való felhasználáshoz. Ez a szakasz bemutatja, hogyan renderelhet egyedi bekezdéseket képekként, beleértve a táblázatcellákban lévő bekezdéseket is.
 
-### **HTML szöveg importálása bekezdésekbe**
+### **HTML‑szöveg importálása bekezdésekbe**
 
-Használja a [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) metódust a HTML‑jelölés bekezdésekké és szakaszokká konvertálásához egy szövegkeretben.
+Használja a [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) metódust a HTML‑jelölés bekezdésekké és részekké konvertálásához egy szövegkeretben.
 
-Ez a C++ példa egy fájlból olvas HTML‑t, és a jelölést átadja a [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) metódusnak. Törli a szövegkeret alapértelmezett bekezdését, hogy a keret csak az importált tartalmat tartalmazza. A téglalap alakzat 10‑pont margót hagy a dia minden oldalán:
+Ez a C++ példa HTML‑t olvas be egy fájlból, és átadja a [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/)‑nek. Törli a szövegkeret alapértelmezett bekezdését, így a keret csak az importált tartalmat tartalmazza. A téglalap alakzat 10 pont margót hagy a dia minden oldalán:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -631,18 +631,18 @@ presentation->Save(u"html_text.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Bekezdés szövegének exportálása HTML‑be**
+### **Bekezdés szöveg exportálása HTML‑be**
 
-Használja a [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) metódust a kiválasztott bekezdés‑tartomány HTML‑ként való exportálásához. Amikor egy prezentációs szöveget egy weboldalon használ, előfordulhat, hogy meg akarja őrizni a helyi hangsúlyt anélkül, hogy a prezentáció betűtípusát, méretét vagy szövegdoboz‑stílusait átviné. Állítsa a [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) opciót, hogy szabályozza, mennyire követi az exportáló a formázási öröklődést.
+Használja a [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) metódust a kiválasztott bekezdéssor exportálásához HTML‑ként. Ha a prezentáció szövegét egy weboldalon szeretné újra felhasználni, megőrizheti a helyi hangsúlyt anélkül, hogy a prezentáció betűtípusa, mérete vagy szövegdoboz‑stílusai átkerülnének. Állítsa a [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/)‑t, hogy szabályozza, meddig követi a konverter a formázási öröklődést.
 
-Töltse le a [sample prezentációt](text-inheritance.pptx), és helyezze el az alkalmazás munkakönyvtárában. Az első dia egy szövegdobozt tartalmaz a „Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet használ:
+Töltse le a [mintaprezentációt](text-inheritance.pptx), és helyezze el az alkalmazás munkakönyvtárában. Az első dia egy szövegdobozt tartalmaz a “Inherited text; explicit red 18pt” szöveggel. A bemenet szándékosan több formázási szintet használ:
 
 - A prezentáció alapértelmezett szövegstílusa Calibri‑t és 28 pt méretet ad.
-- A szövegkeret első‑szintű stílusa kék szöveget és dőlt betűt biztosít.
+- A szövegkeret első szintű szövegstílusa kék szöveget és dőlt betűt ad.
 - A bekezdés explicit módon félkövér szöveget állít be.
-- A második szakasz, „explicit red 18pt”, explicit módon piros szöveget és 18 pt méretet állít be.
+- A második rész, “explicit red 18pt”, explicit módon piros szöveget és 18 pt méretet állít be.
 
-A következő példa ugyanazokat a bekezdéseket háromszor exportálja. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) objektumot átadja az exportáló metódusnak, és minden eredményt külön UTF‑8 HTML‑fájlba ír:
+Az alábbi példa háromszor exportálja ugyanazokat a bekezdéseket. A [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) objektumot átadja az export metódusnak, és minden eredményt külön UTF‑8 HTML‑fájlként ír ki:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -689,23 +689,61 @@ else
 presentation->Dispose();
 ```
 
-A generált HTML tartalmazza az első szakaszra vonatkozó CSS‑t, „Inherited text; ”. A táblázat a releváns deklarációkat sorolja fel; a többi generált tulajdonságot az áttekinthetőség kedvéért kihagyjuk.
+A generált HTML a következő CSS‑t tartalmazza az első részhez, “Inherited text; “. A táblázat a releváns deklarációkat sorolja fel; a többi generált tulajdonság ki van hagyva a tömörség kedvéért.
 
-| Kimenet | Az első részre vonatkozó CSS | Megjelenés |
+| Output | Relevant CSS for the first portion | Appearance |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt Calibri‑ban, ha a betűtípus elérhető. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot és méretet. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg 28 pt mérettel Calibri‑ban, ha ez a betűtípus elérhető. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Kék, félkövér, dőlt szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot és a méretet. |
 | `ParagraphOnly.html` | `font-weight:bold` | Félkövér szöveg; a környező oldal vagy böngésző biztosítja a betűcsaládot, méretet, színt és dőlt stílust. |
 
-A második szakasz minden három kimenetben megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` beállításokat. A dőlt stílus megmarad az `All` és a `TextBox` esetén, de nem a `ParagraphOnly`‑nél. Az öröklődés korlátozása tehát nem távolítja el a bekezdéshez vagy szakaszhoz explicit módon rendelt formázást.
+A második rész megtartja a `color:#ff0000`, `font-size:18pt` és `font-weight:bold` értékeket mindhárom kimenetben. Az „All” és a „TextBox” esetén az italikus is megmarad, a „ParagraphOnly” esetén nem. Az öröklődés korlátozása tehát nem távolítja el a bekezdéshez vagy részhez explicit módon hozzárendelt formázást.
 
-Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott módban a kihagyott CSS‑tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései oldják fel, így a végeredmény megjelenése attól függ, hol használják a HTML‑t.
+Nyissa meg a fájlokat ugyanabban a böngészőben a összehasonlításhoz. A két korlátozott mód esetén a kihagyott CSS‑tulajdonságokat a céloldal stílusai vagy a böngésző alapértelmezései oldják meg, így a megjelenés a HTML felhasználási helyétől függ.
 
-### **HTML vágólap fragmentum generálása**
+### **Exportált bekezdések mentése UTF‑8 HTML‑ként**
 
-Állítsa a [TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) opciót `false`‑ra egyszerű HTML esetén vagy `true`‑ra, ha vágólap‑fejlécet akar mellékelni. A fejléc megadja a környező HTML (`StartHTML` és `EndHTML`) és a beillesztendő fragmentum (`StartFragment` és `EndFragment`) UTF‑8 bájt‑eltolásait.
+Az [ITextToHtmlConversionOptions::set_EncodingName](https://reference.aspose.com/slides/cpp/aspose.slides.export/itexttohtmlconversionoptions/set_encodingname/) beállítja a karakterkészletet, amely a [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) által visszaadott HTML‑szövegben kerül deklarálásra. Amikor ezt a karakterláncot menti, a [File::WriteAllText](https://reference.aspose.com/slides/cpp/system.io/file/writealltext/)‑nek átadott kódolás határozza meg a lemezre írt bájtokat. A példa mindkettőhöz UTF‑8‑at használ, hogy a böngészők helyesen dekódolják a többnyelvű szöveget.
 
-Ez a példa két formázott bekezdést exportál egyszerű HTML‑ként (`html`) és HTML‑vágólap‑fragmentumként (`clipboardHtml`). A fragmentum rendszer‑vágólapra írása egy külön alkalmazási lépés. Egy olyan vágólap‑API, amely nyers HTML‑vágólap bájtokat fogad, UTF‑8‑at igényel BOM nélkül.
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraphCollection.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/TextToHtmlConversionOptions.h>
+#include <system/io/file.h>
+#include <system/text/utf8_encoding.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System;
+using namespace System::IO;
+using namespace System::Text;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+shape->get_TextFrame()->set_Text(u"Café | Ωω | 日本語 | 😀");
+
+auto options = MakeObject<TextToHtmlConversionOptions>();
+options->set_EncodingName(u"utf-8");
+options->set_AddClipboardFragmentHeader(false);
+
+auto paragraphs = shape->get_TextFrame()->get_Paragraphs();
+auto html = paragraphs->ExportToHtml(0, paragraphs->get_Count(), options);
+File::WriteAllText(u"paragraphs.html", html, MakeObject<UTF8Encoding>(false));
+
+presentation->Dispose();
+```
+
+A mentett fájl deklarálja a `charset=utf-8`‑t, és UTF‑8 bájtokat tartalmaz BOM nélkül. A `paragraphs.html` fájl böngészőben megjeleníti a “Café | Ωω | 日本語 | 😀” karakterláncot.
+
+### **HTML‑vágólap‑fragment generálása**
+
+Állítsa a [TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/)‑t `false`‑ra a szokásos HTML‑hez, vagy `true`‑ra a vágólap‑fejléc hozzáadásához. A fejléc tartalmazza a környező HTML (`StartHTML` és `EndHTML`) és a beillesztendő fragment (`StartFragment` és `EndFragment`) UTF‑8 bájt‑eltolásait.
+
+Ez a példa két formázott bekezdést exportál szokásos HTML‑ként (`html`) és HTML‑vágólap‑fragmentként (`clipboardHtml`). A fragmentum rendszer‑vágólapra való írása egy külön alkalmazás‑lépés. Az a vágólap‑API, amely nyers HTML‑vágólap‑bájtokat fogad, UTF‑8‑at BOM nélkül igényel.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -740,17 +778,17 @@ presentation->Dispose();
 
 ### **Bekezdés renderelése képként**
 
-Az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) egyetlen bekezdést renderel közvetlenül, és visszaad egy [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/) objektumot. Az eredményt a [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) metódussal mentheti fájlba vagy adatfolyamba. Nem szükséges a környező alakzatot renderelni vagy bitmapet manuálisan kivágni.
+Az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) közvetlenül renderel egy egyedi bekezdést, és egy [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/) objektumot ad vissza. A [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/)‑el mentheti fájlba vagy adatfolyamba. Nem szükséges a tartalmazó alakzatot renderelni vagy a bitmapet manuálisan vágni.
 
-Az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) `nullptr`‑t is visszaadhat, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes renderelési határa, vagy nem lehet renderelni. Ellenőrizze az eredményt a mentés előtt, és a felhasználás után szabadítsa fel a visszakapott képet.
+Az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) `nullptr`‑t adhat vissza, ha a bekezdés nem található a szülőgyűjteményben, nincs érvényes megjelenítési határa, vagy nem renderelhető. Ellenőrizze az eredményt a mentés előtt, és a használat után szabadítsa fel a visszakapott képet.
 
-#### **Bekezdés renderelése alapértelmezett méretezéssel**
+#### **Bekezdés renderelése az alapértelmezett méretezésben**
 
-A példa a `sample.pptx` fájlt használja, amely egy diát tartalmaz, és az első alakzata egy három bekezdést tartalmazó szövegdoboz.
+A példa a `sample.pptx`‑et használja, egy olyan prezentációt, amelynek első alakzata egy három bekezdést tartalmazó szövegdoboz.
 
-![A szövegmező három bekezdéssel](paragraph_to_image_input.png)
+![A három bekezdést tartalmazó szövegdoboz](paragraph_to_image_input.png)
 
-A következő példa a második bekezdést választja ki (index 1), és a [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/)‑t skálaparaméterek nélkül hívja. Ellenőrzi, hogy az alakzat tartalmazza a kívánt bekezdést, és hogy a renderelés képet ad vissza, mielőtt a [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/)‑t PNG formátumban meghívná. A példa a mentés után felszabadítja a képet.
+Az alábbi példa a második bekezdést (index 1) választja ki, és a [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/)‑t skálaparaméterek nélkül hívja meg. Ellenőrzi, hogy az alakzat tartalmazza a szükséges bekezdést, és hogy a renderelés képet ad vissza, mielőtt a [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/)‑et PNG formátumban mentené. A példa a mentés után felszabadítja a képet.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -795,9 +833,9 @@ Az eredmény:
 
 ![A bekezdés képe](paragraph_to_image_output.png)
 
-#### **Bekezdés renderelése táblázatcellában méretezéssel**
+#### **Bekezdés renderelése táblacellában skálázással**
 
-Használja az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) túlterhelését, amely `float scaleX` és `float scaleY` paramétereket fogad a vízszintes és függőleges méretezési tényezők beállításához. A következő példa egy táblázatot hoz létre, a bekezdést az első cellájában a alapértelmezett szélesség és magasság kétszeresére rendereli, és az eredményt PNG képként menti.
+Használja a [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) olyan túlterhelését, amely `float scaleX` és `float scaleY` paramétereket fogad, a vízszintes és függőleges skálafaktorok beállításához. Az alábbi példa egy táblázatot hoz létre, a bekezdést az első cellájában kétszeres alap‑szélességre és magasságra rendereli, és PNG‑ként menti az eredményt.
 
 ```cpp
 #include <DOM/IParagraph.h>
@@ -835,24 +873,26 @@ else
 presentation->Dispose();
 ```
 
-Az `1` méretarány megtartja az adott tengelyt az alapértelmezett képmérettel. Például a `2` mindkét tényezőnél olyan képet eredményez, amelynek szélessége és magassága nagyjából a kétszerese az alapértelmezett méretnek, így négyzetre négy szoros pixelek számát adja. A nagyobb tényezők általában élesebb szöveget eredményeznek nagyítás vagy nagy felbontású kimenet esetén, de növelik a memória‑használatot és a fájlméretet. Az `1`‑nél kisebb tényezők kisebb, részletgazdagabb képet adnak. Az egyenlő tényezők használata megőrzi a bekezdés képarányát; a különböző vízszintes és függőleges tényezők önállóan nyújtják a képet.
+Az `1` skálafaktor megtartja az adott tengelyt az alapértelmezett pixelméretben. Például a `2` mindkét tényezőnél egy olyan képet eredményez, amelynek szélessége és magassága nagyjából kétszerese az alap‑méreteknek, így négyzetes annyi pixel keletkezik. A nagyobb tényezők általában élesebb szöveget biztosítanak zoomoláshoz vagy nagy felbontású kimenethez, de növelik a memóriahasználatot és a fájlméretet. Az `1`‑nél kisebb tényezők kisebb képet adnak részletveszteséggel. Azonos tényezőkkel megőrzi a bekezdés arányait; eltérő vízszintes és függőleges tényezők külön-külön nyújtják a képet.
 
-Egy teljes alakzat renderelése az [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/)‑vel továbbra is hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy egyéb vizuális kontextusát. Egy csak bekezdés‑képhez használja az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/)‑t.
+Egy egész alakzat renderelése az [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) metódussal továbbra is hasznos, ha a kimenetnek tartalmaznia kell az alakzat kitöltését, szegélyét vagy egyéb vizuális kontextusát. Egy csak bekezdés‑képre, használja az [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/)‑t.
 
 ## **GYIK**
 
-**Letiltom teljesen a sorok automatikus tördelését egy szövegkeretben?**
+**Teljesen letilthatom a sortörést egy szövegkereten belül?**
 
-Igen. Használja az [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) metódust a tördelés letiltásához, így a sorok nem törnek a szövegkeret szélén.
+Igen. Használja az [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/)‑t a sortörés letiltásához, hogy a sorok ne törjenek a szövegkeret szélén.
 
-**Hogyan kaphatom meg egy adott bekezdés pontos, dián lévő határait?**
+**Hogyan kapom meg egy adott bekezdés pontos helyi határait a dián?**
 
-Használja a [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) metódust a bekezdés határoló téglalapjának lekéréséhez. Az [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) egy egyedi szakasz határait adja vissza.
+Használja az [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/)‑et a bekezdés körülhatároló téglalap lekérdezéséhez. Az [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) egy egyedi rész határait adja vissza.
 
-**Hol szabályozható a bekezdés igazítása (balra, jobbra, középre vagy sorkizárás)?**
+**Hol van szabályozva a bekezdés igazítása (balra, jobbra, középre vagy sorkizárt)?**
 
-Az [IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) bekezdés‑szintű beállítás, és a teljes bekezdésre vonatkozik, függetlenül az egyedi szakaszformázástól. A soron belüli különböző betűméretű szakaszok függőleges igazításához lásd a [Align Fonts Within a Line](/slides/hu/cpp/text-formatting/#align-fonts-within-a-line) oldalt.
+Az [IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) egy bekezdés‑szintű beállítás, és az egész bekezdésre vonatkozik, függetlenül az egyes részek formázásától.
 
-**Beállíthatok bizonyos nyelvi ellenőrzést a bekezdés egy részére?**
+A különböző betűméretű részek függőleges igazításához lásd az [Align Fonts Within a Line](/slides/hu/cpp/text-formatting/#align-fonts-within-a-line) oldalt.
 
-Igen. Használja az [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) metódust az egyedi szakaszokra, így egy bekezdés több nyelven írt szöveget is tartalmazhat.
+**Beállíthatok helyesírási nyelvet a bekezdés egy részére?**
+
+Igen. Használja az [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/)‑t egyedi részekhez, így egy bekezdés több nyelven írt szöveget is tartalmazhat.

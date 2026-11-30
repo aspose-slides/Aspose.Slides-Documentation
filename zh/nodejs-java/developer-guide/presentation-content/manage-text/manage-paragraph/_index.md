@@ -30,25 +30,25 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "了解如何使用 Aspose.Slides for Node.js via Java 创建和格式化段落、文本片段、项目符号、编号列表、缩进、HTML 内容以及段落图像。"
+description: "了解如何使用 Aspose.Slides for Node.js via Java 创建和格式化段落、部分、项目符号、编号列表、缩进、HTML 内容以及段落图像。"
 ---
 ## **概述**
 
-Aspose.Slides for Node.js via Java 将文本表示为文本框、段落和文本片段的层次结构：
+Aspose.Slides for Node.js via Java 将文本表示为文本框、段落和部分的层次结构：
 
 * [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/) 表示形状中的文本容器，并提供对其段落集合的访问。
-* [Paragraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/) 表示文本框中的一个段落，并提供对其文本片段和段落级格式的访问。
-* [Portion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/) 表示段落内的一个文字运行。每个文本片段可以拥有自己的文本和字符级格式。
+* [Paragraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/) 表示文本框中的一个段落，并提供对其部分和段落级别格式的访问。
+* [Portion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/) 表示段落内的文本运行。每个 Portion 可以拥有自己的文本和字符级别的格式。
 
-因此，一个段落可以通过使用多个文本片段来包含不同字体、颜色、大小和其他格式的文本。
+因此，一个段落可以通过使用多个 Portion 来包含具有不同字体、颜色、大小和其他格式的文本。
 
-## **创建并格式化段落**
+## **创建和格式化段落**
 
-在形状的文本框中创建段落，并使用文本片段来格式化单独的文字运行。本节展示如何在每个段落中组合多个文本片段，并应用不同的颜色、字号和样式。
+在形状的文本框中创建段落，并使用 Portion 来格式化各个文本运行。本节展示如何在每个段落中组合多个 Portion 并应用不同的颜色、字体大小和样式。
 
-### **使用多个文本片段创建段落**
+### **创建包含多个 Portion 的段落**
 
-下面的 JavaScript 示例创建了三个段落，每个段落在由 [Paragraph.getPortions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/getportions/) 返回的集合中包含三个文字运行。它复用默认段落及其空文本片段，然后添加其余的段落和文本片段。格式通过 [Portion.getPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getportionformat/) 应用：每个段落的第一个文本片段为红色、加粗、15 磅；第二个为蓝色、斜体、18 磅。第三个文本片段保留默认格式：
+下面的 JavaScript 示例创建了三个段落，每个段落在由 [Paragraph.getPortions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getPortions) 返回的集合中包含三个文本运行。它复用了默认段落及其空的 Portion，然后添加其余的段落和 Portion。格式通过 [Portion.getPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getPortionFormat) 应用：每个段落的第一个 Portion 为红色、加粗、15 磅；第二个为蓝色、斜体、18 磅。第三个 Portion 保持默认格式：
 
 ```javascript
 var aspose = aspose || {};
@@ -108,13 +108,13 @@ try {
 
 ## **创建项目符号和编号列表**
 
-将段落文本组织为使用符号、数字或自定义图片的列表。本节的示例涵盖项目符号格式、多级列表以及自定义起始编号。
+将段落文本组织为使用符号、数字或自定义图像的列表。本节的示例涵盖项目符号格式、多级列表和自定义起始编号。
 
 ### **创建项目符号或编号列表**
 
-项目符号和编号使相关项目更易浏览。在 Aspose.Slides 中，列表设置通过 [BulletFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/) 定义。
+项目符号和编号使相关项更易于浏览。在 Aspose.Slides 中，列表设置通过 [BulletFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/) 定义。
 
-此 JavaScript 示例在同一文本框中添加了符号项目符号和编号项。[BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/settype/) 选择项目符号类型，[BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setchar/) 提供符号，而 [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setnumberedbulletstyle/) 选择编号样式。两项均使用高度为 100% 的黑色项目符号，段落缩进为 25 磅：
+此 JavaScript 示例向同一文本框添加符号项目符号和编号项。[BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setType) 选择项目符号类型，而 [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setChar) 提供符号，[BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setNumberedBulletStyle) 选择编号样式。两个项目都使用黑色项目符号，高度为 100%，段落缩进为 25 磅：
 
 ```javascript
 var aspose = aspose || {};
@@ -159,9 +159,9 @@ try {
 
 ### **使用图片项目符号**
 
-图片项目符号允许使用自定义图像替代符号或数字。
+图片项目符号允许使用自定义图像代替符号或数字。
 
-此 JavaScript 示例从应用程序工作目录加载 `image.png`，将图像作为 [PPImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ppimage/) 添加到演示文稿的图像集合，并将其用作段落项目符号。它调用 [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/settype/) 使用图片项目符号，并通过 [BulletFormat.getPicture](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/getpicture/) 赋予图像。[BulletFormat.setHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setheight/) 设置为 100% 以相对于段落文本确定项目符号大小：
+此 JavaScript 示例从应用程序的工作目录加载 `image.png`，将图像作为 [PPImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ppimage/) 添加到演示文稿的图像集合，并用作段落项目符号。它调用 [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setType) 使用图片项目符号，并通过 [BulletFormat.getPicture](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#getPicture) 分配图像。[BulletFormat.setHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setHeight) 设置为 100% 以使项目符号相对于段落文本的大小：
 
 ```javascript
 var aspose = aspose || {};
@@ -200,9 +200,9 @@ try {
 
 ### **创建多级列表**
 
-通过设置 [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setdepth/) 将段落放置在列表的不同层级。最高层的深度为 `0`。
+使用 [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setDepth) 将段落放置在列表的不同层级。顶层的深度为 `0`。
 
-此 JavaScript 示例为四个段落分配从 0 到 3 的 [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setdepth/) 值，在同一文本框内创建层次结构。每个段落使用符号项目符号，且 [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setchar/) 在圆形项目符号和连字符之间交替，以区分相邻层级：
+此 JavaScript 示例为四个段落分配从 0 到 3 的 [ParagraphFormat.setDepth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setDepth) 值，在同一文本框内创建层级结构。每个段落使用符号项目符号，使用 [BulletFormat.setChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setChar) 在圆形项目符号和连字符之间交替，以区分相邻层级：
 
 ```javascript
 var aspose = aspose || {};
@@ -260,11 +260,11 @@ try {
 }
 ```
 
-### **从自定义值开始编号列表项**
+### **自定义起始值的编号列表项**
 
-使用 [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setnumberedbulletstartwith/) 设置编号段落的起始数字。
+使用 [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) 设置编号段落的起始显示数字。
 
-此 JavaScript 示例将 [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/settype/) 设置为编号，并为三个段落分别分配 2、3、7 的 [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/setnumberedbulletstartwith/) 值。每个段落的起始值单独配置，允许编号跳过指定的数字：
+此 JavaScript 示例将 [BulletFormat.setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setType) 设置为对三个段落使用编号，并为它们分别分配 [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/nodejs-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) 的值为 2、3 和 7。每个段落单独配置起始值，从而使显示的编号可以跳过数字：
 
 ```javascript
 var aspose = aspose || {};
@@ -305,15 +305,15 @@ try {
 
 ## **控制段落布局和结束属性**
 
-调整段落的边距和缩进，以控制首行和换行行的位置。还可以单独格式化段落结束标记，而不影响可见的文本片段。
+调整段落边距和缩进以控制首行和换行行的位置。还可以单独格式化段落结束标记，而不影响可见的文本 Portion。
 
 ### **设置首行缩进**
 
-使用 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) 方法控制段落的首行缩进。此设置仅移动首行相对于段落左侧边距的位置。正值将首行向右移动，而其余行保持与段落正文对齐。
+使用 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) 方法控制段落的首行缩进。此设置仅相对于段落左边距移动首行。正值会将首行向右移动，而其余行保持与段落正文对齐。
 
-需要移动整段时使用 [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/)。仅需移动首行时使用 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/)。
+当需要移动整个段落时，请使用 [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft)。当只需移动首行时，请使用 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent)。
 
-下面的示例为三个段落设置相同的 [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) 为 20 磅，并分别将 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) 设置为 0、20、40 磅。首行产生递增的偏移，而换行行保持相同的左边距：
+下面的示例为三个段落设置相同的 [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) 为 20 磅，并设置 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) 值为 0、20 和 40 磅。首行以逐渐增大的偏移开始，而换行行保持相同的左边距：
 
 ```javascript
 var aspose = aspose || {};
@@ -370,13 +370,13 @@ try {
 
 ### **设置悬挂缩进**
 
-悬挂缩进是一种段落布局，其中首行起始位置在其余行的左侧。在 Aspose.Slides 中，可通过 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) 方法实现。将缩进设为负值即可使首行相对于段落正文左移。
+悬挂缩进是一种段落布局，首行相对于其余行向左开始。在 Aspose.Slides 中，可以使用 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) 方法实现此效果。将缩进设置为负值可使首行相对于段落正文向左移动。
 
-实际操作中，[ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) 定义段落正文的左侧位置，而 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) 定义首行相对于该边距的位置。要创建悬挂缩进，需要正的左边距和负的缩进。
+实际使用时，[ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) 定义段落正文的左侧位置，而 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) 定义首行相对于该边距的位置。要创建悬挂缩进，需要设置正的左边距和负的缩进。
 
-此格式常用于参考文献、词汇表条目等场景，需使换行行在段落正文下对齐，而非首行首字符下方。
+此格式对参考文献、引用、术语表条目以及其他需要换行行在段落正文下对齐而非首字符下对齐的段落非常有用。
 
-下面的 JavaScript 示例将 [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setmarginleft/) 分别设为 40 和 60 磅，且将 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setindent/) 设为 -20 和 -30 磅。每个段落的首行均在换行行左侧；第二个段落的悬挂缩进更深：
+下面的 JavaScript 示例将 [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginLeft) 值 40 和 60 磅与 [ParagraphFormat.setIndent](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setIndent) 值 -20 和 -30 磅配对。在每个段落中，首行位于换行行的左侧；第二个段落具有更深的悬挂缩进：
 
 ```javascript
 var aspose = aspose || {};
@@ -425,7 +425,7 @@ try {
 
 ### **设置段落结束运行属性**
 
-[Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/setendparagraphportionformat/) 方法控制段落结束标记的格式。以下示例创建一个 [PortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portionformat/) ，其 [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) 为 48 磅， [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLatinFont) 为 Times New Roman。该格式被分配给第二段落的结束标记，而可见的文本片段保持不变：
+[Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) 方法控制段落结束标记的格式。下面的示例创建一个 [PortionFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portionformat/)，其中 [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) 设置为 48 磅，且 [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLatinFont) 设置为 Times New Roman。它将此格式分配给第二段的结束标记，保持可见文本 Portion 不变：
 
 ```javascript
 var aspose = aspose || {};
@@ -459,15 +459,15 @@ try {
 }
 ```
 
-## **统计渲染行数**
+## **统计呈现的行数**
 
-有关影响自动换行和行尾标点的段落规则，请参阅 [Control Line Breaking](/slides/zh/nodejs-java/text-formatting/#control-line-breaking) 和 [Control Hanging Punctuation](/slides/zh/nodejs-java/text-formatting/#control-hanging-punctuation)。
+有关影响自动换行和行尾标点的段落规则，请参阅 [控制换行](/slides/zh/nodejs-java/text-formatting/#control-line-breaking) 和 [控制悬挂标点](/slides/zh/nodejs-java/text-formatting/#control-hanging-punctuation)。
 
-使用 [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) 可统计段落在文本布局后占用的行数，包括自动换行。这在检查演示文稿模板中的文本长度和布局时非常有用。
+使用 [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) 来统计段落在文本布局后所占的行数，包括自动换行。这在检查演示文稿模板中的文本长度和布局时很有用。
 
-段落是 [TextFrame.getParagraphs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/getparagraphs/) 中的一个项目，并且可能占用多行渲染的行。段落内的显式换行会强制换行而不创建新段落。自动换行根据可用宽度生成行，而不在文本中插入显式换行符。因此，仅统计段落或换行字符并不能得到渲染的行数。
+段落是 [TextFrame.getParagraphs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParagraphs) 中的一个项目，它可以占用多行呈现的行。段落内部的显式换行会强制另起一行，但不会创建新的段落。自动换行根据可用宽度生成行，而不会在文本中插入显式换行符。因此，仅统计段落或换行字符并不能得到呈现的行数。
 
-下面的示例创建一个文本形状，统计其行数，随后缩窄形状，再将文本替换为更短的字符串。示例通过 [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setwraptext/) 启用换行，并通过 [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setautofittype/) 禁用自动适应，以便形状宽度控制换行而不自动缩小文本或调整形状大小。每次测量均使用 [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount)。形状尺寸以磅为单位。最后，示例添加另一段落并对整个文本框的行数求和。
+下面的示例创建一个文本形状，统计其行数，缩小形状，然后用更短的字符串替换文本。示例通过 [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setWrapText) 启用换行，并通过 [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setAutofitType) 禁用自动适应，以便形状宽度控制换行而不自动缩小文本或调整形状大小。每次测量都使用 [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount)。形状尺寸以磅为单位。最后，示例添加另一个段落并汇总文本框内的行数。
 
 ```javascript
 var aspose = aspose || {};
@@ -510,19 +510,19 @@ try {
 }
 ```
 
-在此文本和这些尺寸下，缩窄形状会增加行数，而将文本换成短字符串会减少行数。精确计数可能因字体可用性与替换、字体大小、边距、缩进、换行和自动适应设置而异。检查模板时，请使用目标环境的字体和布局设置。
+使用此文本和这些尺寸，缩小形状会增加行数，而用短字符串替换文本会减少行数。确切的计数可能会因字体可用性和替代、字体大小、边距、缩进、换行和自动适应设置而有所不同。检查模板时请使用面向目标环境的字体和布局设置。
 
-单纯的行数并不能决定文本是否溢出容器。可用高度、行高、段落与行间距以及自动适应行为同样重要；即使是一行文本，在禁用换行时也可能超出可用宽度。
+仅凭行数并不能判断文本是否溢出容器。可用高度、行高、段落和行间距以及自动适应行为也很重要；即使是一行文本，在禁用换行时也可能超过可用宽度。
 
 ## **导入和导出段落内容**
 
-使用 HTML 将文本导入演示文稿，或将现有段落导出以供外部使用。本节还展示如何将单独段落渲染为图像，包括表格单元格中的段落。
+使用 HTML 将文本导入演示文稿，或将现有段落导出供外部使用。本节还展示如何将单个段落渲染为图像，包括表格单元格中的段落。
 
 ### **将 HTML 文本导入段落**
 
-使用 [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/addfromhtml/) 将 HTML 标记转换为文本框中的段落和文本片段。
+使用 [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#addFromHtml) 将 HTML 标记转换为文本框中的段落和 Portion。
 
-此 JavaScript 示例从应用程序工作目录读取 `file.html` 并将标记传递给 [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/addfromhtml/)。它清除文本框的默认段落，使框仅包含导入的内容。矩形形状在幻灯片的每一侧留下 10 磅的边距：
+此 JavaScript 示例从应用程序的工作目录读取 `file.html` 中的 HTML，并将标记传递给 [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#addFromHtml)。它清除文本框的默认段落，使框中仅包含导入的内容。矩形形状在幻灯片的每一侧留有 10 磅的边距：
 
 ```javascript
 var aspose = aspose || {};
@@ -550,14 +550,14 @@ try {
 
 ### **将段落文本导出为 HTML**
 
-使用 [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/exporttohtml/) 将选定范围的段落导出为 HTML。在网站上复用演示文稿文本时，您可能希望保留本地强调而不携带演示文稿的字体、大小或文本框样式。通过设置 [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/settextinheritancelimit/) 来控制导出器遵循格式继承的深度。
+使用 [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#exportToHtml) 将选定范围的段落导出为 HTML。在网站上重复使用演示文稿文本时，您可能希望保留本地强调，而不继承演示文稿的字体、大小或文本框样式。设置 [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) 可控制导出器遵循格式继承的程度。
 
-下载 [示例演示文稿](text-inheritance.pptx) 并放置在应用程序工作目录中。其第一页包含一个文本形状，文本为 “Inherited text; explicit red 18pt”。输入故意使用了多个格式层级：
+下载 [示例演示文稿](text-inheritance.pptx) 并将其放在应用程序的工作目录中。其第一张幻灯片包含一个文本形状，文本为 “Inherited text; explicit red 18pt”。该输入有意使用了多个格式层级：
 
-- 演示文稿的默认文本样式提供 Calibri 字体和 28 pt 大小。
-- 文本框的一层文本样式提供蓝色文字和斜体。
-- 段落显式设置为加粗。
-- 第二个文本片段 “explicit red 18pt” 显式设置为红色文字和 18 pt 大小。
+- 演示文稿的默认文本样式提供 Calibri 字体和 28 磅大小。
+- 文本框的一级文本样式提供蓝色文本和斜体。
+- 段落显式设置加粗文本。
+- 第二个 Portion，“explicit red 18pt”，显式设置红色文本和 18 磅大小。
 
 下面的完整示例将相同的段落导出三次。它将 [TextToHtmlConversionOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/) 传递给导出方法，并将每个结果写入单独的 UTF-8 HTML 文件：
 
@@ -597,23 +597,53 @@ try {
 }
 ```
 
-生成的 HTML 对第一文本片段 “Inherited text; ” 包含以下 CSS。表格列出了相关声明，其他生成的属性为简洁起见被省略。
+生成的 HTML 包含以下针对第一 Portion “Inherited text; ” 的 CSS。表格列出了相关声明；其他生成的属性为简洁起见已省略。
 
-| 输出文件 | 第一文本片段的相关 CSS | 显示效果 |
+| 输出 | 第一次部分的相关 CSS | 外观 |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | 蓝色、加粗、斜体，28 pt Calibri（若字体可用）。 |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | 蓝色、加粗、斜体；字体族和大小由页面或浏览器提供。 |
-| `ParagraphOnly.html` | `font-weight:bold` | 加粗；字体族、大小、颜色及斜体由页面或浏览器提供。 |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | 蓝色、加粗、斜体文本，28 磅，使用 Calibri 字体（如果该字体可用）。 |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | 蓝色、加粗、斜体文本；字体族和大小由周围页面或浏览器提供。 |
+| `ParagraphOnly.html` | `font-weight:bold` | 加粗文本；字体族、大小、颜色和斜体样式由周围页面或浏览器提供。 |
 
-第二文本片段在所有三种输出中均保留 `color:#ff0000`、`font-size:18pt` 和 `font-weight:bold`。它在 `All` 和 `TextBox` 中仍保持斜体，但在 `ParagraphOnly` 中不保持。限制继承因此不会移除显式分配给段落或文本片段的格式。
+第二个 Portion 在所有三个输出中保留 `color:#ff0000`、`font-size:18pt` 和 `font-weight:bold`。它在 `All` 和 `TextBox` 中也保留斜体，但在 `ParagraphOnly` 中不保留。因此，限制继承并不会删除明确分配给段落或 Portion 的格式。
 
 在同一浏览器中打开这些文件进行比较。在两种受限模式下，省略的 CSS 属性由目标页面的样式或浏览器默认值解析，因此最终外观取决于 HTML 的使用位置。
 
+### **将导出的段落保存为 UTF-8 HTML**
+
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) 设置 [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#exportToHtml) 返回的 HTML 字符串中声明的字符集。传递给 `fs.writeFileSync` 的编码决定写入磁盘的字节。两者均使用 UTF-8 可使浏览器正确解码多语言文本。
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    
+    const shape = slide.getShapes().addAutoShape(slides.ShapeType.Rectangle, 0, 0, 400, 100);
+    const textFrame = shape.getTextFrame();
+    textFrame.setText("Café | Ωω | 日本語 | 😀");
+
+    const options = new slides.TextToHtmlConversionOptions();
+    options.setEncodingName("utf-8");
+    options.setAddClipboardFragmentHeader(false);
+
+    const paragraphs = textFrame.getParagraphs();
+    const html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+    fs.writeFileSync("paragraphs.html", html, "utf8");
+} finally {
+    presentation.dispose();
+}
+```
+
+保存的文件声明 `charset=utf-8` 并包含 UTF-8 字节。在浏览器中打开 `paragraphs.html` 将显示 “Café | Ωω | 日本語 | 😀”。
+
 ### **生成 HTML 剪贴板片段**
 
-使用 [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/setaddclipboardfragmentheader/) 可选择 [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/exporttohtml/) 的输出方式。`false` 时，方法返回普通 HTML；`true` 时，返回的字符串以 Windows 剪贴板头部开头。其 `StartHTML` 与 `EndHTML` 字段给出 HTML 的 UTF-8 字节偏移，而 `StartFragment` 与 `EndFragment` 标识要粘贴的内容。
+使用 [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/nodejs-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) 选择 [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphcollection/#exportToHtml) 的输出。`false` 时，方法返回普通 HTML；`true` 时，返回的字符串以 Windows 剪贴板头部开头。其 `StartHTML` 和 `EndHTML` 字段提供 HTML 的 UTF-8 字节偏移，而 `StartFragment` 和 `EndFragment` 标识要粘贴的内容。
 
-本示例将两个已格式化的段落分别导出为普通 HTML（`html`）和 HTML 剪贴板片段（`clipboardHtml`）。随后，应用程序可将片段写入系统剪贴板。如剪贴板 API 期待原始字节，请将片段以 UTF-8（无 BOM）编码。
+此示例将两个格式化段落分别导出为普通 HTML（`html`）和 HTML 剪贴板片段（`clipboardHtml`）。然后应用程序可以将片段写入系统剪贴板。如果剪贴板 API 期望原始字节，请将片段以 UTF-8 编码且不带字节顺序标记（BOM）。
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -640,17 +670,17 @@ try {
 
 ### **将段落渲染为图像**
 
-[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) 直接渲染单个段落并返回 [IImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/)。使用 [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) 将结果保存为文件或流。无需渲染包含的形状或手动裁剪位图。
+[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) 直接渲染单个段落并返回一个 [IImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/)。使用 [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) 将结果保存到文件或流。无需渲染包含的形状或手动裁剪位图。
 
-如果段落在其父集合中未找到、没有有效的渲染边界或无法渲染，[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) 可能返回 `null`。在保存之前检查返回结果，并在使用后释放返回的图像。
+如果段落在其父集合中找不到、没有有效的渲染边界或无法渲染，[Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) 可能返回 `null`。在保存之前检查结果，并在使用后释放返回的图像。
 
 #### **以默认比例渲染段落**
 
-示例创建一个包含三段落的文本框的演示文稿。
+示例创建一个演示文稿，其中包含一张幻灯片，其第一个形状是包含三个段落的文本框。
 
-![包含三段落的文本框](paragraph_to_image_input.png)
+![包含三个段落的文本框](paragraph_to_image_input.png)
 
-下面的示例在索引为 1 的位置选择第二段落，并在未指定比例参数的情况下调用 [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage)。它先检查形状是否包含所需段落，并确认渲染返回图像后，再调用 [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) 将其以 PNG 格式保存。`finally` 块在使用后释放图像。
+下面的示例选择索引为 1 的第二个段落，并在不提供缩放参数的情况下调用 [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage)。在调用 [IImage.save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/iimage/#save) 将其保存为 PNG 格式之前，检查形状是否包含所需段落以及渲染是否返回图像。`finally` 块在使用后释放图像。
 
 ```javascript
 var aspose = aspose || {};
@@ -701,9 +731,9 @@ try {
 
 ![段落图像](paragraph_to_image_output.png)
 
-#### **在表格单元格中渲染段落并缩放**
+#### **在表格单元格中按比例渲染段落**
 
-使用接受 `scaleX` 和 `scaleY` 参数的 [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) 重载，可设置水平和垂直缩放系数。下面的示例创建一个表格，在其第一个单元格中以默认宽高的两倍渲染段落，并将结果保存为 PNG 图像。
+使用接受 `scaleX` 和 `scaleY` 参数的 [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage) 重载，设置水平和垂直比例因子。下面的示例创建一个表格，在其第一个单元格中以默认宽高的两倍渲染段落，并将结果保存为 PNG 图像。
 
 ```javascript
 var aspose = aspose || {};
@@ -738,26 +768,24 @@ try {
 }
 ```
 
-缩放系数为 `1` 时保持该轴的默认像素尺寸。例如，两个系数均为 `2` 时，生成的图像宽高约为默认尺寸的两倍，像素数为四倍。更大的系数通常可为放大或高分辨率输出提供更清晰的文字，但也会增加内存使用和文件大小。小于 `1` 的系数会生成更小且细节更少的图像。使用相等的系数可保持段落的宽高比；不同的水平和垂直系数会独立拉伸输出。
+`1` 的比例因子保持该轴的默认像素大小。例如，两者均为 `2` 时，生成的图像宽高约为默认尺寸的两倍，像素数量为原来的四倍。较大的因子通常在放大或高分辨率输出时产生更清晰的文本，但也会增加内存使用和文件大小。低于 `1` 的因子会生成细节更少的较小图像。使用相等的因子可保持段落的宽高比；不同的水平和垂直因子会独立拉伸输出。
 
-在需要包含形状填充、边框或其他视觉上下文的情况下，仍可使用 [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) 渲染整个形状。若仅需段落图像，请使用 [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage)。
+当输出必须包含形状的填充、边框或其他视觉上下文时，使用 [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) 渲染整个形状仍然有用。若仅需段落图像，请使用 [Paragraph.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getImage)。
 
 ## **常见问题**
 
 **我可以完全禁用文本框内的换行吗？**
 
-可以。将 [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setwraptext/) 设置为禁用换行，从而使行不会在文本框边缘断开。
+可以。将 [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setWrapText) 设置为禁用换行，使行不会在文本框边缘断开。
 
 **如何获取特定段落在幻灯片上的精确边界？**
 
-使用 [Paragraph.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/getrect/) 获取段落的边界矩形。[Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getrect/) 提供单个文本片段的边界。
+使用 [Paragraph.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getRect) 获取段落的边界矩形。 [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getRect) 提供单个 Portion 的边界。
 
 **段落对齐方式（左、右、居中或两端对齐）在哪里控制？**
 
-[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/setalignment/) 是段落级设置，适用于整个段落，不受单个文本片段格式的影响。
+[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setAlignment) 是段落级别的设置，适用于整个段落，而不受单个 Portion 格式的影响。要在每行内垂直对齐不同字体大小的 Portion，请参阅 [在行内对齐字体](/slides/zh/nodejs-java/text-formatting/#align-fonts-within-a-line)。
 
-要在每行内垂直对齐不同字号的文本片段，请参阅 [Align Fonts Within a Line](/slides/zh/nodejs-java/text-formatting/#align-fonts-within-a-line)。
+**我可以为段落的部分设置校对语言吗？**
 
-**我可以为段落的部分内容设置校对语言吗？**
-
-可以。为单个文本片段设置 [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLanguageId)，即可让同一段落包含多种语言的文本。
+可以。为各个 Portion 设置 [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setLanguageId)，这样一个段落可以包含多种语言的文本。

@@ -1,5 +1,5 @@
 ---
-title: إدارة فقرات نص PowerPoint على Android
+title: إدارة فقرات PowerPoint النصية على Android
 linktitle: إدارة الفقرة
 type: docs
 weight: 40
@@ -8,47 +8,47 @@ aliases:
   - /androidjava/paragraph/
   - /androidjava/portion/
 keywords:
-- إضافة نص
-- إضافة فقرة
-- إدارة النص
-- إدارة الفقرة
-- إدارة العلامة النقطية
-- إزاحة الفقرة
-- إزاحة معلقة
-- علامة الفقرة
-- قائمة مرقمة
-- قائمة نقطية
-- خصائص الفقرة
-- استيراد HTML
-- نص إلى HTML
-- فقرة إلى HTML
-- فقرة إلى صورة
-- نص إلى صورة
-- تصدير الفقرة
-- PowerPoint
-- عرض تقديمي
-- Android
-- Java
-- Aspose.Slides
-description: "تعلم كيفية إنشاء وتنسيق الفقرات والأجزاء والعلامات النقطية والقوائم المرقمة والإزاحات ومحتوى HTML وصور الفقرات باستخدام Aspose.Slides لـ Android عبر Java."
+  - إضافة نص
+  - إضافة فقرة
+  - إدارة النص
+  - إدارة الفقرة
+  - إدارة الرصاص
+  - إزاحة الفقرة
+  - إزاحة معلقة
+  - رصاص الفقرة
+  - قائمة مرقمة
+  - قائمة نقطية
+  - خصائص الفقرة
+  - استيراد HTML
+  - تحويل النص إلى HTML
+  - تحويل الفقرة إلى HTML
+  - تحويل الفقرة إلى صورة
+  - تحويل النص إلى صورة
+  - تصدير الفقرة
+  - PowerPoint
+  - عرض تقديمي
+  - Android
+  - Java
+  - Aspose.Slides
+description: "تعلم كيفية إنشاء وتنسيق الفقرات والجزءات والنقاط والقوائم المرقمة والإزافات ومحتوى HTML وصور الفقرات باستخدام Aspose.Slides for Android عبر Java."
 ---
 ## **نظرة عامة**
 
-Aspose.Slides for Android via Java يمثل النص كهيدراريا من إطارات النص والفقرات والأجزاء:
+Aspose.Slides for Android via Java يمثل النص كهرمية من إطارات النص، الفقرات، والجزءات:
 
-* [ITextFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/) يمثل حاوية النص داخل الشكل ويوفر الوصول إلى مجموعة فقراته.
-* [IParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/) يمثل فقرة واحدة في إطار النص ويوفر الوصول إلى أجزائه وتنسيق الفقرة.
-* [IPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/) يمثل تشغيل نص داخل فقرة. يمكن أن يحتوي كل جزء على نصه وتنسيقه على مستوى الحرف.
+* [ITextFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/) يمثل حاوية النص داخل الشكل ويوفر الوصول إلى مجموعة الفقرات الخاصة به.
+* [IParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/) يمثل فقرة واحدة في إطار النص ويوفر الوصول إلى الجزءات وتنسيق الفقرة.
+* [IPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/) يمثل تشغيل نص داخل الفقرة. يمكن لكل جزء أن يمتلك نصه وتنسيق الحروف الخاص به.
 
-وبالتالي يمكن للفقرة أن تحتوي على نص بخطوط، ألوان، أحجام وتنسيقات أخرى مختلفة باستخدام عدة أجزاء.
+وبالتالي يمكن للفقرة أن تحتوي على نص بخطوط وألوان وأحجام وتنسيقات أخرى مختلفة باستخدام عدة جزءات.
 
 ## **إنشاء وتنسيق الفقرات**
 
-إنشاء فقرات في إطار نص الشكل واستخدام الأجزاء لتنسيق تشغيلات النص الفردية. يوضح هذا القسم كيفية دمج عدة أجزاء داخل كل فقرة وتطبيق ألوان، أحجام خطوط، وأنماط مختلفة.
+إنشاء الفقرات داخل إطار نص الشكل واستخدام الجزءات لتنسيق تشغيلات النص الفردية. يوضح هذا القسم كيفية دمج عدة جزءات داخل كل فقرة وتطبيق ألوان مختلفة، أحجام الخطوط، والأنماط.
 
-### **إنشاء فقرات مع عدة أجزاء**
+### **إنشاء فقرات مع عدة جزءات**
 
-المثال التالي لـ Android via Java ينشئ ثلاث فقرات، كل منها يحتوي على ثلاث تشغيلات نصية في المجموعة التي يعيدها [IParagraph.getPortions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getPortions--). يُعيد استخدام الفقرة الافتراضية والجزء الفارغ الخاص بها، ثم يضيف الفقرات والأجزاء المتبقية. يُطبق التنسيق عبر [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--): الجزء الأول في كل فقرة يكون أحمر، عريض، وبحجم 15 نقطة؛ الثاني أزرق، مائل، وبحجم 18 نقطة. الجزء الثالث يحتفظ بالتنسيق الافتراضي:
+المثال التالي لـ Android via Java يُنشئ ثلاث فقرات، كل واحدة تحتوي على ثلاثة تشغيلات نص في المجموعة التي يتم إرجاعها من [IParagraph.getPortions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getPortions--). يعيد استخدام الفقرة الافتراضية والجزء الفارغ، ثم يضيف الفقرات والجزءات المتبقية. يتم تطبيق التنسيق عبر [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--): الجزء الأول في كل فقرة يكون أحمر، غامق، وبحجم 15 نقطة؛ الجزء الثاني أزرق، مائل، وبحجم 18 نقطة. الجزء الثالث يحتفظ بالتنسيق الافتراضي:
 
 ```java
 import com.aspose.slides.*;
@@ -107,13 +107,13 @@ try {
 
 ## **إنشاء قوائم نقطية ومرقمة**
 
-تنظيم نص الفقرة في قوائم باستخدام رموز أو أرقام أو صور مخصصة. تغطي الأمثلة في هذا القسم تنسيق العلامات النقطية، القوائم متعددة المستويات، وتحديد أرقام بدء مخصصة.
+تنظيم نص الفقرة في قوائم باستخدام رموز أو أرقام أو صور مخصصة. تغطي الأمثلة في هذا القسم تنسيق الرصاص، القوائم المتعددة المستويات، والأرقام الابتدائية المخصصة.
 
 ### **إنشاء قائمة نقطية أو مرقمة**
 
-تسهل العلامات النقطية والتعداد مسح العناصر ذات الصلة. في Aspose.Slides، يتم تعريف إعدادات القائمة عبر [IBulletFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/).
+الرصاص والترقيم يجعل العناصر ذات الصلة أسهل في القراءة. في Aspose.Slides، يتم تعريف إعدادات القائمة عبر [IBulletFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/).
 
-يضيف هذا المثال لـ Android via Java علامة نقطية رمزية وبند مرقّم إلى نفس إطار النص. يختار [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) نوع العلامة، بينما يزود [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) بالرمز و[IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) بنمط التعداد. يستخدم العنصران علامات سوداء بارتفاع 100٪ وإزاحة فقرة 25 نقطة:
+هذا المثال لـ Android via Java يضيف رصاصًا رمزيًا وعنصرًا مرقمًا إلى نفس إطار النص. [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) يحدد نوع الرصاص، بينما [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) يحدد الرمز و[IBulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStyle-byte-) يحدد نمط الترقيم. كلا العنصرين يستخدمان رصاصًا أسود بارتفاع 100 بالمئة وإزاحة فقرة 25 نقطة:
 
 ```java
 import com.aspose.slides.*;
@@ -155,11 +155,11 @@ try {
 }
 ```
 
-### **استخدام نقاط صورة**
+### **استخدام رصاصات الصور**
 
-تتيح نقاط الصورة استخدام صورة مخصصة بدلاً من رمز أو رقم.
+رصاصات الصور تسمح لك باستخدام صورة مخصصة بدلاً من رمز أو رقم.
 
-يضيف هذا المثال لـ Android via Java صورة إلى مجموعة صور العرض كـ [IPPImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ippimage/) ويستخدمها كعلامة فقرة. يستدعي [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) لاستخدام علامة صورة ويعيّن الصورة عبر [IBulletFormat.getPicture](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#getPicture--). يُضبط [IBulletFormat.setHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setHeight-float-) على 100٪ لتحديد حجم العلامة نسبة إلى نص الفقرة:
+هذا المثال لـ Android via Java يضيف صورة إلى مجموعة صور العرض كـ [IPPImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ippimage/) ويستخدمها كرصاص فقرة. يستدعي [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) لاستخدام رصاص صورة ويعين الصورة عبر [IBulletFormat.getPicture](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#getPicture--). يتم ضبط [IBulletFormat.setHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setHeight-float-) على 100 بالمئة لتحديد حجم الرصاص نسبةً إلى نص الفقرة:
 
 ```java
 import com.aspose.slides.*;
@@ -196,9 +196,9 @@ try {
 
 ### **إنشاء قائمة متعددة المستويات**
 
-عيّن [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) لتحديد مستويات الفقرات داخل القائمة. المستوى الأعلى له عمق `0`.
+اضبط [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) لتحديد مستوى الفقرات داخل القائمة. المستوى الأعلى له عمق `0`.
 
-يُعيّن هذا المثال لـ Android via Java قيم [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) من 0 إلى 3 لأربع فقرات، مما يخلق هرمًا داخل إطار نص واحد. كل فقرة تستخدم علامة نقطية رمزية، مع تبديل [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) بين علامة دائرية وواصلة لتمييز المستويات المتجاورة:
+هذا المثال لـ Android via Java يعيّن قيم [IParagraphFormat.setDepth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setDepth-short-) من 0 إلى 3 لأربع فقرات، مُنشئًا هيكلًا هرميًا داخل إطار نص واحد. كل فقرة تستخدم رصاصًا رمزيًا، مع [IBulletFormat.setChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setChar-char-) يتناوب بين رصاص مستدير وشرطة لتوضيح المستويات المتجاورة:
 
 ```java
 import com.aspose.slides.*;
@@ -257,9 +257,9 @@ try {
 
 ### **بدء عناصر القائمة المرقمة بقيم مخصصة**
 
-استخدم [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) لتعيين الرقم الأول المعروض لفقرة مرقمة.
+استخدم [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) لتحديد الرقم الأول المعروض لفقرة مرقمة.
 
-يحدد هذا المثال لـ Android via Java [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) لاستخدام التعداد لثلاث فقرات ويعيّن قيم [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) بـ 2 و3 و7. تُكوَّن القيمة البداية بشكل منفصل لكل فقرة، مما يسمح بتخطي الأرقام:
+هذا المثال لـ Android via Java يضبط [IBulletFormat.setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setType-byte-) لاستخدام الترقيم لثلاث فقرات ويعين قيم [IBulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibulletformat/#setNumberedBulletStartWith-short-) بـ 2، 3، و7. يتم تكوين القيمة الابتدائية بشكل منفصل لكل فقرة، مما يسمح بتجاوز الأرقام للقيم:
 
 ```java
 import com.aspose.slides.*;
@@ -298,15 +298,15 @@ try {
 
 ## **التحكم في تخطيط الفقرة وخصائص النهاية**
 
-ضبط هوامش الفقرة وإزاحات السطر للتحكم في موضع السطر الأول والأسطر المتغلفة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن أجزاء النص الظاهرة.
+ضبط هوامش الفقرة والمسافات لتحديد موضع السطر الأول والأسطر الملتفة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن الجزءات النصية المرئية.
 
 ### **تعيين إزاحة السطر الأول**
 
-استخدم طريقة [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) للتحكم في إزاحة السطر الأول للفقرة. هذه الإعدادات تحرك السطر الأول فقط بالنسبة لهامش الفقرة الأيسر. القيمة الموجبة تُحرك السطر الأول إلى اليمين، بينما تبقى الأسطر المتبقية محاذية إلى جسم الفقرة.
+استخدم طريقة [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) للتحكم في إزاحة السطر الأول للفقرة. هذه الإعدادات تحرك السطر الأول فقط بالنسبة لهامش الفقرة الأيسر. القيمة الموجبة تحرك السطر الأول إلى اليمين، بينما تبقى الأسطر المتبقية محاذاة إلى جسم الفقرة.
 
-استخدم [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) عندما تحتاج إلى نقل الفقرة بالكامل. استخدم [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) عندما تحتاج إلى تحريك السطر الأول فقط.
+استخدم [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) عندما تحتاج إلى تحريك الفقرة بأكملها. استخدم [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) عندما تريد تحريك السطر الأول فقط.
 
-يعطي المثال التالي ثلاث فقرات ذات [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) قدره 20 نقطة و[ IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) بقيم 0 و20 و40 نقطة. تبدأ الأسطر الأولى بإزاحات متزايدة، بينما تحتفظ الأسطر المتغلفة بنفس الهامش الأيسر:
+المثال التالي يعطي ثلاث فقرات نفس [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) بقيمة 20 نقطة و[IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) بقيم 0، 20، و40 نقطة. تبدأ السطور الأولى بإزاحات أكبر تدريجيًا، بينما تحتفظ الأسطر الملتفة بنفس الهامش الأيسر:
 
 ```java
 import com.aspose.slides.*;
@@ -356,19 +356,19 @@ try {
 }
 ```
 
-الناتج:
+النتيجة:
 
-![إزاحة السطر الأول للفقرات](first_line_indent.png)
+![The first-line indent of the paragraphs](first_line_indent.png)
 
 ### **تعيين إزاحة معلقة**
 
-الإزاحة المعلقة هي تخطيط فقرة يبدأ فيه السطر الأول إلى اليمين من بقية الأسطر. في Aspose.Slides، تنشئ هذا التأثير باستخدام خاصية [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-). اضبط `Indent` على قيمة سالبة لتحريك السطر الأول إلى اليسار بالنسبة إلى جسم الفقرة.
+الإزاحة المعلقة هي تخطيط فقرة حيث يبدأ السطر الأول إلى اليسار من الأسطر المتبقية. في Aspose.Slides، تنشئ هذا التأثير باستخدام خاصية [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-). اضبط `Indent` على قيمة سالبة لتحريك السطر الأول إلى اليسار بالنسبة إلى جسم الفقرة.
 
-عمليًا، يُعرّف [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) الموضع الأيسر لجسم الفقرة، ويحدد [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) موضع السطر الأول نسبة إلى هذا الهامش. لإنشاء إزاحة معلقة، اضبط `MarginLeft` على قيمة موجبة و`Indent` على قيمة سالبة.
+عمليا، [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) يحدد موضع جسم الفقرة الأيسر، و[IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) يحدد موضع السطر الأول بالنسبة لهذا الهامش. لإنشاء إزاحة معلقة، اضبط قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
 
-هذا التنسيق مفيد للمراجع، القوائم المراجع، مدخلات القاموس، وغيرها من الفقرات التي يجب أن تتماشى الأسطر المتغلفة تحت جسم الفقرة بدلاً من تحت الحرف الأول للسطر الأول.
+هذا التنسيق مفيد للببليوغرافيات، المراجع، مدخلات القاموس، وفقرات أخرى حيث يجب أن تتطابق الأسطر الملتفة مع جسم الفقرة وليس مع الحرف الأول للسطر الأول.
 
-يُقرِّن هذا المثال لـ Android via Java قيم [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) بـ 40 و60 نقطة مع قيم [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) بـ -20 و-30 نقطة. في كل فقرة، يبدأ السطر الأول إلى اليسار من الأسطر المتغلفة؛ الفقرة الثانية لها إزاحة معلقة أعمق:
+المثال التالي لـ Android via Java يقرن قيم [IParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setMarginLeft-float-) بـ 40 و60 نقطة مع قيم [IParagraphFormat.setIndent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setIndent-float-) بـ -20 و-30 نقطة. في كل فقرة، يبدأ السطر الأول إلى اليسار من الأسطر الملتفة؛ الفقرة الثانية لها إزاحة معلقة أعمق:
 
 ```java
 import com.aspose.slides.*;
@@ -410,13 +410,13 @@ try {
 }
 ```
 
-الناتج:
+النتيجة:
 
-![إزاحة معلقة للفقرات](hanging_indent.png)
+![The hanging indent of the paragraphs](hanging_indent.png)
 
 ### **تعيين خصائص تشغيل نهاية الفقرة**
 
-طريقة [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) تتحكم في تنسيق علامة نهاية الفقرة. ينشئ المثال التالي [PortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/portionformat/) مع [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) مضبوطًا على 48 نقطة و[IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) إلى Times New Roman. يُعيّن هذا التنسيق إلى علامة النهاية للفقرة الثانية، مع ترك أجزاء النص الظاهرة دون تغيير:
+طريقة [IParagraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#setEndParagraphPortionFormat-com.aspose.slides.IPortionFormat-) تتحكم في تنسيق علامة نهاية الفقرة. المثال التالي ينشئ كائنًا من [PortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/portionformat/) حيث يتم ضبط [IBasePortionFormat.setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setFontHeight-float-) على 48 نقطة و[IBasePortionFormat.setLatinFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLatinFont-com.aspose.slides.IFontData-) على Times New Roman. يطبق هذا التنسيق على علامة النهاية للفقرة الثانية، مع ترك الجزءات النصية المرئية بدون تغيير:
 
 ```java
 import com.aspose.slides.*;
@@ -449,15 +449,15 @@ try {
 }
 ```
 
-## **حساب عدد الأسطر المرسومة**
+## **عدد الأسطر المُرشَّحة**
 
-للأحكام التي تؤثر على الالتفاف التلقائي وعلامات الترقيم في نهايات السطر، راجع [Control Line Breaking](/slides/ar/androidjava/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/androidjava/text-formatting/#control-hanging-punctuation).
+للقواعد التي تؤثر على التفاف النص التلقائي وعلامات الترقيم عند نهاية الأسطر، راجع [Control Line Breaking](/slides/ar/androidjava/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/androidjava/text-formatting/#control-hanging-punctuation).
 
-استخدم [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) لحساب عدد الأسطر التي يشغلها الفقرة بعد تخطيط النص، بما في ذلك الالتفاف التلقائي. هذا مفيد عند فحص طول النص وتخطيطه في قوالب العروض.
+استخدم [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--) لحساب عدد الأسطر التي يشغلها الفقرة بعد تخطيط النص، بما في ذلك التفاف النص التلقائي. هذا مفيد عند فحص طول النص وتخطيطه في قوالب العروض.
 
-الفقرة هي عنصر في [ITextFrame.getParagraphs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParagraphs--)، ويمكن أن تحتل عدة أسطر مُرَسَمة. يُجبر كسر السطر الصريح داخل الفقرة على سطر جديد دون إنشاء فقرة أخرى. يُنشئ الالتفاف التلقائي أسطرًا بناءً على العرض المتاح دون إدراج كسر سطر صريح في النص. لذا فإن حساب الفقرات أو أحرف كسر السطر لا يعطي عدد الأسطر المُرَسَمة.
+الفقرة هي عنصر واحد في [ITextFrame.getParagraphs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParagraphs--)، ويمكنها شغل عدة أسطر مُرشَّحة. كسر السطر الصريح داخل الفقرة يفرض سطرًا جديدًا دون إنشاء فقرة أخرى. التفاف النص التلقائي يخلق أسطرًا بناءً على العرض المتاح دون إدخال كسر سطر صريح في النص. لذلك لا يعطي عدّ الفقرات أو أحرف كسر السطر عدد الأسطر المُرشَّحة.
 
-ينشئ المثال التالي شكلًا نصيًا، يُعدّ أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يُفعّل الالتفاف باستخدام [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) ويعطل الملاءمة التلقائية باستخدام [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setAutofitType-byte-) بحيث يتحكم عرض الشكل في الالتفاف دون تقليص النص أو تعديل حجم الشكل تلقائيًا. كل قياس يستخدم [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--). أبعاد الشكل بوحدات النقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
+المثال التالي ينشئ شكل نص، يحسب أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يفعّل التفاف النص باستخدام [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) ويعطل الملاءمة الذاتية باستخدام [ITextFrameFormat.setAutofitType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setAutofitType-byte-) لتتحكم عرض الشكل في التفاف النص دون تقليصه أو تغيير حجم الشكل تلقائيًا. كل قياس يستخدم [IParagraph.getLinesCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getLinesCount--). أبعاد الشكل بوحدات النقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
 
 ```java
 import com.aspose.slides.*;
@@ -497,19 +497,19 @@ try {
 }
 ```
 
-مع هذا النص وهذه الأبعاد، يؤدي تضييق الشكل إلى زيادة عدد الأسطر، بينما يقلل استبدال النص بالسلسلة القصيرة العدد. قد تختلف الأعداد الدقيقة حسب توافر الخطوط والاستبدال، حجم الخط، الهوامش، الإزاحة، الالتفاف، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المستهدفة عند فحص القالب.
+مع هذا النص وهذه الأبعاد، يؤدي تضييق الشكل إلى زيادة عدد الأسطر، بينما استبدال النص بالسلسلة القصيرة يقلل العدد. قد تختلف الأعداد الدقيقة حسب توفر الخطوط والبدائل، حجم الخط، الهوامش، الإزاحة، التفاف النص، وإعدادات الملاءمة الذاتية. استخدم الخطوط وإعدادات التخطيط المطلوبة للبيئة المستهدفة عند فحص القالب.
 
-عدد الأسطر وحده لا يحدد ما إذا كان النص سيتجاوز حاويته. يُؤثر الارتفاع المتاح، ارتفاع الأسطر، مسافات الفقرة والسطر، وسلوك الملاءمة التلقائية أيضًا؛ حتى سطر واحد قد يتجاوز العرض المتاح إذا تم تعطيل الالتفاف.
+عدد الأسطر وحده لا يحدد ما إذا كان النص سيتجاوز حاويته. الارتفاع المتاح، ارتفاعات الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة الذاتية كلها عوامل مهمة؛ فحتى سطرًا واحدًا قد يتجاوز العرض المتاح عندما يكون التفاف النص معطلًا.
 
 ## **استيراد وتصدير محتوى الفقرة**
 
-استخدم HTML لجلب النص إلى عرض تقديمي أو لتصدير الفقرات الموجودة لاستخدامها خارج العرض. يوضح هذا القسم أيضًا كيفية تصيير الفقرات الفردية كصور، بما في ذلك الفقرات داخل خلايا الجداول.
+استخدم HTML لجلب النص إلى عرض تقديمي أو لتصدير الفقرات الحالية للاستخدام خارجها. يوضح هذا القسم أيضًا كيفية تحويل فقرات فردية إلى صور، بما في ذلك الفقرات داخل خلايا الجداول.
 
 ### **استيراد نص HTML إلى الفقرات**
 
-استخدم [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) لتحويل ترميز HTML إلى فقرات وأجزاء في إطار نص.
+استخدم [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-) لتحويل ترميز HTML إلى فقرات وجزءات داخل إطار نص.
 
-يقَرَأ هذا المثال لـ Android via Java HTML من ملف ويُمرّر الترميز إلى [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-). يُمسح الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل هامشًا قدره 10 نقاط على كل جانب من الشريحة:
+هذا المثال لـ Android via Java يقرأ HTML من ملف ويمرر الترميز إلى [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#addFromHtml-java.lang.String-). يقوم بمسح الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. الشكل المستطيل يترك هامشًا قدره 10 نقاط على كل جانب من الشريحة:
 
 ```java
 import com.aspose.slides.*;
@@ -543,16 +543,16 @@ try {
 
 ### **تصدير نص الفقرة إلى HTML**
 
-استخدم [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) لتصدير نطاق مختار من الفقرات كـ HTML. عند إعادة استخدام نص العرض على موقع إلكتروني، قد ترغب في الحفاظ على التأكيد المحلي دون نقل خطوط العرض أو الحجم أو أنماط مربعات النص. اضبط [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) للتحكم في مدى اتباع المصدّر لتوريث التنسيق.
+استخدم [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) لتصدير مجموعة محددة من الفقرات كـ HTML. عند إعادة استخدام نص العرض على موقع ويب، قد ترغب في الحفاظ على التأكيد المحلي دون نقل خط العرض أو حجمه أو أنماط صندوق النص. اضبط [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit-int-) للتحكم في مدى اتباع المُصدِّر لتوارث التنسيق.
 
-قم بتنزيل [العرض التوضيحي](text-inheritance.pptx) وضعه في دليل العمل الخاص بالتطبيق. يحتوي شريحة العرض الأولى على شكل نصي واحد بنص "Inherited text; explicit red 18pt". يستخدم المدخل مستويات تنسيق متعددة:
+قم بتحميل [العرض التجريبي](text-inheritance.pptx) وضعه في دليل العمل للتطبيق. الشريحة الأولى تحتوي على شكل نص واحد بالنص "Inherited text; explicit red 18pt". يستخدم الإدخال مستويات تنسيق متعددة عمدًا:
 
-- النمط النصي الافتراضي للعرض يوفّر خط Calibri بحجم 28 نقطة.
-- نمط النص للمستوى الأول لإطار النص يوفّر نصًا أزرق ومائل.
-- الفقرة تعيين صراحةً نصًا عريضًا.
-- الجزء الثاني، "explicit red 18pt"، يعيّن صراحةً نصًا أحمر وحجمًا 18 نقطة.
+- النمط النصي الافتراضي للعرض يزود Calibri بحجم 28 نقطة.
+- نمط النص من المستوى الأول لإطار النص يزود النص باللون الأزرق ومائل.
+- الفقرة تضبط النص غامقًا صراحة.
+- الجزء الثاني، "explicit red 18pt"، يحدد اللون الأحمر بحجم 18 نقطة غامقًا.
 
-يصدّر المثال الكامل التالي نفس الفقرات ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML UTF-8 منفصل:
+المثال الكامل التالي يصدر الفقرات نفسها ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتاج كملف HTML منفصل بترميز UTF-8:
 
 ```java
 import com.aspose.slides.*;
@@ -597,23 +597,62 @@ try {
 }
 ```
 
-القائمة التالية توضح CSS المتولد للجزء الأول، "Inherited text; ". الجدول يدرج التصريحات ذات الصلة؛ تم إهمال الخصائص المتولدة الأخرى للوضوح.
+HTML المُولد يحتوي على CSS التالي للجزء الأول، "Inherited text; ". الجدول يدرج التصريحات ذات الصلة؛ الخصائص المُولدة الأخرى محذوفة لتوضيح القراءة.
 
-| الإخراج | CSS ذات الصلة بالجزء الأول | المظهر |
+| Output | Relevant CSS for the first portion | Appearance |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل بحجم 28 نقطة في خط Calibri، إذا كان الخط متاحًا. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل؛ يوفر المتصفح أو الصفحة الخط والعائلة والحجم. |
-| `ParagraphOnly.html` | `font-weight:bold` | نص عريض؛ يوفر المتصفح أو الصفحة خط العائلة، الحجم، اللون، ونمط المائل. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، غامق، مائل بحجم 28 نقطة في Calibri إذا كان الخط متاحًا. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، غامق، مائل؛ الصفحة أو المتصفح يزودون بخط العائلة والحجم. |
+| `ParagraphOnly.html` | `font-weight:bold` | نص غامق؛ الصفحة أو المتصفح يزودون بخط العائلة، الحجم، اللون، والنمط المائل. |
 
-الجزء الثاني يحتفظ بـ `color:#ff0000`، `font-size:18pt`، و`font-weight:bold` في جميع المخرجات الثلاث. كما يحتفظ بالمائل في `All` و`TextBox`، لكنه لا يحتفظ به في `ParagraphOnly`. لذا فإن تقييد الوراثة لا يزيل التنسيق المعين صراحةً إلى فقرة أو جزء.
+الجزء الثاني يحتفظ بـ `color:#ff0000`، `font-size:18pt`، و`font-weight:bold` في جميع المخرجات الثلاث. كما يحتفظ بالمائل في `All` و`TextBox`، لكن ليس في `ParagraphOnly`. لذا فإن تقييد الوراثة لا يزيل التنسيق المعين صراحةً لفقرة أو جزء.
 
-افتح الملفات في نفس المتصفح للمقارنة. في الوضعين المقيدين، تُحلّ الخصائص CSS المهملة بواسطة أنماط الصفحة المستهدفة أو الافتراضيات المتصفح، لذا يعتمد المظهر الناتج على مكان استخدام HTML.
+افتح الملفات في نفس المتصفح للمقارنة. في الوضعين المقيدين، الخصائص CSS المحذوفة تُفسَّر بواسطة أنماط صفحة الوجهة أو الإعدادات الافتراضية للمتصفح، لذا فإن المظهر النهائي يعتمد على مكان استعمال HTML.
+
+### **حفظ الفقرات المصدرة كـ HTML بترميز UTF-8**
+
+يضبط [ITextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itexttohtmlconversionoptions/#setEncodingName-java.lang.String-) مجموعة الأحرف المُعلنة في سلسلة HTML التي تُرجعها [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/paragraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-). استخدم نفس مجموعة الأحرف عند كتابة السلسلة إلى ملف حتى يتمكن المتصفح من فك تشفير النص متعدد اللغات بشكل صحيح. يستخدم هذا المثال `StandardCharsets.UTF_8` لكلتا الخطوتين.
+
+```java
+import com.aspose.slides.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+public class ParagraphExporter {
+    public static void save(File directory) throws IOException {
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
+            
+            IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+            shape.getTextFrame().setText("Café | Ωω | 日本語 | 😀");
+
+            TextToHtmlConversionOptions options = new TextToHtmlConversionOptions();
+            options.setEncodingName(StandardCharsets.UTF_8.name());
+            options.setAddClipboardFragmentHeader(false);
+
+            IParagraphCollection paragraphs = shape.getTextFrame().getParagraphs();
+            String html = paragraphs.exportToHtml(0, paragraphs.getCount(), options);
+            File outputFile = new File(directory, "paragraphs.html");
+            try (FileOutputStream output = new FileOutputStream(outputFile)) {
+                output.write(html.getBytes(StandardCharsets.UTF_8));
+            }
+        } finally {
+            presentation.dispose();
+        }
+    }
+}
+```
+
+الملف المحفوظ يعلن عن UTF-8 ويحتوي على بايتات UTF-8. فتح `paragraphs.html` في المتصفح يعرض “Café | Ωω | 日本語 | 😀”.
 
 ### **إنشاء مقطع HTML للوحة الحافظة**
 
-استخدم [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) لاختيار المخرجات من [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-). مع `false`، تُعيد الطريقة HTML عادي. مع `true`، يبدأ النص المرتجع برأس لوحة حافظة Windows. توفر حقول `StartHTML` و`EndHTML` إزاحاتها بالبايت للـ UTF-8، بينما تحدد `StartFragment` و`EndFragment` المحتوى الذي يُلصق.
+استخدم [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/androidjava/com.aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader-boolean-) لتحديد ما إذا كان الإخراج من [IParagraphCollection.exportToHtml](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphcollection/#exportToHtml-int-int-com.aspose.slides.ITextToHtmlConversionOptions-) سيحتوي على رأس لقطعة الحافظة. مع `false` تُعيد الطريقة HTML عادي. مع `true` تُضيف السلسلة رأسًا خاصًا بلوحة حافظة Windows. حقول `StartHTML` و`EndHTML` تعطي إزاحات البايتات UTF-8 للـ HTML، بينما `StartFragment` و`EndFragment` تحددان المحتوى المراد لصقه.
 
-يصدّر هذا المثال فقرتين مُنسّقتين كـ HTML عادي (`html`) وكجزء لوحة حافظة HTML (`clipboardHtml`). يمكن للتطبيقات التي تقبل صيغة لوحة حافظة HTML في Windows استخدام الجزء مباشرة. إذا كانت واجهة برمجة الحافظة تتوقع بايتات خام، شفر الجزء كـ UTF-8 دون علامة ترتيب بايت (BOM).
+هذا المثال يصدر فقرتين مُنسَّقتين كـ HTML عادي (`html`) وكقطعة حافظة HTML (`clipboardHtml`). التطبيقات التي تقبل تنسيق حافظة HTML الخاص بـ Windows يمكنها استخدام القطعة مباشرة. إذا كان API الحافظة يتوقع بايتات خام، شفر القطعة كـ UTF-8 دون علامة ترتيب البايت (BOM).
 
 ```java
 import com.aspose.slides.*;
@@ -638,19 +677,19 @@ try {
 }
 ```
 
-### **رسم الفقرة كصورة**
+### **تجسيد فقرة كصورة**
 
-طريقة [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) تُصوّر فقرة فردية مباشرةً وتُعيد كائنًا من نوع [IImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/). احفظ النتيجة إلى ملف أو تدفق باستخدام [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-). لا تحتاج إلى رسم الشكل المحتوي أو قص صورة يدوية.
+[**IParagraph.getImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) يجّسد فقرة فردية مباشرةً ويُعيد كائنًا من نوع [**IImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/). احفظ النتيجة إلى ملف أو تدفق باستخدام [**IImage.save**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-). لا تحتاج إلى تجسيد الشكل الحاوي أو قطع البت ماب يدويًا.
 
-قد تُعيد [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) قيمة `null` إذا لم تُعثر على الفقرة في مجموعتها الأصلية، أو لا توجد حدود رسم صالحة، أو لا يمكن رسمها. تحقق من النتيجة قبل حفظها وتخلص من الصورة المرتجعة بعد الاستخدام.
+[**IParagraph.getImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) قد يُعيد `null` إذا لم تُعثر الفقرة في مجموعة الأصول الخاصة بها، أو لا تملك حدود تجسيد صالحة، أو لا يمكن تجسيدها. تحقق من النتيجة قبل حفظها وتخلص من الصورة المرجعة بعد الاستخدام.
 
-#### **رسم الفقرة بالمقياس الافتراضي**
+#### **تجسيد فقرة بالحجم الافتراضي**
 
-يستخدم المثال عرضًا تقديميًا بشريحة واحدة تحتوي على شكل نصي يضم ثلاث فقرات.
+المثال يستخدم عرض تقديمي يحتوي على شريحة واحدة وشكل نصي أول يحتوي على ثلاث فقرات.
 
-![مربع النص مع ثلاث فقرات](paragraph_to_image_input.png)
+![The text box with three paragraphs](paragraph_to_image_input.png)
 
-يختار المثال الفقرة الثانية عند الفهرس 1 ويستدعي [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) دون معاملات مقياس. يتحقق من أن الشكل يحتوي على الفقرة المطلوبة وأن عملية الرسم تُعيد صورة قبل استدعاء [IImage.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) لحفظها بصيغة PNG. يُفرغ الكتلة `finally` الصورة بعد الاستخدام.
+المثال التالي يختار الفقرة الثانية عند الفهرس 1 وينادى [**IParagraph.getImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--) دون معاملات مقياس. يتحقق من وجود الفقرة المطلوبة في الشكل وأن التجسيد أعاد صورة قبل استدعاء [**IImage.save**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iimage/#save-java.lang.String-int-) لحفظها بصيغة PNG. كتلة `finally` تُفرغ الصورة بعد الاستخدام.
 
 ```java
 import com.aspose.slides.*;
@@ -686,13 +725,13 @@ try {
 }
 ```
 
-الناتج:
+النتيجة:
 
-![صورة الفقرة](paragraph_to_image_output.png)
+![The paragraph image](paragraph_to_image_output.png)
 
-#### **رسم الفقرة في خلية جدول مع التحجيم**
+#### **تجسيد فقرة في خلية جدول مع تكبير**
 
-استخدم نسخة [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage-float-float-) التي تقبل معلمات `float scaleX` و`float scaleY` لتحديد عوامل التحجيم الأفقي والرأسي. يُنشئ المثال جدولًا، يرسم الفقرة في خليةه الأولى بضعف العرض والارتفاع الافتراضيين، ثم يحفظ النتيجة كصورة PNG.
+استخدم نسخة [**IParagraph.getImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage-float-float-) التي تقبل معلمات `float scaleX` و`float scaleY` لضبط معاملات التكبير الأفقي والرأسي. المثال التالي يُنشئ جدولًا، يجسد الفقرة في خليةه الأولى بمقدار ضعف العرض والارتفاع الافتراضيين، ويحفظ النتيجة كصورة PNG.
 
 ```java
 import com.aspose.slides.*;
@@ -723,26 +762,26 @@ try {
 }
 ```
 
-العامل `1` يُبقي ذلك المحور على حجمه البكسلي الافتراضي. على سبيل المثال، `2` لكلا العاملين ينتج صورة عرضها وارتفاعها تقريبًا ضعف الأبعاد الافتراضية، أي أربعة أضعاف عدد البكسلات. العوامل الأكبر عادةً ما تُنتج نصًا أكثر وضوحًا للتكبير أو الإخراج عالي الدقة، لكنها تزيد أيضًا من استخدام الذاكرة وحجم الملف. العوامل دون `1` تُنتج صورًا أصغر بتفاصيل أقل. استخدم عوامل متساوية للحفاظ على نسبة أبعاد الفقرة؛ العوامل الأفقية والرأسية المختلفة تُمدد المخرجات بصورة مستقلة.
+معامل التكبير `1` يبقي ذلك المحور بحجمه البكسلي الافتراضي. على سبيل المثال، `2` لكلا المعاملين ينتج صورة عرضها وارتفاعها تقريبًا ضعف الأبعاد الافتراضية، ما ينتج أربعة أضعاف عدد البكسلات. المعاملات الأكبر عموماً تُنتج نصًا أوضح للزوم أو للإخراج عالي الدقة، لكنها تزيد أيضًا من استهلاك الذاكرة وحجم الملف. المعاملات الأقل من `1` تنتج صورًا أصغر بتفاصيل أقل. استخدم معاملات متساوية للحفاظ على نسبة عرض الفقرة إلى ارتفاعها؛ المعاملات الأفقية والرأسية المختلفة تمدد الناتج بشكل مستقل.
 
-لا يزال رسم الشكل بالكامل باستخدام [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) مفيدًا عندما يجب أن تشمل النتيجة ملء الشكل، حدوده، أو سياقه البصري. للحصول على صورة للفقرة فقط، استخدم [IParagraph.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--).
+تجسيد شكل كامل باستخدام [**IShape.getImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) يظل مفيدًا عندما يجب أن يتضمن الإخراج تعبئة الشكل أو حدوده أو سياقه البصري. لتجسيد صورة للفقرة فقط، استخدم [**IParagraph.getImage**](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getImage--).
 
 ## **الأسئلة المتكررة**
 
-**هل يمكنني تعطيل التفاف السطر تمامًا داخل إطار النص؟**
+**هل يمكنني إيقاف التفاف النص تمامًا داخل إطار النص؟**
 
-نعم. اضبط [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) لتعطيل الالتفاف بحيث لا تنكسر الأسطر عند حواف إطار النص.
+نعم. اضبط [ITextFrameFormat.setWrapText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframeformat/#setWrapText-byte-) لتعطيل التفاف النص بحيث لا تنكسر الأسطر عند حواف إطار النص.
 
-**كيف يمكنني الحصول على الحدود الدقيقة للفقرة داخل الشريحة؟**
+**كيف يمكنني الحصول على حدود الفقرة داخل الشريحة بدقة؟**
 
-استخدم [IParagraph.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getRect--) لاسترجاع المستطيل المحيط بالفقرة. يوفر [IPortion.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getRect--) حدود الجزء الفردي.
+استخدم [IParagraph.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraph/#getRect--) لاسترداد مستطيل الحد الخاص بالفقرة. توفر [IPortion.getRect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getRect--) حدود الجزء الفردي.
 
-**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، وسط، أو ضبط)؟**
+**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، مركز أو ضبط)?**
 
-[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setAlignment-int-) هو ضبط على مستوى الفقرة ويُطبق على الفقرة بأكملها بغض النظر عن تنسيق الأجزاء الفردية.
+[IParagraphFormat.setAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setAlignment-int-) هو إعداد على مستوى الفقرة ويطبق على الفقرة بأكملها بغض النظر عن تنسيق الأجزاء الفردية.
 
-لتحاذي الخطوط ذات الأحجام المختلفة داخل كل سطر، راجع [محاذاة الخطوط داخل السطر](/slides/ar/androidjava/text-formatting/#align-fonts-within-a-line).
+لتحاذي الأجزاء ذات الأحجام الخطية المختلفة عموديًا داخل كل سطر، راجع [Align Fonts Within a Line](/slides/ar/androidjava/text-formatting/#align-fonts-within-a-line).
 
 **هل يمكنني تعيين لغة التدقيق لجزء من الفقرة؟**
 
-نعم. اضبط [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) للأجزاء الفردية، بحيث يمكن أن تحتوي الفقرة على نصوص بأكثر من لغة.
+نعم. اضبط [IBasePortionFormat.setLanguageId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setLanguageId-java.lang.String-) للأجزاء الفردية، بحيث يمكن لفقرة واحدة أن تحتوي نصًا بمختلف اللغات.

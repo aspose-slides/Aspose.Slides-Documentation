@@ -1,5 +1,5 @@
 ---
-title: Python aracılığıyla Java ile PowerPoint Metin Paragraflarını Yönetme
+title: Python üzerinden Java ile PowerPoint Metin Paragraflarını Yönetme
 linktitle: Paragrafı Yönet
 type: docs
 weight: 40
@@ -14,7 +14,7 @@ keywords:
 - paragrafı yönet
 - madde işaretini yönet
 - paragraf girintisi
-- askı girintisi
+- asmalı girinti
 - paragraf madde işareti
 - numaralı liste
 - madde işaretli liste
@@ -30,25 +30,25 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java ile paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görüntüleri oluşturmayı ve biçimlendirmeyi öğrenin."
+description: "Aspose.Slides for Python via Java kullanarak paragraflar, bölümler, madde işaretleri, numaralı listeler, girintiler, HTML içeriği ve paragraf görüntüleri oluşturma ve biçimlendirme yöntemlerini öğrenin."
 ---
 ## **Genel Bakış**
 
 Aspose.Slides for Python via Java, metni metin çerçeveleri, paragraflar ve bölümler hiyerarşisi olarak temsil eder:
 
-* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) bir şekildeki metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
-* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) bir metin çerçevesindeki bir paragrafı temsil eder ve bölümlerine ve paragraf düzeyinde biçimlendirmeye erişim sağlar.
-* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) bir paragraftaki metin akışını temsil eder. Her bölüm kendi metnine ve karakter düzeyinde biçimlendirmeye sahip olabilir.
+* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) metinde bir şeklin içindeki metin kapsayıcısını temsil eder ve paragraf koleksiyonuna erişim sağlar.
+* [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) bir metin çerçevesindeki tek bir paragrafı temsil eder ve bölümlerine ve paragraf‑seviyesi biçimlendirmesine erişim sağlar.
+* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) bir paragraftaki metin çalıştırmasını temsil eder. Her bölüm kendi metnine ve karakter‑seviyesi biçimlendirmesine sahip olabilir.
 
-Bu nedenle bir paragraf, birden çok bölüm kullanarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içerebilir.
+Bu nedenle bir paragraf, birden çok bölüm kullanılarak farklı yazı tipleri, renkler, boyutlar ve diğer biçimlendirmeler içeren metin içerebilir.
 
 ## **Paragrafları Oluşturma ve Biçimlendirme**
 
-Bir şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri kullanarak tek tek metin akışlarını biçimlendirin. Bu bölüm, her paragrafta birden çok bölümü birleştirerek farklı renkler, yazı tipi boyutları ve stiller uygulamayı gösterir.
+Bir şeklin metin çerçevesinde paragraflar oluşturun ve bölümleri tek tek metin çalıştırmalarını biçimlendirmek için kullanın. Bu bölüm, her paragrafta birden çok bölümü birleştirerek farklı renkler, yazı tipi boyutları ve stiller uygulamayı gösterir.
 
 ### **Birden Çok Bölüm ile Paragraflar Oluşturma**
 
-Aşağıdaki Python örneği, [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions) tarafından döndürülen koleksiyonda üç paragraf oluşturur; her biri üç metin akışı içerir. Varsayılan paragraf ve boş bölümü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikinci bölüm mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimini korur:
+Aşağıdaki Python örneği, [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions) tarafından döndürülen koleksiyonda üç paragraf oluşturur; her biri üç metin çalıştırması içerir. Varsayılan paragrafı ve boş bölümünü yeniden kullanır, ardından kalan paragrafları ve bölümleri ekler. Biçimlendirme, [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat) aracılığıyla uygulanır: her paragraftaki ilk bölüm kırmızı, kalın ve 15 puan; ikinci bölüm mavi, italik ve 18 puan. Üçüncü bölüm varsayılan biçimini korur:
 
 ```python
 import jpype
@@ -109,13 +109,13 @@ finally:
 
 ## **Madde İşaretli ve Numaralı Listeler Oluşturma**
 
-Paragraf metnini semboller, sayılar veya özel görseller içeren listelere organize edin. Bu bölümdeki örnekler madde işareti biçimlendirmesini, çok katmanlı listeleri ve özel başlangıç sayısını kapsar.
+Paragraf metnini semboller, sayılar veya özel görseller içeren listeler halinde düzenleyin. Bu bölümde madde işareti biçimlendirme, çok seviyeli listeler ve özel başlangıç sayıları ele alınır.
 
-### **Madde İşareti veya Numaralı Liste Oluşturma**
+### **Madde İşaretli veya Numaralı Liste Oluşturma**
 
-Madde işaretleri ve numaralar ilgili öğelerin taranmasını kolaylaştırır. Aspose.Slides içinde liste ayarları [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/) aracılığıyla tanımlanır.
+Madde işaretleri ve numaralar, ilişkili öğelerin daha kolay taranmasını sağlar. Aspose.Slides içinde liste ayarları, [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/) aracılığıyla tanımlanır.
 
-Bu Python örneği aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) madde işareti tipini seçerken, [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) sembolü sağlar ve [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) numaralandırma stilini seçer. Her iki öğe de %100 yükseklikte siyah madde işaretleri ve 25 puan paragraf girintisi kullanır:
+Bu Python örneği aynı metin çerçevesine bir sembol madde işareti ve bir numaralı öğe ekler. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) madde işareti türünü seçerken, [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) sembolü sağlar ve [BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) numaralandırma stilini seçer. Her iki öğe de yüksekliği %100 ve paragraf girintisi 25 puan olan siyah madde işaretleri kullanır:
 
 ```python
 import jpype
@@ -162,11 +162,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Resimli Madde İşaretleri Kullanma**
+### **Resim Madde İşaretleri Kullanma**
 
-Resimli madde işaretleri, bir sembol veya sayı yerine özel bir görsel kullanmanızı sağlar.
+Resim madde işaretleri, bir sembol veya sayı yerine özel bir görsel kullanmanıza olanak tanır.
 
-Bu Python örneği bir [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) olarak sunumun görsel koleksiyonuna bir görsel ekler ve bunu paragraf madde işareti olarak kullanır. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) ile resimli madde işareti seçilir ve görsel [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture) ile atanır. [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) %100 olarak ayarlanır, böylece madde işareti paragraf metnine göre boyutlandırılır:
+Bu Python örneği, sunumun görüntü koleksiyonuna bir [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) olarak bir görsel ekler ve bunu paragraf madde işareti olarak kullanır. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) çağrısıyla resim madde işareti kullanılmasını belirler ve görseli [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture) aracılığıyla atar. [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) %100 olarak ayarlanır, böylece maddenin yüksekliği paragraf metnine göre ayarlanır:
 
 ```python
 import jpype
@@ -204,11 +204,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Çok Katmanlı Liste Oluşturma**
+### **Çok Seviyeli Liste Oluşturma**
 
-[ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) ayarlanarak paragraflar bir listenin farklı seviyelerinde konumlandırılır. Üst seviye derinliği `0` dır.
+[ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) ayarlanarak paragraflar bir listenin farklı seviyelerine yerleştirilebilir. Üst seviyenin derinliği `0`'dır.
 
-Bu Python örneği dört paragraf için [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) değerlerini 0'dan 3'e kadar atar ve tek bir metin çerçevesi içinde hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır; [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) bu seviyeleri ayırmak için yuvarlak madde işareti ve tire arasında değişir:
+Bu Python örneği, dört paragraf için [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) değerlerini 0 ile 3 arasında atar ve tek bir metin çerçevesinde bir hiyerarşi oluşturur. Her paragraf bir sembol madde işareti kullanır; [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) yuvarlak madde işareti ile kısa çizgi arasında geçiş yaparak yan yana seviyeleri ayırt eder:
 
 ```python
 import jpype
@@ -272,9 +272,9 @@ finally:
 
 ### **Numaralı Liste Öğelerini Özel Değerlerle Başlatma**
 
-[BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) kullanılarak numaralı bir paragraf için gösterilecek ilk sayı ayarlanabilir.
+[BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) kullanılarak numaralı paragraf için gösterilen ilk sayı ayarlanabilir.
 
-Bu Python örneği üç paragraf için numaralandırma kullanmak üzere [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) ayarlar ve [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır, böylece gösterilen sayılar atlanabilir:
+Bu Python örneği, üç paragraf için numaralandırma kullanmak üzere [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) ayarlar ve [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) değerlerini 2, 3 ve 7 olarak atar. Başlangıç değeri her paragraf için ayrı ayrı yapılandırılır; böylece görüntülenen sayılar atlanabilir:
 
 ```python
 import jpype
@@ -319,15 +319,15 @@ finally:
 
 ## **Paragraf Düzeni ve Bitiş Özelliklerini Kontrol Etme**
 
-Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satır ve satır başı konumlarını denetleyin. Paragraf son işaretini görünür metin bölümlerinden ayrı biçimlendirebilirsiniz.
+Paragraf kenar boşluklarını ve girintilerini ayarlayarak ilk satırın ve satır içi kaydırılan satırların konumunu kontrol edin. Görünür metin bölümlerinden ayrı olarak paragraf son işaretini de biçimlendirebilirsiniz.
 
 ### **İlk Satır Girintisi Ayarlama**
 
-[ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) yöntemi, bir paragrafın ilk satır girintisini kontrol eder. Bu ayar yalnızca ilk satırı paragrafın sol kenar boşluğuna göre hareket ettirir. Pozitif bir değer ilk satırı sağa kaydırırken kalan satırlar paragraf gövdesine hizalı kalır.
+[ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) yöntemi, bir paragrafın ilk satır girintisini kontrol eder. Bu ayar yalnızca paragrafın sol kenar boşluğuna göre ilk satırı hareket ettirir. Pozitif değer ilk satırı sağa kaydırırken, kalan satırlar paragraf gövdesine hizalı kalır.
 
-Tam paragrafı taşımak gerektiğinde [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) kullanın. Yalnızca ilk satırı taşımak istediğinizde ise [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) kullanın.
+Tüm paragrafı taşımak gerektiğinde [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) kullanın. Yalnızca ilk satırı taşımak istediğinizde [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) kullanın.
 
-Aşağıdaki örnek, üç paragrafın aynı [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) değerini 20 puan ve [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) değerlerini 0, 20 ve 40 puan olarak ayarlar. İlk satırlar giderek daha büyük ofsetlerle başlarken, satır başı satırları aynı sol kenar boşluğunu korur:
+Aşağıdaki örnek, üç paragrafa aynı [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) değeri 20 puan ve [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) değerlerini 0, 20 ve 40 puan atar. İlk satırlar giderek daha büyük ofsetlerde başlarken, kaydırılan satırlar aynı sol kenar boşluğunu korur:
 
 ```python
 import jpype
@@ -361,14 +361,14 @@ try:
 
     second_paragraph = Paragraph()
     second_paragraph.setText("First-line indent of 20 points. The first line moves to the right, while wrapped lines remain aligned to the paragraph body.")
-    second_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     second_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     second_paragraph.getParagraphFormat().setMarginLeft(20.0)
     second_paragraph.getParagraphFormat().setIndent(20.0)
 
     third_paragraph = Paragraph()
     third_paragraph.setText("First-line indent of 40 points. This paragraph shows a larger first-line offset to make the effect easier to see.")
-    third_paragraph.getParagraphFormat().getDefaultPortionFormat().setFillType(FillType.Solid)
+    third_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(FillType.Solid)
     third_paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(Color.BLACK)
     third_paragraph.getParagraphFormat().setMarginLeft(20.0)
     third_paragraph.getParagraphFormat().setIndent(40.0)
@@ -386,15 +386,15 @@ Sonuç:
 
 ![Paragrafların ilk satır girintisi](first_line_indent.png)
 
-### **Askı Girintisi Ayarlama**
+### **Asma Girinti Ayarlama**
 
-Askı girintisi, ilk satırın kalan satırların solunda başladığı bir paragraf düzenidir. Aspose.Slides içinde bu etki, [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) özelliğiyle oluşturulur. `Indent` değerini negatif yaparak ilk satırı paragraf gövdesine göre sola kaydırabilirsiniz.
+Asma girinti, ilk satırın kalan satırların solundan başlamasıyla oluşan bir paragraf düzenidir. Aspose.Slides içinde bu etki, [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) özelliğiyle oluşturulur. `Indent` değerini negatif yaparak ilk satırı paragraf gövdesine göre sola kaydırın.
 
-Pratikte, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) paragraf gövdesinin sol konumunu, [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) ise ilk satırın bu kenar boşluğuna göre konumunu belirler. Askı girintisi oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
+Uygulamada, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) paragraf gövdesinin sol konumunu tanımlar, [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) ise bu kenar boşluğuna göre ilk satırın konumunu tanımlar. Asma girinti oluşturmak için pozitif bir `MarginLeft` ve negatif bir `Indent` değeri ayarlayın.
 
-Bu biçimlendirme, bibliyografiler, referanslar, sözlük girdileri ve satırların paragraf gövdesine hizalanması gereken diğer paragraflar için faydalıdır.
+Bu biçimlendirme, bibliyografiler, referanslar, sözlük girişleri ve kaydırılan satırların paragraf gövdesinin altında, ilk satırın ilk karakterinin altında hizalanması gereken diğer paragraflar için yararlıdır.
 
-Aşağıdaki Python örneği, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) değerlerini 40 ve 60 puan, [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) değerlerini -20 ve -30 puan olarak eşleştirir. Her paragrafta ilk satır satır başı satırların solunda başlar; ikinci paragraf daha derin bir askı girintisine sahiptir:
+Aşağıdaki Python örneği, [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) değerlerini 40 ve 60 puan, [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) değerlerini -20 ve -30 puan olarak eşleştirir. Her paragrafta ilk satır, kaydırılan satırların solunda başlar; ikinci paragrafta daha derin bir asma girinti bulunur:
 
 ```python
 import jpype
@@ -443,11 +443,11 @@ finally:
 
 Sonuç:
 
-![Paragrafların askı girintisi](hanging_indent.png)
+![Paragrafların asma girintisi](hanging_indent.png)
 
-### **Paragraf Sonu Koşul Özelliklerini Ayarlama**
+### **Paragraf Sonu Çalıştırma Özelliklerini Ayarlama**
 
-[Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) yöntemi, paragraf son işaretinin biçimlendirmesini kontrol eder. Aşağıdaki örnek, [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) oluşturur; [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) 48 puan, [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) ise Times New Roman olarak ayarlanır. Bu format ikinci paragrafın son işaretine atanır, görünür metin bölümleri değiştirilmez:
+[Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) yöntemi, paragraf son işaretinin biçimlendirmesini kontrol eder. Aşağıdaki örnek, [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) 48 puan ve [BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) Times New Roman olarak ayarlanmış bir [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) oluşturur. Bu biçimi ikinci paragrafın son işaretine atar; görünür metin bölümleri değişmeden kalır:
 
 ```python
 import jpype
@@ -490,13 +490,13 @@ finally:
 
 ## **Render Edilen Satırları Sayma**
 
-Satır sonlarındaki otomatik kaydırma ve noktalama işaretlerini etkileyen paragraf kuralları için bkz. [Satır Kırmayı Kontrol Et](/slides/tr/python-java/text-formatting/#control-line-breaking) ve [Askı Noktalama İşaretlerini Kontrol Et](/slides/tr/python-java/text-formatting/#control-hanging-punctuation).
+Satır sonlarında otomatik kaydırmayı ve noktalama işaretlerini etkileyen paragraf kuralları için [Satır Kesilmesini Kontrol Etme](/slides/tr/python-java/text-formatting/#control-line-breaking) ve [Asma Noktalama İşaretlerini Kontrol Etme](/slides/tr/python-java/text-formatting/#control-hanging-punctuation) bölümüne bakın.
 
-[Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) kullanarak bir paragrafın metin yerleşiminden sonra kapladığı satırları sayabilirsiniz; otomatik kaydırma da dahildir. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken faydalıdır.
+[Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) yöntemi, metin yerleşiminden sonra bir paragrafın kapladığı satır sayısını (otomatik kaydırma dahil) sayar. Bu, sunum şablonlarında metin uzunluğunu ve yerleşimini kontrol ederken faydalıdır.
 
-Bir paragraf, [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) içinde bir öğedir ve birden çok render edilen satır kaplayabilir. Paragraf içinde açık bir satır sonu, yeni bir paragraf oluşturmadan yeni bir satır oluşturur. Otomatik kaydırma, mevcut genişliğe göre satırları oluşturur ve metne açık satır sonu karakteri eklemez. Bu yüzden paragrafları veya satır sonu karakterlerini saymak, render edilen satır sayısını vermez.
+Bir paragraf, [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs) içinde bir öğedir ve birkaç render edilmiş satır kaplayabilir. Paragraf içinde açık bir satır sonu, başka bir paragraf oluşturmadan yeni bir satır zorlar. Otomatik kaydırma, metnin içine açık satır sonları eklemeden mevcut genişliğe göre satır oluşturur. Bu yüzden paragraf saymak ya da satır sonu karakterlerini saymak render edilmiş satır sayısını vermez.
 
-Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şeklin genişliğini daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) ile kaydırmayı etkinleştirir ve [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) ile otomatik sığdırmayı devre dışı bırakır; böylece şekil genişliği kaydırmayı kontrol eder, metni otomatik olarak küçültmez veya şekli yeniden boyutlandırmaz. Her ölçüm [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) kullanır. Şekil boyutları puan cinsindendir. Son olarak, örnek başka bir paragraf ekler ve metin çerçevesi boyunca satır sayımlarını toplar.
+Aşağıdaki örnek bir metin şekli oluşturur, satırlarını sayar, şekli daraltır ve ardından metni daha kısa bir dizeyle değiştirir. Örnek, [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) ile kaydırmayı etkinleştirir ve [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) ile otomatik sığdırmayı devre dışı bırakır; böylece şekil genişliği, metni otomatik olarak küçültmeden veya şekli yeniden boyutlandırmadan kaydırmayı kontrol eder. Her ölçüm [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) kullanır. Şekil boyutları puan cinsindendir. Son olarak örnek bir paragraf daha ekler ve metin çerçevesi genelinde satır sayılarını toplar:
 
 ```python
 import jpype
@@ -540,19 +540,19 @@ finally:
     presentation.dispose()
 ```
 
-Bu metin ve bu boyutlarla, şekli daraltmak satır sayısını artırırken, metni kısa dizeyle değiştirmek azaltır. Kesin sayılar, kullanılan yazı tipi ve ikamesi, yazı tipi boyutu, kenar boşlukları, girinti, kaydırma ve otomatik sığdırma ayarlarına göre değişebilir. Bir şablonu kontrol ederken hedef ortam için planlanan yazı tiplerini ve yerleşim ayarlarını kullanın.
+Bu metin ve bu boyutlarla, şekli daraltmak satır sayısını artırırken, metni kısa dizeyle değiştirmek azaltır. Kesin sayılar, kullanılabilir ve yerine konulan yazı tiplerine, yazı tipi boyutuna, kenar boşluklarına, girintilere, kaydırmaya ve otomatik sığdırma ayarlarına göre değişebilir. Bir şablonu kontrol ederken hedef ortam için planlanan yazı tiplerini ve yerleşim ayarlarını kullanın.
 
-Satır sayısı tek başına metnin kapsayıcısının dışına taşınıp taşmadığını belirlemez. Kullanılabilir yükseklik, satır yüksekliği, paragraf ve satır aralığı ve otomatik sığdırma davranışı da önemlidir; kaydırma devre dışı bırakıldığında tek bir satır bile kullanılabilir genişliği aşabilir.
+Sadece satır sayısı, metnin kapsayıcısının dışına taşıp taşmadığını belirlemez. Kullanılabilir yükseklik, satır yükseklikleri, paragraf ve satır aralıkları ve otomatik sığdırma davranışı da önemlidir; kaydırma devre dışı bırakıldığında tek bir satır bile mevcut genişliği aşabilir.
 
-## **Paragraf İçeriğini İçe/Dışa Aktarma**
+## **Paragraf İçeriğini İçeri Aktarma ve Dışa Aktarma**
 
-HTML kullanarak metni bir sunuma getirebilir veya mevcut paragrafları dışa aktararak sunum dışı kullanabilirsiniz. Bu bölüm ayrıca paragrafı resim olarak render etme ve tablo hücrelerindeki paragrafları gösterme konularını da kapsar.
+Metni bir sunuma getirmek veya mevcut paragrafları dışarıda kullanmak için HTML kullanın. Bu bölüm ayrıca tablo hücrelerindeki paragraflar dahil, bireysel paragrafları görüntü olarak oluşturmayı da gösterir.
 
-### **Paragraflara HTML Metni İçe Aktarma**
+### **HTML Metnini Paragraflara İçeri Aktarma**
 
-[ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) kullanarak HTML işaretlemesini metin çerçevesindeki paralarlara ve bölümlere dönüştürebilirsiniz.
+[ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) yöntemi, HTML işaretlemesini bir metin çerçevesindeki paragraflara ve bölümlere dönüştürür.
 
-Bu Python örneği bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) yöntemine iletir. Metin çerçevesinin varsayılan paragrafını temizler, böylece çerçeve yalnızca içe alınan içeriği içerir. Dikdörtgen şekil slaytın her iki tarafında 10 puan kenar boşluğu bırakır:
+Bu Python örneği, bir dosyadan HTML okur ve işaretlemeyi [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) yöntemine gönderir. Metin çerçevesinin varsayılan paragrafını temizler, böylece çerçeve yalnızca içe aktarılan içeriği içerir. Dikdörtgen şekil, slaytın her iki yanında 10 puanlık bir kenar boşluğu bırakır:
 
 ```python
 import jpype
@@ -588,16 +588,16 @@ finally:
 
 ### **Paragraf Metnini HTML'ye Dışa Aktarma**
 
-[ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) kullanarak seçili paragraf aralığını HTML olarak dışa aktarabilirsiniz. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun yazı tipi, boyutu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) ayarı, dışa aktarımın biçimlendirme kalıtımını ne kadar takip edeceğini kontrol eder.
+[ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) yöntemi, seçilen paragraf aralığını HTML olarak dışa aktarır. Sunum metnini bir web sitesinde yeniden kullanırken, sunumun yazı tipi, boyutu veya metin kutusu stillerini taşımadan yerel vurgulamayı korumak isteyebilirsiniz. [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) ayarı, aktarımcının biçimlendirme kalıtımını ne kadar takip edeceğini kontrol eder.
 
-[örnek sunumu](text-inheritance.pptx) indirin ve uygulamanın çalışma dizinine koyun. İlk slaytı, "Inherited text; explicit red 18pt" metnini içeren bir metin şekli içerir. Giriş, kasıtlı olarak birkaç biçimlendirme seviyesi kullanır:
+[the sample presentation](text-inheritance.pptx) dosyasını indirin ve uygulamanın çalışma dizinine koyun. İlk slaytı, “Inherited text; explicit red 18pt” metnini içeren bir metin şekli barındırır. Girdi kasıtlı olarak birkaç biçimlendirme seviyesi kullanır:
 
 - Sunumun varsayılan metin stili Calibri ve 28 pt boyutunu sağlar.
 - Metin çerçevesinin birinci seviye metin stili mavi metin ve italik sağlar.
 - Paragraf açıkça kalın metin ayarlar.
-- İkinci bölüm, "explicit red 18pt", açıkça kırmızı metin ve 18 pt boyut ayarlar.
+- İkinci bölüm, “explicit red 18pt”, açıkça kırmızı metin ve 18 pt boyut ayarlar.
 
-Aşağıdaki tam örnek aynı paragrafları üç kez dışa aktarır. [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) dışa aktarım yöntemine geçirilir ve her sonuç ayrı bir UTF-8 HTML dosyası olarak yazılır:
+Aşağıdaki tam örnek, aynı paragrafları üç kez dışa aktarır. Dışa aktarma yöntemine [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) geçirilir ve her sonuç ayrı bir UTF‑8 HTML dosyasına yazılır:
 
 ```python
 import jpype
@@ -638,23 +638,60 @@ finally:
     presentation.dispose()
 ```
 
-Oluşturulan HTML, ilk bölüm için aşağıdaki CSS'i içerir, "Inherited text; ". Tablo ilgili bildirimleri listeler; diğer oluşturulan özellikler açıklık için atlanmıştır.
+Oluşturulan HTML, ilk bölüm “Inherited text; ” için aşağıdaki CSS'i içerir. Tablo ilgili bildirimleri listeler; diğer oluşturulan özellikler açıklık sağlamak amacıyla atlanmıştır.
 
 | Çıktı | İlk bölüm için ilgili CSS | Görünüm |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin, Calibri'de 28 pt, bu yazı tipi mevcutsa. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; çevre sayfa veya tarayıcı yazı tipi ailesi ve boyutunu sağlar. |
-| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; çevre sayfa veya tarayıcı yazı tipi ailesi, boyutu, rengi ve italik stili sağlar. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin 28 pt Calibri ile, bu yazı tipi mevcutsa. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | Mavi, kalın, italik metin; çevre sayfa ya da tarayıcı yazı tipi ailesi ve boyutunu sağlar. |
+| `ParagraphOnly.html` | `font-weight:bold` | Kalın metin; çevre sayfa ya da tarayıcı yazı tipi ailesi, boyutu, rengi ve italik stilini sağlar. |
 
-İkinci bölüm `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini tüm üç çıktıda korur. Ayrıca `All` ve `TextBox` içinde italik, `ParagraphOnly` içinde ise italik değildir. Kalıtımı kısıtlamak, bir paragraf veya bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
+İkinci bölüm, üç çıktıda da `color:#ff0000`, `font-size:18pt` ve `font-weight:bold` değerlerini korur. `All` ve `TextBox` çıktılarında italik de korunur, `ParagraphOnly`’da korunmaz. Kalıtımı kısıtlamak, bir paragraf ya da bölüme açıkça atanmış biçimlendirmeyi kaldırmaz.
 
-Dosyaları aynı tarayıcıda açarak karşılaştırın. Kısıtlı iki modda atlanan CSS özellikleri hedef sayfanın stilleri veya tarayıcı varsayılanları tarafından çözülür; bu nedenle ortaya çıkan görünüm HTML'nin nerede kullanıldığına bağlıdır.
+Dosyaları aynı tarayıcıda açıp karşılaştırın. İki kısıtlı modda, atlanan CSS özellikleri hedef sayfanın stilleri ya da tarayıcı varsayılanları tarafından çözülür; bu nedenle ortaya çıkan görünüm HTML'nin nerede kullanıldığına bağlıdır.
 
-### **HTML Panoya Fragment Oluşturma**
+### **Dışa Aktarılan Paragrafları UTF-8 HTML Olarak Kaydetme**
 
-[TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) kullanarak [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) çıktısının formatını seçebilirsiniz. `False` ise yöntem normal HTML döndürür. `True` ise Windows panosu başlığı ekler. `StartHTML` ve `EndHTML` alanları HTML'nin UTF-8 bayt ofsetlerini, `StartFragment` ve `EndFragment` alanları ise yapıştırılacak içeriği sınırlar.
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) yöntemi, [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) tarafından döndürülen HTML dizesinde bildirilen karakter kümesini ayarlar. Dizeyi bir dosyaya yazarken aynı kodlamayı kullanın; böylece tarayıcı çok dilli metni doğru bir şekilde çözer.
 
-Bu örnek iki biçimlendirilmiş paragrafı normal HTML (`html`) ve bir HTML pano fragmenti (`clipboard_html`) olarak dışa aktarır. Bir uygulama daha sonra fragmenti sistem panosuna yazabilir. Pano API'si ham bayt bekliyorsa, `clipboard_html.encode("utf-8")` kullanarak fragmenti BOM olmadan kodlayın.
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+Kaydedilen dosya UTF‑8 olarak bildirir ve UTF‑8 baytları içerir. `paragraphs.html` dosyasını bir tarayıcıda açtığınızda “Café | Ωω | 日本語 | 😀” görüntülenir.
+
+### **HTML Pano Parçası Oluşturma**
+
+[TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) yöntemi, [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) çıktısının biçimini seçmenizi sağlar. `False` ise yöntem normal HTML döndürür. `True` ise Windows pano başlığı ekler. `StartHTML` ve `EndHTML` alanları HTML’nin UTF‑8 bayt ofsetlerini verir. `StartFragment` ve `EndFragment` alanları yapıştırılacak içeriği sınırlar.
+
+Bu örnek iki biçimlendirilmiş paragrafı normal HTML (`html`) ve bir HTML pano parçası (`clipboard_html`) olarak dışa aktarır. Bir uygulama ardından bu parçayı sistem panosuna yazabilir. Pano API’si ham bayt bekliyorsa, `clipboard_html.encode("utf-8")` kullanarak bayt sırasını işaret (BOM) olmadan kodlayabilirsiniz.
 
 ```python
 import jpype
@@ -684,19 +721,19 @@ finally:
     presentation.dispose()
 ```
 
-### **Paragrafı Görüntü Olarak Render Etme**
+### **Paragrafı Görüntü Olarak Oluşturma**
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) bireysel paragrafı doğrudan render eder ve bir görüntü nesnesi döndürür. Sonucu `save` yöntemiyle dosyaya veya akıma kaydedebilirsiniz. İçeren şekli render etmenize veya bitmap'i manuel olarak kırpmanıza gerek yoktur.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) tek bir paragrafı doğrudan render eder ve bir görüntü nesnesi döndürür. Sonucu `save` yöntemiyle bir dosyaya ya da akışa kaydedin. İçeren şekli render etmenize ya da bir bitmap’i manuel olarak kırpmanıza gerek yoktur.
 
-[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) paragraf bulunamazsa, geçerli bir render sınırı yoksa veya render edilemezse `None` dönebilir. Sonucu kaydetmeden önce kontrol edin ve görüntüyü kullandıktan sonra serbest bırakın.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) paragraf ana koleksiyonunda bulunamazsa, geçerli bir render sınırı yoksa ya da render edilemezse `None` döndürebilir. Kaydetmeden önce sonucu kontrol edin ve kullanımdan sonra döndürülen görüntüyü serbest bırakın.
 
-#### **Varsayılan Ölçekte Paragrafı Render Etme**
+#### **Paragrafı Varsayılan Ölçekte Oluşturma**
 
-Örnek, ilk şekli üç paragraf içeren bir metin kutusu olan tek slaytlı bir sunum kullanır.
+Örnek, bir slaytta üç paragraf içeren bir metin kutusu olan bir sunum kullanır.
 
 ![Üç paragraf içeren metin kutusu](paragraph_to_image_input.png)
 
-Aşağıdaki örnek, indeks 1'deki ikinci paragrafı seçer ve [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) metodunu ölçek parametresi olmadan çağırır. Şeklin gerekli paragrafı içerdiğini ve render işleminin bir görüntü döndürdüğünü kontrol eder, ardından `save` yöntemiyle PNG formatında kaydeder. `finally` bloğu görüntüyü kullanım sonrası serbest bırakır.
+Aşağıdaki örnek, indeks 1’deki ikinci paragrafı seçer ve ölçek parametreleri olmadan [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) çağırır. Şeklin gerekli paragrafı içerdiğini ve render’ın bir görüntü döndürdüğünü kontrol eder, ardından `save` yöntemiyle PNG formatında kaydeder. `finally` bloğu kullanım sonrası görüntüyü serbest bırakır.
 
 ```python
 import jpype
@@ -737,9 +774,9 @@ Sonuç:
 
 ![Paragraf görüntüsü](paragraph_to_image_output.png)
 
-#### **Tablo Hücresinde Ölçekleme ile Paragrafı Render Etme**
+#### **Tablo Hücresinde Bir Paragrafı Ölçeklendirme ile Oluşturma**
 
-`scale_x` ve `scale_y` parametrelerini kabul eden [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) aşırı yüklemesini kullanarak yatay ve dikey ölçek faktörlerini ayarlayabilirsiniz. Aşağıdaki örnek bir tablo oluşturur, paragrafı ilk hücresinde varsayılan genişliğinin ve yüksekliğinin iki katı olarak render eder ve sonucu PNG olarak kaydeder.
+`scale_x` ve `scale_y` parametrelerini kabul eden [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) aşırı yüklemesini kullanarak yatay ve dikey ölçek faktörlerini ayarlayın. Aşağıdaki örnek bir tablo oluşturur, paragrafı ilk hücresinde varsayılan genişliğinin ve yüksekliğinin iki katı ölçekte render eder ve sonucu PNG görüntüsü olarak kaydeder.
 
 ```python
 import jpype
@@ -774,26 +811,26 @@ finally:
     presentation.dispose()
 ```
 
-`1` ölçek faktörü ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişlik ve yüksekliği yaklaşık iki kat, piksel sayısını dörde kat artıran bir görüntü üretir. Daha büyük faktörler, yakınlaştırma veya yüksek çözünürlüklü çıktı için genellikle daha keskin metin üretir, ancak bellek kullanımını ve dosya boyutunu da artırır. `1` altındaki faktörler daha az detaylı, daha küçük görüntüler üretir. Paragrafın en-boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak esnetir.
+`1` ölçek faktörü, ekseni varsayılan piksel boyutunda tutar. Örneğin, her iki faktör için `2` kullanmak, genişliği ve yüksekliği yaklaşık iki katına çıkararak dört kat daha fazla piksel üretir. Daha büyük faktörler, yakınlaştırma veya yüksek çözünürlüklü çıkışta daha keskin metin üretir, ancak bellek kullanımını ve dosya boyutunu artırır. `1`’in altındaki faktörler daha az detaylı, daha küçük görüntüler üretir. Paragrafın en boy oranını korumak için eşit faktörler kullanın; farklı yatay ve dikey faktörler çıktıyı bağımsız olarak uzatır.
 
-[Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) ile bütün bir şekli render etmek, çıktının şeklin doldurmasını, kenarlığını veya diğer görsel bağlamını içermesi gerektiğinde hâlâ faydalıdır. Yalnızca paragraf resmi için [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) kullanın.
+[Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) ile bir bütün şekli render etmek, çıktının şeklin dolgu, kenarlık veya diğer görsel bağlamını içermesi gerektiğinde hâlâ faydalıdır. Yalnızca paragraf görüntüsü için [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) kullanın.
 
 ## **SSS**
 
 **Metin çerçevesi içinde satır kaydırmayı tamamen devre dışı bırakabilir miyim?**
 
-Evet. [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) özelliğini devre dışı bırakarak kaydırmayı kapatabilirsiniz; böylece satırlar metin çerçevesinin kenarlarında kırılmaz.
+Evet. Satırların metin çerçevesinin kenarlarında kırılmaması için [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) ayarını devre dışı bırakın.
 
 **Belirli bir paragrafın slayt üzerindeki tam sınırlarını nasıl alabilirim?**
 
-[Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) kullanarak paragrafın sınırlayıcı dikdörtgenini alabilirsiniz. [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) bireysel bir bölümün sınırlarını sağlar.
+[Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) yöntemini kullanarak paragrafın sınırlayıcı dikdörtgenini alın. [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) tek bir bölümün sınırlarını sağlar.
 
-**Paragraf hizalaması (sol, sağ, orta veya iki yana yaslama) nerede kontrol edilir?**
+**Paragraf hizalaması (sol, sağ, ortalanmış veya iki yana yaslanmış) nerede kontrol edilir?**
 
-[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) bir paragraf düzeyi ayarıdır ve bireysel bölüm biçimlendirmesinden bağımsız olarak tüm paragrafı etkiler.
+[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) bir paragraf‑seviyesi ayardır ve bireysel bölümlerin biçimlendirmesinden bağımsız olarak bütün paragrafı etkiler.
 
-Her satır içinde farklı yazı tipi boyutlarındaki bölümleri dikey olarak hizalamak için bkz. [Satır İçinde Yazı Tiplerini Hizalama](/slides/tr/python-java/text-formatting/#align-fonts-within-a-line).
+Satır içinde farklı yazı tipi boyutlarına sahip bölümleri dikey olarak hizalamak için [Satır İçinde Yazı Tiplerini Dikey Hizalama](/slides/tr/python-java/text-formatting/#align-fonts-within-a-line) bölümüne bakın.
 
-**Paragrafın bir kısmı için denetleme dilini ayarlayabilir miyim?**
+**Paragrafın bir kısmı için düzeltme dilini ayarlayabilir miyim?**
 
-Evet. Bireysel bölümler için [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) ayarlayarak bir paragrafın içinde birden çok dilde metin bulunabilir.
+Evet. Bireysel bölümler için [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) ayarlayın; böylece bir paragraf birden çok dilde metin içerebilir.

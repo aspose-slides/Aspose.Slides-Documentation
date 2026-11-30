@@ -1,6 +1,6 @@
 ---
-title: إدارة فقرات نص PowerPoint في C++
-linktitle: إدارة الفقرة
+title: "إدارة فقرات نص PowerPoint في C++"
+linktitle: "إدارة الفقرة"
 type: docs
 weight: 40
 url: /ar/cpp/manage-paragraph/
@@ -8,46 +8,46 @@ aliases:
   - /cpp/paragraph/
   - /cpp/portion/
 keywords:
-  - إضافة نص
-  - إضافة فقرة
-  - إدارة النص
-  - إدارة الفقرة
-  - إدارة النقطة
-  - إزاحة الفقرة
-  - إزاحة معلقة
-  - نقطة الفقرة
-  - قائمة مرقمة
-  - قائمة نقطية
-  - خصائص الفقرة
-  - استيراد HTML
-  - نص إلى HTML
-  - فقرة إلى HTML
-  - فقرة إلى صورة
-  - نص إلى صورة
-  - تصدير الفقرة
-  - PowerPoint
-  - عرض تقديمي
-  - C++
-  - Aspose.Slides
-description: "تعلم كيفية إنشاء وتنسيق الفقرات والأجزاء والنقاط والقوائم المرقمة والإزاحات ومحتوى HTML وصور الفقرات باستخدام Aspose.Slides للغة C++."
+- "إضافة نص"
+- "إضافة فقرة"
+- "إدارة النص"
+- "إدارة الفقرة"
+- "إدارة النقاط"
+- "إزاحة الفقرة"
+- "إزاحة معلقة"
+- "نقطة الفقرة"
+- "قائمة مرقَّمة"
+- "قائمة منقطة"
+- "خصائص الفقرة"
+- "استيراد HTML"
+- "نص إلى HTML"
+- "فقرة إلى HTML"
+- "فقرة إلى صورة"
+- "نص إلى صورة"
+- "تصدير الفقرة"
+- "PowerPoint"
+- "عرض تقديمي"
+- "C++"
+- "Aspose.Slides"
+description: "تعلم كيفية إنشاء وتنسيق الفقرات، الأقسام، العلامات النقطية، القوائم المرقمة، الإزاحات، محتوى HTML، وصور الفقرات باستخدام Aspose.Slides لـ C++."
 ---
 ## **نظرة عامة**
 
-يمثل Aspose.Slides للـ C++ النص كهرمية من إطارات النص والفقرات والأجزاء:
+Aspose.Slides لـ C++ يمثل النص كهيكل هرمي لإطارات النص، الفقرات، والأقسام:
 
 * [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) يمثل حاوية النص داخل الشكل ويوفر الوصول إلى مجموعة الفقرات الخاصة به.
-* [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) يمثل فقرة واحدة في إطار النص ويوفر الوصول إلى أجزائه وتنسيق مستوى الفقرة.
-* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) يمثل مقطع نص داخل الفقرة. يمكن لكل جزء أن يكون له نصه الخاص وتنسيق مستوى الحرف.
+* [IParagraph](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/) يمثل فقرة واحدة في إطار النص ويوفر الوصول إلى أقسامه وتنسيق مستوى الفقرة.
+* [IPortion](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/) يمثل تشغيل نص داخل فقرة. يمكن لكل قسم أن يكون له نصه الخاص وتنسيق مستوى الأحرف.
 
-وبالتالي يمكن للفقرة أن تحتوي على نص بخطوط وألوان وأحجام وتنسيقات مختلفة باستخدام أجزاء متعددة.
+وبالتالي يمكن للفقرة أن تحتوي على نص بخطوط، ألوان، أحجام، وتنسيقات أخرى مختلفة باستخدام أقسام متعددة.
 
 ## **إنشاء وتنسيق الفقرات**
 
-أنشئ فقرات في إطار النص الخاص بالشكل واستخدم الأجزاء لتنسيق مقاطع النص الفردية. يوضح هذا القسم كيفية دمج أجزاء متعددة داخل كل فقرة وتطبيق ألوان مختلفة، وأحجام خطوط، وأنماط.
+إنشاء فقرات في إطار النص الخاص بالشكل واستخدام الأقسام لتنسيق تشغيلات النص الفردية. يوضح هذا القسم كيفية دمج أقسام متعددة داخل كل فقرة وتطبيق ألوان، أحجام خطوط، وأنماط مختلفة.
 
-### **إنشاء فقرات مع أجزاء متعددة**
+### **إنشاء فقرات متعددة الأقسام**
 
-المثال التالي بلغة C++ ينشئ ثلاث فقرات، كل منها يحتوي على ثلاث مقاطع نص في مجموعة [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/). يعيد استعمال الفقرة الافتراضية والجزء الفارغ، ثم يضيف الفقرات والأجزاء المتبقية. يتم تطبيق التنسيق عبر [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/): الجزء الأول في كل فقرة أحمر، عريض، بحجم 15 نقطة؛ الثاني أزرق، مائل، بحجم 18 نقطة. الجزء الثالث يحتفظ بالتنسيق الافتراضي:
+المثال التالي بلغة C++ ينشئ ثلاث فقرات، كل واحدة تحتوي على ثلاث تشغيلات نصية في مجموعة [IParagraph::get_Portions](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/get_portions/). يعيد استخدام الفقرة الافتراضية وقسمها الفارغ، ثم يضيف الفقرات والأقسام المتبقية. يتم تطبيق التنسيق عبر [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/): الجزء الأول في كل فقرة أحمر، عريض، وبحجم 15 نقطة؛ الثاني أزرق، مائل، وبحجم 18 نقطة. الجزء الثالث يحتفظ بالتنسيق الافتراضي:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -122,15 +122,15 @@ presentation->Save(u"paragraphs_with_portions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **إنشاء قوائم نقطية ومرقمة**
+## **إنشاء القوائم المنقَّطة والمرقَّمة**
 
-نظم نص الفقرات في قوائم برموز أو أرقام أو صور مخصصة. تغطي الأمثلة في هذا القسم تنسيق النقاط، القوائم المتعددة المستويات، وتحديد أرقام البداية المخصصة.
+تنظيم نص الفقرة في قوائم باستخدام رموز، أرقام، أو صور مخصصة. تغطي الأمثلة في هذا القسم تنسيق التنقيط، القوائم متعددة المستويات، وأرقام البداية المخصصة.
 
-### **إنشاء قائمة نقطية أو مرقمة**
+### **إنشاء قائمة منقَّطة أو مرقَّمة**
 
-تسهل النقاط والترقيم قراءة العناصر المرتبطة. في Aspose.Slides يتم تعريف إعدادات القوائم عبر [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/).
+التنقيط والترقيم يسهلان مسح العناصر ذات الصلة. في Aspose.Slides يتم تعريف إعدادات القائمة عبر [IBulletFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/).
 
-يضيف هذا المثال بلغة C++ نقطة برمز وعدًداً إلى نفس إطار النص. يحدد [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) نوع النقطة، بينما يزود [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) الرمز و[IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) نمط الترقيم. يستخدم العنصران نقاطًا سوداء بارتفاع 100 ٪ وإزاحة فقرة قدرها 25 نقطة:
+يضيف المثال التالي بلغة C++ تنقيط رمز ورقم إلى نفس إطار النص. [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) يحدد نوع التنقيط، بينما [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) يوفر الرمز و[IBulletFormat::set_NumberedBulletStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstyle/) يحدد نمط الترقيم. كلا العنصرين يستخدمان تنقيطًا أسود بارتفاع 100 بالمئة وإزاحة فقرة 25 نقطة:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -184,11 +184,11 @@ presentation->Save(u"bulleted_and_numbered_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **استخدام نقاط صورة**
+### **استخدام تنقيط صورة**
 
-تتيح نقاط الصورة استخدام صورة مخصصة بدلاً من رمز أو رقم.
+تمكنك تنقيطات الصورة من استخدام صورة مخصصة بدلاً من رمز أو رقم.
 
-يتطلب المثال وجود `bullets.png` في دليل العمل. يضيف هذا المثال بلغة C++ صورة إلى مجموعة صور العرض كـ [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/) ويستخدمها كنقطة فقرة. يضبط [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) لاستخدام نقطة صورة ويعيّن الصورة عبر [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/). يُضبط [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) على 100 ٪ لتحديد حجم النقطة نسبة إلى نص الفقرة:
+يتطلب المثال وجود `bullets.png` في دليل العمل. يضيف هذا المثال بلغة C++ صورة إلى مجموعة صور العرض كـ [IPPImage](https://reference.aspose.com/slides/cpp/aspose.slides/ippimage/) ويستخدمها كتنقيط للفقرة. يضبط [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) لاستخدام تنقيط صورة ويحدد الصورة عبر [IBulletFormat::get_Picture](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/get_picture/). يتم ضبط [IBulletFormat::set_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_height/) إلى 100 بالمئة لتحديد حجم التنقيط نسبة إلى نص الفقرة:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -231,9 +231,9 @@ presentation->Dispose();
 
 ### **إنشاء قائمة متعددة المستويات**
 
-حدد [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) لوضع الفقرات في مستويات مختلفة من القائمة. المستوى الأعلى له عمق `0`.
+ضبط [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) لتحديد مستويات الفقرات في القائمة. المستوى العلوي له عمق `0`.
 
-يُعيّن هذا المثال بلغة C++ قيم [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/) من 0 إلى 3 لأربع فقرات، مُنشئًا هرمًا داخل إطار نص واحد. تستخدم كل فقرة نقطة رمز، مع تبديل [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) بين نقطة دائرية وشرطة لتمييز المستويات المتجاورة:
+ي Assign القيم من 0 إلى 3 لأربع فقرات باستخدام [IParagraphFormat::set_Depth](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_depth/)، مما ينشئ هيكلًا هرميًا داخل إطار نص واحد. كل فقرة تستخدم تنقيط رمز، مع تبديل [IBulletFormat::set_Char](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_char/) بين تنقيط دائري وشرطة لتحديد المستويات المتجاورة:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -300,11 +300,11 @@ presentation->Save(u"multilevel_list.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **بدء عناصر القائمة المرقمة بقيم مخصصة**
+### **بدء عناصر القائمة المرقَّمة بقيم مخصصة**
 
-استخدم [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) لتحديد الرقم الأول الذي يُعرض للفقرة المرقمة.
+استخدم [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) لتحديد الرقم الأولي المعروض لفقرة مرقَّمة.
 
-يحدد هذا المثال بلغة C++ [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) لاستخدام الترقيم لثلاث فقرات ويُعيّن قيم [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) 2 و3 و7. يتم تكوين قيمة البدء بشكل منفصل لكل فقرة، مما يسمح بتخطي الأرقام:
+يحدد هذا المثال بلغة C++ [IBulletFormat::set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_type/) لاستخدام الترقيم لثلاث فقرات ويعين قيم [IBulletFormat::set_NumberedBulletStartWith](https://reference.aspose.com/slides/cpp/aspose.slides/ibulletformat/set_numberedbulletstartwith/) إلى 2 و3 و7. يتم تكوين قيمة البداية بشكل منفصل لكل فقرة، مما يسمح بتخطي الأرقام المعروضة:
 
 ```cpp
 #include <DOM/BulletType.h>
@@ -350,15 +350,15 @@ presentation->Dispose();
 
 ## **التحكم في تخطيط الفقرة وخصائص النهاية**
 
-عدّل هوامش الفقرة وإزاحات السطر للتحكم في موضع السطر الأول والسطروف المتعدد. يمكنك أيضًا تنسيق علامة النهاية للفقرة بشكل منفصل عن أجزاء النص المرئية.
+ضبط هوامش الفقرة وإزاحات السطر للتحكم في موضع السطر الأول والسطور الملتفة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن أقسام النص المرئية.
 
-### **تحديد إزاحة السطر الأول**
+### **ضبط إزاحة السطر الأول**
 
-استخدم طريقة [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) للتحكم في إزاحة السطر الأول للفقرة. تتحرك هذه الطريقة السطر الأول فقط نسبة إلى الهامش الأيسر للفقرة. القيمة الموجبة تُحرك السطر الأول إلى اليمين، بينما تُبقى الأسطر المتبقية محاذاة مع جسم الفقرة.
+استخدم طريقة [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) للتحكم في إزاحة السطر الأول للفقرة. هذه الطريقة تحرك السطر الأول فقط بالنسبة لهامش الفقرة الأيسر. القيمة الإيجابية تحرك السطر الأول إلى اليمين، بينما تبقى السطور المتبقية محاذية إلى جسم الفقرة.
 
-استخدم [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) عندما تحتاج إلى تحريك الفقرة بالكامل. استخدم [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) عندما تحتاج إلى تحريك السطر الأول فقط.
+استخدم [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) عندما تحتاج إلى تحريك الفقرة بأكملها. استخدم [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) عندما تحتاج إلى تحريك السطر الأول فقط.
 
-يعطي المثال التالي ثلاث فقرات نفس [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) البالغ 20 نقطة وقيم [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) 0 و20 و40 نقطة. تبدأ الأسطر الأولى بإزاحات متزايدة، بينما تحتفظ الأسطر المتداخلة بنفس الهامش الأيسر:
+يعطي المثال التالي ثلاث فقرات ذات نفس [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) مقدارها 20 نقطة وقيم [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) 0، 20، و40 نقطة. تبدأ الأسطر الأولى بإزاحات أكبر تدريجيًا، بينما تحتفظ الأسطر الملتفة بنفس الهامش الأيسر:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -419,17 +419,17 @@ presentation->Dispose();
 
 النتيجة:
 
-![المسافة البادئة للسطر الأول للفقرات](first_line_indent.png)
+![إزاحة السطر الأول للفقرات](first_line_indent.png)
 
-### **تحديد إزاحة معلقة**
+### **ضبط إزاحة معلقة**
 
-الإزاحة المعلقة هي تخطيط فقرة يبدأ فيه السطر الأول إلى اليسار عن باقي الأسطر. في Aspose.Slides، تُنشئ هذا التأثير باستخدام طريقة [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/). مرّر قيمة سالبة لتحريك السطر الأول إلى اليسار نسبة إلى جسم الفقرة.
+الإزاحة المعلقة هي تخطيط فقرة يبدأ فيه السطر الأول إلى اليسار من السطور المتبقية. في Aspose.Slides يمكنك تحقيق هذا التأثير باستخدام طريقة [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/). مرر قيمة سالبة لتحريك السطر الأول إلى اليسار بالنسبة إلى جسم الفقرة.
 
-في الواقع، يحدد [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) موضع الجسم الأيسر للفقرة، ويحدد [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) موضع السطر الأول نسبة إلى ذلك الهامش. لإنشاء إزاحة معلقة، عيّن قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
+عمليًا، يحدد [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) موضع الفقرة الأيسر، وتحدد [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) موضع السطر الأول بالنسبة إلى ذلك الهامش. لإنشاء إزاحة معلقة، اضبط قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
 
-يُستخدم هذا التنسيق في الببليوغرافيات، المراجع، المدخلات القاموسية، وغيرها من الفقرات التي يجب أن تكون الأسطر المتداخلة محاذية تحت جسم الفقرة وليس تحت الحرف الأول للسطر الأول.
+هذا التنسيق مفيد للمراجع البيبلوجرافية، المراجع، مدخلات القاموس، وغيرها من الفقرات التي يجب أن تكون السطور الملتفة محاذية تحت جسم الفقرة بدلاً من تحت الحرف الأول للسطر الأول.
 
-يقوم المثال التالي بلغة C++ بزوج قيم [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) 40 و60 نقطة مع قيم [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) -20 و-30 نقطة. في كل فقرة، يبدأ السطر الأول إلى اليسار عن الأسطر المتداخلة؛ الفقرة الثانية لها إزاحة معلقة أعمق:
+يظهر المثال التالي بلغة C++ قيم [IParagraphFormat::set_MarginLeft](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_marginleft/) 40 و60 نقطة مع قيم [IParagraphFormat::set_Indent](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_indent/) -20 و-30 نقطة. في كل فقرة يبدأ السطر الأول إلى اليسار من السطور الملتفة؛ الفقرة الثانية لها إزاحة معلقة أعمق:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -464,14 +464,14 @@ firstParagraph->set_Text(u"A hanging indent is created by combining a positive l
 firstParagraph->get_ParagraphFormat()->get_DefaultPortionFormat()->get_FillFormat()->set_FillType(FillType::Solid);
 firstParagraph->get_ParagraphFormat()->get_DefaultPortionFormat()->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Black());
 firstParagraph->get_ParagraphFormat()->set_MarginLeft(40);
-firstParagraph->get_ParagraphFormat()->set_Indent(-20);
+firstParagraph->set_Indent(-20);
 
 auto secondParagraph = MakeObject<Paragraph>();
 secondParagraph->set_Text(u"This second example uses a deeper hanging indent so the difference between the first line and the wrapped lines is easier to compare.");
 secondParagraph->get_ParagraphFormat()->get_DefaultPortionFormat()->get_FillFormat()->set_FillType(FillType::Solid);
 secondParagraph->get_ParagraphFormat()->get_DefaultPortionFormat()->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Black());
 secondParagraph->get_ParagraphFormat()->set_MarginLeft(60);
-secondParagraph->get_ParagraphFormat()->set_Indent(-30);
+secondParagraph->set_Indent(-30);
 
 textFrame->get_Paragraphs()->Add(firstParagraph);
 textFrame->get_Paragraphs()->Add(secondParagraph);
@@ -484,9 +484,9 @@ presentation->Dispose();
 
 ![الإزاحة المعلقة للفقرات](hanging_indent.png)
 
-### **تحديد خصائص تشغيل نهاية الفقرة**
+### **ضبط خصائص تشغيل نهاية الفقرة**
 
-تتحكم الطريقة [IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) بتنسيق علامة النهاية للفقرة. يحمل المثال ملف `Test.pptx` الذي يجب أن يحتوي على شريحة واحدة على الأقل. ينشئ المثال التالي [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) مع تعيين [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) إلى 48 نقطة و[IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) إلى Times New Roman. يعيّن هذا التنسيق إلى علامة النهاية للفقرة الثانية، مع ترك أجزاء النص المرئية دون تغيير:
+تتحكم طريقة [IParagraph::set_EndParagraphPortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/set_endparagraphportionformat/) في تنسيق علامة نهاية الفقرة. يحمل المثال ملف `Test.pptx` الذي يجب أن يحتوي على شريحة واحدة على الأقل. ينشئ المثال التالي [PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/portionformat/) مع ضبط [IBasePortionFormat::set_FontHeight](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_fontheight/) إلى 48 نقطة و[IBasePortionFormat::set_LatinFont](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_latinfont/) إلى Times New Roman. يعيّن هذا التنسيق إلى علامة نهاية الفقرة الثانية، مع ترك أقسام النص الظاهرة دون تغيير:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -531,13 +531,13 @@ presentation->Dispose();
 
 ## **عدد الأسطر المرسومة**
 
-للقواعد التي تؤثر على التفاف النص الآلي وعلامات الترقيم في نهاية السطر، راجع [Control Line Breaking](/slides/ar/cpp/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/cpp/text-formatting/#control-hanging-punctuation).
+للقواعد المتعلقة باللف التلقائي وعلامات الترقيم في نهايات الأسطر، راجع [Control Line Breaking](/slides/ar/cpp/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/cpp/text-formatting/#control-hanging-punctuation).
 
-استخدم [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) لحساب عدد الأسطر التي تحتلها فقرة بعد تخطيط النص، بما في ذلك التفاف النص الآلي. هذا مفيد عند فحص طول النص وتخطيط القالب العرضي.
+استخدم [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) لحساب عدد الأسطر التي يشغلها الفقرة بعد تخطيط النص، بما في ذلك اللف التلقائي. هذا مفيد عند فحص طول النص وتخطيطه في قوالب العروض التقديمية.
 
-الفقرة هي عنصر في [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/)، ويمكن أن تحتل عدة أسطر مرسومة. كسر السطر الصريح داخل الفقرة يُنشئ سطرًا جديدًا دون إنشاء فقرة أخرى. التفاف النص الآلي يُنشئ أسطرًا بناءً على العرض المتاح دون إدخال كسر سطر صريح في النص. لذا فإن عد الفقرات أو أحرف كسر السطر لا يعطي عدد الأسطر المرسومة.
+الفقرة هي عنصر واحد في [ITextFrame::get_Paragraphs](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_paragraphs/)، ويمكن أن تحتل عدة أسطر مرسومة. إدراج كسر سطر صريح داخل الفقرة يفرض سطرًا جديدًا دون إنشاء فقرة أخرى. اللف التلقائي ينشئ أسطرًا بناءً على العرض المتاح دون إدراج كسر سطر صريح في النص. لذلك لا يعطي تعداد الفقرات أو أحرف كسر السطر عدد الأسطر المرسومة.
 
-ينشئ المثال التالي شكل نص، يحسب أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يفعّل المثال [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) ويعطّل [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) بحيث يتحكم عرض الشكل في التفاف النص دون تصغير النص أو تعديل حجم الشكل تلقائيًا. كل قياس يستخدم [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/). أبعاد الشكل بالوحدات النقطية. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
+ينشئ المثال التالي شكل نص، يحصي أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يفعّل المثال [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) ويعطل [ITextFrameFormat::set_AutofitType](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_autofittype/) بحيث يتحكم عرض الشكل في اللف دون تصغير النص أو إعادة تحجيم الشكل تلقائيًا. تستخدم كل عملية قياس [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/). أبعاد الشكل بالنقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -585,19 +585,19 @@ Console::WriteLine(u"Total lines in the text frame: {0}", totalLineCount);
 presentation->Dispose();
 ```
 
-مع هذا النص وهذه الأبعاد، يزيد تضييق الشكل عدد الأسطر، بينما يقلل استبدال النص بالسلسلة القصيرة عدد الأسطر. قد تختلف الأعداد الفعلية حسب توفر الخطوط والاستبدال، حجم الخط، الهوامش، الإزاحات، التفاف النص، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المقصودة للبيئة المستهدفة عند فحص القالب.
+مع هذا النص وهذه الأبعاد، يؤدي تضييق الشكل إلى زيادة عدد الأسطر، بينما يؤدي استبدال النص بالسلسلة القصيرة إلى تقليله. يمكن أن تختلف الأعداد الدقيقة حسب توفر الخط والاستبدال، حجم الخط، الهوامش، الإزاحة، اللف، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المخصصة للبيئة المستهدفة عند فحص القالب.
 
-عدد الأسطر بمفرده لا يحدد ما إذا كان النص يفيض عن حاويته. الارتفاع المتاح، ارتفاع الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة التلقائية كلها عوامل مهمة؛ حتى سطر واحد يمكن أن يتجاوز العرض المتاح عندما يُعطل التفاف النص.
+عدد الأسطر وحده لا يحدد ما إذا كان النص يتجاوز حاويته. الارتفاع المتاح، ارتفاع الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة التلقائية أيضًا عامل مهم؛ حتى سطر واحد قد يتجاوز العرض المتاح عندما يكون اللف معطلًا.
 
 ## **استيراد وتصدير محتوى الفقرة**
 
-استخدم HTML لجلب النص إلى عرض تقديمي أو لتصدير الفقرات لاستخدامها خارج العرض. يظهر هذا القسم أيضًا كيفية تحويل الفقرات الفردية إلى صور، بما في ذلك الفقرات داخل خلايا الجداول.
+استخدم HTML لإدخال النص إلى عرض تقديمي أو لتصدير فقرات موجودة للاستخدام خارجها. يوضح هذا القسم أيضًا كيفية تصيير فقرات فردية كصور، بما في ذلك الفقرات داخل خلايا الجداول.
 
 ### **استيراد نص HTML إلى الفقرات**
 
-استخدم [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) لتحويل ترميز HTML إلى فقرات وأجزاء داخل إطار النص.
+استخدم [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/) لتحويل تنسيق HTML إلى فقرات وأقسام في إطار نص.
 
-يقوم المثال التالي بلغة C++ بقراءة HTML من ملف وتمرير الترميز إلى [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/). يفرغ الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل هامشًا قدره 10 نقاط على كل جانب من الشريحة:
+يقرأ المثال التالي بلغة C++ HTML من ملف ويمّر العلامات إلى [ParagraphCollection::AddFromHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/addfromhtml/). يزيل الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل هامشًا قدره 10 نقاط على كل جانب من الشريحة:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -633,16 +633,16 @@ presentation->Dispose();
 
 ### **تصدير نص الفقرة إلى HTML**
 
-استخدم [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) لتصدير نطاق محدد من الفقرات كـ HTML. عند إعادة استخدام نص العرض على موقع ويب، قد ترغب في الحفاظ على التأكيد المحلي دون نقل خط العرض أو الحجم أو أنماط صندوق النص. عيّن [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) للتحكم في مدى اتباع المُصدّر لوراثة التنسيق.
+استخدم [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/) لتصدير نطاق مختار من الفقرات كـ HTML. عند إعادة استخدام نص العرض على موقع ويب، قد ترغب في الحفاظ على التنسيق المحلي دون نقل خط، حجم، أو أنماط صندوق النص الخاصة بالعرض. اضبط [TextToHtmlConversionOptions::set_TextInheritanceLimit](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_textinheritancelimit/) للتحكم في مدى اتباع المصدّر لتوارث التنسيق.
 
-حمِّل [العرض التوضيحي](text-inheritance.pptx) وضعه في دليل عمل التطبيق. يحتوي شريحةه الأولى على شكل نص واحد بالنص "Inherited text; explicit red 18pt". يستخدم الإدخال عدة مستويات تنسيق عمدًا:
+حمّل [العرض التوضيحي](text-inheritance.pptx) وضعه في دليل عمل التطبيق. يحتوي شريحة العرض الأولى على شكل نص واحد بنص "Inherited text; explicit red 18pt". يستخدم الإدخال عمدًا عدة مستويات تنسيق:
 
-- نمط النص الافتراضي للعرض يوفّر خط Calibri بحجم 28 pt.
-- نمط النص من المستوى الأول لإطار النص يوفّر نصًا أزرق ومائل.
-- الفقرة تحدد نصًا عريضًا صراحة.
-- الجزء الثاني، "explicit red 18pt"، يحدد نصًا أحمر بحجم 18 pt صراحة.
+- نمط النص الافتراضي للعرض يزود بخط Calibri وحجم 28 نقطة.
+- نمط النص من المستوى الأول لإطار النص يزود بنص أزرق ومائل.
+- الفقرة تحدد بشكل صريح نصًا عريضًا.
+- الجزء الثاني، "explicit red 18pt"، يحدد نصًا أحمر وحجم 18 نقطة.
 
-يصدّر المثال التالي الفقرات نفسها ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML UTF-8 منفصل:
+يصدر المثال التالي نفس الفقرات ثلاث مرات. يمرر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML UTF-8 منفصل:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -689,23 +689,61 @@ else
 presentation->Dispose();
 ```
 
-يحتوي HTML المستخرج على CSS التالي للجزء الأول، "Inherited text; ". تُظهر الجدول البيانات ذات الصلة؛ تُحذف الخصائص الأخرى لتوضيح الفهم.
+يحتوي HTML الناتج على CSS التالي للجزء الأول، "Inherited text; ". الجدول يسرد البيانات ذات الصلة؛ تُحذف الخصائص الأخرى لتوضيح النتيجة.
 
-| الناتج | CSS ذو الصلة للجزء الأول | المظهر |
+| النتيجة | CSS ذو الصلة للجزء الأول | المظهر |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل بحجم 28 pt بخط Calibri إذا كان الخط متاحًا. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل؛ تُوفر الصفحة أو المتصفح عائلة الخط والحجم. |
-| `ParagraphOnly.html` | `font-weight:bold` | نص عريض؛ تُوفر الصفحة أو المتصفح عائلة الخط، الحجم، اللون، والنمط المائل. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل بحجم 28 نقطة في Calibri إذا كان الخط متوفرًا. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل؛ الصفحة أو المتصفح يوفران عائلة الخط والحجم. |
+| `ParagraphOnly.html` | `font-weight:bold` | نص عريض؛ الصفحة أو المتصفح يوفرا عائلة الخط، الحجم، اللون، والنمط المائل. |
 
-يحافظ الجزء الثاني على `color:#ff0000` و`font-size:18pt` و`font-weight:bold` في جميع المخرجات الثلاث. كما يبقى مائلًا في `All` و`TextBox`، لكنه غير مائل في `ParagraphOnly`. لذا فإن تقييد الوراثة لا يُزيل التنسيق المعيّن صراحةً للفقرة أو الجزء.
+يحتفظ الجزء الثاني بـ `color:#ff0000`، `font-size:18pt`، و`font-weight:bold` في جميع المخرجات الثلاث. كما يحتفظ بالمائل في `All` و`TextBox`، ولكن ليس في `ParagraphOnly`. لذلك لا يُزيل تقييد التوارث التنسيق المعين صراحةً لفقرة أو جزء.
 
-افتح الملفات في نفس المتصفح للمقارنة. في الوضعين المُقيدين، تُستكمل الخصائص CSS الغائبة بأنماط الصفحة الهدف أو الإعدادات الافتراضية للمتصفح، لذا يعتمد المظهر النهائي على مكان استخدام HTML.
+افتح الملفات في نفس المتصفح للمقارنة. في الوضعين المحدودين، تُستكمل خصائص CSS المتروكة بواسطة أنماط الصفحة الهدف أو القيم الافتراضية للمتصفح، وبالتالي يعتمد المظهر النهائي على مكان استخدام HTML.
 
-### **إنشاء مقطع HTML للوحة الحافظة**
+### **حفظ الفقرات المصدّرة كـ HTML UTF-8**
 
-عيّن [TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) إلى `false` للحصول على HTML عادي أو إلى `true` لتضمين رأس لوحة الحافظة. يوفّر الرأس إزاحات البايت UTF-8 للـ HTML المحيط (`StartHTML` و`EndHTML`) والجزء الذي يُلصق (`StartFragment` و`EndFragment`).
+تُحدد [ITextToHtmlConversionOptions::set_EncodingName](https://reference.aspose.com/slides/cpp/aspose.slides.export/itexttohtmlconversionoptions/set_encodingname/) مجموعة الأحرف المعلن عنها في سلسلة HTML التي تُرجعها [ParagraphCollection::ExportToHtml](https://reference.aspose.com/slides/cpp/aspose.slides/paragraphcollection/exporttohtml/). عند حفظ تلك السلسلة، يحدد الترميز الذي تُمرره إلى [File::WriteAllText](https://reference.aspose.com/slides/cpp/system.io/file/writealltext/) البايتات المكتوبة على القرص. يستخدم المثال UTF-8 لكليهما حتى يتمكن المتصفحات من فك تشفير النص متعدد اللغات بشكل صحيح.
 
-يصدّر هذا المثال فقرتين منسقتين كـ HTML عادي (`html`) وكجزء لوحة حافظة HTML (`clipboardHtml`). كتابة الجزء إلى لوحة الحافظة النظامية هي خطوة تطبيق منفصلة. تتطلب واجهة برمجة تطبيقات الحافظة التي تقبل بايتات HTML صافية UTF-8 بدون BOM.
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraphCollection.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/TextToHtmlConversionOptions.h>
+#include <system/io/file.h>
+#include <system/text/utf8_encoding.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System;
+using namespace System::IO;
+using namespace System::Text;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+shape->get_TextFrame()->set_Text(u"Café | Ωω | 日本語 | 😀");
+
+auto options = MakeObject<TextToHtmlConversionOptions>();
+options->set_EncodingName(u"utf-8");
+options->set_AddClipboardFragmentHeader(false);
+
+auto paragraphs = shape->get_TextFrame()->get_Paragraphs();
+auto html = paragraphs->ExportToHtml(0, paragraphs->get_Count(), options);
+File::WriteAllText(u"paragraphs.html", html, MakeObject<UTF8Encoding>(false));
+
+presentation->Dispose();
+```
+
+يعلن الملف المحفوظ عن `charset=utf-8` ويحتوي على بايتات UTF-8 دون علامة ترتيب البايتات. عند فتح `paragraphs.html` في متصفح يُظهر “Café | Ωω | 日本語 | 😀”.
+
+### **توليد قطعة HTML للوحة الحافظة**
+
+اضبط [TextToHtmlConversionOptions::set_AddClipboardFragmentHeader](https://reference.aspose.com/slides/cpp/aspose.slides.export/texttohtmlconversionoptions/set_addclipboardfragmentheader/) إلى `false` للحصول على HTML عادي أو إلى `true` لتضمين رأس للوحة الحافظة. يوفر الرأس إزاحات بايت UTF-8 للـ HTML المحيط (`StartHTML` و`EndHTML`) والقطعة التي سيتم لصقها (`StartFragment` و`EndFragment`).
+
+يصدّر هذا المثال فقرتين منسقتين كـ HTML عادي (`html`) وكقطعة HTML للوحة الحافظة (`clipboardHtml`). كتابة القطعة إلى لوحة الحافظة نظامية خطوة تطبيق منفصلة. يتطلب API الحافظة الذي يقبل بايتات HTML خام UTF-8 دون BOM.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -738,19 +776,19 @@ auto clipboardHtml = paragraphs->ExportToHtml(0, paragraphs->get_Count(), option
 presentation->Dispose();
 ```
 
-### **تحويل فقرة إلى صورة**
+### **تصيير فقرة كصورة**
 
-يُعيد [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) تحويل فقرة فردية مباشرةً ويُعيد كائنًا من نوع [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/). احفظ النتيجة إلى ملف أو تدفق باستخدام [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/). لا تحتاج إلى تحويل الشكل الحاوي أو قص صورة يدوية.
+يُظهر [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) فقرة فردية مباشرة ويعيد كائن [IImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/). احفظ النتيجة في ملف أو دفق باستخدام [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/). لا تحتاج إلى تصيير الشكل الحاوي أو قص صورة يدويًا.
 
-قد تُعيد [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) `nullptr` إذا لم تُعثر الفقرة في مجموعة الوالد، أو لا توجد حدود رسم صالحة، أو لا يمكن رسمها. تحقّق من النتيجة قبل حفظها وتأكد من تحرير الصورة المسترجعة بعد الاستخدام.
+قد تُعيد [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) القيمة `nullptr` إذا لم تُعثر على الفقرة في مجموعة ابنها، أو لا تمتلك حدود رسم صالحة، أو لا يمكن رسمها. افحص النتيجة قبل حفظها وتخلص من الصورة المرجعة بعد الاستخدام.
 
-#### **تحويل فقرة بالمقياس الافتراضي**
+#### **تصيير الفقرة بالمقياس الافتراضي**
 
-يستخدم المثال `sample.pptx`، عرضًا به شريحة واحدة وشكل نص يحتوي على ثلاث فقرات.
+يستخدم المثال `sample.pptx`، عرضًا يحتوي شريحة واحدة حيث الشكل الأول هو صندوق نص يحتوي ثلاث فقرات.
 
 ![صندوق النص مع ثلاث فقرات](paragraph_to_image_input.png)
 
-يختار المثال الفقرة الثانية عند الفهرس 1 ويستدعي [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) دون معاملات مقياس. يتحقق من وجود الفقرة المطلوبة داخل الشكل، ومن أن عملية الرسم تُعيد صورة قبل استدعاء [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) لحفظها بصيغة PNG. يُفرغ الصورة بعد حفظها.
+يختار المثال الفقرة الثانية عند الفهرس 1 ويستدعي [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) بدون معاملات مقياس. يتحقق من أن الشكل يحتوي الفقرة المطلوبة وأن التصيير يُعيد صورة قبل استدعاء [IImage::Save](https://reference.aspose.com/slides/cpp/aspose.slides/iimage/save/) لحفظها بصيغة PNG. يتخلص المثال من الصورة بعد حفظها.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -795,9 +833,9 @@ presentation->Dispose();
 
 ![صورة الفقرة](paragraph_to_image_output.png)
 
-#### **تحويل فقرة داخل خلية جدول مع مقياس**
+#### **تصيير فقرة داخل خلية جدول مع مقياس**
 
-استخدم overload لـ [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) الذي يقبل معلمات `float scaleX` و `float scaleY` لتحديد عوامل المقياس الأفقي والعمودي. يُنشئ المثال جدولًا، يحوّل الفقرة في خلية الجدول الأولى إلى ضعف عرضها وارتفاعها الافتراضيين، ويحفظ النتيجة كصورة PNG.
+استخدم التحميل الزائد لـ [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/) الذي يقبل معاملات `float scaleX` و`float scaleY` لتحديد عوامل المقياس الأفقي والرأسي. ينشئ المثال جدولًا، يصيّر الفقرة في خليةه الأولى بمضاعفة عرض وارتفاعها الافتراضيين، ويحفظ النتيجة كصورة PNG.
 
 ```cpp
 #include <DOM/IParagraph.h>
@@ -835,26 +873,26 @@ else
 presentation->Dispose();
 ```
 
-عامل المقياس `1` يحافظ على ذلك البُعد بالحجم البكسلي الافتراضي. على سبيل المثال، يُنتج `2` لكلا العاملين صورة عرضها وارتفاعها تقريبًا ضعف الأبعاد الافتراضية، ما يعني أربعة أضعاف عدد البكسلات. عادةً ما تُنتج العوامل الأكبر نصًا أكثر حدة للقراءة أو للإخراج عالي الدقة، لكنها أيضًا تزيد من استهلاك الذاكرة وحجم الملف. العوامل دون `1` تُنتج صورًا أصغر مع تفاصيل أقل. استخدم عوامل متماثلة للحفاظ على نسبة عرض الفقرة إلى ارتفاعها؛ العوامل الأفقية والعمودية المختلفة تُشوّه الإخراج بشكل مستقل.
+عامل المقياس `1` يحافظ على ذلك المحور بحجمه البكسلي الافتراضي. على سبيل المثال، `2` لكل العاملين ينتج صورة عرضها وارتفاعها تقريبًا ضعف الأبعاد الافتراضية، أي أربعة أضعاف عدد البكسلات. العوامل الأكبر عمومًا تنتج نصًا أكثر حدة للتكبير أو الإخراج عالي الدقة، لكنها تزيد أيضًا من استهلاك الذاكرة وحجم الملف. العوامل أقل من `1` تنتج صورًا أصغر بتفاصيل أقل. استخدم عوامل متماثلة للحفاظ على نسبة عرض الفقرة إلى ارتفاعها؛ العوامل الأفقية والرأسية المختلفة تمدد المخرج مستقلاً.
 
-يظل تحويل شكل كامل باستخدام [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) مفيدًا عندما يجب تضمين تعبئة الشكل، حدوده، أو سياقه البصري. للحصول على صورة للفقرة فقط، استخدم [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/).
+ما زال تصيير الشكل كاملًا باستخدام [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) مفيدًا عندما يجب أن تشمل النتيجة تعبئة الشكل أو حدوده أو غيرها من السياق البصري. للحصول على صورة للفقرة فقط، استخدم [IParagraph::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getimage/).
 
-## **الأسئلة الشائعة**
+## **الأسئلة المتكررة**
 
-**هل يمكنني تعطيل التفاف السطر بالكامل داخل إطار النص؟**
+**هل يمكنني تعطيل اللف التلقائي داخل إطار النص تمامًا؟**
 
-نعم. استخدم [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) لتعطيل التفاف السطر بحيث لا ينكسر عند حدود إطار النص.
+نعم. استخدم [ITextFrameFormat::set_WrapText](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_wraptext/) لتعطيل اللف بحيث لا تنكسر الأسطر عند حدود إطار النص.
 
-**كيف يمكنني الحصول على حدود الفقرة المحددة داخل الشريحة بدقة؟**
+**كيف يمكنني الحصول على الحدود الفعلية للفقرة المحددة على الشريحة؟**
 
-استخدم [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) لاسترجاع المستطيل المحيط بالفقرة. يوفر [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) حدود الجزء الفردي.
+استخدم [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getrect/) لاسترجاع مستطيل حدود الفقرة. يوفر [IPortion::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/getrect/) حدود القسم الفردي.
 
-**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، وسط، ضبط)؟**
+**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، وسط، أو ضبط)؟**
 
-[IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) هو إعداد على مستوى الفقرة وينطبق على الفقرة بأكملها بغض النظر عن تنسيق الأجزاء الفردية.
+[IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) هو إعداد على مستوى الفقرة ويُطبق على الفقرة بأكملها بغض النظر عن تنسيق الأقسام الفردية.
 
-لإنشاء محاذاة عمودية لأجزاء ذات أحجام خطوط مختلفة داخل كل سطر، راجع [Align Fonts Within a Line](/slides/ar/cpp/text-formatting/#align-fonts-within-a-line).
+للمحاذاة العمودية للأقسام ذات أحجام خطوط مختلفة داخل كل سطر، راجع [Align Fonts Within a Line](/slides/ar/cpp/text-formatting/#align-fonts-within-a-line).
 
 **هل يمكنني تعيين لغة التدقيق لجزء من الفقرة؟**
 
-نعم. استخدم [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) للأجزاء الفردية، بحيث يمكن لفقرة واحدة أن تحتوي على نصوص بعدة لغات.
+نعم. استخدم [IBasePortionFormat::set_LanguageId](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseportionformat/set_languageid/) للأقسام الفردية، بحيث يمكن للفقرة أن تحتوي نصًا بعدة لغات.

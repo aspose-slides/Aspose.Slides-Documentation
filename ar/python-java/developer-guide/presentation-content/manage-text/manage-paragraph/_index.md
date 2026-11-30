@@ -1,6 +1,6 @@
 ---
-title: إدارة فقرات نص PowerPoint في Python عبر Java
-linktitle: إدارة الفقرة
+title: "إدارة فقرات نص PowerPoint في Python عبر Java"
+linktitle: "إدارة الفقرة"
 type: docs
 weight: 40
 url: /ar/python-java/manage-paragraph/
@@ -8,47 +8,47 @@ aliases:
   - /python-java/paragraph/
   - /python-java/portion/
 keywords:
-- إضافة نص
-- إضافة فقرة
-- إدارة النص
-- إدارة الفقرة
-- إدارة النقطة
-- إزاحة الفقرة
-- إزاحة معلقة
-- نقطة الفقرة
-- قائمة مرقّمة
-- قائمة نقطية
-- خصائص الفقرة
-- استيراد HTML
-- نص إلى HTML
-- فقرة إلى HTML
-- فقرة إلى صورة
-- نص إلى صورة
-- تصدير الفقرة
-- PowerPoint
-- عرض تقديمي
-- Python
-- Java
-- Aspose.Slides
-description: "تعرف على كيفية إنشاء وتنسيق الفقرات، الأجزاء، النقاط، القوائم المرقّمة، الإزاحات، محتوى HTML، وصور الفقرات باستخدام Aspose.Slides for Python via Java."
+  - "إضافة نص"
+  - "إضافة فقرة"
+  - "إدارة النص"
+  - "إدارة الفقرة"
+  - "إدارة النقطة"
+  - "إزاحة الفقرة"
+  - "إزاحة معلقة"
+  - "نقطة الفقرة"
+  - "قائمة مرقمة"
+  - "قائمة منقطة"
+  - "خصائص الفقرة"
+  - "استيراد HTML"
+  - "نص إلى HTML"
+  - "فقرة إلى HTML"
+  - "فقرة إلى صورة"
+  - "نص إلى صورة"
+  - "تصدير الفقرة"
+  - "PowerPoint"
+  - "عرض تقديمي"
+  - "Python"
+  - "Java"
+  - "Aspose.Slides"
+description: "تعرف على كيفية إنشاء وتنسيق الفقرات، الأجزاء، النقاط، القوائم المرقمة، الإزاحات، محتوى HTML، وصور الفقرات باستخدام Aspose.Slides لـ Python عبر Java."
 ---
 ## **نظرة عامة**
 
-Aspose.Slides for Python via Java يمثل النص كهرمية من إطارات النص، الفقرات، والأجزاء:
+يمثل Aspose.Slides for Python عبر Java النص كهرمية من إطارات النص والفقرات والأجزاء:
 
-* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) يمثل حاوية النص في الشكل ويُوفر الوصول إلى مجموعة الفقرات الخاصة به.
+* [TextFrame](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/) يمثل حاوية النص داخل الشكل ويوفر الوصول إلى مجموعة الفقرات الخاصة به.
 * [Paragraph](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) يمثل فقرة واحدة في إطار النص ويوفر الوصول إلى أجزائه وتنسيق الفقرة.
-* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) يمثل تشغيل نص داخل الفقرة. يمكن لكل جزء أن يمتلك تنسيقه الخاص على مستوى الأحرف.
+* [Portion](https://reference.aspose.com/slides/python-java/aspose.slides/portion/) يمثل تشغيل نص داخل الفقرة. يمكن لكل جزء أن يحتوي على نصه وتنسيقه على مستوى الأحرف.
 
-يمكن للفقرة، وبالتالي، أن تحتوي على نص بخطوط، ألوان، أحجام، وتنسيقات أخرى مختلفة باستخدام عدة أجزاء.
+يمكن للفقرة إذًا أن تحتوي على نص بخطوط وألوان وأحجام وتنسيق مختلف باستخدام أجزاء متعددة.
 
 ## **إنشاء وتنسيق الفقرات**
 
-أنشئ فقرات في إطار نص الشكل واستخدم الأجزاء لتنسيق تشغيلات النص الفردية. يوضح هذا القسم كيفية دمج عدة أجزاء داخل كل فقرة وتطبيق ألوان، أحجام خطوط، وأنماط مختلفة.
+إنشاء فقرات في إطار نص الشكل واستخدام الأجزاء لتنسيق تشغيلات النص الفردية. يوضح هذا القسم كيفية دمج عدة أجزاء داخل كل فقرة وتطبيق ألوان، أحجام خطوط، وأنماط مختلفة.
 
-### **إنشاء فقرات مع عدة أجزاء**
+### **إنشاء فقرات مع أجزاء متعددة**
 
-المثال التالي بلغة Python ينشئ ثلاث فقرات، كل منها يحتوي على ثلاثة تشغيلات نصية في المجموعة التي تُرجِعها [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions). يعيد استخدام الفقرة الافتراضية والجزء الفارغ، ثم يضيف الفقرات والأجزاء المتبقية. يتم تطبيق التنسيق عبر [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): الجزء الأول في كل فقرة أحمر، غامق، بحجم 15 نقطة؛ الثاني أزرق، مائل، بحجم 18 نقطة. الجزء الثالث يحتفظ بالتنسيق الافتراضي الخاص به:
+المثال التالي بلغة Python ينشئ ثلاث فقرات، كل واحدة تحتوي على ثلاثة تشغيلات نص في المجموعة التي تُرجعها [Paragraph.getPortions](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getPortions). يعيد استخدام الفقرة الافتراضية والجزء الفارغ الخاص بها، ثم يضيف الفقرات والأجزاء المتبقية. يتم تطبيق التنسيق عبر [Portion.getPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getPortionFormat): الجزء الأول في كل فقرة أحمر، عريض، وبحجم 15 نقطة؛ الثاني أزرق، مائل، وبحجم 18 نقطة. يحتفظ الجزء الثالث بالتنسيق الافتراضي:
 
 ```python
 import jpype
@@ -107,22 +107,22 @@ finally:
     presentation.dispose()
 ```
 
-## **إنشاء قوائم نقطية ورقمية**
+## **إنشاء القوائم المنقطة والمرقمة**
 
-نظّم نص الفقرات في قوائم باستخدام رموز، أرقام، أو صور مخصصة. تغطي الأمثلة في هذا القسم تنسيق النقاط، القوائم متعددة المستويات، وأرقام البداية المخصصة.
+تنظيم نص الفقرة إلى قوائم باستخدام الرموز أو الأرقام أو الصور المخصصة. تغطي الأمثلة في هذا القسم تنسيق النقاط والقوائم المتعددة المستويات والأرقام المبدئية المخصصة.
 
-### **إنشاء قائمة نقطية أو رقمية**
+### **إنشاء قائمة منقطة أو مرقمة**
 
-تجعل النقاط والترقيم العناصر المرتبطة أسهل في القراءة. في Aspose.Slides، تُعرّف إعدادات القائمة عبر [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/).
+النقاط والترقيم يجعل العناصر ذات الصلة أسهل في المسح. في Aspose.Slides، يتم تعريف إعدادات القائمة عبر [BulletFormat](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/).
 
-يضيف هذا المثال بلغة Python نقطة رمز ورقمًا إلى نفس إطار النص. [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) يختار نوع النقطة، بينما [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) يزود الرمز و[BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) يختار نمط الترقيم. يستخدم العنصران نقاطًا سوداء بارتفاع 100٪ وإزاحة فقرة 25 نقطة:
+هذا المثال بلغة Python يضيف نقطة رمز وعنصر مرقم إلى نفس إطار النص. يختار [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) نوع النقطة، بينما يزود [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) الرمز و[BulletFormat.setNumberedBulletStyle](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStyle) يحدد نمط الترقيم. يستخدم العنصران نقاطًا سوداء بارتفاع 100٪ وإزاحة فقرة 25 نقطة:
 
 ```python
-import jpime
+import jpype
 import asposeslides
 
-if not jpime.isJVMStarted():
-    jpime.startJVM()
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
 from asposeslides.api import BulletType, ColorType, NullableBool, NumberedBulletStyle, Paragraph, Presentation, SaveFormat, ShapeType
 from java.awt import Color
@@ -164,9 +164,9 @@ finally:
 
 ### **استخدام نقاط صورة**
 
-تتيح نقاط الصورة استخدام صورة مخصصة بدلاً من رمز أو رقم.
+نقاط الصورة تتيح لك استخدام صورة مخصصة بدلاً من رمز أو رقم.
 
-يضيف هذا المثال بلغة Python صورة إلى مجموعة صور العرض كـ [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) ويستخدمها كنقطة للفقرة. يستدعي [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) لاستخدام نقطة صورة ويعيّن الصورة عبر [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture). يُضبط [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) على 100٪ لتحديد حجم النقطة نسبةً إلى نص الفقرة:
+هذا المثال بلغة Python يضيف صورة إلى مجموعة صور العرض التقديمي كـ [PPImage](https://reference.aspose.com/slides/python-java/aspose.slides/ppimage/) ويستخدمها كنقطة فقرة. يستدعي [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) لاستخدام نقطة صورة ويعين الصورة عبر [BulletFormat.getPicture](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#getPicture). يُضبط [BulletFormat.setHeight](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setHeight) على 100٪ لتحديد حجم النقطة بالنسبة لنص الفقرة:
 
 ```python
 import jpype
@@ -206,9 +206,9 @@ finally:
 
 ### **إنشاء قائمة متعددة المستويات**
 
-حدد [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) لتضع الفقرات عند مستويات مختلفة من القائمة. المستوى الأعلى له عمق `0`.
+عيّن [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) لتحديد الفقرات في مستويات مختلفة من القائمة. المستوى الأعلى له عمق `0`.
 
-يُعيّن هذا المثال بلغة Python قيم [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) من 0 إلى 3 لأربع فقرات، مُنشئًا هرمية داخل إطار نص واحد. تستخدم كل فقرة نقطة رمزية، مع [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) يتناوب بين نقطة دائرية وشرطة لتمييز المستويات المتجاورة:
+هذا المثال بلغة Python يعيّن قيم [ParagraphFormat.setDepth](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setDepth) من 0 إلى 3 لأربع فقرات، مُنشئًا هرمًا داخل إطار نص واحد. كل فقرة تستخدم نقطة رمز، مع تبديل [BulletFormat.setChar](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setChar) بين نقطة دائرية وشرطة لتوضيح المستويات المتجاورة:
 
 ```python
 import jpype
@@ -270,11 +270,11 @@ finally:
     presentation.dispose()
 ```
 
-### **بدء عناصر القائمة الرقمية بقيم مخصصة**
+### **بدء عناصر القائمة المرقمة بقيم مخصصة**
 
-استخدم [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) لتعيين الرقم الأول المعروض لفقرة رقمية.
+استخدم [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) لتحديد الرقم الأولي المعروض لفقرة مرقمة.
 
-يُحدد هذا المثال بلغة Python [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) لاستخدام الترقيم لثلاث فقرات ويعيّن قيم [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) 2 و3 و7. تُكوَّن القيمة الابتدائية بشكل منفصل لكل فقرة، مما يسمح بتخطي الأرقام المعروضة:
+هذا المثال بلغة Python يضبط [BulletFormat.setType](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setType) لاستخدام الترقيم لثلاث فقرات ويعيّن قيم [BulletFormat.setNumberedBulletStartWith](https://reference.aspose.com/slides/python-java/aspose.slides/bulletformat/#setNumberedBulletStartWith) 2 و3 و7. يتم تكوين القيمة الابتدائية بشكل منفصل لكل فقرة، مما يسمح بتخطي الأرقام:
 
 ```python
 import jpype
@@ -319,15 +319,15 @@ finally:
 
 ## **التحكم في تخطيط الفقرة وخصائص النهاية**
 
-ضبط هوامش الفقرة وإزاماتها للتحكم في موضع السطر الأول والأسطر الملتفة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن أجزاء النص المرئية.
+ضبط هوامش الفقرة وإزاحات السطر للتحكم في موضع السطر الأول والأسطر الملتفة. يمكنك أيضًا تنسيق علامة نهاية الفقرة بشكل منفصل عن أجزاء النص المرئية.
 
 ### **تعيين إزاحة السطر الأول**
 
-استخدم طريقة [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) للتحكم في إزاحة السطر الأول للفقرة. هذا الإعداد يحرك السطر الأول فقط بالنسبة لهامش الفقرة الأيسر. القيمة الموجبة تحرك السطر الأول إلى اليمين، بينما تبقى الأسطر المتبقية محاذاة إلى جسم الفقرة.
+استخدم طريقة [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) للتحكم في إزاحة السطر الأول للفقرة. هذه الإعدادات تحرك السطر الأول فقط بالنسبة لهامش اليسار للفقرة. القيمة الموجبة تحرك السطر الأول إلى اليمين، بينما تبقى الأسطر المتبقية محاذية إلى جسم الفقرة.
 
 استخدم [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) عندما تحتاج إلى تحريك الفقرة بأكملها. استخدم [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) عندما تحتاج إلى تحريك السطر الأول فقط.
 
-يعطي المثال التالي ثلاث فقرات نفس [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) بقيمة 20 نقطة و[ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) بقيم 0 و20 و40 نقطة. تبدأ الأسطر الأولى بإزاحات متزايدة، بينما تحتفظ الأسطر الملتفة بنفس الهامش الأيسر:
+المثال التالي يمنح ثلاث فقرات نفس [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) البالغ 20 نقطة وقيم [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) 0 و20 و40 نقطة. تبدأ الأسطر الأولى بإزاحات متزايدة تدريجيًا، بينما تحتفظ الأسطر الملتفة بنفس الهامش الأيسر:
 
 ```python
 import jpype
@@ -384,17 +384,17 @@ finally:
 
 النتيجة:
 
-![مسافة إزاحة السطر الأول للفقرات](first_line_indent.png)
+![إزاحة السطر الأول للفقرات](first_line_indent.png)
 
 ### **تعيين إزاحة معلقة**
 
-الإزاحة المعلقة هي تخطيط فقرة يبدأ فيه السطر الأول إلى اليسار من الأسطر المتبقية. في Aspose.Slides، تُنشئ هذا التأثير بخصية [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent). عيّن `Indent` إلى قيمة سالبة لتحريك السطر الأول إلى اليسار بالنسبة لجسم الفقرة.
+الإزاحة المعلقة هي تخطيط فقرة يبدأ فيه السطر الأول إلى اليسار من الأسطر المتبقية. في Aspose.Slides، يمكنك إنشاء هذا التأثير باستخدام خاصية [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent). اضبط `Indent` على قيمة سالبة لتحريك السطر الأول إلى اليسار بالنسبة إلى جسم الفقرة.
 
-عمليًا، يحدِّد [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) موضع الفقرة الأيسر، وتُحدِّد [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) موضع السطر الأول بالنسبة لهذا الهامش. لإنشاء إزاحة معلقة، عيّن قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
+في الممارسة العملية، يحدد [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) موقع الجسم الأفقي للفقرة، ويحدد [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) موقع السطر الأول نسبةً إلى ذلك الهامش. لإنشاء إزاحة معلقة، اضبط قيمة `MarginLeft` موجبة وقيمة `Indent` سالبة.
 
-يكون هذا التنسيق مفيدًا للمراجع، القوائم المراجعية، مدخلات القاموس، وغيرها من الفقرات التي يجب أن تكون الأسطر الملتفة محاذية تحت جسم الفقرة وليس تحت الحرف الأول للسطر الأول.
+هذا التنسيق مفيد للببليوغرافيا، المراجع، مدخلات القاموس، والفقرات الأخرى التي يجب أن تتماشى الأسطر الملتفة تحت جسم الفقرة بدلاً من تحت الحرف الأول من السطر الأول.
 
-يقوم المثال التالي بلغة Python بزوج قيم [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) 40 و60 نقطة مع قيم [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) -20 و-30 نقطة. في كل فقرة، يبدأ السطر الأول إلى اليسار من الأسطر الملتفة؛ الفقرة الثانية لها إزاحة معلقة أعمق:
+المثال التالي بلغة Python يزاوج قيم [ParagraphFormat.setMarginLeft](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setMarginLeft) 40 و60 نقطة مع قيم [ParagraphFormat.setIndent](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setIndent) -20 و-30 نقطة. في كل فقرة، يبدأ السطر الأول إلى اليسار من الأسطر الملتفة؛ الفقرة الثانية لديها إزاحة معلقة أعمق:
 
 ```python
 import jpype
@@ -443,11 +443,11 @@ finally:
 
 النتيجة:
 
-![مسافة إزاحة التعليق المعلق للفقرات](hanging_indent.png)
+![الإزاحة المعلقة للفقرات](hanging_indent.png)
 
 ### **تعيين خصائص تشغيل نهاية الفقرة**
 
-تتحكم طريقة [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) في تنسيق علامة نهاية الفقرة. ينشئ المثال التالي [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) مع [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) مضبوطًا على 48 نقطة و[BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) إلى Times New Roman. يعيِّن هذا التنسيق إلى علامة نهاية الفقرة الثانية، تاركًا أجزاء النص المرئية دون تغيير:
+طريقة [Paragraph.setEndParagraphPortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#setEndParagraphPortionFormat) تتحكم في تنسيق علامة نهاية الفقرة. المثال التالي ينشئ كائن [PortionFormat](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/) مع ضبط [BasePortionFormat.setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) على 48 نقطة و[BasePortionFormat.setLatinFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLatinFont) على Times New Roman. يعيّن هذا التنسيق إلى علامة النهاية للفقرة الثانية، مع إبقاء أجزاء النص المرئية دون تغيير:
 
 ```python
 import jpype
@@ -488,15 +488,15 @@ finally:
     presentation.dispose()
 ```
 
-## **عدد الأسطر المُعالجة**
+## **عدد الأسطر المعروضة**
 
-للقواعد الخاصة بالفقرة التي تؤثر على الالتفاف التلقائي وعلامات الترقيم في نهايات الأسطر، اطلع على [Control Line Breaking](/slides/ar/python-java/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/python-java/text-formatting/#control-hanging-punctuation).
+للقواعد المتعلقة باللف التلقائي وعلامات الترقيم عند نهايات السطر، راجع [Control Line Breaking](/slides/ar/python-java/text-formatting/#control-line-breaking) و[Control Hanging Punctuation](/slides/ar/python-java/text-formatting/#control-hanging-punctuation).
 
-استخدم [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) لحساب عدد الأسطر التي تشغلها الفقرة بعد تخطيط النص، بما في ذلك الالتفاف التلقائي. هذا مفيد عند فحص طول النص وتخطيطه في قوالب العروض التقديمية.
+استخدم [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount) لعد الأسطر التي تشغلها الفقرة بعد تخطيط النص، بما في ذلك اللف التلقائي. هذا مفيد عند فحص طول النص وتخطيطه في قوالب العروض التقديمية.
 
-الفقرة هي عنصر واحد في [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs)، ويمكن أن تشغل عدة أسطر مُعالجة. كسر سطر صريح داخل الفقرة يُجبر سطرًا جديدًا دون إنشاء فقرة أخرى. يخلق الالتفاف التلقائي أسطرًا بناءً على العرض المتاح دون إدراج فواصل صريحة في النص. لذا لا يعطي عد الفقرات أو أحرف كسر السطر عدد الأسطر المُعالجة.
+الفقرة هي عنصر واحد في [TextFrame.getParagraphs](https://reference.aspose.com/slides/python-java/aspose.slides/textframe/#getParagraphs)، ويمكن أن تشغل عدة أسطر معروضة. كسر السطر الصريح داخل الفقرة يفرض سطرًا جديدًا دون إنشاء فقرة أخرى. اللف التلقائي ينشئ أسطرًا بناءً على العرض المتاح دون إدراج كسر سطر صريح في النص. لذا فإن عد الفقرات أو أحرف كسر السطر لا يعطي عدد الأسطر المعروضة.
 
-ينشئ المثال التالي شكل نص، يحسب أسطره، يضيق الشكل، ثم يُستبدل النص بسلسلة أقصر. يفعّل المثال الالتفاف باستخدام [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) ويعطل الملاءمة التلقائية باستخدام [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) بحيث يتحكم عرض الشكل في الالتفاف بدون تقليص النص أو تغيير أبعاد الشكل تلقائيًا. كل قياس يستخدم [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount). أبعاد الشكل بالنقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
+المثال التالي ينشئ شكل نص، يحصي أسطره، يضيق الشكل، ثم يستبدل النص بسلسلة أقصر. يُفعّل المثال اللف عبر [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) ويعطل الملاءمة التلقائية عبر [TextFrameFormat.setAutofitType](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setAutofitType) بحيث يتحكم عرض الشكل في اللف دون تصغير النص تلقائيًا أو تغيير حجم الشكل. كل قياس يستخدم [Paragraph.getLinesCount](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getLinesCount). أبعاد الشكل بوحدات النقاط. أخيرًا، يضيف المثال فقرة أخرى ويجمع عدد الأسطر عبر إطار النص.
 
 ```python
 import jpype
@@ -540,19 +540,19 @@ finally:
     presentation.dispose()
 ```
 
-مع هذا النص وهذه الأبعاد، يؤدي تضييق الشكل إلى زيادة عدد الأسطر، بينما يقلل استبدال النص بالسلسلة القصيرة من العدد. قد تختلف الأعداد الدقيقة حسب توفر الخط واستبداله، حجم الخط، الهوامش، الإزاحات، الالتفاف، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المقصودة للبيئة المستهدفة عند فحص القالب.
+مع هذا النص وهذه الأبعاد، يزداد عدد الأسطر عند تضييق الشكل، بينما يقل عند استبدال النص بالسلسلة القصيرة. قد تختلف الأعداد الدقيقة باختلاف توفر الخطوط والاستبدال، حجم الخط، الهوامش، الإزاحة، اللف، وإعدادات الملاءمة التلقائية. استخدم الخطوط وإعدادات التخطيط المخصصة للبيئة المستهدفة عند فحص القالب.
 
-عدد الأسطر وحده لا يحدد ما إذا كان النص يتجاوز الحاوية. الارتفاع المتاح، ارتفاعات الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة التلقائية أيضًا مهم؛ حتى سطر واحد يمكن أن يتجاوز العرض المتاح عندما يكون الالتفاف معطلاً.
+عدد الأسطر وحده لا يحدد ما إذا كان النص سيتجاوز حاويته. الارتفاع المتاح، ارتفاع الأسطر، تباعد الفقرات والأسطر، وسلوك الملاءمة التلقائية مهم أيضًا؛ حتى سطر واحد قد يتجاوز العرض المتاح عندما يكون اللف معطلًا.
 
-## **استيراد وتصدير محتوى الفقرات**
+## **استيراد وتصدير محتوى الفقرة**
 
-استخدم HTML لجلب النص إلى عرض تقديمي أو تصدير الفقرات الحالية لاستخدامها خارجه. يوضح هذا القسم أيضًا كيفية تحويل الفقرات الفردية إلى صور، بما في ذلك الفقرات داخل خلايا الجداول.
+استخدم HTML لجلب النص إلى عرض تقديمي أو تصدير الفقرات الموجودة للاستخدام خارجها. يظهر هذا القسم أيضًا كيفية رسم الفقرات الفردية كصور، بما في ذلك الفقرات داخل خلايا الجدول.
 
-### **استيراد نص HTML إلى الفقرات**
+### **استيراد نص HTML إلى فقرات**
 
-استخدم [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) لتحويل علامات HTML إلى فقرات وأجزاء في إطار نص.
+استخدم [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml) لتحويل علامات HTML إلى فقرات وأجزاء داخل إطار نص.
 
-يقرأ هذا المثال بلغة Python HTML من ملف ويمرّر العلامات إلى [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml). يمسح الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل هامشًا قدره 10 نقاط على كل جانب من الشريحة:
+هذا المثال بلغة Python يقرأ HTML من ملف ويمرر العلامات إلى [ParagraphCollection.addFromHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#addFromHtml). ينظف الفقرة الافتراضية لإطار النص بحيث يحتوي الإطار فقط على المحتوى المستورد. يترك الشكل المستطيل وهو يترك هامشًا قدره 10 نقاط على كل جانب من الشريحة:
 
 ```python
 import jpype
@@ -588,16 +588,16 @@ finally:
 
 ### **تصدير نص الفقرة إلى HTML**
 
-استخدم [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) لتصدير نطاق محدد من الفقرات كـ HTML. عند إعادة استخدام نص العرض على موقع ويب، قد ترغب في الحفاظ على التشديد المحلي دون نقل خط العرض أو حجمه أو أنماط صندوق النص. عيّن [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) للتحكم في مدى متابعة المصدِّر لتوريث التنسيق.
+استخدم [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml) لتصدير مجموعة محددة من الفقرات كملف HTML. عند إعادة استخدام نص العرض التقديمي على موقع ويب، قد ترغب في الحفاظ على التأكيد المحلي دون نقل خط العرض أو الحجم أو أنماط صندوق النص. اضبط [TextToHtmlConversionOptions.setTextInheritanceLimit](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setTextInheritanceLimit) للتحكم في مدى اتباع المُصدِّر لتوريث التنسيق.
 
-حمّل [the sample presentation](text-inheritance.pptx) وضعه في دليل عمل التطبيق. تحتوي الشريحة الأولى على شكل نص واحد بالنص "Inherited text; explicit red 18pt". يستخدم الإدخال عمدًا عدة مستويات تنسيق:
+حمّل [العرض التقديمي النموذجي](text-inheritance.pptx) وضعه في دليل عمل التطبيق. يحتوي شريحة العرض الأولى على شكل نص واحد بالنص "Inherited text; explicit red 18pt". يستخدم الإدخال مستويات تنسيق متعددة عمدًا:
 
-- النمط النصي الافتراضي للعرض يوفّر Calibri بحجم 28 نقطة.
-- نمط النص من المستوى الأول لإطار النص يوفّر نصًا أزرق ومائل.
-- الفقرة تعيّن صراحةً نصًا غامقًا.
-- الجزء الثاني، "explicit red 18pt"، يعين صراحةً نصًا أحمر وحجم 18 نقطة.
+- نمط النص الافتراضي للعرض التقديمي يوفر Calibri وحجم 28 نقطة.
+- نمط النص من المستوى الأول لإطار النص يوفر نصًا أزرق ومائل.
+- الفقرة تحدد صراحةً نصًا عريضًا.
+- الجزء الثاني، "explicit red 18pt"، يحدد صراحةً نصًا أحمر وحجم 18 نقطة.
 
-يصدّر المثال الكامل التالي الفقرات نفسها ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML UTF-8 منفصل:
+المثال الكامل التالي يصدر نفس الفقرات ثلاث مرات. يمرّر [TextToHtmlConversionOptions](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/) إلى طريقة التصدير ويكتب كل نتيجة كملف HTML منفصل بترميز UTF-8:
 
 ```python
 import jpype
@@ -638,23 +638,60 @@ finally:
     presentation.dispose()
 ```
 
-يحتوي HTML المُولَّد على CSS التالي للجزء الأول، "Inherited text; ". تُدرج الجدول التصاريح ذات الصلة؛ تُحذف الخصائص الأخرى المُولَّدة للوضوح.
+يحتوي HTML المُولد على CSS التالي للجزء الأول، "Inherited text; ". الجدول يسرد الإعلانات ذات الصلة؛ الخصائص المُولدة الأخرى مُهملة للتوضيح.
 
-| الإخراج | CSS ذو الصلة للجزء الأول | المظهر |
+| المخرجات | CSS ذات الصلة للجزء الأول | المظهر |
 | --- | --- | --- |
-| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل بحجم 28 نقطة في Calibri، إذا كان هذا الخط متوفرًا. |
-| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل؛ توفر الصفحة أو المتصفح المحيط عائلة الخط والحجم. |
-| `ParagraphOnly.html` | `font-weight:bold` | نص عريض؛ توفر الصفحة أو المتصفح المحيط عائلة الخط، الحجم، اللون، والنمط المائل. |
+| `All.html` | `font-family:'Calibri'; font-size:28pt; color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل بحجم 28 نقطة في Calibri إذا كان هذا الخط متاحًا. |
+| `TextBox.html` | `color:#0000ff; font-style:italic; font-weight:bold` | نص أزرق، عريض، مائل؛ الصفحة أو المتصفح المحيط يزود بخط العائلة والحجم. |
+| `ParagraphOnly.html` | `font-weight:bold` | نص عريض؛ الصفحة أو المتصفح المحيط يزود بخط العائلة، الحجم، اللون، والنمط المائل. |
 
-يحافظ الجزء الثاني على `color:#ff0000`، `font-size:18pt`، و`font-weight:bold` في جميع المخرجات الثلاث. كما يُحافظ على المائل في `All` و`TextBox`، لكن ليس في `ParagraphOnly`. لذا لا يُزيل تقييد التوريث التنسيق المعين صراحةً لفقرة أو جزء.
+يحتفظ الجزء الثاني بـ `color:#ff0000` و `font-size:18pt` و `font-weight:bold` في جميع المخرجات الثلاث. كما يحتفظ بالمائل في `All` و`TextBox`، ولكن ليس في `ParagraphOnly`. لذا فإن تقييد التوريث لا يزيل التنسيق المعيّن صراحةً للفقرة أو الجزء.
 
-افتح الملفات في المتصفح نفسه للمقارنة. في الوضعين المقيدين، تُحل الخصائص CSS المهملة بواسطة أنماط الصفحة الهدف أو إعدادات المتصفح الافتراضية، لذا يعتمد المظهر الناتج على مكان استخدام HTML.
+افتح الملفات في نفس المتصفح للمقارنة. في الوضعين المقيدين، تُحل الخصائص CSS المُهملة بواسطة أنماط صفحة الوجهة أو القيم الافتراضية للمتصفح، لذا يعتمد المظهر الناتج على المكان الذي يُستَخدم فيه HTML.
 
-### **إنشاء مقطع HTML للحوكمة**
+### **حفظ الفقرات المصدرة كـ HTML بترميز UTF-8**
 
-استخدم [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) لاختيار تنسيق مخرجات [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). مع `False` تُرجع الطريقة HTML عادي. مع `True` تُضيف رأس حافظة Windows. تعطي الحقول `StartHTML` و`EndHTML` إزاحات البايت UTF-8 للـ HTML. تحدد الحقول `StartFragment` و`EndFragment` المحتوى الذي يُلصق.
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) يحدد مجموعة الأحرف المعلن عنها في سلسلة HTML التي تُرجعها [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). استخدم نفس الترميز عند كتابة السلسلة إلى ملف بحيث يستطيع المتصفح فك تشفير النص متعدد اللغات بشكل صحيح.
 
-يصدر هذا المثال فقرتين مُنسَّقَتين كـ HTML عادي (`html`) وكقُطعة حافظة HTML (`clipboard_html`). يمكن للتطبيق بعد ذلك كتابة القُطعة إلى الحافظة النظامية. إذا كانت واجهة برمجة الحافظة تتوقع بايتات خام، استخدم `clipboard_html.encode("utf-8")` لترميز القُطعة دون علامة ترتيب بايت (BOM).
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+يُعلن الملف المحفوظ عن UTF-8 ويحتوي على بايتات UTF-8. سيفتح `paragraphs.html` في المتصفح ويظهر “Café | Ωω | 日本語 | 😀”.
+
+### **إنشاء مقطع HTML clipboard**
+
+استخدم [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) لاختيار تنسيق الناتج من [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). مع `False`، تُعيد الطريقة HTML عادي. مع `True`، تُضيف رأسًا خاصًا بالحافظة في Windows. تعطي حقول `StartHTML` و`EndHTML` إزاحات البايت UTF-8 للـ HTML. تحدد حقول `StartFragment` و`EndFragment` المحتوى الذي سيُلصق.
+
+هذا المثال يُصدّر فقرتين مُنسّقتين كـ HTML عادي (`html`) وكقطعة HTML للحافظة (`clipboard_html`). يمكن للتطبيق بعد ذلك كتابة المقطوعة إلى حافظة النظام. إذا كانت واجهة برمجة الحافظة تتوقع بايتات خام، استخدم `clipboard_html.encode("utf-8")` لتشفير المقطوعة بدون علامة ترتيب البايت (BOM).
 
 ```python
 import jpype
@@ -684,19 +721,19 @@ finally:
     presentation.dispose()
 ```
 
-### **تحويل فقرة إلى صورة**
+### **رسم الفقرة كصورة**
 
-يُعيد [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) رسم فقرة فردية مباشرةً ويُعيد كائن صورة. احفظ النتيجة إلى ملف أو تدفق باستخدام طريقة `save` الخاصة به. لا تحتاج إلى رسم الشكل الحاوي أو قص صورة bitmap يدويًا.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) يرسم فقرة فردية مباشرةً ويُعيد كائن صورة. احفظ النتيجة إلى ملف أو تدفق باستخدام طريقة `save`. لا تحتاج إلى رسم الشكل الحاوي أو قص صورة bitmap يدويًا.
 
-يمكن أن تُعيد [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) `None` إذا لم تُعثر على الفقرة في مجموعتها الأصلية، أو لا توجد حدود رسم صالحة، أو لا يمكن رسمها. تحقق من النتيجة قبل حفظها وتخلص من الصورة المُرجعة بعد الاستخدام.
+[Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) قد تُعيد `None` إذا لم تُعثر على الفقرة في مجموعة أميها، أو لا توجد حدود رسم صالحة، أو لا يمكن رسمها. تحقق من النتيجة قبل حفظها وتخلص من الصورة المسترجعة بعد الاستخدام.
 
-#### **رسم فقرة بالمقياس الافتراضي**
+#### **رسم الفقرة بالمقياس الافتراضي**
 
-يستخدم المثال عرضًا به شريحة واحدة حيث الشكل الأول هو صندوق نص يحتوي على ثلاث فقرات.
+المثال يستخدم عرض تقديمي بشريحة واحدة حيث الشكل الأول هو مربع نص يحتوي على ثلاث فقرات.
 
 ![مربع النص مع ثلاث فقرات](paragraph_to_image_input.png)
 
-يحدد المثال التالي الفقرة الثانية بالمؤشر 1 ويستدعي [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) دون معاملات مقياس. يتحقق من أن الشكل يحتوي على الفقرة المطلوبة وأن الرسم يُعيد صورة قبل استدعاء طريقة `save` لحفظها بصيغة PNG. تُفرغ كتلة `finally` الصورة بعد الاستخدام.
+المثال التالي يختار الفقرة الثانية ذات الفهرس 1 ويستدعي [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) بدون معلمات مقياس. يتحقق من أن الشكل يحتوي على الفقرة المطلوبة وأن الرسم يُعيد صورة قبل استدعاء طريقة `save` لحفظها بصيغة PNG. يحرّر الكتلة `finally` الصورة بعد الاستخدام.
 
 ```python
 import jpype
@@ -737,9 +774,9 @@ finally:
 
 ![صورة الفقرة](paragraph_to_image_output.png)
 
-#### **رسم فقرة في خلية جدول مع التحجيم**
+#### **رسم الفقرة في خلية جدول مع المقياس**
 
-استخدم النسخة المفرَّضة من [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) التي تقبل معلمات `scale_x` و`scale_y` لتعيين عوامل التحجيم الأفقي والرأسي. ينشئ المثال التالي جدولًا، يرسم الفقرة في خليةه الأولى بعرض وارتفاع مزدوجين عن الافتراضي، ويحفظ النتيجة كصورة PNG.
+استخدم overload من [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/) الذي يقبل معلمات `scale_x` و`scale_y` لتحديد عوامل المقياس الأفقي والعمودي. يخلق المثال التالي جدولًا، يرسم الفقرة في خلاياه الأولى بضعف العرض والارتفاع الافتراضيين، ويحفظ النتيجة كصورة PNG.
 
 ```python
 import jpype
@@ -774,26 +811,26 @@ finally:
     presentation.dispose()
 ```
 
-العامل `1` يحافظ على هذا المحور بحجمه البكسلي الافتراضي. على سبيل المثال، `2` لكلا العاملين ينتج صورة بعرض وارتفاع تقريبا ضعف الأبعاد الافتراضية، مما ينتج أربع مرات عدد البكسلات. عادةً ما تُنتج العوامل الأكبر نصًا أكثر حدة للتكبير أو الإخراج عالي الدقة، لكنها أيضًا تزيد من استخدام الذاكرة وحجم الملف. العوامل الأقل من `1` تُنتج صورًا أصغر بتفاصيل أقل. استخدم عوامل متساوية للحفاظ على نسبة أبعاد الفقرة؛ العوامل الأفقية والرأسية المختلفة تمدّد النتيجة بشكل مستقل.
+عامل المقياس `1` يحتفظ بهذا المحور على حجمه البكسلي الافتراضي. على سبيل المثال، `2` لكلا العاملين ينتج صورة يكون عرضها وارتفاعها تقريبًا مرتين الأبعاد الافتراضية، ما يساوي أربعة أضعاف عدد البكسلات. العوامل الأكبر عادةً ما تُنتج نصًا أكثر حدة للتكبير أو المخرجات عالية الدقة، لكنها ترفع من استهلاك الذاكرة وحجم الملف. العوامل الأقل من `1` تُنتج صورًا أصغر بتفاصيل أقل. استخدم عوامل متساوية للحفاظ على نسبة أبعاد الفقرة؛ العوامل الأفقية والعمودية المختلفة تُمدد المخرجات بشكل مستقل.
 
-ما زال رسم شكل كامل باستخدام [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) مفيدًا عندما يجب أن يتضمن الإخراج تعبئة الشكل أو حدّه أو سياقًا بصريًا آخر. للحصول على صورة فقط للفقرة، استخدم [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/).
+رسم الشكل بالكامل باستخدام [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) يظل مفيدًا عندما يجب أن تشمل المخرجات تعبئة الشكل أو حدوده أو سياقه البصري الآخر. للحصول على صورة للفقرة فقط، استخدم [Paragraph.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/).
 
-## **FAQ**
+## **الأسئلة المتكررة**
 
-**هل يمكنني تعطيل التفاف السطر داخل إطار النص تمامًا؟**
+**هل يمكنني تعطيل الالتفاف السطري داخل إطار النص تمامًا؟**
 
-نعم. عيّن [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) لتعطيل الالتفاف بحيث لا تنكسر الأسطر عند حدود إطار النص.
+نعم. اضبط [TextFrameFormat.setWrapText](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setWrapText) لتعطيل الالتفاف بحيث لا تنكسر الأسطر عند حدود إطار النص.
 
-**كيف يمكنني الحصول على حدود الفقرة المحددة على الشريحة؟**
+**كيف يمكنني الحصول على الحدود الدقيقة للفقرة المحددة على الشريحة؟**
 
-استخدم [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) لاسترجاع المستطيل المحيط بالفقرة. تُوفر [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) حدود الجزء الفردي.
+استخدم [Paragraph.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/paragraph/#getRect) لاسترداد المستطيل المحيط بالفقرة. يوفر [Portion.getRect](https://reference.aspose.com/slides/python-java/aspose.slides/portion/#getRect) حدود الجزء الفردي.
 
-**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، وسط، أو مبرر)؟**
+**أين يتم التحكم في محاذاة الفقرة (يسار، يمين، مركز، أو ضبط)؟**
 
-[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) هو ضبط على مستوى الفقرة وينطبق على الفقرة بأكملها بغض النظر عن تنسيق الأجزاء الفردية.
+[ParagraphFormat.setAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setAlignment) هو إعداد على مستوى الفقرة ويطبق على الفقرة بأكملها بغض النظر عن تنسيق الأجزاء الفردية.
 
-لمحاذاة الأجزاء عموديًا لأحجام خطوط مختلفة ضمن كل سطر، راجع [Align Fonts Within a Line](/slides/ar/python-java/text-formatting/#align-fonts-within-a-line).
+لتحاذي أجزاء ذات أحجام خطوط مختلفة عموديًا داخل كل سطر، راجع [Align Fonts Within a Line](/slides/ar/python-java/text-formatting/#align-fonts-within-a-line).
 
 **هل يمكنني تعيين لغة التدقيق لجزء من الفقرة؟**
 
-نعم. عيّن [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) للأجزاء الفردية، بحيث يمكن لفقرة واحدة أن تحتوي على نص بعدة لغات.
+نعم. اضبط [BasePortionFormat.setLanguageId](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setLanguageId) للأجزاء الفردية، بحيث يمكن لفقرة واحدة أن تحتوي على نص بعدة لغات.
