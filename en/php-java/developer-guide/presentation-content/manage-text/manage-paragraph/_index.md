@@ -643,6 +643,36 @@ The second portion retains `color:#ff0000`, `font-size:18pt`, and `font-weight:b
 
 Open the files in the same browser to compare them. In the two restricted modes, omitted CSS properties are resolved by the destination page's styles or browser defaults, so the resulting appearance depends on where the HTML is used.
 
+### **Save Exported Paragraphs as UTF-8 HTML**
+
+[TextToHtmlConversionOptions::setEncodingName](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) sets the charset declared in the HTML returned by [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml). Save the PHP script as UTF-8 so the multilingual text literal is encoded correctly. The example declares UTF-8 in the exported HTML and writes the UTF-8 string from the PHP/Java Bridge directly to the file.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\ShapeType;
+use aspose\slides\TextToHtmlConversionOptions;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 0, 0, 400, 100);
+    $shape->getTextFrame()->setText("Café | Ωω | 日本語 | 😀");
+
+    $options = new TextToHtmlConversionOptions();
+    $options->setEncodingName("UTF-8");
+    $options->setAddClipboardFragmentHeader(false);
+
+    $paragraphs = $shape->getTextFrame()->getParagraphs();
+    $html = $paragraphs->exportToHtml(0, $paragraphs->getCount(), $options);
+    file_put_contents("paragraphs.html", java_values($html));
+} finally {
+    $presentation->dispose();
+}
+```
+
+Open `paragraphs.html` in a browser. The file declares UTF-8 and contains UTF-8 bytes, so the text appears as “Café | Ωω | 日本語 | 😀”.
+
 ### **Generate an HTML Clipboard Fragment**
 
 Use [TextToHtmlConversionOptions::setAddClipboardFragmentHeader](https://reference.aspose.com/slides/php-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) to choose the output from [ParagraphCollection::exportToHtml](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphcollection/#exportToHtml). With `false`, the method returns ordinary HTML. With `true`, the returned string starts with a Windows clipboard header. Its `StartHTML` and `EndHTML` fields give the UTF-8 byte offsets of the HTML, while `StartFragment` and `EndFragment` identify the content to paste.

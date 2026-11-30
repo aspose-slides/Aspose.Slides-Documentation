@@ -539,6 +539,35 @@ The second portion retains `color:#ff0000`, `font-size:18pt`, and `font-weight:b
 
 Open the files in the same browser to compare them. In the two restricted modes, omitted CSS properties are resolved by the destination page's styles or browser defaults, so the resulting appearance depends on where the HTML is used.
 
+### **Save Exported Paragraphs as UTF-8 HTML**
+
+[ITextToHtmlConversionOptions.EncodingName](https://reference.aspose.com/slides/net/aspose.slides.export/itexttohtmlconversionoptions/encodingname/) sets the charset declared in the HTML string returned by [ParagraphCollection.ExportToHtml](https://reference.aspose.com/slides/net/aspose.slides/paragraphcollection/exporttohtml/). When you save that string, the encoding you pass to `File.WriteAllText` determines the actual bytes. Use the same encoding for both so the browser can decode multilingual text correctly.
+
+```csharp
+using System.IO;
+using System.Text;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 0, 0, 400, 100);
+shape.TextFrame.Text = "Café | Ωω | 日本語 | 😀";
+
+var options = new TextToHtmlConversionOptions 
+{ 
+    EncodingName = "utf-8", 
+    AddClipboardFragmentHeader = false 
+};
+
+var paragraphs = shape.TextFrame.Paragraphs;
+var html = paragraphs.ExportToHtml(0, paragraphs.Count, options);
+File.WriteAllText("paragraphs.html", html, new UTF8Encoding(false));
+```
+
+The saved file declares `charset=utf-8` and contains UTF-8 bytes. Opening `paragraphs.html` in a browser preserves the text “Café | Ωω | 日本語 | 😀”.
+
 ### **Generate an HTML Clipboard Fragment**
 
 Set [AddClipboardFragmentHeader](https://reference.aspose.com/slides/net/aspose.slides.export/texttohtmlconversionoptions/addclipboardfragmentheader/) to `false` for ordinary HTML or `true` to include a clipboard header. Both calls return a string. The header gives the UTF-8 byte offsets of the surrounding HTML (`StartHTML` and `EndHTML`) and the content to paste (`StartFragment` and `EndFragment`).

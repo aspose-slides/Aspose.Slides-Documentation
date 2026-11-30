@@ -530,6 +530,31 @@ The second portion retains `color:#ff0000`, `font-size:18pt`, and `font-weight:b
 
 Open the files in the same browser to compare them. In the two restricted modes, omitted CSS properties are resolved by the destination page's styles or browser defaults, so the resulting appearance depends on where the HTML is used.
 
+### **Save Exported Paragraphs as UTF-8 HTML**
+
+[TextToHtmlConversionOptions.encoding_name](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/encoding_name/) sets the charset declared in the HTML string returned by [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/). When you save that string, the `encoding` argument to Python's `open` determines how the text is written to disk. Use UTF-8 for both so the browser can decode multilingual text correctly.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+    
+    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 0, 0, 400, 100)
+    shape.text_frame.text = "Café | Ωω | 日本語 | 😀"
+
+    options = slides.export.TextToHtmlConversionOptions()
+    options.encoding_name = "utf-8"
+    options.add_clipboard_fragment_header = False
+
+    paragraphs = shape.text_frame.paragraphs
+    html = paragraphs.export_to_html(0, paragraphs.count, options)
+    with open("paragraphs.html", "w", encoding="utf-8") as html_stream:
+        html_stream.write(html)
+```
+
+The saved file declares `charset=utf-8` and contains UTF-8 bytes. Opening `paragraphs.html` in a browser preserves the text “Café | Ωω | 日本語 | 😀”.
+
 ### **Generate an HTML Clipboard Fragment**
 
 [ParagraphCollection.export_to_html](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphcollection/export_to_html/) returns an HTML string. Set [TextToHtmlConversionOptions.add_clipboard_fragment_header](https://reference.aspose.com/slides/python-net/aspose.slides.export/texttohtmlconversionoptions/add_clipboard_fragment_header/) to `False` for ordinary HTML or `True` to include the Windows clipboard header. The header gives the UTF-8 byte offsets of the surrounding HTML (`StartHTML` and `EndHTML`) and the fragment to paste (`StartFragment` and `EndFragment`).
