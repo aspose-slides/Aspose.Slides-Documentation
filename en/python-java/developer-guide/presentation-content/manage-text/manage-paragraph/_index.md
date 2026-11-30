@@ -651,6 +651,43 @@ The second portion retains `color:#ff0000`, `font-size:18pt`, and `font-weight:b
 
 Open the files in the same browser to compare them. In the two restricted modes, omitted CSS properties are resolved by the destination page's styles or browser defaults, so the resulting appearance depends on where the HTML is used.
 
+### **Save Exported Paragraphs as UTF-8 HTML**
+
+[TextToHtmlConversionOptions.setEncodingName](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setEncodingName) sets the charset declared in the HTML string returned by [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). Use the same encoding when writing the string to a file so the browser can decode multilingual text correctly.
+
+```python
+from pathlib import Path
+
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType, TextToHtmlConversionOptions
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 400, 100)
+    text_frame = shape.getTextFrame()
+    text_frame.setText("Café | Ωω | 日本語 | 😀")
+
+    encoding = "UTF-8"
+    options = TextToHtmlConversionOptions()
+    options.setEncodingName(encoding)
+    options.setAddClipboardFragmentHeader(False)
+
+    paragraphs = text_frame.getParagraphs()
+    html = str(paragraphs.exportToHtml(0, paragraphs.getCount(), options))
+    Path("paragraphs.html").write_text(html, encoding=encoding)
+finally:
+    presentation.dispose()
+```
+
+The saved file declares UTF-8 and contains UTF-8 bytes. Opening `paragraphs.html` in a browser displays “Café | Ωω | 日本語 | 😀”.
+
 ### **Generate an HTML Clipboard Fragment**
 
 Use [TextToHtmlConversionOptions.setAddClipboardFragmentHeader](https://reference.aspose.com/slides/python-java/aspose.slides/texttohtmlconversionoptions/#setAddClipboardFragmentHeader) to choose the output format of [ParagraphCollection.exportToHtml](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphcollection/#exportToHtml). With `False`, the method returns ordinary HTML. With `True`, it prepends a Windows clipboard header. The `StartHTML` and `EndHTML` fields give the UTF-8 byte offsets of the HTML. The `StartFragment` and `EndFragment` fields delimit the content to paste.
