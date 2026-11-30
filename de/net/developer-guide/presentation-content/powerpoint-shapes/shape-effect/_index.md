@@ -9,26 +9,26 @@ keywords:
 - Schatteneffekt
 - Reflexionseffekt
 - Leuchteffekt
-- Weiche Kanten-Effekt
+- Weiche Kanten
 - Effektformat
 - PowerPoint
 - Präsentation
 - .NET
 - C#
 - Aspose.Slides
-description: "Transformieren Sie Ihre PPT- und PPTX-Dateien mit erweiterten Formeffekten mithilfe von Aspose.Slides für .NET — erstellen Sie in Sekundenschnelle eindrucksvolle, professionelle Folien."
+description: "Transformieren Sie Ihre PPT- und PPTX-Dateien mit erweiterten Formeffekten mithilfe von Aspose.Slides für .NET – erstellen Sie in Sekundenschnelle eindrucksvolle, professionelle Folien."
 ---
-## **Einleitung**
+## **Einführung**
 
-Während Effekte in PowerPoint verwendet werden können, um eine Form hervorzuheben, unterscheiden sie sich von [Füllungen](/slides/de/net/shape-formatting/#gradient-fill) oder Konturen. Mit PowerPoint‑Effekten können Sie überzeugende Spiegelungen einer Form erzeugen, das Leuchten einer Form verbreiten usw.
+Während Effekte in PowerPoint verwendet werden können, um eine Form hervorzuheben, unterscheiden sie sich von [Füllungen](/slides/de/net/shape-formatting/#gradient-fill) oder Umrandungen. Mit PowerPoint‑Effekten können Sie überzeugende Spiegelungen einer Form erzeugen, das Leuchten einer Form verbreiten usw.
 
-![Shape effect](shape-effect.png)
+![Formeffekt](shape-effect.png)
 
 PowerPoint bietet sechs Effekte, die auf Formen angewendet werden können. Sie können einer Form einen oder mehrere Effekte zuweisen.
 
-Einige Kombinationen von Effekten sehen besser aus als andere. Aus diesem Grund verfügt PowerPoint über Optionen unter **Preset**. Die Preset‑Optionen stellen im Wesentlichen eine bewährte, gut aussehende Kombination von zwei oder mehr Effekten dar. Auf diese Weise müssen Sie beim Auswählen eines Presets keine Zeit damit verbringen, verschiedene Effekte zu testen oder zu kombinieren, um eine ansprechende Kombination zu finden.
+Einige Kombinationen von Effekten sehen besser aus als andere. Aus diesem Grund verfügt PowerPoint über Optionen unter **Voreinstellung**. Die Voreinstellungs‑Optionen sind im Wesentlichen eine bewährte, gut aussehende Kombination aus zwei oder mehr Effekten. Auf diese Weise müssen Sie beim Auswählen einer Voreinstellung nicht mehr Zeit damit verbringen, verschiedene Effekte zu testen oder zu kombinieren, um eine ansprechende Kombination zu finden.
 
-Aspose.Slides stellt Eigenschaften und Methoden in der Klasse [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) bereit, mit denen Sie dieselben Effekte auf Formen in PowerPoint‑Präsentationen anwenden können.
+Aspose.Slides stellt Eigenschaften und Methoden in der Klasse [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) zur Verfügung, mit denen Sie dieselben Effekte auf Formen in PowerPoint‑Präsentationen anwenden können.
 
 ## **Schatteneffekt anwenden**
 
@@ -36,9 +36,10 @@ Aspose.Slides für .NET unterstützt äußere und innere Schatten für Formen. S
 
 ### **Äußeren Schatten anwenden**
 
-Verwenden Sie einen äußeren Schatten, um eine Karte oder ein Panel gegenüber dem Folienhintergrund hervorzuheben. Der Schatten erstreckt sich über die Kanten der Form hinaus und erzeugt den Eindruck, dass die Form über die Folie gehoben ist. Passen Sie Farbe, Richtung, Abstand und Weichzeichnungsradius an die Beleuchtung und das Design Ihrer Vorlage an.
+Verwenden Sie einen äußeren Schatten, um eine Karte oder ein Feld gegenüber dem Folienhintergrund hervorzuheben. Der Schatten erstreckt sich über die Kanten der Form hinaus und erzeugt den Eindruck, dass die Form über der Folie schwebt. Passen Sie Farbe, Richtung, Abstand und Weichzeichnungsradius an die Beleuchtung und das Styling Ihrer Vorlage an.
 
-Dieser C#‑Code zeigt, wie man den [äußerer Schatten‑Effekt](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) auf ein Rechteck anwendet:
+Dieser C#‑Code zeigt, wie man den [Außen‑Schatten‑Effekt](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) auf ein Rechteck anwendet:
+
 ```c#
 using System.Drawing;
 using Aspose.Slides;
@@ -56,13 +57,14 @@ shape.EffectFormat.OuterShadowEffect.Direction = 45;
 presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Shadow effect](shadow_effect.png)
+![Schatteneffekt](shadow_effect.png)
 
-#### **Steuerung der Schattenrichtung bei Drehung einer Form**
+#### **Steuerung der Schattenrichtung bei Rotation einer Form**
 
-Standardmäßig ist [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, sodass sich der Schatten mit der Form dreht. Um Formen mit unterschiedlichen Drehungen aus derselben Richtung beleuchtet erscheinen zu lassen, setzen Sie diese Eigenschaft auf `false` und geben Sie ihren Schatten dieselbe [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
+Standardmäßig ist [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, sodass der Schatten mit der Form rotiert. Damit Formen mit unterschiedlichen Drehungen aus derselben Richtung beleuchtet erscheinen, setzen Sie diese Eigenschaft auf `false` und geben Sie ihren Schatten dieselbe [Richtung](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
 Das Beispiel erstellt zwei Pfeile mit grauen Schatten, die nach rechts versetzt sind (`Direction = 0`). Anschließend wird die Folie dupliziert und beide Pfeile um 90° im Uhrzeigersinn gedreht.
+
 ```csharp
 using System.Drawing;
 using Aspose.Slides;
@@ -95,17 +97,18 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-Auf der zweiten Folie wirft der linke Pfeil seinen Schatten nach unten, während der rechte Pfeil seinen Schatten weiterhin nach rechts wirft. Die eingestellte Richtung bleibt für beide Schatten bei 0°.
+Auf der zweiten Folie wirft der linke Pfeil seinen Schatten nach unten, während der rechte Pfeil seinen Schatten weiterhin nach rechts wirft. Die konfigurierte Richtung bleibt für beide Schatten bei 0°.
 
-![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
+![PowerPoint‑Darstellung vor und nach einer 90°‑Rotation. Beide Schatten beginnen rechts. Nach der Rotation verschiebt sich der Schatten unter den linken Pfeil und bleibt rechts vom rechten Pfeil.](arrow-shadow-rotation.png)
 
 ### **Inneren Schatten anwenden**
 
-Wenn Sie das visuelle Design einer Vorlage reproduzieren, verwenden Sie einen inneren Schatten, um einer Karte oder einem Panel ein vertieftes Aussehen zu verleihen. Ein äußerer Schatten erstreckt sich außerhalb der Form und lässt sie erhöht erscheinen, während ein innerer Schatten die Innenseiten ihrer Kanten abschattet.
+Wenn Sie das visuelle Design einer Vorlage reproduzieren, verwenden Sie einen inneren Schatten, um einer Karte oder einem Feld ein vertieftes Erscheinungsbild zu verleihen. Ein äußerer Schatten erstreckt sich außerhalb der Form und lässt sie erhöht wirken, während ein innerer Schatten die Innenseiten ihrer Kanten abdunkelt.
 
-Rufen Sie [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) auf und konfigurieren Sie [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Größere Werte erzeugen weichere Kanten.
+Rufen Sie [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) auf und konfigurieren Sie anschließend [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Größere Werte erzeugen weichere Kanten.
 
 Dieses C#‑Beispiel erstellt eine hellblaue Karte mit einem dunkelgrauen inneren Schatten und speichert sie als PPTX‑Datei:
+
 ```csharp
 using System.Drawing;
 using Aspose.Slides;
@@ -129,15 +132,16 @@ shadow.BlurRadius = 6;
 presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
+![Hellblaues Rechteck mit innerem Schatten](inner_shadow_effect.png)
 
 Um den inneren Schatten zu entfernen, rufen Sie [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) im Effektformat der Form auf.
 
-### **Voreingestellten Schatten anwenden, ändern und entfernen**
+### **Voreinstellungs‑Schatten anwenden, ändern und entfernen**
 
-Rufen Sie [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) auf und setzen Sie [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) auf einen benannten [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Um den Stil zu wechseln, ändern Sie das Preset derselben Form. Rufen Sie [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) auf, um den Schatten zu entfernen, wobei Füllung und Kontur erhalten bleiben.
+Rufen Sie [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) auf und setzen Sie [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) auf einen benannten [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Um den Stil zu wechseln, ändern Sie die Voreinstellung an derselben Form. Rufen Sie [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) auf, um den Schatten zu entfernen und gleichzeitig Füllung und Kontur beizubehalten.
 
-Dieses Beispiel behält in jeder Phase eine Kopie des Rechtecks. Beide Schatten sind um 10 Punkte versetzt. Eine Richtung von 225° positioniert den ersten Schatten oberhalb und links vom Rechteck, und 45° positioniert den zweiten darunter und rechts.
+Dieses Beispiel behält in jeder Phase eine Kopie des Rechtecks bei. Beide Schatten sind um 10 Punkte versetzt. Eine Richtung von 225° positioniert den ersten Schatten oberhalb und links vom Rechteck, und 45° positioniert den zweiten unterhalb und rechts.
+
 ```csharp
 using System.Drawing;
 using Aspose.Slides;
@@ -178,15 +182,16 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| Original | Erstes Preset | Zweites Preset | Nach Entfernung |
+| Original | Erste Voreinstellung | Zweite Voreinstellung | Nach Entfernung |
 | :---: | :---: | :---: | :---: |
-| ![Kein Schatten](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Kein Schatten nach Entfernung](preset_shadow_removed.png) |
+| ![Kein Schatten](preset_shadow_original.png) | ![Schatten oben links](preset_shadow_top_left.png) | ![Schatten unten rechts](preset_shadow_bottom_right.png) | ![Kein Schatten nach Entfernung](preset_shadow_removed.png) |
 
 ## **Reflexionseffekt anwenden**
 
-Um in Aspose.Slides für .NET einen Reflexionseffekt anzuwenden, können Sie einer Form eine spiegelähnliche Reflexion hinzufügen und Parameter wie Abstand, Transparenz und Größe anpassen. Dieser Effekt verbessert die Ästhetik Ihrer Präsentationen, indem er Formen ein polierteres und anspruchsvolleres Aussehen verleiht. Er lässt sich mit einfachem Code leicht implementieren, sodass er schnell auf mehrere Elemente angewendet werden kann, um ein konsistentes Design zu erzielen.
+Um in Aspose.Slides für .NET einen Reflexionseffekt anzuwenden, können Sie Formen eine spiegelartige Reflexion hinzufügen und Parameter wie Abstand, Transparenz und Größe anpassen. Dieser Effekt verbessert die Ästhetik Ihrer Präsentationen, indem er Formen ein polierteres und anspruchsvolleres Aussehen verleiht. Er lässt sich leicht mit einfachem Code implementieren und ermöglicht eine schnelle Anwendung auf mehrere Elemente für ein einheitliches Design.
 
 Dieser C#‑Code zeigt, wie man den [Reflexionseffekt](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) auf eine Form anwendet:
+
 ```c#
 using Aspose.Slides;
 using Aspose.Slides.Export;
@@ -204,13 +209,14 @@ shape.EffectFormat.ReflectionEffect.BlurRadius = 2;
 presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Reflection effect](reflection_effect.png)
+![Reflexionseffekt](reflection_effect.png)
 
 ## **Leuchteffekt anwenden**
 
-Um einen Leuchteffekt auf eine Form in Aspose.Slides für .NET anzuwenden, können Sie einen weichen, leuchtenden Aura um Formen hinzufügen und Eigenschaften wie Farbe und Größe anpassen. Dieser Effekt hilft, Formen hervorzuheben und ein attraktives, auffälliges visuelles Element zu Ihrer Präsentation hinzuzufügen. Er lässt sich mit minimalem Code leicht implementieren und verbessert das Gesamtbild Ihrer Folien.
+Um in Aspose.Slides für .NET einen Leuchteffekt auf eine Form anzuwenden, können Sie eine sanfte, leuchtende Aura um Formen hinzufügen und Eigenschaften wie Farbe und Größe anpassen. Dieser Effekt lässt Formen hervorstechen und fügt Ihrer Präsentation ein attraktives, auffälliges visuelles Element hinzu. Er lässt sich mit minimalem Code leicht implementieren und verbessert das Gesamterscheinungsbild Ihrer Folien.
 
 Dieser C#‑Code zeigt, wie man den [Leuchteffekt](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) auf eine Form anwendet:
+
 ```c#
 using System.Drawing;
 using Aspose.Slides;
@@ -227,13 +233,14 @@ shape.EffectFormat.GlowEffect.Radius = 15;
 presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Glow effect](glow_effect.png)
+![Leuchteffekt](glow_effect.png)
 
 ## **Weiche Kanten‑Effekt anwenden**
 
-Um in Aspose.Slides für .NET einen Weiche‑Kanten‑Effekt anzuwenden, können Sie einen sanften, verwischten Übergang um die Kanten einer Form erzeugen. Dieser Effekt verleiht ein dezenteres und verfeinertes Aussehen, ideal für Designs, die ein sanftes, weicheres Erscheinungsbild benötigen. Sie können Parameter wie den Radius einfach anpassen, um den gewünschten Effekt bei verschiedenen Formen in Ihrer Präsentation zu erzielen.
+Um in Aspose.Slides für .NET einen weiche‑Kanten‑Effekt anzuwenden, können Sie einen sanften, unscharfen Übergang um die Kanten einer Form erzeugen. Dieser Effekt verleiht ein dezenteres und anspruchsvolleres Aussehen, ideal für Designs, die ein sanftes, weicheres Erscheinungsbild benötigen. Sie können Parameter wie den Radius leicht anpassen, um den gewünschten Effekt bei verschiedenen Formen in Ihrer Präsentation zu erzielen.
 
-Dieser C#‑Code zeigt, wie man den [weiche Kanten](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) auf eine Form anwendet:
+Dieser C#‑Code zeigt, wie man die [weichen Kanten](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) auf eine Form anwendet:
+
 ```c#
 using Aspose.Slides;
 using Aspose.Slides.Export;
@@ -248,19 +255,20 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![Weiche Kanten‑Effekt](soft_edges_effect.png)
 
-## **Unschärfe‑Effekt anwenden**
+## **Weichzeichnungs‑Effekt anwenden**
 
-Verwenden Sie die Formunschärfe, um die Füllung und Kontur einer Form zu erweichern, wobei die Form bearbeitbar bleibt. Rufen Sie [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) im Effektformat der Form auf. Der Radius wird in Punkten (1/72 Zoll) gemessen: Verwenden Sie einen nichtnegativen Wert, wobei größere Werte eine stärkere Unschärfe erzeugen. Ein Radius von null lässt das Aussehen unverändert.
+Verwenden Sie Form‑Weichzeichnung, um die Füllung und Kontur einer Form zu mildern und die Form dennoch editierbar zu halten. Rufen Sie [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) im Effektformat der Form auf. Der Radius wird in Punkten (1/72 Zoll) gemessen: Verwenden Sie einen nicht‑negativen Wert, wobei größere Werte eine stärkere Weichzeichnung erzeugen. Ein Radius von Null lässt das Aussehen unverändert.
 
-Die Einstellung [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) steuert die sichtbaren Grenzen des Effekts. Bei `false` wird die Unschärfe auf die ursprünglich gemalten Grenzen, einschließlich der Kontur, zugeschnitten. Bei `true` kann die Unschärfe über diese Grenzen hinausreichen. Keine der beiden Einstellungen ändert die Position oder die Abmessungen der Form.
+Die Einstellung [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) steuert die sichtbaren Grenzen des Effekts. Bei `false` wird die Weichzeichnung auf die ursprünglich gemalten Grenzen, einschließlich der Kontur, abgeschnitten. Bei `true` kann die Weichzeichnung über diese Grenzen hinausgehen. Keine der Einstellungen ändert die Position oder die Abmessungen der Form.
 
 Der nachstehende Vergleich verwendet durchgehend dieselbe Füllung, Kontur und Formabmessungen. Die obere Zeile verwendet `grow = false`; die untere Zeile verwendet `grow = true`.
 
-![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
+![Originales Rechteck im Vergleich mit Weichzeichnungsradien von 5 und 15 Punkten, bei deaktiviertem und aktiviertem Grow](shape_blur_comparison.png)
 
-Dieses C#‑Beispiel erstellt ein orangefarbenes Rechteck mit einer dunkelblauen Kontur, wendet eine 5‑Punkte‑Unschärfe an und aktualisiert es anschließend mittels erneutem Aufruf von [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) auf eine 15‑Punkte‑Unschärfe. Es speichert beide unscharfen Zustände, ruft dann [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) auf und speichert die Form ohne Unschärfe.
+Dieses C#‑Beispiel erstellt ein orangefarbenes Rechteck mit einer dunkelblauen Kontur, wendet eine 5‑Punkte‑Weichzeichnung an und aktualisiert es anschließend auf eine 15‑Punkte‑Weichzeichnung, indem es erneut [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) aufruft. Es speichert beide weichgezeichneten Zustände, ruft dann [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) auf und speichert die Form ohne Weichzeichnung.
+
 ```csharp
 using System.Drawing;
 using Aspose.Slides;
@@ -286,17 +294,59 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-Formunschärfe wirkt sowohl auf die Füllung als auch auf die Kontur. Ein weiche‑Kanten‑Effekt verblasst die Kanten der Form, während Schattenunschärfe nur den Schatten weichzeichnet. Bildtransformations‑Effekte wirken auf Bildinhalte; dieses Beispiel wendet die Unschärfe direkt auf das Effektformat der Form an, ohne die Form in ein Bild zu konvertieren.
+Form‑Weichzeichnung wirkt sich gleichzeitig auf Füllung und Kontur aus. Ein Weiche‑Kanten‑Effekt verblasst die Kanten der Form, während Schatten‑Weichzeichnung nur den Schatten mildert. Bildtransformations‑Effekte arbeiten am Bildinhalt; dieses Beispiel wendet Weichzeichnung direkt auf das Effektformat der Form an, ohne die Form in ein Bild zu konvertieren.
+
+## **Füll‑Overlay anwenden**
+
+Das [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) einer Form definiert deren Basisfüllung. Rufen Sie [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) auf, um eine zweite Füllung hinzuzufügen. Verwenden Sie das [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) des [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/), um die Overlay‑Farbe festzulegen. Seine [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/)‑Eigenschaft nimmt einen [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/)-Wert entgegen, der steuert, wie die beiden Füllungen kombiniert werden.
+
+Das Beispiel behält das ursprüngliche blaue Rechteck zum Vergleich bei. Es wendet ein einfarbiges Korallen‑Overlay auf eine Kopie an, ändert dann nur den Blend‑Modus bei der nächsten Kopie. In der letzten Kopie entfernt [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) das Overlay, um die Basisfüllung sichtbar zu machen.
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+In PowerPoint verdunkelt `Multiply` das blaue Rechteck und `Screen` hellt es auf. Nach dem Entfernen des Overlays entspricht das letzte Rechteck dem ursprünglichen.
+
+![Vier Rechtecke in PowerPoint, von links nach rechts: ursprüngliches Blau, mit Multiply verdunkelt, mit Screen aufgehellt und wieder Blau nach Entfernen des Overlays](fill_overlay_comparison.png)
 
 ## **FAQ**
 
 **Kann ich mehrere Effekte auf dieselbe Form anwenden?**
 
-Ja, Sie können verschiedene Effekte, wie Schatten, Reflexion und Leuchteffekt, auf einer einzelnen Form kombinieren, um ein dynamischeres Erscheinungsbild zu erzeugen.
+Ja, Sie können verschiedene Effekte, wie Schatten, Reflexion und Leuchten, auf einer einzigen Form kombinieren, um ein dynamischeres Erscheinungsbild zu erzeugen.
 
 **Auf welche Formen kann ich Effekte anwenden?**
 
-Sie können Effekte auf verschiedene Formen anwenden, einschließlich AutoFormen, Diagrammen, Tabellen, Bildern, SmartArt‑Objekten, OLE‑Objekten und mehr.
+Sie können Effekte auf verschiedene Formen anwenden, einschließlich Autoformen, Diagrammen, Tabellen, Bildern, SmartArt‑Objekten, OLE‑Objekten und mehr.
 
 **Kann ich Effekte auf gruppierte Formen anwenden?**
 

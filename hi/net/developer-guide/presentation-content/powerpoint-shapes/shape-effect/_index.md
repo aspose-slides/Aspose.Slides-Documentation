@@ -9,36 +9,36 @@ keywords:
 - छाया प्रभाव
 - परावर्तन प्रभाव
 - चमक प्रभाव
-- नरम किनारे प्रभाव
-- प्रभाव स्वरूप
+- मुलायम किनारे प्रभाव
+- इफ़ेक्ट फ़ॉर्मेट
 - PowerPoint
 - प्रस्तुति
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET का उपयोग करके उन्नत आकार प्रभावों के साथ अपने PPT और PPTX फ़ाइलों को बदलें—सेकंडों में प्रभावशाली, पेशेवर स्लाइड बनाएं।"
+description: "Aspose.Slides for .NET का उपयोग करके अपने PPT और PPTX फ़ाइलों को उन्नत आकार प्रभावों से बदलें-सेकंड में प्रभावशाली, पेशेवर स्लाइड बनाएं।"
 ---
 ## **परिचय**
 
-PowerPoint में प्रभावों को किसी आकार को उभारा बनाने के लिए उपयोग किया जा सकता है, लेकिन वे [भरण](/slides/hi/net/shape-formatting/#gradient-fill) या outlines से अलग होते हैं। PowerPoint प्रभावों का उपयोग करके आप आकार पर विश्वसनीय परावर्तन, आकार की चमक आदि बना सकते हैं।
+PowerPoint में इफ़ेक्ट्स का उपयोग किसी आकार को प्रमुख बनाने के लिए किया जा सकता है, लेकिन ये [भराव](/slides/hi/net/shape-formatting/#gradient-fill) या outlines से अलग होते हैं। PowerPoint इफ़ेक्ट्स का उपयोग करके आप किसी आकार पर विश्वासयोग्य प्रतिबिंब बना सकते हैं, आकार की चमक फैलाना आदि कर सकते हैं।
 
 ![आकार प्रभाव](shape-effect.png)
 
-PowerPoint छह प्रभाव प्रदान करता है जिन्हें आकारों पर लागू किया जा सकता है। आप एक आकार पर एक या अधिक प्रभाव लागू कर सकते हैं।
+PowerPoint छह इफ़ेक्ट्स प्रदान करता है जिन्हें आकारों पर लागू किया जा सकता है। आप एक या अधिक इफ़ेक्ट्स को एक आकार पर लागू कर सकते हैं।
 
-कुछ प्रभाव संयोजन दूसरों की तुलना में बेहतर दिखते हैं। इसलिए, PowerPoint में **Preset** के अंतर्गत विकल्प होते हैं। Preset विकल्प मूलतः दो या अधिक प्रभावों के निर्धारित अच्छे दिखने वाले संयोजन होते हैं। इस प्रकार, किसी Preset को चुनकर आपको विभिन्न प्रभावों को परीक्षण या संयोजन करने में समय बर्बाद नहीं करना पड़ेगा।
+कुछ इफ़ेक्ट्स के संयोजन दूसरों की तुलना में बेहतर दिखते हैं। इस कारण से PowerPoint में **Preset** के तहत विकल्प होते हैं। Preset विकल्प मूलतः दो या अधिक इफ़ेक्ट्स के ज्ञात सुन्दर संयोजन होते हैं। इस प्रकार, प्रीसेट चुनने से आपको विभिन्न इफ़ेक्ट्स का परीक्षण या संयोजन करने में समय बर्बाद नहीं करना पड़ेगा।
 
-Aspose.Slides में [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) क्लास के अंतर्गत प्रॉपर्टी और मेथड उपलब्ध हैं जो आपको PowerPoint प्रस्तुतियों में आकारों पर समान प्रभाव लागू करने देते हैं।
+Aspose.Slides [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) क्लास के तहत गुण और मेथड्स प्रदान करता है जो आपको PowerPoint प्रस्तुतियों में आकारों पर समान इफ़ेक्ट्स लागू करने की अनुमति देते हैं।
 
 ## **छाया प्रभाव लागू करें**
 
-Aspose.Slides for .NET आकारों के लिए बाहरी और आंतरिक छायाओं का समर्थन करता है। आप उनके रंग, दिशा, दूरी और ब्लर त्रिज्या को अपने प्रस्तुतिकरण के डिजाइन से मेल खाने के लिए अनुकूलित कर सकते हैं।
+Aspose.Slides for .NET आकारों के लिए बाहरी और आंतरिक छाया का समर्थन करता है। आप उनके रंग, दिशा, दूरी और ब्लर त्रिज्या को अपनी प्रस्तुति की डिज़ाइन के अनुसार अनुकूलित कर सकते हैं।
 
 ### **बाहरी छाया लागू करें**
 
-बाहरी छाया का उपयोग करके आप किसी कार्ड या पैनल को स्लाइड पृष्ठभूमि के विरुद्ध उभारा बना सकते हैं। छाया आकार के किनारों से बाहर तक विस्तारित होती है, जिससे ऐसा प्रभाव मिलता है कि आकार स्लाइड से उठाया गया है। इस रंग, दिशा, दूरी और ब्लर त्रिज्या को अपने टेम्पलेट की रोशनी और शैली से मेल खाने के लिए समायोजित करें।
+एक बाहरी छाया का उपयोग करके कार्ड या पैनल को स्लाइड पृष्ठभूमि के मुकाबले प्रमुख बना सकते हैं। छाया आकार के किनारों से परे तक विस्तारित होती है, जिससे ऐसा प्रभाव मिलता है कि आकार स्लाइड के ऊपर उठा हुआ है। रंग, दिशा, दूरी और ब्लर त्रिज्या को टेम्प्लेट की प्रकाश व्यवस्था और शैली के अनुसार समायोजित करें।
 
-यह C# कोड दिखाता है कि कैसे एक आयत पर [बाहरी छाया प्रभाव](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) लागू किया जाए:
+यह C# कोड दिखाता है कि कैसे [बाहरी छाया प्रभाव](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) को एक आयत में लागू किया जाए:
 
 ```c#
 using System.Drawing;
@@ -59,11 +59,11 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 ![छाया प्रभाव](shadow_effect.png)
 
-#### **जब आकार घुमता है तो छाया दिशा को नियंत्रित करें**
+#### **एक आकार घुमाने पर छाया की दिशा नियंत्रित करें**
 
-डिफ़ॉल्ट रूप से, [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true` होता है, इसलिए छाया आकार के साथ घूमती है। विभिन्न घुमाव वाले आकारों को समान दिशा से प्रकाशित दिखाने के लिये, इस प्रॉपर्टी को `false` सेट करें और उनकी छायाओं को समान [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) दें।
+डिफ़ॉल्ट रूप से, [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true` है, इसलिए छाया आकार के साथ घूमती है। विभिन्न घूर्णनों वाले आकारों को समान दिशा से प्रकाशित दिखाने के लिए इस गुण को `false` सेट करें और उनके छायाओं को समान [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) दें।
 
-उदाहरण दो तीर बनाता है जिनकी ग्रे छाया दाईं ओर (`Direction = 0`) स्थित है। फिर यह स्लाइड को डुप्लिकेट करता है और दोनों तीरों को 90° घड़ी की दिशा में घुमाता है।
+उदाहरण दो तीर बनाता है जिनकी ग्रे छायाएँ दाईं ओर ( `Direction = 0` ) ऑफ़सेट होती हैं। फिर स्लाइड को डुप्लिकेट करके दोनों तीरों को 90° क्लॉकवाइस घुमा देता है।
 
 ```csharp
 using System.Drawing;
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-दूसरी स्लाइड पर, बायां तीर अपनी छाया नीचे की ओर डालता है, जबकि दायां तीर अभी भी अपनी छाया दाईं ओर रखता है। दोनों छायाओं की कॉन्फ़िगर की गई दिशा 0° बनी रहती है।
+दूसरी स्लाइड में, बायाँ तीर अपनी छाया नीचे की ओर डालता है, जबकि दायाँ तीर अभी भी अपनी छाया दाईं ओर डालता रहता है। दोनों छायाओं की कॉन्फ़िगर की गई दिशा 0° बनी रहती है।
 
-![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
+![90° घूर्णन से पहले और बाद में PowerPoint रेंडरिंग। दोनों छायाएँ दाईं ओर शुरू होती हैं। घूर्णन के बाद, बायें तीर के नीचे छाया आती है और दायें तीर के दाईं ओर बनी रहती है।](arrow-shadow-rotation.png)
 
 ### **आंतरिक छाया लागू करें**
 
-जब टेम्पलेट की दृश्य शैली को दोहराते हैं, तो आंतरिक छाया का उपयोग करके कार्ड या पैनल को एक अंतर्निहित दिखावट दे सकते हैं। बाहरी छाया आकार के बाहर विस्तारित होकर उसे उठाया हुआ बनाती है, जबकि आंतरिक छाया किनारों के भीतर शेडिंग करती है।
+टेम्प्लेट की दृश्य शैली को पुन: उत्पन्न करते समय, कार्ड या पैनल को प्रतिबिंबित दिखाने के लिए आंतरिक छाया का उपयोग करें। बाहरी छाया आकार के बाहर विस्तारित होती है और इसे उठे हुए दिखाती है, जबकि आंतरिक छाया उसके किनारों के अंदर भाग को शेड करती है।
 
-[EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) को कॉल करें, फिर [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/) को कॉन्फ़िगर करें। बड़ी मानों से नरम किनारे प्राप्त होते हैं।
+[EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) को कॉल करें, फिर [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/) को कॉन्फ़िगर करें। बड़े मान मुलायम किनारे उत्पन्न करते हैं।
 
-यह C# उदाहरण एक हल्के नीले कार्ड पर गहरा ग्रे आंतरिक छाया बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है:
+यह C# उदाहरण हल्के नीले कार्ड को गहरे ग्रे आंतरिक छाया के साथ बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है:
 
 ```csharp
 using System.Drawing;
@@ -134,13 +134,13 @@ presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 
 ![आंतरिक छाया के साथ हल्का नीला आयत](inner_shadow_effect.png)
 
-आंतरिक छाया हटाने के लिये, आकार के effect format पर [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) को कॉल करें।
+आंतरिक छाया को हटाने के लिए, आकार के इफ़ेक्ट फ़ॉर्मेट पर [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) को कॉल करें।
 
-### **Preset छाया लागू करें, बदलें और हटाएँ**
+### **प्रीसेट छाया लागू करें, बदलें, और हटाएँ**
 
-[EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) को कॉल करें और [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) को किसी नामित [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) पर सेट करें। शैली बदलने के लिये, वही आकार पर प्रीसेट बदलें। छाया को हटाने और fill व outline को बरकरार रखने के लिये [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) को कॉल करें।
+[EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) को कॉल करें और [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) को नामित [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) पर सेट करें। शैलियों को बदलने के लिए, उसी आकार पर प्रीसेट बदलें। छाया को हटाने और भराव तथा आउटलाइन को बनाए रखने के लिए [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) को कॉल करें।
 
-यह उदाहरण प्रत्येक चरण पर आयत की एक प्रति रखता है। दोनों छायाएँ 10 पॉइंट द्वारा ऑफ़सेट की गई हैं। 225° की दिशा पहली छाया को आयत के ऊपर और बाईं ओर रखती है, और 45° दिशा दूसरी छाया को नीचे और दाईं ओर रखती है।
+यह उदाहरण प्रत्येक चरण पर आयत की एक प्रति रखता है। दोनों छायाएँ 10 पॉइंट द्वारा ऑफ़सेट होती हैं। 225° दिशा पहली छाया को आयत के ऊपर और बाईं ओर रखती है, और 45° दिशा दूसरी को नीचे और दाईं ओर रखती है।
 
 ```csharp
 using System.Drawing;
@@ -182,15 +182,15 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| मूल | पहला Preset | दूसरा Preset | हटाने के बाद |
+| मूल | पहला प्रीसेट | दूसरा प्रीसेट | हटाने के बाद |
 | :---: | :---: | :---: | :---: |
-| ![कोई छाया नहीं](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
+| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपरी बायाँ ड्रॉप शैडो](preset_shadow_top_left.png) | ![निचला दायाँ ड्रॉप शैडो](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
 
 ## **परावर्तन प्रभाव लागू करें**
 
-Aspose.Slides for .NET में परावर्तन प्रभाव लागू करने के लिये आप आकारों पर एक दर्पण‑समान परावर्तन जोड़ सकते हैं, दूरी, पारदर्शिता और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह प्रभाव आपके प्रस्तुतियों की सौंदर्यशास्त्र को बढ़ाता है, आकारों को अधिक परिष्कृत दिखावट देता है। यह सरल कोड के साथ सहजता से लागू किया जा सकता है, जिससे कई तत्वों पर निरंतर डिज़ाइन के लिये तेज़ी से लागू किया जा सके।
+Aspose.Slides for .NET में परावर्तन प्रभाव लागू करने के लिए आप आकारों में एक आयना जैसे प्रतिबिंब को जोड़ सकते हैं, दूरी, पारदर्शिता और आकार जैसे पैरामीटर को समायोजित कर सकते हैं। यह प्रभाव आपके प्रस्तुतियों की सौंदर्यशास्त्र को बेहतर बनाता है, जिससे आकार अधिक परिष्कृत दिखते हैं। इसे सरल कोड के साथ लागू करना आसान है, जिससे कई तत्वों में सुसंगत डिज़ाइन जल्दी प्राप्त होता है।
 
-यह C# कोड दिखाता है कि कैसे एक आकार पर [paravartan effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) लागू किया जाए:
+यह C# कोड दिखाता है कि कैसे [परावर्तन प्रभाव](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) को एक आकार में लागू किया जाए:
 
 ```c#
 using Aspose.Slides;
@@ -213,9 +213,9 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ## **चमक प्रभाव लागू करें**
 
-Aspose.Slides for .NET में किसी आकार पर चमक प्रभाव लागू करने के लिये आप आकार के आसपास एक नरम, उज्ज्वल आभा जोड़ सकते हैं, रंग और आकार जैसी प्रॉपर्टी को समायोजित कर सकते हैं। यह प्रभाव आकारों को उभारा बनाता है और आपके प्रस्तुतिकरण में आकर्षक दृश्य तत्व जोड़ता है। यह न्यूनतम कोड के साथ आसान कार्यान्वयन प्रदान करता है, जिससे आपके स्लाइडों की कुल दिखावट सुधरती है।
+Aspose.Slides for .NET में किसी आकार पर चमक प्रभाव लागू करने के लिए आप आकारों के चारों ओर एक नरम, प्रकाशमान आभा जोड़ सकते हैं, रंग और आकार जैसी विशेषताओं को समायोजित कर सकते हैं। यह प्रभाव आकारों को प्रमुख बनाता है और आपके प्रस्तुति में आकर्षक दृश्य तत्व जोड़ता है। न्यूनतम कोड के साथ इसे लागू करना आसान है, जिससे आपकी स्लाइड्स का समग्र रूप बेहतर होता है।
 
-यह C# कोड दिखाता है कि कैसे एक आकार पर [glow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) लागू किया जाए:
+यह C# कोड दिखाता है कि कैसे [चमक प्रभाव](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) को एक आकार में लागू किया जाए:
 
 ```c#
 using System.Drawing;
@@ -235,11 +235,11 @@ presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 
 ![चमक प्रभाव](glow_effect.png)
 
-## **नरम किनारे प्रभाव लागू करें**
+## **मुलायम किनारे प्रभाव लागू करें**
 
-Aspose.Slides for .NET में नरम किनारे प्रभाव लागू करने के लिये आप आकार के किनारों के चारों ओर एक सुगम, धुंधले संक्रमण बना सकते हैं। यह प्रभाव अधिक सूक्ष्म और परिष्कृत दिखावट जोड़ता है, जो उन डिज़ाइनों के लिये उपयुक्त है जिन्हें हल्का, नरम रूप चाहिए। आप radius जैसे पैरामीटर को आसानी से समायोजित कर विभिन्न आकारों में इच्छित प्रभाव प्राप्त कर सकते हैं।
+Aspose.Slides for .NET में मुलायम किनारे प्रभाव लागू करने के लिए आप आकार के किनारों के आसपास एक सुगम, धुंधला संक्रमण बना सकते हैं। यह प्रभाव अधिक सूक्ष्म और परिष्कृत दिखावट जोड़ता है, जो उन डिज़ाइन के लिए उपयुक्त है जिनमें कोमल, नरम उपस्थिति चाहिए। आप विभिन्न आकारों में वांछित प्रभाव पाने के लिए त्रिज्या जैसे पैरामीटर को आसानी से समायोजित कर सकते हैं।
 
-यह C# कोड दिखाता है कि कैसे एक आकार पर [soft edges](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) लागू किया जाए:
+यह C# कोड दिखाता है कि कैसे [मुलायम किनारे](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) को एक आकार में लागू किया जाए:
 
 ```c#
 using Aspose.Slides;
@@ -255,19 +255,19 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![नरम किनारे प्रभाव](soft_edges_effect.png)
+![मुलायम किनारे प्रभाव](soft_edges_effect.png)
 
 ## **ब्लर प्रभाव लागू करें**
 
-आकार ब्लर का उपयोग करके आकार की fill और outline को मुलायम किया जा सकता है जबकि आकार को संपादन योग्य रखा जाता है। shape के effect format पर [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) को कॉल करें। radius पॉइंट में मापा जाता है (1/72 इंच): एक गैर‑नकारात्मक मान उपयोग करें, बड़ी मान बड़ी ब्लर देता है। radius शून्य रखने पर स्वरूप अपरिवर्तित रहता है।
+आकार ब्लर का उपयोग करके आप आकार के भराव और आउटलाइन को नरम कर सकते हैं, जबकि आकार को संपादन योग्य रखते हैं। आकार के इफ़ेक्ट फ़ॉर्मेट पर [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) को कॉल करें। त्रिज्या पॉइंट्स में मापी जाती है (1/72 इंच): एक गैर-नकारात्मक मान उपयोग करें, बड़े मान अधिक मजबूत ब्लर उत्पन्न करते हैं। शून्य त्रिज्या का अर्थ है कोई परिवर्तन नहीं।
 
-[Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) सेटिंग प्रभाव की दृश्यमान सीमा को नियंत्रित करती है। `false` होने पर, ब्लर मूल चित्रित सीमा तक ही सीमित रहता है, जिसमें outline भी शामिल है। `true` होने पर, ब्लर इन सीमाओं से बाहर तक विस्तारित हो सकता है। इन सेटिंग्स में से कोई भी आकार की स्थिति या माप को बदलती नहीं है।
+[Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) सेटिंग प्रभाव की दृश्यमान सीमाओं को नियंत्रित करती है। `false` के साथ, ब्लर मूल पेंटेड सीमाओं तक ही सीमित रहता है, जिसमें आउटलाइन भी शामिल है। `true` के साथ, ब्लर उन सीमाओं से परे विस्तार कर सकता है। दोनों सेटिंग्स आकार की स्थिति या आयामों को नहीं बदलतीं।
 
-नीचे दिया गया तुलना समान fill, outline और आकार माप का उपयोग करती है। ऊपर की पंक्तियों में `grow = false` है; नीचे की पंक्तियों में `grow = true` है।
+नीचे का तुलना समान भराव, आउटलाइन और आकार आयामों का उपयोग करती है। शीर्ष पंक्ति `grow = false` प्रयोग करती है; निचली पंक्ति `grow = true` प्रयोग करती है।
 
-![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
+![मूल आयत की तुलना 5 और 15 पॉइंट ब्लर त्रिज्या के साथ, जहाँ Grow निष्क्रिय और सक्रिय है](shape_blur_comparison.png)
 
-यह C# उदाहरण एक नारंगी आयत को डार्क ब्लू outline के साथ बनाता है, 5‑पॉइंट ब्लर लागू करता है, फिर फिर से [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) को कॉल करके 15‑पॉइंट ब्लर पर अपडेट करता है। यह दोनों ब्लर स्थितियों को सहेजता है, फिर [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) को कॉल करके बिना ब्लर के आकार को सहेजता है।
+यह C# उदाहरण एक नारंगी आयत को गहरे नीले आउटलाइन के साथ बनाता है, 5‑पॉइंट ब्लर लागू करता है, और फिर फिर से [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) को कॉल करके 15‑पॉइंट ब्लर में अपडेट करता है। यह दोनों ब्लर स्थितियों को सहेजता है, फिर [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) को कॉल करके बिना ब्लर के आकार को सहेजता है।
 
 ```csharp
 using System.Drawing;
@@ -294,18 +294,60 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-आकार ब्लर fill और outline दोनों को समान रूप से प्रभावित करता है। नरम किनारे प्रभाव आकार के किनारों को फीका करता है, जबकि छाया ब्लर केवल छाया को मुलायम करता है। छवि परिवर्तन प्रभाव छवि सामग्री पर काम करते हैं; यह उदाहरण shape के effect format पर सीधे ब्लर लागू करता है बिना shape को छवि में परिवर्तित किए।
+आकार ब्लर भराव और आउटलाइन दोनों को साथ में प्रभावित करता है। मुलायम किनारे प्रभाव आकार के किनारों को फीका करता है, जबकि छाया ब्लर केवल छाया को नरम करता है। चित्र परिवर्तन प्रभाव चित्र सामग्री पर कार्य करते हैं; यह उदाहरण आकार को छवि में परिवर्तित किए बिना सीधे आकार के इफ़ेक्ट फ़ॉर्मेट पर ब्लर लागू करता है।
 
-## **FAQ**
+## **फ़िल ओवरले लागू करें**
 
-**क्या मैं एक ही आकार पर कई प्रभाव लागू कर सकता हूँ?**
+एक आकार का [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) उसकी मूल भराव को परिभाषित करता है। दूसरे भराव को जोड़ने के लिए [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) को कॉल करें। ओवरले रंग सेट करने के लिए [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) के [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) का उपयोग करें। उसकी [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) प्रॉपर्टी एक [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) मान लेती है जो दो भरावों के संयोजन को नियंत्रित करती है।
 
-हाँ, आप एक ही आकार पर विभिन्न प्रभाव, जैसे छाया, परावर्तन, और चमक, को मिलाकर अधिक गतिशील दिखावट बना सकते हैं।
+उदाहरण तुलना के लिए मूल नीला आयत रखता है। यह एक कॉपी पर ठोस मूंगा ओवरले लागू करता है, फिर अगले कॉपी पर केवल ब्लेंड मोड बदलता है। अंतिम कॉपी पर, [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) ओवरले को हटाता है ताकि मूल भराव प्रकट हो।
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+PowerPoint में, `Multiply` नीले आयत को गहरा करता है और `Screen` उसे हल्का करता है। ओवरले हटाने के बाद, अंतिम आयत मूल के समान हो जाता है।
+
+![PowerPoint में चार आयतें, बाएँ से दाएँ: मूल नीला, Multiply से गहरा, Screen से हल्का, और ओवरले हटाने के बाद फिर से नीला](fill_overlay_comparison.png)
+
+## **अक्सर पूछे जाने वाले प्रश्न**
+
+**क्या मैं समान आकार पर कई प्रभाव लागू कर सकता हूँ?**
+
+हाँ, आप एक ही आकार पर शैडो, परावर्तन और चमक जैसे विभिन्न प्रभावों को संयोजित करके अधिक गतिशील रूप प्राप्त कर सकते हैं।
 
 **मैं किन आकारों पर प्रभाव लागू कर सकता हूँ?**
 
-आप विभिन्न आकारों पर प्रभाव लगा सकते हैं, जिसमें autoshapes, charts, tables, pictures, SmartArt objects, OLE objects आदि शामिल हैं।
+आप विभिन्न आकारों पर प्रभाव लागू कर सकते हैं, जिनमें ऑटोशेप, चार्ट, टेबल, चित्र, SmartArt ऑब्जेक्ट, OLE ऑब्जेक्ट और अन्य शामिल हैं।
 
-**क्या मैं समूहित आकारों पर प्रभाव लगा सकता हूँ?**
+**क्या मैं समूहबद्ध आकारों पर प्रभाव लागू कर सकता हूँ?**
 
-हाँ, आप समूहित आकारों पर प्रभाव लगा सकते हैं। प्रभाव पूरी समूह पर लागू होगा।
+हाँ, आप समूहबद्ध आकारों पर प्रभाव लागू कर सकते हैं। प्रभाव पूरी समूह पर लागू होगा।

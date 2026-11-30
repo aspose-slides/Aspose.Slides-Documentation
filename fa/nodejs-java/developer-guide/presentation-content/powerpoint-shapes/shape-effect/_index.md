@@ -8,7 +8,7 @@ keywords:
 - افکت شکل
 - افکت سایه
 - افکت انعکاس
-- افکت نوردهی
+- افکت درخشندگی
 - افکت لبه‌های نرم
 - قالب افکت
 - PowerPoint
@@ -16,29 +16,29 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "فایل‌های PPT و PPTX خود را با استفاده از جاوااسکریپت و Aspose.Slides برای Node.js و افکت‌های پیشرفته شکل تبدیل کنید - در عرض چند ثانیه اسلایدهای حرفه‌ای و چشم‌نوازی ایجاد کنید."
+description: "فایل‌های PPT و PPTX خود را با افکت‌های پیشرفته شکل با استفاده از جاوااسکریپت و Aspose.Slides برای Node.js تبدیل کنید—در عرض ثانیه‌ها اسلایدهای جذاب و حرفه‌ای ایجاد کنید."
 ---
-## **معرفی**
+## **مقدمه**
 
-در حالی که افکت‌ها در PowerPoint می‌توانند برای برجسته کردن یک شکل استفاده شوند، آن‌ها با [پرکننده‌ها](/slides/fa/nodejs-java/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از افکت‌های PowerPoint می‌توانید بازتاب‌های قانع‌کننده‌ای بر روی یک شکل ایجاد کنید، نور درخشانی شکل را گسترش دهید، و غیره.
+در حالی که افکت‌ها در PowerPoint می‌توانند برای برجسته‌کردن یک شکل استفاده شوند، متفاوت از [پرکن‌ها](/slides/fa/nodejs-java/shape-formatting/#gradient-fill) یا خطوط مرزی هستند. با استفاده از افکت‌های PowerPoint می‌توانید انعکاس‌های قانع‌کننده روی یک شکل ایجاد کنید، درخشندگی شکل را گسترش دهید و غیره.
 
-![اثر شکل](shape-effect.png)
+![افکت شکل](shape-effect.png)
 
-PowerPoint شش افکت را در اختیار می‌گذارد که می‌توانند بر روی شکل‌ها اعمال شوند. می‌توانید یک یا چند افکت را بر روی یک شکل اعمال کنید.
+PowerPoint شش افکت ارائه می‌دهد که می‌توانند بر روی شکل‌ها اعمال شوند. می‌توانید یک یا چند افکت را بر روی یک شکل اعمال کنید.
 
-برخی ترکیبات افکت‌ها بهتر از دیگران به نظر می‌رسند. به همین دلیل، PowerPoint گزینه‌هایی تحت **پیش تنظیم** ارائه می‌دهد. گزینه‌های پیش تنظیم ترکیبی از دو یا چند افکت هستند که شناخته شده‌اند که خوش‌ظاهر باشند. به این ترتیب، با انتخاب یک پیش تنظیم، نیازی به صرف زمان برای تست یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب نخواهید داشت.
+برخی ترکیب‌های افکت بهتر از سایرین به نظر می‌رسند. به همین دلیل، PowerPoint گزینه‌هایی تحت **Preset** فراهم می‌کند. گزینه‌های پیش‌تنظیم ترکیب‌های دو یا چند افکت هستند که به‌خوبی شناخته شده‌اند. بنابراین، با انتخاب یک پیش‌تنظیم، نیازی به صرف وقت برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب ندارید.
 
 Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان افکت‌ها را بر روی شکل‌ها در ارائه‌های PowerPoint اعمال کنید.
 
 ## **اعمال افکت سایه**
 
-Aspose.Slides برای Node.js از طریق Java از سایه‌های خارجی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو شدن آنها را برای مطابقت با طراحی ارائه خود سفارشی کنید.
+Aspose.Slides for Node.js via Java از سایه‌های خارجی و داخلی برای شکل‌ها پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو شدن آن‌ها را برای مطابقت با طراحی ارائه‌تان سفارشی کنید.
 
 ### **اعمال سایه خارجی**
 
-از سایه خارجی استفاده کنید تا یک کارت یا پنل نسبت به پس‌زمینه اسلاید برجسته شود. سایه خارج از لبه‌های شکل گسترش می یابد و حس اینکه شکل بر روی اسلاید بالا کشیده شده است را ایجاد می‌کند. رنگ، جهت، فاصله و شعاع محو آن را برای مطابقت با نورپردازی و سبک قالب خود تنظیم کنید.
+از سایه خارجی استفاده کنید تا کارت یا پنلی نسبت به پس‌زمینه اسلاید برجسته شود. سایه فراتر از لبه‌های شکل گسترش می‌یابد و حس برآمدگی شکل نسبت به اسلاید را القا می‌کند. رنگ، جهت، فاصله و شعاع محو شدن آن را برای مطابقت با نوردهی و استایل قالب‌تان تنظیم کنید.
 
-این کد JavaScript نشان می‌دهد چگونه افکت [سایه خارجی](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) را بر روی یک مستطیل اعمال کنید:
+این کد JavaScript نشان می‌دهد چگونه [افکت سایه خارجی](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) را به یک مستطیل اعمال کنید:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![اثر سایه](shadow_effect.png)
+![افکت سایه](shadow_effect.png)
 
 #### **کنترل جهت سایه هنگام چرخش شکل**
 
-به طور پیش‌فرض، سایه خارجی همراه با شکل می‌چرخد. برای اینکه شکل‌های با چرخش‌های مختلف از همان جهت نورانی به نظر برسند، متد [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) را با مقدار `false` صدا بزنید و از [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) برای دادن جهت یکسان به سایه‌های آنها استفاده کنید.
+به‌طور پیش‌فرض، سایه خارجی همراه با شکل می‌چرخد. برای اینکه شکل‌های با چرخش‌های متفاوت همان‌ند illuminated از همان جهت به نظر برسند، [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) را با `false` فراخوانی کنید و از [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) برای تنظیم جهت یکسان سایه‌ها استفاده کنید.
 
-این مثال دو پیکان آبی با سایه‌های خاکستری که ۴۲ پوینت به سمت راست جابجا شده‌اند (0°) ایجاد می‌کند. سپس اسلاید را کپی می‌کند و هر دو پیکان را ۹۰° به صورت ساعت‌گرد می‌چرخاند.
+مثال دو پیکان آبی با سایه‌های خاکستری که ۴۲ پوینت به سمت راست (۰°) جابجا شده‌اند، ایجاد می‌کند. سپس اسلاید را کپی می‌کند و هر دو پیکان را ۹۰° ساعت‌گرد می‌چرخاند.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-در اسلاید دوم، پیکان سمت چپ سایه‌اش را به سمت پایین می‌اندازد، در حالی که پیکان سمت راست همچنان سایه‌اش را به سمت راست می‌اندازد. جهت تنظیم‌شده برای هر دو سایه ۰° باقی می‌ماند.
+در اسلاید دوم، پیکان چپ سایه‌اش را به سمت پایین می‌اندازد، در حالی که پیکان راست همچنان سایه‌اش به سمت راست باقی می‌ماند. جهت تنظیم‌شده برای هر دو سایه ۰° است.
 
-![رندر PowerPoint قبل و بعد از چرخش 90°. هر دو سایه از سمت راست شروع می‌شوند. پس از چرخش، سایه به زیر پیکان چپ منتقل می‌شود و در سمت راست پیکان راست می‌ماند.](arrow-shadow-rotation.png)
+![رندر PowerPoint قبل و بعد از چرخش ۹۰°. هر دو سایه ابتدا در سمت راست بودند. پس از چرخش، سایه زیر پیکان چپ جابجا شد و در سمت راست پیکان راست ماند.](arrow-shadow-rotation.png)
 
 ### **اعمال سایه داخلی**
 
-هنگام بازتولید سبک بصری قالب، از سایه داخلی استفاده کنید تا به یک کارت یا پنل ظاهری فرورفته بدهید. سایه خارجی خارج از شکل گسترش می‌یابد و باعث می‌شود شکل بالا کشیده به نظر برسد، در حالی که سایه داخلی داخل لبه‌های آن را سایه می‌اندازد.
+هنگام بازآفرینی استایل بصری یک قالب، از سایه داخلی استفاده کنید تا به کارت یا پنل ظاهری فرو رفته بدهید. سایه خارجی خارج از شکل گسترش می‌یابد و حس برآمدگی می‌دهد، در حالی که سایه داخلی لبه‌های داخلی شکل را سایه‌دار می‌کند.
 
-متد [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect) را صدا بزنید، سپس سایه‌ای که توسط [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect) برگردانده می‌شود را پیکربندی کنید. مقادیر بزرگ‌تر شعاع محو، لبه‌های نرم‌تری تولید می‌کنند.
+[enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect) را فراخوانی کنید، سپس سایه‌ی برگردانده‌شده توسط [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect) را پیکربندی کنید. مقادیر بزرگتر شعاع محو، لبه‌های نرم‌تری تولید می‌کند.
 
-این مثال JavaScript یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و به صورت فایل PPTX ذخیره می‌شود. جهت سایه ۲۲۵ درجه است، فاصله آن ۷ پوینت و شعاع محو ۶ پوینت می‌باشد:
+این مثال JavaScript یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و به‌صورت فایل PPTX ذخیره می‌گردد. جهت سایه ۲۲۵ درجه، فاصله آن ۷ پوینت و شعاع محو ۶ پوینت است:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -150,13 +150,13 @@ try {
 
 ![مستطیل آبی روشن با سایه داخلی](inner_shadow_effect.png)
 
-برای حذف سایه داخلی، متد [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) را بر روی فرمت افکت شکل صدا بزنید.
+برای حذف سایه داخلی، [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) را بر روی فرمت افکت شکل فراخوانی کنید.
 
-### **اعمال، تغییر و حذف سایه پیش تنظیم**
+### **اعمال، تغییر و حذف سایه پیش‌تنظیم‌شده**
 
-متد [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) را صدا بزنید و از [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) برای انتخاب یک [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/) استفاده کنید. برای تغییر سبک، پیش تنظیم را بر روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و خط مرزی حفظ می‌شود، متد [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) را صدا بزنید.
+[enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) را فراخوانی کنید و از [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) برای انتخاب یک [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/) استفاده کنید. برای تغییر سبک، پیش‌تنظیم را بر روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکن و خط مرزی حفظ می‌شوند، [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) را فراخوانی کنید.
 
-این مثال چهار مرحله را به صورت در کنار هم در یک اسلاید نشان می‌دهد. هر دو سایه ۱۰ پوینت جابجا شده‌اند. جهت ۲۲۵° سایه اول را بالای مستطیل و سمت چپ قرار می‌دهد، در حالی که ۴۵° سایه دوم را زیر و سمت راست قرار می‌دهد.
+این مثال چهار مرحله را به‌صورت هم‌پوشانی در یک اسلاید نشان می‌دهد. هر دو سایه ۱۰ پوینت جابجا شده‌اند. جهت ۲۲۵° سایه اول را بالای سمت چپ مستطیل قرار می‌دهد و جهت ۴۵° سایه دوم را پایین سمت راست می‌گذارد.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -203,15 +203,15 @@ try {
 }
 ```
 
-| اصل | پیش تنظیم اولین | پیش تنظیم دوم | پس از حذف |
+| اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
 | :---: | :---: | :---: | :---: |
-| ![بدون سایه](preset_shadow_original.png) | ![سایه بالا چپ](preset_shadow_top_left.png) | ![سایه پایین راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
+| ![بدون سایه](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
 
 ## **اعمال افکت انعکاس**
 
-برای اعمال افکت انعکاس در Aspose.Slides برای Node.js از طریق Java، می‌توانید یک انعکاس شبیه آینه به شکل‌ها اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت زیبایی ارائه‌های شما را با دادن ظاهری صیقلی و پیشرفته به شکل‌ها ارتقا می‌دهد. با کد ساده به راحتی قابل پیاده‌سازی است و امکان اعمال سریع بر روی عناصر متعدد برای طراحی یکسان را فراهم می‌کند.
+برای اعمال افکت انعکاس در Aspose.Slides for Node.js via Java، می‌توانید انعکاس شبیه آینه را به شکل‌ها اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت ظاهر ارائه‌های شما را با دادن جلوه‌ای صیقلی و متالیك به شکل‌ها افزایش می‌دهد. پیاده‌سازی آن با کد ساده است و امکان اعمال سریع روی چندین عنصر برای داشتن طراحی یکدست را فراهم می‌کند.
 
-این کد JavaScript نشان می‌دهد چگونه افکت [انعکاس](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) را بر روی یک شکل اعمال کنید:
+این کد JavaScript نشان می‌دهد چگونه [افکت انعکاس](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) را به یک شکل اعمال کنید:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -234,13 +234,13 @@ try {
 }
 ```
 
-![اثر انعکاس](reflection_effect.png)
+![افکت انعکاس](reflection_effect.png)
 
-## **اعمال افکت نوردهی**
+## **اعمال افکت درخشندگی**
 
-برای اعمال افکت نوردهی به یک شکل در Aspose.Slides برای Node.js از طریق Java، می‌توانید هاله‌ای نرم و درخشان اطراف شکل‌ها اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم کنید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و عنصر بصری جذاب و چشم‌نوازی به ارائه شما می‌افزاید. با کد کم به راحتی قابل پیاده‌سازی است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+برای اعمال افکت درخشندگی به یک شکل در Aspose.Slides for Node.js via Java، می‌توانید هاله‌ای نرم و روشن دور شکل‌ها اضافه کنید و خصوصیات مانند رنگ و اندازه را تنظیم کنید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و یک عنصر بصری جذاب به ارائه شما می‌افزاید. پیاده‌سازی آن با کمترین کد امکان‌پذیر است و ظاهر کلی اسلایدها را بهبود می‌بخشد.
 
-این کد JavaScript نشان می‌دهد چگونه افکت [نوردهی](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) را بر روی یک شکل اعمال کنید:
+این کد JavaScript نشان می‌دهد چگونه [افکت درخشندگی](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) را به یک شکل اعمال کنید:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -262,13 +262,13 @@ try {
 }
 ```
 
-![اثر نوردهی](glow_effect.png)
+![افکت درخشندگی](glow_effect.png)
 
 ## **اعمال افکت لبه‌های نرم**
 
-برای اعمال افکت لبه‌های نرم در Aspose.Slides برای Node.js از طریق Java، می‌توانید یک انتقال صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهری دقیق‌تر و ملایم‌تر اضافه می‌کند که برای طرح‌هایی که نیاز به ظاهر ملایم و نرم دارند، ایده‌آل است. می‌توانید به راحتی پارامترهایی مانند شعاع را تنظیم کنید تا افکت مورد نظر را بر روی شکل‌های مختلف در ارائه خود به دست آورید.
+برای اعمال افکت لبه‌های نرم در Aspose.Slides for Node.js via Java، می‌توانید یک انتقال صاف و محو در اطراف لبه‌های شکل ایجاد کنید. این افکت ظاهری ظریف و تصفیه‌شده به طرح می‌دهد که برای طراحی‌های نیازمند ظاهر ملایم و نرم مناسب است. می‌توانید به‌راحتی پارامترهایی مانند شعاع را تنظیم کنید تا افکت مطلوب را بر روی اشکال مختلف در ارائه‌تان به‌دست آورید.
 
-این کد JavaScript نشان می‌دهد چگونه افکت [لبه‌های نرم](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) را بر روی یک شکل اعمال کنید:
+این کد JavaScript نشان می‌دهد چگونه [افکت لبه‌های نرم](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) را به یک شکل اعمال کنید:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -287,19 +287,19 @@ try {
 }
 ```
 
-![اثر لبه‌های نرم](soft_edges_effect.png)
+![افکت لبه‌های نرم](soft_edges_effect.png)
 
-## **اعمال افکت به‌محو کردن**
+## **اعمال افکت محو شدن**
 
-از به‌محو کردن شکل استفاده کنید تا پرکننده و خط مرزی شکل را نرم کنید در حالی که شکل قابل ویرایش می‌ماند. متد [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) را بر روی فرمت افکت شکل صدا بزنید. شعاع بر حسب پوینت (۱/۷۲ اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگ‌تر محو قوی‌تری ایجاد می‌کنند. شعاع صفر ظاهر را تغییر نمی‌دهد.
+از محو شدن شکل برای نرم کردن پرکن و خط مرزی آن استفاده کنید در حالی که شکل قابل ویرایش باقی می‌ماند. بر روی فرمت افکت شکل، [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) را فراخوانی کنید. شعاع بر حسب پوینت (۱/۷۲ اینچ) است: مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگتر موجب محو شدن قوی‌تر می‌شود. شعاع صفر ظاهر را تغییر نمی‌دهد.
 
-تنظیم [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) مرزهای قابل مشاهده افکت را کنترل می‌کند. با مقدار `false`، محو شدن به مرزهای اولیه نقاشی شده، شامل خط مرزی، محدود می‌شود. با مقدار `true`، محو می‌تواند فراتر از آن مرزها گسترش یابد. هیچ‌کدام از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
+تنظیم [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) مرزهای قابل مشاهده افکت را کنترل می‌کند. با `false`، محو شدن به مرزهای اصلی نقاشی (از جمله خط مرزی) محدود می‌شود. با `true`، محو شدن می‌تواند از این مرزها فراتر برود. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
 
-مقایسه زیر از همان پرکننده، خط مرزی و ابعاد شکل در کل استفاده می‌کند. ردیف بالا `grow = false` را به کار می‌برد؛ ردیف پایین `grow = true` را به کار می‌برد.
+مقایسه زیر از همان پرکن، خط مرزی و ابعاد شکل در تمام حالات استفاده می‌کند. ردیف بالا `grow = false` و ردیف پایین `grow = true` است.
 
-![مستطیل اصلی مقایسه‌شده با شعاع‌های محو 5 و 15 پوینت، با grow غیرفعال و فعال](shape_blur_comparison.png)
+![مستطیل اصلی مقایسه‌شده با شعاع‌های محو ۵ و ۱۵ پوینت، با رشد غیرفعال و فعال](shape_blur_comparison.png)
 
-این مثال JavaScript یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، یک محو ۵ پوینت اعمال می‌کند و سپس با صدا زدن مجدد [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) آن را به محو ۱۵ پوینت به‌روز می‌کند. هر دو حالت محو را ذخیره می‌کند، سپس متد [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) را فراخوانی کرده و شکل را بدون محو ذخیره می‌کند.
+این مثال JavaScript یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، محو ۵ پوینت اعمال می‌کند و سپس با فراخوانی مجدد [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) به محو ۱۵ پوینت بروزرسانی می‌کند. هر دو حالت محو ذخیره می‌شوند، سپس [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) فراخوانی می‌شود و شکل بدون محو ذخیره می‌گردد.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,18 +331,65 @@ try {
 }
 ```
 
-به‌محو کردن شکل همزمان بر روی پرکننده و خط مرزی اثر می‌گذارد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محو سایه فقط سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوای تصویر عمل می‌کنند؛ این مثال محو را به طور مستقیم بر روی فرمت افکت شکل اعمال می‌کند بدون اینکه شکل به تصویر تبدیل شود.
+محو شدن شکل، پرکن و خط مرزی را همزمان تحت تأثیر قرار می‌دهد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محو شدن سایه فقط سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوی تصویر عمل می‌کنند؛ این مثال محو را مستقیماً بر فرمت افکت شکل بدون تبدیل به تصویر اعمال می‌کند.
 
-## **پرسش‌های متداول**
+## **اعمال پوشش پر کردن**
 
-**آیا می‌توانم چندین افکت را بر روی همان شکل اعمال کنم؟**
+متد [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) شکل، تنظیمات پرکن پایه را بازمی‌گرداند. برای افزودن پرکن دوم، [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) را فراخوانی کنید. سپس با استفاده از [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) بر روی پوشش بازگردانده‌شده توسط [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect)، رنگ پوشش را تنظیم کنید. متد [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) آن، مقدار یک [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/) می‌گیرد که نحوه ترکیب دو پرکن را تعیین می‌کند.
 
-بله، می‌توانید افکت‌های مختلفی مانند سایه، انعکاس و نوردهی را بر روی یک شکل ترکیب کنید تا ظاهر پویاتری ایجاد شود.
+مثال، مستطیل آبی اصلی را برای مقایسه حفظ می‌کند. یک پوشش ماسه‌ای ثابت به یک کپی اعمال می‌کند، سپس فقط حالت ترکیب را در نسخه بعدی تغییر می‌دهد. در آخرین کپی، [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) پوشش را حذف می‌کند تا پرکن پایه نمایش داده شود.
 
-**به چه شکل‌هایی می‌توانم افکت اعمال کنم؟**
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
 
-می‌توانید افکت‌ها را بر روی انواع شکل‌ها اعمال کنید، از جمله اشکال خودکار، نمودارها، جدول‌ها، تصاویر، اشیاء SmartArt، اشیاء OLE و غیره.
+const presentation = new aspose.slides.Presentation();
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-**آیا می‌توانم افکت‌ها را بر روی شکل‌های گروهی اعمال کنم؟**
+    const original = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const baseColor = java.newInstanceSync("java.awt.Color", 80, 140, 200);
+    original.getFillFormat().getSolidFillColor().setColor(baseColor);
+    original.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.NoFill));
 
-بله، می‌توانید افکت‌ها را بر روی شکل‌های گروهی اعمال کنید. افکت بر کل گروه اعمال خواهد شد.
+    const multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    const overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    const overlayColor = java.newInstanceSync("java.awt.Color", 200, 100, 80);
+    overlay.getFillFormat().getSolidFillColor().setColor(overlayColor);
+    overlay.setBlend(aspose.slides.FillBlendMode.Multiply);
+
+    const screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(aspose.slides.FillBlendMode.Screen);
+
+    const removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+در PowerPoint، `Multiply` مستطیل آبی را تاریک می‌کند و `Screen` آن را روشن. پس از حذف پوشش، مستطیل نهایی همان رنگ اصلی را دارد.
+
+![چهار مستطیل در PowerPoint، از چپ به راست: اصلی آبی، تاریک‌شده با Multiply، روشن‌شده با Screen، و دوباره آبی پس از حذف پوشش](fill_overlay_comparison.png)
+
+## **سؤالات متداول**
+
+**آیا می‌توانم چندین افکت را بر روی یک شکل اعمال کنم؟**
+
+بله، می‌توانید افکت‌های مختلفی مانند سایه، انعکاس و درخشندگی را بر روی یک شکل ترکیب کنید تا ظاهر پویاتری ایجاد شود.
+
+**کدام شکل‌ها می‌توانم افکت‌ها را به آن‌ها اعمال کنم؟**
+
+می‌توانید افکت‌ها را بر روی انواع شکل‌ها شامل اشکال خودکار، نمودارها، جداول، تصاویر، اشیای SmartArt، اشیای OLE و موارد دیگر اعمال کنید.
+
+**آیا می‌توانم افکت‌ها را به شکل‌های گروه‌گذاری شده اعمال کنم؟**
+
+بله، می‌توانید افکت‌ها را به شکل‌های گروه‌گذاری شده اعمال کنید. افکت بر روی کل گروه اعمال می‌شود.

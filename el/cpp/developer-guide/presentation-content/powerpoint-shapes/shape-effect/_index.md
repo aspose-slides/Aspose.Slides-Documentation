@@ -1,43 +1,43 @@
 ---
-title: Εφαρμογή Εφέ Σχημάτων σε Παρουσιάσεις με C++
-linktitle: Εφέ Σχήματος
+title: Εφαρμογή εφέ σχήματος σε παρουσιάσεις με C++
+linktitle: Εφέ σχήματος
 type: docs
 weight: 30
 url: /el/cpp/shape-effect/
 keywords:
 - εφέ σχήματος
 - εφέ σκιάς
-- εφέ αντανάκλασης
+- εφέ αντανακλαστήρα
 - εφέ λάμψης
-- εφέ μαλακών άκρων
+- εφέ απαλών άκρων
 - μορφή εφέ
 - PowerPoint
 - παρουσίαση
 - C++
 - Aspose.Slides
-description: "Μετατρέψτε τα αρχεία PPT και PPTX σας με προχωρημένα εφέ σχήματος χρησιμοποιώντας το Aspose.Slides για C++ — δημιουργήστε εντυπωσιακές, επαγγελματικές διαφάνειες σε δευτερόλεπτα."
+description: "Μετατρέψτε τα αρχεία PPT και PPTX σας με προχωρημένα εφέ σχήματος χρησιμοποιώντας το Aspose.Slides for C++ — δημιουργήστε εντυπωσιακές, επαγγελματικές διαφάνειες σε δευτερόλεπτα."
 ---
 ## **Εισαγωγή**
 
-Ενώ τα εφέ στο PowerPoint μπορούν να χρησιμοποιηθούν για να αναδείξουν ένα σχήμα, διαφέρουν από τα [γεμίσματα](/slides/el/cpp/shape-formatting/#gradient-fill) ή τα περιγράμματα. Με τη χρήση εφέ του PowerPoint, μπορείτε να δημιουργήσετε πειστικές αντανακλάσεις σε ένα σχήμα, να διαχέετε τη λάμψη ενός σχήματος κλπ.
+Ενώ τα εφέ στο PowerPoint μπορούν να χρησιμοποιηθούν για να κάνουν ένα σχήμα να ξεχωρίζει, διαφέρουν από τη [συμπλήρωση](/slides/el/cpp/shape-formatting/#gradient-fill) ή τα περιγράμματα. Χρησιμοποιώντας τα εφέ του PowerPoint, μπορείτε να δημιουργήσετε πειστικές αντανακλάσεις σε ένα σχήμα, να διαχέσετε το φως ενός σχήματος κ.λπ.
 
 ![Εφέ σχήματος](shape-effect.png)
 
 Το PowerPoint παρέχει έξι εφέ που μπορούν να εφαρμοστούν σε σχήματα. Μπορείτε να εφαρμόσετε ένα ή περισσότερα εφέ σε ένα σχήμα.
 
-Κάποιες συνδυασμοί εφέ φαίνονται καλύτεροι από άλλους. Γι' αυτό το λόγο, το PowerPoint διαθέτει επιλογές στο **Preset**. Οι επιλογές Preset είναι ουσιαστικά ένας συνδυασμός δύο ή περισσότερων εφέ που θεωρούνται ότι ταιριάζουν καλά μαζί. Έτσι, επιλέγοντας ένα preset, δεν χρειάζεται να χάνετε χρόνο δοκιμάζοντας ή συνδυάζοντας διαφορετικά εφέ για να βρείτε έναν ωραίο συνδυασμό.
+Κάποιες συνδυασμοί εφέ φαίνονται καλύτεροι από άλλους. Για αυτόν το λόγο, το PowerPoint διαθέτει επιλογές στην **Preset**. Οι επιλογές Preset είναι ουσιαστικά ένας συνδυασμός δύο ή περισσότερων εφέ που είναι γνωστό ότι ταιριάζουν καλά μαζί. Με αυτόν τον τρόπο, επιλέγοντας ένα preset, δεν χρειάζεται να σπαταλάτε χρόνο δοκιμάζοντας ή συνδυάζοντας διαφορετικά εφέ για να βρείτε έναν ωραίο συνδυασμό.
 
-Η Aspose.Slides παρέχει ιδιότητες και μεθόδους στην κλάση [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) που επιτρέπουν την εφαρμογή των ίδιων εφέ σε σχήματα σε παρουσιάσεις PowerPoint.
+Το Aspose.Slides παρέχει ιδιότητες και μεθόδους στην κλάση [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) που σας επιτρέπουν να εφαρμόζετε τα ίδια εφέ σε σχήματα σε παρουσιάσεις PowerPoint.
 
-## **Εφαρμογή Εφέ Σκιάς**
+## **Εφαρμογή εφέ σκιάς**
 
-Η Aspose.Slides για C++ υποστηρίζει εξωτερικές και εσωτερικές σκιές για σχήματα. Μπορείτε να προσαρμόσετε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θόλωσης ώστε να ταιριάζουν με το σχέδιο της παρουσίασής σας.
+Το Aspose.Slides for C++ υποστηρίζει εξωτερικές και εσωτερικές σκιές για σχήματα. Μπορείτε να προσαρμόσετε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θολώματος ώστε να ταιριάζει με το σχεδιασμό της παρουσίασής σας.
 
-### **Εφαρμογή Εξωτερικής Σκιάς**
+### **Εφαρμογή εξωτερικής σκιάς**
 
-Χρησιμοποιήστε μια εξωτερική σκιά για να αναδείξετε μια κάρτα ή πίνακα σε σχέση με το παρασκήνιο της διαφάνειας. Η σκιά εκτείνεται πέρα από τις άκρες του σχήματος, δημιουργώντας την εντύπωση ότι το σχήμα είναι ανυψωμένο πάνω από τη διαφάνεια. Προσαρμόστε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θόλωσης ώστε να ταιριάζουν με τον φωτισμό και το στυλ του προτύπου σας.
+Χρησιμοποιήστε μια εξωτερική σκιά για να κάνετε μια κάρτα ή ένα πάνελ να ξεχωρίζει από το φόντο της διαφάνειας. Η σκιά επεκτείνεται πέρα από τις άκρες του σχήματος, δημιουργώντας την εντύπωση ότι το σχήμα είναι ανάκλθηκε πάνω από τη διαφάνεια. Ρυθμίστε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θολώματος ώστε να ταιριάζει με τον φωτισμό και το στυλ του πρότυπού σας.
 
-Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [εφέ εξωτερικής σκιάς](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) σε ένα παραλληλόγραμμο:
+Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [εφέ εξωτερικής σκιάς](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) σε ένα ορθογώνιο:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -71,11 +71,11 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 ![Εφέ σκιάς](shadow_effect.png)
 
-#### **Έλεγχος Κατεύθυνσης Σκιάς Όταν Το Σχήμα Περιστρέφεται**
+#### **Έλεγχος κατεύθυνσης σκιάς όταν ένα σχήμα περιστρέφεται**
 
-Από προεπιλογή, μια εξωτερική σκιά περιστρέφεται μαζί με το σχήμα της. Για να φαίνονται σχήματα με διαφορετικές περιστροφές φωτισμένα από την ίδια κατεύθυνση, καλέστε τη μέθοδο [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) με `false` και χρησιμοποιήστε τη [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) για να δώσετε στις σκιές τους την ίδια γωνία.
+Από προεπιλογή, μια εξωτερική σκιά περιστρέφεται μαζί με το σχήμα της. Για να φανούν σχήματα με διαφορετικές περιστροφές φωτισμένα από την ίδια κατεύθυνση, καλέστε το [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) με `false` και χρησιμοποιήστε το [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) για να δώσετε στις σκιές τους την ίδια γωνία.
 
-Το παράδειγμα δημιουργεί δύο βέλη με γκρίζες σκιές που μετατοπίζονται δεξιά (0°). Στη συνέχεια δημιουργεί αντίγραφο της διαφάνειας και περιστρέφει και τα δύο βέλη κατά 90° δεξιόστροφα.
+Το παράδειγμα δημιουργεί δύο βέλη με γκρίζες σκιές μετατοπισμένες προς τα δεξιά (0°). Στη συνέχεια διπλασιάζει τη διαφάνεια και περιστρέφει και τα δύο βέλη 90° δεξιόστροφα.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-Στη δεύτερη διαφάνεια, το αριστερό βέλος ρίχνει τη σκιά του προς τα κάτω, ενώ το δεξί βέλος εξακολουθεί να ρίχνει τη σκιά του προς τα δεξιά. Η ρυθμισμένη κατεύθυνση παραμένει 0° για και τις δύο σκιές.
+Στη δεύτερη διαφάνεια, το αριστερό βέλος ρίχνει τη σκιά του προς τα κάτω, ενώ το δεξιό βέλος εξακολουθεί να ρίχνει τη σκιά του προς τα δεξιά. Η ρυθμισμένη κατεύθυνση παραμένει 0° και για τις δύο σκιές.
 
-![Απόδοση PowerPoint πριν και μετά από μια περιστροφή 90°. Και οι δύο σκιές αρχίζουν στα δεξιά. Μετά τη στροφή, η σκιά μετακινείται κάτω από το αριστερό βέλος και παραμένει στα δεξιά του δεξιού βέλους.](arrow-shadow-rotation.png)
+![Απόδοση PowerPoint πριν και μετά περιστροφή 90°. Και οι δύο σκιές ξεκινούν στα δεξιά. Μετά την περιστροφή, η σκιά κινείται κάτω από το αριστερό βέλος και παραμένει στα δεξιά του δεξιού βέλους.](arrow-shadow-rotation.png)
 
-### **Εφαρμογή Εσωτερικής Σκιάς**
+### **Εφαρμογή εσωτερικής σκιάς**
 
-Κατά την αναπαραγωγή του οπτικού στυλ ενός προτύπου, χρησιμοποιήστε εσωτερική σκιά για να δώσετε σε μια κάρτα ή πίνακα μια εσοχή. Μια εξωτερική σκιά εκτείνεται έξω από το σχήμα και το κάνει να φαίνεται ανυψωμένο, ενώ μια εσωτερική σκιά σκιάζει το εσωτερικό των άκρων του.
+Όταν αναπαράγετε το οπτικό στυλ ενός προτύπου, χρησιμοποιήστε μια εσωτερική σκιά για να δώσετε σε μια κάρτα ή ένα πάνελ μια εσομένη εμφάνιση. Μια εξωτερική σκιά επεκτείνεται έξω από το σχήμα και κάνει να φαίνεται ανάκλθηκε, ενώ μια εσωτερική σκιά σκιαδίζει το εσωτερικό των άκρων του.
 
-Καλέστε τη [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), στη συνέχεια διαμορφώστε το [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Μεγαλύτερες τιμές ακτίνας θόλωσης παράγουν πιο απαλές άκρες.
+Καλέστε το [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), στη συνέχεια διαμορφώστε το [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Μεγαλύτερες τιμές ακτίνας θολώματος δημιουργούν πιο ήπια άκρα.
 
-Αυτό το παράδειγμα C++ δημιουργεί μια ανοιχτόγια μπλε κάρτα με σκούρο γκρι εσωτερική σκιά και την αποθηκεύει ως αρχείο PPTX:
+Αυτό το παράδειγμα C++ δημιουργεί μια ανοιχτό μπλε κάρτα με μια σκούρα γκρι εσωτερική σκιά και την αποθηκεύει ως αρχείο PPTX:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -175,15 +175,15 @@ shadow->set_BlurRadius(6);
 presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Ανοιχτόγια μπλε παραλληλόγραμμο με εσωτερική σκιά](inner_shadow_effect.png)
+![Ανοιχτό μπλε ορθογώνιο με εσωτερική σκιά](inner_shadow_effect.png)
 
-Για να αφαιρέσετε την εσωτερική σκιά, καλέστε τη [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) στη μορφή εφέ του σχήματος.
+Για να αφαιρέσετε την εσωτερική σκιά, καλέστε το [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) στο format εφέ του σχήματος.
 
-### **Εφαρμογή, Αλλαγή και Αφαίρεση Προρυθμισμένης Σκιάς**
+### **Εφαρμογή, αλλαγή και αφαίρεση προεπιλεγμένης σκιάς**
 
-Καλέστε τη [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) και χρησιμοποιήστε τη [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) για να επιλέξετε έναν [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Για να αλλάξετε στυλ, αλλάξτε το preset στο ίδιο σχήμα. Καλέστε τη [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) για να αφαιρέσετε τη σκιά ενώ διατηρείτε το γέμισμα και το περίγραμμα.
+Καλέστε το [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) και χρησιμοποιήστε το [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) για να επιλέξετε έναν [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Για να αλλάξετε στυλ, τροποποιήστε το preset στο ίδιο σχήμα. Καλέστε το [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) για να αφαιρέσετε τη σκιά διατηρώντας τη συμπλήρωση και το περίγραμμα.
 
-Αυτό το παράδειγμα διατηρεί ένα αντίγραφο του παραλληλογράμμου σε κάθε στάδιο. Και οι δύο σκιές μετατοπίζονται κατά 10 σημεία. Κατεύθυνση 225° τοποθετεί την πρώτη σκιά πάνω και αριστερά του παραλληλογράμμου, και 45° τοποθετεί τη δεύτερη κάτω και δεξιά.
+Αυτό το παράδειγμα διατηρεί ένα αντίγραφο του ορθογωνίου σε κάθε στάδιο. Και οι δύο σκιές έχουν μετατόπιση 10 σημεία. Μία κατεύθυνση 225° τοποθετεί την πρώτη σκιά πάνω και αριστερά του ορθογωνίου, ενώ η 45° τοποθετεί τη δεύτερη κάτω και δεξιά.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,13 +252,13 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Αρχικό | Πρώτο preset | Δεύτερο preset | Μετά την αφαίρεση |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Χωρίς σκιά](preset_shadow_original.png) | ![Σκιά Πάνω αριστερά](preset_shadow_top_left.png) | ![Σκιά Κάτω δεξιά](preset_shadow_bottom_right.png) | ![Χωρίς σκιά μετά την αφαίρεση](preset_shadow_removed.png) |
 
-## **Εφαρμογή Εφέ Αντανάκλασης**
+## **Εφαρμογή εφέ αντανακλαστήρας**
 
-Για να εφαρμόσετε ένα εφέ αντανάκλασης στην Aspose.Slides για C++, μπορείτε να προσθέσετε μια καθρέφτη‑ομοιάζουσα αντανάκλαση σε σχήματα, ρυθμίζοντας παραμέτρους όπως απόσταση, διαφάνεια και μέγεθος. Αυτό το εφέ βελτιώνει την αισθητική των παρουσιάσεών σας προσφέροντας στα σχήματα μια πιο γυαλιστερή και κομψή εμφάνιση. Είναι εύκολο στην υλοποίηση με απλό κώδικα, επιτρέποντας γρήγορη εφαρμογή σε πολλά στοιχεία για συνεπές σχέδιο.
+Για να εφαρμόσετε ένα εφέ αντανακλαστήρας στο Aspose.Slides for C++, μπορείτε να προσθέσετε μια καθρέπτική αντανακλαστήρα σε σχήματα, ρυθμίζοντας παραμέτρους όπως η απόσταση, η διαφάνεια και το μέγεθος. Αυτό το εφέ ενισχύει την αισθητική των παρουσιάσεών σας δίνοντας στα σχήματα μια πιο επεξεργασμένη και εκλεπτυσμένη εμφάνιση. Είναι εύκολο στην υλοποίηση με απλό κώδικα, επιτρέποντας γρήγορη εφαρμογή σε πολλαπλά στοιχεία για συνεπές σχεδιασμό.
 
-Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [εφέ αντανάκλασης](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) σε ένα σχήμα:
+Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [εφέ αντανακλαστήρα](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) σε ένα σχήμα:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -289,11 +289,11 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Εφέ αντανάκλασης](reflection_effect.png)
+![Εφέ αντανακλαστήρα](reflection_effect.png)
 
-## **Εφαρμογή Εφέ Λάμψης**
+## **Εφαρμογή εφέ λάμψης**
 
-Για να εφαρμόσετε ένα εφέ λάμψης σε σχήμα στην Aspose.Slides για C++, μπορείτε να προσθέσετε μια απαλή, φωτεινή αύρα γύρω από τα σχήματα, ρυθμίζοντας ιδιότητες όπως χρώμα και μέγεθος. Αυτό το εφέ βοηθάει τα σχήματα να ξεχωρίζουν και προσθέτει ένα ελκυστικό, εντυπωσιακό οπτικό στοιχείο στην παρουσίασή σας. Είναι εύκολο στην υλοποίηση με ελάχιστο κώδικα, ενισχύοντας τη συνολική εμφάνιση των διαφανειών σας.
+Για να εφαρμόσετε ένα εφέ λάμψης σε σχήμα στο Aspose.Slides for C++, μπορείτε να προσθέσετε μια ήπια, λαμπερή αύρα γύρω από τα σχήματα, ρυθμίζοντας ιδιότητες όπως το χρώμα και το μέγεθος. Αυτό το εφέ βοηθά τα σχήματα να ξεχωρίζουν και προσθέτει ένα ελκυστικό, όμορφο οπτικό στοιχείο στην παρουσίασή σας. Είναι εύκολο στην υλοποίηση με ελάχιστο κώδικα, βελτιώνοντας τη συνολική εμφάνιση των διαφανειών σας.
 
 Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [εφέ λάμψης](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) σε ένα σχήμα:
 
@@ -328,11 +328,11 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ![Εφέ λάμψης](glow_effect.png)
 
-## **Εφαρμογή Εφέ Μαλακών Άκρων**
+## **Εφαρμογή εφέ απαλών άκρων**
 
-Για να εφαρμόσετε ένα εφέ μαλακών άκρων στην Aspose.Slides για C++, μπορείτε να δημιουργήσετε μια ομαλή, θολή μετάβαση γύρω από τις άκρες ενός σχήματος. Αυτό το εφέ προσθέτει μια πιο ήπια και εκλεπτυσμένη εμφάνιση, ιδανική για σχέδια που απαιτούν ευαίσθητο, πιο απαλό στυλ. Μπορείτε εύκολα να προσαρμόσετε παραμέτρους όπως η ακτίνα για να πετύχετε το επιθυμητό αποτέλεσμα σε διάφορα σχήματα στην παρουσίασή σας.
+Για να εφαρμόσετε ένα εφέ απαλών άκρων στο Aspose.Slides for C++, μπορείτε να δημιουργήσετε μια ομαλή, θολή μετάβαση γύρω από τις άκρες ενός σχήματος. Αυτό το εφέ προσθέτει μια πιο ήπια και διακριτική εμφάνιση, ιδανική για σχεδιασμούς που απαιτούν απαλό, μαλακό στυλ. Μπορείτε εύκολα να ρυθμίσετε παραμέτρους όπως η ακτίνα για να πετύχετε το επιθυμητό αποτέλεσμα σε διάφορα σχήματα της παρουσίασής σας.
 
-Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [μαλακά άκρα](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) σε ένα σχήμα:
+Αυτός ο κώδικας C++ δείχνει πώς να εφαρμόσετε το [απαλά άκρα](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) σε ένα σχήμα:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -359,19 +359,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Εφέ μαλακών άκρων](soft_edges_effect.png)
+![Εφέ απαλών άκρων](soft_edges_effect.png)
 
-## **Εφαρμογή Εφέ Θόλωσης**
+## **Εφαρμογή εφέ θολώματος**
 
-Χρησιμοποιήστε θόλωση σχήματος για να μαλακώσετε το γέμισμα και το περίγραμμα ενός σχήματος, διατηρώντας το σχήμα επεξεργάσιμο. Καλέστε τη [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) στη μορφή εφέ του σχήματος. Η ακτίνα μετράται σε σημεία (1/72 ίντσα): χρησιμοποιήστε μη αρνητική τιμή, με μεγαλύτερες τιμές να παράγουν πιο έντονη θόλωση. Μηδενική ακτίνα αφήνει την εμφάνιση αμετάβλητη.
+Χρησιμοποιήστε θόλωση σχήματος για να μαλακώσετε τη συμπλήρωση και το περίγραμμα ενός σχήματος διατηρώντας το σχήμα επεξεργάσιμο. Καλέστε το [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) στο format εφέ του σχήματος. Η ακτίνα μετράται σε σημεία (1/72 ίντσα): χρησιμοποιήστε μη αρνητική τιμή· μεγαλύτερες τιμές δημιουργούν ισχυρότερο θόλωμα. Μια ακτίνα μηδέν διατηρεί την εμφάνιση όπως ήταν.
 
-Η ρύθμιση [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) ελέγχει τα ορατά όρια του εφέ. Με `false`, η θόλωση περιορίζεται στα αρχικά ζωγραφισμένα όρια, συμπεριλαμβανομένου του περιγράμματος. Με `true`, η θόλωση μπορεί να εκτείνεται πέρα από αυτά τα όρια. Κανένας από οι δύο τρόποι δεν αλλάζει τη θέση ή τις διαστάσεις του σχήματος.
+Η ρύθμιση [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) ελέγχει τα ορατά όρια του εφέ. Με `false`, το θόλωμα περιορίζεται στα αρχικά βαμμένα όρια, περιλαμβανομένου του περιγράμματος. Με `true`, το θόλωμα μπορεί να επεκταθεί πέρα από αυτά τα όρια. Καμία ρύθμιση δεν αλλάζει τη θέση ή τις διαστάσεις του σχήματος.
 
-Η σύγκριση παρακάτω χρησιμοποιεί το ίδιο γέμισμα, περίγραμμα και διαστάσεις σχήματος σε όλα τα βήματα. Η πάνω σειρά χρησιμοποιεί `grow = false`; η κάτω σειρά χρησιμοποιεί `grow = true`.
+Η σύγκριση παρακάτω χρησιμοποιεί την ίδια συμπλήρωση, περίγραμμα και διαστάσεις σχήματος σε όλα τα βήματα. Η πρώτη γραμμή χρησιμοποιεί `grow = false`; η δεύτερη γραμμή χρησιμοποιεί `grow = true`.
 
-![Αρχικό παραλληλόγραμμο συγκρινόμενο με ακτίνες θόλωσης 5 και 15 σημείων, με το grow απενεργοποιημένο και ενεργοποιημένο](shape_blur_comparison.png)
+![Αρχικό ορθογώνιο συγκρινόμενο με ακτίνες θολώματος 5 και 15 σημείων, με grow ανενεργό και ενεργό](shape_blur_comparison.png)
 
-Αυτό το παράδειγμα C++ δημιουργεί ένα πορτοκαλί παραλληλόγραμμο με σκούρο μπλε περίγραμμα, εφαρμόζει θόλωση 5 σημείων και έπειτα ενημερώνει σε θόλωση 15 σημείων καλώντας ξανά τη [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Αποθηκεύει και τις δύο θολές καταστάσεις, έπειτα καλεί τη [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) και αποθηκεύει το σχήμα χωρίς θόλωση.
+Αυτό το παράδειγμα C++ δημιουργεί ένα πορτοκαλί ορθογώνιο με σκούρο μπλε περίγραμμα, εφαρμόζει θόλωση 5 σημείων και στη συνέχεια το ενημερώνει σε θόλωση 15 σημείων καλώντας ξανά το [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Αποθηκεύει και τις δύο θολωμένες καταστάσεις, κατόπιν καλεί το [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) και αποθηκεύει το σχήμα χωρίς θόλωση.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,17 +411,74 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Η θόλωση σχήματος επηρεάζει ταυτόχρονα το γέμισμα και το περίγραμμα. Ένα εφέ μαλακών άκρων ξεθωριώνει τις άκρες του σχήματος, ενώ η θόλωση της σκιάς μαλακώνει μόνο τη σκιά. Τα εφέ μετασχηματισμού εικόνας λειτουργούν στο περιεχόμενο της εικόνας· αυτό το παράδειγμα εφαρμόζει θόλωση άμεσα στη μορφή εφέ του σχήματος χωρίς να μετατρέπει το σχήμα σε εικόνα.
+Το θόλωση σχήματος επηρεάζει τη συμπλήρωση και το περίγραμμα μαζί. Ένα εφέ απαλών άκρων φωτίζει τις άκρες του σχήματος, ενώ το θόλωση σκιάς μαλακώνει μόνο τη σκιά. Τα εφέ μετασχηματισμού εικόνας λειτουργούν στο περιεχόμενο της εικόνας· αυτό το παράδειγμα εφαρμόζει θόλωση απευθείας στο format εφέ του σχήματος χωρίς μετατροπή του σχήματος σε εικόνα.
 
-## **Συχνές Ερωτήσεις**
+## **Εφαρμογή επικάλυψης συμπλήρωσης**
+
+Η μέθοδος [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) ενός σχήματος επιστρέφει τη βασική μορφή συμπλήρωσης. Καλέστε το [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) για να προσθέσετε μια δεύτερη συμπλήρωση. Χρησιμοποιήστε το [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) στην επικάλυψη που επιστρέφει το [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) για να ορίσετε το χρώμα της επικάλυψης. Περάστε μια τιμή [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) στο [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) για να ελέγξετε πώς συνδυάζονται οι δύο συμπλήρωσεις.
+
+Το παράδειγμα διατηρεί το αρχικό μπλε ορθογώνιο για σύγκριση. Εφαρμόζει μια συμπαγή κοράλια επικάλυψη σε ένα αντίγραφο, μετά αλλάζει μόνο τη λειτουργία ανάμειξης στο επόμενο αντίγραφο. Στο τελευταίο αντίγραφο, το [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) αφαιρεί την επικάλυψη για να αποκαλύψει τη βασική συμπλήρωση.
+
+```cpp
+#include <DOM/Effects/IFillOverlay.h>
+#include <DOM/FillBlendMode.h>
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto original = shapes->AddAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+original->get_FillFormat()->set_FillType(FillType::Solid);
+original->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(80, 140, 200));
+original->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+auto multiply = shapes->AddClone(original);
+multiply->set_X(170);
+multiply->get_EffectFormat()->EnableFillOverlayEffect();
+auto overlay = multiply->get_EffectFormat()->get_FillOverlayEffect();
+overlay->get_FillFormat()->set_FillType(FillType::Solid);
+overlay->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(200, 100, 80));
+overlay->set_Blend(FillBlendMode::Multiply);
+
+auto screen = shapes->AddClone(multiply);
+screen->set_X(330);
+screen->get_EffectFormat()->get_FillOverlayEffect()->set_Blend(FillBlendMode::Screen);
+
+auto removed = shapes->AddClone(multiply);
+removed->set_X(490);
+removed->get_EffectFormat()->DisableFillOverlayEffect();
+
+presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
+```
+
+Στο PowerPoint, το `Multiply` σκουραίνει το μπλε ορθογώνιο και το `Screen` το φωτίζει. Μετά την αφαίρεση της επικάλυψης, το τελευταίο ορθογώνιο ταιριάζει με το αρχικό.
+
+![Τέσσερα ορθογωνικά στο PowerPoint, από αριστερά προς δεξιά: αρχικό μπλε, σκουραμένο με Multiply, φωτισμένο με Screen, και ξανά μπλε μετά την αφαίρεση της επικάλυψης](fill_overlay_comparison.png)
+
+## **Συχνές ερωτήσεις**
 
 **Μπορώ να εφαρμόσω πολλαπλά εφέ στο ίδιο σχήμα;**
 
-Ναι, μπορείτε να συνδυάσετε διαφορετικά εφέ, όπως σκιά, αντανάκλαση και λάμψη, σε ένα μόνο σχήμα για να δημιουργήσετε μια πιο δυναμική εμφάνιση.
+Ναι, μπορείτε να συνδυάσετε διαφορετικά εφέ, όπως σκιά, αντανακλαστήρα και λάμψη, σε ένα μόνο σχήμα για πιο δυναμική εμφάνιση.
 
-**Ποια σχήματα μπορώ να επεξεργαστώ με εφέ;**
+**Σε ποια σχήματα μπορώ να εφαρμόσω εφέ;**
 
-Μπορείτε να εφαρμόσετε εφέ σε διάφορα σχήματα, συμπεριλαμβανομένων αυτόσχημα, διαγραμμάτων, πινάκων, εικόνων, αντικειμένων SmartArt, αντικειμένων OLE και άλλα.
+Μπορείτε να εφαρμόσετε εφέ σε διάφορα σχήματα, συμπεριλαμβανομένων των αυτόματων σχημάτων, διαγραμμάτων, πινάκων, εικόνων, αντικειμένων SmartArt, αντικειμένων OLE κ.ά.
 
 **Μπορώ να εφαρμόσω εφέ σε ομαδοποιημένα σχήματα;**
 

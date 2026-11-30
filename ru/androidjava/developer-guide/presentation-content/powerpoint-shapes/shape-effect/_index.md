@@ -1,6 +1,6 @@
 ---
 title: Применение эффектов фигур в презентациях на Android
-linktitle: Эффект формы
+linktitle: Эффект фигуры
 type: docs
 weight: 30
 url: /ru/androidjava/shape-effect/
@@ -16,29 +16,29 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Преобразуйте ваши файлы PPT и PPTX с помощью продвинутых эффектов фигур, используя Aspose.Slides for Android via Java — создавайте впечатляющие, профессиональные слайды за секунды."
+description: "Преобразуйте свои файлы PPT и PPTX с помощью продвинутых эффектов фигур, используя Aspose.Slides for Android via Java — создавайте эффектные, профессиональные слайды за секунды."
 ---
 ## **Введение**
 
-Хотя эффекты в PowerPoint можно использовать, чтобы выделить форму, они отличаются от [заполнений](/slides/ru/androidjava/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint можно создавать убедительные отражения на форме, распространять её свечение и т.д.
+Эффекты в PowerPoint можно использовать, чтобы выделить форму, но они отличаются от [заполнения](/slides/ru/androidjava/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint вы можете создавать убедительные отражения на форме, распространять её свечение и т.д.
 
 ![Эффект формы](shape-effect.png)
 
 PowerPoint предоставляет шесть эффектов, которые можно применять к формам. Вы можете применить один или несколько эффектов к форме.
 
-Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине PowerPoint предлагает варианты в разделе **Preset**. Параметры Preset — это комбинации двух и более эффектов, которые, как известно, выглядят хорошо. Таким образом, выбирая предустановку, вам не придётся тратить время на тестирование или комбинирование разных эффектов в поиске удачной комбинации.
+Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине PowerPoint предоставляет параметры в разделе **Preset**. Параметры Preset — это комбинации двух и более эффектов, которые известны как хорошие. Таким образом, выбирая предустановку, вам не придётся тратить время на тестирование или комбинирование разных эффектов, чтобы найти подходящую комбинацию.
 
-Aspose.Slides предоставляет свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/), которые позволяют применять те же эффекты к формам в презентациях PowerPoint.
+Aspose.Slides предоставляет свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/), позволяющие применять те же эффекты к формам в презентациях PowerPoint.
 
 ## **Применение эффекта тени**
 
-Aspose.Slides for Android via Java поддерживает внешние и внутренние тени для форм. Вы можете настраивать их цвет, направление, расстояние и радиус размытия, чтобы они соответствовали дизайну вашей презентации.
+Aspose.Slides for Android via Java поддерживает внешние и внутренние тени для форм. Вы можете настроить их цвет, направление, расстояние и радиус размытия, чтобы соответствовать дизайну вашей презентации.
 
 ### **Применение внешней тени**
 
-Используйте внешнюю тень, чтобы сделать карточку или панель более заметной на фоне слайда. Тень выходит за пределы краев формы, создавая ощущение, что форма поднята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия, чтобы они соответствовали освещению и стилю вашего шаблона.
+Используйте внешнюю тень, чтобы выделить карточку или панель на фоне слайда. Тень выходит за границы формы, создавая впечатление, что форма приподнята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия, чтобы они соответствовали освещению и стилю вашего шаблона.
 
-Этот Java‑код демонстрирует, как применить [внешний эффект тени](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) к прямоугольнику:
+Этот Java‑код показывает, как применить [внешний эффект тени](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) к прямоугольнику:
 
 ```java
 import com.aspose.slides.*;
@@ -62,11 +62,11 @@ try {
 
 ![Эффект тени](shadow_effect.png)
 
-#### **Управление направлением тени при повороте формы**
+#### **Управление направлением тени при вращении формы**
 
-По умолчанию внешняя тень вращается вместе с формой. Чтобы формы с разными поворотами выглядели освещёнными из одного и того же направления, вызовите [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) с `false` и используйте [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) для задания одинакового направления их теней.
+По умолчанию внешняя тень вращается вместе с формой. Чтобы формы с разными поворотами выглядели освещёнными из одного направления, вызовите [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) с `false` и используйте [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) для задания одинакового направления их теней.
 
-В примере создаются две синие стрелки с серыми тенями, смещёнными на 42 пункта вправо (0°). Затем слайд дублируется, и обе стрелки поворачиваются на 90° по часовой стрелке.
+Пример создает две синие стрелки со серыми тенями, смещёнными на 42 пункта вправо (0°). Затем дублирует слайд и вращает обе стрелки на 90° по часовой стрелке.
 
 ```java
 import com.aspose.slides.*;
@@ -104,17 +104,17 @@ try {
 }
 ```
 
-На втором слайде левая стрелка отбрасывает тень вниз, а правая стрелка по‑прежнему отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
+На втором слайде левая стрелка отбрасывает тень вниз, тогда как правая стрелка всё ещё отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
 
-![Отображение PowerPoint до и после вращения на 90°. Обе тени начинаются справа. После вращения тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
+![Отображение PowerPoint до и после вращения на 90°. Обе тени начинаются справа. После вращения тень переходит под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
 
 ### **Применение внутренней тени**
 
-При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карточке или панели вдавленное изображение. Внешняя тень выходит за пределы формы, делая её выглядящей приподнятой, тогда как внутренняя тень затемняет внутренние края.
+При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карточке или панели врезанный вид. Внешняя тень выходит за пределы формы и делает её выглядящей приподнятой, тогда как внутренняя тень затемняет внутренние края.
 
 Вызовите [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--), затем настройте тень, возвращаемую [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--). Большие значения радиуса размытия дают более мягкие края.
 
-Этот пример на Java создаёт светло‑голубую карточку с тёмно‑серой внутренней тенью и сохраняет её как файл PPTX. Направление тени — 225 градусов, расстояние — 7 пунктов, радиус размытия — 6 пунктов:
+Этот Java‑пример создает светло‑голубую карточку с темно‑серой внутренней тенью и сохраняет её как файл PPTX. Направление тени — 225°, её расстояние — 7 пунктов, а радиус размытия — 6 пунктов:
 
 ```java
 import com.aspose.slides.*;
@@ -142,15 +142,15 @@ try {
 }
 ```
 
-![Светло‑голубой прямоугольник с внутренней тенью](inner_shadow_effect.png)
+![Светло-голубой прямоугольник с внутренней тенью](inner_shadow_effect.png)
 
 Чтобы удалить внутреннюю тень, вызовите [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) у формата эффектов формы.
 
 ### **Применение, изменение и удаление предустановленной тени**
 
-Вызовите [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) и используйте [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) для выбора [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/). Чтобы сменить стиль, измените предустановку у той же формы. Вызовите [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) для удаления тени при сохранении заливки и контура.
+Вызовите [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) и используйте [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) для выбора [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/). Чтобы изменить стиль, поменяйте предустановку на той же форме. Вызовите [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) для удаления тени при сохранении заливки и контура.
 
-В этом примере показаны четыре этапа рядом на одном слайде. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень выше и слева от прямоугольника, а 45° — вторую ниже и справа.
+Этот пример показывает четыре стадии рядом на одном слайде. Обе тени смещены на 10 пунктов. Направление 225° помещает первую тень выше и слева от прямоугольника, а 45° размещает вторую ниже и справа.
 
 ```java
 import com.aspose.slides.*;
@@ -201,9 +201,9 @@ try {
 
 ## **Применение эффекта отражения**
 
-Чтобы применить эффект отражения в Aspose.Slides for Android via Java, вы можете добавить зеркальное отражение к формам, регулируя такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает внешний вид ваших презентаций, придавая формам более отполированный и изысканный вид. Его легко реализовать простым кодом, позволяющим быстро применить его к нескольким элементам для единообразного дизайна.
+Чтобы применить эффект отражения в Aspose.Slides for Android via Java, можно добавить зеркальное отражение к формам, отрегулировав параметры, такие как расстояние, прозрачность и размер. Этот эффект улучшает эстетический вид презентаций, делая формы более полированными и изысканными. Реализовать его просто с помощью небольшого кода, что позволяет быстро применять его к нескольким элементам для единого дизайна.
 
-Этот Java‑код демонстрирует, как применить [эффект отражения](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) к форме:
+Этот Java‑код показывает, как применить [эффект отражения](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) к форме:
 
 ```java
 import com.aspose.slides.*;
@@ -229,9 +229,9 @@ try {
 
 ## **Применение эффекта свечения**
 
-Чтобы применить эффект свечения к форме в Aspose.Slides for Android via Java, вы можете добавить мягкое светящееся сияние вокруг формы, регулируя свойства, такие как цвет и размер. Этот эффект помогает выделить форму и добавляет привлекательный визуальный элемент в вашу презентацию. Его легко реализовать с минимальным объёмом кода, улучшая общий вид ваших слайдов.
+Чтобы применить эффект свечения к форме в Aspose.Slides for Android via Java, можно добавить мягкое светящееся свечение вокруг формы, настроив такие свойства, как цвет и размер. Этот эффект помогает выделить формы и добавляет привлекательный визуальный элемент в презентацию. Реализовать его легко с минимальным количеством кода, улучшая общий внешний вид слайдов.
 
-Этот Java‑код демонстрирует, как применить [эффект свечения](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) к форме:
+Этот Java‑код показывает, как применить [эффект свечения](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) к форме:
 
 ```java
 import com.aspose.slides.*;
@@ -256,9 +256,9 @@ try {
 
 ## **Применение эффекта мягких краёв**
 
-Чтобы применить эффект мягких краёв в Aspose.Slides for Android via Java, вы можете создать плавный, размытый переход по краям формы. Этот эффект придаёт более нежный и изысканный вид, идеальный для дизайнов, которым требуется мягкое, более деликатное отображение. Вы легко можете настроить параметры, такие как радиус, чтобы достичь желаемого эффекта на разных формах в презентации.
+Чтобы применить эффект мягких краёв в Aspose.Slides for Android via Java, можно создать плавный размытый переход вокруг краёв формы. Этот эффект добавляет более тонкий и изысканный вид, идеально подходящий для дизайнов, требующих мягкого внешнего вида. Параметры, такие как радиус, легко регулируются для достижения желаемого результата на различных формах презентации.
 
-Этот Java‑код демонстрирует, как применить [эффект мягких краёв](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) к форме:
+Этот Java‑код показывает, как применить [эффект мягких краёв](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) к форме:
 
 ```java
 import com.aspose.slides.*;
@@ -281,15 +281,15 @@ try {
 
 ## **Применение эффекта размытия**
 
-Используйте размытие формы, чтобы смягчить заливку и контур формы, оставляя её редактируемой. Вызовите [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, большие значения дают более сильное размытие. Радиус, равный нулю, не изменяет внешний вид.
+Используйте размытие формы, чтобы смягчить заливку и контур формы, сохраняя её редактируемой. Вызовите [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при больших значениях размытие будет сильнее. Радиус 0 оставляет внешний вид без изменений.
 
-[getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) контролирует видимые границы эффекта. При `false` размытие ограничивается исходными нарисованными границами, включая контур. При `true` размытие может выходить за эти границы. Ни одна из настроек не меняет позицию или размеры формы.
+Настройка [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) управляет видимыми границами эффекта. При `false` размытие ограничивается исходными нарисованными границами, включая контур. При `true` размытие может выходить за эти границы. Ни одна из настроек не меняет положение или размер формы.
 
-Сравнение ниже использует одинаковые заливку, контур и размеры формы. В верхней строке используется `grow = false`; в нижней — `grow = true`.
+Сравнение ниже использует одинаковую заливку, контур и размеры формы во всех примерах. Верхняя строка использует `grow = false`; нижняя — `grow = true`.
 
-![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов, с отключённым и включённым ростом](shape_blur_comparison.png)
+![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов, при отключённом и включённом параметре grow](shape_blur_comparison.png)
 
-Этот пример на Java создаёт оранжевый прямоугольник с тёмно‑синей окантовкой, применяет размытие с радиусом 5 пунктов, а затем обновляет его до 15 пунктов, снова вызывая [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Он сохраняет оба состояния с размытием, затем вызывает [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) и сохраняет форму без размытия.
+Этот Java‑пример создает оранжевый прямоугольник с темно‑синим контуром, применяет размытие с радиусом 5 пунктов, а затем обновляет его до 15 пунктов, снова вызывая [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Он сохраняет оба размытия, затем вызывает [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) и сохраняет форму без размытия.
 
 ```java
 import com.aspose.slides.*;
@@ -319,9 +319,54 @@ try {
 }
 ```
 
-Размытие формы влияет одновременно на заливку и контур. Эффект мягких краёв размывает края формы, тогда как размытие тени смягчает только тень. Эффекты преобразования изображения работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов формы без преобразования её в изображение.
+Размытие формы влияет одновременно на заливку и контур. Эффект мягких краёв размывает края формы, тогда как размытие тени смягчает только тень. Эффекты преобразования изображений работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов формы без преобразования её в изображение.
 
-## **Часто задаваемые вопросы**
+## **Применение наложения заполнения**
+
+Метод [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) формы возвращает её базовые настройки заливки. Вызовите [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) для добавления второй заливки. Используйте [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) у наложения, возвращаемого [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--), чтобы задать цвет наложения. Его метод [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) принимает значение [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/), которое контролирует способ комбинирования двух заливок.
+
+В примере сохраняется оригинальный синий прямоугольник для сравнения. На копию накладывается сплошное коралловое наложение, затем на следующую копию изменяется только режим смешивания. На последней копии [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) удаляет наложение, раскрывая базовую заливку.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(Color.rgb(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(Color.rgb(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+В PowerPoint `Multiply` затемняет синий прямоугольник, а `Screen` осветляет его. После удаления наложения последний прямоугольник совпадает с оригиналом.
+
+![Четыре прямоугольника в PowerPoint слева направо: оригинальный синий, затемнённый с помощью Multiply, осветлённый с помощью Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
+
+## **Вопросы и ответы**
 
 **Можно ли применить несколько эффектов к одной и той же форме?**
 
@@ -329,7 +374,7 @@ try {
 
 **К каким формам можно применять эффекты?**
 
-Эффекты можно применять к различным формам, включая автогифы, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и др.
+Эффекты можно применять к различным формам, включая автоконтуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и многое другое.
 
 **Можно ли применять эффекты к сгруппированным формам?**
 

@@ -1,43 +1,43 @@
 ---
-title: Áp dụng hiệu ứng hình dạng trong bản trình chiếu bằng PHP
-linktitle: Hiệu ứng Hình dạng
+title: Áp dụng hiệu ứng hình dạng trong các bản trình bày bằng PHP
+linktitle: Hiệu ứng hình dạng
 type: docs
 weight: 30
 url: /vi/php-java/shape-effect/
 keywords:
 - hiệu ứng hình dạng
-- hiệu ứng bóng đổ
+- hiệu ứng bóng
 - hiệu ứng phản chiếu
 - hiệu ứng phát sáng
 - hiệu ứng cạnh mềm
 - định dạng hiệu ứng
 - PowerPoint
-- bản trình chiếu
+- bản trình bày
 - PHP
 - Aspose.Slides
-description: "Chuyển đổi các tệp PPT và PPTX của bạn với các hiệu ứng hình dạng nâng cao bằng Aspose.Slides cho PHP qua Java - tạo các slide ấn tượng, chuyên nghiệp trong vài giây."
+description: "Chuyển đổi các tệp PPT và PPTX của bạn với các hiệu ứng hình dạng tiên tiến bằng Aspose.Slides cho PHP qua Java—tạo các slide ấn tượng, chuyên nghiệp trong vài giây."
 ---
 ## **Giới thiệu**
 
-Mặc dù các hiệu ứng trong PowerPoint có thể được dùng để làm cho một hình dạng nổi bật, chúng khác với [đổ màu](/slides/vi/php-java/shape-formatting/#gradient-fill) hoặc viền. Bằng cách sử dụng các hiệu ứng PowerPoint, bạn có thể tạo ra các phản chiếu thuyết phục trên một hình dạng, lan tỏa ánh sáng phát ra từ hình dạng, v.v.
+Trong khi các hiệu ứng trong PowerPoint có thể được sử dụng để làm nổi bật một hình dạng, chúng khác với [đổ màu](/slides/vi/php-java/shape-formatting/#gradient-fill) hoặc viền. Sử dụng các hiệu ứng PowerPoint, bạn có thể tạo ra các phản chiếu thuyết phục trên một hình dạng, lan tỏa ánh sáng phát sáng của hình dạng, v.v.
 
-![Shape effect](shape-effect.png)
+![Hiệu ứng hình dạng](shape-effect.png)
 
 PowerPoint cung cấp sáu hiệu ứng có thể áp dụng cho các hình dạng. Bạn có thể áp dụng một hoặc nhiều hiệu ứng cho một hình dạng.
 
-Một số kết hợp hiệu ứng trông tốt hơn những kết hợp khác. Vì lý do này, PowerPoint cung cấp các tùy chọn dưới **Preset**. Các tùy chọn Preset là các kết hợp của hai hoặc nhiều hiệu ứng đã được chứng minh là trông đẹp. Nhờ vậy, bằng cách chọn một preset, bạn sẽ không phải tốn thời gian thử nghiệm hay kết hợp các hiệu ứng khác nhau để tìm ra một kết hợp phù hợp.
+Một số kết hợp của các hiệu ứng trông đẹp hơn các kết hợp khác. Vì lý do này, PowerPoint cung cấp các tùy chọn dưới **Preset**. Các tùy chọn Preset là các kết hợp của hai hoặc nhiều hiệu ứng được biết là trông tốt. Bằng cách này, khi chọn một preset, bạn sẽ không phải mất thời gian thử nghiệm hoặc kết hợp các hiệu ứng khác nhau để tìm một sự kết hợp hợp lý.
 
-Aspose.Slides cung cấp các thuộc tính và phương pháp trong lớp [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) cho phép bạn áp dụng các hiệu ứng giống nhau cho các hình dạng trong bản trình bày PowerPoint.
+Aspose.Slides cung cấp các thuộc tính và phương thức trong lớp [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) cho phép bạn áp dụng các hiệu ứng tương tự cho các hình dạng trong bản trình bày PowerPoint.
 
-## **Áp dụng hiệu ứng Bóng đổ**
+## **Áp dụng hiệu ứng bóng**
 
-Aspose.Slides for PHP via Java hỗ trợ bóng đổ bên ngoài và bên trong cho các hình dạng. Bạn có thể tùy chỉnh màu, hướng, khoảng cách và bán kính làm mờ của chúng để phù hợp với thiết kế bản trình chiếu của mình.
+Aspose.Slides cho PHP thông qua Java hỗ trợ bóng ngoài và bóng trong cho các hình dạng. Bạn có thể tùy chỉnh màu sắc, hướng, khoảng cách và bán kính làm mờ của chúng để phù hợp với thiết kế bản trình bày của mình.
 
-### **Áp dụng Bóng đổ Ngoài**
+### **Áp dụng bóng ngoài**
 
-Sử dụng bóng đổ ngoài để làm cho một thẻ hoặc bảng điều khiển nổi bật hơn nền slide. Bóng đổ mở rộng ra ngoài các cạnh của hình dạng, tạo ấn tượng rằng hình dạng đang nổi lên trên slide. Điều chỉnh màu, hướng, khoảng cách và bán kính làm mờ để phù hợp với ánh sáng và kiểu dáng của mẫu.
+Sử dụng bóng ngoài để làm cho một thẻ hoặc bảng nổi bật so với nền slide. Bóng mở rộng ra ngoài các cạnh của hình dạng, tạo ấn tượng rằng hình dạng được nâng lên trên slide. Điều chỉnh màu, hướng, khoảng cách và bán kính làm mờ để phù hợp với ánh sáng và phong cách của mẫu của bạn.
 
-Đoạn mã PHP sau đây cho thấy cách áp dụng [hiệu ứng bóng đổ ngoài](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) cho một hình chữ nhật:
+Đoạn mã PHP này cho thấy cách áp dụng [outer shadow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) cho một hình chữ nhật:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![Shadow effect](shadow_effect.png)
+![Hiệu ứng bóng](shadow_effect.png)
 
-#### **Kiểm soát Hướng Bóng Đổ Khi Hình Dạng Xoay**
+#### **Kiểm soát hướng bóng khi hình dạng xoay**
 
-Mặc định, bóng đổ ngoài sẽ xoay cùng với hình dạng. Để các hình dạng có các góc quay khác nhau đều được chiếu sáng từ cùng một hướng, gọi [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) với giá trị `false` và sử dụng [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) để đặt cùng một hướng cho các bóng đổ.
+Mặc định, bóng ngoài sẽ xoay cùng với hình dạng. Để các hình dạng với các góc quay khác nhau trông như được chiếu sáng từ cùng một hướng, gọi [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) với `false` và sử dụng [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) để đặt cùng một hướng cho bóng của chúng.
 
-Ví dụ tạo hai mũi tên xanh với bóng đổ xám lệch 42 điểm sang phải (0°). Sau đó sao chép slide và xoay cả hai mũi tên 90° theo chiều kim đồng hồ.
+Ví dụ tạo hai mũi tên màu xanh dương với bóng màu xám lệch 42 điểm sang phải (0°). Sau đó nó sao chép slide và xoay cả hai mũi tên 90° theo chiều kim đồng hồ.
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-Trên slide thứ hai, mũi tên trái đổ bóng xuống dưới, trong khi mũi tên phải vẫn đổ bóng sang phải. Hướng đã cấu hình vẫn là 0° cho cả hai bóng.
+Trong slide thứ hai, mũi tên trái chiếu bóng xuống dưới, trong khi mũi tên phải vẫn chiếu bóng sang phải. Hướng đã cấu hình vẫn là 0° cho cả hai bóng.
 
-![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
+![Kết xuất PowerPoint trước và sau khi xoay 90°. Cả hai bóng bắt đầu ở bên phải. Sau khi xoay, bóng di chuyển xuống dưới mũi tên trái và vẫn ở bên phải mũi tên phải.](arrow-shadow-rotation.png)
 
-### **Áp dụng Bóng Đổ Nội**
+### **Áp dụng bóng trong**
 
-Khi tái tạo kiểu dáng trực quan của một mẫu, sử dụng bóng đổ nội để tạo cảm giác khối hoặc bảng điều khiển được hạ thấp. Bóng đổ ngoài mở rộng ra ngoài hình dạng và làm cho nó trông nổi lên, trong khi bóng đổ nội làm tối các cạnh bên trong của hình dạng.
+Khi tái tạo kiểu hình ảnh của mẫu, sử dụng bóng trong để tạo cho thẻ hoặc bảng một vẻ ngoài lún xuống. Bóng ngoài mở rộng ra bên ngoài hình dạng và làm cho nó trông như nổi lên, trong khi bóng trong tạo bóng cho bên trong các cạnh của nó.
 
-Gọi [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect), sau đó cấu hình bóng đổ trả về bởi [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). Giá trị bán kính làm mờ lớn hơn sẽ tạo ra các cạnh mềm hơn.
+Gọi [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect), sau đó cấu hình bóng được trả về bởi [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). Giá trị bán kính làm mờ lớn hơn tạo ra các cạnh mềm hơn.
 
-Đoạn mã PHP này tạo một thẻ màu xanh nhạt với bóng đổ nội màu xám đậm và lưu nó dưới dạng tệp PPTX. Hướng bóng là 225 độ, khoảng cách là 7 điểm, và bán kính làm mờ là 6 điểm:
+Ví dụ PHP này tạo một thẻ màu xanh nhạt với bóng trong màu xám đậm và lưu nó dưới dạng tệp PPTX. Hướng bóng là 225 độ, khoảng cách là 7 điểm, và bán kính làm mờ là 6 điểm:
 
 ```php
 use aspose\slides\FillType;
@@ -150,15 +150,15 @@ try {
 }
 ```
 
-![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
+![Hình chữ nhật màu xanh nhạt với bóng trong](inner_shadow_effect.png)
 
-Để xóa bóng đổ nội, gọi [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) trên định dạng hiệu ứng của hình dạng.
+Để loại bỏ bóng trong, gọi [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) trên định dạng hiệu ứng của hình dạng.
 
-### **Áp dụng, Thay đổi và Xóa một Preset Shadow**
+### **Áp dụng, thay đổi và xóa bỏ bóng Preset**
 
-Gọi [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) để kích hoạt một preset shadow. Sử dụng [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) để chọn một [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) hoặc chuyển sang phong cách khác trên cùng một hình dạng. Gọi [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) để xóa bóng đổ trong khi vẫn bảo toàn màu đổ và viền.
+Gọi [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) để bật bóng Preset. Sử dụng [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) để chọn một [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) hoặc chuyển sang kiểu khác trên cùng một hình dạng. Gọi [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) để xóa bỏ bóng trong khi vẫn giữ nguyên đổ màu và đường viền.
 
-Đoạn PHP này sao chép hình chữ nhật sau mỗi ba giai đoạn đầu tiên để bạn có thể so sánh bốn giai đoạn bên nhau trên một slide. Cả hai bóng đổ đều lệch 10 điểm. Hướng 225° đặt bóng đầu tiên ở phía trên và bên trái của hình chữ nhật, và 45° đặt bóng thứ hai ở phía dưới và bên phải.
+Ví dụ PHP này sao chép hình chữ nhật sau mỗi ba giai đoạn đầu tiên để bạn có thể so sánh cả bốn giai đoạn cạnh nhau trên một slide. Cả hai bóng đều lệch 10 điểm. Hướng 225° đặt bóng đầu tiên ở trên và phía trái của hình chữ nhật, và 45° đặt bóng thứ hai ở dưới và phía phải.
 
 ```php
 use aspose\slides\FillType;
@@ -214,13 +214,13 @@ try {
 
 | Gốc | Preset đầu tiên | Preset thứ hai | Sau khi xóa |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Không có bóng](preset_shadow_original.png) | ![Bóng thả rơi trên trái](preset_shadow_top_left.png) | ![Bóng thả rơi dưới phải](preset_shadow_bottom_right.png) | ![Không có bóng sau khi xóa](preset_shadow_removed.png) |
 
-## **Áp dụng Hiệu Ứng Phản Chiếu**
+## **Áp dụng hiệu ứng phản chiếu**
 
-Để áp dụng một hiệu ứng phản chiếu trong Aspose.Slides for PHP via Java, bạn có thể thêm một phản chiếu giống gương cho các hình dạng, điều chỉnh các tham số như khoảng cách, độ trong suốt và kích thước. Hiệu ứng này nâng cao thẩm mỹ cho bản trình chiếu của bạn bằng cách tạo cho các hình dạng một diện mạo tinh tế và chuyên nghiệp hơn. Nó rất dễ thực hiện với vài dòng mã, cho phép áp dụng nhanh chóng trên nhiều phần tử với thiết kế đồng nhất.
+Để áp dụng hiệu ứng phản chiếu trong Aspose.Slides cho PHP thông qua Java, bạn có thể thêm một phản chiếu giống gương cho các hình dạng, điều chỉnh các tham số như khoảng cách, độ trong suốt và kích thước. Hiệu ứng này nâng cao thẩm mỹ của bản trình bày bằng cách mang lại cho các hình dạng vẻ ngoài mượt mà và tinh tế hơn. Nó dễ thực hiện với mã đơn giản, cho phép áp dụng nhanh chóng trên nhiều phần tử để có thiết kế đồng nhất.
 
-Đoạn mã PHP sau đây cho thấy cách áp dụng [hiệu ứng phản chiếu](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) cho một hình dạng:
+Đoạn mã PHP này cho thấy cách áp dụng [reflection effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) cho một hình dạng:
 
 ```php
 use aspose\slides\Presentation;
@@ -245,13 +245,13 @@ try {
 }
 ```
 
-![Reflection effect](reflection_effect.png)
+![Hiệu ứng phản chiếu](reflection_effect.png)
 
-## **Áp dụng Hiệu Ứng Phát Sáng**
+## **Áp dụng hiệu ứng phát sáng**
 
-Để áp dụng hiệu ứng phát sáng cho một hình dạng trong Aspose.Slides for PHP via Java, bạn có thể thêm một hào quang mềm mại quanh các hình dạng, điều chỉnh các thuộc tính như màu và kích thước. Hiệu ứng này giúp các hình dạng nổi bật hơn và tạo thêm yếu tố trực quan hấp dẫn cho bản trình chiếu. Nó rất dễ thực hiện với một ít mã, nâng cao tổng thể vẻ ngoài của các slide.
+Để áp dụng hiệu ứng phát sáng cho một hình dạng trong Aspose.Slides cho PHP thông qua Java, bạn có thể thêm một hào quang mềm mại, rực rỡ quanh các hình dạng, điều chỉnh các thuộc tính như màu sắc và kích thước. Hiệu ứng này giúp làm nổi bật các hình dạng và thêm một yếu tố thị giác hấp dẫn vào bản trình bày của bạn. Nó dễ thực hiện với mã tối thiểu, nâng cao tổng thể giao diện của các slide.
 
-Đoạn mã PHP sau đây cho thấy cách áp dụng [hiệu ứng phát sáng](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) cho một hình dạng:
+Đoạn mã PHP này cho thấy cách áp dụng [glow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) cho một hình dạng:
 
 ```php
 use aspose\slides\Presentation;
@@ -273,13 +273,13 @@ try {
 }
 ```
 
-![Glow effect](glow_effect.png)
+![Hiệu ứng phát sáng](glow_effect.png)
 
-## **Áp dụng Hiệu Ứng Cạnh Mềm**
+## **Áp dụng hiệu ứng cạnh mềm**
 
-Để áp dụng hiệu ứng cạnh mềm trong Aspose.Slides for PHP via Java, bạn có thể tạo một chuyển đổi mịn màng, mờ dần quanh các cạnh của hình dạng. Hiệu ứng này mang lại vẻ ngoài tinh tế và nhẹ nhàng hơn, phù hợp cho những thiết kế cần một cảm giác mềm mại. Bạn có thể dễ dàng điều chỉnh các tham số như bán kính để đạt được hiệu quả mong muốn trên các hình dạng khác nhau trong bản trình chiếu.
+Để áp dụng hiệu ứng cạnh mềm trong Aspose.Slides cho PHP thông qua Java, bạn có thể tạo một chuyển đổi mượt mà, mờ quanh các cạnh của một hình dạng. Hiệu ứng này thêm vẻ ngoài tinh tế và nhẹ nhàng hơn, phù hợp cho các thiết kế cần một diện mạo nhẹ nhàng, mềm mại. Bạn có thể dễ dàng điều chỉnh các tham số như bán kính để đạt được hiệu ứng mong muốn trên các hình dạng khác nhau trong bản trình bày.
 
-Đoạn mã PHP này cho thấy cách áp dụng [hiệu ứng cạnh mềm](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) cho một hình dạng:
+Đoạn mã PHP này cho thấy cách áp dụng [soft edges effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) cho một hình dạng:
 
 ```php
 use aspose\slides\Presentation;
@@ -300,19 +300,19 @@ try {
 }
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![Hiệu ứng cạnh mềm](soft_edges_effect.png)
 
-## **Áp dụng Hiệu Ứng Làm Mờ**
+## **Áp dụng hiệu ứng làm mờ**
 
-Sử dụng làm mờ hình dạng để làm mềm màu đổ và viền của hình dạng trong khi vẫn giữ cho hình dạng có thể chỉnh sửa. Gọi [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) trên định dạng hiệu ứng của hình dạng. Bán kính được đo bằng điểm (1/72 inch): sử dụng giá trị không âm, với giá trị lớn hơn tạo ra mức độ làm mờ mạnh hơn. Bán kính bằng không sẽ không thay đổi ngoại hình.
+Sử dụng làm mờ hình dạng để làm mềm màu đổ và đường viền của hình dạng trong khi vẫn giữ cho hình dạng có thể chỉnh sửa. Gọi [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) trên định dạng hiệu ứng của hình dạng. Bán kính được đo bằng điểm (1/72 inch): sử dụng giá trị không âm, với giá trị lớn hơn tạo độ mờ mạnh hơn. Bán kính bằng không sẽ giữ nguyên giao diện.
 
-Cài đặt [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) kiểm soát giới hạn hiển thị của hiệu ứng. Khi `false`, phần làm mờ bị cắt trong giới hạn đã vẽ ban đầu, bao gồm cả viền. Khi `true`, phần làm mờ có thể mở rộng ra ngoài các giới hạn đó. Cả hai cài đặt đều không làm thay đổi vị trí hay kích thước của hình dạng.
+Cài đặt [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) kiểm soát giới hạn hiển thị của hiệu ứng. Với `false`, hiệu ứng làm mờ sẽ bị cắt theo giới hạn sơn gốc, bao gồm cả đường viền. Với `true`, hiệu ứng làm mờ có thể mở rộng ra ngoài các giới hạn đó. Cả hai cài đặt không thay đổi vị trí hay kích thước của hình dạng.
 
-So sánh dưới đây sử dụng cùng một màu đổ, viền và kích thước hình dạng trong suốt quá trình. Hàng trên sử dụng `grow = false`; hàng dưới sử dụng `grow = true`.
+So sánh bên dưới sử dụng cùng một màu đổ, đường viền và kích thước hình dạng trong suốt. Hàng trên sử dụng `grow = false`; hàng dưới sử dụng `grow = true`.
 
-![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
+![Hình chữ nhật gốc so sánh với bán kính làm mờ 5 và 15 điểm, với grow tắt và bật](shape_blur_comparison.png)
 
-Đoạn PHP này tạo một hình chữ nhật màu cam với viền màu xanh đậm, áp dụng làm mờ 5 điểm, sau đó cập nhật lên mức 15 điểm bằng cách gọi lại [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect). Nó lưu cả hai trạng thái đã làm mờ, rồi gọi [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) và lưu hình dạng không có làm mờ.
+Ví dụ PHP này tạo một hình chữ nhật màu cam với đường viền màu xanh đậm, áp dụng làm mờ 5 điểm, sau đó cập nhật lên làm mờ 15 điểm bằng cách gọi lại [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect). Nó lưu cả hai trạng thái đã làm mờ, sau đó gọi [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) và lưu hình dạng mà không có hiệu ứng làm mờ.
 
 ```php
 use aspose\slides\FillType;
@@ -346,18 +346,66 @@ try {
 }
 ```
 
-Làm mờ hình dạng ảnh hưởng đến cả màu đổ và viền. Hiệu ứng cạnh mềm làm mờ các cạnh của hình dạng, trong khi làm mờ bóng đổ chỉ làm mềm bóng đổ. Các hiệu ứng biến đổi hình ảnh hoạt động trên nội dung hình ảnh; ví dụ này áp dụng làm mờ trực tiếp lên định dạng hiệu ứng của hình dạng mà không chuyển đổi hình dạng thành hình ảnh.
+Làm mờ hình dạng ảnh hưởng đến cả màu đổ và đường viền cùng nhau. Hiệu ứng cạnh mềm làm mờ các cạnh của hình dạng, trong khi làm mờ bóng chỉ làm mềm bóng. Các hiệu ứng biến đổi ảnh hoạt động trên nội dung ảnh; ví dụ này áp dụng làm mờ trực tiếp lên định dạng hiệu ứng của hình dạng mà không chuyển hình dạng thành ảnh.
 
-## **Câu Hỏi Thường Gặp**
+## **Áp dụng lớp phủ đổ màu**
+
+Phương thức [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) của một hình dạng trả về các cài đặt đổ màu cơ bản. Gọi [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) để thêm một lớp đổ màu thứ hai. Sử dụng [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) trên lớp phủ được trả về bởi [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) để đặt màu lớp phủ. Phương thức [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) của nó nhận một giá trị [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) để kiểm soát cách hai lớp đổ màu kết hợp.
+
+Ví dụ giữ nguyên hình chữ nhật xanh gốc để so sánh. Nó áp dụng một lớp phủ màu san hô đặc lên một bản sao, sau đó chỉ thay đổi chế độ pha trộn trên bản sao tiếp theo. Ở bản sao cuối cùng, [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) loại bỏ lớp phủ để hiển thị đổ màu cơ bản.
+
+```php
+use aspose\slides\FillBlendMode;
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $original = $shapes->addAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+    $original->getFillFormat()->setFillType(FillType::Solid);
+    $original->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 80, 140, 200));
+    $original->getLineFormat()->getFillFormat()->setFillType(FillType::NoFill);
+
+    $multiply = $shapes->addClone($original);
+    $multiply->setX(170);
+    $multiply->getEffectFormat()->enableFillOverlayEffect();
+    $overlay = $multiply->getEffectFormat()->getFillOverlayEffect();
+    $overlay->getFillFormat()->setFillType(FillType::Solid);
+    $overlay->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 200, 100, 80));
+    $overlay->setBlend(FillBlendMode::Multiply);
+
+    $screen = $shapes->addClone($multiply);
+    $screen->setX(330);
+    $screen->getEffectFormat()->getFillOverlayEffect()->setBlend(FillBlendMode::Screen);
+
+    $removed = $shapes->addClone($multiply);
+    $removed->setX(490);
+    $removed->getEffectFormat()->disableFillOverlayEffect();
+
+    $presentation->save("fill_overlay.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Trong PowerPoint, `Multiply` làm tối hình chữ nhật xanh và `Screen` làm sáng nó. Sau khi lớp phủ bị xóa, hình chữ nhật cuối cùng trùng với hình gốc.
+
+![Bốn hình chữ nhật trong PowerPoint, từ trái sang phải: xanh gốc, tối hơn với Multiply, sáng hơn với Screen, và xanh lại sau khi loại bỏ lớp phủ](fill_overlay_comparison.png)
+
+## **Câu hỏi thường gặp**
 
 **Tôi có thể áp dụng nhiều hiệu ứng cho cùng một hình dạng không?**
 
-Có, bạn có thể kết hợp các hiệu ứng khác nhau, chẳng hạn như bóng đổ, phản chiếu và phát sáng, trên một hình dạng duy nhất để tạo ra giao diện động hơn.
+Có, bạn có thể kết hợp các hiệu ứng khác nhau, như bóng, phản chiếu và phát sáng, trên một hình dạng duy nhất để tạo ra một giao diện năng động hơn.
 
-**Tôi có thể áp dụng hiệu ứng cho các loại hình dạng nào?**
+**Tôi có thể áp dụng hiệu ứng cho những hình dạng nào?**
 
-Bạn có thể áp dụng hiệu ứng cho nhiều loại hình dạng, bao gồm autoshapes, biểu đồ, bảng, ảnh, đối tượng SmartArt, đối tượng OLE và nhiều hơn nữa.
+Bạn có thể áp dụng hiệu ứng cho nhiều loại hình dạng, bao gồm autoshapes, biểu đồ, bảng, hình ảnh, đối tượng SmartArt, đối tượng OLE và nhiều hơn nữa.
 
 **Tôi có thể áp dụng hiệu ứng cho các hình dạng được nhóm không?**
 
-Có, bạn có thể áp dụng hiệu ứng cho các hình dạng được nhóm. Hiệu ứng sẽ được áp dụng cho toàn bộ nhóm.
+Có, bạn có thể áp dụng hiệu ứng cho các hình dạng được nhóm. Hiệu ứng sẽ áp dụng cho toàn bộ nhóm.

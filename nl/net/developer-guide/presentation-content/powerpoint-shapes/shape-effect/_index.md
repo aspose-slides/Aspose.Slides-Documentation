@@ -9,36 +9,36 @@ keywords:
 - schaduweffect
 - reflectie-effect
 - gloeieffect
-- zachte randen effect
+- zachte randen-effect
 - effectformaat
 - PowerPoint
 - presentatie
 - .NET
 - C#
 - Aspose.Slides
-description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten met behulp van Aspose.Slides voor .NET - maak verbluffende, professionele dia's in enkele seconden."
+description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten via Aspose.Slides voor .NET - maak in enkele seconden opvallende, professionele dia's."
 ---
 ## **Introductie**
 
-Hoewel effecten in PowerPoint kunnen worden gebruikt om een vorm te laten opvallen, verschillen ze van [opvullingen](/slides/nl/net/shape-formatting/#gradient-fill) of contouren. Met PowerPoint‑effecten kun je overtuigende reflecties op een vorm creëren, de gloed van een vorm verspreiden, enz.
+Hoewel effecten in PowerPoint kunnen worden gebruikt om een vorm te laten opvallen, verschillen ze van [vullingen](/slides/nl/net/shape-formatting/#gradient-fill) of contouren. Met PowerPoint‑effecten kunt u overtuigende reflecties op een vorm maken, een gloed rond een vorm verspreiden, enz.
 
 ![Vormeffect](shape-effect.png)
 
-PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. Je kunt één of meerdere effecten op een vorm toepassen.
+PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. U kunt een of meer effecten op een vorm toepassen.
 
-Sommige combinaties van effecten zien er beter uit dan andere. Daarom heeft PowerPoint opties onder **Preset**. De Preset‑opties zijn in wezen een bekend goed uitziende combinatie van twee of meer effecten. Op deze manier hoef je bij het selecteren van een preset geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
+Sommige combinaties van effecten zien er beter uit dan andere. Daarom heeft PowerPoint opties onder **Preset**. De Preset‑opties zijn in wezen een bekend mooie combinatie van twee of meer effecten. Op deze manier hoeft u bij het selecteren van een preset niet tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
 
-Aspose.Slides biedt eigenschappen en methoden onder de klasse [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) die je in staat stellen dezelfde effecten toe te passen op vormen in PowerPoint‑presentaties.
+Aspose.Slides biedt eigenschappen en methoden onder de klasse [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) die u in staat stellen dezelfde effecten toe te passen op vormen in PowerPoint‑presentaties.
 
-## **Een schaduweffect toepassen**
+## **Schaduweffect toepassen**
 
-Aspose.Slides voor .NET ondersteunt buiten‑ en binnenschaduwen voor vormen. Je kunt hun kleur, richting, afstand en vervagingsradius aanpassen om aan te sluiten bij het ontwerp van je presentatie.
+Aspose.Slides for .NET ondersteunt buitenste en binnenste schaduwen voor vormen. U kunt hun kleur, richting, afstand en onscherpte‑straal aanpassen om bij het ontwerp van uw presentatie te passen.
 
-### **Een buitenste schaduw toepassen**
+### **Buitenste schaduw toepassen**
 
-Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de dia‑achtergrond. De schaduw strekt zich uit buiten de randen van de vorm, waardoor de indruk ontstaat dat de vorm boven de dia zweeft. Pas de kleur, richting, afstand en vervagingsradius aan om overeen te komen met de verlichting en stijl van je sjabloon.
+Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de achtergrond van de dia. De schaduw strekt zich uit voorbij de randen van de vorm, waardoor de indruk ontstaat dat de vorm boven de dia zweeft. Pas de kleur, richting, afstand en onscherpte‑straal aan om bij de verlichting en stijl van uw sjabloon te passen.
 
-Deze C#‑code toont hoe je het [buitenste schaduweffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) op een rechthoek toepast:
+Deze C#‑code laat zien hoe u het [buitenste schaduw effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) op een rechthoek toepast:
 
 ```c#
 using System.Drawing;
@@ -59,9 +59,9 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Schaduweffect](shadow_effect.png)
 
-#### **De schaduwrichting beheren wanneer een vorm roteert**
+#### **De schaduwrichting regelen wanneer een vorm draait**
 
-Standaard is [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, waardoor de schaduw meedraait met de vorm. Om vormen met verschillende rotaties vanaf dezelfde richting verlicht te laten lijken, stel je deze eigenschap in op `false` en geef je hun schaduwen dezelfde [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
+Standaard is [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, zodat de schaduw meedraait met de vorm. Om vormen met verschillende rotaties vanuit dezelfde richting te belichten, zet u deze eigenschap op `false` en geeft u hun schaduwen dezelfde [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
 Het voorbeeld maakt twee pijlen met grijze schaduwen die naar rechts zijn verschoven (`Direction = 0`). Vervolgens dupliceert het de dia en roteert beide pijlen 90° met de klok mee.
 
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-Op de tweede dia werpt de linker pijl zijn schaduw naar beneden, terwijl de rechter pijl nog steeds zijn schaduw naar rechts werpt. De ingestelde richting blijft 0° voor beide schaduwen.
+Op de tweede dia werpt de linkerpijl zijn schaduw naar beneden, terwijl de rechterpijl nog steeds zijn schaduw naar rechts werpt. De ingestelde richting blijft 0° voor beide schaduwen.
 
-![PowerPoint‑weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen rechts. Na rotatie verplaatst de schaduw zich onder de linker pijl en blijft rechts van de rechter pijl.](arrow-shadow-rotation.png)
+![PowerPoint‑weergave vóór en na een rotatie van 90°. Beide schaduwen starten rechts. Na rotatie beweegt de schaduw onder de linker pijl en blijft rechts van de rechter pijl.](arrow-shadow-rotation.png)
 
-### **Een binnenschaduw toepassen**
+### **Binnenste schaduw toepassen**
 
-Bij het reproduceren van de visuele stijl van een sjabloon gebruik je een binnenschaduw om een kaart of paneel een verzonken uitstraling te geven. Een buitenste schaduw strekt zich buiten de vorm uit en maakt deze zichtbaar verhoogd, terwijl een binnenschaduw de binnenkant van de randen verduistert.
+Wanneer u de visuele stijl van een sjabloon wilt reproduceren, gebruikt u een binnenste schaduw om een kaart of paneel een verzonken uiterlijk te geven. Een buitenste schaduw strekt zich buiten de vorm uit en maakt deze verhoogd, terwijl een binnenste schaduw de binnenkant van de randen van de vorm schaduwt.
 
-Roep [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) op en configureer vervolgens [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Grotere waarden geven zachtere randen.
+Roep [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) aan en configureer vervolgens [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Grotere waarden geven zachtere randen.
 
-Dit C#‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenschaduw en slaat deze op als PPTX‑bestand:
+Dit C#‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenste schaduw en slaat deze op als een PPTX‑bestand:
 
 ```csharp
 using System.Drawing;
@@ -132,15 +132,15 @@ shadow.BlurRadius = 6;
 presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Lichtblauwe rechthoek met een binnenschaduw](inner_shadow_effect.png)
+![Lichtblauwe rechthoek met een binnenste schaduw](inner_shadow_effect.png)
 
-Om de binnenschaduw te verwijderen, roep je [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) aan op het effectformaat van de vorm.
+Om de binnenste schaduw te verwijderen, roep [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) aan op het effectformaat van de vorm.
 
-### **Een vooringestelde schaduw toepassen, wijzigen en verwijderen**
+### **Een preset‑schaduw toepassen, wijzigen en verwijderen**
 
-Roep [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) aan en stel [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) in op een benoemd [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Om stijlen te wisselen, wijzig je de preset op dezelfde vorm. Roep [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) aan om de schaduw te verwijderen terwijl de opvulling en contour behouden blijven.
+Roep [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) aan en zet [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) op een benoemd [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Om de stijl te wisselen, verandert u de preset op dezelfde vorm. Roep [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) aan om de schaduw te verwijderen terwijl de vulling en de contour behouden blijven.
 
-Dit voorbeeld behoudt een kopie van de rechthoek in elke fase. Beide schaduwen zijn met 10 punten verschoven. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek, en 45° plaatst de tweede onder en rechts.
+Dit voorbeeld houdt een kopie van de rechthoek bij elke fase. Beide schaduwen zijn 10 punten verschoven. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek, en 45° plaatst de tweede onder en rechts.
 
 ```csharp
 using System.Drawing;
@@ -184,13 +184,13 @@ presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 
 | Origineel | Eerste preset | Tweede preset | Na verwijdering |
 | :---: | :---: | :---: | :---: |
-| ![Geen schaduw](preset_shadow_original.png) | ![BovenLinkseDropShadow](preset_shadow_top_left.png) | ![OnderRechtseDropShadow](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
+| ![Geen schaduw](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
 
-## **Een reflectie‑effect toepassen**
+## **Reflectie‑effect toepassen**
 
-Om een reflectie‑effect toe te passen in Aspose.Slides voor .NET, kun je een spiegelende reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van je presentaties door vormen een meer gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met simpele code, waardoor snelle toepassing over meerdere elementen mogelijk is voor een consistent ontwerp.
+Om een reflectie‑effect toe te passen in Aspose.Slides for .NET, kunt u een spiegelachtige reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert het esthetische uiterlijk van uw presentaties door vormen een gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met weinig code, waardoor snelle toepassing over meerdere elementen mogelijk is voor een consistent ontwerp.
 
-Deze C#‑code toont hoe je het [reflectie‑effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) op een vorm toepast:
+Deze C#‑code laat zien hoe u het [reflectie‑effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) op een vorm toepast:
 
 ```c#
 using Aspose.Slides;
@@ -211,11 +211,11 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![Reflectie‑effect](reflection_effect.png)
 
-## **Een gloeieffect toepassen**
+## **Gloedeffect toepassen**
 
-Om een gloeieffect toe te passen op een vorm in Aspose.Slides voor .NET, kun je een zachte, lumineuze aura rond vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen op te laten vallen en voegt een aantrekkelijk, opvallend visueel element toe aan je presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het algehele uiterlijk van je dia's wordt verbeterd.
+Om een gloeieffect op een vorm toe te passen in Aspose.Slides for .NET, kunt u een zachte, lumineuze aura rond vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen op te laten vallen en voegt een aantrekkelijk, opvallend visueel element toe aan uw presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het algehele uiterlijk van uw dia's wordt verbeterd.
 
-Deze C#‑code toont hoe je het [gloeieffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) op een vorm toepast:
+Deze C#‑code laat zien hoe u het [gloeieffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) op een vorm toepast:
 
 ```c#
 using System.Drawing;
@@ -233,13 +233,13 @@ shape.EffectFormat.GlowEffect.Radius = 15;
 presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Gloeieffect](glow_effect.png)
+![Gloedeffect](glow_effect.png)
 
-## **Een zacht‑randen‑effect toepassen**
+## **Zachte randen‑effect toepassen**
 
-Om een zacht‑randen‑effect toe te passen in Aspose.Slides voor .NET, kun je een soepele, vervaagde overgang rond de randen van een vorm creëren. Dit effect geeft een subtielere en verfijndere uitstraling, perfect voor ontwerpen die een zachte, zachtere look nodig hebben. Je kunt eenvoudig parameters zoals radius aanpassen om het gewenste effect op diverse vormen in je presentatie te bereiken.
+Om een zacht‑rand‑effect toe te passen in Aspose.Slides for .NET, kunt u een soepele, wazige overgang rond de randen van een vorm creëren. Dit effect geeft een subtielere en verfijndere uitstraling, perfect voor ontwerpen die een zachte, minder scherpe look vereisen. U kunt eenvoudig parameters zoals de straal aanpassen om het gewenste effect te bereiken op verschillende vormen in uw presentatie.
 
-Deze C#‑code toont hoe je de [zachte randen](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) op een vorm toepast:
+Deze C#‑code laat zien hoe u de [zachte randen](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) op een vorm toepast:
 
 ```c#
 using Aspose.Slides;
@@ -255,19 +255,19 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Zacht‑rand‑effect](soft_edges_effect.png)
+![Zachte randen‑effect](soft_edges_effect.png)
 
-## **Een vervaging‑effect toepassen**
+## **Vervagingseffect toepassen**
 
-Gebruik vormvervaging om de opvulling en contour van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) aan op het effectformaat van de vorm. De radius wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging opleveren. Een radius van nul laat het uiterlijk ongewijzigd.
+Gebruik vervaging van vormen om de vulling en de contour van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) aan op het effectformaat van de vorm. De straal wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging opleveren. Een straal van nul laat het uiterlijk ongewijzigd.
 
-De [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/)‑instelling bepaalt de zichtbare grenzen van het effect. Met `false` wordt de vervaging begrensd tot de oorspronkelijke geschilderde grenzen, inclusief de contour. Met `true` kan de vervaging buiten die grenzen uitbreiden. Geen van beide instellingen wijzigt de positie of afmetingen van de vorm.
+De [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/)‑instelling bepaalt de zichtbare grenzen van het effect. Met `false` wordt de vervaging afgesneden tot de oorspronkelijke geschilderde grenzen, inclusief de contour. Met `true` kan de vervaging buiten die grenzen uitsteken. Geen van beide instellingen verandert de positie of de afmetingen van de vorm.
 
-De vergelijking hieronder gebruikt dezelfde opvulling, contour en vormafmetingen door het hele voorbeeld heen. De bovenste rij gebruikt `grow = false`; de onderste rij gebruikt `grow = true`.
+De vergelijking hieronder gebruikt dezelfde vulling, contour en vormafmetingen doorheen. De bovenste rij gebruikt `grow = false`; de onderste rij gebruikt `grow = true`.
 
-![Originele rechthoek vergeleken met vervagingsradii van 5 en 15 punten, met grow uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
+![Originele rechthoek vergeleken met vervagingsstraal van 5 en 15 punten, met groei uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
 
-Dit C#‑voorbeeld maakt een oranje rechthoek met een donkerblauwe contour, past een vervaging van 5 punten toe en werkt vervolgens bij naar een vervaging van 15 punten door opnieuw [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) aan te roepen. Het slaat beide vervaagde toestanden op, roept daarna [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) aan en slaat de vorm zonder vervaging op.
+Dit C#‑voorbeeld maakt een oranje rechthoek met een donkerblauwe contour, past een vervaging van 5 punten toe, en werkt vervolgens bij naar een vervaging van 15 punten door opnieuw [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) aan te roepen. Het slaat beide vervaagde toestanden op, roept vervolgens [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) aan en slaat de vorm op zonder vervaging.
 
 ```csharp
 using System.Drawing;
@@ -294,18 +294,60 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-Vormvervaging beïnvloedt zowel de opvulling als de contour. Een zacht‑randen‑effect vervaagt de randen van de vorm, terwijl schaduwvervaging alleen de schaduw verzacht. Beeldtransformatie‑effecten werken op de afbeeldingsinhoud; dit voorbeeld past vervaging rechtstreeks toe op het effectformaat van de vorm zonder de vorm naar een afbeelding te converteren.
+Vorm‑vervaging beïnvloedt zowel de vulling als de contour. Een zachte‑rand‑effect vervaagt de randen van de vorm, terwijl schaduw‑vervaging alleen de schaduw verzacht. Beeld‑transformatie‑effecten werken op de inhoud van een afbeelding; dit voorbeeld past vervaging direct toe op het effectformaat van de vorm zonder de vorm om te zetten naar een afbeelding.
+
+## **Vuloverlay toepassen**
+
+Het [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) van een vorm bepaalt de basisvulling. Roep [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) aan om een tweede vulling toe te voegen. Gebruik het [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) van het [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) om de overlay‑kleur in te stellen. De eigenschap [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) neemt een [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/)‑waarde die bepaalt hoe de twee vullingen worden gecombineerd.
+
+Het voorbeeld houdt de oorspronkelijke blauwe rechthoek voor vergelijking. Het past een effen koraal‑overlay toe op een kopie, verandert vervolgens alleen de blend‑modus op de volgende kopie. Op de laatste kopie verwijdert [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) de overlay om de basisvulling te onthullen.
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en `Screen` lichter. Nadat de overlay is verwijderd, komt de laatste rechthoek overeen met het origineel.
+
+![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, donkerder met Multiply, lichter met Screen, en weer blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
 
 ## **FAQ**
 
 **Kan ik meerdere effecten op dezelfde vorm toepassen?**
 
-Ja, je kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een dynamischere uitstraling te creëren.
+Ja, u kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een dynamischer uiterlijk te creëren.
 
 **Op welke vormen kan ik effecten toepassen?**
 
-Je kunt effecten toepassen op diverse vormen, waaronder autovormen, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
+U kunt effecten toepassen op diverse vormen, waaronder autovormen, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
 
 **Kan ik effecten toepassen op gegroepeerde vormen?**
 
-Ja, je kunt effecten toepassen op gegroepeerde vormen. Het effect wordt toegepast op de gehele groep.
+Ja, u kunt effecten toepassen op gegroepeerde vormen. Het effect wordt op de gehele groep toegepast.

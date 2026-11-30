@@ -1,5 +1,5 @@
 ---
-title: C++ を使用したプレゼンテーションでの形状エフェクトの適用
+title: C++ を使用してプレゼンテーションで形状エフェクトを適用する
 linktitle: 形状エフェクト
 type: docs
 weight: 30
@@ -15,29 +15,30 @@ keywords:
 - プレゼンテーション
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++ を使用して高度な形状エフェクトで PPT および PPTX ファイルを変換し、数秒で印象的でプロフェッショナルなスライドを作成します。"
+description: "Aspose.Slides for C++ を使用して高度な形状エフェクトで PPT と PPTX ファイルを変換し、数秒で印象的でプロフェッショナルなスライドを作成します。"
 ---
-## **はじめに**
+## **導入**
 
-PowerPoint のエフェクトは形状を際立たせるために使用できますが、[塗りつぶし](/slides/ja/cpp/shape-formatting/#gradient-fill)や輪郭とは異なります。PowerPoint のエフェクトを使用すると、形状に実感のある反射を作成したり、形状のグローを広げたりできます。
+PowerPoint のエフェクトは形状を目立たせるために使用できますが、[塗りつぶし](/slides/ja/cpp/shape-formatting/#gradient-fill)や輪郭とは異なります。PowerPoint のエフェクトを使用すると、形状にリアルな反射を作成したり、形状のグローを広げたりできます。
 
 ![形状エフェクト](shape-effect.png)
 
-PowerPoint には形状に適用できる 6 つのエフェクトが用意されています。形状に 1 つまたは複数のエフェクトを適用できます。
+PowerPoint には形状に適用できる 6 つのエフェクトが用意されています。1 つまたは複数のエフェクトを形状に適用できます。
 
-エフェクトの組み合わせの中には、他よりも見栄えが良いものがあります。そのため、PowerPoint では **プリセット** のオプションが用意されています。プリセットオプションは、組み合わせると見栄えが良いと知られている 2 つ以上のエフェクトの組み合わせです。このように、プリセットを選択すれば、さまざまなエフェクトを試したり組み合わせたりして最適な組み合わせを見つける手間が省けます。
+エフェクトの組み合わせによっては他より見栄えが良いものがあります。そのため、PowerPoint では **Preset** のオプションが用意されています。Preset オプションは、組み合わせると見栄えが良いとされる 2 つ以上のエフェクトの組み合わせです。これにより、プリセットを選択するだけで、さまざまなエフェクトをテストしたり組み合わせて最適な組み合わせを探す時間を節約できます。
 
-Aspose.Slides は、PowerPoint プレゼンテーション内の形状に同じエフェクトを適用できるようにする、[EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) クラスのプロパティとメソッドを提供します。
+Aspose.Slides は、PowerPoint プレゼンテーションの形状に同じエフェクトを適用できるよう、[EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) クラスのプロパティとメソッドを提供しています。
 
-## **影エフェクトの適用**
+## **影エフェクトを適用する**
 
-Aspose.Slides for C++ は形状の外側および内側のシャドウをサポートしています。色、方向、距離、ぼかし半径をカスタマイズして、プレゼンテーションのデザインに合わせることができます。
+Aspose.Slides for C++ は、形状に対して外部影と内部影をサポートしています。影の色、方向、距離、ぼかし半径をカスタマイズして、プレゼンテーションのデザインに合わせることができます。
 
-### **外側シャドウの適用**
+### **外部影を適用する**
 
-外側シャドウを使用して、カードやパネルをスライド背景から際立たせます。シャドウは形状のエッジの外側まで広がり、形状がスライド上に浮き上がっているように見せます。色、方向、距離、ぼかし半径を調整して、テンプレートの照明やスタイルに合わせます。
+外部影を使用すると、カードやパネルがスライドの背景に対して際立ちます。影は形状のエッジの外側まで広がり、形状がスライド上に持ち上がっているように見えます。色、方向、距離、ぼかし半径を調整して、テンプレートの照明やスタイルに合わせてください。
 
-この C++ コードは、矩形に[外側シャドウ エフェクト](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) を適用する方法を示しています:
+この C++ コードは、矩形に [外部影エフェクト](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) を適用する方法を示しています。
+
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
 #include <DOM/IAutoShape.h>
@@ -68,13 +69,14 @@ outerShadowEffect->set_Direction(45.0f);
 presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![シャドウ エフェクト](shadow_effect.png)
+![影エフェクト](shadow_effect.png)
 
-#### **形状が回転したときのシャドウ方向の制御**
+#### **形状が回転したときの影の方向の制御**
 
-デフォルトでは、外側シャドウは形状と共に回転します。回転が異なる形状でも同じ方向から光が当たっているように見せるには、`false` を指定して [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) を呼び出し、[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) でシャドウに同じ角度を設定します。
+デフォルトでは、外部影は形状と一緒に回転します。異なる回転角度の形状でも同じ方向から光が当たっているように見せるには、[set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) を `false` に設定し、[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) で影の角度を同じにします。
 
-この例では、右方向にオフセットされた (0°) グレーのシャドウを持つ 2 本の矢印を作成します。その後、スライドを複製し、両方の矢印を時計回りに 90° 回転させます。
+この例では、右方向にずらしたグレイの影を持つ 2 本の矢印を作成します (0°)。その後、スライドを複製し、2 本の矢印を時計回りに 90° 回転させます。
+
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
 #include <DOM/FillType.h>
@@ -124,17 +126,18 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-2 枚目のスライドでは、左矢印のシャドウは下向きに投影され、右矢印のシャドウは依然として右向きです。両方のシャドウの設定された方向は 0° のままです。
+2枚目のスライドでは、左側の矢印の影は下方向に落ち、右側の矢印の影は依然として右方向に落ちます。設定された方向は両方の影とも 0° のままです。
 
-![90° 回転前後の PowerPoint レンダリング。両方のシャドウは右側から開始し、回転後、左矢印の下にシャドウが移動し、右矢印の右側に残ります。](arrow-shadow-rotation.png)
+![PowerPoint のレンダリング（90° 回転前後）。両方の影は最初右側にあり、回転後は左矢印の下に移動し、右矢印の右側に残ります。](arrow-shadow-rotation.png)
 
-### **内側シャドウの適用**
+### **内部影を適用する**
 
-テンプレートのビジュアルスタイルを再現する際は、内側シャドウを使用してカードやパネルに凹んだ外観を付けます。外側シャドウは形状の外側に広がり浮き上がって見せますが、内側シャドウはエッジの内部を陰影付けします。
+テンプレートのビジュアルスタイルを再現する際は、内部影を使用してカードやパネルに凹んだ外観を付けます。外部影は形状の外側に広がり、持ち上がっているように見せますが、内部影はエッジの内側に影を付けます。
 
-[EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) を呼び出し、次に [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) を設定します。ぼかし半径の値を大きくすると、エッジが柔らかくなります。
+まず [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) を呼び出し、次に [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) を設定します。ぼかし半径の値が大きいほど、エッジは柔らかくなります。
 
-この C++ の例は、淡い青色のカードに濃い灰色の内側シャドウを付け、PPTX ファイルとして保存します:
+この C++ の例は、淡い青色のカードに濃いグレイの内部影を付け、PPTX ファイルとして保存します：
+
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
 #include <DOM/IAutoShape.h>
@@ -172,15 +175,16 @@ shadow->set_BlurRadius(6);
 presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![内側シャドウ付きの淡い青色の矩形](inner_shadow_effect.png)
+![内部影付きの淡い青い矩形](inner_shadow_effect.png)
 
-内側シャドウを削除するには、形状の EffectFormat で [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) を呼び出します。
+内部影を削除するには、形状の EffectFormat で [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) を呼び出します。
 
-### **プリセットシャドウの適用、変更、削除**
+### **プリセット影を適用、変更、削除する**
 
-[EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) を呼び出し、[set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) で [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) を選択します。同じ形状でスタイルを切り替えるには、プリセットを変更します。[DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) を呼び出すと、塗りつぶしと輪郭は保持したままシャドウを削除できます。
+[EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) を呼び出し、[set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) で [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) を選択します。スタイルを切り替えるには、同じ形状のプリセットを変更します。[DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) を呼び出すと、塗りつぶしと輪郭は保持したまま影を削除できます。
 
-この例では、各段階で矩形のコピーを保持します。両方のシャドウは 10 ポイントオフセットされています。方向が 225° の場合、最初のシャドウは矩形の左上に配置され、45° の場合、2 番目のシャドウは右下に配置されます。
+この例では、各段階で矩形のコピーを保持します。両方の影は 10 ポイントずつオフセットされています。方向を 225° に設定すると、最初の影は矩形の左上に、45° に設定すると、2 番目の影は右下に配置されます。
+
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
 #include <DOM/FillType.h>
@@ -248,13 +252,14 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | 元の状態 | 最初のプリセット | 2 番目のプリセット | 削除後 |
 | :---: | :---: | :---: | :---: |
-| ![影なし](preset_shadow_original.png) | ![左上ドロップシャドウ](preset_shadow_top_left.png) | ![右下ドロップシャドウ](preset_shadow_bottom_right.png) | ![削除後の影なし](preset_shadow_removed.png) |
+| ![影なし](preset_shadow_original.png) | ![左上ドロップ影](preset_shadow_top_left.png) | ![右下ドロップ影](preset_shadow_bottom_right.png) | ![削除後の影なし](preset_shadow_removed.png) |
 
-## **反射エフェクトの適用**
+## **反射エフェクトを適用する**
 
-Aspose.Slides for C++ で反射エフェクトを適用するには、形状に鏡のような反射を追加し、距離、透明度、サイズなどのパラメータを調整します。このエフェクトは、形状に洗練された外観を与え、プレゼンテーションの美しさを向上させます。簡単なコードで実装でき、複数の要素に素早く適用して一貫したデザインを実現できます。
+Aspose.Slides for C++ で反射エフェクトを適用するには、形状に鏡のような反射を追加し、距離、透明度、サイズなどのパラメーターを調整します。このエフェクトは形状に洗練された見た目を与え、プレゼンテーションの美観を向上させます。シンプルなコードで簡単に実装でき、複数の要素に素早く適用してデザインの一貫性を保つことができます。
 
-この C++ コードは、形状に[反射エフェクト](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) を適用する方法を示しています:
+この C++ コードは、形状に [反射エフェクト](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) を適用する方法を示しています。
+
 ```cpp
 #include <DOM/Effects/IReflection.h>
 #include <DOM/IAutoShape.h>
@@ -286,11 +291,12 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![反射エフェクト](reflection_effect.png)
 
-## **グローエフェクトの適用**
+## **グローエフェクトを適用する**
 
-Aspose.Slides for C++ で形状にグローエフェクトを適用するには、形状の周囲に柔らかく光るオーラを追加し、色やサイズなどのプロパティを調整します。このエフェクトは形状を際立たせ、プレゼンテーションに魅力的で目を引くビジュアル要素を加えます。最小限のコードで実装でき、スライド全体の外観を向上させます。
+Aspose.Slides for C++ で形状にグローエフェクトを適用するには、形状の周囲に柔らかく光るオーラを追加し、色やサイズなどのプロパティを調整します。このエフェクトは形状を際立たせ、プレゼンテーションに魅力的で目を引くビジュアル要素を加えます。最小限のコードで簡単に実装でき、スライド全体の見栄えを向上させます。
 
-この C++ コードは、形状に[グローエフェクト](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) を適用する方法を示しています:
+この C++ コードは、形状に [グローエフェクト](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) を適用する方法を示しています。
+
 ```cpp
 #include <DOM/Effects/IGlow.h>
 #include <DOM/IAutoShape.h>
@@ -322,11 +328,12 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ![グローエフェクト](glow_effect.png)
 
-## **ソフトエッジエフェクトの適用**
+## **ソフトエッジエフェクトを適用する**
 
-Aspose.Slides for C++ でソフトエッジエフェクトを適用すると、形状のエッジ周囲に滑らかでぼかされた移行を作成できます。このエフェクトは、より控えめで洗練された外観を付加し、柔らかな印象が必要なデザインに最適です。半径などのパラメータを簡単に調整して、プレゼンテーション内のさまざまな形状に目的の効果を実現できます。
+Aspose.Slides for C++ でソフトエッジエフェクトを適用するには、形状のエッジ周辺に滑らかでぼかされた遷移を作成します。このエフェクトは、より控えめで洗練された外観を加え、柔らかな外観が必要なデザインに最適です。半径などのパラメーターを簡単に調整して、プレゼンテーション内のさまざまな形状に目的の効果を実現できます。
 
-この C++ コードは、形状に[ソフトエッジ](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) を適用する方法を示しています:
+この C++ コードは、形状に [ソフトエッジ](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) を適用する方法を示しています。
+
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
 #include <DOM/IAutoShape.h>
@@ -354,17 +361,18 @@ presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 
 ![ソフトエッジエフェクト](soft_edges_effect.png)
 
-## **ぼかしエフェクトの適用**
+## **ぼかしエフェクトを適用する**
 
-形状ぼかしを使用すると、形状の塗りつぶしと輪郭を柔らかくしながら、形状自体は編集可能なままにできます。形状の EffectFormat で [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) を呼び出します。半径はポイント (1/72 インチ) で測定され、非負の値を使用し、値が大きいほど強いぼかしになります。半径が 0 の場合、外観は変更されません。
+形状ブラーを使用すると、形状の塗りつぶしと輪郭をソフトにしながら、形状を編集可能なままにできます。形状の EffectFormat で [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) を呼び出します。半径はポイント単位 (1/72 インチ) で測定され、負の値は使用できず、値が大きいほど強いぼかしになります。半径が 0 の場合、外観は変わりません。
 
-[Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) 設定はエフェクトの可視範囲を制御します。`false` の場合、ぼかしは元の描画範囲（輪郭を含む）にクリップされます。`true` の場合、ぼかしはその範囲を超えて広がることができます。どちらの設定も形状の位置やサイズは変更しません。
+[Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) 設定はエフェクトの可視領域を制御します。`false` の場合、ぼかしは元の描画領域（輪郭を含む）にクリップされます。`true` の場合、ぼかしはその領域を超えて広がることがあります。いずれの設定も形状の位置やサイズは変更しません。
 
-以下の比較では、全体を通して同じ塗りつぶし、輪郭、形状サイズを使用しています。上段は `grow = false`、下段は `grow = true` を使用しています。
+以下の比較では、同じ塗りつぶし、輪郭、形状サイズを使用しています。上段は `grow = false`、下段は `grow = true` を使用しています。
 
-![ぼかし半径 5 ポイントと 15 ポイント、grow 無効・有効の状態で比較した元の矩形](shape_blur_comparison.png)
+![ぼかし半径 5 ポイントと 15 ポイントで比較した元の矩形（grow 無効・有効）](shape_blur_comparison.png)
 
-この C++ の例は、オレンジの矩形に濃い青の輪郭を付け、5 ポイントのぼかしを適用し、その後 [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) を再度呼び出して 15 ポイントのぼかしに更新します。両方のぼかし状態を保存し、次に [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) を呼び出してぼかしなしの形状を保存します。
+この C++ の例は、オレンジ色の矩形に濃い青色の輪郭を付け、5 ポイントのぼかしを適用し、さらに [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) を再度呼び出して 15 ポイントのぼかしに更新します。両方のぼかし状態を保存し、次に [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) を呼び出してぼかしのない形状を保存します。
+
 ```cpp
 #include <DOM/IAutoShape.h>
 #include <DOM/IColorFormat.h>
@@ -403,17 +411,74 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-形状ぼかしは塗りつぶしと輪郭の両方に影響します。ソフトエッジエフェクトは形状のエッジをフェードさせ、シャドウぼかしはシャドウのみを柔らかくします。画像変換エフェクトは画像内容に対して作用しますが、この例では形状を画像に変換せず、直接形状の EffectFormat にぼかしを適用しています。
+形状ブラーは塗りつぶしと輪郭の両方に影響します。ソフトエッジエフェクトは形状のエッジをフェードさせ、影のぼかしは影のみを柔らかくします。画像変換エフェクトは画像コンテンツに対して作用しますが、この例は形状を画像に変換せず、直接形状の EffectFormat にぼかしを適用しています。
 
-## **FAQ**
+## **塗りつぶしオーバーレイを適用する**
+
+形状の [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) メソッドは、基本的な塗りつぶし形式を返します。[EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) を呼び出して二番目の塗りつぶしを追加します。[get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) が返すオーバーレイに対して [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) を使用し、オーバーレイの色を設定します。[FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) の値を [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) に渡すことで、2 つの塗りつぶしの合成方法を制御します。
+
+この例では比較のために元の青い矩形を保持します。コピーにソリッドコーラルのオーバーレイを適用し、次のコピーではブレンドモードのみを変更します。最後のコピーでは、[DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) を使用してオーバーレイを削除し、元の塗りつぶしを表示させます。
+
+```cpp
+#include <DOM/Effects/IFillOverlay.h>
+#include <DOM/FillBlendMode.h>
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto original = shapes->AddAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+original->get_FillFormat()->set_FillType(FillType::Solid);
+original->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(80, 140, 200));
+original->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+auto multiply = shapes->AddClone(original);
+multiply->set_X(170);
+multiply->get_EffectFormat()->EnableFillOverlayEffect();
+auto overlay = multiply->get_EffectFormat()->get_FillOverlayEffect();
+overlay->get_FillFormat()->set_FillType(FillType::Solid);
+overlay->get_FillFormat()->get_SolidFillColor()->set_Color(Color::FromArgb(200, 100, 80));
+overlay->set_Blend(FillBlendMode::Multiply);
+
+auto screen = shapes->AddClone(multiply);
+screen->set_X(330);
+screen->get_EffectFormat()->get_FillOverlayEffect()->set_Blend(FillBlendMode::Screen);
+
+auto removed = shapes->AddClone(multiply);
+removed->set_X(490);
+removed->get_EffectFormat()->DisableFillOverlayEffect();
+
+presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
+```
+
+PowerPoint では、`Multiply` が青い矩形を暗くし、`Screen` が明るくします。オーバーレイを削除した後、最後の矩形は元のものと一致します。
+
+![PowerPoint の 4 つの矩形（左から順に）：元の青、Multiply で暗くしたもの、Screenで明るくしたもの、オーバーレイ削除後の青）](fill_overlay_comparison.png)
+
+## **よくある質問**
 
 **同じ形状に複数のエフェクトを適用できますか？**
 
-はい、影、反射、グローなどの異なるエフェクトを組み合わせて、単一の形状に適用し、より動的な外観を作成できます。
+はい、影、反射、グローなどの異なるエフェクトを単一の形状に組み合わせて、よりダイナミックな外観を作り出すことができます。
 
-**どのような形状にエフェクトを適用できますか？**
+**どの形状にエフェクトを適用できますか？**
 
-オートシェイプ、チャート、テーブル、画像、SmartArt オブジェクト、OLE オブジェクトなど、さまざまな形状にエフェクトを適用できます。
+オートシェイプ、グラフ、表、画像、SmartArt オブジェクト、OLE オブジェクトなど、さまざまな形状にエフェクトを適用できます。
 
 **グループ化された形状にエフェクトを適用できますか？**
 

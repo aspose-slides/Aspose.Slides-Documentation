@@ -1,44 +1,44 @@
 ---
-title: एंड्रॉइड पर प्रस्तुतियों में आकार प्रभाव लागू करें
-linktitle: आकार प्रभाव
+title: Android पर प्रस्तुतियों में आकार इफ़ेक्ट्स लागू करें
+linktitle: आकार इफ़ेक्ट
 type: docs
 weight: 30
 url: /hi/androidjava/shape-effect/
 keywords:
-- आकार प्रभाव
-- छाया प्रभाव
-- प्रतिबिंब प्रभाव
-- ग्लो प्रभाव
-- सॉफ्ट एजेज़ प्रभाव
+- आकार इफ़ेक्ट
+- छाया इफ़ेक्ट
+- प्रतिबिंब इफ़ेक्ट
+- ग्लो इफ़ेक्ट
+- नरम किनारे इफ़ेक्ट
 - इफ़ेक्ट फ़ॉर्मेट
-- पावरपॉइंट
+- PowerPoint
 - प्रस्तुति
-- एंड्रॉइड
-- जावा
+- Android
+- Java
 - Aspose.Slides
-description: "Aspose.Slides for Android via Java का उपयोग करके अपने PPT और PPTX फ़ाइलों को उन्नत आकार प्रभावों के साथ बदलें—सेकंडों में प्रभावशाली, पेशेवर स्लाइड बनाएं।"
+description: "Aspose.Slides for Android via Java का उपयोग करके अपने PPT और PPTX फ़ाइलों को उन्नत आकार इफ़ेक्ट्स के साथ बदलें—सेकंडों में प्रभावशाली, पेशेवर स्लाइड्स बनाएं।"
 ---
 ## **परिचय**
 
-PowerPoint में प्रभावों का उपयोग किसी आकार को प्रमुख बनाने के लिए किया जा सकता है, लेकिन वे [भरण](/slides/hi/androidjava/shape-formatting/#gradient-fill) या रूपरेखा से अलग होते हैं। PowerPoint प्रभावों का उपयोग करके आप किसी आकार पर विश्वसनीय प्रतिबिंब बना सकते हैं, आकार की चमक को फैला सकते हैं, आदि।
+PowerPoint में इफ़ेक्ट्स का उपयोग किसी आकार को प्रमुख बनाने के लिए किया जा सकता है, लेकिन वे [fills](/slides/hi/androidjava/shape-formatting/#gradient-fill) या outlines से अलग होते हैं। PowerPoint इफ़ेक्ट्स का उपयोग करके आप आकार पर विश्वसनीय प्रतिबिंब बना सकते हैं, आकार की चमक फैला सकते हैं, आदि।
 
 ![आकार प्रभाव](shape-effect.png)
 
-PowerPoint आकारों पर लागू किए जा सकने वाले छह प्रभाव प्रदान करता है। आप एक आकार पर एक या अधिक प्रभाव लागू कर सकते हैं।
+PowerPoint छह इफ़ेक्ट्स प्रदान करता है जिन्हें आकारों पर लागू किया जा सकता है। आप एक आकार पर एक या अधिक इफ़ेक्ट्स लागू कर सकते हैं।
 
-कुछ प्रभाव संयोजन दूसरों की तुलना में बेहतर दिखते हैं। इस कारण से, PowerPoint **Preset** के तहत विकल्प प्रदान करता है। Preset विकल्प दो या अधिक प्रभावों के संयोजन होते हैं जो अच्छी दिखने के लिए ज्ञात हैं। इस प्रकार, एक Preset को चुनकर, आपको विभिन्न प्रभावों को परीक्षण या संयोजन करने में समय बर्बाद नहीं करना पड़ेगा।
+कुछ इफ़ेक्ट्स के संयोजन अन्य की तुलना में बेहतर दिखते हैं। इसलिए, PowerPoint **Preset** के तहत विकल्प प्रदान करता है। Preset विकल्प दो या अधिक इफ़ेक्ट्स के संयोजन होते हैं जो दिखने में अच्छे माने जाते हैं। इस तरह, एक प्रीसैट चुनकर, आपको विभिन्न इफ़ेक्ट्स को परीक्षण या संयोजित करने में समय बर्बाद नहीं करना पड़ेगा।
 
-Aspose.Slides [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) वर्ग के अंतर्गत गुण और विधियां प्रदान करता है जो आपको PowerPoint प्रस्तुतियों में आकारों पर समान प्रभाव लागू करने की अनुमति देती हैं।
+Aspose.Slides [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) वर्ग के तहत प्रॉपर्टी और मेथड्स प्रदान करता है जो आपको PowerPoint प्रस्तुतियों में आकारों पर समान इफ़ेक्ट्स लागू करने की अनुमति देते हैं।
 
-## **छाया प्रभाव लागू करें**
+## **छाया इफ़ेक्ट लागू करें**
 
-Aspose.Slides for Android via Java आकारों के लिए बाहरी और आंतरिक छायाएं समर्थित करता है। आप उनके रंग, दिशा, दूरी और ब्लर त्रिज्या को अपनी प्रस्तुति के डिजाइन के अनुसार अनुकूलित कर सकते हैं।
+Aspose.Slides for Android via Java आकारों के लिए बाहरी और आंतरिक छाया का समर्थन करता है। आप उनके रंग, दिशा, दूरी और ब्लर रेडियस को अपने प्रेज़ेंटेशन की शैली के अनुसार अनुकूलित कर सकते हैं।
 
 ### **बाहरी छाया लागू करें**
 
-बाहरी छाया का उपयोग करके आप एक कार्ड या पैनल को स्लाइड पृष्ठभूमि से प्रमुख बना सकते हैं। छाया आकार की किनारों से आगे तक बढ़ती है, जिससे ऐसा प्रतीत होता है कि आकार स्लाइड से उठाया गया है। अपने टेम्पलेट की प्रकाश व्यवस्था और शैली के अनुसार रंग, दिशा, दूरी और ब्लर त्रिज्या को समायोजित करें।
+बाहरी छाया का उपयोग करके आप कार्ड या पैनल को स्लाइड पृष्ठभूमि से उभरा दिखा सकते हैं। छाया आकार की किनारों से परे विस्तारित होती है, जिससे ऐसा प्रभाव मिलता है कि आकार स्लाइड के ऊपर उठाया गया है। इसके रंग, दिशा, दूरी और ब्लर रेडियस को टेम्पलेट की प्रकाश और शैली के अनुसार समायोजित करें।
 
-यह Java कोड दिखाता है कि कैसे [बाहरी छाया प्रभाव](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) को एक आयत में लागू किया जाए:
+This Java code shows how to apply the [बाहरी छाया इफ़ेक्ट](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) to a rectangle:
 
 ```java
 import com.aspose.slides.*;
@@ -62,11 +62,11 @@ try {
 
 ![छाया प्रभाव](shadow_effect.png)
 
-#### **जब आकार घुमाया जाता है तो छाया की दिशा नियंत्रित करें**
+#### **जब आकार घुमाया जाए तो छाया दिशा नियंत्रित करें**
 
-डिफ़ॉल्ट रूप से, बाहरी छाया आकार के साथ घूमती है। विभिन्न घूर्णन वाले आकारों को समान दिशा से प्रकाशित दिखाने के लिए, [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) को `false` के साथ कॉल करें और [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) का उपयोग करके उनकी छायाओं को समान दिशा दें।
+डिफ़ॉल्ट रूप से, बाहरी छाया आकार के साथ घुमती है। विभिन्न घूर्णन वाले आकारों को एक ही दिशा से प्रकाशित दिखाने के लिए, [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) को `false` के साथ कॉल करें और [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) का उपयोग करके उनकी छायाओं को समान दिशा दें।
 
-यह उदाहरण दो नीले तीर बनाता है जिनकी धूसर छायाएँ 42 पॉइंट दाईं ओर (0°) ऑफसेट हैं। फिर यह स्लाइड को डुप्लिकेट करता है और दोनों तीरों को 90° घड़ी की दिशा में घुमाता है।
+उदाहरण दो नीले तीर बनाता है जिनके ग्रे छाया 42 पॉइंट दाएँ (0°) ऑफसेट हैं। फिर यह स्लाइड को डुप्लिकेट करता है और दोनों तीरों को 90° घड़ी की दिशा में घुमाता है।
 
 ```java
 import com.aspose.slides.*;
@@ -104,17 +104,17 @@ try {
 }
 ```
 
-दूसरी स्लाइड पर, बायाँ तीर अपनी छाया नीचे की ओर डालता है, जबकि दायाँ तीर अभी भी अपनी छाया दाएँ की ओर डालता है। दोनों छायाओं के लिये कॉन्फ़िगर की गई दिशा 0° बनी रहती है।
+दूसरी स्लाइड पर, बाएँ तीर की छाया नीचे की ओर गिरती है, जबकि दाएँ तीर की छाया अभी भी दाएँ की ओर रहती है। दोनों छायाओं के लिए कॉन्फ़िगर की गई दिशा 0° ही रहती है।
 
-![90° घूर्णन से पहले और बाद में PowerPoint रेंडरिंग। दोनों छायाएँ दाएँ से शुरू होती हैं। घूर्णन के बाद, बाएँ तीर के नीचे छाया आती है और दाएँ तीर के दाएँ बनी रहती है।](arrow-shadow-rotation.png)
+![PowerPoint रेंडरिंग 90° घुमाव से पहले और बाद में। दोनों छायाएं शुरू में दाएँ थीं। घुमाव के बाद, बाएँ तीर की छाया नीचे आ जाती है और दाएँ तीर की छाया दाएँ ही रहती है।](arrow-shadow-rotation.png)
 
 ### **आंतरिक छाया लागू करें**
 
-जब किसी टेम्पलेट की दृश्य शैली को दोहराते हैं, तो आंतरिक छाया का उपयोग करके कार्ड या पैनल को एक गहरी हुई उपस्थिति दी जा सकती है। बाहरी छाया आकार के बाहर विस्तारित होती है, जबकि आंतरिक छाया इसके किनारों के अंदर छाया डालती है।
+जब आप टेम्पलेट की दृश्य शैली को पुनः प्रस्तुत कर रहे हों, तो कार्ड या पैनल को धंसता दिखाने के लिए आंतरिक छाया का उपयोग करें। बाहरी छाया आकार के बाहर विस्तारित होती है और इसे उठे हुए दिखाती है, जबकि आंतरिक छाया उसके किनारों के अंदर शेड करती है।
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) को कॉल करें, फिर [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) द्वारा लौटाए गए छाया को कॉन्फ़िगर करें। बड़ी ब्लर त्रिज्या मान नरम किनारे प्रदान करते हैं।
+Call [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) , फिर [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) द्वारा लौटाई गई छाया को कॉन्फ़िगर करें। बड़े ब्लर रेडियस मान नरम किनारे उत्पन्न करते हैं।
 
-यह Java उदाहरण एक हल्के नीले कार्ड को गहरे धूसर आंतरिक छाया के साथ बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है। छाया की दिशा 225 डिग्री है, दूरी 7 पॉइंट है, और ब्लर त्रिज्या 6 पॉइंट है:
+यह Java उदाहरण हल्के नीले कार्ड को गहरे ग्रे आंतरिक छाया के साथ बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है। छाया की दिशा 225 डिग्री है, दूरी 7 पॉइंट, और ब्लर रेडियस 6 पॉइंट है:
 
 ```java
 import com.aspose.slides.*;
@@ -142,15 +142,15 @@ try {
 }
 ```
 
-![आंतरिक छाया के साथ हल्का नीला आयत](inner_shadow_effect.png)
+![आंतरिक छाया सहित हल्का नीला आयत](inner_shadow_effect.png)
 
-आंतरिक छाया को हटाने के लिए, आकार के प्रभाव फ़ॉर्मेट पर [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) को कॉल करें।
+आंतरिक छाया को हटाने के लिए, आकार के इफ़ेक्ट फ़ॉर्मेट पर [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) कॉल करें।
 
-### **Preset छाया लागू करें, बदलें और हटाएं**
+### **प्रीसेट छाया लागू करें, बदलें और हटाएँ**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) को कॉल करें और [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) का उपयोग करके एक [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) चुनें। शैली बदलने के लिए, उसी आकार पर प्रीसेट बदलें। छाया को हटाने के लिये [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) को कॉल करें, जिससे भराव और रूपरेखा बनी रहती है।
+Call [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) और [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) का उपयोग करके एक [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) चुनें। शैली बदलने के लिए, समान आकार पर प्रीसेट बदलें। छाया को हटाने और भराव और रूपरेखा को बरकरार रखने के लिए [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) कॉल करें।
 
-यह उदाहरण एक स्लाइड पर चार चरणों को साथ-साथ दिखाता है। दोनों छायाएँ 10 पॉइंट ऑफसेट हैं। 225° दिशा पहली छाया को आयत के ऊपर और बाएँ रखती है, और 45° दिशा दूसरी छाया को नीचे और दाएँ रखती है।
+यह उदाहरण एक ही स्लाइड पर चार चरणों को बगल बगल दिखाता है। दोनों छायाएँ 10 पॉइंट ऑफसेट हैं। 225° दिशा पहली छाया को आयत के ऊपर और बाएँ रखती है, और 45° दिशा दूसरी को नीचे और दाएँ रखती है।
 
 ```java
 import com.aspose.slides.*;
@@ -197,13 +197,13 @@ try {
 
 | मूल | पहला प्रीसेट | दूसरा प्रीसेट | हटाने के बाद |
 | :---: | :---: | :---: | :---: |
-| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपरी बायां ड्रॉप छाया](preset_shadow_top_left.png) | ![नीचा दायां ड्रॉप छाया](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
+| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपरी बाएँ ड्रॉप छाया](preset_shadow_top_left.png) | ![निचला दाएँ ड्रॉप छाया](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
 
-## **परावर्तन प्रभाव लागू करें**
+## **प्रतिबिंब इफ़ेक्ट लागू करें**
 
-Aspose.Slides for Android via Java में परावर्तन प्रभाव लागू करने के लिए, आप आकारों में दर्पण जैसी परावर्तन जोड़ सकते हैं, दूरी, पारदर्शिता और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह प्रभाव आपके प्रस्तुतियों की सौंदर्यशास्त्र को बेहतर बनाता है, आकारों को अधिक परिष्कृत और सुगम दिखाता है। इसे सरल कोड के साथ लागू किया जा सकता है, जिससे कई तत्वों में निरंतर डिजाइन के लिए तेज़ी से लागू किया जा सके।
+एस्पोज़.Slides for Android via Java में प्रतिबिंब इफ़ेक्ट लागू करने के लिए, आप आकारों में दर्पण जैसी प्रतिबिंब जोड़ सकते हैं, दूरी, ट्रांसपैरेंसी और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह इफ़ेक्ट आपके प्रस्तुतियों की सौंदर्यशास्त्र को बढ़ाता है, आकारों को अधिक परिष्कृत और व्यावसायिक लुक देता है। इसे सरल कोड के साथ आसानी से लागू किया जा सकता है, जिससे कई तत्वों पर तेज़ी से लागू करके सुसंगत डिज़ाइन प्राप्त हो सकता है।
 
-यह Java कोड दिखाता है कि कैसे [परावर्तन प्रभाव](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) को एक आकार पर लागू किया जाए:
+This Java code shows how to apply the [प्रतिबिंब इफ़ेक्ट](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) to a shape:
 
 ```java
 import com.aspose.slides.*;
@@ -225,13 +225,13 @@ try {
 }
 ```
 
-![परावर्तन प्रभाव](reflection_effect.png)
+![प्रतिबिंब इफ़ेक्ट](reflection_effect.png)
 
-## **ग्लो प्रभाव लागू करें**
+## **ग्लो इफ़ेक्ट लागू करें**
 
-Aspose.Slides for Android via Java में एक आकार पर ग्लो प्रभाव लागू करने के लिए, आप आकारों के चारों ओर एक मुलायम, चमकदार आभा जोड़ सकते हैं, रंग और आकार जैसी विशेषताओं को समायोजित कर सकते हैं। यह प्रभाव आकारों को प्रमुख बनाता है और आपके प्रस्तुति में एक आकर्षक दृश्य तत्व जोड़ता है। इसे न्यूनतम कोड के साथ आसानी से लागू किया जा सकता है, जिससे स्लाइड्स की समग्र लुक बेहतर बनती है।
+एस्पोज़.Slides for Android via Java में एक आकार पर ग्लो इफ़ेक्ट लागू करने के लिए, आप आकारों के चारों ओर एक मुलायम, प्रकाशमान आभा जोड़ सकते हैं, रंग और आकार जैसी प्रॉपर्टी समायोजित कर सकते हैं। यह इफ़ेक्ट आकारों को प्रमुख बनाता है और आपके प्रेज़ेंटेशन को आकर्षक, आँखों को पकड़ने वाला दृश्य तत्व देता है। इसे न्यूनतम कोड के साथ आसानी से लागू किया जा सकता है, जिससे आपके स्लाइड्स की समग्र देखावट सुधरती है।
 
-यह Java कोड दिखाता है कि कैसे [ग्लो प्रभाव](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) को एक आकार पर लागू किया जाए:
+This Java code shows how to apply the [ग्लो इफ़ेक्ट](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) to a shape:
 
 ```java
 import com.aspose.slides.*;
@@ -252,13 +252,13 @@ try {
 }
 ```
 
-![ग्लो प्रभाव](glow_effect.png)
+![ग्लो इफ़ेक्ट](glow_effect.png)
 
-## **सॉफ़्ट एजेज़ प्रभाव लागू करें**
+## **नरम किनारे इफ़ेक्ट लागू करें**
 
-Aspose.Slides for Android via Java में सॉफ़्ट एजेज़ प्रभाव लागू करने के लिए, आप आकार के किनारों के आसपास एक स्मूद, ब्लर ट्रांज़िशन बना सकते हैं। यह प्रभाव एक कोमल और परिष्कृत लुक देता है, जो उन डिज़ाइनों के लिए उपयुक्त है जिनमें नाजुक, नरम उपस्थिति चाहिए। आप आसानी से त्रिज्या जैसे पैरामीटर समायोजित करके विभिन्न आकारों में वांछित प्रभाव प्राप्त कर सकते हैं।
+एस्पोज़.Slides for Android via Java में नरम किनारे इफ़ेक्ट लागू करने के लिए, आप आकार के किनारों के चारों ओर एक सुगम, धुंधली ट्रांज़िशन बना सकते हैं। यह इफ़ेक्ट अधिक सूक्ष्म और परिष्कृत लुक देता है, जो डिज़ाइनों के लिए उपयुक्त है जिन्हें कोमल, मुलायम उपस्थिति चाहिए। आप आसानी से रेडियस जैसे पैरामीटर को समायोजित करके विभिन्न आकारों में वांछित इफ़ेक्ट प्राप्त कर सकते हैं।
 
-यह Java कोड दिखाता है कि कैसे [सॉफ़्ट एजेज़ प्रभाव](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) को एक आकार पर लागू किया जाए:
+This Java code shows how to apply the [नरम किनारे इफ़ेक्ट](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) to a shape:
 
 ```java
 import com.aspose.slides.*;
@@ -277,19 +277,19 @@ try {
 }
 ```
 
-![सॉफ़्ट एजेज़ प्रभाव](soft_edges_effect.png)
+![नरम किनारे इफ़ेक्ट](soft_edges_effect.png)
 
-## **ब्लर प्रभाव लागू करें**
+## **ब्लर इफ़ेक्ट लागू करें**
 
-आकार ब्लर का उपयोग करके आप आकार की भरावट और रूपरेखा को नरम बना सकते हैं, जबकि आकार को संपादन योग्य रखते हैं। आकार के प्रभाव फ़ॉर्मेट पर [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) को कॉल करें। त्रिज्या पॉइंट में मापी जाती है (1/72 इंच): गैर-नकारात्मक मान उपयोग करें, बड़ी मान अधिक तेज़ ब्लर देते हैं। शून्य त्रिज्या का अर्थ रूप नहीं बदला गया है।
+आकार ब्लर का उपयोग करके आप आकार की भराव और रूपरेखा को नरम बना सकते हैं जबकि आकार को संपादन योग्य रखते हैं। आकार के इफ़ेक्ट फ़ॉर्मेट पर [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) कॉल करें। रेडियस पॉइंट में मापा जाता है (1/72 इंच): गैर-ऋणात्मक मान का उपयोग करें, बड़े मान अधिक तेज़ ब्लर उत्पन्न करते हैं। शून्य रेडियस रूप में कोई बदलाव नहीं करता।
 
-[getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) सेटिंग प्रभाव की दृश्यमान सीमा को नियंत्रित करती है। `false` के साथ, ब्लर मूल चित्रित सीमा, जिसमें रूपरेखा शामिल है, तक सीमित रहता है। `true` के साथ, ब्लर उन सीमाओं से बाहर तक विस्तारित हो सकता है। कोई भी सेटिंग आकार की स्थिति या आयामों को नहीं बदलती।
+[getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) सेटिंग इफ़ेक्ट की दिखाई देने वाली सीमा को नियंत्रित करती है। `false` होने पर, ब्लर मूल पेंटेड सीमा तक ही सीमित रहता है, जिसमें रूपरेखा भी शामिल है। `true` होने पर, ब्लर उन सीमाओं से बाहर भी विस्तारित हो सकता है। इन सेटिंग्स से आकार की स्थिति या आयाम नहीं बदलते।
 
-नीचे दिया गया तुलना समान भराव, रूपरेखा और आकार आयामों का उपयोग करता है। शीर्ष पंक्ति में `grow = false` है; नीचे की पंक्ति में `grow = true` है।
+नीचे दिया गया तुलना समान भराव, रूपरेखा, और आकार आयामों को पूरे में उपयोग करती है। शीर्ष पंक्ति `grow = false` के साथ है; नीचे की पंक्ति `grow = true` के साथ।
 
-![5 और 15 पॉइंट ब्लर त्रिज्या के साथ मूल आयत, grow अक्षम और सक्षम के साथ तुलना](shape_blur_comparison.png)
+![मूल आयत की तुलना 5 और 15 पॉइंट ब्लर रेडियस के साथ, जहाँ grow निष्क्रिय और सक्रिय है](shape_blur_comparison.png)
 
-यह Java उदाहरण एक नारंगी आयत को गहरे नीले रूपरेखा के साथ बनाता है, 5 पॉइंट ब्लर लागू करता है, और फिर [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) को फिर से कॉल करके इसे 15 पॉइंट ब्लर में अपडेट करता है। यह दोनों ब्लर स्थितियों को सहेजता है, फिर [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) को कॉल करता है और ब्लर के बिना आकार को सहेजता है।
+यह Java उदाहरण एक नारंगी आयत को डार्क ब्लू रूपरेखा के साथ बनाता है, 5 पॉइंट ब्लर लागू करता है, और फिर इसे 15 पॉइंट ब्लर में अपडेट करता है द्वारा फिर से [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) कॉल करके। यह दोनों ब्लर स्थितियों को सहेजता है, फिर [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) कॉल करके ब्लर के बिना आकार को सहेजता है।
 
 ```java
 import com.aspose.slides.*;
@@ -319,18 +319,63 @@ try {
 }
 ```
 
-आकार ब्लर भराव और रूपरेखा दोनों को एक साथ प्रभावित करता है। सॉफ़्ट एजेज़ प्रभाव आकार के किनारों को धुंधला करता है, जबकि छाया ब्लर केवल छाया को नरम करता है। इमेज ट्रांसफ़ॉर्मेशन प्रभाव इमेज सामग्री पर काम करते हैं; यह उदाहरण आकार को इमेज में बदलें बिना सीधे आकार के प्रभाव फ़ॉर्मेट पर ब्लर लागू करता है।
+आकार ब्लर भराव और रूपरेखा दोनों को साथ में प्रभावित करता है। नरम किनारे इफ़ेक्ट आकार के किनारों को फेड करता है, जबकि छाया ब्लर केवल छाया को नरम करता है। इमेज ट्रांसफ़ॉर्मेशन इफ़ेक्ट्स इमेज कंटेंट पर काम करते हैं; यह उदाहरण सीधे आकार के इफ़ेक्ट फ़ॉर्मेट पर ब्लर लागू करता है बिना आकार को इमेज में बदलें।
+
+## **फ़िल ओवरले लागू करें**
+
+एक आकार की [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) मेथड उसकी बुनियादी भराव सेटिंग्स लौटाती है। दूसरे भराव को जोड़ने के लिए [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) को कॉल करें। ओवरले द्वारा लौटाए गए [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) पर [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) का उपयोग करके ओवरले का रंग सेट करें। इसका [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) मेथड एक [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) मान लेता है जो दो भरावों के संयोजन को नियंत्रित करता है।
+
+उदाहरण तुलना के लिए मूल नीला आयत रखता है। एक कॉपी में सॉलिड कोरल ओवरले लागू करता है, फिर अगले कॉपी में केवल ब्लेंड मोड बदलता है। अंतिम कॉपी में, [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) ओवरले को हटाकर मूल भराव को दिखाता है।
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+    original.getFillFormat().setFillType(FillType.Solid);
+    original.getFillFormat().getSolidFillColor().setColor(Color.rgb(80, 140, 200));
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    IShape multiply = shapes.addClone(original);
+    multiply.setX(170);
+    multiply.getEffectFormat().enableFillOverlayEffect();
+    IFillOverlay overlay = multiply.getEffectFormat().getFillOverlayEffect();
+    overlay.getFillFormat().setFillType(FillType.Solid);
+    overlay.getFillFormat().getSolidFillColor().setColor(Color.rgb(200, 100, 80));
+    overlay.setBlend(FillBlendMode.Multiply);
+
+    IShape screen = shapes.addClone(multiply);
+    screen.setX(330);
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen);
+
+    IShape removed = shapes.addClone(multiply);
+    removed.setX(490);
+    removed.getEffectFormat().disableFillOverlayEffect();
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+PowerPoint में, `Multiply` नीले आयत को गहरा करता है और `Screen` इसे हल्का करता है। ओवरले हटाने के बाद, अंतिम आयत मूल के समान हो जाता है।
+
+![PowerPoint में चार आयतें, बाएँ से दाएँ: मूल नीला, Multiply से गहरा किया गया, Screen से हल्का किया गया, और ओवरले हटाने के बाद फिर से नीला](fill_overlay_comparison.png)
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**क्या मैं एक ही आकार पर एक से अधिक प्रभाव लागू कर सकता हूँ?**
+**क्या मैं एक ही आकार पर कई इफ़ेक्ट्स लागू कर सकता हूँ?**
 
-हाँ, आप विभिन्न प्रभावों को, जैसे छाया, परावर्तन और ग्लो, एक ही आकार पर संयोजित करके अधिक गतिशील उपस्थिति बना सकते हैं।
+हां, आप एक ही आकार पर विभिन्न इफ़ेक्ट्स, जैसे छाया, प्रतिबिंब, और ग्लो, को संयोजित करके अधिक गतिशील उपस्थिति बना सकते हैं।
 
-**मैं किन आकारों पर प्रभाव लागू कर सकता हूँ?**
+**मैं किन आकारों पर इफ़ेक्ट्स लागू कर सकता हूँ?**
 
-आप विभिन्न आकारों पर प्रभाव लागू कर सकते हैं, जिसमें ऑटोषेप्स, चार्ट, टेबल, चित्र, स्मार्टआर्ट ऑब्जेक्ट्स, OLE ऑब्जेक्ट्स और अन्य शामिल हैं।
+आप विभिन्न आकारों पर इफ़ेक्ट्स लागू कर सकते हैं, जिसमें ऑटोशेप्स, चार्ट्स, टेबल्स, चित्र, SmartArt ऑब्जेक्ट्स, OLE ऑब्जेक्ट्स आदि शामिल हैं।
 
-**क्या मैं समूहित आकारों पर प्रभाव लागू कर सकता हूँ?**
+**क्या मैं समूहित आकारों पर इफ़ेक्ट्स लागू कर सकता हूँ?**
 
-हाँ, आप समूहित आकारों पर प्रभाव लागू कर सकते हैं। प्रभाव पूरी समूह पर लागू होगा।
+हां, आप समूहित आकारों पर इफ़ेक्ट्स लागू कर सकते हैं। इफ़ेक्ट पूरे समूह पर लागू होगा।
