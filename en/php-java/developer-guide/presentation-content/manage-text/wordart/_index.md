@@ -119,7 +119,7 @@ The following examples demonstrate how to apply shadows, reflections, glow, tran
 
 An outer shadow adds depth by placing a shadow behind the text. You can customize its color, direction, distance, blur radius, scale, and skew.
 
-This example calls [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) and sets a black shadow with a 4-point blur radius, a 230-degree direction, and a 30-point distance. Scale values of 100 preserve the shadow size, while horizontal skew tilts it by 20 degrees. The alpha transform sets its opacity to 32%:
+This example calls [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) and sets a black shadow with a 4-point blur radius, a 230-degree direction, and a 30-point distance. Scale values of 100 preserve the shadow size, while horizontal skew tilts it by 20 degrees. The alpha transform sets its opacity to 32%:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -169,7 +169,7 @@ The resulting text:
 
 A reflection creates a mirrored copy of the text. Adjust its position, scale, blur, and opacity to control its appearance.
 
-This example calls [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect--) and flips the reflection vertically with a scale of -100%. It uses a 0.5-point blur radius and a 4.72-point distance. Opacity decreases from 60% to 0.9% between positions 0% and 60% along the reflection:
+This example calls [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) and flips the reflection vertically with a scale of -100%. It uses a 0.5-point blur radius and a 4.72-point distance. Opacity decreases from 60% to 0.9% between positions 0% and 60% along the reflection:
 
 ```php
 use aspose\slides\FontData;
@@ -209,11 +209,13 @@ The resulting text:
 
 ![The Reflection effect](reflection_effect.png)
 
+For a visual comparison of gradient positions, opacity values, and fade angles, see [Control the Reflection Fade](/slides/php-java/shape-effect/#control-the-reflection-fade).
+
 ### **Apply Glow Effects**
 
 A glow adds a soft colored outline around the text. Adjust its color, opacity, and radius to control the effect.
 
-This example calls [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect--) and applies a red glow with 54% opacity and a radius of 7 points:
+This example calls [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) and applies a red glow with 54% opacity and a radius of 7 points:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -250,7 +252,7 @@ The resulting text:
 
 WordArt transformations bend, stretch, or warp a block of text.
 
-Set [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform-int-) to [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) to curve the entire text frame upward:
+Set [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) to [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) to curve the entire text frame upward:
 
 ```php
 use aspose\slides\Presentation;
@@ -337,7 +339,7 @@ The resulting shape:
 
 ![The shape 3D effect](shape_3D_effect.png)
 
-This example applies similar 3D formatting to the text through [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Smaller bevels shape the letter edges, while extrusion and lighting give the text depth:
+This example applies similar 3D formatting to the text through [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Smaller bevels shape the letter edges, while extrusion and lighting give the text depth:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -398,7 +400,7 @@ The application of 3D effects to text or their shapes—and the interaction betw
 - If the shape lacks its own scene but has a 3D representation, the text’s scene is used.
 - If the shape has no 3D effect at all, it is treated as flat, and the 3D effect is applied only to the text.
 
-These behaviors relate to the [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig--) and [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera--) methods.
+These behaviors relate to the [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) and [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera) methods.
 
 {{% /alert %}}
 
@@ -420,4 +422,4 @@ Slightly. WordArt effects like shadows, glows, and gradient fills may slightly i
 
 **Can I preview the result of WordArt effects without saving the presentation?**
 
-Yes, you can render slides containing WordArt to images (e.g., PNG, JPEG) using [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage--), or render individual shapes using [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage--). This lets you preview the result in memory or on screen before saving or exporting the full presentation.
+Yes, you can render slides containing WordArt to images (e.g., PNG, JPEG) using [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage), or render individual shapes using [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). This lets you preview the result in memory or on screen before saving or exporting the full presentation.
