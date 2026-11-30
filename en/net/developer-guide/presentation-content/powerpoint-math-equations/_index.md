@@ -272,6 +272,33 @@ var integralBase = new MathematicalText("x").Join(new MathematicalText("dx").ToB
 var integral = integralBase.Integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
+## **Create a Compound Operator**
+
+To use `==` as a single operator between two operands, call [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) on the [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) containing both equals signs. On the resulting [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/), set [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) to `true` so the group acts as a mathematical operator. The default is `false`.
+
+[NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) controls line breaks inside the box. The example explicitly sets it to its default value of `true` to keep the two equals signs together. The rest of the equation can still wrap.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddMathShape(20, 20, 300, 60);
+var portion = (IMathPortion)shape.TextFrame.Paragraphs[0].Portions[0];
+
+IMathBox compoundOperator = new MathematicalText("==").ToBox();
+compoundOperator.OperatorEmulator = true;
+compoundOperator.NoBreak = true;
+
+var equation = new MathematicalText("a").Join(compoundOperator).Join(new MathematicalText("b"));
+portion.MathParagraph.Add(equation);
+
+presentation.Save("compound-operator.pptx", SaveFormat.Pptx);
+```
+
 ## **Add Matrices**
 
 Use [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) for rows and columns. Matrices do not include brackets by default, so enclose the matrix when you need parentheses, brackets, or braces.
