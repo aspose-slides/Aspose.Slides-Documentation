@@ -268,6 +268,32 @@ integral_base = math.MathematicalText("x").join(math.MathematicalText("dx").to_b
 integral = integral_base.integral(math.MathIntegralTypes.SIMPLE, "0", "1")
 ```
 
+## **Create a Compound Operator**
+
+To use `==` as a single operator between two operands, call [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) on the [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) containing both equals signs. On the resulting [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/), set [operator_emulator](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/operator_emulator/) to `True` so the group acts as a mathematical operator. The default is `False`.
+
+[no_break](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/no_break/) controls line breaks inside the box. The example explicitly sets it to its default value of `True` to keep the two equals signs together. The rest of the equation can still wrap.
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    math_shape = slide.shapes.add_math_shape(20, 20, 300, 60)
+    math_paragraph = math_shape.text_frame.paragraphs[0].portions[0].math_paragraph
+
+    compound_operator = math.MathematicalText("==").to_box()
+    compound_operator.operator_emulator = True
+    compound_operator.no_break = True
+
+    equation = math.MathematicalText("a").join(compound_operator).join(math.MathematicalText("b"))
+    math_paragraph.add(equation)
+
+    presentation.save("compound-operator.pptx", slides.export.SaveFormat.PPTX)
+```
+
 ## **Add Matrices**
 
 Use [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) for rows and columns. Matrices do not include brackets by default, so enclose the matrix when you need parentheses, brackets, or braces.

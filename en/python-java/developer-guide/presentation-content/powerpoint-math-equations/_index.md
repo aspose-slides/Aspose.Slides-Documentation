@@ -338,6 +338,40 @@ integral_base = MathematicalText("x").join(differential)
 integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 ```
 
+## **Create a Compound Operator**
+
+To use `==` as a single operator between two operands, call [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) on the [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) containing both equals signs. On the resulting [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/), call [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) with `True` so the group acts as a mathematical operator. The default is `False`.
+
+[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) controls line breaks inside the box. The example explicitly sets this option to its default value of `True` to keep the two equals signs together. The rest of the equation can still wrap.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathematicalText, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    math_shape = slide.getShapes().addMathShape(20, 20, 300, 60)
+    portion = math_shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+
+    compound_operator = MathematicalText("==").toBox()
+    compound_operator.setOperatorEmulator(True)
+    compound_operator.setNoBreak(True)
+
+    equation = MathematicalText("a").join(compound_operator).join(MathematicalText("b"))
+    portion.getMathParagraph().add(equation)
+
+    presentation.save("compound-operator.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
 ## **Add Matrices**
 
 Use [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) for rows and columns. Matrices do not include brackets by default, so enclose the matrix when you need parentheses, brackets, or braces.
