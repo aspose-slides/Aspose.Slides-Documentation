@@ -297,6 +297,48 @@ presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 
 Shape blur affects the fill and outline together. A soft edges effect fades the shape's edges, while shadow blur softens only the shadow. Image transformation effects operate on image content; this example applies blur directly to the shape's effect format without converting the shape to an image.
 
+## **Apply a Fill Overlay**
+
+A shape's [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) defines its base fill. Call [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) to add a second fill. Use the [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) of the [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) to set the overlay color. Its [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) property takes a [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) value that controls how the two fills combine.
+
+The example keeps the original blue rectangle for comparison. It applies a solid coral overlay to a copy, then changes only the blend mode on the next copy. On the last copy, [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) removes the overlay to reveal the base fill.
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. After the overlay is removed, the last rectangle matches the original.
+
+![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**

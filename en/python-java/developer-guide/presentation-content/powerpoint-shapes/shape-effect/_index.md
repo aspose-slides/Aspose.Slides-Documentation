@@ -363,6 +363,56 @@ finally:
 
 Shape blur affects the fill and outline together. A soft edges effect fades the shape's edges, while shadow blur softens only the shadow. Image transformation effects operate on image content; this example applies blur directly to the shape's effect format without converting the shape to an image.
 
+## **Apply a Fill Overlay**
+
+A shape's [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) method returns its base fill settings. Call [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) to add a second fill. Use [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) on the overlay returned by [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) to set the overlay color. Its [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) method takes a [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) value that controls how the two fills combine.
+
+The example keeps the original blue rectangle for comparison. It applies a solid coral overlay to a copy, then changes only the blend mode on the next copy. On the last copy, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) removes the overlay to reveal the base fill.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillBlendMode, FillType, Presentation, SaveFormat, ShapeType
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    original = shapes.addAutoShape(ShapeType.Rectangle, 10, 15, 140, 90)
+    original.getFillFormat().setFillType(FillType.Solid)
+    original.getFillFormat().getSolidFillColor().setColor(Color(80, 140, 200))
+    original.getLineFormat().getFillFormat().setFillType(FillType.NoFill)
+
+    multiply = shapes.addClone(original)
+    multiply.setX(170)
+    multiply.getEffectFormat().enableFillOverlayEffect()
+    overlay = multiply.getEffectFormat().getFillOverlayEffect()
+    overlay.getFillFormat().setFillType(FillType.Solid)
+    overlay.getFillFormat().getSolidFillColor().setColor(Color(200, 100, 80))
+    overlay.setBlend(FillBlendMode.Multiply)
+
+    screen = shapes.addClone(multiply)
+    screen.setX(330)
+    screen.getEffectFormat().getFillOverlayEffect().setBlend(FillBlendMode.Screen)
+
+    removed = shapes.addClone(multiply)
+    removed.setX(490)
+    removed.getEffectFormat().disableFillOverlayEffect()
+
+    presentation.save("fill_overlay.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. After the overlay is removed, the last rectangle matches the original.
+
+![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**
