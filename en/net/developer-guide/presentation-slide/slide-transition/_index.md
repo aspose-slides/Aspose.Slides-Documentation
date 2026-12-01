@@ -99,6 +99,45 @@ presentation.Save("wheel-transitions.pptx", SaveFormat.Pptx);
 
 Open the output presentation in PowerPoint and run the slide show. Advance from slide 1 to slide 2, then from slide 3 to slide 4. In PowerPoint playback, the verified spoke count of 1 reveals the slide with one clockwise sweep; the verified count of 8 reveals it through eight radial sectors simultaneously. The destination content and transition timing are identical, so the difference is the number of reveal sectors.
 
+## **Set Flythrough Direction and Bounce**
+
+On the destination slide, set the transition [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) to `TransitionType.Flythrough` before accessing [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) as [IFlyThroughTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/). The selected type determines which settings are available. Set [Direction](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/direction/) to `In` or `Out` from [TransitionInOutDirectionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitioninoutdirectiontype/) to choose the direction of travel. Enable [HasBounce](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/hasbounce/) to add a bounce to the movement.
+
+The example creates a slide with a rectangle and a slide with a circle, then clones the pair. Both transitions use the inward direction and last two seconds. Only the second has a bounce.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.SlideShow;
+
+using var presentation = new Presentation();
+
+var source = presentation.Slides[0];
+var destination = presentation.Slides.AddEmptySlide(source.LayoutSlide);
+source.Shapes.AddAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+destination.Shapes.AddAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+presentation.Slides.AddClone(source);
+var destinationWithBounce = presentation.Slides.AddClone(destination);
+
+foreach (var slide in new[] { destination, destinationWithBounce })
+{
+    var transition = slide.SlideShowTransition;
+    transition.Type = TransitionType.Flythrough;
+    transition.Duration = 2000;
+    
+    var flythrough = (IFlyThroughTransition)transition.Value;
+    flythrough.Direction = TransitionInOutDirectionType.In;
+    flythrough.HasBounce = slide == destinationWithBounce;
+}
+
+presentation.Save("flythrough.pptx", SaveFormat.Pptx);
+```
+
+Open `flythrough.pptx` in PowerPoint and press **F5** to start the slide show. Advance from slide 1 to slide 2 to see the movement without a bounce, then from slide 3 to slide 4 to see it with a bounce. Static slide images show only the shapes at rest.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
 ## **Fade Through Black with the Reveal Transition**
 
 Set the destination slide's transition type to Reveal, then use [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) to set [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/). The example creates a teal source slide and a coral destination slide, then clones both so you can compare the same two-second transition with the fade disabled and enabled.
