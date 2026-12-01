@@ -1,5 +1,5 @@
 ---
-title: Přidat matematické rovnice do prezentací PowerPointu v PHP
+title: Přidat matematické rovnice do prezentací PowerPoint v PHP
 linktitle: Matematické rovnice v PowerPointu
 type: docs
 weight: 80
@@ -17,27 +17,27 @@ keywords:
 - prezentace
 - PHP
 - Aspose.Slides
-description: "Vkládejte a upravujte matematické rovnice v PowerPoint PPT a PPTX pomocí Aspose.Slides pro PHP přes Java, s podporou OMML, ovládáním formátování a přehlednými ukázkami kódu PHP."
+description: "Vkládejte a upravujte matematické rovnice v PowerPoint PPT a PPTX pomocí Aspose.Slides for PHP via Java, s podporou OMML, ovládání formátování a přehlednými příklady kódu v PHP."
 ---
 ## **Přehled**
 
-PowerPoint ukládá rovnice jako Office Math Markup Language (OMML). S Aspose.Slides pro PHP via Java můžete programově vytvořit stejný typ matematického obsahu: zlomky, radikály, funkce, limity, N‑ární operátory, matice, pole a formátované matematické bloky.
+PowerPoint ukládá rovnice jako Office Math Markup Language (OMML). S Aspose.Slides for PHP via Java můžete programově vytvářet stejný typ matematického obsahu: zlomky, kořeny, funkce, limity, N‑ary operátory, matice, pole a formátované matematické bloky.
 
-V PowerPointu uživatelé obvykle přidávají rovnice pomocí **Vložit > Rovnice**:
+V PowerPointu uživatelé obvykle přidávají rovnice pomocí **Insert > Equation**:
 
-![Karta Vložit v PowerPointu s vybraným příkazem Rovnice](powerpoint-math-equations_1.png)
+![Karta Insert v PowerPointu se zvýrazněným příkazem Equation](powerpoint-math-equations_1.png)
 
-Výsledek je upravitelný matematický text na snímku:
+Výsledkem je editovatelný matematický text na snímku:
 
-![Snímek PowerPointu obsahující upravitelnou matematickou rovnici](powerpoint-math-equations_2.png)
+![Snímek PowerPointu obsahující editovatelnou matematickou rovnici](powerpoint-math-equations_2.png)
 
 Aspose.Slides vytváří tento matematický text pomocí tří hlavních objektů:
 
-- Math tvar, vytvořený pomocí [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape), je tvar, který obsahuje rovnici.
+- Matematického tvaru, vytvořeného pomocí [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape), je tvar, který obsahuje rovnici.
 - [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) ukládá matematický obsah uvnitř textového rámce tvaru.
 - [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) obsahuje jeden nebo více objektů [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/).
 
-Většina níže uvedených příkladů používá [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) a řetězené metody z [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), aby byl kód stručný a čitelný.
+Většina níže uvedených příkladů používá [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) a plynulé metody z [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) pro stručný a čitelný kód.
 
 Pro scénáře exportu do MathML viz [Export Math Equations from Presentations in PHP via Java](/slides/cs/php-java/exporting-math-equations/).
 
@@ -73,13 +73,15 @@ try {
 }
 ```
 
-{{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) vytvoří tvar, který již obsahuje matematický odstavec. Přistupte k prvnímu [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), zavolejte [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) a přidejte do něj matematické bloky nebo matematické prvky.
+{{% alert color="info" title="Poznámka" %}}
+
+[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) vytváří tvar, který již obsahuje matematický odstavec. Získejte první [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), zavolejte [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) a přidejte do něj matematické bloky nebo matematické elementy.
+
 {{% /alert %}}
 
-### **Kombinovat bloky Math**
+### **Kombinovat matematické bloky**
 
-Když jsou části rovnice vytvořeny nezávisle jako objekty [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/), použijte [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) k jejich sloučení. Příklad vytvoří `c² =` v levém bloku a `a² + b²` v pravém bloku. [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) vytvoří upravitelné matematické horní indexy pro všechna tři mocniny.
+Když jsou části rovnice postaveny nezávisle jako objekty [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/), použijte [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) k jejich sloučení. Příklad vytvoří `c² =` v levém bloku a `a² + b²` v pravém bloku. [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) vytváří editovatelné matematické exponenty pro všechny tři mocniny.
 
 ```php
 use aspose\slides\MathBlock;
@@ -113,9 +115,9 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) vrací samotný `$leftBlock`, nyní obsahující oba díly v pořadí, a nechává `$rightBlock` prázdný. Přidejte sloučený blok do [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) jen jednou. Po opětovném otevření `equation.pptx` odstavec obsahuje jeden blok představující `c² = a² + b²`, přičemž všechny tři mocniny zůstávají jako matematické horní indexy.
+[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) vrací samotný `$leftBlock`, nyní obsahující oba díly v pořadí, a ponechává `$rightBlock` prázdný. Přidejte spojený blok do [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) jen jednou. Po opětovném otevření `equation.pptx` odstavec obsahuje jeden blok představující `c² = a² + b²`, přičemž všechny tři exponenty zůstávají jako matematické superskripty.
 
-Volání [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) jako `$leftBlock->add($rightBlock)` se pokusí vložit jeden blok přímo do druhého a vyvolá `InvalidOperationException`.
+Volání [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) jako `$leftBlock->add($rightBlock)` se místo toho pokusí vložit jeden blok přímo do druhého a vyvolá `InvalidOperationException`.
 
 ## **Přidat zlomky**
 
@@ -145,17 +147,17 @@ try {
 }
 ```
 
-Pro řazený zlomek použijte [MathFractionTypes::Bar](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/#Bar):
+Pro „stacked“ zlomek použijte [MathFractionTypes::Bar](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/#Bar):
 
 ```php
 $stackedFraction = (new MathematicalText("x + 1"))->divide("y - 1", MathFractionTypes::Bar);
 ```
 
-## **Přidat radikály**
+## **Přidat kořeny**
 
-Použijte [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) k vytvoření druhé odmocniny, třetí odmocniny nebo jiného kořene. Aktuální prvek se stane základnou a argument určuje stupeň.
+Použijte [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) k vytvoření druhé odmocniny, třetí odmocniny nebo jiného kořene. Aktuální element se stane základnou a argument se stane stupněm.
 
-![Výraz n‑té odmocniny s x pod radikálem](powerpoint-math-equations_5.png)
+![Výraz n‑té odmocniny s x pod znakem kořene](powerpoint-math-equations_5.png)
 
 ```php
 $presentation = new Presentation();
@@ -181,11 +183,11 @@ try {
 
 ### **Zobrazit nebo skrýt stupeň druhé odmocniny**
 
-Druhá odmocnina může zobrazovat explicitní 2 nebo použít konvenční zápis √x. Metoda [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) třídy [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) řídí, která forma se zobrazí. Obě formy zachovávají stupeň 2 a radikand x v upravitelné rovnici.
+Druhá odmocnina může zobrazovat explicitní 2 nebo použít konvenční zápis √x. Metoda [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) třídy [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) určuje, která forma se zobrazí. Obě podoby zachovávají stupeň 2 a radikand x v editovatelné rovnici.
 
 ![Stejná druhá odmocnina se stupněm viditelným vlevo a skrytým vpravo](square-root-degree.png)
 
-Příklad ukládá stejnou druhou odmocninu dvakrát. V `visible-degree.pptx` je 2 viditelná. V `hidden-degree.pptx` je skrytá.
+Příklad ukládá stejnou druhou odmocninu dvakrát. V `visible-degree.pptx` je 2 viditelné. V `hidden-degree.pptx` je skryté.
 
 ```php
 use aspose\slides\MathBlock;
@@ -217,7 +219,7 @@ try {
 
 Použijte [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) nebo [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) pro funkce jako `sin(x)`, `log(x)` nebo vlastní názvy funkcí. Pro limity vložte `lim` do [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) nebo použijte [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit).
 
-![Limit x, když x → ∞](powerpoint-math-equations_8.png)
+![Limit x, když x směřuje k nekonečnu](powerpoint-math-equations_8.png)
 
 ```php
 $presentation = new Presentation();
@@ -242,17 +244,17 @@ try {
 }
 ```
 
-Pro vlastní název funkce nastavte název funkce jako aktuální prvek a zavolejte [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) s jejím argumentem:
+Pro vlastní název funkce nastavte aktuální element jako název funkce a zavolejte [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) s jejím argumentem:
 
 ```php
 $customFunction = (new MathematicalText("f"))->function("x + 1");
 ```
 
-## **Přidat N‑ární operátory a integrály**
+## **Přidat N‑ary operátory a integrály**
 
-Použijte [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) pro součty, sjednocení, průniky a další velké operátory. Použijte [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) pro integrály. Obě metody umožňují nastavit dolní i horní limit.
+Použijte [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) pro součty, sjednocení, průniky a další velké operátory. Použijte [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) pro integrály. Obě metody umožňují nastavit dolní a horní limity.
 
-![Součet s dolním a horním limitem](powerpoint-math-equations_7.png)
+![Součet s dolní a horní mezí](powerpoint-math-equations_7.png)
 
 ```php
 $presentation = new Presentation();
@@ -279,7 +281,7 @@ try {
 }
 ```
 
-N‑ární operátory slouží k velkým operátorům s volitelnými limity. Jednoduché operátory jako `+`, `-` a `=` se obvykle přidávají jako [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) a spojí do výrazu.
+N‑ary operátory jsou určeny pro velké operátory s volitelnými limity. Jednoduché operátory jako `+`, `-` a `=` se obvykle přidávají pomocí [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) a spojují do výrazu.
 
 Pro integrál použijte [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral):
 
@@ -290,9 +292,9 @@ $integral = $integralBase->integral(MathIntegralTypes::Simple, "0", "1");
 
 ## **Vytvořit složený operátor**
 
-Chcete‑li použít `==` jako jeden operátor mezi dvěma operandy, zavolejte [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox) na [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) obsahující oba znaky rovnosti. Na vzniklém [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) zavolejte [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) s `true`, aby se skupina chovala jako matematický operátor. Výchozí hodnota je `false`.
+Chcete‑li použít `==` jako jeden operátor mezi dvěma operandy, zavolejte [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox) na [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) obsahující oba rovnítka. Na vzniklém [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) zavolejte [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) s hodnotou `true`, aby skupina fungovala jako matematický operátor. Výchozí hodnota je `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) řídí zalomení řádků uvnitř boxu. Příklad explicitně nastavuje tuto možnost na výchozí hodnotu `true`, aby byly dva znaky rovnosti spojeny. Zbytek rovnice se může stále zalamovat.
+[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) řídí zalomení řádků uvnitř pole. Příklad explicitně nastavuje tuto volbu na výchozí hodnotu `true`, aby byla obě rovnítka pohromadě. Zbytek rovnice se může stále zalomit.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -321,9 +323,9 @@ try {
 
 ## **Přidat matice**
 
-Použijte [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) pro řádky a sloupce. Matice ve výchozím nastavení neobsahují závorky, takže je třeba obalit matici, pokud potřebujete závorky, hranaté závorky nebo složené závorky.
+Použijte [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) pro řádky a sloupce. Matice standardně neobsahují závorky, takže je obalte, když potřebujete závorky, hranaté závorky nebo složené závorky.
 
-![Matice s dvěma řádky a jednou prázdnou buňkou](powerpoint-math-equations_10.png)
+![Matice se dvěma řádky a jednou prázdnou buňkou](powerpoint-math-equations_10.png)
 
 ```php
 $presentation = new Presentation();
@@ -353,11 +355,11 @@ try {
 
 ### **Upravit existující matici**
 
-Předpokládejme, že lekce lineární algebry začíná koeficientovou maticí v `matrix.pptx`, uloženou předchozím příkladem. Pro další cvičení zachovejte první rovnici, nahraďte druhou dvěma novými rovnicemi a upravte sadu proměnných. Otevřete existující matici pomocí [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/), abyste si ponechali koeficienty, které stále platí.
+Předpokládejme, že lekce lineární algebry začíná koeficientovou maticí v `matrix.pptx`, uloženou předchozím příkladem. Pro další cvičení zachovejte první rovnici, nahraďte druhou dvěma novými rovnicemi a upravte sadu proměnných. Otevřete existující matici pomocí [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/), abyste zachovali koeficienty, které stále platí.
 
-![Původní matice koeficientů se dvěma řádky, v prvním řádku 1, x a prázdná buňka; ve druhém řádku x, 2 a y](matrix-before-edit.png)
+![Původní matice se dvěma řádky, položky 1, x a prázdná buňka v prvním řádku a x, 2, y ve druhém](matrix-before-edit.png)
 
-Indexy řádků a sloupců začínají nulou a odkazují na aktuální stav matice při každém volání. Vložení řádku před index 1 posune původní druhý řádek na index 2. Vložení po indexu 2 pak přidá řádek. Smazání řádku 2 odstraní původní druhou rovnici a posune přidaný řádek o jednu pozici nahoru. Sloupce se posouvají stejným způsobem.
+Indexy řádků a sloupců začínají od nuly a odkazují na matici ve stavu při každém volání. Vložení řádku před index 1 posune původní druhý řádek na index 2. Vložení po indexu 2 pak přidá řádek. Odstranění řádku 2 smaže původní druhou rovnici a posune přidaný řádek o jednu pozici výše. Sloupce se posunou stejným způsobem.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -380,7 +382,7 @@ try {
     $matrix->insertColumnAfter(3);
     $matrix->deleteColumn(3);
 
-    // Nové buňky jsou zpočátku null. Nejprve nastavte nenulové koeficienty.
+    // Nové buňky jsou zpočátku null. Nastavte nejprve nenulové koeficienty.
     $matrix->set_Item(1, 0, new MathematicalText("12"));
     $matrix->set_Item(1, 1, new MathematicalText("1"));
     $matrix->set_Item(2, 2, new MathematicalText("10"));
@@ -405,13 +407,58 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) zarovnává první sloupec doleva. [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) zarovnává tři po sobě jdoucí sloupce doprava, počínaje indexem 1. V `updated-matrix.pptx` má matice tři rovnice a čtyři proměnné. Původní koeficienty prvního řádku `1` a `x` se nyní objevují v prvním a třetím sloupci.
+[setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) zarovnává první sloupec doleva. [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) zarovnává tři po sobě jdoucí sloupce vpravo, počínaje indexem 1. V `updated-matrix.pptx` má matice tři rovnice a čtyři proměnné. Původní koeficienty prvního řádku `1` a `x` se nyní objevují v prvním a třetím sloupci.
 
-![Aktualizovaná matice se třemi řádky zobrazující řádky 1, 0, x, 0; 12, 1, 0, 0; a 0, 0, 10, 1](matrix-after-edit.png)
+![Aktualizovaná matice se třemi řádky ukazující řádky 1, 0, x, 0; 12, 1, 0, 0; a 0, 0, 10, 1](matrix-after-edit.png)
+
+### **Nastavit mezery řádků a sloupců matice**
+
+Příklad vytvoří matici 2 × 2 zlomků s minimální šířkou sloupce 48 bodů, mezerou mezi sloupci 12 bodů a mezerou mezi řádky 1,5 řádku.
+
+```php
+use aspose\slides\MathBlock;
+use aspose\slides\MathematicalText;
+use aspose\slides\MathMatrix;
+use aspose\slides\MathSpacingRules;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $shape = $slide->getShapes()->addMathShape(20, 40, 300, 180);
+    $portion = $shape->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0);
+
+    $matrix = new MathMatrix(2, 2);
+    $matrix->set_Item(0, 0, (new MathematicalText("1"))->divide("2"));
+    $matrix->set_Item(0, 1, (new MathematicalText("1"))->divide("3"));
+    $matrix->set_Item(1, 0, (new MathematicalText("2"))->divide("3"));
+    $matrix->set_Item(1, 1, (new MathematicalText("3"))->divide("4"));
+
+    $matrix->setMinColumnWidth(960);
+    $matrix->setColumnGapRule(MathSpacingRules::Exactly);
+    $matrix->setColumnGap(240);
+    $matrix->setRowGapRule(MathSpacingRules::Multiple);
+    $matrix->setRowGap(3);
+
+    $portion->getMathParagraph()->add(new MathBlock($matrix));
+    
+    $presentation->save("matrix-spacing.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+[setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) nastaví minimální šířku každého sloupce v twipse (20 twips = 1 bod). [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) přidá prostor mezi sousedními sloupci. Obě hodnoty přispívají k vzdálenosti od začátku jednoho sloupce k začátku dalšího.
+
+[setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) a [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) vybírají hodnotu [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) pro každý směr. S hodnotou `Exactly` jsou oba mezery měřeny v twipse. S hodnotou `Multiple` představuje každá jednotka předaná do `setColumnGap` 0,5 em a každá jednotka předaná do [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap) půl řádku. Ostatní pravidla sloupcových mezer ignorují hodnotu předanou do `setColumnGap`.
+
+Tyto nastavení platí uvnitř matice. Mezery odstavců řídí rozložení okolního textu. Pro řádky v poli rovnic viz [Configure Row Spacing](#configure-row-spacing).
 
 ## **Přidat pole rovnic**
 
-Použijte [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray), když potřebujete zarovnané rovnice nebo svislé seskupení výrazů.
+Použijte [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray), když potřebujete zarovnané rovnice nebo svislý zásobník výrazů.
 
 ![Svislé pole rovnic s x nad y](powerpoint-math-equations_11.png)
 
@@ -438,11 +485,11 @@ try {
 }
 ```
 
-### **Zarovnat pole s okolními prvky**
+### **Zarovnat pole s okolními elementy**
 
-[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) řídí vertikální zarovnání pole vzhledem k matematickým prvkům vedle něj. Níže uvedený příklad porovnává zarovnání podle prvního řádku, středu pole a posledního řádku.
+[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) řídí vertikální zarovnání pole vzhledem k matematickým elementům po jeho straně. Níže uvedený příklad porovnává zarovnání s prvním řádkem, středem pole a posledním řádkem.
 
-Následující příklad vytvoří tři identická pole, každé se třemi řádky a sousedními prvky `A=` a `=B`. Veškerý matematický text používá Cambria Math o 24 bodech. Pouze zarovnání pole se mění.
+Následující příklad vytváří tři identická pole, každé se třemi řádky a sousedními elementy `A=` a `=B`. Veškerý matematický text používá písmo Cambria Math o velikosti 24 bodů. Pouze zarovnání pole se mění.
 
 ```php
 use aspose\slides\FillType;
@@ -506,17 +553,17 @@ try {
 }
 ```
 
-Následující srovnání zobrazuje uloženou prezentaci v PowerPointu. Všimněte si polohy `A=` a `=B` vedle každého pole.
+Následující srovnání zobrazuje uloženou prezentaci v PowerPointu. Všimněte si umístění `A=` a `=B` vedle každého pole.
 
-![Pole rovnic v PowerPointu s zarovnáním nahoru, na střed a dole a s identickými sousedními prvky](equation-array-alignment.png)
+![Pole rovnic v PowerPointu s horním, středovým a spodním zarovnáním a identickými sousedními elementy](equation-array-alignment.png)
 
-### **Nastavit mezery mezi řádky**
+### **Nastavit mezery řádků**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) vybírá pravidlo mezery pro řádky uvnitř pole. [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) udává číselnou hodnotu pro explicitní pravidlo a je ignorováno přednastavenými pravidly.
+[setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) vybírá pravidlo mezery pro řádky uvnitř pole. [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) poskytuje číselnou hodnotu pro explicitní pravidlo a je ignorována přednastavenými pravidly.
 
-Pro přesnou mezeru se hodnota měří v bodech. Pro poměrnou mezeru se měří v polovinách řádků: hodnota `3` v příkladu znamená 1,5 řádku. Při zadání explicitní hodnoty nastavte obě vlastnosti; změna jen číselné hodnoty nevybírá pravidlo mezery.
+Pro přesnou mezeru se hodnota měří v bodech. Pro proporcionální mezeru se měří v polovodových řádcích: hodnota `3` v příkladu představuje 1,5 řádku. Nastavte obě vlastnosti, když specifikujete explicitní hodnotu; pouhá změna číselné hodnoty nevybírá pravidlo mezery.
 
-Následující příklad uloží pět prezentací se stejnými rovnicemi, zarovnáním a nastavením písma. První tři používají předvolby; poslední dvě ukazují explicitní hodnoty.
+Níže uvedený příklad ukládá pět prezentací se stejnými rovnicemi, zarovnáním a nastavením písma. První tři používají předvolby; poslední dvě ukazují explicitní hodnoty.
 
 ```php
 use aspose\slides\FontData;
@@ -574,13 +621,13 @@ foreach ($settings as $name => [$rule, $spacing]) {
 }
 ```
 
-Mezera mezi řádky v poli je oddělena od mezery odstavce. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) a [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) přidávají prostor kolem obsahujícího odstavce, nikoli mezi řádky pole. Stejně tak [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) nastavuje horizontální polohu celého matematického odstavce; nenahrazuje nastavení vertikálního zarovnání pole.
+Mezera řádků pole je oddělena od mezery odstavců. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) a [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) přidávají prostor kolem obsahujícího odstavce, ne mezi řádky pole. Podobně [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) pozičuje celý matematický odstavec horizontálně; nenahrazuje nastavení vertikálního zarovnání pole.
 
 ## **Přidat trigonometrické funkce**
 
-Použijte [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction), když je argument aktuální prvek a název funkce je známý.
+Použijte [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction), když je argument aktuální element a název funkce je znám.
 
-![Trigonometrická funkce cos aplikovaná na 2x](powerpoint-math-equations_6.png)
+![Trigonometrická funkce cos použita na 2x](powerpoint-math-equations_6.png)
 
 ```php
 $presentation = new Presentation();
@@ -604,9 +651,9 @@ try {
 }
 ```
 
-## **Přidat dolní indexy a horní indexy**
+## **Přidat dolní a horní indexy**
 
-Použijte pomocníky pro dolní a horní indexy pro indexy a mocniny. Když mají indexy být na levé straně základny, použijte [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+Použijte pomůcky pro dolní a horní indexy pro indexy a mocniny. Když musí být indexy vlevo od základny, použijte [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
 ![Velké Y s levým dolním indexem 1 a horním indexem n](powerpoint-math-equations_9.png)
 
@@ -634,9 +681,9 @@ try {
 
 ### **Zarovnat pravé dolní a horní indexy**
 
-Když patří oba indexy ke stejné základně, použijte [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/). Jeho metoda [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) řídí jejich horizontální polohu: `false` (výchozí) je nechá je následovat tvar základny, zatímco `true` je zarovná vodorovně vůči sobě.
+Když oba indexy patří ke stejné základně, použijte [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/). Jeho metoda [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) řídí jejich horizontální polohu: `false` (výchozí) je nechá je následovat obrys základny, zatímco `true` je zarovná horizontálně vůči sobě.
 
-Tento příklad umístí dva kopie stejného upravitelného výrazu vedle sebe. Oba používají matematické kurzívní f (U+1D453), dolní index 1, horní index 2 a Cambria Math o 72 bodech. Šikmá základna ukazuje rozdíl v PowerPointu. Před spuštěním příkladu nainstalujte Cambria Math.
+Tento příklad umisťuje dva kopie stejného editovatelného výrazu vedle sebe. Oba používají matematické kurzívu f (U+1D453), dolní index 1, horní index 2 a písmo Cambria Math o velikosti 72 bodů. Šikmá základna činí rozdíl viditelným v PowerPointu. Před spuštěním příkladu nainstalujte Cambria Math.
 
 ```php
 use aspose\slides\FontData;
@@ -681,15 +728,15 @@ try {
 }
 ```
 
-![Dva upravitelné výrazy v PowerPointu s setAlignScripts nastaveným na false vlevo a true vpravo](aligned-scripts.png)
+![Dva editovatelné výrazy v PowerPointu s nastaveným setAlignScripts na false vlevo a true vpravo](aligned-scripts.png)
 
-Vlevo začíná dolní index dál vlevo než horní, následující tvar základny. Vpravo jsou oba indexy vodorovně zarovnané.
+Vlevo dolní index začíná dále vlevo než horní index, následující obrys základny. Vpravo jsou oba indexy horizontálně zarovnané.
 
 ## **Přidat ohraničovače**
 
-Použijte [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) k vložení výrazu do ohraničovačů. Můžete také nastavit znak oddělovače pro ohraničovačové výrazy, které obsahují několik prvků.
+Použijte [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) k vložení výrazu do ohraničovačů. Můžete také nastavit oddělovač pro výrazy, které obsahují více elementů.
 
-![Výraz ohraničovače obsahující x, y a z oddělené svislými čarami](powerpoint-math-equations_13.png)
+![Výraz s ohraničovačem obsahující x, y a z oddělené svislými čarami](powerpoint-math-equations_13.png)
 
 ```php
 $presentation = new Presentation();
@@ -718,9 +765,9 @@ try {
 
 ### **Velikost a zarovnání ohraničovačů**
 
-Předejte `true` metodě [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight), aby se závorky roztahovaly kolem vysokého operandu, nebo `false`, aby zůstaly normální velikosti. Použijte [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) s jednou ze dvou hodnot [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/). `Centered` vystředí závorky na matematické ose, která probíhá středem rovnítka. `Match` je zarovná s obsahem. Obě nastavení ovlivňují jen ohraničovače. Výraz uvnitř zůstává stejný.
+Předávejte `true` metodě [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight), aby se závorky rozšířily kolem vysokého operandu, nebo `false`, aby zůstaly běžné velikosti. Použijte [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) s jednou ze dvou hodnot [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/). `Centered` centrovává závorky na matematické ose, která prochází středem rovnítka. `Match` je zarovnává podle obsahu. Obě nastavení ovlivňují jen ohraničovače. Výraz uvnitř zůstává stejný.
 
-Příklad umístí zlomek do exponentu `x`, takže výraz sahá výše nad základní linii než pod ní. Všechny čtyři rovnice používají stejné závorky a nastavení písma.
+Příklad umisťuje zlomek do exponentu `x`, takže výraz vyčnívá výše nad základní linku než pod ní. Všechny čtyři rovnice používají stejné závorky a nastavení písma.
 
 ```php
 use aspose\slides\MathDelimiterShape;
@@ -754,15 +801,15 @@ try {
 }
 ```
 
-V PowerPointu porovnejte řádky, abyste viděli efekt růstu. V horním řádku se závorky roztáhnou, aby obklopily exponent, a vypadají stejně pro oba tvary. Ve spodním řádku je růst vypnutý. Menší závorky vlevo (`Centered`) jsou zarovnány s rovníkem, zatímco ty vpravo (`Match`) jsou výš kolem výrazu.
+V PowerPointu porovnejte řádky a uvidíte efekt rozšíření. V horním řádku se závorky rozšíří, aby obklopily exponent, a vypadá to stejně pro oba tvary. Ve spodním řádku je rozšíření vypnuté. Menší závorky vlevo (`Centered`) jsou zarovnány s rovnítkem, zatímco vpravo (`Match`) jsou výš kolem výrazu.
 
-![Čtyři rovnice v PowerPointu s povoleným růstem ohraničovačů nahoře a vypnutým dole, a s Centered vlevo a Match vpravo](delimiter-sizing.png)
+![Čtyři rovnice v PowerPointu s povoleným a zakázaným růstem ohraničovačů, `Centered` vlevo a `Match` vpravo](delimiter-sizing.png)
 
-## **Přidat rámečkový box**
+## **Přidat ohraničený rámeček**
 
-Zavolejte [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) na zlomek, aby se celý výraz ohraničil. Vrácený [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) ukazuje všechny čtyři strany ve výchozím nastavení. Použijte [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) a [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) k odebrání jednotlivých stran.
+Zavolejte [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) na zlomek, aby se celý výraz ohraničil. Vrácený [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) zobrazuje všechny čtyři strany ve výchozím nastavení. Použijte [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) a [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) k odstranění jednotlivých stran.
 
-Příklad umístí šest kopií stejného zlomku na jeden snímek. Pro zobrazení zrušení skrývejte všechny čtyři strany a předávejte `true` metodě [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) pro stoupající úhlopříčku (↗) nebo [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) pro klesající úhlopříčku (↘). Můžete také použít [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) nebo [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) s libovolnou kombinací viditelných stran.
+Příklad umisťuje šest kopií stejného zlomku na jeden snímek. Pro zobrazení zrušení skryjte všechny čtyři strany a předávejte `true` metodě [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) pro stoupající úhlopříčkou (↗) nebo [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) pro klesající úhlopříčkou (↘). Můžete také použít [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) nebo [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) s libovolnou kombinací viditelných stran.
 
 ```php
 use aspose\slides\MathBlock;
@@ -809,24 +856,24 @@ try {
 }
 ```
 
-![Šest upravitelných zlomků v PowerPointu. Horní řádek: celý rámeček, spodní a levá strana, stoupající úhlopříčka. Dolní řádek: klesající úhlopříčka, vodorovné přeškrtnutí, svislé přeškrtnutí s plným rámečkem](border-box-fractions.png)
+![Šest editovatelných zlomků v PowerPointu. Horní řádek: plný rámeček, dolní a levá strana, stoupající úhlopříčka. Dolní řádek: klesající úhlopříčka, horizontální a vertikální přeškrtnutí s plným rámečkem](border-box-fractions.png)
 
-Na tomto zlomku se vodorovné přeškrtnutí překrývá s čárou zlomku. Svislé přeškrtnutí protíná čitatel i jmenovatel, zatímco okolní rámeček zůstává viditelný. Tyto čáry zdobí celý výraz. Běžné textové přeškrtnutí se vztahuje na znaky v textovém běhu. Po opětovném otevření prezentace v PowerPointu můžete nadále upravovat čitatel a jmenovatel samostatně.
+Na tomto zlomku se horizontální přeškrtnutí překrývá s čárou zlomku. Vertikální přeškrtnutí protíná jak čitatel, tak jmenovatel, zatímco okolní rámeček zůstává viditelný. Tyto čáry zdobí celý výraz. Běžné přeškrtnutí textu se vztahuje na znaky v textovém úseku. Po opětovném otevření prezentace v PowerPointu můžete i nadále samostatně upravovat čitatel i jmenovatel.
 
-## **Řídit viditelnost a rozvržení pomocí Phantom prvků**
+## **Řídit viditelnost a rozložení pomocí Phantom elementů**
 
-Zabalte výraz do [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/), abyste řídili jeho viditelnost a prostor, který do rovnice přispívá, nezávisle. Metody [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) ovládají následující:
+Obalte výraz pomocí [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/), chcete‑li řídit jeho viditelnost a prostor, který přispívá k rovnici, nezávisle. Metody [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) řídí následující:
 
 | Metoda | Efekt |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | Předáním `false` skryjete výraz. Jeho rozměry stále přispívají k rozvržení, pokud níže uvedené metody neobdrží `true`. |
-| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | Považuje vodorovnou šířku výrazu za nulu, což umožní sousedním prvkům se přiblížit. |
-| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | Považuje výšku nad základní čárou (ascent) za nulu. To může snížit prostor nad sousedními prvky. |
-| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | Považuje hloubku pod základní čárou (descent) za nulu. To může posunout čáru zlomku nebo jiný obsah pod výraz blíže k sousedům. |
+| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | Předáním `false` skryjete výraz. Jeho rozměry stále přispívají k rozvržení, pokud následující metody nedostanou `true`. |
+| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | Považuje vodorovnou šířku výrazu za nulu, umožňuje sousedním elementům se přiblížit. |
+| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | Považuje jeho výšku nad základní linkou (ascent) za nulu. To může zmenšit prostor vyhrazený nad sousedními elementy. |
+| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | Považuje jeho hloubku pod základní linkou (descent) za nulu. To může posunout čáru zlomku nebo jiný obsah pod výraz blíže k sousedům. |
 
-Základní čára je referenční linie, na které spočívají běžná matematická písmena. Skrytí obsahu neodstraní jeho rozměry a nastavení rozměru na nulu neodstraní výraz. Podkladový výraz zůstává dostupný přes [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase). Předáním `true` metodě [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) jej opět zobrazíte; nastavení rozměrů zůstane nezměněno.
+Základní linka je referenční čára, na které spočívají běžné matematické znaky. Skrytí obsahu neodstraňuje jeho rozměry a nastavení rozměru na nulu neodstraňuje výraz. Výchozí výraz zůstává přístupný pomocí [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase). Předáním `true` metodě [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) ho opět zobrazíte; nastavení rozměrů zůstane nezměněno.
 
-Následující příklad vytvoří pět variant vedle sebe: viditelný zlomek, skrytý zlomek, který stále zabírá místo, a tři skryté zlomky, kde je jedna dimenze nastavena na nulu. Každá varianta používá stejný okolní výraz a Cambria Math o 24 bodech. Všechny tvary rovnic mají stejnou horní pozici, označenou šedou vodítkem. Umístění phantom prvku do čitatele vnějšího zlomku usnadňuje pozorovat změny ve svislém rozvržení.
+Níže uvedený příklad vytváří pět variant vedle sebe: viditelný zlomek, skrytý zlomek, který si rezervuje prostor, a tři skryté zlomky, kde je jedna dimenze nastavena na nulu. Každá varianta používá stejný okolní výraz a písmo Cambria Math o velikosti 24 bodů. Všechny tvary rovnic mají stejnou horní polohu, označenou šedým vodítkem. Umístění phantom elementu do čitatele vnějšího zlomku usnadňuje pochopení změn ve vertikálním rozvržení.
 
 ```php
 use aspose\slides\FillType;
@@ -902,13 +949,13 @@ try {
 }
 ```
 
-![Pět rovnic v PowerPointu porovnávajících viditelný zlomek, skrytý zlomek, který stále zabírá místo, a skryté zlomky s ZeroWidth, ZeroAsc nebo ZeroDesc povolenými](math-phantom.png)
+![Pět rovnic v PowerPointu porovnávajících viditelný zlomek, skrytý zlomek s rezervovaným prostorem a skryté zlomky s povoleným ZeroWidth, ZeroAsc nebo ZeroDesc](math-phantom.png)
 
-## **Seskupit termíny**
+## **Seskupovat termíny**
 
-Použijte [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group) k umístění seskupovacího znaku nad nebo pod výraz. Přidejte limitu pro označení seskupených termínů.
+Použijte [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group) k umístění skupinového znaku nad nebo pod výraz. Přidejte limit pro označení seskupených termínů.
 
-![Výraz x + y seskupený s popiskem libovolného textu pod ním](powerpoint-math-equations_15.png)
+![Výraz x + y seskupený s popiskem libovolný text pod ním](powerpoint-math-equations_15.png)
 
 ```php
 $presentation = new Presentation();
@@ -933,11 +980,11 @@ try {
 }
 ```
 
-## **Formátovat matematické prvky**
+## **Formátovat matematické elementy**
 
-Používejte pomocníky formátování pouze tam, kde objasňují vzorec. Například [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) umístí pruh nad matematický prvek.
+Používejte pomocníky formátování jen tam, kde zjednodušují vzorec. Například [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) umístí čáru nad matematický element.
 
-![Matematický výraz ABC s překryvem](powerpoint-math-equations_14.png)
+![Matematický výraz ABC s nadčarou](powerpoint-math-equations_14.png)
 
 ```php
 $presentation = new Presentation();
@@ -962,9 +1009,9 @@ try {
 
 ### **Formátovat text v existující rovnici**
 
-Pro formátování textu v celé existující rovnici projděte strom prvků každého matematického bloku. [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) vrací pouze přímé potomky, takže jej zavolejte rekurzivně, abyste se dostali k textu uvnitř zlomků, indexů, radikálů a dalších vnořených struktur. Zkontrolujte aktuální prvek i jeho potomky, aby byl zahrnut i výchozí prvek, když je to [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/).
+Chcete‑li formátovat text v celé existující rovnici, projděte strom elementů každého matematického bloku. [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) vrací pouze bezprostřední potomky, takže jej volejte rekurzivně, abyste se dostali k textu uvnitř zlomků, indexů, kořenů a dalších vnořených struktur. Zkontrolujte aktuální element i jeho potomky, aby se zahrnul počáteční element, pokud je to [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/).
 
-Tento příklad předpokládá, že `input.pptx` obsahuje rovnici jako `z = xᵢ / ∛y`, kde zlomek má dolní index v čitateli a radikál ve jmenovateli. Zpracování jen vrchních úrovní bloku by text uvnitř zlomku minulo. Příklad najde matematické části v textových rámcích snímku, získá jejich bloky pomocí [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) a použije [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) k nastavení velikosti písma na 28 bodů přes každou textovou metodu [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat).
+Tento příklad předpokládá, že `input.pptx` obsahuje rovnici např. `z = xᵢ / ∛y`, kde zlomek obsahuje dolní index v čitateli a kořen v jmenovateli. Zpracování pouze elementů nejvyšší úrovně bloku by prošvihlo text uvnitř zlomku. Příklad najde matematické části v textových rámcích snímků, získá jejich bloky přes [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) a pomocí [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) nastaví velikost písma na 28 bodů přes metodu [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) každého textového elementu.
 
 ```php
 use aspose\slides\Presentation;
@@ -1020,36 +1067,36 @@ try {
 }
 ```
 
-Uložená prezentace obsahuje aktualizované formátování textu na každé úrovni každé zpracované rovnice, přičemž zachovává její textový obsah i matematickou strukturu.
+Uložená prezentace obsahuje aktualizované formátování textu na každé úrovni každé zpracované rovnice, přičemž zachovává její textový obsah a matematickou strukturu.
 
 ## **Rychlý přehled**
 
 | Úkol | Hlavní API |
 | --- | --- |
 | Vytvořit matematický text | [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) |
-| Kombinovat prvky | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Kombinovat elementy | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Vytvořit zlomky | [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Přidat horní nebo dolní index | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Přidat superskript nebo subskript | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Přidat funkce | [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Přidat radikály | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Přidat kořeny | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Přidat limity | [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Přidat levostranné indexy | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Přidat levé indexy | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Přidat součty a integrály | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Přidat matice | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
 | Přidat pole rovnic | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Přidat ohraničovače | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Přidat pruhy a rámečky | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Přidat čáry a rámečky | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Seskupit termíny | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 
-## **FAQ**
+## **Často kladené otázky**
 
 **Mohu upravit existující rovnici v PowerPointu?**
 
 Ano. Otevřete prezentaci, najděte tvar, který obsahuje [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), zavolejte [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) a aktualizujte matematické bloky v tomto odstavci.
 
-**Jsou rovnice uloženy jako upravitelná Office math?**
+**Ukládají se rovnice jako editovatelná matematika v PowerPointu?**
 
-Ano. Když ukládáte do PPTX, Aspose.Slides zapíše rovnici jako upravitelný Office math obsah.
+Ano. Při uložení do PPTX Aspose.Slides zapisuje rovnici jako editovatelný obsah Office Math.
 
 **Mohu exportovat rovnice do LaTeXu?**
 

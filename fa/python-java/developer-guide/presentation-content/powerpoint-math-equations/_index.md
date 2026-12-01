@@ -6,11 +6,11 @@ weight: 80
 url: /fa/python-java/powerpoint-math-equations/
 keywords:
 - معادله ریاضی
-- علامت ریاضی
+- نماد ریاضی
 - فرمول ریاضی
 - متن ریاضی
 - اضافه کردن معادله ریاضی
-- اضافه کردن علامت ریاضی
+- اضافه کردن نماد ریاضی
 - اضافه کردن فرمول ریاضی
 - اضافه کردن متن ریاضی
 - PowerPoint
@@ -18,35 +18,35 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "در PowerPoint (PPT و PPTX) معادلات ریاضی را با Aspose.Slides برای Python از طریق Java وارد و ویرایش کنید؛ این ابزار از OMML، کنترل‌های قالب‌بندی، و نمونه‌های واضح کد Python پشتیبانی می‌کند."
+description: "در PowerPoint (PPT و PPTX) معادلات ریاضی را با Aspose.Slides برای Python از طریق Java وارد و ویرایش کنید؛ پشتیبانی از OMML، کنترل‌های قالب‌بندی، و نمونه‌های واضح کد Python."
 ---
-## **مروری کلی**
+## **بررسی کلی**
 
-PowerPoint معادلات را به صورت Office Math Markup Language (OMML) ذخیره می‌کند. با Aspose.Slides برای Python عبر Java می‌توانید همان نوع محتویات ریاضی را به‌صورت برنامه‌نویسی ایجاد کنید: کسرها، رادیکال‌ها، توابع، حدود، عملگرهای N-ary، ماتریس‌ها، آرایه‌ها و بلوک‌های ریاضی قالب‌بندی‌شده.
+PowerPoint معادلات را به صورت Office Math Markup Language (OMML) ذخیره می‌کند. با Aspose.Slides برای Python از طریق Java می‌توانید همان نوع محتوای ریاضی را به‌صورت برنامه‌نویسی ایجاد کنید: کسرها، رادیکال‌ها، توابع، حدها، عملگرهای N‑ary، ماتریس‌ها، آرایه‌ها و بلوک‌های ریاضی قالب‌بندی‌شده.
 
-در PowerPoint، کاربران معمولاً معادله‌ها را از **Insert > Equation** اضافه می‌کنند:
+در PowerPoint، کاربران معمولاً معادلات را از **Insert > Equation** اضافه می‌کنند:
 
-![برگه Insert در PowerPoint با فرمان Equation انتخاب‌شده](powerpoint-math-equations_1.png)
+![زبانه Insert در PowerPoint با فرمان Equation انتخاب شده](powerpoint-math-equations_1.png)
 
-نتیجه متن ریاضی قابل ویرایش بر روی اسلاید است:
+نتیجه، متن ریاضی قابل ویرایش بر روی اسلاید است:
 
-![یک اسلاید PowerPoint حاوی یک معادله ریاضی قابل ویرایش](powerpoint-math-equations_2.png)
+![یک اسلاید PowerPoint حاوی معادله ریاضی قابل ویرایش](powerpoint-math-equations_2.png)
 
-Aspose.Slides این متن ریاضی را از طریق سه شی اصلی می‌سازد:
+Aspose.Slides این متن ریاضی را از طریق سه شیء اصلی می‌سازد:
 
-- یک شکل ریاضی که با [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) ایجاد می‌شود، شکل حاوی معادله است.
-- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) محتویات ریاضی را داخل قاب متن شکل ذخیره می‌کند.
+- یک شکل ریاضی که با [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) ایجاد می‌شود، شکلی است که معادله را در خود دارد.
+- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) محتویات ریاضی را داخل فریم متن شکل ذخیره می‌کند.
 - [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) شامل یک یا چند شیء [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) است.
 
-بخش‌های زیر بیشتر با استفاده از [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) و متدهای fluent از [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) برای کوتاه‌ و خوانا نگه داشتن کد نوشته شده‌اند.
+اکثریت مثال‌های زیر از [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) و متدهای fluent از [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) برای کوتاه و قابل‌فهم نگه‌داریدن کد استفاده می‌کنند.
 
-برای موقعیت‌های صادرات MathML، به [Export Math Equations from Presentations in Python](/slides/fa/python-java/exporting-math-equations/) مراجعه کنید.
+برای موقعیت‌های خروجی MathML، به [Export Math Equations from Presentations in Python](/slides/fa/python-java/exporting-math-equations/) رجوع کنید.
 
 ## **ایجاد یک معادله**
 
-این مثال از [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) برای ایجاد یک شکل ریاضی استفاده می‌کند و قضیهٔ فیثاغورث را اضافه می‌کند:
+این مثال از [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) برای ایجاد یک شکل ریاضی استفاده می‌کند و قضیه فیثاغورث را اضافه می‌کند:
 
-![معادله c² = a² + b²](powerpoint-math-equations_3.png)
+![معادله ‎c² = a² + b²‎](powerpoint-math-equations_3.png)
 
 ```python
 import jpype
@@ -75,15 +75,15 @@ finally:
     presentation.dispose()
 ```
 
-{{% alert color="info" title="Note" %}}
+{{% alert color="info" title="توجه" %}}
 
-[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) یک شکل ایجاد می‌کند که از پیش شامل یک پاراگراف ریاضی است. اولین [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) را دسترسی پیدا کنید، متد [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) را صدا بزنید و بلوک‌ها یا عناصر ریاضی را به آن اضافه کنید.
+[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) یک شکل را ایجاد می‌کند که از پیش شامل یک پاراگراف ریاضی است. اولین [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) را دریافت کنید، [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) را فراخوانی کنید و بلوک‌ها یا عناصر ریاضی را به آن اضافه کنید.
 
 {{% /alert %}}
 
 ### **ترکیب بلوک‌های ریاضی**
 
-هنگامی که بخش‌های یک معادله به‌صورت مستقل به عنوان شیءهای [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) ساخته می‌شوند، از [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) برای ترکیب آن‌ها استفاده کنید. این مثال `c² =` را در بلوک سمت چپ و `a² + b²` را در بلوک سمت راست می‌سازد. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) برای تمام سه توان یک بالایی قابل ویرایش ایجاد می‌کند.
+زمانی که بخش‌های یک معادله به‌صورت مستقل به‌عنوان شیء‌های [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) ساخته می‌شوند، برای ترکیب آن‌ها از [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) استفاده کنید. مثال بلوک ‎c² =‎ را در بلوک سمت چپ و ‎a² + b²‎ را در بلوک سمت راست می‌سازد. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) برای تمامی سه توان، بالانویس‌های قابل ویرایش ایجاد می‌کند.
 
 ```python
 import jpype
@@ -119,15 +119,15 @@ finally:
     presentation.dispose()
 ```
 
-[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) خود `left_block` را برمی‌گرداند که حالا هر دو بخش را به ترتیب در خود دارد و `right_block` را خالی می‌گذارد. بلوک ترکیب‌شده را فقط یک‌بار به [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) اضافه کنید. پس از باز کردن دوبارهٔ `equation.pptx`، پاراگراف شامل یک بلوک نمایانگر `c² = a² + b²` خواهد بود که هر سه توان به‌صورت بالایی ریاضی حفظ شده‌اند.
+[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) ‎left_block‎ را برمی‌گرداند؛ حالا هر دو بخش به ترتیب درون آن قرار دارند و ‎right_block‎ خالی می‌شود. بلوک ترکیبی را فقط یک‌بار به [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) اضافه کنید. پس از بازگشایی ‎equation.pptx‎، پاراگراف شامل یک بلوک است که ‎c² = a² + b²‎ را نشان می‌دهد و هر سه توان به‌عنوان بالانویس ریاضی حفظ می‌شوند.
 
-صدا زدن [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) به شکل `left_block.add(right_block)` سعی می‌کند یک بلوک را مستقیماً داخل بلوک دیگر تو در تو کند و `InvalidOperationException` را ایجاد می‌کند.
+فراخوانی [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) به صورت ‎left_block.add(right_block)‎ سعی می‌کند یک بلوک را مستقیماً داخل بلوک دیگر تو در تو قرار دهد و ‎InvalidOperationException‎ را ایجاد می‌کند.
 
-## **افزودن کسرها**
+## **اضافه کردن کسرها**
 
-از [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) برای ایجاد یک کسر استفاده کنید. می‌توانید سبک کسر را با [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/) انتخاب کنید.
+برای ایجاد کسر از [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) استفاده کنید. می‌توانید سبک کسر را با [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/) انتخاب کنید.
 
-![یک کسر ریاضی کج که یک تقسیم بر x را نشان می‌دهد](powerpoint-math-equations_4.png)
+![یک کسر مات کسری که ‎1/x‎ را نشان می‌دهد](powerpoint-math-equations_4.png)
 
 ```python
 import jpype
@@ -155,7 +155,7 @@ finally:
     presentation.dispose()
 ```
 
-برای یک کسر لایه‌دار، از [MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar) استفاده کنید:
+برای یک کسر پشته‌ای، از [MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar) استفاده کنید:
 
 ```python
 import jpype
@@ -169,11 +169,11 @@ from asposeslides.api import MathFractionTypes, MathematicalText
 stacked_fraction = MathematicalText("x + 1").divide("y - 1", MathFractionTypes.Bar)
 ```
 
-## **افزودن رادیکال‌ها**
+## **اضافه کردن رادیکال‌ها**
 
-از [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) برای ایجاد رادیکال درجه دوم، درجه سوم یا دیگر رادیکال‌ها استفاده کنید. عنصر جاری به‌عنوان پایه و آرگومان به‌عنوان درجه عمل می‌کند.
+برای ایجاد رادیکال مربع، مکعب یا رادیکال دیگر از [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) استفاده کنید. عنصر جاری به‌عنوان پایه می‌شود و آرگومان به‌عنوان درجه رادیکال.
 
-![یک عبارت رادیکال n‑ام با x زیر علامت رادیکال](powerpoint-math-equations_5.png)
+![یک رادیکال n‑ام با ‎x‎ زیر علامت رادیکال](powerpoint-math-equations_5.png)
 
 ```python
 import jpype
@@ -201,13 +201,13 @@ finally:
     presentation.dispose()
 ```
 
-### **نمایش یا مخفی کردن درجهٔ رادیکال درجه دوم**
+### **نمایش یا مخفی کردن درجه رادیکال مربع**
 
-یک رادیکال درجه دوم می‌تواند عدد ۲ صریح را نمایش دهد یا از نماد مرسوم √x استفاده کند. متد [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) از [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) کنترل می‌کند کدام فرم ظاهر شود. هر دو فرم درجه ۲ و رادیکاند x را در معادلهٔ قابل ویرایش حفظ می‌کند.
+یک رادیکال مربع می‌تواند عدد ‎2‎ صریح را نشان دهد یا از نماد سنتی ‎√x‎ استفاده کند. متد [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) در [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) شکل نمایش را کنترل می‌کند. هر دو شکل، درجه ‎2‎ و radicand ‎x‎ را در معادله قابل ویرایش حفظ می‌نمایند.
 
-![یک رادیکال همانند، در سمت چپ درجه‌ی نمایان و در سمت راست مخفی است](square-root-degree.png)
+![یک رادیکال مربع با درجه نمایان در سمت چپ و مخفی در سمت راست](square-root-degree.png)
 
-مثال همان رادیکال را دو بار ذخیره می‌کند. در `visible-degree.pptx`، عدد ۲ نمایان است. در `hidden-degree.pptx`، مخفی است.
+این مثال همان رادیکال مربع را دو بار ذخیره می‌کند. در ‎visible-degree.pptx‎ عدد ‎2‎ نمایان است. در ‎hidden-degree.pptx‎ عدد مخفی است.
 
 ```python
 import jpype
@@ -238,11 +238,11 @@ finally:
     presentation.dispose()
 ```
 
-## **افزودن توابع و حدود**
+## **اضافه کردن توابع و حدها**
 
-از [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) یا [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) برای توابعی مانند `sin(x)`, `log(x)` یا نام‌های دلخواه استفاده کنید. برای حدود، `lim` را در یک [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) قرار دهید یا از [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit) استفاده کنید.
+برای توابعی مانند ‎sin(x)‎، ‎log(x)‎ یا نام‌های سفارشی از [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) یا [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) استفاده کنید. برای حدها، ‎lim‎ را داخل یک [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) بگذارید یا از [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit) استفاده کنید.
 
-![حد x هنگام نزدیک شدن به بی‌نهایت](powerpoint-math-equations_8.png)
+![حد ‎x‎ وقتی ‎x‎ به بی‌نهایت نزدیک می‌شود](powerpoint-math-equations_8.png)
 
 ```python
 import jpype
@@ -270,7 +270,7 @@ finally:
     presentation.dispose()
 ```
 
-برای یک نام تابع دلخواه، نام تابع را به‌عنوان عنصر جاری درآورده و [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) را با آرگومان آن صدا بزنید:
+برای نام تابع سفارشی، نام تابع را به‌عنوان عنصر جاری درنظر بگیرید و [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) را با آرگومان آن صدا بزنید:
 
 ```python
 import jpype
@@ -284,11 +284,11 @@ from asposeslides.api import MathematicalText
 custom_function = MathematicalText("f").function("x + 1")
 ```
 
-## **افزودن عملگرهای N‑ary و انتگرال‌ها**
+## **اضافه کردن عملگرهای N‑ary و انتگرال‌ها**
 
-از [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) برای جمع‌ها، اجتماع‌ها، تقاطع‌ها و دیگر عملگرهای بزرگ استفاده کنید. برای انتگرال‌ها از [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) استفاده کنید. هر دو متد به شما امکان تنظیم حدود پایین و بالا را می‌دهند.
+برای جمع‌ها، اجتماع‌ها، اشتراک‌ها و سایر عملگرهای بزرگ از [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) استفاده کنید. برای انتگرال‌ها از [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) استفاده کنید. هر دو متد امکان تنظیم حد پایین و بالا را می‌دهند.
 
-![یک جمع با حدود پایین و بالا](powerpoint-math-equations_7.png)
+![یک جمع با حد پایین و بالا](powerpoint-math-equations_7.png)
 
 ```python
 import jpype
@@ -319,7 +319,7 @@ finally:
     presentation.dispose()
 ```
 
-عملگرهای N‑ary برای عملگرهای بزرگ با حدود اختیاری هستند. عملگرهای ساده مانند `+`, `-`, `=` معمولاً به‌عنوان [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) اضافه می‌شوند و به عبارت پیوست می‌شوند.
+عملگرهای N‑ary برای عملگرهای بزرگ با حدهای اختیاری به کار می‌روند. عملگرهای ساده مانند ‎+‎، ‎‑‎ و ‎=‎ معمولاً به‌صورت [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) اضافه شده و به عبارت متصل می‌شوند.
 
 برای یک انتگرال، از [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) استفاده کنید:
 
@@ -339,9 +339,9 @@ integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 
 ## **ایجاد یک عملگر ترکیبی**
 
-برای استفاده از `==` به‌عنوان یک عملگر واحد بین دو عملوند، روی [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) که هر دو علامت مساوی را دارد، متد [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) را صدا بزنید. بر روی [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) حاصل، متد [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) را با `True` تنظیم کنید تا گروه به‌عنوان یک عملگر ریاضی عمل کند. مقدار پیش‌فرض `False` است.
+برای استفاده از ‎==‎ به‌عنوان یک عملگر واحد بین دو عملوند، بر روی [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) حاوی هر دو علامت مساوی، متد [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) را فراخوانی کنید. سپس بر روی [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) حاصل، [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) را با مقدار ‎True‎ تنظیم کنید تا گروه به‌عنوان یک عملگر ریاضی رفتار کند. مقدار پیش‌فرض ‎False‎ است.
 
-[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) خطوط شکست داخل جعبه را کنترل می‌کند. مثال به‌صورت صریح این گزینه را به مقدار پیش‌فرض `True` تنظیم می‌کند تا دو علامت مساوی در کنار هم باقی بمانند. بقیهٔ معادله می‌توانند همچنان به‌صورت خودکار بسته شوند.
+[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) شکست خط داخل جعبه را کنترل می‌کند. مثال این گزینه را به‌طور صریح به مقدار پیش‌فرض ‎True‎ تنظیم می‌کند تا دو علامت مساوی با هم باقی بمانند. بقیه معادله همچنان می‌تواند به‌صورت خودکار شکست خط بگیرد.
 
 ```python
 import jpype
@@ -371,11 +371,11 @@ finally:
     presentation.dispose()
 ```
 
-## **افزودن ماتریس‌ها**
+## **اضافه کردن ماتریس‌ها**
 
-از [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) برای ردیف‌ها و ستون‌ها استفاده کنید. ماتریس‌ها به‌صورت پیش‌فرض پرانتز یا کروشه ندارند، بنابراین هنگام نیاز به پرانتز، کروشه یا آکل‌کاف، آن‌ها را در اطراف ماتریس بگنجانید.
+از [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) برای ردیف و ستون‌ها استفاده کنید. ماتریس‌ها به‌طور پیش‌فرض براکت ندارند، بنابراین برای استفاده از پرانتز، براکت یا آکولاد، ماتریس را درون آن‌ها بگذارید.
 
-![یک ماتریس ریاضی دو ردیفی با یک خانه خالی](powerpoint-math-equations_10.png)
+![یک ماتریس ریاضی دو ردیفه با یک خانه خالی](powerpoint-math-equations_10.png)
 
 ```python
 import jpype
@@ -415,18 +415,18 @@ finally:
 
 ### **ویرایش یک ماتریس موجود**
 
-فرض کنید یک درس جبرخطی با ماتریس ضرایب در `matrix.pptx` آغاز می‌شود که توسط مثال قبلی ذخیره شده است. برای تمرین بعدی، معادلهٔ اول را نگه‌دارید، معادلهٔ دوم را با دو معادلهٔ جدید جایگزین کنید و مجموعهٔ متغیرها را اصلاح کنید. ماتریس موجود را از طریق [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) باز کنید تا ضرایبی که هنوز معتبرند حفظ شوند.
+فرض کنید یک درس جبر خطی با ماتریس ضرایب در ‎matrix.pptx‎ که توسط مثال قبلی ذخیره شده، آغاز می‌شود. برای تمرین بعدی، معادله اول را حفظ کنید، معادله دوم را با دو معادله جدید جایگزین کنید و مجموعه متغیرها را بازبینی کنید. ماتریس موجود را از طریق [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) باز کنید تا ضرایبی که هنوز معتبرند حفظ شوند.
 
-![ماتریس ضرایب دو ردیفی اصلی با مقادیر 1، x و یک خانه خالی در ردیف اول و x، 2، y در ردیف دوم](matrix-before-edit.png)
+![ماتریس ضرایب دو ردیفه اولیه با مقادیر ‎1‎، ‎x‎ و یک خانه خالی در ردیف اول و ‎x‎، ‎2‎، ‎y‎ در ردیف دوم](matrix-before-edit.png)
 
-شاخص‌های ردیف و ستون از صفر شروع می‌شوند و به ماتریس در هر فراخوانی اشاره می‌کنند. درج یک ردیف قبل از شاخص 1، ردیف دوم اصلی را به شاخص 2 منتقل می‌کند. درج بعد از شاخص 2 سپس یک ردیف اضافه می‌کند. حذف ردیف 2 معادلهٔ دوم اصلی را حذف کرده و ردیف اضافه‌شده را یک موقعیت به‌بالا می‌برد. ستون‌ها به‌همین ترتیب جابجا می‌شوند.
+اندیس‌های ردیف و ستون از صفر شروع می‌شوند و به ماتریس در لحظه فراخوانی اشاره می‌کنند. درج ردیف قبل از اندیس ‎1‎، ردیف دوم اولیه را به اندیس ‎2‎ منتقل می‌کند. درج پس از اندیس ‎2‎ سپس یک ردیف اضافه می‌کند. حذف ردیف ‎2‎ معادله دوم اولیه را حذف کرده و ردیف افزوده‌شده را یک موقعیت بالا می‌برد. ستون‌ها به همین ترتیب جابه‌جا می‌شوند.
 
 ```python
-import jpide
+import jpype
 import asposeslides
 
-if not jpide.isJVMStarted():
-    jpide.startJVM()
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
 from asposeslides.api import MathHorizontalAlignment, MathematicalText, Presentation, SaveFormat
 
@@ -444,7 +444,7 @@ try:
     matrix.insertColumnAfter(3)
     matrix.deleteColumn(3)
 
-    # سلول‌های جدید ابتدا خالی هستند. ابتدا ضرایب غیر صفر را تنظیم کنید.
+    # سلول‌های جدید ابتدا خالی هستند. ابتدا ضرایب غیرصفر را تنظیم کنید.
     matrix.set_Item(1, 0, MathematicalText("12"))
     matrix.set_Item(1, 1, MathematicalText("1"))
     matrix.set_Item(2, 2, MathematicalText("10"))
@@ -462,15 +462,60 @@ finally:
     presentation.dispose()
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) ستون اول را به‌صورت چپ‌چین تنظیم می‌کند. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) سه ستون باقی‌مانده را از شاخص 1 به‌صورت راست‌چین تنظیم می‌کند. در `updated-matrix.pptx`، ماتریس دارای سه معادله و چهار متغیر است. ضرایب ردیف اول اصلی `1` و `x` اکنون در ستون‌های اول و سوم ظاهر می‌شوند.
+[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) ستون اول را به سمت چپ تراز می‌کند. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) سه ستون باقی‌مانده را از اندیس ‎1‎ به سمت راست تراز می‌کند. در ‎updated-matrix.pptx‎، ماتریس شامل سه معادله و چهار متغیر است. ضرایب ردیف اول اولیه ‎1‎ و ‎x‎ اکنون در ستون‌های اول و سوم ظاهر می‌شوند.
 
-![ماتریس به‌روزرسانی‌شدهٔ سه ردیفی نشان‌دهنده ردیف‌های 1، 0، x، 0؛ 12، 1، 0، 0؛ و 0، 0، 10، 1](matrix-after-edit.png)
+![ماتریس سه ردیفه به‌روز شده که ردیف‌ها به صورت ‎1, 0, x, 0؛ 12, 1, 0, 0؛ 0, 0, 10, 1‎ نمایش داده شده‌اند](matrix-after-edit.png)
 
-## **افزودن آرایه‌های معادله**
+### **تنظیم فاصله ردیف و ستون ماتریس**
 
-از [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) وقتی به معادلات هم‌تراز یا پشتهٔ عمودی عبارات نیاز دارید، استفاده کنید.
+مثال یک ماتریس ‎2 × 2‎ از کسرها با حداقل عرض ستون ‎48‎ نقطه، فاصله ستون ‎12‎ نقطه و فاصله ردیف ‎1.5‎ خط ایجاد می‌کند.
 
-![یک آرایهٔ ریاضی عمودی با x بالای y](powerpoint-math-equations_11.png)
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathBlock, MathematicalText, MathMatrix, MathSpacingRules, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    shape = slide.getShapes().addMathShape(20, 40, 300, 180)
+    portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+
+    matrix = MathMatrix(2, 2)
+    matrix.set_Item(0, 0, MathematicalText("1").divide("2"))
+    matrix.set_Item(0, 1, MathematicalText("1").divide("3"))
+    matrix.set_Item(1, 0, MathematicalText("2").divide("3"))
+    matrix.set_Item(1, 1, MathematicalText("3").divide("4"))
+
+    matrix.setMinColumnWidth(960)
+    matrix.setColumnGapRule(MathSpacingRules.Exactly)
+    matrix.setColumnGap(240)
+    matrix.setRowGapRule(MathSpacingRules.Multiple)
+    matrix.setRowGap(3)
+
+    portion.getMathParagraph().add(MathBlock(matrix))
+    
+    presentation.save("matrix-spacing.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) حداقل عرض هر ستون را به‌واحد twips تنظیم می‌کند (‎20 twips = 1 point). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) فاصله بین ستون‌های مجاور را اضافه می‌کند. هر دو به فاصله‌ی شروع یک ستون تا شروع ستون بعدی کمک می‌کند.
+
+[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) و [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) مقدار [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) را برای هر جهت انتخاب می‌کنند. با ‎Exactly‎، هر دو مقدار فاصله به twips اندازه‌گیری می‌شود. با ‎Multiple‎، هر واحد عبوری به ‎setColumnGap‎ برابر ‎0.5 em‎ است و هر واحد عبوری به [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap) برابر نصف خط است. سایر قواعد فاصله ستون مقدار ‎setColumnGap‎ را نادیده می‌گیرند.
+
+این تنظیمات فقط درون ماتریس اعمال می‌شوند. فاصله پاراگراف چینش متن اطراف را کنترل می‌کند. برای ردیف‌های داخل یک آرایه معادله، به بخش [Configure Row Spacing](#configure-row-spacing) مراجعه کنید.
+
+## **اضافه کردن آرایه‌های معادله**
+
+وقتی به معادلات هم‌تراز یا یک پشته عمودی از عبارات نیاز دارید، از [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) استفاده کنید.
+
+![یک آرایه ریاضی عمودی با ‎x‎ بالا و ‎y‎ پایین](powerpoint-math-equations_11.png)
 
 ```python
 import jpype
@@ -498,11 +543,11 @@ finally:
     presentation.dispose()
 ```
 
-### **همترازی یک آرایه با عناصر اطراف**
+### **هم‌ترازی یک آرایه با عناصر اطراف**
 
-[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) هم‌ترازی عمودی یک آرایه را نسبت به عناصر ریاضی در کنارش کنترل می‌کند. مثال زیر هم‌ترازی ردیف اول، مرکز آرایه و ردیف آخر را مقایسه می‌کند.
+[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) تراز عمودی آرایه نسبت به عناصر ریاضی کناری را کنترل می‌کند. مثال زیر تراز را با ردیف اول، مرکز آرایه و ردیف آخر مقایسه می‌کند.
 
-مثال زیر سه آرایهٔ یکسان با هر سه ردیف و عناصر همسایهٔ `A=` و `=B` ایجاد می‌کند. تمام متن‌های ریاضی از Cambria Math با اندازهٔ ۲۴ نقطه استفاده می‌کنند. فقط هم‌ترازی آرایه تغییر می‌کند.
+مثال زیر سه آرایهٔ یکسان ایجاد می‌کند؛ هر کدام سه ردیف دارند و عناصر همسایه ‎A=‎ و ‎=B‎ دارند. تمام متن ریاضی از Cambria Math با اندازه ‎24 point‎ استفاده می‌کند. فقط تراز آرایه تغییر می‌کند.
 
 ```python
 import jpype
@@ -556,17 +601,17 @@ finally:
     presentation.dispose()
 ```
 
-مقایسهٔ زیر ارائهٔ ذخیره‌شده در PowerPoint را نشان می‌دهد. موقعیت `A=` و `=B` در کنار هر آرایه را ببینید.
+مقایسهٔ زیر ارائهٔ ذخیره‌شده در PowerPoint را نشان می‌دهد. موقعیت ‎A=‎ و ‎=B‎ در کنار هر آرایه را ببینید.
 
-![آرایه‌های معادله در PowerPoint با هم‌ترازی Top، Center و Bottom و عناصر همسایهٔ یکسان](equation-array-alignment.png)
+![آرایه‌های معادله در PowerPoint با تراز بالا، وسط و پایین و عناصر همسایهٔ یکسان](equation-array-alignment.png)
 
-### **پیکربندی فاصلهٔ ردیف‌ها**
+### **پیکربندی فاصله ردیف‌ها**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) قانون فاصلهٔ ردیف‌ها را داخل آرایه انتخاب می‌کند. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) مقدار عددی برای یک قانون صریح فاصله را فراهم می‌کند و توسط قوانین پیش‌فرض نادیده گرفته می‌شود.
+[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) قاعدهٔ فاصله ردیف‌ها را داخل آرایه انتخاب می‌کند. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) مقدار عددی برای یک قاعدهٔ صریح فراهم می‌کند و توسط قواعد پیش‌فرض نادیده گرفته می‌شود.
 
-برای فاصلهٔ دقیق، مقدار بر حسب نقطه اندازه‌گیری می‌شود. برای فاصلهٔ نسبی، بر حسب نصف‌خط‌ها اندازه‌گیری می‌شود: مقدار `3` در مثال معادل ۱٫۵ خط است. هر دو ویژگی هنگام تعیین مقدار صریح باید تنظیم شوند؛ تغییر تنها مقدار عددی قانون فاصله را انتخاب نمی‌کند.
+برای فاصلهٔ دقیق، مقدار به نقطه (point) اندازه‌گیری می‌شود. برای فاصلهٔ نسبی، به نیم‌خط‌ها اندازه‌گیری می‌شود: مقدار ‎3‎ در مثال معادل ‎1.5 خط‎ است. هنگام مشخص کردن مقدار صریح، هر دو خصوصیت را تنظیم کنید؛ تغییر فقط مقدار عددی قواعد فاصله را انتخاب نمی‌کند.
 
-مثال زیر پنج ارائه را با همان معادلات، هم‌ترازی و تنظیمات قلم ذخیره می‌کند. سه مورد اول از پیش‌تنظیم‌ها استفاده می‌کنند؛ دو مورد آخر مقادیر صریح را نشان می‌دهند.
+مثال زیر پنج ارائه با معادلات، تراز و تنظیمات قلم یکسان ذخیره می‌کند. سه مورد اول از پیش‌تنظیم‌ها استفاده می‌کنند؛ دو مورد آخر مقادیر صریح را نشان می‌دهند.
 
 ```python
 import jpype
@@ -610,13 +655,13 @@ for name, rule, spacing in settings:
         presentation.dispose()
 ```
 
-فاصلهٔ ردیف‌های آرایه جدا از فاصلهٔ پاراگراف است. متدهای [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) و [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) فضای اطراف پاراگراف حاوی را اضافه می‌کنند، نه بین ردیف‌های آرایه. به همین ترتیب، متد [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) کل پاراگراف ریاضی را افقی موقعیت می‌دهد؛ تنظیم عمودی آرایه را جایگزین نمی‌کند.
+فاصله ردیف آرایه جدا از فاصله پاراگراف است. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) و [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) فضای اطراف پاراگراف حاوی آرایه را اضافه می‌کنند، نه بین ردیف‌های آرایه. به‌طور مشابه، [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) کل پاراگراف ریاضی را به‌صورت افقی موقعیت می‌دهد؛ تنظیم تراز عمودی آرایه را جایگزین نمی‌کند.
 
-## **افزودن توابع مثلثاتی**
+## **اضافه کردن توابع مثلثاتی**
 
-از [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) زمانی استفاده کنید که آرگومان عنصر جاری باشد و نام تابع شناخته‌شده باشد.
+وقتی آرگومان عنصر جاری است و نام تابع شناخته شده، از [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) استفاده کنید.
 
-![توابع مثلثاتی cos اعمال‌شده بر ۲x](powerpoint-math-equations_6.png)
+![تابع مثلثاتی ‎cos‎ بر روی ‎2x‎ اعمال شده](powerpoint-math-equations_6.png)
 
 ```python
 import jpype
@@ -644,11 +689,11 @@ finally:
     presentation.dispose()
 ```
 
-## **افزودن زیرنویس‌ها و بالانویس‌ها**
+## **اضافه کردن زیرنویس‌ها و بالانویس‌ها**
 
-از کمک‌کننده‌های زیرنویس و بالانویس برای شاخص‌ها و توان‌ها استفاده کنید. هنگامی که شاخص‌ها باید در سمت چپ پایه ظاهر شوند، از [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) استفاده کنید.
+از کمکی‌های زیرنویس و بالانویس برای اندیس‌ها و توان‌ها استفاده کنید. وقتی اندیس‌ها باید در سمت چپ پایه ظاهر شوند، از [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) استفاده کنید.
 
-![حرف بزرگ Y با زیرنویس ۱ در سمت چپ و بالانویس n](powerpoint-math-equations_9.png)
+![حرف ‎Y‎ بزرگ با زیرنویس ‎1‎ در سمت چپ و بالانویس ‎n‎](powerpoint-math-equations_9.png)
 
 ```python
 import jpype
@@ -676,11 +721,11 @@ finally:
     presentation.dispose()
 ```
 
-### **هم‌تراز کردن زیرنویس‌ها و بالانویس‌های سمت راست**
+### **تراز راست زیرنویس‌ها و بالانویس‌ها**
 
-وقتی یک زیرنویس و یک بالانویس پایهٔ مشترکی دارند، از [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/) استفاده کنید. متد [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) موقعیت افقی آن‌ها را کنترل می‌کند. مقدار پیش‌فرض `False` باعث می‌شود هر اسکریپت پیروی از کانتور پایه شود. مقدار `True` باعث می‌شود اسکریپت‌ها از همان موقعیت افقی شروع شوند.
+هنگامی که یک زیرنویس و یک بالانویس پایهٔ یکسانی دارند، از [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/) استفاده کنید. متد [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) موقعیت افقی آن‌ها را کنترل می‌کند. با مقدار پیش‌فرض ‎False‎، هر اسکریپت شکل پایه را دنبال می‌کند. با ‎True‎، اسکریپت‌ها از همان موقعیت افقی شروع می‌شوند.
 
-این مثال دو نسخهٔ یک عبارت قابل ویرایش را در کنار هم قرار می‌دهد. هر دو از یک f ایتالیک ریاضی (U+1D453) با زیرنویس ۱ و بالانویس ۲ در قلم Cambria Math با اندازهٔ ۷۲ نقطه استفاده می‌کنند. شیب f اختلاف را در PowerPoint واضح می‌کند. پیش از اجرای مثال Cambria Math را نصب کنید.
+این مثال دو نسخهٔ یک عبارت قابل ویرایش را کنار هم قرار می‌دهد. هر دو از یک ‎f‎ ایتالیک ریاضی (U+1D453) با زیرنویس ‎1‎ و بالانویس ‎2‎ در ‎72 point‎ Cambria Math استفاده می‌کنند. شیب ‎f‎ اختلاف را در PowerPoint قابل مشاهده می‌کند. قبل از اجرای مثال، Cambria Math را نصب کنید.
 
 ```python
 import jpype
@@ -721,15 +766,15 @@ finally:
     presentation.dispose()
 ```
 
-![دو عبارت قابل ویرایش در PowerPoint با setAlignScripts برابر False در سمت چپ و True در سمت راست](aligned-scripts.png)
+![دو عبارت قابل ویرایش در PowerPoint با setAlignScripts برابر ‎False‎ در سمت چپ و ‎True‎ در سمت راست](aligned-scripts.png)
 
-در سمت چپ، زیرنویس نسبت به بالانویس سمت چپ‌تری شروع می‌شود و کانتور f را دنبال می‌کند. در سمت راست، لبه‌های چپ دو اسکریپت هم‌تراز می‌شوند.
+در سمت چپ، زیرنویس نسبت به بالانویس به سمت چپ‌تر شروع می‌شود و شکل ‎f‎ را دنبال می‌کند. در سمت راست، لبهٔ چپ دو اسکریپت هم‌تراز می‌شوند.
 
-## **افزودن جداکننده‌ها**
+## **اضافه کردن جداکننده‌ها**
 
-از [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) برای قرار دادن یک عبارت داخل جداکننده‌ها استفاده کنید. می‌توانید یک کاراکتر جداکننده برای عبارات حاوی چند عنصر نیز تنظیم کنید.
+برای قرار دادن یک عبارت داخل جداکننده‌ها از [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) استفاده کنید. می‌توانید کاراکتر جداکننده‌ای برای عبارات شامل چند عنصر تنظیم کنید.
 
-![یک عبارت جداکننده شامل x، y و z که با خطوط عمودی جدا شده‌اند](powerpoint-math-equations_13.png)
+![یک عبارت شامل ‎x‎، ‎y‎ و ‎z‎ که با نوارهای عمودی جدا شده‌اند](powerpoint-math-equations_13.png)
 
 ```python
 import jpype
@@ -758,11 +803,11 @@ finally:
     presentation.dispose()
 ```
 
-### **اندازه و هم‌ترازی جداکننده‌ها**
+### **اندازه و تراز جداکننده‌ها**
 
-به [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) مقدار `True` بدهید تا پرانتزها به‌ویژه در اطراف یک عملوند بلند بزرگ شوند، یا مقدار `False` بدهید تا اندازهٔ عادی باقی بماند. از [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) با یکی از دو مقدار [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/) استفاده کنید. `Centered` پرانتزها را بر محور ریاضی که از وسط علامت مساوی می‌گذرد، مرکز می‌کند. `Match` آن‌ها را با محتوای محصور شده هم‌تراز می‌کند. هر دو تنظیم فقط بر روی جداکننده‌ها اثر می‌گذارند؛ عبارت داخل همان‌گونه می‌ماند.
+با عبور ‎True‎ به [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) می‌توانید اجازه دهید پرانتزها برای یک عملوند بلند بزرگ شوند، یا با ‎False‎ اندازهٔ معمولی را حفظ کنید. با [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) یکی از دو مقدار [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/) را انتخاب کنید. ‎Centered‎ پرانتزها را بر محور ریاضی (وسط علامت برابر) مرکز می‌کند. ‎Match‎ آن‌ها را با محتوای محصور هم‌تراز می‌کند. هر دو تنظیم فقط بر روی جداکننده‌ها تأثیر می‌گذارند؛ عبارت داخلی بدون تغییر می‌ماند.
 
-مثال یک کسر را در توان `x` قرار می‌دهد تا عبارت بالای خط پایه بیشتر از زیر آن گسترش یابد. هر چهار معادله از همان پرانتزها و تنظیمات قلم استفاده می‌کنند.
+مثال یک کسر را به توان ‎x‎ می‌گذارد تا عبارت بالاتر از خط پایه نسبت به زیرین گسترش یابد. هر چهار معادله از همان پرانتزها و تنظیمات قلم استفاده می‌کنند.
 
 ```python
 import jpype
@@ -795,15 +840,15 @@ finally:
     presentation.dispose()
 ```
 
-در PowerPoint، ردیف‌ها را مقایسه کنید تا اثر رشد را ببینید. در ردیف بالایی، پرانتزها برای محصور کردن توان بزرگ می‌شوند و برای هر دو شکل یکسان به‌نظر می‌رسند. در ردیف پایینی، رشد غیرفعال است. پرانتزهای کوچکتر در سمت چپ (`Centered`) با علامت مساوی هم‌تراز می‌شوند، در حالی که پرانتزهای سمت راست (`Match`) بالاتر دور عبارت می‌نشینند.
+در PowerPoint ردیف‌ها را مقایسه کنید تا اثر رشد را ببینید. در ردیف بالایی، پرانتزها برای محصور کردن توان رشد می‌کنند و برای هر دو شکل یکسان به‌نظر می‌رسند. در ردیف پایینی، رشد خاموش است. پرانتزهای کوچک‌تر در سمت چپ (‎Centered‎) با علامت مساوی هم‌تراز می‌شوند، در حالی که آن‌های سمت راست (‎Match‎) بالاتر از عبارت قرار می‌گیرند.
 
-![چهار معادله در PowerPoint با فعال/غیرفعال بودن رشد جداکننده‌ها؛ `Centered` در سمت چپ و `Match` در سمت راست](delimiter-sizing.png)
+![چهار معادله در PowerPoint با رشد جداکننده فعال در بالا و غیرفعال در پایین؛ ‎Centered‎ در سمت چپ و ‎Match‎ در سمت راست](delimiter-sizing.png)
 
-## **افزودن یک جعبهٔ حاشیه‌ای**
+## **اضافه کردن جعبهٔ حاشیه‌ای**
 
-روی یک کسر متد [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) را صدا بزنید تا کل عبارت چارچوب‌بندی شود. [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) بازگشتی به‌صورت پیش‌فرض تمام چهار ضلع را نشان می‌دهد. از [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop)، [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom)، [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) و [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) برای حذف اضلاع جداگانه استفاده کنید.
+به یک کسر متد [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) را اعمال کنید تا تمام عبارت در یک جعبه قاب‌بندی شود. [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) به‌طور پیش‌فرض چهار طرف را نشان می‌دهد. برای حذف طرف‌های منفرد از [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop)، [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom)، [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) و [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) استفاده کنید.
 
-مثال شش نسخهٔ یکسان از همان کسر را روی یک اسلاید قرار می‌دهد. برای نشان دادن حذف، تمام چهار ضلع را مخفی کرده و برای یک قطر صعودی (↗) مقدار `True` را به [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) یا برای یک قطر نزولی (↘) به [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) پاس می‌دهید. همچنین می‌توانید از [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) یا [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) به همراه ترکیبی از اضراف قابل مشاهده استفاده کنید.
+مثال شش نسخهٔ یک کسر را روی یک اسلاید قرار می‌دهد. برای نشان دادن حذف، چهار طرف را مخفی کنید و به [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) مقدار ‎True‎ بدهید تا یک قطر صعودی (↗) ایجاد شود یا به [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) مقدار ‎True‎ بدهید تا یک قطر نزولی (↘) ایجاد شود. همچنین می‌توانید از [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) یا [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) به همراه ترکیبی از طرف‌های قابل مشاهده استفاده کنید.
 
 ```python
 import jpype
@@ -850,24 +895,24 @@ finally:
     presentation.dispose()
 ```
 
-![شش کسر قابل ویرایش در PowerPoint. ردیف بالایی: حاشیه کامل، اضلاع پایین و چپ، قطر صعودی. ردیف پایینی: قطر نزولی، ضربه افقی، ضربه عمودی با حاشیه کامل](border-box-fractions.png)
+![شش کسر قابل ویرایش در PowerPoint. ردیف بالا: حاشیه کامل، طرف‌های پایین و چپ، قطر صعودی. ردیف پایین: قطر نزولی، خط افقی، خط عمودی با حاشیه کامل](border-box-fractions.png)
 
-در این کسر، ضربهٔ افقی روی خط کسر هم‌پوشانی دارد. ضربهٔ عمودی هر دو صورت و مخرج را می‌گیرد در حالی که حاشیهٔ اطراف قابل مشاهده می‌ماند. این خطوط کل عبارت را تزئین می‌کنند. خط کشی متن معمولی بر روی کاراکترهای یک اجرای متنی اعمال می‌شود. پس از باز کردن دوبارهٔ ارائه در PowerPoint، هنوز می‌توانید صورت و مخرج را به‌صورت مستقل ویرایش کنید.
+در این کسر، خط افقی بر روی خط کسر هم‌پوشانی دارد. خط عمودی هر دو صورت و مخرج را قطع می‌کند در حالی که حاشیهٔ اطراف قابل مشاهده می‌ماند. این خطوط کل عبارت را تزئین می‌کنند. خط‌امیزن معمولی فقط بر روی کاراکترهای یک ران متن اعمال می‌شود. پس از بازگشایی ارائه در PowerPoint، می‌توانید صورت و مخرج را به‌صورت مستقل ویرایش کنید.
 
-## **کنترل قابلیت مشاهده و چیدمان با عناصر Phantom**
+## **کنترل نمایش و چیدمان با عناصر شبحی**
 
-یک عبارت را داخل [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) بپیچید تا قابلیت مشاهده و فضای مشارکتی آن در معادله را به‌صورت مستقل کنترل کنید. متدهای [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) موارد زیر را تنظیم می‌کنند:
+یک عبارت را در [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) بپیچید تا نمایش آن و فضایی که به معادله اضافه می‌کند را به‌صورت مستقل کنترل کنید. متدهای [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) موارد زیر را تنظیم می‌کنند:
 
 | Method | Effect |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | مقدار `False` را پاس کنید تا عبارت مخفی شود. ابعاد آن همچنان در چیدمان مشارکت می‌کند مگر اینکه متدهای زیر مقدار `True` دریافت کنند. |
-| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | عرض افقی عبارت را صفر در نظر بگیرد و عناصر همسایه را به‌هم نزدیک‌تر سازد. |
-| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | ارتفاع بالای خط پایه (ascender) را صفر در نظر بگیرد و فضای بالای عناصر همسایه را کاهش دهد. |
-| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | ارتفاع زیر خط پایه (descender) را صفر در نظر بگیرد و محتویات زیر عبارت را به همسایه‌ها نزدیک‌تر می‌کند. |
+| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | عبور ‎False‎ برای مخفی کردن عبارت. ابعاد آن هنوز در چینش مشارکت می‌کند مگر اینکه متدهای زیر مقدار ‎True‎ بگیرند. |
+| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | عرض افقی عبارت را صفر در نظر می‌گیرد و اجازه می‌دهد عناصر همسایه نزدیک‌تر شوند. |
+| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | ارتفاع بالا (ascender) را صفر در نظر می‌گیرد؛ این می‌تواند فضای بالا را بین عناصر همسایه کاهش دهد. |
+| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | عمق پایین (descender) را صفر در نظر می‌گیرد؛ این می‌تواند خط کسر یا سایر محتوا را نزدیک‌تر به همسایه‌هایش بیاورد. |
 
-خط پایه مرجعیتی است که حروف ریاضی معمولی بر روی آن قرار می‌گیرند. مخفی کردن محتوا ابعاد را حذف نمی‌کند و صفر کردن یک بعد، عبارت را حذف نمی‌کند. عبارت پایه از طریق [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase) در دسترس می‌ماند. برای نمایش دوبارهٔ آن، متد [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) را با `True` صدا بزنید؛ تنظیمات بعدی بدون تغییر می‌مانند.
+خط پایه (baseline) خط مرجع است که حروف ریاضی معمولی بر روی آن قرار می‌گیرند. مخفی کردن محتوا ابعاد آن را حذف نمی‌کند و تنظیم یک ابعاد به صفر نیز عبارت را حذف نمی‌سازد. عبارت زیرین از طریق [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase) در دسترس است. برای نمایش دوباره، [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) را با مقدار ‎True‎ صدا بزنید؛ تنظیمات ابعاد همان‌جا باقی می‌مانند.
 
-مثال زیر پنج گونهٔ کنار هم ایجاد می‌کند: یک کسر قابل مشاهده، یک کسر مخفی که فضا را محفوظ می‌دارد و سه کسر مخفی که هر یک یک بعد را صفر می‌کند. هر گونه از همان عبارت اطراف و Cambria Math با اندازهٔ ۲۴ نقطه استفاده می‌کند. تمام اشکال معادله موقعیت رأس بالایی یکسانی دارند که توسط راهنمای خاکستری نشان داده شده است. قرار دادن phantom در صورت یک کسر خارجی تغییرات عمودی چیدمان را به‌راحتی نشان می‌دهد.
+مثال زیر پنج گونهٔ کنار هم تولید می‌کند: یک کسر قابل مشاهده، یک کسر مخفی که فضای خود را حفظ می‌کند، و سه کسر مخفی که یکی از ابعاد آن‌ها به صفر تبدیل شده است. هر گونه از همان عبارت اطراف و Cambria Math با ‎24 point‎ استفاده می‌کند. تمام اشکال معادله موقعیت بالایی یکسانی دارند که با خط راهنمای خاکستری مشخص شده است. قرار دادن شبح در صورت یک کسر خارجی تغییرات چینش عمودی را آسان‌تر می‌کند.
 
 ```python
 import jpype
@@ -937,13 +982,13 @@ finally:
     presentation.dispose()
 ```
 
-![پنج معادله در PowerPoint مقایسه‌کنندهٔ یک کسر قابل مشاهده، یک کسر مخفی که فضا را محفوظ می‌دارد و کسرهای مخفی با ZeroWidth، ZeroAsc یا ZeroDesc فعال](math-phantom.png)
+![پنج معادله در PowerPoint که یک کسر قابل مشاهده، یک کسر مخفی که فضای خود را حفظ می‌کند و کسرهای مخفی با ZeroWidth، ZeroAsc یا ZeroDesc فعال را مقایسه می‌کند](math-phantom.png)
 
 ## **گروه‌بندی عبارات**
 
-از [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) برای قرار دادن یک کاراکتر گروه‌بندی بالای یا پایین یک عبارت استفاده کنید. یک حد اضافه کنید تا عبارات گروه‌بندی‌شده را برچسب بزنید.
+از [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) برای قرار دادن یک کاراکتر گروه‌بندی بالا یا پایین یک عبارت استفاده کنید. برای برچسب‌گذاری عبارات گروه‌بندی‌شده یک حد اضافه کنید.
 
-![عبارت x + y که با برچسب any text زیر آن گروه‌بندی شده است](powerpoint-math-equations_15.png)
+![عبارتی ‎x + y‎ که با برچسب متن دلخواه زیر آن گروه‌بندی شده است](powerpoint-math-equations_15.png)
 
 ```python
 import jpype
@@ -973,9 +1018,9 @@ finally:
 
 ## **قالب‌بندی عناصر ریاضی**
 
-از کمک‌کننده‌های قالب‌بندی فقط جایی استفاده کنید که فرمول را روشن می‌کند. برای مثال، [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) یک خط بالای عنصر ریاضی می‌گذارد.
+از کمکی‌های قالب‌بندی فقط در مواردی استفاده کنید که فرمول را واضح‌تر می‌کنند. به‌عنوان مثال، [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) یک نوار بالای یک عنصر ریاضی می‌گذارد.
 
-![یک عبارت ریاضی ABC با یک overbar](powerpoint-math-equations_14.png)
+![یک عبارت ریاضی ‎ABC‎ با یک overbar](powerpoint-math-equations_14.png)
 
 ```python
 import jpype
@@ -1003,11 +1048,11 @@ finally:
     presentation.dispose()
 ```
 
-### **قالب‌بندی متن در یک معادلهٔ موجود**
+### **قالب‌بندی متن در یک معادله موجود**
 
-برای قالب‌بندی متن در تمام یک معادلهٔ موجود، درخت عنصر هر بلوک ریاضی را پیمایش کنید. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) فقط فرزندان مستقیم را برمی‌گرداند، بنابراین باید به‌صورت بازگشتی فراخوانی شود تا به متن داخل کسرها، اسکریپت‌ها، رادیکال‌ها و سایر ساختارهای تو در تو برسد. عنصر جاری و فرزندانش را بررسی کنید تا عنصر شروع [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) نیز شامل شود.
+برای قالب‌بندی متن در تمام معادلهٔ موجود، درخت عنصر هر بلوک ریاضی را پیمایش کنید. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) تنها فرزندان مستقیم را برمی‌گرداند، بنابراین برای دسترسی به متن داخل کسرها، اسکریپت‌ها، رادیکال‌ها و ساختارهای تو در تو باید به‌صورت بازگشتی فراخوانی شود. عنصر جاری و فرزندان آن را بررسی کنید تا زمانی که عنصر [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) باشد، شامل شود.
 
-این مثال فرض می‌کند `input.pptx` شامل معادله‌ای مانند `z = xᵢ / ∛y` است که یک کسر دارای زیرنویس در صورت و رادیکال در مخرج دارد. پردازش فقط عناصر سطح بالای بلوک متن کسر را نادیده می‌گیرد. مثال قسمت‌های ریاضی موجود در فریم‌های متن اسلاید را پیدا می‌کند، بلوک‌های آن‌ها را از طریق [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) دسترسی می‌دهد و با [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) اندازهٔ قلم را به ۲۸ نقطه برای هر عنصر متنی از طریق متد [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) تنظیم می‌کند.
+این مثال فرض می‌کند ‎input.pptx‎ شامل معادله‌ای مانند ‎z = xᵢ / ∛y‎ است که یک کسر شامل زیرنویس در صورت و رادیکال در مخرج دارد. پردازش تنها عناصر سطح بالایی بلوک متن را از دست می‌دهد. مثال بخش‌های ریاضی در فریم‌های متن اسلاید را پیدا می‌کند، بلوک‌های آن‌ها را از طریق [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) می‌گیرد و با [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) اندازهٔ قلم را به ‎28 point‎ تنظیم می‌کند؛ این کار از طریق متد [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) هر عنصر متنی انجام می‌شود.
 
 ```python
 import jpype
@@ -1048,7 +1093,7 @@ finally:
     presentation.dispose()
 ```
 
-ارائهٔ ذخیره‌شده متن قالب‌بندی‌شدهٔ به‌روزشده را در هر سطح از هر معادلهٔ پردازش‌شده دارد، در حالی که محتویات متنی و ساختار ریاضی آن حفظ می‌شود.
+ارائهٔ ذخیره‌شده متن قالب‌بندی‌شده را در هر سطح از هر معادله پردازش‌شده نگه می‌دارد، در حالی که محتوا و ساختار ریاضی را حفظ می‌کند.
 
 ## **مرجع سریع**
 
@@ -1060,25 +1105,25 @@ finally:
 | افزودن بالانویس یا زیرنویس | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
 | افزودن توابع | [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function), [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) |
 | افزودن رادیکال‌ها | [MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) |
-| افزودن حدود | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
+| افزودن حدها | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
 | افزودن اسکریپت‌های سمت چپ | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
 | افزودن جمع‌ها و انتگرال‌ها | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
 | افزودن ماتریس‌ها | [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) |
 | افزودن آرایه‌های معادله | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
 | افزودن جداکننده‌ها | [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) |
-| افزودن خط‌ها و حاشیه‌ها | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
+| افزودن نوارها و حاشیه‌ها | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
 | گروه‌بندی عبارات | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
 
-## **پرسش‌های متداول**
+## **سوالات متداول**
 
-**آیا می‌توانم معادلهٔ موجود در PowerPoint را ویرایش کنم؟**
+**آیا می‌توانم یک معادلهٔ PowerPoint موجود را ویرایش کنم؟**
 
-بله. ارائه را باز کنید، شکلی که شامل یک [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) است پیدا کنید، متد [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) را صدا بزنید و بلوک‌های ریاضی آن پاراگراف را به‌روز کنید.
+بله. ارائه را باز کنید، شکل حاوی یک [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) را پیدا کنید، [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) را صدا بزنید و بلوک‌های ریاضی در آن پاراگراف را به‌روزرسانی کنید.
 
-**آیا معادلات به‌صورت ریاضی قابل ویرایش در PowerPoint ذخیره می‌شوند؟**
+**آیا معادلات به‌عنوان محتوای ریاضی قابل ویرایش در PowerPoint ذخیره می‌شوند؟**
 
-بله. هنگام ذخیره به‌صورت PPTX، Aspose.Slides معادله را به‌عنوان محتوای Office Math قابل ویرایش می‌نویسد.
+بله. هنگام ذخیره به ‎PPTX‎، Aspose.Slides معادله را به‌عنوان محتوای Office Math قابل ویرایش می‌نویسد.
 
 **آیا می‌توانم معادلات را به LaTeX صادر کنم؟**
 
-بله. [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) را از [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) مربوطه دریافت کنید و متد [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) را برای صادرات مستقیم صدا بزنید. برای یک مثال کامل، به [Export Math Equations from Presentations in Python](/slides/fa/python-java/exporting-math-equations/#export-math-equations-to-latex) مراجعه کنید.
+بله. [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) معادله را از [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) دریافت کنید و متد [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) را برای خروجی مستقیم فراخوانی کنید. برای مثال کامل، به [Export Math Equations from Presentations in Python](/slides/fa/python-java/exporting-math-equations/#export-math-equations-to-latex) مراجعه کنید.

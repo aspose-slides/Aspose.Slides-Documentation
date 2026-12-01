@@ -1,51 +1,51 @@
 ---
-title: "Matematikai egyenletek hozzáadása PowerPoint prezentációkhoz Pythonban"
-linktitle: "PowerPoint matematikai egyenletek"
+title: Matematikai egyenletek hozzáadása PowerPoint prezentációkhoz Pythonban
+linktitle: PowerPoint matematikai egyenletek
 type: docs
 weight: 80
 url: /hu/python-net/powerpoint-math-equations/
 keywords:
-- "matematikai egyenlet"
-- "matematikai szimbólum"
-- "matematikai képlet"
-- "matematikai szöveg"
-- "matematikai egyenlet hozzáadása"
-- "matematikai szimbólum hozzáadása"
-- "matematikai képlet hozzáadása"
-- "matematikai szöveg hozzáadása"
-- "PowerPoint"
-- "prezentáció"
-- "Python"
-- "Aspose.Slides"
-description: "Matematikai egyenletek beszúrása és szerkesztése PowerPoint PPT és PPTX fájlokban az Aspose.Slides for Python via .NET használatával, támogatja az OMML-t, a formázási vezérléseket, és világos Python kódpéldákat biztosít."
+- matematikai egyenlet
+- matematikai szimbólum
+- matematikai képlet
+- matematikai szöveg
+- matematikai egyenlet hozzáadása
+- matematikai szimbólum hozzáadása
+- matematikai képlet hozzáadása
+- matematikai szöveg hozzáadása
+- PowerPoint
+- prezentáció
+- Python
+- Aspose.Slides
+description: "Matematikai egyenletek beszúrása és szerkesztése PowerPoint PPT és PPTX fájlokban az Aspose.Slides for Python via .NET használatával, támogatja az OMML-t, a formázási beállításokat, és világos Python kódrészleteket."
 ---
 ## **Áttekintés**
 
-A PowerPoint egyenleteket az Office Math Markup Language (OMML) formátumban tárolja. Az Aspose.Slides for Python via .NET segítségével programozottan létrehozhatja ugyanazt a típusú matematikai tartalmat: törtek, gyökök, függvények, határok, N-ary operátorok, mátrixok, tömbök és formázott matematikai blokkok.
+A PowerPoint az egyenleteket Office Math Markup Language (OMML) formátumban tárolja. Az Aspose.Slides for Python via .NET segítségével programozottan hozhatók létre ugyanilyen matematikai tartalmak: tört, gyök, függvény, határ, N-áris operátorok, mátrixok, tömbök és formázott matematikai blokkok.
 
-A PowerPointban a felhasználók általában egyenleteket adnak hozzá a **Insert > Equation** menüből:
+PowerPointben a felhasználók általában az **Insert > Equation** menüből adnak hozzá egyenleteket:
 
-![PowerPoint Insert lap a Equation parancs kiválasztva](powerpoint-math-equations_1.png)
+![PowerPoint Insert lap az Equation parancs kiválasztva](powerpoint-math-equations_1.png)
 
-Az eredmény egy szerkeszthető matematikai szöveg a dián:
+Az eredmény szerkeszthető matematikai szöveg a dián:
 
 ![PowerPoint dia szerkeszthető matematikai egyenlettel](powerpoint-math-equations_2.png)
 
 Az Aspose.Slides három fő objektumon keresztül építi fel ezt a matematikai szöveget:
 
-- A math shape, amelyet a [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) segítségével hozunk létre, az az alakzat, amely tartalmazza az egyenletet.
-- A [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) tárolja a matematikai tartalmat az alakzat szövegkeretében.
-- A [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) tartalmaz egy vagy több [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) objektumot.
+- Egy matematikai alakzat, amelyet a [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) hoz létre, az az alakzat, amely az egyenletet tartalmazza.
+- A [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) tárolja a matematikai tartalmat az alakzat szövegdobozában.
+- A [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) egy vagy több [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) objektumot tartalmaz.
 
-A legtöbb alábbi példa a [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) és a [MathElementBase](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/) folyékony metódusait használja a kód rövid és olvasható tartásához.
+Az alábbi példák többsége a [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) és a [MathElementBase](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/) fluent metódusait használja a kód rövid és olvasható tartásához.
 
-Matematikai egyenletek exportálására MathML esetén lásd a [Matematikai egyenletek exportálása előadásból Pythonon keresztül .NET használatával](/slides/hu/python-net/exporting-math-equations/).
+MathML-export esetekhez lásd a [Export Math Equations from Presentations in Python via .NET](/slides/hu/python-net/exporting-math-equations/) oldalt.
 
 ## **Egyenlet létrehozása**
 
-Ez a példa a [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) segítségével hoz létre egy math shape-et, és hozzáadja a Pitagorasz-tételt:
+Ez a példa a [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) használatával hoz létre egy matematikai alakzatot, és hozzáadja a Pitagorasz-tételt:
 
-![Az egyenlet: c² = a² + b²](powerpoint-math-equations_3.png)
+![Az egyenlet c² = a² + b²](powerpoint-math-equations_3.png)
 
 ```py
 import aspose.slides as slides
@@ -71,13 +71,15 @@ with slides.Presentation() as presentation:
     presentation.save("pythagorean-theorem.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-{{% alert color="info" title="Note" %}}
-[add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) létrehoz egy alakzatot, amely már tartalmaz egy math bekezdést. Hozzáfér az első [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), lekéri annak [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), és math blokkokat vagy math elemeket ad hozzá.
+{{% alert color="info" title="Megjegyzés" %}}
+
+[add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) olyan alakzatot hoz létre, amely már tartalmaz egy matematikai bekezdést. Hozzáférhet az első [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) objektumhoz, lekérheti annak [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), és hozzáadhat matematikai blokkokat vagy elemeket.
+
 {{% /alert %}}
 
-### **Matematikai blokkok egyesítése**
+### **Matematikai blokkok összekapcsolása**
 
-Amikor egy egyenlet részei önállóan [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) objektumként épülnek, a [join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) segítségével egyesíthetők. A példa a bal blokkban `c² =`-t, a jobb blokkban `a² + b²`-t épít. A [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/) szerkeszthető matematikai felső indexeket hoz létre mindhárom hatványhoz.
+Amikor egy egyenlet részei önállóan, [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) objektumokként épülnek fel, a [join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) használható azok összekapcsolására. A példa a bal blokkban építi fel a `c² =` részt, a jobb blokkban pedig az `a² + b²` részt. A [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/) minden három hatványhoz szerkeszthető matematikai felső indexet hoz létre.
 
 ```py
 import aspose.slides as slides
@@ -104,15 +106,15 @@ with slides.Presentation() as presentation:
     presentation.save("equation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-[join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) visszaadja a `left_block`-ot magát, amely most már a két részt sorrendben tartalmazza, és a `right_block` üres marad. Add hozzá a kombinált blokkot a [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) csak egyszer. A `equation.pptx` újranyitása után a bekezdés egy blokkot tartalmaz, amely a `c² = a² + b²` egyenletet képviseli, mindhárom hatvány megmarad matematikai felső indexként.
+[join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) visszaadja magát a `left_block`-ot, amely most már a két részt a megfelelő sorrendben tartalmazza, a `right_block` üres marad. A kombinált blokkot csak egyszer kell hozzáadni a [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/)-hoz. Az `equation.pptx` újranyitása után a bekezdés egy blokkot tartalmaz, amely a `c² = a² + b²` kifejezést reprezentálja, mindhárom hatvány matematikai felső indexként megmarad.
 
-A [add](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/add/) hívása `left_block.add(right_block)` helyett megkísérli egy blokkot közvetlenül a másikba ágyazni, és `RuntimeError`-t dob, amely egy .NET `InvalidOperationException`-t csomagol.
+A [add](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/add/) meghívása `left_block.add(right_block)` formában megpróbál egy blokkot közvetlenül egy másikba ágyazni, ami `RuntimeError`-t eredményez egy .NET `InvalidOperationException`-be ágyazva.
 
 ## **Törtek hozzáadása**
 
-Használja a [divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) metódust egy tört létrehozásához. A törttípus kiválasztható a [MathFractionTypes](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) segítségével.
+Használja a [divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) metódust törtt létrehozásához. A törttípust a [MathFractionTypes](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) segítségével választhatja ki.
 
-![Ferde tört, amely egyet oszt x-szel](powerpoint-math-equations_4.png)
+![Dőlt tört, amelyben egyet osztják x-szel](powerpoint-math-equations_4.png)
 
 ```py
 import aspose.slides as slides
@@ -126,12 +128,12 @@ with slides.Presentation() as presentation:
 
     fraction = math.MathematicalText("1").divide("x", math.MathFractionTypes.SKEWED)
 
-    math_paragraph.add(math.MathBlock(fraction))
+    math.paragraph.add(math.MathBlock(fraction))
 
     presentation.save("fraction.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Halmozott tört esetén használja a [MathFractionTypes.BAR](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) lehetőséget:
+Halmozott tört esetén használja a [MathFractionTypes.BAR](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) értéket:
 
 ```py
 import aspose.slides.mathtext as math
@@ -141,9 +143,9 @@ stacked_fraction = math.MathematicalText("x + 1").divide("y - 1", math.MathFract
 
 ## **Gyökök hozzáadása**
 
-Használja a [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) metódust négyzetgyök, köbgyök vagy egyéb gyök létrehozásához. A jelenlegi elem lesz a kitevő, az argumentum pedig a gyökfok.
+A [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) segítségével hozhat létre négyzetgyököt, köbgyököt vagy más gyököt. Az aktuális elem lesz a kitevő, a paraméter pedig a gyöküt.
 
-![n-dik gyök kifejezés, ahol az x a gyökjel alatt](powerpoint-math-equations_5.png)
+![n-dik gyök kifejezés, ahol x a gyök alatti változó](powerpoint-math-equations_5.png)
 
 ```py
 import aspose.slides as slides
@@ -164,11 +166,11 @@ with slides.Presentation() as presentation:
 
 ### **A négyzetgyök fokszámának megjelenítése vagy elrejtése**
 
-A négyzetgyök megjeleníthet egy explicit 2‑t vagy a hagyományos √x jelölést használhatja. A [hide_degree](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/hide_degree/) tulajdonsága a [MathRadical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/) esetén szabályozza, hogy melyik forma jelenik meg. Mindkét forma megtartja a 2‑es fokot és az x‑et a szerkeszthető egyenletben.
+A négyzetgyök megjeleníthet egy explicit 2-t vagy a hagyományos √x jelölést. A [MathRadical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/) [hide_degree](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/hide_degree/) tulajdonsága határozza meg, melyik forma jelenik meg. Mindkét forma megtartja a 2 fokszámot és a radikandus x-et a szerkeszthető egyenletben.
 
-![Az x négyzetgyöke, ahol a fokszám 2 balra látható, jobbra elrejtett](square-root-degree.png)
+![A x négyzetgyöke, bal oldalon a fokszám látható, jobb oldalon rejtett](square-root-degree.png)
 
-A példa ugyanazt a négyzetgyököt kétszer menti. A 2 látható a `visible-degree.pptx`‑ben és elrejtett a `hidden-degree.pptx`‑ben.
+A példa ugyanazt a négyzetgyököt kétszer menti. A 2 a `visible-degree.pptx` fájlban látható, a `hidden-degree.pptx` fájlban rejtve van.
 
 ```py
 import aspose.slides as slides
@@ -192,9 +194,9 @@ with slides.Presentation() as presentation:
 
 ## **Függvények és határok hozzáadása**
 
-Használja a [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) vagy a [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) metódust `sin(x)`, `log(x)` vagy egyedi függvénynevek esetén. Határokhoz helyezze a `lim`-et egy [MathLimit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathlimit/)-ba vagy használja a [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/) metódust.
+Használja az [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) vagy a [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) módszert olyan függvényekhez, mint `sin(x)`, `log(x)`, vagy egyedi függvénynevek. Határok esetén helyezze a `lim`-et egy [MathLimit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathlimit/) objektumba, vagy használja a [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/) metódust.
 
-![x határa, ahogy x a végtelen felé tart](powerpoint-math-equations_8.png)
+![Az x határa, ahogy x a végtelenhez közelít](powerpoint-math-equations_8.png)
 
 ```py
 import aspose.slides as slides
@@ -217,7 +219,7 @@ with slides.Presentation() as presentation:
     presentation.save("functions-and-limits.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Egy egyedi függvénynévhez tegye a függvénynevet a jelenlegi elemnek, majd hívja a [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) metódust az argumentummal:
+Egyedi függvénynév esetén tegye az aktuális elemet a függvénynévvé, majd hívja a [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) metódust az argumentummal:
 
 ```py
 import aspose.slides.mathtext as math
@@ -225,11 +227,11 @@ import aspose.slides.mathtext as math
 custom_function = math.MathematicalText("f").function("x + 1")
 ```
 
-## **N-ary operátorok és integrálok hozzáadása**
+## **N-áris operátorok és integrálok hozzáadása**
 
-Használja a [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/) metódust összegekre, uniókra, metszetekre és egyéb nagy operátorokra. Használja a [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) metódust integrálokhoz. Mindkét módszer lehetővé teszi az alsó és felső határok beállítását.
+Az [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/) használható összegzésekhez, uniókhoz, metszetekhez és más nagy operátorokhoz. Az [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) integrálokhoz. Mindkét metódus lehetővé teszi alsó és felső határ megadását.
 
-![Összegzés alsó és felső határokkal](powerpoint-math-equations_7.png)
+![Összegzés alsó és felső határral](powerpoint-math-equations_7.png)
 
 ```py
 import aspose.slides as slides
@@ -254,9 +256,9 @@ with slides.Presentation() as presentation:
     presentation.save("nary-operators.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Az N-ary operátorok nagy operátorok, amelyek opcionális határokat kaphatnak. Egyszerű operátorok, mint a `+`, `-`, és `=` általában a [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) segítségével kerülnek hozzáadásra, és az összefűzés révén épülnek be a kifejezésbe.
+Az N-áris operátorok nagy operátorok, melyek opcionálisan határokat is tartalmazhatnak. Egyszerű operátorok, mint a `+`, `-`, és `=` általában a [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) használatával kerülnek hozzáadásra, majd összekapcsolásra a kifejezésben.
 
-Integrál esetén használja a [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) metódust:
+Integrál esetén használja az [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) metódust:
 
 ```py
 import aspose.slides.mathtext as math
@@ -267,9 +269,9 @@ integral = integral_base.integral(math.MathIntegralTypes.SIMPLE, "0", "1")
 
 ## **Összetett operátor létrehozása**
 
-Az `==` egyetlen operátorként való használatához hívja a [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) metódust a mindkét egyenlőségjelet tartalmazó [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) objektumon. Az eredményül kapott [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/) esetén állítsa a [operator_emulator](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/operator_emulator/) értékét `True`‑ra, hogy a csoport matematikai operátorként viselkedjen. Alapértelmezés szerint `False`.
+Az `==` egyetlen operátorként két operandus között történő használatához hívja a [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) metódust a két egyenlőségjelet tartalmazó [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) objektumon. Az eredményül kapott [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/) esetén állítsa az [operator_emulator](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/operator_emulator/) tulajdonságot `True`-ra, hogy a csoport matematikai operátorként viselkedjen. Alapértelmezés szerint `False`.
 
-A [no_break](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/no_break/) szabályozza a sortöréseket a dobozon belül. A példa kifejezetten `True`‑ra állítja, hogy a két egyenlőségjel együtt maradjon. Az egyenlet többi része továbbra is tördelődhet.
+A [no_break](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/no_break/) szabályozza a sortöréseket a dobozon belül. A példa kifejezetten `True`-ra állítja, hogy a két egyenlőségjel együtt maradjon. A többi egyenlet továbbra is tördelhető.
 
 ```py
 import aspose.slides as slides
@@ -293,7 +295,7 @@ with slides.Presentation() as presentation:
 
 ## **Mátrixok hozzáadása**
 
-Használja a [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) oszlopok és sorok definiálásához. Alapértelmezésben a mátrixok nem tartalmaznak zárójeleket, ezért szükség esetén zárójelekkel, szögletes vagy kapcsos zárójelekkel kell körülvenni.
+Használja a [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) osztályt sorok és oszlopok létrehozásához. A mátrixok alapértelmezés szerint nem tartalmaznak zárójeleket, ezért ha szükséges, körül kell venni őket zárójelek, szögletes zárójelek vagy kapcsos zárójelek használatával.
 
 ![Két soros matematikai mátrix egy üres cellával](powerpoint-math-equations_10.png)
 
@@ -321,11 +323,11 @@ with slides.Presentation() as presentation:
 
 ### **Meglévő mátrix szerkesztése**
 
-Tegyük fel, hogy egy lineáris algebra óra a `matrix.pptx` fájlban lévő koefficiensmátrixszal kezdődik, amelyet az előző példa mentett. A következő feladat során megtartjuk az első egyenletet, a másodikat helyettesítjük két új egyenlettel, és módosítjuk a változók halmazát. A meglévő mátrixot [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/)‑ként érve, megőrizhetjük a még érvényes koefficienseket.
+Tegyük fel, hogy egy lineáris algebra óra a `matrix.pptx` fájlban lévő koefficiensmátrixszal kezdődik, amelyet az előző példa mentett. A következő feladatban megtartjuk az első egyenletet, a másodikat két új egyenlettel helyettesítjük, és módosítjuk a változók halmazát. A meglévő mátrixot [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/)ként érhetjük el, hogy a még érvényes koefficienseket megőrizzük.
 
 ![Eredeti két soros koefficiensmátrix 1, x és egy üres cella az első sorban, valamint x, 2 és y a második sorban](matrix-before-edit.png)
 
-A sor‑ és oszlopindexek nulláról indulnak, és minden hívásnál a matrix aktuális állapotára mutatnak. Sor beszúrása az 1‑es index előtt az eredeti második sort a 2‑es indexre hozza. Beszúrás az 2‑es index után egy új sort ad hozzá. A 2‑es sor törlése eltávolítja az eredeti második egyenletet és a hozzáadott sort egy pozícióval feljebb helyezi. Az oszlopok ugyanezt a logikát követik.
+A sor- és oszlopt indexek nullától indulnak, és az aktuális mátrix állapotát tükrözik minden hívásnál. Sor beszúrása az 1-es index előtt az eredeti második sort áthelyezi a 2-es indexre. Beszúrás index 2 után egy új sort ad hozzá. A 2-es sor törlése eltávolítja az eredeti második egyenletet, és az új sor egy hellyel feljebb kerül. Az oszlopok is hasonlóan mozdulnak.
 
 ```py
 import aspose.slides as slides
@@ -359,15 +361,43 @@ with slides.Presentation("matrix.pptx") as presentation:
     presentation.save("updated-matrix.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A [set_column_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_column_alignment/) balra igazítja az első oszlopot. A [set_columns_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_columns_alignment/) három egymást követő oszlopot jobbra igazít 1‑es kezdőindexszel. Az `updated-matrix.pptx`‑ben a mátrix három egyenletet és négy változót tartalmaz. Az eredeti első sor koefficiensei `1` és `x` most már az első és a harmadik oszlopban jelennek meg.
+A [set_column_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_column_alignment/) balra igazítja az első oszlopot. A [set_columns_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_columns_alignment/) három egymást követő oszlopot jobbra igazít index 1-től kezdve. Az `updated-matrix.pptx` esetén a mátrix három egyenletet és négy változót tartalmaz. Az eredeti első sor koefficiensei (`1` és `x`) most az első és a harmadik oszlopban jelennek meg.
 
 ![Frissített három soros mátrix, sorok: 1, 0, x, 0; 12, 1, 0, 0; és 0, 0, 10, 1](matrix-after-edit.png)
 
-## **Egyenlet tömbök hozzáadása**
+### **Mátrix sor- és oszloptávolság beállítása**
 
-Használja a [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) metódust, ha igazított egyenletekre vagy függőleges kifejezésállományra van szükség.
+A példa megnyitja a 2 × 2 méretű törtmátrixot a [fraction-matrix.pptx](fraction-matrix.pptx) fájlból, majd beállítja a minimális oszlopszélességet 48 pont, az oszloptávolságot 12 pont, a sorok távolságát pedig 1,5 sorra.
 
-![Függőleges matematikai tömb, ahol x fölött van y](powerpoint-math-equations_11.png)
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation("fraction-matrix.pptx") as presentation:
+    shape = presentation.slides[0].shapes[0]
+    portion = shape.text_frame.paragraphs[0].portions[0]
+    matrix = portion.math_paragraph[0][0]
+
+    matrix.min_column_width = 960
+    matrix.column_gap_rule = math.MathSpacingRules.EXACTLY
+    matrix.column_gap = 240
+    matrix.row_gap_rule = math.MathSpacingRules.MULTIPLE
+    matrix.row_gap = 3
+
+    presentation.save("matrix-spacing.pptx", slides.export.SaveFormat.PPTX)
+```
+
+A [min_column_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/min_column_width/) a soronkénti oszlopszélesség minimális értékét twip‑ben adja meg (20 twip = 1 pont). A [column_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap/) a szomszédos oszlopok közti távolságot adja hozzá. Mindkettő a két oszlop kezdőpontja közti távolságot befolyásolja.
+
+A [column_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap_rule/) és a [row_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap_rule/) a [MathSpacingRules](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathspacingrules/) megfelelő értékét választja minden irányra. `EXACTLY` esetén a gap értékeket twip‑ben mérik. `MULTIPLE` esetén a `column_gap` egysége 0,5 em, a [row_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap/) egysége pedig fél sor. A többi oszloptávolság szabály figyelmen kívül hagyja a `column_gap`‑et.
+
+Ezek a beállítások csak a mátrixon belül érvényesek. A bekezdés távolság a környező szöveg elrendezését szabályozza. Az egyenletmátrix sorok távolságának beállításához lásd a [Configure Row Spacing](#configure-row-spacing) részt.
+
+## **Egyenletmátrixok hozzáadása**
+
+Használja a [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) metódust, ha igazított egyenletekre vagy függőleges kifejezés‑halmazra van szükség.
+
+![Függőleges matematikai tömb, x felül y alatt](powerpoint-math-equations_11.png)
 
 ```py
 import aspose.slides as slides
@@ -390,11 +420,11 @@ with slides.Presentation() as presentation:
     presentation.save("equation-array.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Tömb igazítása környező elemekkel**
+### **Tömb igazítása környező elemekhez**
 
-A [MathArray.base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/) vezérli a tömb függőleges igazítását a mellette lévő matematikai elemekhez képest. Az alábbi példa összehasonlítja az igazítást az első sorra, a tömb közepére és az utolsó sorra.
+A [MathArray.base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/) szabályozza a tömb függőleges igazítását a mellette lévő matematikai elemekhez képest. Az alábbi példa összehasonlítja az első sorhoz, a tömb közepéhez és az utolsó sorhoz való igazítást.
 
-A következő példa három azonos tömböt hoz létre, mindegyik három soros, a szomszédos elemek pedig `A=` és `=B`. Minden matematikai szöveg Cambria Math, 24 pont méretű. Csak a tömb igazítása változik.
+A következő példa három azonos tömböt hoz létre, mindegyik három soros, a szomszédos elemek `A=` és `=B`. Minden matematikai szöveg Cambria Math betűtípussal, 24 pont mérettel jelenik meg. Csak a tömb igazítása változik.
 
 ```py
 import aspose.slides as slides
@@ -440,17 +470,17 @@ with slides.Presentation() as presentation:
     presentation.save("equation-array-alignment.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Az alábbi összehasonlítás a PowerPointban mentett prezentációt mutatja. Figyelje meg az `A=` és `=B` elhelyezkedését minden tömb mellett.
+Az alábbi összehasonlítás mutatja a PowerPoint‑ban elmentett prezentációt. Figyelje meg az `A=` és `=B` elhelyezkedését minden tömb mellett.
 
-![Egyenlet tömbök PowerPointban felső, középső és alsó igazítással és azonos szomszédos elemekkel](equation-array-alignment.png)
+![Egyenletmátrixok PowerPointban felső, középső és alsó igazítással, azonos szomszédos elemekkel](equation-array-alignment.png)
 
-### **Sorok közti távolság beállítása**
+### **Sorok távolságának beállítása**
 
-A [row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) választja ki a sorok közti távolság szabályát a tömbön belül. A [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/) numerikus értéket ad meg egy explicit távolság szabályhoz, és a preset szabályok esetén figyelmen kívül marad.
+A [row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) a sorok közti távolság szabályát választja a tömbön belül. A [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/) számszerű értéket ad meg egy explicit szabályhoz, amit az előre definiált szabályok figyelmen kívül hagynak.
 
-Pontos távolság esetén az értéket pontokban mérik. Arányos távolság esetén fél‑sorokban: a példában a `3` érték 1,5 sort jelent. Mindkét tulajdonságot meg kell adni explicit érték esetén; a numerikus érték önmagában nem választ szabályt.
+Pontos távolság esetén az értéket pontban mérik. Arányos távolság esetén fél sorban: a példa `3` értéke 1,5 sort jelent. Mindkét tulajdonságot meg kell adni explicit érték esetén; csak a numerikus érték módosítása nem választ szabályt.
 
-Az alábbi példa öt prezentációt ment ugyanazokkal az egyenletekkel, igazítással és betűtípussal. Az első három preset, az utolsó kettő explicit értékeket használ.
+Az alábbi példa öt prezentációt ment ugyanazzal az egyenlettel, ugyanazzal az igazítással és betűtípussal. Az első három előre definiált beállítást használ, az utolsó kettő explicit értékeket mutat.
 
 ```py
 import aspose.slides as slides
@@ -495,13 +525,13 @@ for rule, spacing in settings:
         presentation.save(file_name, slides.export.SaveFormat.PPTX)
 ```
 
-A tömb sor‑távolsága különálló a bekezdés távolságtól. A [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) és a [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) a környező bekezdés körül adnak helyet, nem a tömb sorai között. Hasonlóan, a [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) a teljes matematikai bekezdést helyezi el vízszintesen; nem helyettesíti a tömb függőleges igazítási beállítását.
+A tömb sorok távolsága különbözik a bekezdés távolságától. A [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) és a [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) a tartalmazó bekezdés körül ad helyet, nem a sorok között. Hasonlóképpen a [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) a teljes matematikai bekezdést helyezi el vízszintesen; nem helyettesíti a tömb függőleges igazítását.
 
 ## **Trigonometrikus függvények hozzáadása**
 
-Használja a [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) metódust, amikor az argumentum a jelenlegi elem, és a függvény neve ismert.
+Használja az [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) metódust, ha az argumentum az aktuális elem, és a függvény neve ismert.
 
-![A trigonometrikus cos függvény 2x-re alkalmazva](powerpoint-math-equations_6.png)
+![A cos trigonometrikus függvény alkalmazva 2x‑re](powerpoint-math-equations_6.png)
 
 ```py
 import aspose.slides as slides
@@ -524,9 +554,9 @@ with slides.Presentation() as presentation:
 
 ## **Alsó- és felső indexek hozzáadása**
 
-Használja az alsó‑ és felső index segédfüggvényeit indexekhez és hatványokhoz. Ha az indexeknek a bázis bal oldalán kell megjelenniük, használja a [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) metódust.
+Az alsó‑ és felső index segédfüggvények használhatók indexekhez és hatványokhoz. Ha az indexeknek a bázis bal oldalán kell megjelenniük, használja a [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) metódust.
 
-![Nagy Y baloldali alsó indexszel 1 és felső indexszel n](powerpoint-math-equations_9.png)
+![Nagy Y baloldali alsó index 1‑el és felső index n‑nel](powerpoint-math-equations_9.png)
 
 ```py
 import aspose.slides as slides
@@ -545,11 +575,11 @@ with slides.Presentation() as presentation:
     presentation.save("subscript-superscript.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Jobb oldali alsó- és felső indexek igazítása**
+### **Jobb oldali alsó‑ és felső indexek igazítása**
 
-Amikor mindkét index ugyanahhoz a bázishoz tartozik, használja a [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/) elemet. Az [align_scripts](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/align_scripts/) tulajdonsága szabályozza a vízszintes pozíciót: `False` (alapértelmezett) az indexeknek a bázis kontúrját követi, `True` pedig vízszintesen igazítja őket.
+Ha mindkét index ugyanahhoz a bázishoz tartozik, használja a [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/) elemet. Az [align_scripts](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/align_scripts/) tulajdonság vezérli a horizontális elhelyezkedést: `False` (alapértelmezett) a bázis kontúrját követi, `True` pedig a szkripteket egymáshoz igazítja.
 
-Ez a példa két azonos szerkeszthető kifejezést helyez egymás mellé. Mindkettő matematikai dőlt f betűt (U+1D453), alsó index 1‑et, felső index 2‑t és Cambria Math, 72 pont méretet használ. A ferde bázis a különbséget láthatóvá teszi PowerPointban. Futtatás előtt telepítse a Cambria Math betűtípust.
+Ez a példa két példányban helyezi el ugyanazt a szerkeszthető kifejezést egymás mellett. Mindkettő matematikai dőlt f betűt (U+1D453), alsó index 1, felső index 2, Cambria Math 72 pont mérettel használ. A dőlő bázis a különbséget láthatóvá teszi PowerPointban. Telepítse a Cambria Math betűtípust a példa futtatása előtt.
 
 ```py
 import aspose.slides as slides
@@ -581,15 +611,15 @@ with slides.Presentation() as presentation:
     presentation.save("aligned-scripts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Két szerkeszthető kifejezés PowerPointban, ahol az align_scripts balra False, jobbra True](aligned-scripts.png)
+![Két szerkeszthető kifejezés PowerPointban, bal oldalon align_scripts=False, jobb oldalon True](aligned-scripts.png)
 
-Bal oldalon az alsó index tovább balra indul, mint a felső index, követve a bázis kontúrját. Jobb oldalon a két index vízszintesen igazodik egymáshoz.
+Bal oldalon az alsó index balra indul korábban, mint a felső, követve a bázis kontúrját. Jobb oldalon a két index vízszintesen egymáshoz igazodik.
 
-## **Határolók hozzáadása**
+## **Elválasztójelek hozzáadása**
 
-Használja a [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) metódust egy kifejezés határolók közé helyezéséhez. Több elemet tartalmazó határoló kifejezéseknél beállíthat elválasztó karaktert is.
+Használja az [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) metódust egy kifejezés delimiterek közé helyezéséhez. Több elemet tartalmazó kifejezésekhez beállíthat egy elválasztó karaktert is.
 
-![Egy határoló kifejezés, amely x, y és z‑t tartalmaz függőleges vonalakkal elválasztva](powerpoint-math-equations_13.png)
+![Delimiterek közé helyezett kifejezés, x, y és z függőleges vonalakkal elválasztva](powerpoint-math-equations_13.png)
 
 ```py
 import aspose.slides as slides
@@ -614,11 +644,11 @@ with slides.Presentation() as presentation:
     presentation.save("delimiters.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Határolók mérete és igazítása**
+### **Delimiterek méretezése és igazítása**
 
-Állítsa a [grow_to_match_operand_height](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/grow_to_match_operand_height/) értékét `True`‑ra, hogy a zárójelek a magas operandus köré nőjenek, vagy `False`‑ra a normál méret megtartásához. A [delimiter_shape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/delimiter_shape/) a [MathDelimiterShape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimitershape/) két lehetséges értékét veszi fel. A `CENTERED` a zárójeleket a matematikai tengely közepére helyezi, amely az egyenlőségjel közepén halad. A `MATCH` a zárójeleket a körülöttük lévő tartalomhoz igazítja. Mindkét beállítás csak a határolókat érinti; a kifejezés belseje változatlan marad.
+Állítsa a [grow_to_match_operand_height](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/grow_to_match_operand_height/) értékét `True`‑ra, hogy a zárójelek egy magas operandus körül növekedjenek, vagy `False`‑ra, hogy normál méretűek maradjanak. A [delimiter_shape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/delimiter_shape/) a [MathDelimiterShape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimitershape/) egyik értékét veheti fel. `CENTERED` a zárójeleket a matematikai tengely közepére helyezi, amely áthalad az egyenlőségjel közepén. `MATCH` a tartalomhoz igazítja őket. Mindkét beállítás csak a delimitereket érinti; a kifejezés belseje változatlan marad.
 
-A példa egy törtet helyez az `x` kitevőjébe, így a kifejezés a vonal fölött magasabb, mint alatta. Mind a négy egyenlet ugyanazt a zárójelet és betűtípust használja.
+A példa egy törtet helyez a `x` kitevőjébe, így a kifejezés a bázis alatti részhez képest magasabbra nyúlik. Mind a négy egyenlet ugyanazokat a zárójeleket és betűtípust használja.
 
 ```python
 import aspose.slides as slides
@@ -649,15 +679,15 @@ with slides.Presentation() as presentation:
     presentation.save("delimiter-sizing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-PowerPointban hasonlítsa össze a sorokat a hatás megfigyeléséhez. A felső sorban a zárójelek nőnek, hogy befedjék a kitevőt, és mindkét forma hasonló. Az alsó sorban a növekedés ki van kapcsolva. A bal oldali kisebb zárójelek (`CENTERED`) az egyenlőségjelhez igazodnak, míg a jobb oldali (`MATCH`) feljebb helyezkednek a kifejezés körül.
+PowerPointban hasonlítsa össze a sorokat, hogy lássa a növekedés hatását. A felső sorban a zárójelek a kitevőre nyúlnak, mindkét alakzat hasonlóan viselkedik. Az alsó sorban a növekedés ki van kapcsolva. A bal oldali kisebb zárójelek (`CENTERED`) az egyenlőségjelhez igazodnak, a jobb oldali (`MATCH`) pedig magasabban helyezkednek el a kifejezés körül.
 
-![Négy egyenlet PowerPointban, ahol a határolók növekedése be van kapcsolva felül és ki van kapcsolva alul, a bal oldalon Centered, a jobb oldalon Match](delimiter-sizing.png)
+![Négy egyenlet PowerPointban, a növekedés engedélyezve a felső sorban és letiltva az alsóban, bal oldalon Centered, jobb oldalon Match](delimiter-sizing.png)
 
 ## **Keretes doboz hozzáadása**
 
-Hívja a [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) metódust egy törtön, hogy a teljes kifejezést keretbe foglalja. A visszakapott [MathBorderBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/) alapértelmezésben mind a négy oldalt megjeleníti. Használja a [hide_top](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_top/), [hide_bottom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_bottom/), [hide_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_left/) és [hide_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_right/) metódusokat egyes oldalak eltüntetéséhez.
+Hívja a [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) metódust egy törtön, hogy a teljes kifejezést körülvevő dobozt kapja. A visszakapott [MathBorderBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/) alapértelmezés szerint mind a négy oldalát megjeleníti. A [hide_top](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_top/), [hide_bottom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_bottom/), [hide_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_left/) és [hide_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_right/) segítségével egyes oldalakat lehet elrejteni.
 
-A példa ugyanazt a törtet hat példányban helyezi egy diára. A törlés megmutatásához elrejti mind a négy oldalt, és beállítja a [strikethrough_bottom_left_to_top_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_bottom_left_to_top_right/) metódust egy emelkedő átló (↗) vagy a [strikethrough_top_left_to_bottom_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_top_left_to_bottom_right/) metódust egy lecsökkenő átló (↘) számára. Használhatja a [strikethrough_horizontal](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_horizontal/) vagy a [strikethrough_vertical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_vertical/) metódust is, tetszőleges látható oldalak kombinációjával.
+A példa hat példányban helyezi el ugyanazt a törtet egy dián. A törlés bemutatásához elrejti mind a négy oldalt, és beállítja a [strikethrough_bottom_left_to_top_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_bottom_left_to_top_right/) tulajdonságot egy emelkedő átló (↗) vagy a [strikethrough_top_left_to_bottom_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_top_left_to_bottom_right/) egy lejjebb irányuló átló (↘) létrehozásához. Használható a [strikethrough_horizontal](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_horizontal/) vagy a [strikethrough_vertical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_vertical/) is bármely kombinációval.
 
 ```py
 import aspose.slides as slides
@@ -694,24 +724,24 @@ with slides.Presentation() as presentation:
     presentation.save("border-box.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Hat szerkeszthető tört PowerPointban. Felső sor: teljes keret, alsó és bal oldal, emelkedő átló. Alsó sor: lecsökkenő átló, vízszintes áthúzás, függőleges áthúzás teljes kerettel.](border-box-fractions.png)
+![Hat szerkeszthető tört PowerPointban. Felső sor: teljes keret, alsó és bal oldal, emelkedő átló. Alsó sor: lejjebb átló, vízszintes vonal, függőleges vonal teljes kerettel.](border-box-fractions.png)
 
-Ezen tört esetén a vízszintes áthúzás átfedi a tört vonalát. A függőleges áthúzás mind a számlálót, mind a nevezőt átszeli, míg a környező keret látható marad. Ezek a vonalak az egész kifejezést díszítik. A szokásos szöveg‑áthúzás karakterekre vonatkozik. A prezentáció PowerPointban való újbóli megnyitása után a számláló és a nevező továbbra is önállóan szerkeszthető.
+Ezen tört esetében a vízszintes vonal átfedi a tört vonalát. A függőleges vonal áthalad a számláló és a nevező felett, miközben a keret látható marad. Ezek a vonalak az egész kifejezést díszítik. A szokásos szövegwontvonal csak a szövegkarakterekre vonatkozik. A PowerPointban a prezentáció újranyitása után a számláló és a nevező továbbra is önállóan szerkeszthető marad.
 
-## **Láthatóság és elrendezés szabályozása Phantom elemekkel**
+## **Láthatóság és elrendezés vezérlése fantom elemekkel**
 
-Egy kifejezést zárjon körbe a [MathPhantom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/) segítségével, hogy önállóan szabályozza a láthatóságát és az egyenlethez való térbeli hozzájárulását. Tulajdonságai a következőket befolyásolják:
+Egy kifejezést a [MathPhantom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/) segítségével tehet „láthatatlanná”, amely függetlenül szabályozza a kifejezés láthatóságát és az egyenlethez való hozzájárulását. Tulajdonságai a következőt határozzák meg:
 
-| Tulajdonság | Hatás |
+| Property | Effect |
 | --- | --- |
-| [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) | `False` értékre állítva elrejti a kifejezést. Méretei továbbra is részt vesznek az elrendezésben, hacsak a lenti tulajdonságok nem `True`. |
+| [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) | `False`‑ra állítva elrejti a kifejezést. Méretei továbbra is részt vesznek az elrendezésben, hacsak az alábbi tulajdonságok nem `True`. |
 | [zero_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_width/) | A kifejezés vízszintes szélességét nullának tekinti, így a szomszédos elemek közelebb kerülnek. |
-| [zero_asc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_asc/) | A kifejezés felmenetét (a vonal feletti magasságot) nullának tekinti, csökkentve a szomszédos elemek fölötti helyet. |
-| [zero_desc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_desc/) | A kifejezés leereszkedését (a vonal alatti mélységet) nullának tekinti, így a törtvonala vagy egyéb tartalom közelebb kerül a szomszédos elemekhez. |
+| [zero_asc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_asc/) | A kifejezés emelkedését (a bázis fölötti magasságot) nullának tekinti, csökkentve a fölötte lévő elemeknek fenntartott helyet. |
+| [zero_desc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_desc/) | A kifejezés süllyedését (a bázis alatti mélységet) nullának tekinti, így a törtvonal vagy egyéb tartalom közelebb kerül a szomszédokhoz. |
 
-A vonal alatti alapvonal az a referenciavonal, amelyen a szokásos matematikai betűk állnak. A tartalom elrejtése nem távolítja el a méreteket, és egy dimenzió nullának tekintése nem törli a kifejezést. Az alap kifejezés a [base](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/base/) segítségével továbbra is elérhető. Állítsa a [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) értékét `True`‑ra, hogy újra megjelenjen; a dimenzióbeállítások változatlanok maradnak.
+A bázisvonal az a referencia vonal, amelyen a szokásos matematikai betűk elhelyezkednek. A tartalom elrejtése nem távolítja el a méreteket, a méret nullára állítása pedig nem törli a kifejezést. A mögöttes kifejezés a [base](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/base/) segítségével továbbra is elérhető. Állítsa a [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) értéket vissza `True`‑ra a megjelenítéshez; a dimenzió beállítások változatlanok maradnak.
 
-Az alábbi példa öt egymás mellett elhelyezkedő változatot hoz létre: egy látható tört, egy rejtett tört, amely helyet foglal, és három rejtett tört, amelyek egy dimenziót nullaként kezelik. Minden változat ugyanazt a környező kifejezést és Cambria Math, 24 pont betűtípust használ. Minden egyenlet alakzatnak ugyanaz a felső pozíciója, amelyet a szürke segédvonal jelöl. A phantom elhelyezése egy külső tört számlálójában megkönnyíti a függőleges elrendezés változásainak megfigyelését.
+Az alábbi példa öt egymás melletti variánst hoz létre: egy látható tört, egy rejtett tört, amely helyet foglal, és három rejtett tört, ahol egy dimenzió nullára van állítva. Minden variáns ugyanazzal a környező kifejezéssel és Cambria Math 24 pont mérettel rendelkezik. Az összes egyenlet alakzat ugyanabban a felső pozícióban helyezkedik el, amelyet a szürke segédvonal jelöl. A fantom az külső tört számlálójában elhelyezve könnyebben láthatóvá teszi a függőleges elrendezés változásait.
 
 ```py
 import aspose.slides as slides
@@ -768,14 +798,13 @@ with slides.Presentation() as presentation:
     presentation.save("math-phantom.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Öt egyenlet PowerPointban, összehasonlítva egy látható törtet, egy helyet foglaló rejtett törtet és a ZeroWidth, ZeroAsc vagy ZeroDesc engedélyezett rejtett törteket](math-phantom.png)
+![Öt egyenlet PowerPointban, látható tört, rejtett helyet foglaló tört, valamint ZeroWidth, ZeroAsc vagy ZeroDesc engedélyezett rejtett törtek](math-phantom.png)
 
+## **Tagok csoportosítása**
 
-## **Kifejezések csoportosítása**
+Használja a [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) metódust, hogy egy csoportozó karaktert helyezzen egy kifejezés fölé vagy alá. A csoportosított tagok címkézéséhez adjon hozzá egy határt.
 
-Használja a [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) metódust, hogy egy csoportosító karaktert tegyen egy kifejezés fölé vagy alá. Adjunk limitet a csoportosított tagok felirataként.
-
-![Az x plus y kifejezés csoportosítva, alatta a bármilyen szöveg felirattal](powerpoint-math-equations_15.png)
+![A x + y kifejezés csoportosítva egy alul elhelyezett “any text” felirattal](powerpoint-math-equations_15.png)
 
 ```py
 import aspose.slides as slides
@@ -800,9 +829,9 @@ with slides.Presentation() as presentation:
 
 ## **Matematikai elemek formázása**
 
-Használjon formázó segédeket csak ott, ahol a képlet tisztábbá válik. Például a [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) egy vonalat helyez egy matematikai elem fölé.
+A formázó segédfüggvényeket csak ott használja, ahol a képlet áttekinthetőségét javítják. Például a [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) egy vonalat helyez egy matematikai elem fölé.
 
-![Matematikai kifejezés ABC felülvonallal](powerpoint-math-equations_14.png)
+![ABC matematikai kifejezés overbar‑ral](powerpoint-math-equations_14.png)
 
 ```py
 import aspose.slides as slides
@@ -821,11 +850,11 @@ with slides.Presentation() as presentation:
     presentation.save("overbar.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Szöveg formázása meglévő egyenletben**
+### **Szöveg formázása létező egyenletben**
 
-A meglévő egyenlet szövegének formázásához járja be az egyes matematikai blokkok elemfáját. A [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) csak a közvetlen gyermekeket adja vissza, ezért rekurzívan kell hívni, hogy elérje a szöveget a törtekben, indexekben, gyökökben és egyéb beágyazott struktúrákban. Ellenőrizze a jelenlegi elemet és annak gyermekeit is, hogy a kiinduló elem is bekerüljön, ha az [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/).
+A meglévő egyenlet szövegének formázásához járjon végig minden matematikai blokk elemeit. A [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) csak a közvetlen gyermekeket adja vissza, ezért rekurzívan kell hívni, hogy a tört, indexek, gyökök és egyéb beágyazott struktúrák szövegéhez is eljusson. Ellenőrizze az aktuális elemet és annak gyermekeit is, hogy a [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) kezdőelemet is belevegye.
 
-Ez a példa azt feltételezi, hogy az `input.pptx` egy olyan egyenletet tartalmaz, mint `z = xᵢ / ∛y`, amelynek számlálóban alindex, a nevezőben pedig gyök található. Ha csak a blokk felső szintű elemeit dolgozná fel, kimarad a szöveg a törtben. A példa megtalálja a matematikai részeket a diák szövegkereteiben, hozzáfér a blokkokhoz a [MathPortion.math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/)-on keresztül, és a [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) 28 pontra állítja minden szövegelemtől a [format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/) tulajdonságán keresztül.
+Ez a példa feltételezi, hogy az `input.pptx` egy olyan egyenletet tartalmaz, mint `z = xᵢ / ∛y`, ahol a tört számlálójában egy alsó index, a nevezőben pedig egy gyök található. Ha csak a blokk felső szintű elemeit dolgozná fel, a tört belső szövegét elsikítaná. A példa a diák szövegdobozában lévő matematikai részeket keresi meg, hozzáfér a blokkokhoz a [MathPortion.math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) segítségével, és minden szövegelem [format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/) tulajdonságán keresztül a [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) értékét 28 pontra állítja.
 
 ```py
 import aspose.slides as slides
@@ -855,37 +884,37 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("formatted-equations.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A mentett prezentáció frissített szövegformázást tartalmaz minden szinten minden feldolgozott egyenletnél, miközben megőrzi a szövegtartalmat és a matematikai struktúrát.
+A mentett prezentáció minden feldolgozott egyenlet minden szintjén frissített szövegformázást tartalmaz, miközben megőrzi a szövegtartalmat és a matematikai struktúrát.
 
 ## **Gyors referencia**
 
 | Feladat | Fő API |
 | --- | --- |
 | Matematikai szöveg létrehozása | [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) |
-| Elemek egyesítése | [MathElementBase.join](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/join/) |
+| Elemek összekapcsolása | [MathElementBase.join](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/join/) |
 | Törtek létrehozása | [MathElementBase.divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) |
-| Felső‑ vagy alsó index hozzáadása | [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/), [set_subscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_subscript/) |
+| Felső vagy alsó index hozzáadása | [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/), [set_subscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_subscript/) |
 | Függvények hozzáadása | [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/), [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) |
 | Gyökök hozzáadása | [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) |
 | Határok hozzáadása | [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/), [set_upper_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_upper_limit/) |
-| Bal‑oldali indexek hozzáadása | [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) |
-| Összegeket és integrálokat hozzáadása | [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/), [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) |
-| Mátrixok hozzáadása | [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) |
-| Egyenlet tömbök hozzáadása | [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) |
-| Határolók hozzáadása | [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) |
-| Vonalak és keretek hozzáadása | [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/), [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) |
-| Kifejezések csoportosítása | [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) |
+| Bal oldali indexek hozzáadása | [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) |
+| Összegzések és integrálok | [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/), [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) |
+| Mátrixok | [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) |
+| Egyenletmátrixok | [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) |
+| Delimiterek | [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) |
+| Vonalak és keretek | [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/), [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) |
+| Tagok csoportosítása | [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) |
 
 ## **GYIK**
 
-**Szerkeszthetek egy már létező PowerPoint egyenletet?**
+**Szerkeszthető-e egy meglévő PowerPoint egyenlet?**
 
-Igen. Nyissa meg a prezentációt, keresse meg azt az alakzatot, amely [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/)‑t tartalmaz, szerezze be a [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/)-t, és frissítse a bekezdésben lévő matematikai blokkokat.
+Igen. Nyissa meg a prezentációt, keresse meg azt az alakzatot, amely [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) objektumot tartalmaz, szerezze meg annak [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) tulajdonságát, és frissítse a bekezdésben lévő matematikai blokkokat.
 
-**Az egyenletek szerkeszthető PowerPoint‑mathként vannak mentve?**
+**Az egyenletek szerkeszthető PowerPoint‑mathként mentődnek?**
 
-Igen. PPTX mentésekor az Aspose.Slides az egyenletet szerkeszthető Office‑math tartalomként írja ki.
+Igen. PPTX formátumba mentéskor az Aspose.Slides az egyenletet szerkeszthető Office‑math tartalomként írja.
 
-**Exportálhatom az egyenleteket LaTeX‑be?**
+**Exportálhatóak-e az egyenletek LaTeX‑be?**
 
-Igen. Szerezze be az egyenlet [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/)-ját a [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/)-ból, majd hívja a [MathParagraph.to_latex](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/to_latex/)‑t a közvetlen exporthoz. Teljes példáért lásd a [Export Math Equations from Presentations in Python via .NET](/slides/hu/python-net/exporting-math-equations/#export-math-equations-to-latex) oldalt.
+Igen. Szerezze meg az egyenlet [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) objektumát a [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) segítségével, majd hívja a [MathParagraph.to_latex](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/to_latex/) metódust a közvetlen exportáláshoz. Teljes példáért tekintse meg a [Export Math Equations from Presentations in Python via .NET](/slides/hu/python-net/exporting-math-equations/#export-math-equations-to-latex) oldalt.

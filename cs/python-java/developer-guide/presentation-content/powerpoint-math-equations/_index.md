@@ -1,5 +1,5 @@
 ---
-title: Přidání matematických rovnic do PowerPoint prezentací v Pythonu
+title: Přidání matematických rovnic do prezentací PowerPoint v Pythonu
 linktitle: Matematické rovnice v PowerPointu
 type: docs
 weight: 80
@@ -18,13 +18,13 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Vkládejte a upravujte matematické rovnice v PowerPoint PPT a PPTX pomocí Aspose.Slides pro Python přes Java, s podporou OMML, ovládání formátování a přehlednými ukázkami kódu v Pythonu."
+description: "Vkládejte a upravujte matematické rovnice v PowerPoint PPT a PPTX pomocí Aspose.Slides pro Python via Java, podporuje OMML, ovládání formátování a přehledné ukázky kódu v Pythonu."
 ---
 ## **Přehled**
 
-PowerPoint ukládá rovnice pomocí Office Math Markup Language (OMML). S Aspose.Slides pro Python přes Java můžete programově vytvářet stejný typ matematického obsahu: zlomky, kořeny, funkce, limity, N‑ary operátory, matice, pole a formátované matematické bloky.
+PowerPoint ukládá rovnice jako Office Math Markup Language (OMML). Pomocí Aspose.Slides pro Python via Java můžete programově vytvářet stejný typ matematického obsahu: zlomky, odmocniny, funkce, limity, N‑ary operátory, matice, pole a formátované matematické bloky.
 
-V PowerPointu uživatelé obvykle vkládají rovnice přes **Vložit > Rovnice**:
+V PowerPointu uživatelé běžně přidávají rovnice pomocí **Vložit > Rovnice**:
 
 ![Karta Vložit v PowerPointu s vybraným příkazem Rovnice](powerpoint-math-equations_1.png)
 
@@ -34,13 +34,13 @@ Výsledkem je editovatelný matematický text na snímku:
 
 Aspose.Slides vytváří tento matematický text pomocí tří hlavních objektů:
 
-- Matematický tvar, vytvořený pomocí [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), je tvar, který obsahuje rovnici.
-- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) ukládá matematický obsah uvnitř textového rámce tvaru.
-- [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) obsahuje jeden nebo více objektů [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/).
+- **Math shape**, vytvořený pomocí [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), je tvar, který obsahuje rovnici.
+- **[MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/)** ukládá matematický obsah uvnitř textového rámce tvaru.
+- **[MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/)** obsahuje jeden nebo více objektů **[MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/)**.
 
-Většina níže uvedených příkladů používá [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) a plynulé metody z [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) pro stručný a čitelný kód.
+Většina níže uvedených příkladů používá **[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/)** a plynulé metody z **[MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/)**, aby byl kód stručný a čitelný.
 
-Pro scénáře exportu do MathML viz [Export Math Equations from Presentations in Python](/slides/cs/python-java/exporting-math-equations/).
+Pro scénáře exportu do MathML viz **[Export Math Equations from Presentations in Python](/slides/cs/python-java/exporting-math-equations/)**.
 
 ## **Vytvoření rovnice**
 
@@ -75,15 +75,13 @@ finally:
     presentation.dispose()
 ```
 
-{{% alert color="info" title="Poznámka" %}}
-
-[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) vytváří tvar, který již obsahuje matematický odstavec. Přistupte k prvnímu [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), zavolejte [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) a přidejte do něj matematické bloky nebo prvky.
-
+{{% alert color="info" title="Note" %}}
+[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) vytváří tvar, který již obsahuje matematický odstavec. Přistupte k prvnímu **[MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/)**, zavolejte **[getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph)** a přidejte do něj matematické bloky nebo elementy.
 {{% /alert %}}
 
-### **Kombinování matematických bloků**
+### **Kombinace matematických bloků**
 
-Když jsou části rovnice postaveny nezávisle jako objekty [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/), použijte [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) k jejich sloučení. Příklad vytváří `c² =` v levém bloku a `a² + b²` v pravém bloku. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) vytváří editovatelné matematické exponenty pro všechny tři mocniny.
+Když jsou části rovnice postaveny nezávisle jako objekty **[MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/)**, použijte **[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock)** k jejich sloučení. Příklad vytváří `c² =` v levém bloku a `a² + b²` v pravém bloku. **[setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript)** vytváří editovatelné matematické exponenty pro všechny tři mocniny.
 
 ```python
 import jpype
@@ -119,15 +117,15 @@ finally:
     presentation.dispose()
 ```
 
-[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) vrací samotný `left_block`, nyní obsahující oba části v pořadí, a ponechává `right_block` prázdný. Přidejte spojený blok do [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) jen jednou. Po opětovném otevření `equation.pptx` odstavec obsahuje jeden blok představující `c² = a² + b²`, přičemž všechny tři exponenty zůstávají jako matematické exponenty.
+**[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock)** vrací samotný `left_block`, nyní obsahující oba části v pořadí, a ponechává `right_block` prázdný. Přidejte sloučený blok do **[MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/)** jen jednou. Po opětovném otevření souboru `equation.pptx` odstavec obsahuje jeden blok představující `c² = a² + b²`, přičemž všechny tři mocniny zůstávají jako matematické exponenty.
 
-Volání [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) jako `left_block.add(right_block)` se místo toho pokusí zanořit jeden blok přímo do druhého a vyvolá `InvalidOperationException`.
+Volání **[add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add)** jako `left_block.add(right_block)` místo toho zkouší vložit jeden blok přímo do druhého a vyvolá **InvalidOperationException**.
 
 ## **Přidání zlomků**
 
-Použijte [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) k vytvoření zlomku. Můžete zvolit styl zlomku pomocí [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/).
+Použijte **[divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide)** k vytvoření zlomku. Můžete zvolit styl zlomku pomocí **[MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/)**.
 
-![Šikmý matematický zlomek zobrazující jeden dělený x](powerpoint-math-equations_4.png)
+![Zkosený matematický zlomek zobrazující 1 děleno x](powerpoint-math-equations_4.png)
 
 ```python
 import jpype
@@ -155,7 +153,7 @@ finally:
     presentation.dispose()
 ```
 
-Pro složený zlomek použijte [MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar):
+Pro zlomky se zásobníkem použijte **[MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar)**:
 
 ```python
 import jpype
@@ -169,11 +167,11 @@ from asposeslides.api import MathFractionTypes, MathematicalText
 stacked_fraction = MathematicalText("x + 1").divide("y - 1", MathFractionTypes.Bar)
 ```
 
-## **Přidání kořenů**
+## **Přidání odmocnin**
 
-Použijte [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) k vytvoření druhé odmocniny, třetí odmocniny nebo jiného kořene. Aktuální prvek se stane základem a argument určuje stupeň.
+Použijte **[radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical)** k vytvoření druhé odmocniny, třetí odmocniny nebo jiné odmocniny. Aktuální element se stane základnou a argument se stane stupněm.
 
-![Výraz n‑tého kořene s x pod znakem kořene](powerpoint-math-equations_5.png)
+![Výraz n‑té odmocniny s x pod znakem odmocniny](powerpoint-math-equations_5.png)
 
 ```python
 import jpype
@@ -201,13 +199,13 @@ finally:
     presentation.dispose()
 ```
 
-### **Zobrazení nebo skrytí stupně druhé odmocniny**
+### **Zobrazit nebo skrýt stupeň druhé odmocniny**
 
-Druhá odmocnina může zobrazovat explicitní 2 nebo použít konvenční zápis √x. Metoda [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) třídy [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) určuje, která forma se zobrazí. Obě formy zachovávají stupeň 2 a radikand x v editovatelném výrazu.
+Druhá odmocnina může zobrazovat explicitní 2 nebo použít konvenční zápis √x. Metoda **[setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree)** třídy **[MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/)** řídí, která forma se zobrazí. Obě verze zachovávají stupeň 2 a radikand x v editovatelné rovnici.
 
 ![Stejná druhá odmocnina se stupněm viditelným vlevo a skrytým vpravo](square-root-degree.png)
 
-Příklad ukládá stejnou druhou odmocninu dvakrát. V `visible-degree.pptx` je 2 viditelná. V `hidden-degree.pptx` je skrytá.
+Příklad uloží stejnou druhou odmocninu dvakrát. V souboru `visible-degree.pptx` je 2 viditelná. V souboru `hidden-degree.pptx` je skrytá.
 
 ```python
 import jpype
@@ -240,7 +238,7 @@ finally:
 
 ## **Přidání funkcí a limit**
 
-Použijte [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) nebo [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) pro funkce jako `sin(x)`, `log(x)` nebo vlastní názvy funkcí. Pro limity vložte `lim` do [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) nebo použijte [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
+Použijte **[asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction)** nebo **[function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function)** pro funkce jako `sin(x)`, `log(x)` nebo vlastní názvy funkcí. Pro limity vložte `lim` do **[MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/)** nebo použijte **[setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit)**.
 
 ![Limit x, když x směřuje k nekonečnu](powerpoint-math-equations_8.png)
 
@@ -270,7 +268,7 @@ finally:
     presentation.dispose()
 ```
 
-Pro vlastní název funkce udělejte název funkce aktuálním prvkem a zavolejte [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) s jejím argumentem:
+Pro vlastní název funkce udělejte z aktuálního elementu název funkce a zavolejte **[function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function)** s jejím argumentem:
 
 ```python
 import jpype
@@ -286,7 +284,7 @@ custom_function = MathematicalText("f").function("x + 1")
 
 ## **Přidání N‑ary operátorů a integrálů**
 
-Použijte [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) pro součty, sjednocení, průniky a další velké operátory. Použijte [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) pro integrály. Obě metody umožňují nastavit dolní a horní limity.
+Použijte **[nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary)** pro součty, sjednocení, průniky a další velké operátory. Použijte **[integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral)** pro integrály. Obě metody umožňují nastavit dolní a horní limity.
 
 ![Součet s dolními a horními limity](powerpoint-math-equations_7.png)
 
@@ -319,9 +317,9 @@ finally:
     presentation.dispose()
 ```
 
-N‑ary operátory jsou určeny pro velké operátory s volitelnými limity. Jednoduché operátory jako `+`, `-` a `=` se obvykle přidávají jako [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) a spojují do výrazu.
+N‑ary operátory slouží k velkým operátorům s volitelnými limity. Jednoduché operátory jako `+`, `-` a `=` se obvykle přidávají jako **[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/)** a spojují do výrazu.
 
-Pro integrál použijte [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral):
+Pro integrál použijte **[integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral)**:
 
 ```python
 import jpype
@@ -339,9 +337,9 @@ integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 
 ## **Vytvoření složeného operátoru**
 
-Chcete‑li použít `==` jako jeden operátor mezi dvěma operandy, zavolejte [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) na [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) obsahující oba znaky rovnosti. Na výsledném [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) zavolejte [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) s `True`, aby skupina fungovala jako matematický operátor. Výchozí hodnota je `False`.
+Chcete‑li použít `==` jako jediný operátor mezi dvěma operandy, zavolejte **[toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox)** na **[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/)** obsahující oba znaménka rovnosti. Na vzniklém **[MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/)** zavolejte **[setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator)** s hodnotou `True`, aby se skupina chovala jako matematický operátor. Výchozí hodnota je `False`.
 
-[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) řídí zalamování řádků uvnitř rámečku. Příklad explicitně nastavuje tuto volbu na výchozí hodnotu `True`, aby byly dva znaky rovnosti spolu. Zbytek rovnice se může stále zalamovat.
+**[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak)** řídí zalamování řádků uvnitř pole. Příklad explicitně nastavuje tuto možnost na výchozí hodnotu `True`, aby byly dvě znaménka rovnosti spolu. Zbytek rovnice se může stále zalamovat.
 
 ```python
 import jpype
@@ -373,7 +371,7 @@ finally:
 
 ## **Přidání matic**
 
-Použijte [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) pro řádky a sloupce. Matice ve výchozím nastavení neobsahují závorky, takže je obalte, když potřebujete závorky, hranaté závorky nebo složené závorky.
+Použijte **[MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/)** pro řádky a sloupce. Matice standardně neobsahují závorky, takže je při potřebe obalte vlastními závorkami, hranatými závorkami nebo závorkami.
 
 ![Matice se dvěma řádky a jednou prázdnou buňkou](powerpoint-math-equations_10.png)
 
@@ -415,11 +413,11 @@ finally:
 
 ### **Úprava existující matice**
 
-Předpokládejme, že lekce lineární algebry začíná koeficientovou maticí v `matrix.pptx`, uloženou v předchozím příkladu. Pro další cvičení zachovejte první rovnici, druhou nahraďte dvěma novými rovnicemi a upravte sadu proměnných. Otevřete existující matici pomocí [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) a zachovejte koeficienty, které stále platí.
+Předpokládejme, že lekce lineární algebry začíná koeficientovou maticí v souboru `matrix.pptx`, uloženou předchozím příkladem. Pro další cvičení ponechte první rovnici, druhou nahraďte dvěma novými rovnicemi a upravte sadu proměnných. Otevřete existující matici pomocí **[MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/)**, abyste zachovali koeficienty, které stále platí.
 
-![Původní matice se dvěma řádky, prvním řádkem 1, x a prázdnou buňkou, druhým řádkem x, 2 a y](matrix-before-edit.png)
+![Původní matice se dvěma řádky, vstupy 1, x a prázdná buňka v prvním řádku a x, 2, y ve druhém](matrix-before-edit.png)
 
-Indexy řádků a sloupců začínají nulou a odkazují na matici tak, jak vypadá při každém volání. Vložení řádku před index 1 posune původní druhý řádek na index 2. Vložení za index 2 pak přidá řádek. Smazání řádku 2 odstraní původní druhou rovnici a posune přidaný řádek o jedno místo výše. Sloupce se posunou stejným způsobem.
+Indexy řádků a sloupců začínají nulou a odkazují na matici tak, jak vypadá v okamžiku každého volání. Vložení řádku před index 1 posune původní druhý řádek na index 2. Vložení po indexu 2 pak přidá řádek. Smazání řádku 2 odstraní původní druhou rovnici a posune přidaný řádek o jednu pozici výše. Sloupce se posouvají stejným způsobem.
 
 ```python
 import jpype
@@ -462,15 +460,60 @@ finally:
     presentation.dispose()
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) zarovnává první sloupec doleva. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) zarovnává zbývající tři sloupce doprava, počínaje indexem 1. V `updated-matrix.pptx` má matice tři rovnice a čtyři proměnné. Původní koeficienty prvního řádku `1` a `x` se nyní objevují v prvním a třetím sloupci.
+**[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment)** zarovnává první sloupec vlevo. **[setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment)** zarovnává zbývající tři sloupce vpravo, počínaje indexem 1. V souboru `updated-matrix.pptx` má matice tři rovnice a čtyři proměnné. Původní koeficienty v prvním řádku `1` a `x` se nyní objevují v prvním a třetím sloupci.
 
 ![Aktualizovaná matice se třemi řádky ukazující řádky 1, 0, x, 0; 12, 1, 0, 0; a 0, 0, 10, 1](matrix-after-edit.png)
 
+### **Nastavení mezery řádků a sloupců v matici**
+
+Příklad vytváří matici 2 × 2 se zlomky, minimální šířkou sloupce 48 bodů, mezerou mezi sloupci 12 bodů a mezerou mezi řádky 1,5 řádku.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathBlock, MathematicalText, MathMatrix, MathSpacingRules, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    shape = slide.getShapes().addMathShape(20, 40, 300, 180)
+    portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+
+    matrix = MathMatrix(2, 2)
+    matrix.set_Item(0, 0, MathematicalText("1").divide("2"))
+    matrix.set_Item(0, 1, MathematicalText("1").divide("3"))
+    matrix.set_Item(1, 0, MathematicalText("2").divide("3"))
+    matrix.set_Item(1, 1, MathematicalText("3").divide("4"))
+
+    matrix.setMinColumnWidth(960)
+    matrix.setColumnGapRule(MathSpacingRules.Exactly)
+    matrix.setColumnGap(240)
+    matrix.setRowGapRule(MathSpacingRules.Multiple)
+    matrix.setRowGap(3)
+
+    portion.getMathParagraph().add(MathBlock(matrix))
+    
+    presentation.save("matrix-spacing.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+**[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth)** nastavuje minimální šířku každého sloupce v twipse (20 twips = 1 bod). **[setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap)** přidává prostor mezi sousedními sloupci. Obě hodnoty ovlivňují vzdálenost od začátku jednoho sloupce k začátku dalšího.
+
+**[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule)** a **[setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule)** vybírají hodnotu **[MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/)** pro každý směr. S nastavením `Exactly` jsou oba mezery měřeny v twipse. S nastavením `Multiple` představuje každá jednotka předaná do **[setColumnGap]** 0,5 em a každá jednotka předaná do **[setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap)** půl řádku. Ostatní pravidla pro mezery sloupců ignorují hodnotu předanou do **[setColumnGap]**.
+
+Toto nastavení se vztahuje jen uvnitř matice. Mezery odstavců řídí rozvržení okolního textu. Pro řádky v poli rovnic viz **[Configure Row Spacing](#configure-row-spacing)**.
+
 ## **Přidání polí rovnic**
 
-Použijte [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray), když potřebujete zarovnané rovnice nebo svislý zásobník výrazů.
+Použijte **[toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray)**, když potřebujete zarovnané rovnice nebo svislý zásobník výrazů.
 
-![Svislé pole matematiky s x nad y](powerpoint-math-equations_11.png)
+![Svislé pole rovnic s x nad y](powerpoint-math-equations_11.png)
 
 ```python
 import jpype
@@ -498,11 +541,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Zarovnání pole k okolním prvkům**
+### **Zarovnání pole k okolním elementům**
 
-[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) řídí svislé zarovnání pole vzhledem k matematickým prvkům vedle něj. Níže uvedený příklad porovnává zarovnání podle prvního řádku, středu pole a posledního řádku.
+**[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification)** řídí vertikální zarovnání pole vzhledem k matematickým elementům po jeho straně. Níže uvedený příklad porovnává zarovnání podle prvního řádku, středu pole a posledního řádku.
 
-Následující příklad vytváří tři identická pole, každé se třemi řádky a sousedními prvky `A=` a `=B`. Všechna matematická textová část používá písmo Cambria Math o velikosti 24 pt. Pouze zarovnání pole se mění.
+Následující příklad vytváří tři identické pole, každé se třemi řádky a sousedními elementy `A=` a `=B`. Veškerý matematický text používá písmo Cambria Math o velikosti 24 bodů. Pouze zarovnání pole se mění.
 
 ```python
 import jpype
@@ -556,17 +599,17 @@ finally:
     presentation.dispose()
 ```
 
-Následující srovnání zobrazuje uloženou prezentaci v PowerPointu. Všimněte si polohy `A=` a `=B` vedle každého pole.
+Následující srovnání ukazuje uloženou prezentaci v PowerPointu. Všimněte si polohy `A=` a `=B` vedle každého pole.
 
-![Pole rovnic v PowerPointu se zarovnáním Nahoře, Uprostřed a Dole a identickými sousedními prvky](equation-array-alignment.png)
+![Pole rovnic v PowerPointu s horním, středovým a spodním zarovnáním a identickými sousedními elementy](equation-array-alignment.png)
 
-### **Nastavení řádkování pole**
+### **Nastavení mezery řádků**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) volí pravidlo řádkování pro řádky uvnitř pole. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) poskytuje číselnou hodnotu pro explicitní pravidlo a je ignorováno přednastavenými pravidly.
+**[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule)** vybírá pravidlo mezery pro řádky uvnitř pole. **[setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing)** poskytuje číselnou hodnotu pro explicitní pravidlo a je ignorována přednastavenými pravidly.
 
-Pro přesné řádkování se hodnota měří v bodech. Pro proporcionální řádkování se měří v půlřádcích: hodnota `3` v příkladu znamená 1,5 řádku. Při zadávání explicitní hodnoty nastavte obě vlastnosti; změna jen číselné hodnoty nevybírá pravidlo řádkování.
+Pro přesnou mezeru se hodnota měří v bodech. Pro proporciální mezeru se měří v půl‑řádcích: hodnota `3` v příkladu představuje 1,5 řádku. Při zadávání explicitní hodnoty nastavením obou vlastností získáte požadovaný výsledek; pouhá změna číselné hodnoty nevybere pravidlo mezery.
 
-Níže uvedený příklad ukládá pět prezentací se stejnými rovnicemi, zarovnáním a nastavením písma. První tři používají přednastavené hodnoty; poslední dvě ukazují explicitní hodnoty.
+Níže uvedený příklad ukládá pět prezentací se stejnými rovnicemi, zarovnáním a nastavením písma. První tři používají předvolby; poslední dva ukazují explicitní hodnoty.
 
 ```python
 import jpype
@@ -610,11 +653,11 @@ for name, rule, spacing in settings:
         presentation.dispose()
 ```
 
-Řádkování pole je oddělené od řádkování odstavce. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) a [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) přidávají prostor kolem celého odstavce, ne mezi řádky pole. Podobně [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) umisťuje celý matematický odstavec vodorovně; nenahrazuje nastavení svislého zarovnání pole.
+Mezera řádků pole je oddělena od mezery odstavce. **[setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore)** a **[setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter)** přidávají prostor kolem obsahujícího odstavce, nikoli mezi řádky pole. Podobně **[MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification)** horizontálně umisťuje celý matematický odstavec; nenahrazuje nastavení vertikálního zarovnání pole.
 
 ## **Přidání trigonometrických funkcí**
 
-Použijte [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction), když je argument aktuální prvek a název funkce je známý.
+Použijte **[asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction)**, když je argument aktuální element a název funkce je znám.
 
 ![Trigonometrická funkce cos aplikovaná na 2x](powerpoint-math-equations_6.png)
 
@@ -646,9 +689,9 @@ finally:
 
 ## **Přidání dolních a horních indexů**
 
-Použijte pomocníky pro dolní a horní indexy pro indexy a mocniny. Když mají být indexy vlevo od základu, použijte [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+Použijte pomocné funkce pro dolní a horní indexy. Když musí být indexy umístěny vlevo od základny, použijte **[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft)**.
 
-![Velké Y s levým dolním indexem 1 a horním indexem n](powerpoint-math-equations_9.png)
+![Velké Y s levým subscript 1 a superscript n](powerpoint-math-equations_9.png)
 
 ```python
 import jpype
@@ -676,11 +719,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Zarovnání pravých dolních a horních indexů**
+### **Zarovnání pravých subscriptů a superscriptů**
 
-Když sdílí jeden základ jak dolní, tak horní index, použijte [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/). Jeho metoda [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) řídí jejich vodorovné polohy. S výchozí hodnotou `False` každý index následuje obrys základu. S `True` začínají oba indexy na stejné vodorovné pozici.
+Když sdílejí stejnou základnu dolní i horní index, použijte **[MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/)**. Jeho metoda **[setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts)** řídí jejich horizontální pozice. Při výchozí hodnotě `False` každé skripty následují obrys základny. Při `True` skripty začínají ve stejné horizontální pozici.
 
-Tento příklad umisťuje dva kopie stejného editovatelného výrazu vedle sebe. Oba používají matematické kurzívní f (U+1D453) s dolním indexem 1 a horním indexem 2 ve velikosti 72 pt Cambria Math. Náklon f zviditelňuje rozdíl v PowerPointu. Před spuštěním příkladu nainstalujte Cambria Math.
+Tento příklad umístí dva identické editovatelné výrazy vedle sebe. Oba používají matematický kurzivní f (U+1D453) s subscript 1 a superscript 2 ve 72‑bodovém Cambria Math. Sklon f zajišťuje, že rozdíl je viditelný v PowerPointu. Před spuštěním příkladu nainstalujte písmo Cambria Math.
 
 ```python
 import jpype
@@ -721,13 +764,13 @@ finally:
     presentation.dispose()
 ```
 
-![Dva editovatelné výrazy v PowerPointu s setAlignScripts nastaveným na False vlevo a True vpravo](aligned-scripts.png)
+![Dva editovatelné výrazy v PowerPointu s nastaveným setAlignScripts na False vlevo a True vpravo](aligned-scripts.png)
 
-Vlevo dolní index začíná dále vlevo než horní index, následujíc obrys f. Vpravo jsou levé okraje obou indexů zarovnané.
+Vlevo subscript začíná více vlevo než superscript, následující obrys f. Vpravo se levé hrany obou skriptů zarovnají.
 
 ## **Přidání ohraničovačů**
 
-Použijte [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) k umístění výrazu do ohraničovačů. Můžete také nastavit oddělovací znak pro výrazy s více prvky.
+Použijte **[enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose)** k vložení výrazu do ohraničovačů. Můžete také nastavit oddělovací znak pro výrazy obsahující několik elementů.
 
 ![Výraz s ohraničovačem obsahující x, y a z oddělené svislými čarami](powerpoint-math-equations_13.png)
 
@@ -760,9 +803,9 @@ finally:
 
 ### **Velikost a zarovnání ohraničovačů**
 
-Předat `True` do [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) umožní závorkám růst kolem vysokého operandu, nebo předat `False` pro zachování normální velikosti. Použijte [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) s jednou ze dvou hodnot [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` centrovává závorky na matematické ose, která prochází středem znaménka rovnosti. `Match` je zarovnává podle obsahu. Obě nastavení ovlivňují jen ohraničovače. Výraz uvnitř zůstává stejný.
+Předávejte `True` do **[setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight)**, aby se závorky rozšířily kolem vysokého operandu, nebo `False`, aby zůstaly v normální velikosti. Použijte **[setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape)** s jednou ze dvou hodnot **[MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/)**. `Centered` centrovává závorky na matematické ose, která prochází středem rovnítka. `Match` zarovnává závorky podle obsahu. Obě nastavení ovlivňují jen samotné ohraničovače. Výraz uvnitř zůstává stejný.
 
-Příklad umisťuje zlomek do exponentu `x`, takže výraz sahá výše nad základní linii než pod ní. Všechny čtyři rovnice používají stejné závorky a nastavení písma.
+Příklad umístí zlomek do exponentu `x`, takže výraz sahá výše nad základní linii než pod ní. Všechny čtyři rovnice používají stejné závorky a nastavení písma.
 
 ```python
 import jpype
@@ -795,15 +838,15 @@ finally:
     presentation.dispose()
 ```
 
-V PowerPointu porovnejte řádky a uvidíte efekt růstu. V horním řádku závorky rostou, aby obklopily exponent, a vypadají stejně pro oba tvary. Ve spodním řádku je růst vypnutý. Menší závorky vlevo (`Centered`) se zarovnávají se znaménkem rovnosti, zatímco pravé (`Match`) jsou výše kolem výrazu.
+V PowerPointu porovnejte řádky, abyste viděli efekt zvětšení. V horním řádku se závorky rozšíří, aby obklopily exponent, a vypadají stejně pro oba tvary. Ve spodním řádku je zvětšení vypnuto. Menší závorky vlevo (`Centered`) jsou zarovnány s rovnítkem, zatímco pravé (`Match`) jsou vyšší kolem výrazu.
 
-![Čtyři rovnice v PowerPointu s povoleným růstem ohraničovačů nahoře a zakázaným dole, a s `Centered` vlevo a `Match` vpravo](delimiter-sizing.png)
+![Čtyři rovnice v PowerPointu s povoleným a zakázaným zvětšením ohraničovačů, `Centered` vlevo a `Match` vpravo](delimiter-sizing.png)
 
-## **Přidání rámečkového boxu**
+## **Přidání ohraničeného rámečku**
 
-Zavolejte [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) na zlomek, aby se ohraničil celý výraz. Vrácený [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) standardně ukazuje všechny čtyři strany. Použijte [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) a [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) pro skrytí jednotlivých stran.
+Zavolejte **[toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox)** na zlomek, aby se celý výraz ohraničil. Výchozí **[MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/)** zobrazuje všechny čtyři strany. Použijte **[setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop)**, **[setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom)**, **[setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft)** a **[setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight)** k odebrání jednotlivých stran.
 
-Příklad umisťuje šest kopií stejného zlomku na jeden snímek. Pro zobrazení zrušení skryjte všechny čtyři strany a předávejte `True` do [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) pro rostoucí úhlopříčku (↗) nebo [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) pro klesající úhlopříčku (↘). Můžete také použít [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) nebo [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) s libovolnou kombinací viditelných stran.
+Příklad umístí šest kopií stejného zlomku na jeden snímek. Pro zobrazení přeškrtnutí skryjte všechny čtyři strany a předávejte `True` do **[setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight)** pro rostoucí úhlopříčku (↗) nebo **[setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight)** pro klesající úhlopříčku (↘). Můžete také použít **[setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal)** nebo **[setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical)** s libovolnou kombinací viditelných stran.
 
 ```python
 import jpype
@@ -850,24 +893,24 @@ finally:
     presentation.dispose()
 ```
 
-![Šest editovatelných zlomků v PowerPointu. Horní řádek: celý rám, spodní a levá strana, rostoucí úhlopříčka. Dolní řádek: klesající úhlopříčka, horizontální čára, vertikální čára s celým rámem](border-box-fractions.png)
+![Šest editovatelných zlomků v PowerPointu. Horní řádek: plný rámeček, spodní a levá strana, rostoucí úhlopříčka. Dolní řádek: klesající úhlopříčka, vodorovné přeškrtnutí, svislé přeškrtnutí s plným rámečkem](border-box-fractions.png)
 
-Na tomto zlomku horizontální čára překrývá čáru zlomku. Vertikální čára protíná čitatel i jmenovatel, zatímco okolní rámeček zůstává viditelný. Tyto čáry zdobí celý výraz. Běžné přeškrtnutí textu se vztahuje na znaky v textovém běhu. Po opětovném otevření prezentace v PowerPointu můžete stále samostatně upravovat čitatel i jmenovatel.
+U tohoto zlomku vodorovné přeškrtnutí překrývá čáru zlomku. Svislé přeškrtnutí prochází čitatel i jmenovatel, zatímco okolní rámeček zůstává viditelný. Tyto linie zdobí celý výraz. Běžné přeškrtnutí textu se vztahuje na znaky v textovém úseku. Po opětovném otevření prezentace v PowerPointu můžete stále samostatně upravovat čitatel a jmenovatel.
 
-## **Řízení viditelnosti a rozvržení pomocí Phantom prvků**
+## **Kontrola viditelnosti a rozvržení pomocí phantom elementů**
 
-Obalte výraz do [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/), abyste nezávisle řídili jeho viditelnost a prostor, který do rovnice přispívá. Metody [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) řídí následující:
+Zabalte výraz do **[MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/)**, abyste nezávisle řídili jeho viditelnost a prostor, který přispívá k rovnici. Metody **[MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/)** řídí následující:
 
-| Method | Effect |
+| Metoda | Efekt |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Předáním `False` skryjete výraz. Jeho rozměry stále přispívají k rozvržení, pokud níže uvedené metody nedostanou `True`. |
-| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Považuje horizontální šířku výrazu za nulu, což umožní sousedním prvkům se přiblížit. |
-| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Považuje výšku nad základní linkou za nulu. To může snížit prostor vyhrazený nad sousedními prvky. |
-| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Považuje hloubku pod základní linkou za nulu. To může posunout čáru zlomku nebo jiný obsah pod výraz blíže k sousedům. |
+| **[setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow)** | Předáním `False` skryjete výraz. Jeho rozměry stále přispívají k rozvržení, pokud níže uvedené metody nedostanou `True`. |
+| **[setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth)** | Považuje vodorovnou šířku výrazu za nulu, což umožní sousedním elementům se přiblížit. |
+| **[setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc)** | Považuje výšku nad základní čárou (ascent) za nulu. To může zmenšit prostor nad sousedními elementy. |
+| **[setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc)** | Považuje hloubku pod základní čárou (descent) za nulu. To může přiblížit například čáru zlomku k jeho sousedům. |
 
-Základní linka je referenční čára, na které sedí běžná matematická písmena. Skrytí obsahu neodstraňuje jeho rozměry a nastavení rozměru na nulu neodstraňuje výraz. Základní výraz zůstává dostupný přes [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Předáním `True` do [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) jej opět zobrazíte; nastavení rozměrů zůstává beze změny.
+Základní čára je referenční linie, na které leží běžná matematická písmena. Skrytí obsahu neodstraňuje jeho rozměry a nastavení rozměru na nulu neodstraňuje výraz. Základní výraz zůstává přístupný pomocí **[getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase)**. Předáním `True` do **[setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow)** jej opět zobrazíte; nastavení rozměrů zůstane beze změny.
 
-Příklad níže vytváří pět variant vedle sebe: viditelný zlomek, skrytý zlomek, který zachovává prostor, a tři skryté zlomky s jedním rozměrem nastaveným na nulu. Každá varianta používá stejný okolní výraz a Cambria Math o velikosti 24 pt. Všechny tvary rovnic mají stejnou horní pozici, označenou šedým vodítkem. Umístění phantom prvku do čitatele vnějšího zlomku usnadňuje vidět změny ve svislém rozvržení.
+Níže uvedený příklad vytváří pět variant vedle sebe: viditelný zlomek, skrytý zlomek, který si rezervuje prostor, a tři skryté zlomky, kde je jedna rozměr nastavena na nulu. Každá varianta používá stejný okolní výraz a písmo Cambria Math o velikosti 24 bodů. Všechny tvary rovnic mají stejnou horní pozici, označenou šedým vodítkem. Umístění phantom elementu do čitatele vnějšího zlomku usnadňuje pozorovat změny ve vertikálním rozvržení.
 
 ```python
 import jpype
@@ -937,11 +980,11 @@ finally:
     presentation.dispose()
 ```
 
-![Pět rovnic v PowerPointu porovnávajících viditelný zlomek, skrytý zlomek, který zachovává prostor, a skryté zlomky s ZeroWidth, ZeroAsc nebo ZeroDesc](math-phantom.png)
+![Pět rovnic v PowerPointu porovnávajících viditelný zlomek, skrytý zlomek rezervující prostor a skryté zlomky s ZeroWidth, ZeroAsc nebo ZeroDesc](math-phantom.png)
 
-## **Seskupení členů**
+## **Seskupení termínů**
 
-Použijte [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) k umístění seskupovacího znaku nad nebo pod výraz. Přidejte limitu pro označení seskupených členů.
+Použijte **[group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group)** k umístění seskupovacího znaku nad nebo pod výraz. Přidejte limitu pro popisek seskupených termínů.
 
 ![Výraz x + y seskupený s popiskem libovolný text pod ním](powerpoint-math-equations_15.png)
 
@@ -971,11 +1014,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Formátování matematických prvků**
+## **Formátování matematických elementů**
 
-Používejte formátovací pomocníky jen tam, kde zjednodušují vzorec. Například [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) umístí čáru nad matematický prvek.
+Používejte pomocné funkce formátování jen tam, kde zpřehlední vzorec. Například **[overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar)** umístí čáru nad matematický element.
 
-![Matematický výraz ABC s přeškrtnutou čarou nahoře](powerpoint-math-equations_14.png)
+![Matematický výraz ABC s přeškrtnutou čárou](powerpoint-math-equations_14.png)
 
 ```python
 import jpype
@@ -1005,9 +1048,9 @@ finally:
 
 ### **Formátování textu v existující rovnici**
 
-Chcete‑li formátovat text v celé existující rovnici, projděte stromem prvků každého matematického bloku. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) vrací jen přímé potomky, takže jej volajte rekurzivně, abyste se dostali k textu uvnitř zlomků, indexů, kořenů a dalších vnořených struktur. Kontrolujte jak aktuální prvek, tak jeho potomky, aby byl zahrnut i počáteční prvek, když je to [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
+Pro formátování textu v celé existující rovnici projděte strom elementů každého matematického bloku. **[MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren)** vrací pouze přímé potomky, proto jej volajte rekurzivně, abyste se dostali k textu uvnitř zlomků, skriptů, radikálů a dalších vnořených struktur. Kontrolujte jak aktuální element, tak i jeho potomky, aby se zahrnoval i výchozí element, když je to **[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/)**.
 
-Tento příklad předpokládá, že `input.pptx` obsahuje rovnici typu `z = xᵢ / ∛y`, kde zlomek má dolní index v čitateli a kořen v jmenovateli. Zpracování jen prvků nejvyšší úrovně by minulo text uvnitř zlomku. Příklad nachází matematické části v textových rámcích snímků, přistupuje k jejich blokům přes [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) a používá [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) k nastavení velikosti písma na 28 pt pomocí metody [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) každého textového prvku.
+Tento příklad předpokládá, že soubor `input.pptx` obsahuje rovnici jako `z = xᵢ / ∛y`, kde zlomek má subscript v čitateli a radikál v jmenovateli. Zpracování pouze horních úrovní bloku by text uvnitř zlomku minulo. Příklad najde matematické části v textových rámečcích snímků, získá jejich bloky pomocí **[MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph)** a použije **[setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight)** k nastavení velikosti písma na 28 bodů u každého textového elementu přes **[getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat)**.
 
 ```python
 import jpype
@@ -1048,37 +1091,37 @@ finally:
     presentation.dispose()
 ```
 
-Uložená prezentace obsahuje aktualizované formátování textu na každé úrovni každé zpracované rovnice, přičemž zachovává její textový obsah a matematickou strukturu.
+Uložená prezentace obsahuje aktualizované formátování textu na všech úrovních každé zpracované rovnice, přičemž zachovává textový obsah a matematickou strukturu.
 
 ## **Rychlý odkaz**
 
-| Task | Main API |
+| Úkol | Hlavní API |
 | --- | --- |
-| Vytvořit matematický text | [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) |
-| Kombinovat prvky | [MathElementBase.join](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#join) |
-| Vytvořit zlomky | [MathElementBase.divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) |
-| Přidat exponent nebo index | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
-| Přidat funkce | [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function), [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) |
-| Přidat kořeny | [MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) |
-| Přidat limity | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
-| Přidat levé indexy | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
-| Přidat součty a integrály | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
-| Přidat matice | [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) |
-| Přidat pole rovnic | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
-| Přidat ohraničovače | [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) |
-| Přidat pásy a rámečky | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
-| Seskupit členy | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
+| Vytvořit matematický text | **[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/)** |
+| Kombinovat elementy | **[MathElementBase.join](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#join)** |
+| Vytvořit zlomky | **[MathElementBase.divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide)** |
+| Přidat exponent nebo subscript | **[setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript)**, **[setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript)** |
+| Přidat funkce | **[function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function)**, **[asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction)** |
+| Přidat odmocniny | **[MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical)** |
+| Přidat limity | **[setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit)**, **[setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit)** |
+| Přidat skripty na levé straně | **[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft)** |
+| Přidat součty a integrály | **[nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary)**, **[integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral)** |
+| Přidat matice | **[MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/)** |
+| Přidat pole rovnic | **[toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray)** |
+| Přidat ohraničovače | **[enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose)** |
+| Přidat pruhy a rámečky | **[overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar)**, **[toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox)** |
+| Seskupit termíny | **[group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group)** |
 
-## **Často kladené dotazy**
+## **Často kladené otázky**
 
 **Mohu upravit existující rovnici v PowerPointu?**
 
-Ano. Otevřete prezentaci, najděte tvar, který obsahuje [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), zavolejte [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) a aktualizujte matematické bloky v tomto odstavci.
+Ano. Otevřete prezentaci, najděte tvar, který obsahuje **[MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/)**, zavolejte **[getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph)** a aktualizujte matematické bloky v tomto odstavci.
 
-**Ukládají se rovnice jako editovatelná matematika v PowerPointu?**
+**Ukládají se rovnice jako editovatelná matematika PowerPointu?**
 
 Ano. Při uložení do PPTX Aspose.Slides zapisuje rovnici jako editovatelný Office math obsah.
 
 **Mohu exportovat rovnice do LaTeXu?**
 
-Ano. Získejte [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) rovnice z jejího [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) a zavolejte [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) pro přímý export. Kompletní příklad najdete v [Export Math Equations from Presentations in Python](/slides/cs/python-java/exporting-math-equations/#export-math-equations-to-latex).
+Ano. Získejte **[MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/)** z jeho **[MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/)** a zavolejte **[MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex)** pro přímý export. Kompletní příklad najdete v **[Export Math Equations from Presentations in Python](/slides/cs/python-java/exporting-math-equations/#export-math-equations-to-latex)**.

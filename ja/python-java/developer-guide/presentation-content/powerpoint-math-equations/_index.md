@@ -1,5 +1,5 @@
 ---
-title: PowerPoint プレゼンテーションに Python で数式を追加
+title: PythonでPowerPointプレゼンテーションに数式を追加
 linktitle: PowerPoint 数式
 type: docs
 weight: 80
@@ -11,40 +11,40 @@ keywords:
 - 数式テキスト
 - 数式を追加
 - 記号を追加
-- 数式を追加
+- 式を追加
 - テキストを追加
 - PowerPoint
 - プレゼンテーション
 - Python
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java を使用して、PowerPoint の PPT および PPTX に数式を挿入および編集できます。OMML のサポート、書式設定コントロール、わかりやすい Python コードサンプルが含まれます。"
+description: "Aspose.Slides for Python via Java を使用して、PowerPoint の PPT および PPTX に数式を挿入・編集できます。OMML のサポート、書式制御、わかりやすい Python コードサンプルを提供します。"
 ---
 ## **概要**
 
-PowerPoint は方程式を Office Math Markup Language (OMML) として保存します。Aspose.Slides for Python via Java を使用すると、分数、根号、関数、極限、N 進演算子、行列、配列、および書式設定された数式ブロックなど、同様の数式コンテンツをプログラムで作成できます。
+PowerPoint は数式を Office Math Markup Language (OMML) として保存します。Aspose.Slides for Python via Java を使用すると、同様の数式コンテンツをプログラムで作成できます：分数、根号、関数、極限、N 変数演算子、行列、配列、そして書式設定された数式ブロック。
 
-PowerPoint では、ユーザーは通常 **Insert > Equation** から数式を追加します:
+PowerPoint では、通常、**挿入 > 数式** から数式を追加します:
 
 ![PowerPoint Insert tab with the Equation command selected](powerpoint-math-equations_1.png)
 
-結果としてスライド上に編集可能な数式テキストが表示されます:
+結果はスライド上の編集可能な数式テキストです:
 
 ![A PowerPoint slide containing an editable math equation](powerpoint-math-equations_2.png)
 
-Aspose.Slides は、次の 3 つの主要オブジェクトを使用して数式テキストを構築します:
+Aspose.Slides は次の 3 つの主要オブジェクトを通じてその数式テキストを構築します:
 
-- 数式シェイプは、[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) で作成され、方程式を含むシェイプです。
-- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) は、シェイプのテキストフレーム内に数式コンテンツを格納します。
-- [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) は、1 つ以上の [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) オブジェクトを含みます。
+- 数式シェイプは、[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) で作成され、数式を含むシェイプです。
+- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) はシェイプのテキストフレーム内に数式コンテンツを格納します。
+- [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) は 1 つ以上の [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) オブジェクトを含みます。
 
-以下の例のほとんどは、コードを短く読みやすく保つために [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) と [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) のフルエントメソッドを使用しています。
+以下の多くの例では、[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) と [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) のフルエントメソッドを使用して、コードを短く読みやすくしています。
 
-MathML エクスポートのシナリオについては、[Export Math Equations from Presentations in Python](/slides/ja/python-java/exporting-math-equations/) を参照してください。
+MathML エクスポートシナリオについては、[Python でのプレゼンテーションから数式をエクスポート](/slides/ja/python-java/exporting-math-equations/) を参照してください。
 
 ## **数式の作成**
 
-この例では [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) を使用して数式シェイプを作成し、ピタゴラスの定理を追加します:
+この例では、[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) を使用して数式シェイプを作成し、ピタゴラスの定理を追加します:
 
 ![The equation c squared equals a squared plus b squared](powerpoint-math-equations_3.png)
 
@@ -81,7 +81,7 @@ finally:
 
 ### **数式ブロックの結合**
 
-式の一部が [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) オブジェクトとして独立して構築されている場合は、[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) を使用して結合します。例では左ブロックに `c² =`、右ブロックに `a² + b²` を構築しています。[setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) は、3 つのべきすべてに対して編集可能な数式上付き文字を作成します。
+数式の一部が [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) オブジェクトとして個別に構築されている場合、[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) を使用して結合します。例では左側のブロックで `c² =`、右側のブロックで `a² + b²` を構築しています。[setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) は、3 つのべきすべてに対して編集可能な数式上付き文字を作成します。
 
 ```python
 import jpype
@@ -117,13 +117,13 @@ finally:
     presentation.dispose()
 ```
 
-[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) は `left_block` 自体を返し、順番どおりに両方の部分を含むようになり、`right_block` は空になります。結合されたブロックは [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) に一度だけ追加します。`equation.pptx` を再度開くと、段落には `c² = a² + b²` を表すブロックが 1 つ含まれ、3 つのべきはすべて数式上付き文字として保持されています。
+[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) は `left_block` 自身を返し、現在は両方のパートが順番に含まれ、`right_block` は空になります。結合されたブロックは [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) に一度だけ追加します。`equation.pptx` を再度開くと、段落には `c² = a² + b²` を表す 1 つのブロックが含まれ、3 つのべきは数式上付き文字として保持されます。
 
-[add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) を `left_block.add(right_block)` のように呼び出すと、ブロックを直接別のブロック内に入れ子にしようとし、`InvalidOperationException` が発生します。
+`left_block.add(right_block)` として [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) を呼び出すと、ブロックを直接別のブロック内に入れ子にしようとして `InvalidOperationException` が発生します。
 
 ## **分数の追加**
 
-[divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) を使用して分数を作成します。[MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/) で分数のスタイルを選択できます。
+[divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) を使用して分数を作成します。[MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/) で分数スタイルを選択できます。
 
 ![A skewed math fraction showing one divided by x](powerpoint-math-equations_4.png)
 
@@ -153,7 +153,7 @@ finally:
     presentation.dispose()
 ```
 
-スタックされた分数には、[MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar) を使用します:
+スタック分数の場合は、[MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar) を使用します:
 
 ```python
 import jpype
@@ -169,7 +169,7 @@ stacked_fraction = MathematicalText("x + 1").divide("y - 1", MathFractionTypes.B
 
 ## **根号の追加**
 
-[radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) を使用して平方根、立方根、またはその他の根号を作成します。現在の要素が基数となり、引数が次数になります。
+[radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) を使用して平方根、立方根、その他の根号を作成します。現在の要素が基底となり、引数が次数になります。
 
 ![An n-th root radical expression with x under the radical sign](powerpoint-math-equations_5.png)
 
@@ -201,11 +201,11 @@ finally:
 
 ### **平方根の次数の表示/非表示**
 
-平方根は明示的に 2 を表示するか、従来の √x 表記を使用できます。[MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) の [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) メソッドでどちらの形式を表示するか制御します。どちらの形式でも、編集可能な数式内で次数 2 と根体 x が保持されます。
+平方根は明示的に 2 を表示するか、従来の √x 表記を使用できます。[MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) の [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) メソッドで表示形式を制御します。どちらの形式でも次数 2 と被根 x は編集可能な数式に保持されます。
 
 ![The same square root with the degree visible on the left and hidden on the right](square-root-degree.png)
 
-この例では同じ平方根を 2 回保存します。`visible-degree.pptx` では 2 が表示され、`hidden-degree.pptx` では非表示になります。
+例では同じ平方根を 2 回保存します。`visible-degree.pptx` では 2 が表示され、`hidden-degree.pptx` では非表示です。
 
 ```python
 import jpype
@@ -238,7 +238,7 @@ finally:
 
 ## **関数と極限の追加**
 
-`sin(x)` や `log(x)` などの関数、またはカスタム関数名には [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) または [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) を使用します。極限の場合は、`lim` を [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) に入れるか、[setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit) を使用します。
+[asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) または [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) を使用して `sin(x)`、`log(x)`、またはカスタム関数名を作成します。極限の場合は、[MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) に `lim` を入れるか、[setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit) を使用します。
 
 ![The limit of x as x approaches infinity](powerpoint-math-equations_8.png)
 
@@ -268,7 +268,7 @@ finally:
     presentation.dispose()
 ```
 
-カスタム関数名の場合は、関数名を現在の要素に設定し、その引数で [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) を呼び出します:
+カスタム関数名を使用する場合は、現在の要素を関数名にし、[function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) に引数を渡します:
 
 ```python
 import jpype
@@ -282,9 +282,9 @@ from asposeslides.api import MathematicalText
 custom_function = MathematicalText("f").function("x + 1")
 ```
 
-## **N 進演算子と積分の追加**
+## **N 変数演算子と積分の追加**
 
-総和、和集合、積集合、その他の大きな演算子には [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) を使用します。積分には [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) を使用します。どちらのメソッドも下限と上限を設定できます。
+[nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) を使用して総和、和集合、積集合、その他の大きな演算子を作成します。[integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) は積分に使用します。両方のメソッドで下限と上限を設定できます。
 
 ![A summation with lower and upper limits](powerpoint-math-equations_7.png)
 
@@ -317,9 +317,9 @@ finally:
     presentation.dispose()
 ```
 
-N 進演算子は、オプションの上下限を持つ大きな演算子向けです。`+`、`-`、`=` などの単純な演算子は通常 [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) で追加し、式に結合します。
+N 変数演算子はオプションの上下限を持つ大きな演算子向けです。`+`、`-`、`=` などの単純な演算子は通常、[MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) で追加し、式に結合します。
 
-積分には、[integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) を使用します:
+積分の場合は、[integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) を使用します:
 
 ```python
 import jpype
@@ -335,9 +335,43 @@ integral_base = MathematicalText("x").join(differential)
 integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 ```
 
+## **複合演算子の作成**
+
+`==` を 2 つのオペランド間の単一演算子として使用するには、両方の等号を含む [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) に対して [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) を呼び出します。得られた [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) で [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) を `True` に設定すると、グループ全体が数式演算子として機能します。デフォルトは `False` です。
+
+[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) はボックス内の改行を制御します。例ではこのオプションをデフォルト値の `True` に明示的に設定し、2 つの等号が一緒に保持されるようにしています。式全体はまだ折り返し可能です。
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathematicalText, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    math_shape = slide.getShapes().addMathShape(20, 20, 300, 60)
+    portion = math_shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+
+    compound_operator = MathematicalText("==").toBox()
+    compound_operator.setOperatorEmulator(True)
+    compound_operator.setNoBreak(True)
+
+    equation = MathematicalText("a").join(compound_operator).join(MathematicalText("b"))
+    portion.getMathParagraph().add(equation)
+
+    presentation.save("compound-operator.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
 ## **行列の追加**
 
-行と列には [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) を使用します。行列はデフォルトで括弧を含まないため、丸括弧、角括弧、波括弧が必要な場合は行列を囲んでください。
+[MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) を使用して行と列を管理します。行列はデフォルトで括弧を含まないため、必要に応じて丸括弧、角括弧、波括弧で囲んでください。
 
 ![A two-row math matrix with one empty cell](powerpoint-math-equations_10.png)
 
@@ -377,13 +411,13 @@ finally:
     presentation.dispose()
 ```
 
-### **既存の行列の編集**
+### **既存行列の編集**
 
-線形代数のレッスンが、前の例で保存された `matrix.pptx` の係数行列から始まるとします。次の演習では、最初の方程式を残し、2 番目を 2 つの新しい方程式に置き換え、変数のセットを見直します。既存の行列を [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) で開くと、まだ有効な係数を保持できます。
+`matrix.pptx` に係数行列が保存されている線形代数の授業を想定します。次の演習では最初の式を保持し、2 つ目を新しい式に置き換え、変数セットを修正します。既存の行列は [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) を通じて開き、まだ有効な係数を保持します。
 
 ![Original two-row coefficient matrix with entries 1, x, and an empty cell in the first row and x, 2, and y in the second](matrix-before-edit.png)
 
-行と列のインデックスは 0 から始まり、各呼び出し時点の行列を指します。インデックス 1 の前に行を挿入すると、元の 2 行目がインデックス 2 に移動します。インデックス 2 の後に挿入すると行が追加されます。インデックス 2 の行を削除すると、元の 2 行目の方程式が削除され、追加された行が 1 つ上に移動します。列も同様にシフトします。
+行と列のインデックスは 0 から始まり、各呼び出し時点の行列を指します。インデックス 1 の前に行を挿入すると、元の第 2 行がインデックス 2 に移動します。インデックス 2 の後に挿入すると行が追加されます。行 2 を削除すると元の第 2 式が削除され、追加された行が上にシフトします。列も同様にシフトします。
 
 ```python
 import jpype
@@ -408,7 +442,7 @@ try:
     matrix.insertColumnAfter(3)
     matrix.deleteColumn(3)
 
-    # 新しいセルは最初は空です。最初に非ゼロの係数を設定します。
+    # 新しいセルは最初は空です。非ゼロの係数を最初に設定します。
     matrix.set_Item(1, 0, MathematicalText("12"))
     matrix.set_Item(1, 1, MathematicalText("1"))
     matrix.set_Item(2, 2, MathematicalText("10"))
@@ -426,13 +460,58 @@ finally:
     presentation.dispose()
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) は最初の列を左揃えにします。[setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) はインデックス 1 から始まる残りの 3 列を右揃えにします。`updated-matrix.pptx` では、行列に 3 つの方程式と 4 つの変数があります。元の 1 行目の係数 `1` と `x` は現在、1 列目と 3 列目に表示されます。
+[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) は最初の列を左揃えにします。[setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) はインデックス 1 から始まる残りの 3 列を右揃えにします。`updated-matrix.pptx` では行列に 3 つの式と 4 つの変数があり、元の第 1 行の係数 `1` と `x` が現在は第 1 列と第 3 列に表示されます。
 
 ![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
 
-## **方程式配列の追加**
+### **行列の行・列間隔の設定**
 
-整列した方程式や垂直に積み重ねた式が必要な場合は、[toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) を使用します。
+例では、最小列幅 48 ポイント、列間隔 12 ポイント、行間隔 1.5 行の 2 × 2 行列の分数を作成します。
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathBlock, MathematicalText, MathMatrix, MathSpacingRules, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    shape = slide.getShapes().addMathShape(20, 40, 300, 180)
+    portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+
+    matrix = MathMatrix(2, 2)
+    matrix.set_Item(0, 0, MathematicalText("1").divide("2"))
+    matrix.set_Item(0, 1, MathematicalText("1").divide("3"))
+    matrix.set_Item(1, 0, MathematicalText("2").divide("3"))
+    matrix.set_Item(1, 1, MathematicalText("3").divide("4"))
+
+    matrix.setMinColumnWidth(960)
+    matrix.setColumnGapRule(MathSpacingRules.Exactly)
+    matrix.setColumnGap(240)
+    matrix.setRowGapRule(MathSpacingRules.Multiple)
+    matrix.setRowGap(3)
+
+    portion.getMathParagraph().add(MathBlock(matrix))
+    
+    presentation.save("matrix-spacing.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) は各列の最小幅をツイップ単位で設定します (20 ツイップ = 1 ポイント)。[setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) は隣接列間にスペースを追加します。これらは 1 列の開始位置から次の列の開始位置までの距離に寄与します。
+
+[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) と [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) は各方向の [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) を選択します。`Exactly` の場合、両方の間隔値はツイップで測定されます。`Multiple` の場合、`setColumnGap` に渡す単位は 0.5 em、[setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap) に渡す単位は半行になります。他の列間隔ルールは `setColumnGap` の値を無視します。
+
+これらの設定は行列内部に適用されます。段落間隔は周囲のテキスト配置を制御します。式配列内の行の間隔については、[Configure Row Spacing](#configure-row-spacing) を参照してください。
+
+## **式配列の追加**
+
+[toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) を使用すると、整列した式や縦方向にスタックした式を作成できます。
 
 ![A vertical math array with x above y](powerpoint-math-equations_11.png)
 
@@ -462,11 +541,11 @@ finally:
     presentation.dispose()
 ```
 
-### **配列を周囲の要素と整列させる**
+### **配列と周囲要素の整列**
 
-[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) は、配列の垂直方向の配置を隣接する数式要素に対して制御します。以下の例では、最初の行、配列の中心、最後の行での配置を比較しています。
+[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) は配列の垂直整列を隣接する数式要素に対して制御します。以下の例は、最初の行、配列の中心、最後の行での整列を比較しています。
 
-以下の例は、3 行で `A=` と `=B` という隣接要素を持つ同一の配列を 3 つ作成します。すべての数式テキストは 24 ポイントの Cambria Math を使用しています。配列の配置だけが変わります。
+次の例は、3 行で構成された同一配列を 3 つ作成し、隣接要素 `A=` と `=B` をそれぞれ付加しています。すべての数式テキストは Cambria Math の 24 ポイントで、配列の整列だけが異なります。
 
 ```python
 import jpype
@@ -520,17 +599,17 @@ finally:
     presentation.dispose()
 ```
 
-以下の比較は、PowerPoint で保存されたプレゼンテーションを示しています。各配列の横にある `A=` と `=B` の位置に注意してください。
+以下の比較は PowerPoint で保存されたプレゼンテーションを示しています。`A=` と `=B` の位置が各配列の横にどのように配置されているかをご確認ください。
 
 ![Equation arrays in PowerPoint with Top, Center, and Bottom alignment and identical neighboring elements](equation-array-alignment.png)
 
 ### **行間隔の設定**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) は、配列内の行の間隔ルールを選択します。[setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) は明示的な間隔ルールの数値を指定し、プリセットルールでは無視されます。
+[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) は配列内の行間隔ルールを選択します。[setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) は明示的な数値を提供し、プリセットルールでは無視されます。
 
-正確な間隔の場合、値はポイントで測定されます。比例間隔の場合は半行単位で測定され、例の値 `3` は 1.5 行に相当します。明示的な値を指定する際は両方のプロパティを設定してください。数値だけを変更しても間隔ルールは選択されません。
+正確な間隔の場合、値はポイントで測定されます。比例間隔の場合、半行単位で測定され、例の `3` は 1.5 行に相当します。明示的な値を指定する場合は両方のプロパティを設定してください。数値だけを変更しても間隔ルールは選択されません。
 
-以下の例では、同じ方程式、配置、フォント設定で 5 つのプレゼンテーションを保存します。最初の 3 つはプリセットを使用し、最後の 2 つは明示的な値を示しています。
+以下の例は同一の式、整列、フォント設定で 5 つのプレゼンテーションを保存します。最初の 3 つはプリセット、残りの 2 つは明示的な値を示しています。
 
 ```python
 import jpype
@@ -574,7 +653,7 @@ for name, rule, spacing in settings:
         presentation.dispose()
 ```
 
-配列の行間隔は段落間隔とは別です。[setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) と [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) は、配列行間ではなく、含む段落の前後にスペースを追加します。同様に、[MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) は数式段落全体の水平位置を設定し、配列の垂直配置設定を置き換えるものではありません。
+配列の行間隔は段落間隔とは別です。[setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) と [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) は配列を含む段落の前後にスペースを追加し、配列行間には影響しません。同様に、[MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) は数式段落全体の水平位置を決め、配列の垂直整列設定を置き換えるものではありません。
 
 ## **三角関数の追加**
 
@@ -608,9 +687,9 @@ finally:
     presentation.dispose()
 ```
 
-## **添字と上付き文字の追加**
+## **下付き文字と上付き文字の追加**
 
-インデックスやべき乗には、添字と上付き文字のヘルパーを使用します。インデックスを基底の左側に表示する必要がある場合は、[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) を使用します。
+インデックスや指数のために下付き文字・上付き文字ヘルパーを使用します。インデックスを基底の左側に表示する必要がある場合は、[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) を使用します。
 
 ![A capital Y with left-side subscript 1 and superscript n](powerpoint-math-equations_9.png)
 
@@ -640,11 +719,11 @@ finally:
     presentation.dispose()
 ```
 
-### **右添字と右上付き文字の揃え**
+### **右側下付き文字と上付き文字の整列**
 
-添字と上付き文字が同じ基底を共有する場合は、[MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/) を使用します。その [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) メソッドで水平方向の位置を制御します。デフォルトの `False` では、各スクリプトは基底の輪郭に従います。`True` にすると、スクリプトは同じ水平位置から開始します。
+同一基底で下付き文字と上付き文字を共有する場合は、[MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/) を使用します。その [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) メソッドで水平位置を制御します。デフォルトの `False` では各スクリプトが基底の輪郭に沿います。`True` にすると両スクリプトは同じ水平位置から開始します。
 
-この例では、同一の編集可能な式を 2 つ横に並べます。どちらも 72 ポイントの Cambria Math で、添字 1 と上付き 2 を持つ数学的イタリック f (U+1D453) を使用しています。f の傾きにより、違いが PowerPoint で視覚的に確認できます。例を実行する前に Cambria Math をインストールしてください。
+この例では同一の編集可能な式を 2 つ並べています。どちらも 72 ポイント Cambria Math の斜体 f (U+1D453) に下付き 1 と上付き 2 を付与しています。f の傾きにより PowerPoint で違いが見えます。例を実行する前に Cambria Math をインストールしてください。
 
 ```python
 import jpype
@@ -687,11 +766,11 @@ finally:
 
 ![Two editable expressions in PowerPoint with setAlignScripts set to False on the left and True on the right](aligned-scripts.png)
 
-左側では、添字が上付き文字より左側に開始し、f の輪郭に沿っています。右側では、2 つのスクリプトの左端が揃っています。
+左側では下付き文字が基底の輪郭に沿って左に伸び、右側では両スクリプトの左端が揃っています。
 
 ## **区切り記号の追加**
 
-[enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) を使用して式を区切り記号で囲みます。複数の要素を含む区切り式には、区切り文字を設定することもできます。
+[enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) を使用して式を区切り記号で囲みます。複数要素を含む区切り式には区切り文字を設定することもできます。
 
 ![A delimiter expression containing x, y, and z separated by vertical bars](powerpoint-math-equations_13.png)
 
@@ -722,11 +801,11 @@ finally:
     presentation.dispose()
 ```
 
-### **区切り記号のサイズと揃え**
+### **区切り記号のサイズと整列**
 
-`True` を [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) に渡すと、長いオペランドに合わせて括弧が拡大します。`False` を渡すと通常サイズのままです。[setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) を、2 つの [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/) のいずれかと共に使用します。`Centered` は等号の中央を通る数式軸上で括弧を中央揃えにし、`Match` は囲まれた内容に合わせて揃えます。これらの設定は区切り記号のみへ影響し、内部の式は変わりません。
+[setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) に `True` を渡すと、縦に高いオペランドに合わせて括弧が伸長します。`False` を渡すと通常サイズのままです。[setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) と 2 つの [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/) 値を使用します。`Centered` は括弧を数式軸（＝ の中央）に中心付け、`Match` は括弧を囲む内容に合わせます。両設定は区切り記号のみに影響し、式自体は変わりません。
 
-この例では、`x` の指数に分数を置き、式がベースラインより上方に大きく伸びるようにしています。4 つの方程式すべてが同じ括弧とフォント設定を使用しています。
+例では分数を `x` の指数に置き、式がベースライン上方に伸びるようにしています。4 つの式すべてで同じ括弧とフォント設定を使用しています。
 
 ```python
 import jpype
@@ -759,15 +838,15 @@ finally:
     presentation.dispose()
 ```
 
-PowerPoint で行を比較すると、拡大効果が確認できます。上段では、括弧が指数を囲むように拡大され、両形状で同じように見えます。下段では拡大が無効です。左側の小さな括弧（`Centered`）は等号に揃い、右側（`Match`）は式の上部に位置します。
+PowerPoint で行を比較すると、上段では括弧が指数を囲むように伸長し、両形状で同様に見えます。下段では伸長がオフになり、左側の小さい括弧（`Centered`）は等号に合わせ、右側の括弧（`Match`）は式の上部に高く位置します。
 
 ![Four equations in PowerPoint with delimiter growth enabled above and disabled below, and Centered on the left and Match on the right](delimiter-sizing.png)
 
-## **境界ボックスの追加**
+## **枠付きボックスの追加**
 
-分数に対して [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) を呼び出すと、式全体を枠で囲みます。返される [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) はデフォルトで四辺すべてを表示します。個別の辺を非表示にするには、[setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop)、[setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom)、[setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft)、[setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) を使用します。
+分数に対して [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) を呼び出すと、式全体を枠で囲むことができます。返される [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) はデフォルトで 4 辺すべてが表示されます。[setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop)、[setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom)、[setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft)、[setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) で個別に非表示にできます。
 
-この例では、同じ分数を 1 スライドに 6 つ配置します。打ち消しを示すために、4 つの辺すべてを非表示にし、右上がりの対角線 (↗) 用に [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) に `True` を渡すか、右下がりの対角線 (↘) 用に [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) に `True` を渡します。また、[setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) や [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) を、表示する辺の組み合わせで使用できます。
+例では同一分数を 6 個スライドに配置しています。取り消し線を示すために、4 辺すべてを非表示にし、右上がりの対角線 (↗) 用に [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) を `True` に、左下がりの対角線 (↘) 用に [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) を使用しています。また、[setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) や [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) を組み合わせて、表示する側を自由に選択できます。
 
 ```python
 import jpype
@@ -816,22 +895,22 @@ finally:
 
 ![Six editable fractions in PowerPoint. Top row: full border, bottom and left sides, rising diagonal. Bottom row: falling diagonal, horizontal strike, vertical strike with a full border.](border-box-fractions.png)
 
-この分数では、横方向の打ち消し線が分数線と重なります。縦方向の打ち消し線は分子と分母の両方を横切り、周囲の枠は表示されたままです。これらの線は式全体を装飾します。普通のテキストの打ち消しはテキストランの文字に適用されます。PowerPoint でプレゼンテーションを再度開いても、分子と分母は個別に編集可能です。
+この分数では水平の取り消し線が分数線と重なります。垂直の取り消し線は分子と分母の両方を横切り、周囲の枠は表示されたままです。これらの線は式全体を装飾します。通常のテキスト取り消しは文字ランに対して適用されます。PowerPoint でプレゼンテーションを再度開いても、分子と分母は個別に編集可能です。
 
-## **Phantom 要素で表示とレイアウトを制御**
+## **ファントム要素で可視性とレイアウトを制御**
 
-式を [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) でラップすると、表示と式への寄与スペースを個別に制御できます。[MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) のメソッドは以下を制御します:
+式全体を [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) でラップすると、可視性と式が占有するスペースを個別に制御できます。[MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) のメソッドは以下を制御します:
 
 | メソッド | 効果 |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | `False` を渡すと式を非表示にします。以下の対応するメソッドが `True` を受け取らない限り、サイズはレイアウトに寄与し続けます。 |
-| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | 式の横幅をゼロとみなすことで、隣接要素がより近づくようにします。 |
-| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | ベースライン上部の高さ（上昇部）をゼロとみなします。これにより、隣接要素上部の空間が削減されます。 |
-| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | ベースライン下部の深さ（下降部）をゼロとみなします。これにより、式下の分数線や他のコンテンツが隣接要素に近づきます。 |
+| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | `False` を渡すと式を非表示にします。対応するメソッドで `True` にしない限り、寸法はレイアウトに寄与し続けます。 |
+| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | 式の水平幅を 0 とみなすことで、隣接要素をより近づけます。 |
+| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | ベースライン上部の高さ（上昇部）を 0 とみなします。これにより隣接要素上部の余白が減ります。 |
+| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | ベースライン下部の深さ（下降部）を 0 とみなします。これにより分数線や他のコンテンツが下部で近付く可能性があります。 |
 
-ベースラインは、通常の数学文字が置かれる基準線です。コンテンツを非表示にしてもサイズは残り、サイズをゼロとみなしても式は削除されません。基になる式は [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase) で取得可能です。[setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) に `True` を渡すと再表示され、サイズ設定はそのまま保持されます。
+ベースラインは通常の数式文字が配置される基準線です。コンテンツを非表示にしても寸法は残り、寸法を 0 としても式自体は削除されません。元の式は [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase) で取得可能です。[setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) に `True` を渡すと再表示され、寸法設定は保持されたままです。
 
-以下の例では、5 つの横並びバリアントを作成します：表示される分数、スペースを保持したまま非表示の分数、そして 1 つの次元をゼロとした 3 つの非表示分数です。各バリアントは同じ周囲式と 24 ポイントの Cambria Math を使用します。すべての数式シェイプは同じ上位置で、灰色のガイドで示されています。外側の分数の分子に phantom を配置すると、垂直レイアウトの変化が見やすくなります。
+以下の例は 5 つの横並びバリエーションを作成します：表示された分数、スペースを確保した非表示分数、そして 3 つの次元が 0 に設定された非表示分数です。各バリエーションは同一の周囲式と 24 ポイント Cambria Math を使用しています。すべての式シェイプは同じ上位置に配置され、グレーのガイドで示されています。外側の分数の分子にファントムを配置すると、垂直レイアウトの変化が見やすくなります。
 
 ```python
 import jpype
@@ -903,9 +982,9 @@ finally:
 
 ![Five equations in PowerPoint comparing a visible fraction, a hidden fraction that reserves space, and hidden fractions with ZeroWidth, ZeroAsc, or ZeroDesc enabled](math-phantom.png)
 
-## **項のグループ化**
+## **用語のグループ化**
 
-[group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) を使用して、式の上または下にグループ化文字を配置します。グループ化された項にラベルを付けるには、リミットを追加します。
+[group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) を使用して、式の上または下にグループ文字を配置します。ラベル付きの上限を追加してグループ化された項目に名前を付けることができます。
 
 ![The expression x plus y grouped with the label any text below it](powerpoint-math-equations_15.png)
 
@@ -937,7 +1016,7 @@ finally:
 
 ## **数式要素の書式設定**
 
-書式設定ヘルパーは、式を明確にする場合にのみ使用してください。例として、[overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) は数式要素の上にバーを配置します。
+書式設定ヘルパーは式を明確にする場合にのみ使用してください。例として、[overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) は数式要素の上にバーを配置します。
 
 ![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
 
@@ -967,11 +1046,11 @@ finally:
     presentation.dispose()
 ```
 
-### **既存の式のテキスト書式設定**
+### **既存数式のテキスト書式設定**
 
-既存の式全体のテキストを書式設定するには、各数式ブロックの要素ツリーを走査します。[MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) は直接の子要素のみを返すため、再帰的に呼び出して分数、添字・上付き文字、根号、その他の入れ子構造内のテキストにアクセスします。開始要素が [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) の場合も、現在の要素とその子要素をチェックしてください。
+既存の数式全体のテキストを書式設定するには、各数式ブロックの要素ツリーを走査します。[MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) は直下の子要素のみを返すため、分数、スクリプト、根号、その他の入れ子構造内のテキストに到達するには再帰的に呼び出します。開始要素が [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) の場合も含めるよう、現在の要素とその子要素の両方をチェックします。
 
-この例では、`input.pptx` に `z = xᵢ / ∛y` のような式が含まれていると想定しています。分子に添字、分母に根号を持つ分数です。ブロックのトップレベル要素だけを処理すると、分数内部のテキストが欠落します。例ではスライドのテキストフレームから数式部分を見つけ、[MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) でブロックにアクセスし、各テキスト要素の [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) メソッドを通じて [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) でフォントサイズを 28 ポイントに設定します。
+この例は、`input.pptx` に `z = xᵢ / ∛y` のような式が含まれていると想定し、分子に下付き、分母に根号を持つ分数を含みます。ブロックのトップレベル要素だけを処理すると、分数内部のテキストは見逃されます。例ではスライドのテキストフレーム内の数式部分を検出し、[MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) でブロックにアクセスし、各テキスト要素の [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) メソッドで [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) を呼び出してフォントサイズを 28 ポイントに設定します。
 
 ```python
 import jpype
@@ -1012,7 +1091,7 @@ finally:
     presentation.dispose()
 ```
 
-保存されたプレゼンテーションには、処理された各式のすべてのレベルで更新されたテキスト書式が含まれ、テキスト内容と数式構造は保持されています。
+保存されたプレゼンテーションは、各処理された式のすべてのレベルで更新されたテキスト書式を保持し、テキスト内容と数式構造はそのままです。
 
 ## **クイックリファレンス**
 
@@ -1021,28 +1100,28 @@ finally:
 | 数式テキストの作成 | [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) |
 | 要素の結合 | [MathElementBase.join](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#join) |
 | 分数の作成 | [MathElementBase.divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) |
-| 上付き文字または下付き文字の追加 | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
+| 上付き・下付きの追加 | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
 | 関数の追加 | [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function), [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) |
 | 根号の追加 | [MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) |
 | 極限の追加 | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
 | 左側スクリプトの追加 | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
-| 総和と積分の追加 | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
+| 総和・積分の追加 | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
 | 行列の追加 | [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) |
-| 方程式配列の追加 | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
+| 式配列の追加 | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
 | 区切り記号の追加 | [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) |
-| バーと境界の追加 | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
-| 項のグループ化 | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
+| バーと枠の追加 | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
+| 用語のグループ化 | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
 
 ## **FAQ**
 
-**既存の PowerPoint の方程式を編集できますか？**
+**既存の PowerPoint の数式を編集できますか？**
 
-はい。プレゼンテーションを開き、[MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) を含むシェイプを見つけ、[getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) を呼び出して、その段落の数式ブロックを更新します。
+はい。プレゼンテーションを開き、[MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) を含むシェイプを見つけ、[getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) を呼び出して、その段落内の数式ブロックを更新します。
 
-**方程式は編集可能な PowerPoint の数式として保存されますか？**
+**数式は編集可能な PowerPoint の数式として保存されますか？**
 
-はい。PPTX で保存すると、Aspose.Slides は方程式を編集可能な Office 数式コンテンツとして書き込みます。
+はい。PPTX に保存すると、Aspose.Slides は数式を編集可能な Office 数式コンテンツとして書き込みます。
 
-**方程式を LaTeX にエクスポートできますか？**
+**数式を LaTeX にエクスポートできますか？**
 
-はい。式の [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) から [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) を取得し、[MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) を呼び出すことで直接エクスポートできます。完全な例については、[Export Math Equations from Presentations in Python](/slides/ja/python-java/exporting-math-equations/#export-math-equations-to-latex) を参照してください。
+はい。[MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) を [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) から取得し、[MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) を呼び出すと直接エクスポートできます。完全な例については、[Python でのプレゼンテーションから数式をエクスポート](/slides/ja/python-java/exporting-math-equations/#export-math-equations-to-latex) を参照してください。
