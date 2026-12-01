@@ -1,32 +1,32 @@
 ---
-title: Применение эффектов форм в презентациях на .NET
-linktitle: Эффект формы
+title: Применение эффектов фигур в презентациях на .NET
+linktitle: Эффект фигуры
 type: docs
 weight: 30
 url: /ru/net/shape-effect/
 keywords:
-- эффект формы
+- эффект фигуры
 - эффект тени
 - эффект отражения
 - эффект свечения
-- эффект мягких краёв
+- эффект мягких краев
 - формат эффекта
 - PowerPoint
 - презентация
 - .NET
 - C#
 - Aspose.Slides
-description: "Трансформируйте ваши файлы PPT и PPTX с помощью расширенных эффектов форм, используя Aspose.Slides для .NET — создавайте эффектные, профессиональные слайды за секунды."
+description: "Преобразуйте файлы PPT и PPTX с помощью продвинутых эффектов фигур, используя Aspose.Slides для .NET — создавайте яркие, профессиональные слайды за секунды."
 ---
 ## **Введение**
 
-В то время как эффекты в PowerPoint можно использовать, чтобы выделить форму, они отличаются от [заполнений](/slides/ru/net/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint можно создавать убедительные отражения на форме, распространять светящуюся ауру формы и т. д.
+Хотя эффекты в PowerPoint можно использовать, чтобы выделить форму, они отличаются от [заполнений](/slides/ru/net/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint можно создавать правдоподобные отражения на форме, распространять сияние формы и т.д.
 
 ![Эффект формы](shape-effect.png)
 
-PowerPoint предоставляет шесть эффектов, которые можно применить к формам. Вы можете применить один или несколько эффектов к форме.
+PowerPoint предоставляет шесть эффектов, которые можно применять к формам. Вы можете применить один или несколько эффектов к форме.
 
-Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине в PowerPoint есть варианты в разделе **Preset**. Параметры Preset по сути представляют собой известную красивую комбинацию двух или более эффектов. Таким образом, выбрав набор, вам не придётся тратить время на испытание или комбинирование разных эффектов, чтобы найти хорошую комбинацию.
+Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине в PowerPoint есть параметры под **Preset**. Параметры Preset представляют собой, по сути, известную хорошую комбинацию двух и более эффектов. Таким образом, выбирая предустановку, вам не придётся тратить время на тестирование или комбинирование различных эффектов, чтобы найти хорошую комбинацию.
 
 Aspose.Slides предоставляет свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/), которые позволяют применять те же эффекты к формам в презентациях PowerPoint.
 
@@ -36,9 +36,9 @@ Aspose.Slides для .NET поддерживает внешние и внутр�
 
 ### **Применить внешнюю тень**
 
-Используйте внешнюю тень, чтобы карта или панель выделялись на фоне слайда. Тень выходит за пределы границ формы, создавая впечатление, что форма поднята над слайдом. Отрегулируйте её цвет, направление, расстояние и радиус размытия, чтобы соответствовать освещению и стилю вашего шаблона.
+Используйте внешнюю тень, чтобы выделить карточку или панель на фоне слайда. Тень выходит за пределы краев формы, создавая впечатление, что форма поднята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия, чтобы они соответствовали освещению и стилю вашего шаблона.
 
-Этот код C# показывает, как применить [внешний эффект тени](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) к прямоугольнику:
+Этот код C# показывает, как применить [эффект внешней тени](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) к прямоугольнику:
 
 ```c#
 using System.Drawing;
@@ -59,11 +59,11 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Эффект тени](shadow_effect.png)
 
-#### **Контролировать направление тени при вращении формы**
+#### **Управление направлением тени при вращении формы**
 
-По умолчанию [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) имеет значение `true`, поэтому тень вращается вместе с формой. Чтобы формы с разными вращениями выглядели освещёнными из одного и того же направления, установите это свойство в `false` и задайте их теням одинаковое [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
+По умолчанию [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) имеет значение `true`, поэтому тень вращается вместе с формой. Чтобы формы с разными вращениями выглядели освещёнными из одного направления, установите это свойство в `false` и задайте их теням одинаковое [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
-В примере создаются две стрелки с серыми тенями, смещёнными вправо (`Direction = 0`). Затем слайд дублируется и обе стрелки вращаются на 90° по часовой стрелке.
+В примере создаются две стрелки с серыми тенями, смещёнными вправо (`Direction = 0`). Затем дублируется слайд и обе стрелки вращаются на 90° по часовой стрелке.
 
 ```csharp
 using System.Drawing;
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-На втором слайде левая стрелка отбрасывает тень вниз, а правая стрелка всё ещё отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
+На втором слайде левая стрелка отбрасывает свою тень вниз, тогда как правая стрелка по‑прежнему отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
 
-![Отображение PowerPoint до и после вращения на 90°. Обе тени изначально находятся справа. После вращения тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
+![Отображение PowerPoint до и после вращения на 90°. Обе тени начинаются справа. После вращения тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
 
 ### **Применить внутреннюю тень**
 
-При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карте или панели вдавленное состояние. Внешняя тень выходит за пределы формы и делает её поднятой, тогда как внутренняя тень затемняет внутреннюю часть её краёв.
+При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карточке или панели вдавленное оформление. Внешняя тень выходит за пределы формы и делает её выглядящей поднятой, в то время как внутренняя тень затемняет внутреннюю сторону её краёв.
 
 Вызовите [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/), затем настройте [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Большие значения дают более мягкие края.
 
-Этот пример C# создаёт светло‑голубую карту с темно‑серой внутренней тенью и сохраняет её как файл PPTX:
+Этот пример на C# создаёт светло‑голубую карточку с тёмно‑серой внутренней тенью и сохраняет её как файл PPTX:
 
 ```csharp
 using System.Drawing;
@@ -138,7 +138,7 @@ presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 
 ### **Применить, изменить и удалить предустановленную тень**
 
-Вызовите [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) и установите [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) в именованный [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Чтобы переключить стили, измените предустановку для той же формы. Вызовите [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) для удаления тени при сохранении заливки и контура.
+Вызовите [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) и задайте [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) в виде именованного [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Чтобы переключать стили, изменяйте предустановку на той же форме. Вызовите [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) для удаления тени, сохраняя заполнение и контур.
 
 В этом примере сохраняется копия прямоугольника на каждом этапе. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень выше и слева от прямоугольника, а 45° размещает вторую ниже и справа.
 
@@ -182,13 +182,13 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| Исходный | Первый набор | Второй набор | После удаления |
+| Исходный | Первая предустановка | Вторая предустановка | После удаления |
 | :---: | :---: | :---: | :---: |
 | ![Без тени](preset_shadow_original.png) | ![Тень сверху‑слева](preset_shadow_top_left.png) | ![Тень снизу‑справа](preset_shadow_bottom_right.png) | ![Без тени после удаления](preset_shadow_removed.png) |
 
 ## **Применить эффект отражения**
 
-Чтобы применить эффект отражения в Aspose.Slides для .NET, вы можете добавить зеркальное отражение к формам, регулируя такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает эстетический вид ваших презентаций, придавая формам более отполированный и изысканный вид. Его легко реализовать с помощью простого кода, позволяющего быстро применять его к нескольким элементам для согласованного дизайна.
+Чтобы применить эффект отражения в Aspose.Slides для .NET, вы можете добавить зеркальное отражение к формам, регулируя такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает эстетический вид ваших презентаций, придавая формам более изысканный и утончённый вид. Его легко реализовать простым кодом, позволяющим быстро применять его к нескольким элементам для согласованного дизайна.
 
 Этот код C# показывает, как применить [эффект отражения](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) к форме:
 
@@ -211,9 +211,66 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![Эффект отражения](reflection_effect.png)
 
+### **Управление затуханием отражения**
+
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) и [EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) задают **где** начинается и заканчивается затухание, в процентах от расстояния вдоль градиента. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) и [EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) задают **насколько непрозрачным** является отражение в этих позициях. Например, при позициях 0% и 50% и непрозрачностях 80% и 0% отражение начинается с 80% непрозрачности и к середине градиента становится полностью прозрачным.
+
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) устанавливает угол, под которым отражение смещено от формы. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) задает угол, вдоль которого меняется непрозрачность. В примере все пять отражений размещены под их прямоугольниками и имеют одинаковый масштаб, расстояние и размытие.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![Пять помеченных прямоугольников в одном ряду. Первые четыре отражения затухают вниз, а последнее — вправо.](reflection_fade.png)
+
+Иллюстрация показывает пять настроек слева направо.
+
+- **Базовый.** Непрозрачность уменьшается от 80% до 0% на всей высоте отражения.
+- **Позднее начало.** Верхняя половина остаётся с непрозрачностью 80%. Затухание начинается в середине.
+- **Раннее окончание.** Отражение достигает 0% непрозрачности в середине, оставляя нижнюю половину прозрачной.
+- **Разные непрозрачности.** Затухание охватывает всю высоту, начиная с 50% непрозрачности и заканчивая 25%, так что нижний край остаётся видимым.
+- **Горизонтальное затухание.** Сравните последний прямоугольник с базовым слева. Обе отражения смещены вниз на 90°. Изменение угла затухания с 90° на 0° поворачивает градиент вправо.
+
 ## **Применить эффект свечения**
 
-Чтобы применить эффект свечения к форме в Aspose.Slides для .NET, вы можете добавить мягкое, светящееся сияние вокруг форм, регулируя свойства, такие как цвет и размер. Этот эффект помогает выделить формы и добавляет привлекательный, привлекающий внимание визуальный элемент в вашу презентацию. Его легко реализовать с минимумом кода, улучшая общий вид ваших слайдов.
+Чтобы применить эффект свечения к форме в Aspose.Slides для .NET, вы можете добавить мягкую светящуюся ауру вокруг форм, регулируя такие свойства, как цвет и размер. Этот эффект помогает выделить формы и добавляет привлекательный, притягательный визуальный элемент в вашу презентацию. Его легко реализовать с минимальным кодом, улучшая общий вид ваших слайдов.
 
 Этот код C# показывает, как применить [эффект свечения](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) к форме:
 
@@ -235,9 +292,9 @@ presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 
 ![Эффект свечения](glow_effect.png)
 
-## **Применить эффект мягких краёв**
+## **Применить эффект мягких краев**
 
-Чтобы применить эффект мягких краёв в Aspose.Slides для .NET, вы можете создать плавный размытой переход вокруг краёв формы. Этот эффект придаёт более изысканный и тонкий вид, идеально подходящий для дизайнов, требующих нежного, более мягкого внешнего вида. Вы можете легко регулировать такие параметры, как радиус, чтобы достичь желаемого эффекта для различных форм в презентации.
+Чтобы применить эффект мягких краев в Aspose.Slides для .NET, вы можете создать плавный, размытый переход вокруг краёв формы. Этот эффект придаёт более subtile и изысканный вид, идеально подходящий для дизайнов, которым нужен нежный, более мягкий вид. Вы легко можете регулировать параметры, такие как радиус, чтобы достичь нужного эффекта на различных формах в вашей презентации.
 
 Этот код C# показывает, как применить [мягкие края](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) к форме:
 
@@ -255,19 +312,19 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Эффект мягких краёв](soft_edges_effect.png)
+![Эффект мягких краев](soft_edges_effect.png)
 
 ## **Применить эффект размытия**
 
-Используйте размытие формы, чтобы смягчить заливку и контур формы, при этом оставляя форму редактируемой. Вызовите [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при этом большие значения дают более сильное размытие. Радиус, равный нулю, не изменяет внешний вид.
+Используйте размытие формы, чтобы смягчить заполнение и контур формы, оставляя форму редактируемой. Вызовите [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при этом большие значения дают сильнее размытие. Радиус, равный нулю, не изменяет внешний вид.
 
-Параметр [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) управляет видимыми границами эффекта. При `false` размытие ограничивается оригинальными границами отрисовки, включая контур. При `true` размытие может выходить за эти границы. Ни один из параметров не меняет позицию или размеры формы.
+Параметр [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) управляет видимыми границами эффекта. При `false` размытие обрезается до исходных нарисованных границ, включая контур. При `true` размытие может выходить за эти границы. Ни одна из настроек не изменяет положение или размеры формы.
 
-Сравнение ниже использует одинаковую заливку, контур и размеры формы на протяжении всего примера. В верхнем ряду используется `grow = false`; в нижнем ряду — `grow = true`.
+Сравнение ниже использует одинаковое заполнение, контур и размеры формы на всех примерах. В верхнем ряду `grow = false`; в нижнем ряду `grow = true`.
 
-![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов, при отключённом и включённом Grow](shape_blur_comparison.png)
+![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов, с отключённым и включённым ростом](shape_blur_comparison.png)
 
-Этот пример C# создаёт оранжевый прямоугольник с тёмно‑синим контуром, применяет размытие в 5 пунктов, а затем обновляет его до размытия в 15 пунктов, снова вызывая [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/). Он сохраняет оба состояния размытия, затем вызывает [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) и сохраняет форму без размытия.
+Этот пример на C# создаёт оранжевый прямоугольник с тёмно‑синим контуром, применяет размытие радиусом 5 пунктов, а затем обновляет его до размытия радиусом 15 пунктов, снова вызывая [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/). Он сохраняет оба размазанных состояния, затем вызывает [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) и сохраняет форму без размытия.
 
 ```csharp
 using System.Drawing;
@@ -294,13 +351,13 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-Размытие формы воздействует одновременно на заливку и контур. Эффект мягких краёв размывает края формы, тогда как размытие тени смягчает только тень. Эффекты преобразования изображения работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов формы без преобразования формы в изображение.
+Размытие формы воздействует одновременно на заполнение и контур. Эффект мягких краев размывает края формы, тогда как размытие тени смягчает только тень. Эффекты трансформации изображения работают с содержимым изображения; в этом примере размытие применяется непосредственно к формату эффектов формы без преобразования её в изображение.
 
 ## **Применить наложение заливки**
 
-У формы [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) определяет её базовую заливку. Вызовите [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/), чтобы добавить вторую заливку. Используйте [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) из [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/), чтобы задать цвет наложения. Его свойство [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) принимает значение [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/), которое управляет способом комбинирования двух заливок.
+У формы [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) определяет её базовую заливку. Вызовите [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) чтобы добавить вторую заливку. Используйте [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) из [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) для установки цвета наложения. Его свойство [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) принимает значение [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/), которое контролирует, как комбинируются две заливки.
 
-В примере сохраняется исходный синий прямоугольник для сравнения. На копию наносится сплошное коралловое наложение, затем на следующую копию изменяется только режим смешения. На последней копии [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) удаляет наложение, раскрывая базовую заливку.
+В примере оригинальный синий прямоугольник сохраняется для сравнения. На копию применяется сплошное коралловое наложение, затем на следующую копию меняется только режим смешивания. На последней копии [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) удаляет наложение, раскрывая базовую заливку.
 
 ```csharp
 using System.Drawing;
@@ -334,20 +391,20 @@ removed.EffectFormat.DisableFillOverlayEffect();
 presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
 ```
 
-В PowerPoint режим `Multiply` затемняет синий прямоугольник, а `Screen` осветляет его. После удаления наложения последний прямоугольник соответствует исходному.
+В PowerPoint `Multiply` затемняет синий прямоугольник, а `Screen` осветляет его. После удаления наложения последний прямоугольник совпадает с оригиналом.
 
-![Четыре прямоугольника в PowerPoint слева направо: исходный синий, затемнённый с помощью Multiply, осветлённый с помощью Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
+![Четыре прямоугольника в PowerPoint слева направо: оригинальный синий, затемнённый с помощью Multiply, осветлённый с помощью Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
 
-## **Часто задаваемые вопросы**
+## **FAQ**
 
-**Могу ли я применить несколько эффектов к одной и той же форме?**
+**Могу ли я применить несколько эффектов к одной форме?**
 
 Да, вы можете комбинировать разные эффекты, такие как тень, отражение и свечение, на одной форме, чтобы создать более динамичный вид.
 
-**К каким формам я могу применять эффекты?**
+**К каким формам можно применять эффекты?**
 
-Эффекты можно применять к различным формам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и многое другое.
+Вы можете применять эффекты к различным формам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и другие.
 
-**Могу ли я применять эффекты к сгруппированным формам?**
+**Можно ли применять эффекты к сгруппированным формам?**
 
 Да, вы можете применять эффекты к сгруппированным формам. Эффект будет применён ко всей группе.

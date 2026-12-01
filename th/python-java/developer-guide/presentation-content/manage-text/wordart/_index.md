@@ -1,5 +1,5 @@
 ---
-title: สร้างและประยุกต์ใช้เอฟเฟ็กต์ WordArt ใน Python ผ่าน Java
+title: สร้างและใช้เอฟเฟกต์ WordArt ใน Python ผ่าน Java
 linktitle: WordArt
 type: docs
 weight: 110
@@ -8,30 +8,30 @@ keywords:
 - WordArt
 - สร้าง WordArt
 - เทมเพลต WordArt
-- เอฟเฟ็กต์ WordArt
-- เอฟเฟ็กต์เงา
+- เอฟเฟกต์ WordArt
+- เอฟเฟกต์เงา
 - เอฟเฟ็กต์การสะท้อน
-- เอฟเฟ็กต์แสงเรืองแสง
-- การแปลง WordArt
-- เอฟเฟ็กต์ 3D
-- เอฟเฟ็กต์เงานอก
-- เอฟเฟ็กต์เงาภายใน
+- เอฟเฟกต์แสงเรืองแสง
+- การแปลงรูป WordArt
+- เอฟเฟกต์ 3 มิติ
+- เอฟเฟกต์เงานอก
+- เอฟเฟกต์เงาภายใน
 - PowerPoint
 - งานนำเสนอ
 - Python
 - Java
 - Aspose.Slides
-description: "สร้างและปรับแต่งเอฟเฟ็กต์ WordArt ใน Aspose.Slides สำหรับ Python ผ่าน Java คู่มือขั้นตอนนี้ช่วยนักพัฒนาปรับปรุงงานนำเสนอด้วยข้อความระดับมืออาชีพใน Python ผ่าน Java"
+description: "สร้างและปรับแต่งเอฟเฟกต์ WordArt ใน Aspose.Slides สำหรับ Python ผ่าน Java คู่มือแบบขั้นตอนนี้ช่วยนักพัฒนาเพิ่มคุณภาพงานนำเสนอด้วยข้อความระดับมืออาชีพใน Python ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-เอฟเฟกต์ WordArt ช่วยให้คุณจัดรูปแบบข้อความด้วยการเติมสี, ขอบ, เงา, การสะท้อน, แสงเรืองแสง, การแปลงรูป, และการจัดรูปแบบ 3D บทความนี้อธิบายวิธีสร้างและปรับแต่งเอฟเฟกต์เหล่านี้ในงานนำเสนอ PowerPoint โดยใช้ Aspose.Slides for Python via Java โดยไม่ต้องติดตั้ง Microsoft Office
+เอฟเฟกต์ WordArt ช่วยให้คุณสไตล์ข้อความด้วยการเติมสี, เส้นขอบ, เงา, การสะท้อนแสง, แสงเรืองแสง, การแปลงรูปแบบ, และการจัดรูปแบบ 3 มิติ บทความนี้อธิบายวิธีสร้างและปรับแต่งเอฟเฟกต์เหล่านี้ในงานนำเสนอ PowerPoint ด้วย Aspose.Slides for Python via Java โดยไม่ต้องติดตั้ง Microsoft Office
 
-## **สร้างเทมเพลต WordArt แบบง่ายและนำไปใช้กับข้อความ**
+## **สร้างเทมเพลต WordArt อย่างง่ายและนำไปใช้กับข้อความ**
 
-ตัวอย่างต่อไปนี้สร้างสไตล์ WordArt แบบง่ายโดยกำหนดข้อความ, ฟอนต์, การเติมลวดลาย, และขอบ
+ตัวอย่างต่อไปนี้สร้างสไตล์ WordArt อย่างง่ายโดยการกำหนดข้อความ, ตัวอักษร, การเติมลวดลาย, และเส้นขอบ
 
-แต่ละตัวอย่างสร้างงานนำเสนอใหม่และเพิ่มสี่เหลี่ยมผืนผ้าลงในสไลด์แรก; ไม่ต้องใช้ไฟล์อินพุต ตัวอย่างแรกตั้งค่าข้อความเป็น "Aspose.Slides" ตำแหน่งและขนาดของรูปร่างวัดเป็นจุด:
+แต่ละตัวอย่างจะสร้างงานนำเสนอใหม่และเพิ่มสี่เหลี่ยมผืนผ้าลงในสไลด์แรก; ไม่ต้องใช้ไฟล์เข้า ตัวอย่างแรกตั้งค่าข้อความเป็น "Aspose.Slides". ตำแหน่งและขนาดของรูปร่างวัดเป็นจุด:
 
 ```python
 import jpype
@@ -55,7 +55,7 @@ finally:
     presentation.dispose()
 ```
 
-ตั้งค่าฟอนต์เป็น Arial Black ขนาด 36 จุดเพื่อให้การจัดรูปแบบเด่นชัดขึ้น:
+ตั้งค่าตัวอักษรเป็น Arial Black ขนาด 36 จุดเพื่อให้การจัดรูปแบบโดดเด่นขึ้น:
 
 ```python
 import jpype
@@ -81,7 +81,7 @@ finally:
     presentation.dispose()
 ```
 
-ใช้ลวดลาย [SmallGrid](https://reference.aspose.com/slides/th/python-java/aspose.slides/patternstyle/#SmallGrid) ด้วยสีส้มเข้มเป็นสีพื้นหน้าและพื้นหลังสีขาว จากนั้นเพิ่มขอบข้อความสีดำที่มีความกว้าง 1 จุด:
+ใช้ลวดลาย [SmallGrid](https://reference.aspose.com/slides/python-java/aspose.slides/patternstyle/#SmallGrid) ด้วยสีส้มเข้มเป็นพื้นหน้าและพื้นหลังสีขาว, จากนั้นเพิ่มเส้นขอบข้อความสีดำที่มีความกว้าง 1 จุด:
 
 ```python
 import jpype
@@ -120,24 +120,24 @@ finally:
 
 ข้อความที่ได้:
 
-![เทมเพลต WordArt ง่าย](WordArt_template.png)
+![เทมเพลต WordArt อย่างง่าย](WordArt_template.png)
 
 ## **ใช้เอฟเฟกต์ WordArt อื่น ๆ**
 
-ตัวอย่างต่อไปนี้แสดงวิธีใช้เงา, การสะท้อน, แสงเรืองแสง, การแปลงรูป, และเอฟเฟกต์ 3D กับข้อความ
+ตัวอย่างต่อไปนี้แสดงวิธีนำเอาเงา, การสะท้อนแสง, แสงเรืองแสง, การแปลงรูปแบบ, และเอฟเฟกต์ 3 มิติมาใช้กับข้อความ
 
 ### **ใช้เอฟเฟกต์เงานอก**
 
-เงานอกช่วยเพิ่มความลึกโดยวางเงาไว้ด้านหลังข้อความ คุณสามารถกำหนดสี, ทิศทาง, ระยะ, รัศมีเบลอร์, สเกล, และการบิดเอฟเฟกต์ได้
+เงานอกเพิ่มความลึกโดยวางเงาไว้ด้านหลังข้อความ คุณสามารถปรับแต่งสี, ทิศทาง, ระยะห่าง, รัศมีการเบลอ, สเกล, และการเอียงของเงาได้
 
-ตัวอย่างนี้เรียกใช้ [enableOuterShadowEffect](https://reference.aspose.com/slides/th/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) และตั้งค่าเงาสีดำที่มีรัศมีเบลอร์ 4 จุด, ทิศทาง 230 องศา, ระยะ 30 จุด ค่าสเกล 100 จะรักษาขนาดเงาไว้, ส่วนการบิดแบบแนวนอนทำให้เงาเอียง 20 องศา การแปลงอัลฟ่าตั้งค่าความทึบเป็น 32%:
+ตัวอย่างนี้เรียกใช้ [enableOuterShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) และตั้งค่าเงาสีดำด้วยรัศมีการเบลอ 4 จุด, ทิศทาง 230 องศา, และระยะห่าง 30 จุด ค่าตัวสเกล 100 จะคงขนาดเงาไว้, ขณะเอียงแนวนอนที่ 20 องศา การแปลงอัลฟาจะตั้งความทึบเป็น 32%:
 
 ```python
 import jpype
 import asposeslides
 
-if not jpade.isJVMStarted():
-    jpade.startJVM()
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
 from asposeslides.api import ColorTransformOperation, FontData, Presentation, ShapeType
 from java.awt import Color
@@ -168,20 +168,18 @@ finally:
     presentation.dispose()
 ```
 
-ข้อความที่ได้:
-
 ![เอฟเฟกต์เงานอก](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- เมื่อใช้เงานอกและเงาที่ตั้งล่วงหน้าพร้อมกัน จะใช้เฉพาะเงานอกเท่านั้น
-- หากใช้เงานอกและเงาภายในพร้อมกัน ผลลัพธ์จะแตกต่างตามรุ่น PowerPoint เช่น ใน PowerPoint 2013 เอฟเฟกต์จะเพิ่มเป็นสองเท่า ในขณะที่ใน PowerPoint 2007 จะใช้เฉพาะเงานอก
+- เมื่อใช้เงานอกและเงาที่ตั้งล่วงหน้าร่วมกัน จะใช้เฉพาะเงานอกเท่านั้น.
+- หากใช้เงานอกและเงาภายในพร้อมกัน ผลลัพธ์จะขึ้นอยู่กับเวอร์ชั่นของ PowerPoint ตัวอย่างเช่น ใน PowerPoint 2013 จะได้เอฟเฟ็กต์เป็นสองเท่า, ในขณะที่ PowerPoint 2007 จะใช้เฉพาะเงานอกเท่านั้น.
 {{% /alert %}}
 
-### **ใช้เอฟเฟกต์การสะท้อน**
+### **ใช้เอฟเฟกต์การสะท้อนแสง**
 
-การสะท้อนสร้างสำเนาที่สะท้อนของข้อความ ปรับตำแหน่ง, สเกล, เบลอร์, และความทึบเพื่อควบคุมรูปลักษณ์
+การสะท้อนสร้างสำเนาที่เป็นกระจกของข้อความ ปรับตำแหน่ง, สเกล, การเบลอ, และความทึบเพื่อควบคุมการแสดงผลของมัน
 
-ตัวอย่างนี้เรียกใช้ [enableReflectionEffect](https://reference.aspose.com/slides/th/python-java/aspose.slides/effectformat/#enableReflectionEffect) และพลิกการสะท้อนในแนวตั้งด้วยสเกล -100% ใช้รัศมีเบลอร์ 0.5 จุดและระยะ 4.72 จุด ความทึบลดจาก 60% ไปเป็น 0.9% ระหว่างตำแหน่ง 0% ถึง 60% ตลอดการสะท้อน:
+ตัวอย่างนี้เรียกใช้ [enableReflectionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableReflectionEffect) และพลิกการสะท้อนในแนวตั้งด้วยสเกล -100% ใช้รัศมีการเบลอ 0.5 จุดและระยะห่าง 4.72 จุด ความทึบลดลงจาก 60% ถึง 0.9% ระหว่างตำแหน่ง 0% ถึง 60% ตลอดการสะท้อน:
 
 ```python
 import jpype
@@ -219,15 +217,15 @@ finally:
     presentation.dispose()
 ```
 
-ข้อความที่ได้:
-
 ![เอฟเฟกต์การสะท้อน](reflection_effect.png)
+
+สำหรับการเปรียบเทียบตำแหน่งไล่สี, ค่าความทึบ, และมุมการจาง, ดูที่ [ควบคุมการจางของการสะท้อน](/slides/th/python-java/shape-effect/#control-the-reflection-fade).
 
 ### **ใช้เอฟเฟกต์แสงเรืองแสง**
 
-แสงเรืองแสงเพิ่มขอบสีอ่อนรอบข้อความ ปรับสี, ความทึบ, และรัศมีเพื่อควบคุมเอฟเฟกต์
+แสงเรืองแสงเพิ่มเส้นขอบสีอ่อนรอบข้อความ ปรับสี, ความทึบ, และรัศมีเพื่อควบคุมเอฟเฟกต์
 
-ตัวอย่างนี้เรียกใช้ [enableGlowEffect](https://reference.aspose.com/slides/th/python-java/aspose.slides/effectformat/#enableGlowEffect) และใช้แสงเรืองแสงสีแดงที่ความทึบ 54% และรัศมี 7 จุด:
+ตัวอย่างนี้เรียกใช้ [enableGlowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableGlowEffect) และใช้แสงเรืองแสงสีแดงที่ความทึบ 54% และรัศมี 7 จุด:
 
 ```python
 import jpype
@@ -259,15 +257,13 @@ finally:
     presentation.dispose()
 ```
 
-ข้อความที่ได้:
-
 ![เอฟเฟกต์แสงเรืองแสง](glow_effect.png)
 
-### **ใช้การแปลง WordArt**
+### **ใช้การแปลงรูปแบบ WordArt**
 
-การแปลง WordArt ทำให้ข้อความโค้ง, ยืด, หรือบิด
+การแปลง WordArt ทำให้บล็อกข้อความโค้ง, ยืด หรือบิด
 
-ตั้งค่า [setTransform](https://reference.aspose.com/slides/th/python-java/aspose.slides/textframeformat/#setTransform) เป็น [ArchUpPour](https://reference.aspose.com/slides/th/python-java/aspose.slides/textshapetype/#ArchUpPour) เพื่อนำกรอบข้อความทั้งหมดโค้งขึ้น:
+ตั้งค่า [setTransform](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setTransform) เป็น [ArchUpPour](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/#ArchUpPour) เพื่อโค้งกรอบข้อความทั้งหมดขึ้นด้านบน:
 
 ```python
 import jpype
@@ -291,19 +287,17 @@ finally:
     presentation.dispose()
 ```
 
-ข้อความที่ได้:
-
 ![การแปลง WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Python via Java มีชุดของ [ประเภทการแปลงที่กำหนดไว้ล่วงหน้า](https://reference.aspose.com/slides/th/python-java/aspose.slides/textshapetype/) ให้เลือกใช้
+Aspose.Slides for Python via Java มีชุดของ [transformation types](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/) ที่กำหนดไว้ล่วงหน้า.
 {{% /alert %}}
 
 ### **ใช้เอฟเฟกต์ 3D กับรูปร่างและข้อความ**
 
-คุณสามารถใช้เอฟเฟกต์ 3D กับรูปร่างหรือกับข้อความของมันได้ เบเวล, การดันออก, แสงสว่าง, และการตั้งค่ากล้องควบคุมลักษณะสุดท้าย
+คุณสามารถใช้เอฟเฟกต์ 3D กับรูปร่างหรือกับข้อความของมันได้ เบเวล, การดันออก, แสงสว่าง, และการตั้งค่ากล้องควบคุมการแสดงผลสุดท้าย
 
-ตัวอย่างต่อไปนี้ใช้ [ThreeDFormat](https://reference.aspose.com/slides/th/python-java/aspose.slides/threedformat/) เพื่อเพิ่มเบเวลเป็นรูปวงกลม, การดันสีส้ม, และขอบสีแดงเข้มให้กับสี่เหลี่ยมมิติ การวัดเบเวล, ความสูงการดัน, ความกว้างขอบ, และความลึกทั้งหมดเป็นจุด วัสดุพลาสติก, แสงสว่างสมดุลที่หมุน 40 องศารอบแกน Z, และกล้องแบบมุมมองกำหนดลักษณะสุดท้าย:
+ตัวอย่างต่อไปนี้ใช้ [ThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/) เพื่อเพิ่มเบเวลวงกลม, การดันออกสีส้ม, และเส้นขอบสีแดงเข้มให้กับสี่เหลี่ยมมิติ ขนาดเบเวล, ความสูงการดันออก, ความกว้างและความลึกของเส้นขอบวัดเป็นจุด วัสดุพลาสติก, แสงสว่างสมดุลที่หมุน 40 องศารอบแกน Z, และกล้องแบบมุมมองกำหนดรูปลักษณ์ของมัน:
 
 ```python
 import jpype
@@ -351,11 +345,9 @@ finally:
     presentation.dispose()
 ```
 
-รูปร่างที่ได้:
-
 ![เอฟเฟกต์ 3D ของรูปร่าง](shape_3D_effect.png)
 
-ตัวอย่างนี้ใช้การจัดรูปแบบ 3D แบบเดียวกันกับข้อความผ่าน [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/th/python-java/aspose.slides/textframeformat/#getThreeDFormat) เบเวลขนาดเล็กทำให้ขอบตัวอักษรบิด, ส่วนการดันและแสงสว่างให้ความลึกกับข้อความ:
+ตัวอย่างนี้ใช้การจัดรูปแบบ 3D คล้ายกันกับข้อความผ่าน [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#getThreeDFormat) เบเวลขนาดเล็กทำให้ขอบตัวอักษรโค้ง, ส่วนการดันออกและแสงสว่างให้ความลึกกับข้อความ:
 
 ```python
 import jpype
@@ -404,36 +396,34 @@ finally:
     presentation.dispose()
 ```
 
-ข้อความที่ได้:
-
 ![เอฟเฟกต์ 3D ของข้อความ](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-การใช้เอฟเฟกต์ 3D กับข้อความหรือรูปร่างของมัน—และการโต้ตอบระหว่างเอฟเฟกต์เหล่านี้—ถูกกำหนดโดยกฎเฉพาะ พิจารณาฉากที่มีทั้งข้อความและรูปร่างที่บรรจุข้อความอยู่ เอฟเฟกต์ 3D ประกอบด้วยการแสดงผล 3D ของวัตถุและฉากที่วางอยู่
+การใช้เอฟเฟกต์ 3D กับข้อความหรือรูปร่างของมัน—และการโต้ตอบระหว่างเอฟเฟกต์เหล่านี้—ถูกกำหนดด้วยกฎเฉพาะ พิจารณาฉากที่รวมทั้งข้อความและรูปร่างที่บรรจุข้อความไว้ เอฟเฟกต์ 3D จะรวมถึงการแสดงผล 3D ของวัตถุและฉากที่วางอยู่
 
-- หากมีการตั้งค่าฉากทั้งสำหรับรูปร่างและข้อความ ฉากของรูปร่างจะมีลำดับความสำคัญและฉากของข้อความจะถูกละเว้น
+- หากกำหนดฉากทั้งสำหรับรูปร่างและข้อความ ฉากของรูปร่างจะมีลำดับความสำคัญและฉากของข้อความจะถูกละเว้น
 - หากรูปร่างไม่มีฉากของตนเองแต่มีการแสดงผล 3D จะใช้ฉากของข้อความ
-- หากรูปร่างไม่มีเอฟเฟกต์ 3D เลย จะถือว่าเป็นแบนและเอฟเฟกต์ 3D จะใช้กับข้อความเท่านั้น
+- หากรูปร่างไม่มีเอฟเฟกต์ 3D เลย จะถือว่าเป็นแผ flat, และเอฟเฟกต์ 3D จะถูกใช้เฉพาะกับข้อความ
 
-พฤติกรรมเหล่านี้สัมพันธ์กับเมธอด [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/th/python-java/aspose.slides/threedformat/#getLightRig) และ [ThreeDFormat.getCamera](https://reference.aspose.com/slides/th/python-java/aspose.slides/threedformat/#getCamera)
+พฤติกรรมเหล่านี้เกี่ยวข้องกับเมธอด [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getLightRig) และ [ThreeDFormat.getCamera](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getCamera)
 {{% /alert %}}
 
-เพื่อให้ข้อความอยู่ในรูปแบบแบนและอ่านง่ายพร้อมยังคงรักษาการจัดรูปแบบ 3D ของรูปร่าง ดูที่ [Keep Text Flat on a 3D Shape](/slides/th/python-java/3d-presentation/) เพื่อเปรียบเทียบการตั้งค่าทั้งสองและตัวอย่าง Python ฉบับเต็ม
+เพื่อให้ข้อความแบนและอ่านง่ายขณะยังคงการจัดรูปแบบ 3D ของรูปร่างไว้ ดูที่ [ทำให้ข้อความแบนบนรูปร่าง 3D](/slides/th/python-java/3d-presentation/) เพื่อเปรียบเทียบการตั้งค่าทั้งสองและตัวอย่าง Python อย่างสมบูรณ์
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถใช้เอฟเฟกต์ WordArt กับฟอนต์หรือสคริปต์ที่แตกต่างกัน (เช่น Arabic, Chinese) ได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์ WordArt กับฟอนต์หรือสคริปต์ที่แตกต่างกัน (เช่น ภาษาอาหรับ, ภาษาจีน) ได้หรือไม่?**
 
-ได้, Aspose.Slides for Python via Java รองรับ Unicode และทำงานกับฟอนต์และสคริปต์หลักทั้งหมด เอฟเฟกต์ WordArt เช่น เงา, การเติม, และขอบสามารถใช้ได้โดยไม่คำนึงถึงภาษา แม้ว่าความพร้อมใช้งานของฟอนต์และการเรนเดอร์อาจขึ้นอยู่กับฟอนต์ของระบบ
+ใช่, Aspose.Slides for Python via Java รองรับ Unicode และทำงานกับฟอนต์และสคริปต์หลักทั้งหมด เอฟเฟกต์ WordArt เช่น เงา, การเติมสี, และเส้นขอบสามารถใช้ได้โดยไม่คำนึงถึงภาษ, แม้ว่าการมีฟอนต์และการแสดงผลอาจขึ้นอยู่กับฟอนต์ในระบบ
 
-**ฉันสามารถใช้เอฟเฟกต์ WordArt กับองค์ประกอบในสไลด์มาสเตอร์ได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์ WordArt กับองค์ประกอบของสไลด์มาสเตอร์ได้หรือไม่?**
 
-ได้, คุณสามารถใช้เอฟเฟกต์ WordArt กับรูปร่างบนสไลด์มาสเตอร์ รวมถึงตัวเขียนหัวเรื่อง, ส่วนท้าย, หรือข้อความพื้นหลัง การเปลี่ยนแปลงในเลเอาต์มาสเตอร์จะสะท้อนไปทั่วสไลด์ที่เชื่อมโยง
+ได้, คุณสามารถใช้เอฟเฟกต์ WordArt กับรูปร่างบนสไลด์มาสเตอร์ได้รวมถึงตั๋วตำแหน่งหัวเรื่อง, ส่วนท้าย, หรือข้อความพื้นหลัง การเปลี่ยนแปลงที่ทำในเค้าโครงมาสเตอร์จะสะท้อนไปยังสไลด์ที่เชื่อมโยงทั้งหมด
 
 **เอฟเฟกต์ WordArt มีผลต่อขนาดไฟล์งานนำเสนอหรือไม่?**
 
-เล็กน้อย, เอฟเฟกต์ WordArt เช่น เงา, แสงเรืองแสง, และการเติมไล่สีอาจเพิ่มขนาดไฟล์เล็กน้อยเนื่องจากเมตาดาต้าเพิ่มขึ้น แต่ความแตกต่างมักไม่สำคัญ
+เล็กน้อย. เอฟเฟกต์ WordArt เช่น เงา, แสงเรืองแสง, และการเติมสีไล่ระดับอาจทำให้ขนาดไฟล์เพิ่มขึ้นเล็กน้อยเนื่องจากเมตาดาต้าการจัดรูปแบบที่เพิ่มเข้ามา แต่ความแตกต่างมักจะไม่มีนัยสำคัญ
 
 **ฉันสามารถดูตัวอย่างผลของเอฟเฟกต์ WordArt โดยไม่ต้องบันทึกงานนำเสนอได้หรือไม่?**
 
-ได้, คุณสามารถแปลงสไลด์ที่มี WordArt เป็นภาพ (เช่น PNG, JPEG) ด้วย [Slide.getImage](https://reference.aspose.com/slides/th/python-java/aspose.slides/slide/#getImage) หรือแปลงรูปร่างเดี่ยวด้วย [Shape.getImage](https://reference.aspose.com/slides/th/python-java/aspose.slides/shape/#getImage) ทำให้คุณสามารถดูผลลัพธ์ในหน่วยความจำหรือบนหน้าจอก่อนบันทึกหรือส่งออกงานนำเสนอเต็มรูปแบบ
+ใช่, คุณสามารถเรนเดอร์สไลด์ที่มี WordArt เป็นภาพ (เช่น PNG, JPEG) โดยใช้ [Slide.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getImage), หรือเรนเดอร์รูปร่างแต่ละอันโดยใช้ [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage). วิธีนี้ช่วยให้คุณดูตัวอย่างผลในหน่วยความจำหรือบนหน้าจอก่อนบันทึกหรือส่งออกงานนำเสนอเต็มรูปแบบ

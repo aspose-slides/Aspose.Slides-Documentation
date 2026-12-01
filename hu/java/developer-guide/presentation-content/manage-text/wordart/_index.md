@@ -1,5 +1,5 @@
 ---
-title: WordArt effektusok létrehozása és alkalmazása Java-ban
+title: WordArt hatások létrehozása és alkalmazása Java-ban
 linktitle: WordArt
 type: docs
 weight: 110
@@ -8,27 +8,27 @@ keywords:
 - WordArt
 - WordArt létrehozása
 - WordArt sablon
-- WordArt effektus
-- árnyék effektus
-- tükrözés effektus
-- ragyogás effektus
-- WordArt transzformáció
-- 3D effektus
-- külső árnyék effektus
-- belső árnyék effektus
+- WordArt hatás
+- árnyék hatás
+- tükrözés hatás
+- ragyogás hatás
+- WordArt átalakítás
+- 3D hatás
+- külső árnyék hatás
+- belső árnyék hatás
 - Java
 - Aspose.Slides
-description: "WordArt effektusok létrehozása és testreszabása az Aspose.Slides for Java-ban. Ez a lépésről‑lépésre útmutató segít a fejlesztőknek a prezentációk professzionális szövegekkel való gazdagításában Java-ban."
+description: "WordArt hatások létrehozása és testreszabása az Aspose.Slides for Java-ban. Ez a lépésről‑lépésre útmutató segít a fejlesztőknek professzionális szöveggel gazdagítani a prezentációkat Java‑ban."
 ---
 ## **Áttekintés**
 
-A WordArt effektusok lehetővé teszik a szöveg kitöltéssel, körvonalazással, árnyékokkal, tükrözésekkel, ragyogással, transzformációkkal és 3D formázással való formázását. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek az effektusok PowerPoint‑prezentációkban az Aspose.Slides for Java segítségével, anélkül, hogy a Microsoft Office telepítve lenne.
+A WordArt hatások lehetővé teszik a szöveg formázását töltésekkel, körvonalakkal, árnyékokkal, tükröződésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk elmagyarázza, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for Java használatával, anélkül, hogy a Microsoft Office telepítve lenne.
 
 ## **Egyszerű WordArt sablon létrehozása és alkalmazása szövegre**
 
-A következő példák egyszerű WordArt stílust hoznak létre a szöveg, betűtípus, mintakitöltés és körvonal beállításával.
+A következő példák egyszerű WordArt stílust hoznak létre a szöveg, a betűtípus, a minta kitöltés és a körvonal beállításával.
 
-Minden példa új prezentációt hoz létre, és egy téglalapot ad az első diára; bemeneti fájlra nincs szükség. Az első példa a szöveget „Aspose.Slides” -re állítja. Az alakzat pozíciója és méretei pontban vannak megadva:
+Minden példa egy új prezentációt hoz létre, és egy téglalapot ad az első diájához; bemeneti fájl nem szükséges. Az első példa a szöveget „Aspose.Slides” -re állítja. A forma pozíciója és méretei pontokban vannak meghatározva:
 
 ```java
 import com.aspose.slides.*;
@@ -47,7 +47,7 @@ try {
 }
 ```
 
-Állítsa be a betűtípust Arial Black-ra 36 pontban, hogy a formázás jobban látható legyen:
+Állítsa be a betűtípust Arial Black-ra 36 pont méretben, hogy a formázás jobban látható legyen:
 
 ```java
 import com.aspose.slides.*;
@@ -68,7 +68,7 @@ try {
 }
 ```
 
-Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/hu/java/com.aspose.slides/patternstyle/#SmallGrid) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy 1 pont széles fekete szövegkörvonalat:
+Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/java/com.aspose.slides/patternstyle/#SmallGrid) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy fekete szöveg körvonalat 1 pont szélességgel:
 
 ```java
 import com.aspose.slides.*;
@@ -104,15 +104,15 @@ Az eredményül kapott szöveg:
 
 ![Az egyszerű WordArt sablon](WordArt_template.png)
 
-## **Más WordArt effektusok alkalmazása**
+## **Más WordArt hatások alkalmazása**
 
-A következő példák bemutatják, hogyan alkalmazhatók árnyékok, tükrözések, ragyogás, transzformációk és 3D effektusok a szövegre.
+A következő példák bemutatják, hogyan alkalmazhatók árnyékok, tükröződések, ragyogás, átalakítások és 3D hatások a szövegre.
 
-### **Külső árnyék effektusok alkalmazása**
+### **Külső árnyék hatások alkalmazása**
 
-A külső árnyék mélységet ad a szöveg mögé helyezett árnyékkal. Testreszabhatja annak színét, irányát, távolságát, elmosódási sugarát, méretezését és ferdeségét.
+A külső árnyék mélységet ad azáltal, hogy a szöveg mögé helyez egy árnyékot. Színezését, irányát, távolságát, elmosódási sugarát, méretarányát és döntését testre szabhatja.
 
-Ez a példa meghívja az [enableOuterShadowEffect](https://reference.aspose.com/slides/hu/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metódust, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100 méretezési érték megőrzi az árnyék méretét, míg a vízszintes ferdeség 20 fokkal döntja el. Az alfa transzformáció 32 %-os átlátszatlanságot állít be:
+Ez a példa meghívja a [enableOuterShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metódust, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100-as méretarány megőrzi az árnyék méretét, míg a vízszintes döntés 20 fokkal döntja el. Az alfa transzformáció 32 %-os átlátszatlanságot állít be:
 
 ```java
 import com.aspose.slides.*;
@@ -147,18 +147,18 @@ try {
 
 Az eredményül kapott szöveg:
 
-![A külső árnyék effektus](outer_shadow_effect.png)
+![A külső árnyék hatás](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Ha a külső és az előre beállított árnyékok együtt vannak használva, csak a külső árnyék kerül alkalmazásra.
-- Ha a külső és belső árnyékok egyszerre vannak használva, az eredő effektus a PowerPoint verziójától függ. Például a PowerPoint 2013‑ban az effektus duplázódik, míg a PowerPoint 2007‑ben csak a külső árnyék kerül alkalmazásra.
+- Amikor a külső és az előre beállított árnyékok együtt vannak használva, csak a külső árnyék kerül alkalmazásra.
+- Ha a külső és a belső árnyékok egyszerre vannak használva, a kapott hatás a PowerPoint verziójától függ. Például a PowerPoint 2013-ban a hatás duplázódik, míg a PowerPoint 2007-ben csak a külső árnyék alkalmazódik.
 {{% /alert %}}
 
-### **Tükrözés effektusok alkalmazása**
+### **Tükrözés hatások alkalmazása**
 
-A tükrözés egy tükrözött másolatot hoz létre a szövegről. Állítsa be a pozícióját, méretezését, elmosódását és átlátszatlanságát a megjelenés irányításához.
+A tükrözés a szöveg egy tükrözött másolatát hozza létre. Pozícióját, méretarányát, elmosódását és átlátszatlanságát állíthatja be a megjelenés szabályozásához.
 
-Ez a példa meghívja az [enableReflectionEffect](https://reference.aspose.com/slides/hu/java/com.aspose.slides/effectformat/#enableReflectionEffect--) metódust, és függőlegesen fordítja meg a tükrözést -100 %-os méretezéssel. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között a tükrözésen:
+Ez a példa meghívja a [enableReflectionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableReflectionEffect--) metódust, és függőlegesen tükrözi a tükrözést -100 %-os méretarányban. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között:
 
 ```java
 import com.aspose.slides.*;
@@ -193,13 +193,15 @@ try {
 
 Az eredményül kapott szöveg:
 
-![A tükrözés effektus](reflection_effect.png)
+![A tükrözés hatás](reflection_effect.png)
 
-### **Ragyogás effektusok alkalmazása**
+Lásd a [A tükrözés elhalványulásának szabályozása](/slides/hu/java/shape-effect/#control-the-reflection-fade) című oldalt a színátmeneti pozíciók, átlátszatlansági értékek és elhalványulási szögek vizuális összehasonlításáért.
 
-A ragyogás egy lágy színes körvonalat ad a szöveg köré. Állítsa be a színét, átlátszatlanságát és sugarát a hatás szabályozásához.
+### **Ragyogás hatások alkalmazása**
 
-Ez a példa meghívja az [enableGlowEffect](https://reference.aspose.com/slides/hu/java/com.aspose.slides/effectformat/#enableGlowEffect--) metódust, és piros ragyogást alkalmaz 54 %-os átlátszatlansággal és 7 pont sugarral:
+A ragyogás a szöveg köré puha színes körvonalat ad. Színét, átlátszatlanságát és sugarát állíthatja a hatás szabályozásához.
+
+Ez a példa meghívja a [enableGlowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableGlowEffect--) metódust, és egy vörös ragyogást alkalmaz 54 %-os átlátszatlansággal és 7 pont sugarral:
 
 ```java
 import com.aspose.slides.*;
@@ -228,13 +230,13 @@ try {
 
 Az eredményül kapott szöveg:
 
-![A ragyogás effektus](glow_effect.png)
+![A ragyogás hatás](glow_effect.png)
 
-### **WordArt transzformációk alkalmazása**
+### **WordArt átalakítások alkalmazása**
 
-A WordArt transzformációk hajlítják, nyújtják vagy torzítják a szövegtömböt.
+A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegtömböt.
 
-Állítsa be a [setTransform](https://reference.aspose.com/slides/hu/java/com.aspose.slides/textframeformat/#setTransform-int-) értékét [ArchUpPour](https://reference.aspose.com/slides/hu/java/com.aspose.slides/textshapetype/#ArchUpPour) –ra, hogy a teljes szövegkeretet felfelé görbítse:
+Állítsa be a [setTransform](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#setTransform-byte-) értékét [ArchUpPour](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/#ArchUpPour) értékre, hogy a teljes szövegkeretet felfelé ívben hajtsa:
 
 ```java
 import com.aspose.slides.*;
@@ -255,17 +257,17 @@ try {
 
 Az eredményül kapott szöveg:
 
-![A WordArt transzformáció](transform_effect.png)
+![A WordArt átalakítás](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Az Aspose.Slides for Java előre definiált [transformation types](https://reference.aspose.com/slides/hu/java/com.aspose.slides/textshapetype/) készletet kínál.
+Az Aspose.Slides for Java előre definiált [transformation types](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/) készletet biztosít.
 {{% /alert %}}
 
-### **3D effektusok alkalmazása alakzatokra és szövegre**
+### **3D hatások alkalmazása alakzatokra és szövegre**
 
-3D effektusokat alkalmazhat egy alakzatra vagy a szövegére. A lekerekítések, kitüremkedés, világítás és kamera beállítások határozzák meg a végeredményt.
+3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A lekanyarítások, extrúziók, világítási és kamera beállítások szabályozzák a végeredményt.
 
-A következő példa a [ThreeDFormat](https://reference.aspose.com/slides/hu/java/com.aspose.slides/threedformat/) használja, hogy körkörös lekerekítéseket, narancs kitüremkedést és sötétvörös körvonalat adjon a téglalaphoz. A lekerekítések mérete, a kitüremkedés magassága, a körvonal szélessége és a mélység pontban van megadva. Egy műanyag anyag, egyensúlyozott megvilágítás, amely 40 fokkal körbeforgatott a Z tengely körül, és egy perspektíva kamera határozza meg a megjelenését:
+A következő példa a [ThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/) használatával körkörös lekanyarításokat, narancssárga extrúziót és sötétvörös körvonalat ad a téglalaphoz. A lekanyarítás méretei, az extrúzió magassága, a körvonal szélessége és mélysége pontokban van megadva. Egy műanyag anyag, a Z tengely körül 40 fokkal forgatott kiegyensúlyozott megvilágítás és egy perspektív kamera határozza meg megjelenését:
 
 ```java
 import com.aspose.slides.*;
@@ -308,11 +310,11 @@ try {
 }
 ```
 
-Az alakzat 3D effektusa:
+Az eredményül kapott alakzat:
 
-![Az alakzat 3D effektusa](shape_3D_effect.png)
+![Az alakzat 3D hatása](shape_3D_effect.png)
 
-Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/hu/java/com.aspose.slides/textframeformat/#getThreeDFormat--) segítségével. A kisebb lekerekítések a betűk széleit formálják, míg a kitüremkedés és a világítás mélységet ad a szövegnek:
+Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#getThreeDFormat--) segítségével. A kisebb lekanyarítások a betűk széleit formálják, míg az extrúzió és a világítás mélységet ad a szövegnek:
 
 ```java
 import com.aspose.slides.*;
@@ -356,36 +358,36 @@ try {
 }
 ```
 
-A szöveg 3D effektusa:
+Az eredményül kapott szöveg:
 
-![A szöveg 3D effektusa](text_3D_effect.png)
+![A szöveg 3D hatása](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-A 3D effektusok alkalmazása szövegre vagy azok alakzataira—és ezek kölcsönhatása—közvetlenül meghatározott szabályok szerint működik. Tekintsen meg egy jelenetet, amely mind a szöveget, mind a benne lévő alakzatot tartalmazza. Egy 3D effektus magában foglalja az objektum 3D ábrázolását és azt a jelenetet, amelyben elhelyezkedik.
+A 3D hatások szövegre vagy azok alakzataira való alkalmazását – valamint ezen hatások közötti kölcsönhatást – specifikus szabályok irányítják. Vegyünk figyelembe egy jelenetet, amely mind a szöveget, mind a szöveget tartalmazó alakzatot magában foglalja. A 3D hatás tartalmazza az objektum 3D ábrázolását és azt a jelenetet, amelyben elhelyezkedik.
 
-- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete lesz előnyben, a szöveg jelenete figyelmen kívül marad.
+- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete előnyben részesül, és a szöveg jelenete figyelmen kívül marad.
 - Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, a szöveg jelenete kerül felhasználásra.
-- Ha az alakzatnak egyáltalán nincs 3D effektusa, laposnak tekintik, és a 3D effektus csak a szövegre kerül alkalmazásra.
+- Ha az alakzatnak egyáltalán nincs 3D hatása, laposnak tekintik, és a 3D hatás csak a szövegre kerül alkalmazásra.
 
-Ezek a viselkedések a [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/hu/java/com.aspose.slides/threedformat/#getLightRig--) és a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/hu/java/com.aspose.slides/threedformat/#getCamera--) metódusokra vonatkoznak.
+Ezek a viselkedések a [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getLightRig--) és a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getCamera--) metódusokra vonatkoznak.
 {{% /alert %}}
 
-A szöveg lapos és olvasható tartásához, miközben megmarad az alakzat 3D formázása, tekintse meg a [Keep Text Flat on a 3D Shape](/slides/hu/java/3d-presentation/) oldalt a beállítások összehasonlításához és egy teljes Java példához.
+A szöveg lapos és olvasható tartásához a forma 3D formázásának megőrzése közben, tekintse meg a [Keep Text Flat on a 3D Shape](/slides/hu/java/3d-presentation/) oldalt a két beállítás összehasonlításáért és egy teljes Java példáért.
 
 ## **GYIK**
 
-**Használhatok WordArt effektusokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
+**Alkalmazhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
 
-Igen, az Aspose.Slides for Java támogatja az Unicode-ot, és működik minden főbb betűtípussal és írásrendszerrel. A WordArt effektusok, például az árnyék, kitöltés és körvonal alkalmazhatók függetlenül a nyelvtől, bár a betűk elérhetősége és megjelenítése a rendszer betűtípusaitól függhet.
+Igen, az Aspose.Slides for Java támogatja a Unicode‑t, és működik minden főbb betűtípussal és írásrendszerrel. A WordArt hatások, például az árnyék, a kitöltés és a körvonal, nyelvtől függetlenül alkalmazhatók, bár a betűtípusok elérhetősége és a megjelenítés a rendszerszintű betűtípusoktól függhet.
 
-**Alkalmazhatok WordArt effektusokat a diamester elemeire?**
+**Alkalmazhatok WordArt hatásokat a dia mester elemeire?**
 
-Igen, a WordArt effektusok alkalmazhatók a mester dia alakzataira, beleértve a címmintákat, lábléceket vagy háttérszöveget. A mester elrendezésén végzett változtatások minden kapcsolódó diára kihatnak.
+Igen, WordArt hatásokat alkalmazhat a mesterdiákon lévő alakzatokra, beleértve a címhelyőrzőket, lábléceket vagy a háttérszöveget. A mesterelrendezésen végzett módosítások minden kapcsolódó diára érvényesek lesznek.
 
-**A WordArt effektusok befolyásolják a prezentáció fájlméretét?**
+**A WordArt hatások befolyásolják a prezentáció fájlméretét?**
 
-Kissé. Az árnyékok, ragyogások és színátmenetes kitöltések némi extra formázási metaadatot adnak hozzá, ami enyhén növelheti a fájlméretet, de általában elhanyagolható.
+Igen, de csak kismértékben. Az árnyékok, a ragyogás és a színátmenetes kitöltésekhez hasonló WordArt hatások némi plusz formázási metaadatot adnak hozzá, ami enyhén növelheti a fájlméretet, de a különbség általában elhanyagolható.
 
-**Előnézhetem a WordArt effektusok eredményét anélkül, hogy menteném a prezentációt?**
+**Előnézhetem a WordArt hatások eredményét a prezentáció mentése nélkül?**
 
-Igen, a WordArt tartalmazó diákat képekké (pl. PNG, JPEG) renderelheti a [ISlide.getImage](https://reference.aspose.com/slides/hu/java/com.aspose.slides/islide/#getImage--) vagy az egyes alakzatokat a [IShape.getImage](https://reference.aspose.com/slides/hu/java/com.aspose.slides/ishape/#getImage--) segítségével. Ez lehetővé teszi az eredmény előnézetét memóriában vagy a képernyőn, mielőtt a teljes prezentációt mentené vagy exportálná.
+Igen, a WordArt‑ot tartalmazó diák képekké (pl. PNG, JPEG) renderelhetők a [ISlide.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/islide/#getImage--) metódus segítségével, vagy az egyes alakzatok a [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) metódussal renderelhetők. Ez lehetővé teszi az eredmény előnézetének megtekintését memóriában vagy képernyőn, mielőtt elmentenék vagy exportálnák a teljes prezentációt.

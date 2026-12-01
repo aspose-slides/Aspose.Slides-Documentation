@@ -1,5 +1,5 @@
 ---
-title: Zastosowanie efektów kształtów w prezentacjach przy użyciu Pythona poprzez Java
+title: Zastosowanie efektów kształtów w prezentacjach przy użyciu Pythona via Java
 linktitle: Efekt kształtu
 type: docs
 weight: 30
@@ -16,29 +16,29 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Transformuj swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu Aspose.Slides dla Pythona poprzez Java — twórz efektowne, profesjonalne slajdy w kilka sekund."
+description: "Transformuj pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu Aspose.Slides for Python via Java — twórz efektowne, profesjonalne slajdy w kilka sekund."
 ---
-## **Wprowadzenie**
+## **Wstęp**
 
-Podczas gdy efekty w PowerPoint mogą być używane do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/python-java/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozprzestrzeniać poświatę kształtu itp.
+Podczas gdy efekty w programie PowerPoint mogą być użyte do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/python-java/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia kształtu, rozpraszać poświatę kształtu itp.
 
 ![Efekt kształtu](shape-effect.png)
 
-PowerPoint oferuje sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
+PowerPoint udostępnia sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
 
-Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint udostępnia opcje w sekcji **Preset**. Opcje Preset to kombinacje dwóch lub więcej efektów, które wiadomo, że wyglądają dobrze. W ten sposób, wybierając preset, nie będziesz musiał tracić czasu na testowanie lub łączenie różnych efektów w celu znalezienia dobrej kombinacji.
+Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint oferuje opcje w sekcji **Preset**. Opcje Preset to kombinacje dwóch lub więcej efektów, które są znane jako dobrze wyglądające. Dzięki temu, wybierając preset, nie będziesz musiał tracić czasu na testowanie lub łączenie różnych efektów w celu znalezienia odpowiedniej kombinacji.
 
-Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/), które pozwalają zastosować te same efekty do kształtów w prezentacjach PowerPoint.
+Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/), które pozwalją zastosować te same efekty do kształtów w prezentacjach PowerPoint.
 
-## **Zastosuj efekt cienia**
+## **Zastosowanie efektu cienia**
 
 Aspose.Slides for Python via Java obsługuje zewnętrzne i wewnętrzne cienie dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby pasowały do projektu Twojej prezentacji.
 
-### **Zastosuj zewnętrzny cień**
+### **Zastosowanie cienia zewnętrznego**
 
-Użyj zewnętrznego cienia, aby karta lub panel wyróżniały się na tle tła slajdu. Cień wykracza poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony ponad slajd. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
+Użyj cienia zewnętrznego, aby karta lub panel wyróżniały się na tle tła slajdu. Cień wykracza poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony nad slajdem. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu Twojego szablonu.
 
-Ten kod w Pythonie pokazuje, jak zastosować [efekt zewnętrznego cienia](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) do prostokąta:
+Ten kod w języku Python pokazuje, jak zastosować [efekt cienia zewnętrznego](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) do prostokąta:
 
 ```python
 import jpype
@@ -67,11 +67,11 @@ finally:
 
 ![Efekt cienia](shadow_effect.png)
 
-#### **Kontroluj kierunek cienia, gdy kształt się obraca**
+#### **Kontrola kierunku cienia przy rotacji kształtu**
 
-Domyślnie zewnętrzny cień obraca się wraz z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tego samego kierunku, wywołaj [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) z wartością `False` i użyj [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection), aby nadać ich cieniom ten sam kierunek.
+Domyślnie cień zewnętrzny obraca się wraz z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tego samego kierunku, wywołaj [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) z wartością `False` i użyj [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection), aby nadać ich cieniom ten sam kierunek.
 
-Przykład tworzy dwie niebieskie strzałki z szarymi cieniami przesuniętymi o 42 punkty w prawo (0°). Następnie duplikuje slajd i obraca obie strzałki o 90° zgodnie z ruchem wskazówek zegara.
+Przykład tworzy dwie niebieskie strzałki z szarymi cieniami przesuniętymi o 42 punkty w prawo (0°). Następnie duplikuje slajd i obraca obie strzałki o 90° w prawo.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-Na drugim slajdzie lewa strzałka rzuca cień w dół, podczas gdy prawa strzałka nadal rzuca cień w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
+Na drugim slajdzie lewa strzałka rzuca swój cień w dół, podczas gdy prawa strzałka nadal rzuca cień w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
 
-![Renderowanie PowerPoint przed i po obrocie o 90°. Obie cienie zaczynają się po prawej stronie. Po obrocie cień przechodzi pod lewą strzałkę i pozostaje po prawej stronie prawej strzałki.](arrow-shadow-rotation.png)
+![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej stronie. Po obrocie cień przesuwa się pod lewą strzałkę i pozostaje po prawej stronie prawej strzałki.](arrow-shadow-rotation.png)
 
-### **Zastosuj wewnętrzny cień**
+### **Zastosowanie cienia wewnętrznego**
 
-Kiedy odtwarzasz wizualny styl szablonu, użyj wewnętrznego cienia, aby nadać karcie lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wygląda podniesiony, podczas gdy wewnętrzny cień przyciemnia wnętrze jego krawędzi.
+Podczas odtwarzania wizualnego stylu szablonu użyj cienia wewnętrznego, aby nadać karcie lub panelowi wklęsły wygląd. Cień zewnętrzny rozciąga się poza kształt i sprawia, że wygląda on na podniesiony, natomiast cień wewnętrzny przyciemnia wnętrze jego krawędzi.
 
-Wywołaj [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), a następnie skonfiguruj cień zwrócony przez [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Większe wartości promienia rozmycia dają łagodniejsze krawędzie.
+Wywołaj [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), a następnie skonfiguruj cień zwrócony przez [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Większe wartości promienia rozmycia dają miększe krawędzie.
 
-Ten przykład w Pythonie tworzy jasnoniebieską kartę z ciemnoszarym wewnętrznym cieniem i zapisuje ją jako plik PPTX. Kierunek cienia wynosi 225 stopni, odległość 7 punktów, a promień rozmycia 6 punktów:
+Ten przykład w języku Python tworzy jasnoniebieską kartę z ciemnoszarym cieniem wewnętrznym i zapisuje ją jako plik PPTX. Kierunek cienia wynosi 225 stopni, odległość to 7 punktów, a promień rozmycia to 6 punktów:
 
 ```python
 import jpype
@@ -156,13 +156,13 @@ finally:
     presentation.dispose()
 ```
 
-![Jasnoniebieski prostokąt z wewnętrznym cieniem](inner_shadow_effect.png)
+![Jasnoniebieski prostokąt z cieniem wewnętrznym](inner_shadow_effect.png)
 
-Aby usunąć wewnętrzny cień, wywołaj [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formacie efektów kształtu.
+Aby usunąć cień wewnętrzny, wywołaj [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formacie efektu kształtu.
 
-### **Zastosuj, zmień i usuń preset cienia**
+### **Zastosowanie, zmiana i usunięcie presetowego cienia**
 
-Wywołaj [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), a następnie użyj [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset), aby wybrać [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect), aby usunąć cień, zachowując wypełnienie i kontur.
+Wywołaj [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), a następnie użyj [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset), aby wybrać [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Aby zmienić style, zmień preset na tym samym kształcie. Wywołaj [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect), aby usunąć cień, zachowując wypełnienie i kontur.
 
 Przykład klonuje prostokąt na każdym etapie, abyś mógł porównać wszystkie cztery stany obok siebie na jednym slajdzie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta. Kierunek 45° umieszcza drugi cień poniżej i po prawej stronie.
 
@@ -216,15 +216,15 @@ finally:
     presentation.dispose()
 ```
 
-| Oryginalny | Pierwszy preset | Drugi preset | Po usunięciu |
+| Oryginał | Pierwszy preset | Drugi preset | Po usunięciu |
 | :---: | :---: | :---: | :---: |
-| ![Brak cienia](preset_shadow_original.png) | ![Cień w lewym górnym rogu](preset_shadow_top_left.png) | ![Cień w prawym dolnym rogu](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
+| ![Brak cienia](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
 
-## **Zastosuj efekt odbicia**
+## **Zastosowanie efektu odbicia**
 
-Aby zastosować efekt odbicia w Aspose.Slides for Python via Java, możesz dodać odbicie przypominające lustro do kształtów, regulując parametry takie jak odległość, przejrzystość i rozmiar. Efekt ten podnosi estetykę prezentacji, nadając kształtom bardziej wyrafinowany wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, co umożliwia szybkie zastosowanie go w wielu elementach w celu uzyskania spójnego projektu.
+Aby zastosować efekt odbicia w Aspose.Slides for Python via Java, możesz dodać lustrzane odbicie do kształtów, dostosowując parametry takie jak odległość, przezroczystość i rozmiar. Ten efekt podnosi estetykę Twoich prezentacji, nadając kształtom bardziej dopracowany i wyrafinowany wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, umożliwiając szybkie zastosowanie na wielu elementach dla spójnego projektu.
 
-Ten kod w Pythonie pokazuje, jak zastosować [efekt odbicia](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) do kształtu:
+Ten kod w języku Python pokazuje, jak zastosować [efekt odbicia](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) do kształtu:
 
 ```python
 import jpype
@@ -253,11 +253,72 @@ finally:
 
 ![Efekt odbicia](reflection_effect.png)
 
-## **Zastosuj efekt poświaty**
+### **Kontrola zanikania odbicia**
 
-Aby zastosować efekt poświaty do kształtu w Aspose.Slides for Python via Java, możesz dodać miękką, świetlistą aurę wokół kształtów, regulując właściwości takie jak kolor i rozmiar. Efekt ten pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający wzrok element wizualny do Twojej prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, podnosząc ogólny wygląd slajdów.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) i [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) określają **gdzie** zaczyna się i kończy zanikanie, jako procenty odległości wzdłuż gradientu. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) i [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) określają **jak nieprzezroczyste** jest odbicie w tych pozycjach. Na przykład przy pozycjach 0 % i 50 % oraz kryciach 80 % i 0 % odbicie zaczyna się przy 80 % przezroczystości i staje się całkowicie przezroczyste w połowie gradientu.
 
-Ten kod w Pythonie pokazuje, jak zastosować [efekt poświaty](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) do kształtu:
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) ustawia kąt, pod którym odbicie jest przesunięte względem kształtu. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) ustawia kąt, wzdłuż którego zmienia się krycie. Przykład umieszcza wszystkie pięć odbić pod ich prostokątami i zachowuje ich skalę, odległość i rozmycie identyczne.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # Pozycja początkowa (%), pozycja końcowa (%), początkowa przezroczystość (%), końcowa przezroczystość (%), kąt zanikania (stopnie).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Pięć prostokątów oznaczonych w jednym rzędzie. Cztery pierwsze odbicia zanika w dół, a ostatnie w prawo.](reflection_fade.png)
+
+Ilustracja pokazuje pięć ustawień od lewej do prawej.
+
+- **Podstawa.** Krycie zmniejsza się z 80 % do 0 % na pełnej wysokości odbicia.
+- **Późniejsze rozpoczęcie.** Górna połowa pozostaje przy 80 % krycia. Zanikanie zaczyna się w połowie wysokości.
+- **Wcześniejsze zakończenie.** Odbicie osiąga 0 % krycia w połowie wysokości, pozostawiając dolną połowę przezroczystą.
+- **Różne krycia.** Zanikanie obejmuje całą wysokość, zaczynając od 50 % krycia i kończąc na 25 %, więc dolna krawędź pozostaje widoczna.
+- **Poziome zanikanie.** Porównaj ostatni prostokąt z podstawą po lewej. Oba odbicia są przesunięte w dół pod kątem 90 °. Zmiana kąta zanikania z 90 ° na 0 ° powoduje, że gradient skierowany jest w prawo.
+
+## **Zastosowanie efektu poświaty**
+
+Aby zastosować efekt poświaty do kształtu w Aspose.Slides for Python via Java, możesz dodać miękką, świetlistą aureolę wokół kształtów, dostosowując właściwości takie jak kolor i rozmiar. Ten efekt pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający uwagę element wizualny do prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, poprawiając ogólną estetykę Twoich slajdów.
+
+Ten kod w języku Python pokazuje, jak zastosować [efekt poświaty](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) do kształtu:
 
 ```python
 import jpype
@@ -285,11 +346,11 @@ finally:
 
 ![Efekt poświaty](glow_effect.png)
 
-## **Zastosuj efekt miękkich krawędzi**
+## **Zastosowanie efektu miękkich krawędzi**
 
-Aby zastosować efekt miękkich krawędzi w Aspose.Slides for Python via Java, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Efekt ten dodaje subtelniejszy i bardziej wyrafinowany wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Możesz łatwo dostosować parametry, takie jak promień, aby uzyskać pożądany efekt w różnych kształtach w swojej prezentacji.
+Aby zastosować efekt miękkich krawędzi w Aspose.Slides for Python via Java, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Ten efekt dodaje subtelny i wyrafinowany wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Możesz łatwo dostosować parametry, takie jak promień, aby uzyskać pożądany efekt na różnych kształtach w prezentacji.
 
-Ten kod w Pythonie pokazuje, jak zastosować [efekt miękkich krawędzi](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) do kształtu:
+Ten kod w języku Python pokazuje, jak zastosować [efekt miękkich krawędzi](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) do kształtu:
 
 ```python
 import jpype
@@ -315,17 +376,17 @@ finally:
 
 ![Efekt miękkich krawędzi](soft_edges_effect.png)
 
-## **Zastosuj efekt rozmycia**
+## **Zastosowanie efektu rozmycia**
 
-Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, zachowując jednocześnie możliwość edycji kształtu. Wywołaj [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) na formacie efektów kształtu. Promień jest mierzony w punktach (1/72 cala): użyj wartości nieujemnej, przy czym większe wartości dają silniejsze rozmycie. Promień równy zero nie zmienia wyglądu.
+Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, zachowując możliwość edycji samego kształtu. Wywołaj [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) na formacie efektu kształtu. Promień jest mierzony w punktach (1/72 cala): użyj wartości nieujemnej, przy czym większe wartości powodują silniejsze rozmycie. Promień równy zero pozostawia wygląd niezmieniony.
 
-Ustawienie [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) kontroluje widoczne granice efektu. Przy `False` rozmycie jest przycięte do pierwotnych pomalowanych granic, włączając kontur. Przy `True` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
+Ustawienie [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) kontroluje widoczne granice efektu. Przy `False` rozmycie jest przycięte do pierwotnych malowanych granic, w tym konturu. Przy `True` rozmycie może wykraczać poza te granice. Żadne z tych ustawień nie zmienia położenia ani wymiarów kształtu.
 
-Poniższe porównanie używa tych samych ustawień wypełnienia, konturu i wymiarów kształtu. Górny wiersz używa `grow = False`; dolny wiersz używa `grow = True`.
+Porównanie poniżej używa tych samych ustawień wypełnienia, konturu i wymiarów kształtu w całym przykładzie. Górny rząd używa `grow = False`; dolny rząd używa `grow = True`.
 
-![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, przy wyłączonym i włączonym grow](shape_blur_comparison.png)
+![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, przy wyłączonym i włączonym rozmyciu](shape_blur_comparison.png)
 
-Ten przykład w Pythonie tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie 5 punktów, a następnie zmienia je na 15 punktów, wywołując ponownie [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect). Zapisuje oba rozmyte stany, po czym wywołuje [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) i zapisuje kształt bez rozmycia.
+Ten przykład w języku Python tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, nakłada rozmycie o promieniu 5 punktów, a następnie aktualizuje je do rozmycia o promieniu 15 punktów, wywołując ponownie [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect). Zapisuje oba rozmyte stany, a potem wywołuje [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) i zapisuje kształt bez rozmycia.
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi przyciemnia krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektów kształtu, bez konwertowania kształtu na obraz.
+Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi rozmywa krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład nakłada rozmycie bezpośrednio na format efektu kształtu, bez konwersji kształtu na obraz.
 
-## **Zastosuj nakładkę wypełnienia**
+## **Zastosowanie nakładki wypełnienia**
 
-Metoda [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) kształtu zwraca jego podstawowe ustawienia wypełnienia. Wywołaj [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect), aby dodać drugie wypełnienie. Użyj [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) na nakładce zwróconej przez [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect), aby ustawić kolor nakładki. Jej metoda [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/), która kontroluje sposób łączenia obu wypełnień.
+Metoda [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) kształtu zwraca jego podstawowe ustawienia wypełnienia. Wywołaj [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect), aby dodać drugie wypełnienie. Użyj [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) na nakładce zwróconej przez [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect), aby ustawić kolor nakładki. Jej metoda [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/), która kontroluje sposób łączenia dwóch wypełnień.
 
-Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolitą koralową warstwę na kopię, a następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
+Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolite nakładki koralowe na kopię, a następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii wywołuje [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect), aby usunąć nakładkę i odsłonić podstawowe wypełnienie.
 
 ```python
 import jpype
@@ -408,9 +469,9 @@ finally:
     presentation.dispose()
 ```
 
-W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt jest identyczny z oryginałem.
+W PowerPoint, `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt jest taki sam jak oryginał.
 
-![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony przy użyciu Multiply, rozjaśniony przy użyciu Screen oraz ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
+![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony metodą Multiply, rozjaśniony metodą Screen i ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
 
 ## **FAQ**
 
@@ -420,8 +481,8 @@ Tak, możesz łączyć różne efekty, takie jak cień, odbicie i poświata, na 
 
 **Do jakich kształtów mogę zastosować efekty?**
 
-Możesz stosować efekty do różnych kształtów, w tym automatycznych kształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
+Możesz stosować efekty do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
 
 **Czy mogę zastosować efekty do grupowanych kształtów?**
 
-Tak, możesz stosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.
+Tak, możesz zastosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.

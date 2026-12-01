@@ -11,7 +11,7 @@ keywords:
 - efek WordArt
 - efek bayangan
 - efek refleksi
-- efek cahaya
+- efek cahaya bersinar
 - transformasi WordArt
 - efek 3D
 - efek bayangan luar
@@ -21,15 +21,15 @@ keywords:
 - Aspose.Slides
 description: "Buat dan sesuaikan efek WordArt di Aspose.Slides untuk Android via Java. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional di Android."
 ---
-## **Gambaran Umum**
+## **Ikhtisar**
 
-Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, outline, bayangan, refleksi, cahaya, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek ini dalam presentasi PowerPoint menggunakan Aspose.Slides for Android via Java, tanpa perlu menginstal Microsoft Office.
+Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis tepi, bayangan, refleksi, cahaya bersinar, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek ini dalam presentasi PowerPoint menggunakan Aspose.Slides untuk Android via Java, tanpa harus menginstal Microsoft Office.
 
-## **Buat Template WordArt Sederhana dan Terapkan ke Teks**
+## **Buat Template WordArt Sederhana dan Terapkan pada Teks**
 
-Contoh-contoh berikut membuat gaya WordArt sederhana dengan mengatur teks, font, isian pola, dan outline.
+Contoh-contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, isian pola, dan garis tepi.
 
-Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file masukan. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
+Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
 
 ```java
 import com.aspose.slides.*;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Atur font ke Arial Black dengan ukuran 36 poin agar formatnya lebih terlihat:
+Atur font menjadi Arial Black dengan ukuran 36 poin agar pemformatan lebih terlihat:
 
 ```java
 import com.aspose.slides.*;
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Terapkan pola [SmallGrid](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye gelap dan latar belakang putih, lalu tambahkan outline teks hitam dengan lebar 1 poin:
+Terapkan pola [SmallGrid](https://reference.aspose.com/slides/androidjava/com.aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis tepi teks hitam dengan lebar 1 poin:
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 
 Teks yang dihasilkan:
 
-![Template WordArt sederhana](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
 ## **Terapkan Efek WordArt Lainnya**
 
-Contoh-contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya, transformasi, dan efek 3D pada teks.
+Contoh-contoh berikut memperlihatkan cara menerapkan bayangan, refleksi, cahaya bersinar, transformasi, dan efek 3D pada teks.
 
 ### **Terapkan Efek Bayangan Luar**
 
-Bayangan luar menambah kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan skew.
+Bayangan luar menambah kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringannya.
 
-Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara skew horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitas menjadi 32%:
+Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, serta jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya sebesar 20 derajat. Transformasi alfa mengatur opasitasnya menjadi 32%:
 
 ```java
 import com.aspose.slides.*;
@@ -148,18 +148,18 @@ try {
 
 Teks yang dihasilkan:
 
-![Efek Bayangan Luar](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
-{{% alert color="info" title="Catatan" %}}
-- Ketika bayangan luar dan bayangan preset digunakan bersama, hanya bayangan luar yang diterapkan.
-- Jika bayangan luar dan dalam digunakan secara bersamaan, efek yang dihasilkan bergantung pada versi PowerPoint. Misalnya, pada PowerPoint 2013, efeknya menjadi dua kali lipat, sedangkan pada PowerPoint 2007, hanya bayangan luar yang diterapkan.
+{{% alert color="info" title="Note" %}}
+- Ketika bayangan luar dan bayangan bawaan digunakan bersamaan, hanya bayangan luar yang diterapkan.
+- Jika bayangan luar dan bayangan dalam digunakan secara bersamaan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013, efeknya menjadi dua kali lipat, sedangkan di PowerPoint 2007, hanya bayangan luar yang diterapkan.
 {{% /alert %}}
 
 ### **Terapkan Efek Refleksi**
 
-Refleksi membuat salinan teks yang tercermin. Sesuaikan posisi, skala, blur, dan opasitas untuk mengontrol penampilannya.
+Refleksi membuat salinan teks yang terpantul. Sesuaikan posisinya, skala, blur, dan opasitas untuk mengontrol tampilannya.
 
-Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) dan membalik refleksi secara vertikal dengan skala -100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
+Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) dan membalikkan refleksi secara vertikal dengan skala -100%. Itu menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
 
 ```java
 import com.aspose.slides.*;
@@ -194,13 +194,15 @@ try {
 
 Teks yang dihasilkan:
 
-![Efek Refleksi](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
 
-### **Terapkan Efek Cahaya**
+Untuk perbandingan visual posisi gradien, nilai opasitas, dan sudut memudar, lihat [Kontrol Memudar Refleksi](/slides/id/androidjava/shape-effect/#control-the-reflection-fade).
 
-Cahaya menambahkan outline berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efeknya.
+### **Terapkan Efek Cahaya Bersinar**
 
-Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) dan menerapkan cahaya merah dengan opasitas 54% serta radius 7 poin:
+Cahaya bersinar menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warnanya, opasitas, dan radius untuk mengontrol efek.
+
+Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) dan menerapkan cahaya bersinar merah dengan opasitas 54% serta radius 7 poin:
 
 ```java
 import com.aspose.slides.*;
@@ -229,13 +231,13 @@ try {
 
 Teks yang dihasilkan:
 
-![Efek Cahaya](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
 ### **Terapkan Transformasi WordArt**
 
-Transformasi WordArt membengkokkan, meregangkan, atau melengkungkan blok teks.
+Transformasi WordArt membengkokkan, meregangkan, atau memelintir blok teks.
 
-Atur [setTransform](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) ke [ArchUpPour](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh frame teks ke atas:
+Setel [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) ke [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh bingkai teks ke atas:
 
 ```java
 import com.aspose.slides.*;
@@ -256,17 +258,17 @@ try {
 
 Teks yang dihasilkan:
 
-![Transformasi WordArt](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
-{{% alert color="info" title="Catatan" %}}
-Aspose.Slides for Android via Java menyediakan sekumpulan tipe transformasi yang telah ditentukan sebelumnya.
+{{% alert color="info" title="Note" %}}
+Aspose.Slides untuk Android via Java menyediakan satu set [tipe transformasi](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/) yang telah ditentukan.
 {{% /alert %}}
 
 ### **Terapkan Efek 3D pada Bentuk dan Teks**
 
-Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
+Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol penampilan yang dihasilkan.
 
-Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah gelap pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang yang diputar 40 derajat di sekitar sumbu Z, dan kamera perspektif mendefinisikan penampilannya:
+Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang yang diputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan tampilannya:
 
 ```java
 import com.aspose.slides.*;
@@ -311,9 +313,9 @@ try {
 
 Bentuk yang dihasilkan:
 
-![Efek 3D bentuk](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Contoh ini menerapkan format 3D serupa pada teks melalui [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberikan kedalaman pada teks:
+Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
 
 ```java
 import com.aspose.slides.*;
@@ -359,34 +361,34 @@ try {
 
 Teks yang dihasilkan:
 
-![Efek 3D teks](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
-{{% alert color="info" title="Catatan" %}}
-Penerapan efek 3D pada teks atau bentuk‑bentuknya—serta interaksi antara efek‑efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Sebuah efek 3D mencakup representasi 3D objek dan adegan tempat objek tersebut diletakkan.
+{{% alert color="info" title="Note" %}}
+Penggunaan efek 3D pada teks atau bentuknya—dan interaksi antara efek-efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempat objek tersebut berada.
 
-- Jika sebuah adegan diatur untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
+- Jika adegan ditetapkan untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
 - Jika bentuk tidak memiliki adegan sendiri tetapi memiliki representasi 3D, adegan teks yang digunakan.
-- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D diterapkan hanya pada teks.
+- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D hanya diterapkan pada teks.
 
-Perilaku ini terkait dengan metode [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/threedformat/#getLightRig--) dan [ThreeDFormat.getCamera](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/threedformat/#getCamera--).
+Perilaku ini terkait dengan metode [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getLightRig--) dan [ThreeDFormat.getCamera](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan format 3D bentuknya, lihat [Jaga Teks Tetap Datar pada Bentuk 3D](/slides/id/androidjava/3d-presentation/) untuk perbandingan kedua pengaturan serta contoh lengkap Java.
+Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Pertahankan Teks Datar pada Bentuk 3D](/slides/id/androidjava/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh Java lengkap.
 
 ## **FAQ**
 
-**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip yang berbeda (mis., Arab, Cina)?**
+**Dapatkah saya menggunakan efek WordArt dengan font atau skrip yang berbeda (mis., Arab, Cina)?**
 
-Ya, Aspose.Slides for Android via Java mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan outline dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan render dapat bergantung pada font sistem.
+Ya, Aspose.Slides untuk Android via Java mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis tepi dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
 
 **Apakah saya dapat menerapkan efek WordArt pada elemen master slide?**
 
-Ya, Anda dapat menerapkan efek WordArt pada bentuk di slide master, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide yang terkait.
+Ya, Anda dapat menerapkan efek WordArt pada bentuk di slide master, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan yang dibuat pada tata letak master akan tercermin pada semua slide yang terkait.
 
 **Apakah efek WordArt memengaruhi ukuran file presentasi?**
 
-Sedikit. Efek WordArt seperti bayangan, cahaya, dan isian gradien dapat sedikit menambah ukuran file karena metadata format tambahan, namun perbedaannya biasanya tidak signifikan.
+Sedikit. Efek WordArt seperti bayangan, cahaya bersinar, dan isian gradien dapat sedikit meningkatkan ukuran file karena metadata pemformatan tambahan, tetapi perbedaannya biasanya tidak signifikan.
 
-**Apakah saya dapat melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
+**Apakah saya dapat melihat preview hasil efek WordArt tanpa menyimpan presentasi?**
 
-Ya, Anda dapat merender slide yang berisi WordArt ke gambar (mis., PNG, JPEG) menggunakan [ISlide.getImage](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/islide/#getImage--), atau merender bentuk individual menggunakan [IShape.getImage](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/ishape/#getImage--). Ini memungkinkan Anda melihat pratinjau hasil di memori atau layar sebelum menyimpan atau mengekspor presentasi secara lengkap.
+Ya, Anda dapat merender slide yang berisi WordArt ke gambar (mis., PNG, JPEG) menggunakan [ISlide.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/#getImage--), atau merender bentuk individu menggunakan [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--). Ini memungkinkan Anda meninjau hasil di memori atau di layar sebelum menyimpan atau mengekspor presentasi lengkap.

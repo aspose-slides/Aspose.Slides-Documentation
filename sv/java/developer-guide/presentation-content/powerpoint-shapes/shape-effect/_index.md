@@ -1,41 +1,41 @@
 ---
-title: Tillämpa formseffekter i presentationer med Java
-linktitle: Formseffekt
+title: "Applicera formeffekter i presentationer med Java"
+linktitle: "Formseffekt"
 type: docs
 weight: 30
 url: /sv/java/shape-effect/
 keywords:
-- formseffekt
-- skuggeffekt
-- reflektionseffekt
-- glödseffekt
-- mjuk kantseffekt
-- effektformat
-- PowerPoint
-- presentation
-- Java
-- Aspose.Slides
-description: "Omvandla dina PPT- och PPTX-filer med avancerade formseffekter med Aspose.Slides för Java — skapa imponerande, professionella bildspel på sekunder."
+- "formseffekt"
+- "skuggeffekt"
+- "reflektionseffekt"
+- "glödeffekt"
+- "mjukkanterseffekt"
+- "effektformat"
+- "PowerPoint"
+- "presentation"
+- "Java"
+- "Aspose.Slides"
+description: "Omvandla dina PPT- och PPTX-filer med avancerade formeffekter med Aspose.Slides för Java—skapa slagkraftiga, professionella bildspel på några sekunder."
 ---
 ## **Introduktion**
 
-Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/java/shape-formatting/#gradient-fill) eller konturer. Med PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd, osv.
+Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/java/shape-formatting/#gradient-fill) eller konturer. Med PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd osv.
 
-![Formseffekt](shape-effect.png)
+![Formeffekt](shape-effect.png)
 
-PowerPoint erbjuder sex effekter som kan tillämpas på former. Du kan tillämpa en eller flera effekter på en form.
+PowerPoint erbjuder sex effekter som kan tillämpas på former. Du kan applicera en eller flera effekter på en form.
 
-Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen erbjuder PowerPoint alternativ under **Preset**. Preset‑alternativen är kombinationer av två eller fler effekter som är kända för att se bra ut. På så sätt, genom att välja ett förinställt värde, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en fin kombination.
+Vissa kombinationer av effekter ser bättre ut än andra. Av denna anledning erbjuder PowerPoint alternativ under **Förinställning**. Förinställnings‑alternativen är kombinationer av två eller fler effekter som är kända för att se bra ut. På så sätt, genom att välja ett förinställt värde, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en fin kombination.
 
-Aspose.Slides tillhandahåller egenskaper och metoder under klassen [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) som låter dig tillämpa samma effekter på former i PowerPoint‑presentationer.
+Aspose.Slides provides properties and methods under the [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) class that allow you to apply the same effects to shapes in PowerPoint presentations.
 
-## **Tillämpa en skuggeffekt**
+## **Applicera en skuggeffekt**
 
-Aspose.Slides för Java stödjer yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärpedradius för att matcha din presentations design.
+Aspose.Slides for Java stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärpe‑radius för att matcha din presentations design.
 
-### **Tillämpa en yttre skugga**
+### **Applicera en yttre skugga**
 
-Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig utanför formens kanter, vilket skapar intrycket att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och oskärpedradius för att matcha belysning och stil i din mall.
+Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildbakgrunden. Skuggan sträcker sig bortom formens kanter, vilket skapar intrycket att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och oskärpe‑radius för att matcha belysning och stil i din mall.
 
 Denna Java‑kod visar hur man tillämpar [yttre skuggeffekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) på en rektangel:
 
@@ -61,9 +61,11 @@ try {
 
 ![Skuggeffekt](shadow_effect.png)
 
-#### **Styr skuggans riktning när en form roterar**
+#### **Kontrollera skuggans riktning när en form roterar**
 
-Som standard roterar den yttre skuggan med formen. För att få former med olika rotationer att verka belysta från samma håll, anropa [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) med `false` och använd [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) för att ge deras skuggor samma riktning. Exemplet skapar två blå pilar med grå skuggor förskjutna 42 punkter åt höger (0°). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
+Som standard roterar den yttre skuggan med formen. För att få former med olika rotationer att se belysta ut från samma riktning, anropa [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) med `false` och använd [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) för att ge deras skuggor samma riktning.
+
+Exemplet skapar två blå pilar med grå skuggor förskjutna 42 punkter åt höger (0°). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
 
 ```java
 import com.aspose.slides.*;
@@ -103,13 +105,15 @@ try {
 
 På den andra bilden kastar den vänstra pilen sin skugga nedåt, medan den högra pilen fortfarande kastar sin skugga åt höger. Den konfigurerade riktningen förblir 0° för båda skuggorna.
 
-![PowerPoint‑rendering före och efter en 90°‑rotation. Båda skuggorna startar till höger. Efter rotation flyttar skuggan sig under den vänstra pilen och förblir till höger om den högra pilen.](arrow-shadow-rotation.png)
+![PowerPoint rendering före och efter en 90° rotation. Båda skuggorna startar till höger. Efter rotation flyttas skuggan under den vänstra pilen och förblir till höger om den högra pilen.](arrow-shadow-rotation.png)
 
-### **Tillämpa en inre skugga**
+### **Applicera en inre skugga**
 
-När du återger en mall's visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga skuggar insidan av dess kanter. Anropa [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) och konfigurera sedan skuggan som returneras av [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Större värden för oskärpedradius ger mjukare kanter.
+Vid återgivning av en mallens visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att verka upphöjd, medan en inre skugga skuggar insidan av dess kanter.
 
-Detta Java‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil. Skuggans riktning är 225 grader, dess avstånd är 7 punkter och dess oskärpedradius är 6 punkter:
+Anropa [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) , sedan konfigurera skuggan som returneras av [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Större värden för oskärpe‑radius ger mjukare kanter.
+
+Detta Java‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil. Skuggans riktning är 225 grader, dess avstånd är 7 punkter och dess oskärpe‑radius är 6 punkter:
 
 ```java
 import com.aspose.slides.*;
@@ -141,9 +145,9 @@ try {
 
 För att ta bort den inre skuggan, anropa [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) på formens effektformat.
 
-### **Tillämpa, ändra och ta bort en förinställd skugga**
+### **Applicera, ändra och ta bort en förinställd skugga**
 
-Anropa [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) och använd [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) för att välja en [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). För att byta stil, ändra förinställningen på samma form. Anropa [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) för att ta bort skuggan samtidigt som fyllning och kontur bevaras.
+Anropa [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) , och använd [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) för att välja en [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). För att byta stil, ändra förinställningen på samma form. Anropa [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) för att ta bort skuggan samtidigt som fyllning och kontur bevaras.
 
 Detta exempel visar fyra steg sida vid sida på en bild. Båda skuggorna är förskjutna 10 punkter. En riktning på 225° placerar den första skuggan ovanför och till vänster om rektangeln, och 45° placerar den andra nedanför och till höger.
 
@@ -192,13 +196,13 @@ try {
 
 | Original | Första förinställning | Andra förinställning | Efter borttagning |
 | :---: | :---: | :---: | :---: |
-| ![Ingen skugga](preset_shadow_original.png) | ![Övre vänster fallskugga](preset_shadow_top_left.png) | ![Nedre höger fallskugga](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **Tillämpa en reflektseffekt**
+## **Applicera en reflektionseffekt**
 
-För att tillämpa en reflektseffekt i Aspose.Slides för Java kan du lägga till en spegel‑liknande reflektion på former, justera parametrar som avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Det är enkelt att implementera med enkel kod, vilket möjliggör snabb tillämpning på flera element för en enhetlig design.
+För att tillämpa en reflektionseffekt i Aspose.Slides for Java kan du lägga till en spegelliknande reflektion på former, justera parametrar såsom avstånd, transparens och storlek. Denna effekt förbättrar estetik i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Den är enkel att implementera med enkel kod, vilket möjliggör snabb tillämpning över flera element för enhetlig design.
 
-Denna Java‑kod visar hur man tillämpar [reflektseffekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) på en form:
+Denna Java‑kod visar hur man tillämpar [reflektionseffekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) på en form:
 
 ```java
 import com.aspose.slides.*;
@@ -220,13 +224,72 @@ try {
 }
 ```
 
-![Reflektseffekt](reflection_effect.png)
+![Reflektionseffekt](reflection_effect.png)
 
-## **Tillämpa en glödseffekt**
+### **Kontrollera reflektionens toning**
 
-För att tillämpa en glödseffekt på en form i Aspose.Slides för Java kan du lägga till en mjuk, lysande aura runt former, justera egenskaper som färg och storlek. Denna effekt hjälper till att få former att sticka ut och tillför ett attraktivt, iögonfallande visuellt element till din presentation. Det är enkelt att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
+[setStartPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartPosAlpha-float-) och [setEndPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndPosAlpha-float-) anger **var** toningen börjar och slutar, som procent av avståndet längs gradienten. [setStartReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) och [setEndReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) anger **hur opak** reflektionen är på dessa positioner. Till exempel, med positionerna 0% och 50% och opaciteterna 80% och 0%, startar reflektionen vid 80% opacitet och blir helt transparent halvvägs längs gradienten.
 
-Denna Java‑kod visar hur man tillämpar [glödseffekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) på en form:
+[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setDirection-float-) sätter vinkeln som reflektionen är förskjuten från formen. [setFadeDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setFadeDirection-float-) sätter vinkeln längs vilken opaciteten förändras. Exemplet placerar alla fem reflektioner under sina rektanglar och behåller deras skala, avstånd och oskärpa identiska.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // Startposition (%), slutposition (%), startopacitet (%), slutopacitet (%), toningsvinkel (grader).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Fem märkta rektanglar i en rad. De första fyra reflektionerna tonar nedåt och den sista tonar åt höger.](reflection_fade.png)
+
+Illustrationen visar de fem inställningarna från vänster till höger.
+
+- **Baseline.** Opaciteten minskar från 80% till 0% över hela reflektionens höjd.
+- **Later start.** Den övre halvan förblir på 80% opacitet. Toningen börjar halvvägs ner.
+- **Earlier end.** Reflektionen når 0% opacitet halvvägs ner, så den nedre halvan blir transparent.
+- **Different opacities.** Toningen sträcker sig över hela höjden, startar på 50% opacitet och slutar på 25%, så den nedre kanten förblir synlig.
+- **Horizontal fade.** Jämför den sista rektangeln med grundlinjen längst till vänster. Båda reflektionerna är förskjutna nedåt med 90°. Att ändra toningsvinkeln från 90° till 0° vänder gradienten åt höger.
+
+## **Applicera en glödeffekt**
+
+För att applicera en glödeffekt på en form i Aspose.Slides for Java kan du lägga till en mjuk, ljus aura runt former, justera egenskaper såsom färg och storlek. Denna effekt hjälper former att sticka ut och tillför ett attraktivt, iögonfallande visuellt element till din presentation. Den är enkel att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
+
+Denna Java‑kod visar hur man tillämpar [glödeffekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) på en form:
 
 ```java
 import com.aspose.slides.*;
@@ -247,13 +310,13 @@ try {
 }
 ```
 
-![Glödseffekt](glow_effect.png)
+![Glödeffekt](glow_effect.png)
 
-## **Tillämpa en mjuk kanteffekt**
+## **Applicera en mjuka kanter‑effekt**
 
-För att tillämpa en mjuk kanteffekt i Aspose.Slides för Java kan du skapa en jämn, suddig övergång runt en formes kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som behöver ett milt, mjukare intryck. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
+För att applicera en mjuka kanter‑effekt i Aspose.Slides for Java kan du skapa en jämn, suddig övergång runt en forms kanter. Denna effekt ger ett mer subtilt och förfinat utseende, perfekt för designer som behöver ett mjukt, mjukare utseende. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
 
-Denna Java‑kod visar hur man tillämpar [mjuk kanteffekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) på en form:
+Denna Java‑kod visar hur man tillämpar [mjuka kanter‑effekt](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) på en form:
 
 ```java
 import com.aspose.slides.*;
@@ -272,19 +335,19 @@ try {
 }
 ```
 
-![Mjuk kanteffekt](soft_edges_effect.png)
+![Mjuk kanter‑effekt](soft_edges_effect.png)
 
-## **Tillämpa en oskärpeeffekt**
+## **Applicera en oskärpe‑effekt**
 
-Använd formoskärpa för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
+Använd formoskärpa för att mjukgöra en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
 
-[getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--)‑inställningen styr de synliga gränserna för effekten. Med `false` klipps oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
+[getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--)‑inställningen styr de synliga gränserna för effekten. Med `false` beskärs oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
 
-Jämförelsen nedan använder samma fyllning, kontur och formdimensioner hela tiden. Den övre raden använder `grow = false`; den nedre raden använder `grow = true`.
+Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genom hela. Övre raden använder `grow = false`; nedre raden använder `grow = true`.
 
-![Original rektangel jämfört med oskärperadier på 5 och 15 punkter, med grow inaktiverat och aktiverat](shape_blur_comparison.png)
+![Original rektangel jämfört med oskärpe‑radier på 5 och 15 punkter, med grow inaktiverat och aktiverat](shape_blur_comparison.png)
 
-Detta Java‑exempel skapar en orange rektangel med en mörkblå kontur, applicerar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) igen. Det sparar båda oskärpta tillstånden, anropar sedan [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) och sparar formen utan oskärpa.
+Detta Java‑exempel skapar en orange rektangel med en mörkblå kontur, tillämpar en 5‑punkts oskärpa, och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) igen. Det sparar båda oskarpa tillstånden, sedan anropar det [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) och sparar formen utan oskärpa.
 
 ```java
 import com.aspose.slides.*;
@@ -314,13 +377,13 @@ try {
 }
 ```
 
-Formoskärpa påverkar både fyllning och kontur tillsammans. En mjuk kanteffekt bleker formens kanter, medan skuggoskärpa mjukar endast skuggan. Bildtransformeringseffekter verkar på bildinnehåll; detta exempel applicerar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
+Formoskärpa påverkar fyllning och kontur tillsammans. En mjuk kanter‑effekt tonar formens kanter, medan skugg‑oskärpa mjukar endast skuggan. Bildtransformations‑effekter verkar på bildinnehåll; detta exempel tillämpar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
 
-## **Tillämpa ett fyllnadslager**
+## **Applicera en fyllnadsöverlagring**
 
-En [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--)‑metod på en form returnerar dess grundläggande fyllningsinställningar. Anropa [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) för att lägga till en andra fyllning. Använd [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) på överlägget som returneras av [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) för att ange överläggets färg. Dess [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-)‑metod tar ett [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/)‑värde som styr hur de två fyllningarna kombineras.
+En forms [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--)‑metod returnerar dess grundläggande fyllningsinställningar. Anropa [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) för att lägga till en andra fyllning. Använd [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) på överlagringen som returneras av [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) för att sätta överlagringens färg. Dess [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-)‑metod tar ett [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/)‑värde som styr hur de två fyllningarna kombineras.
 
-Exemplet behåller den ursprungliga blå rektangeln för jämförelse. Det applicerar ett solidt korall‑lager på en kopia, ändrar sedan endast blandningsläget på nästa kopia. På den sista kopian tar [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) bort lagret för att avslöja den grundläggande fyllningen.
+Exemplet behåller den ursprungliga blå rektangeln för jämförelse. Det tillämpar en solid korall‑överlagring på en kopia, ändrar sedan bara blandningsläget på nästa kopia. På den sista kopian tar [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) bort överlagringen för att visa grundfyllningen.
 
 ```java
 import com.aspose.slides.*;
@@ -357,20 +420,20 @@ try {
 }
 ```
 
-I PowerPoint mörkar `Multiply` den blå rektangeln och `Screen` ljusar upp den. När lagret har tagits bort, matchar den sista rektangeln den ursprungliga.
+I PowerPoint mörkar `Multiply` den blå rektangeln och `Screen` ljusar upp den. Efter att överlagringen har tagits bort matchar den sista rektangeln den ursprungliga.
 
-![Fyra rektanglar i PowerPoint, från vänster till höger: originalblå, mörkad med Multiply, ljusad med Screen, och blå igen efter att lagret har tagits bort](fill_overlay_comparison.png)
+![Fyra rektanglar i PowerPoint, från vänster till höger: original blå, mörkare med Multiply, ljusare med Screen, och blå igen efter att överlagringen tagits bort](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**Kan jag tillämpa flera effekter på samma form?**
+**Kan jag applicera flera effekter på samma form?**
 
-Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enskild form för att skapa ett mer dynamiskt utseende.
+Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enda form för att skapa ett mer dynamiskt utseende.
 
-**Vilka former kan jag tillämpa effekter på?**
+**Vilka former kan jag applicera effekter på?**
 
-Du kan tillämpa effekter på olika former, inklusive autoshapes, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
+Du kan applicera effekter på olika former, inklusive autoshapes, diagram, tabeller, bilder, SmartArt-objekt, OLE-objekt och mer.
 
-**Kan jag tillämpa effekter på grupperade former?**
+**Kan jag applicera effekter på grupperade former?**
 
-Ja, du kan tillämpa effekter på grupperade former. Effekten kommer att appliceras på hela gruppen.
+Ja, du kan applicera effekter på grupperade former. Effekten kommer att tillämpas på hela gruppen.

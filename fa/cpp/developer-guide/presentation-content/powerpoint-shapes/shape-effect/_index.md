@@ -1,43 +1,43 @@
 ---
-title: "اعمال افکت‌های شکل در ارائه‌ها با استفاده از C++"
-linktitle: "افکت شکل"
+title: "اعمال اثرهای شکل در ارائه‌ها با استفاده از C++"
+linktitle: "اثر شکل"
 type: docs
 weight: 30
 url: /fa/cpp/shape-effect/
 keywords:
-- "افکت شکل"
-- "افکت سایه"
-- "افکت بازتاب"
-- "افکت درخشندگی"
-- "افکت لبه‌های نرم"
-- "قالب افکت"
+- "اثر شکل"
+- "اثر سایه"
+- "اثر انعکاس"
+- "اثر تابش"
+- "اثر لبه‌های نرم"
+- "فرمت اثر"
 - "PowerPoint"
 - "ارائه"
 - "C++"
 - "Aspose.Slides"
-description: "فایل‌های PPT و PPTX خود را با استفاده از افکت‌های پیشرفته شکل در Aspose.Slides برای C++ تبدیل کنید — اسلایدهای چشم‌نواز و حرفه‌ای را در ثانیه‌ها ایجاد کنید."
+description: "فایل‌های PPT و PPTX خود را با استفاده از اثرهای پیشرفته شکل با Aspose.Slides برای C++ تبدیل کنید — اسلایدهای چشم‌نواز و حرفه‌ای را در ثانیه‌ها ایجاد کنید."
 ---
 ## **مقدمه**
 
-در حالی که افکت‌ها در PowerPoint می‌توانند برای برجسته کردن یک شکل استفاده شوند، آن‌ها با [پرکننده‌ها](/slides/fa/cpp/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از افکت‌های PowerPoint می‌توانید انعکاس‌های قانع‌کننده روی یک شکل ایجاد کنید، تابش شکل را گسترش دهید و غیره.
+در حالی که اثرها در PowerPoint می‌توانند به برجسته شدن یک شکل کمک کنند، آن‌ها متفاوت از [پرکننده‌ها](/slides/fa/cpp/shape-formatting/#gradient-fill) یا خطوط حاشیه‌ای هستند. با استفاده از اثرهای PowerPoint می‌توانید انعکاس‌های قانع‌کننده‌ای بر روی یک شکل ایجاد کنید، نوردهی شکل را گسترش دهید و غیره.
 
 ![اثر شکل](shape-effect.png)
 
-PowerPoint شش افکت ارائه می‌دهد که می‌توان به اشکال اعمال کرد. می‌توانید یک یا چند افکت به یک شکل اعمال کنید.
+PowerPoint شش اثر را ارائه می‌دهد که می‌توانند بر روی اشکال اعمال شوند. می‌توانید یک یا چند اثر را بر روی یک شکل اعمال کنید.
 
-برخی ترکیب‌های افکت بهتر از سایرین به نظر می‌رسند. به همین دلیل PowerPoint گزینه‌هایی تحت **Preset** دارد. گزینه‌های Preset در واقع ترکیبی از دو یا چند افکتی هستند که دانسته می‌شود با هم خوب به نظر می‌رسند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب ندارید.
+برخی ترکیب‌های اثر بهتر از دیگران به نظر می‌رسند. به همین دلیل، PowerPoint گزینه‌هایی تحت **Preset** دارد. گزینه‌های Preset در واقع ترکیبی از دو یا چند اثر هستند که شناخته شده‌اند که با هم زیبا به نظر می‌رسند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی نیست زمان زیادی را برای آزمایش یا ترکیب اثرهای مختلف صرف کنید تا ترکیب مناسبی بیابید.
 
-Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان افکت‌ها را به اشکال در ارائه‌های PowerPoint اعمال کنید.
+Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) فراهم می‌کند که به شما امکان می‌دهد همان اثرها را روی اشکال در ارائه‌های PowerPoint اعمال کنید.
 
-## **اعمال افکت سایه**
+## **اعمال اثر سایه**
 
-Aspose.Slides برای C++ از سایه‌های بیرونی و داخلی برای اشکال پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو آن‌ها را برای مطابقت با طراحی ارائه‌تان سفارشی کنید.
+Aspose.Slides برای C++ از سایه‌های خارجی و داخلی برای اشکال پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع تاری آن‌ها را برای مطابقت با طراحی ارائه‌تان سفارشی کنید.
 
 ### **اعمال سایه بیرونی**
 
-از سایه بیرونی برای برجسته کردن یک کارت یا پنل نسبت به پس‌زمینه اسلاید استفاده کنید. سایه فراتر از لبه‌های شکل گسترش می‌یابد و حس می‌کند که شکل بالای اسلاید بلند شده است. رنگ، جهت، فاصله و شعاع محو آن را برای مطابقت با نورپردازی و سبک الگوی خود تنظیم کنید.
+از یک سایه بیرونی برای برجسته کردن یک کارت یا پانل نسبت به پس‌زمینه اسلاید استفاده کنید. سایه فراتر از لبه‌های شکل گسترش می‌یابد و این تصور را ایجاد می‌کند که شکل بالای اسلاید به‌ارتفاع آمده است. رنگ، جهت، فاصله و شعاع تاری آن را برای مطابقت با نور و سبک قالب خود تنظیم کنید.
 
-این کد C++ نشان می‌دهد چگونه [اثر سایه بیرونی](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) را به یک مستطیل اعمال کنید:
+این کد C++ نشان می‌دهد چگونه می‌توان [outer shadow effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) را بر روی یک مستطیل اعمال کرد:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -71,11 +71,11 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 ![اثر سایه](shadow_effect.png)
 
-#### **کنترل جهت سایه هنگام چرخش یک شکل**
+#### **کنترل جهت سایه هنگام چرخش شکل**
 
-به‌طور پیش‌فرض، سایه بیرونی همراه با شکل خود می‌چرخد. برای اینکه اشکالی با چرخش‌های مختلف همان جهت نوردهی به نظر برسند، متد [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) را با مقدار `false` فراخوانی کنید و از [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) برای دادن همان زاویه به سایه‌هایشان استفاده کنید.
+به‌صورت پیش‌فرض، یک سایه بیرونی با شکل خود می‌چرخد. برای اینکه اشکالی با چرخش‌های متفاوت از همان جهت روشن به‌نظر برسند، با `false` متد [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) را فراخوانی کنید و با [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) زاویه یکسانی به سایه‌هایشان بدهید.
 
-این مثال دو فلش با سایه‌های خاکستری که به سمت راست جابجا شده‌اند (0°) ایجاد می‌کند. سپس اسلاید را کپی کرده و هر دو فلش را 90° clockwise می‌چرخاند.
+مثال دو پیکان با سایه‌های خاکستری که به سمت راست (0°) جابجا شده‌اند ایجاد می‌کند. سپس اسلاید را کپی می‌کند و هر دو پیکان را 90° ساعتگرد می‌چرخاند.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-در اسلاید دوم، فلش چپ سایه‌اش را به سمت پایین می‌اندازد، در حالی که فلش راست هنوز سایه‌اش را به سمت راست می‌اندازد. جهت تنظیم‌شده برای هر دو سایه 0° باقی می‌ماند.
+در اسلاید دوم، پیکان چپ سایه‌اش را به سمت پایین می‌اندازی، در حالی که پیکان راست همچنان سایه‌اش به سمت راست است. جهت تنظیم‌شده برای هر دو سایه 0° باقی می‌ماند.
 
-![رندر PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا در سمت راست هستند. پس از چرخش، سایه زیر فلش چپ حرکت می‌کند و در سمت راست فلش راست می‌ماند.](arrow-shadow-rotation.png)
+![نمایش PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا به سمت راست هستند. پس از چرخش، سایه زیر پیکان چپ می‌آید و برای پیکان راست سمت راست می‌ماند.](arrow-shadow-rotation.png)
 
 ### **اعمال سایه داخلی**
 
-هنگام بازتولید سبک بصری یک الگو، از سایه داخلی استفاده کنید تا به یک کارت یا پنل ظاهر تو رفتگی بدهید. سایه بیرونی در خارج از شکل گسترش می‌یابد و باعث ظاهر بلند شدن می‌شود، در حالی که سایه داخلی داخل لبه‌های آن را سایه‌دار می‌کند.
+وقتی سبک بصری یک قالب را بازتولید می‌کنید، از یک سایه داخلی استفاده کنید تا به کارت یا پانل ظاهری توکار بدهید. یک سایه بیرونی خارج از شکل گسترش می‌یابد و آن را برآمده نشان می‌دهد، در حالی که یک سایه داخلی لبه‌های داخلی را سایه می‌اندازد.
 
-متد [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) را فراخوانی کنید، سپس [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) را پیکربندی کنید. مقادیر بزرگ‌تر شعاع محو لبه‌های نرم‌تری تولید می‌کنند.
+متد [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) را فراخوانی کنید، سپس [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) را پیکربندی کنید. مقادیر بزرگتر شعاع تاری لبه‌های نرم‌تری تولید می‌کند.
 
-این مثال C++ یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و آن را به‌عنوان فایل PPTX ذخیره می نماید:
+این مثال C++ یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و به‌صورت فایل PPTX ذخیره می‌شود:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -177,13 +177,13 @@ presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 
 ![مستطیل آبی روشن با سایه داخلی](inner_shadow_effect.png)
 
-برای حذف سایه داخلی، متد [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) را بر روی فرمت اثر شکل فراخوانی کنید.
+برای حذف سایه داخلی، متد [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) را روی فرمت اثر شکل صدا بزنید.
 
-### **اعمال، تغییر و حذف سایه پیش‌تنظیم شده**
+### **اعمال، تغییر و حذف سایه پیش‌تنظیم**
 
-متد [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) را فراخوانی کنید و از [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) برای انتخاب یک [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) استفاده کنید. برای تغییر سبک‌ها، پیش‌تنظیم را بر روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و خط مرزی حفظ می‌شود، [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) را فراخوانی کنید.
+متد [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) را فراخوانی کنید و با [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) یک [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) را انتخاب کنید. برای تغییر سبک، پیش‌تنظیم را بر همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و خط حاشیه حفظ می‌شود، متد [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) را فراخوانی کنید.
 
-این مثال یک کپی از مستطیل را در هر مرحله نگه می‌دارد. هر دو سایه با 10 نقطه جابجا شده‌اند. جهت 225° اولین سایه را بالای مستطیل و سمت چپ قرار می‌دهد و 45° دومین سایه را زیر مستطیل و سمت راست قرار می‌دهد.
+این مثال یک نسخه از مستطیل را در هر مرحله نگه می‌دارد. هر دو سایه 10 پوینت جابجا شده‌اند. جهت 225° سایه اول را در بالا‑چپ مستطیل قرار می‌دهد و جهت 45° سایه دوم را در پایین‑راست.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -250,15 +250,15 @@ textFrame->set_Text(u"No shadow");
 presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 ```
 
-| اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
+| اصل | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![بدون سایه](preset_shadow_original.png) | ![سایه‌افت بالا‑چپ](preset_shadow_top_left.png) | ![سایه‌افت پایین‑راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
 
-## **اعمال افکت بازتاب**
+## **اعمال اثر انعکاس**
 
-برای اعمال یک افکت بازتاب در Aspose.Slides برای C++، می‌توانید بازتابی مشابه آینه به اشکال اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت ظاهر ارائه‌های شما را با دادن دیدی صیقلی و پیشرفته بهبود می‌بخشد. اجرا کردن آن ساده است و با کد کم می‌توانید به‌سرعت این افکت را بر روی چندین عنصر برای یک طراحی یکدست اعمال کنید.
+برای اعمال اثر انعکاس در Aspose.Slides برای C++ می‌توانید انعکاسی شبیه آینه به اشکال اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این اثر ظاهر ارائه‌های شما را با دادن لمسی صیقلی و براق به اشکال ارتقا می‌دهد. پیاده‌سازی آن با کد ساده‌ای انجام می‌شود و امکان اعمال سریع بر روی عناصر متعدد برای یک طراحی سازگار را فراهم می‌کند.
 
-این کد C++ نشان می‌دهد چگونه [اثر بازتاب](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) را به یک شکل اعمال کنید:
+این کد C++ نشان می‌دهد چگونه می‌توان [reflection effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) را بر روی یک شکل اعمال کرد:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -289,13 +289,90 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![اثر بازتاب](reflection_effect.png)
+![اثر انعکاس](reflection_effect.png)
 
-## **اعمال افکت درخشندگی**
+### **کنترل محو شدن انعکاس**
 
-برای اعمال یک افکت درخشندگی به یک شکل در Aspose.Slides برای C++، می‌توانید یک هاله نرم و روشن دور شکل اضافه کنید و خصوصیتی مانند رنگ و اندازه را تنظیم کنید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و عنصر بصری جذاب و چشم‌نوازی به ارائه‌تان می‌افزاید. پیاده‌سازی آن آسان است و با کد کم ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+متدهای [set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) و [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) مشخص می‌کنند **کجا** محو شدن شروع و پایان می‌یابد، به‌صورت درصدی از فاصله در امتداد گرادیان. متدهای [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) و [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) مشخص می‌کنند **چقدر مات** انعکاس در آن موقعیت‌ها باشد. برای مثال، با موقعیت‌های 0% و 50% و میزان مات‌گیری 80% و 0%، انعکاس با مات‌گیری 80% شروع می‌شود و در نیمه مسیر کاملاً شفاف می‌شود.
 
-این کد C++ نشان می‌دهد چگونه [اثر درخشندگی](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) را به یک شکل اعمال کنید:
+متد [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) زاویه‌ای را تعیین می‌کند که انعکاس نسبت به شکل جابجا می‌شود. متد [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) زاویه‌ای را تعیین می‌کند که در آن مات‌گیری تغییر می‌کند. مثال همه پنج انعکاس را زیر مستطیل‌هایشان قرار می‌دهد و مقیاس، فاصله و تاری آن‌ها را یکسان نگه می‌دارد.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![پنج مستطیل برچسب‌دار در یک ردیف. چهار انعکاس اول به سمت پایین محو می‌شوند و آخرین انعکاس به سمت راست محو می‌شود.](reflection_fade.png)
+
+این تصویر پنج تنظیم را از چپ به راست نشان می‌دهد.
+
+- **خط پایه.** مات‌گیری از 80% به 0% در تمام ارتفاع انعکاس کاهش می‌یابد.  
+- **شروع دیرتر.** نیمه بالایی در 80% مات‌گیری می‌ماند. محو شدن از نیمه مسیر شروع می‌شود.  
+- **پایان زودتر.** انعکاس در نیمه مسیر به 0% مات‌گیری می‌رسد و نیمه پایین شفاف می‌شود.  
+- **مات‌گیری‌های متفاوت.** محو شدن تمام ارتفاع را پوشش می‌دهد، با 50% مات‌گیری شروع می‌شود و در 25% پایان می‌یابد، به‌طوری که لبه پایین قابل مشاهده است.  
+- **محو افقی.** آخرین مستطیل را با خط پایه در سمت چپ مقایسه کنید. هر دو انعکاس 90° به سمت پایین جابجا شده‌اند. تغییر زاویه محو از 90° به 0° گرادیان را به سمت راست می‌چرخاند.
+
+## **اعمال اثر تابش**
+
+برای اعمال اثر تابش به یک شکل در Aspose.Slides برای C++ می‌توانید هاله‌ای نرم و درخشان دور شکل اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم کنید. این اثر به برجسته شدن اشکال کمک می‌کند و عنصر بصری جذابی به ارائه شما می‌افزاید. پیاده‌سازی آن با کد کمینه‌ای انجام می‌شود و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+
+این کد C++ نشان می‌دهد چگونه می‌توان [glow effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) را بر روی یک شکل اعمال کرد:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -326,13 +403,13 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![اثر درخشندگی](glow_effect.png)
+![اثر تابش](glow_effect.png)
 
-## **اعمال افکت لبه‌های نرم**
+## **اعمال اثر لبه‌های نرم**
 
-برای اعمال یک افکت لبه‌های نرم در Aspose.Slides برای C++، می‌توانید یک انتقال صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهری ظریف‌تر و refined‌تر می‌دهد که برای طرح‌هایی که به ظاهر ملایم و نرم نیاز دارند مناسب است. می‌توانید به راحتی پارامترهایی مانند شعاع را تنظیم کنید تا افکت مطلوب را در اشکال مختلف ارائه‌تان به‌دست آورید.
+برای اعمال اثر لبه‌های نرم در Aspose.Slides برای C++ می‌توانید گذر نرم و محو اطراف لبه‌های یک شکل ایجاد کنید. این اثر ظاهر ملایم‌تر و صیقلی‌تری می‌آورد که برای طرح‌های نیازمند به ظاهر نرم و سبک مناسب است. می‌توانید به‌راحتی پارامترهایی مانند شعاع را تنظیم کنید تا به‌راحتی به نتایج دلخواه در اشکال مختلف دست یابید.
 
-این کد C++ نشان می‌دهد چگونه [لبه‌های نرم](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) را به یک شکل اعمال کنید:
+این کد C++ نشان می‌دهد چگونه می‌توان [soft edges](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) را بر روی یک شکل اعمال کرد:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -361,17 +438,17 @@ presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 
 ![اثر لبه‌های نرم](soft_edges_effect.png)
 
-## **اعمال افکت تاری**
+## **اعمال اثر محو**
 
-از تاری شکل استفاده کنید تا پرکننده و خط مرزی شکل را نرم کنید در حالی که شکل قابل ویرایش می‌ماند. متد [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) را بر روی فرمت اثر شکل فراخوانی کنید. شعاع بر حسب نقاط (1/72 اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید و مقادیر بزرگ‌تر تاری قوی‌تری ایجاد می‌کنند. شعاع صفر ظاهر را دست نخورده می‌گذارد.
+از محو کردن شکل برای نرم کردن پرکننده و خط حاشیه آن استفاده کنید در حالی که شکل قابل ویرایش باقی می‌ماند. بر روی فرمت اثر شکل، متد [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) را فراخوانی کنید. شعاع بر حسب پوینت (1/72 اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگ‌تر تاری قوی‌تری ایجاد می‌کند. شعاع صفر ظاهر را بدون تغییر رها می‌کند.
 
-تنظیم [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) مرزهای قابل مشاهده اثر را کنترل می‌کند. با `false`، تاری به مرزهای اولیه نقاشی شده محدود می‌شود، از جمله خط مرزی. با `true`، تاری می‌تواند فراتر از آن مرزها گسترش یابد. هیچ یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
+تنظیم [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) محدوده قابل مشاهده اثر را کنترل می‌کند. با `false`، تاری به مرزهای رنگ‌آمیزی اصلی، شامل خط حاشیه، محدود می‌شود. با `true`، تاری می‌تواند فراتر از آن مرزها گسترش یابد. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
 
-مقایسه زیر در تمام مراحل از همان پرکننده، خط مرزی و ابعاد شکل استفاده می‌کند. ردیف بالایی `grow = false` استفاده می‌کند؛ ردیف پایین `grow = true` استفاده می‌کند.
+مقایسه زیر از همان پرکننده، خط حاشیه و ابعاد شکل در تمام حالات استفاده می‌کند. ردیف بالایی `grow = false` دارد؛ ردیف پایینی `grow = true` دارد.
 
-![مستطیل اصلی مقایسه شده با شعاع‌های تاری 5 و 15 نقطه، با Grow غیرفعال و فعال](shape_blur_comparison.png)
+![مستطیل اصلی نسبت به شعاع‌های تاری 5 و 15 پوینت، با Grow غیرفعال و فعال](shape_blur_comparison.png)
 
-این مثال C++ یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، تاری 5‑نقطه‌ای اعمال می‌کند و سپس با فراخوانی دوباره [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) به تاری 15‑نقطه‌ای بروز می‌دهد. هر دو وضعیت تار را ذخیره می‌کند، سپس با فراخوانی [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) شکل بدون تاری را ذخیره می‌کند.
+این مثال C++ یک مستطیل نارنجی با خط حاشیه آبی تیره ایجاد می‌کند، تاری 5 پوینت اعمال می‌کند و سپس با فراخوانی دوباره [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) به 15 پوینت ارتقا می‌دهد. هر دو حالت محو شده ذخیره می‌شوند، سپس با فراخوانی [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) شکل بدون تاری ذخیره می‌شود.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-تاری شکل همزمان بر پرکننده و خط مرزی تأثیر می‌گذارد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که تاری سایه فقط سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر محتوای تصویر عمل می‌کنند؛ این مثال به‌صورت مستقیم بر فرمت اثر شکل تاری اعمال می‌کند بدون اینکه شکل به تصویر تبدیل شود.
+محو کردن شکل هم پرکننده و هم خط حاشیه را به‌طور همزمان تحت تأثیر قرار می‌دهد. اثر لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که تاری سایه تنها سایه را نرم می‌کند. اثرهای تبدیل تصویر بر محتوای تصویر عمل می‌کنند؛ این مثال تاری را مستقیماً بر فرمت اثر شکل اعمال می‌کند بدون تبدیل شکل به تصویر.
 
 ## **اعمال پوشش پرکننده**
 
-متد [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) یک شکل فرمت پایه پرکننده آن را برمی‌گرداند. برای افزودن پرکننده دوم، متد [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) را فراخوانی کنید. از [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) روی پوشش بازگردانده‌شده توسط [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) برای تنظیم رنگ پوشش استفاده کنید. مقدار یک [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) را به [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) پاس کنید تا کنترل کنید دو پرکننده چگونه ترکیب می‌شوند.
+متد [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) یک شکل، فرمت پایه پرکننده آن را برمی‌گرداند. برای افزودن یک پرکننده دوم، متد [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) را صدا بزنید. روی پوشش بازگردانده‌شده توسط [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) متد [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) را فراخوانی کنید تا رنگ پوشش را تنظیم کنید. مقدار [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) را به متد [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) پاس دهید تا ترکیب دو پرکننده را کنترل کنید.
 
-مثال مستطیل آبی اصلی را برای مقایسه نگه می‌دارد. یک پوشش جامد کرال بر روی یک نسخه اعمال می‌کند، سپس تنها حالت ترکیب را روی نسخه بعدی تغییر می‌دهد. در آخرین نسخه، [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) پوشش را حذف می‌کند تا پرکننده پایه نمایان شود.
+مثال مستطیل آبی اصلی را برای مقایسه نگه می‌دارد. پوشش ثابت مرجانی روی یک کپی اعمال می‌شود، سپس فقط حالت ترکیب در کپی بعدی تغییر می‌یابد. در آخرین کپی، متد [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) پوشش را حذف می‌کند تا پرکننده پایه نمایان شود.
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -466,20 +543,20 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-در PowerPoint، `Multiply` مستطیل آبی را تیره می‌کند و `Screen` آن را روشن می‌سازد. پس از حذف پوشش، مستطیل نهایی با اصلی مطابقت دارد.
+در PowerPoint، حالت **Multiply** آبی اصلی را تیره می‌کند و **Screen** آن را روشن می‌سازد. پس از حذف پوشش، مستطیل آخر با اصلی مطابقت دارد.
 
-![چهار مستطیل در PowerPoint، از چپ به راست: اصلی آبی، تیره شده با Multiply، روشن شده با Screen، و پس از حذف پوشش دوباره آبی](fill_overlay_comparison.png)
+![چهار مستطیل در PowerPoint، از چپ به راست: اصلی آبی، تیره‌شده با Multiply، روشن‌شده با Screen، و دوباره آبی پس از حذف پوشش](fill_overlay_comparison.png)
 
-## **سؤال‌های متداول**
+## **پرسش‌های متداول**
 
-**آیا می‌توانم چند افکت را به یک شکل اعمال کنم؟**
+**آیا می‌توانم چندین اثر را به یک شکل اعمال کنم؟**
 
-بله، می‌توانید افکت‌های مختلفی مانند سایه، بازتاب و درخشندگی را روی یک شکل ترکیب کنید تا ظاهر پویاتری به دست آورید.
+بله، می‌توانید اثرهای مختلفی مانند سایه، انعکاس و تابش را به یک شکل ترکیب کنید تا ظاهر پویاتری به‌دست آورید.
 
-**به چه اشکالی می‌توانم افکت‌ها را اعمال کنم؟**
+**به چه شکل‌هایی می‌توانم اثر اعمال کنم؟**
 
-می‌توانید افکت‌ها را به انواع مختلف اشکال از جمله اشکال خودکار، نمودارها، جدول‌ها، تصاویر، اشیاء SmartArt، اشیاء OLE و موارد دیگر اعمال کنید.
+می‌توانید به انواع اشکال شامل اشکال خودکار، نمودارها، جدول‌ها، تصاویر، شیئ‌های SmartArt، اشیاء OLE و غیره اثر بدهید.
 
-**آیا می‌توانم افکت‌ها را به اشکال گروه‌بندی‌شده اعمال کنم؟**
+**آیا می‌توانم اثرها را به شکل‌های گروه‌گذاری شده اعمال کنم؟**
 
-بله، می‌توانید افکت‌ها را به اشکال گروه‌بندی‌شده اعمال کنید. افکت بر کل گروه اعمال می‌شود.
+بله، می‌توانید اثرها را به شکل‌های گروهی اعمال کنید. اثر بر کل گروه اعمال می‌شود.

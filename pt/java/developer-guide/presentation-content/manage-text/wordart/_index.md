@@ -18,17 +18,17 @@ keywords:
 - efeito de sombra interna
 - Java
 - Aspose.Slides
-description: "Crie e personalize efeitos WordArt no Aspose.Slides for Java. Este guia passo a passo ajuda desenvolvedores a aprimorar apresentações com texto profissional em Java."
+description: "Crie e personalize efeitos WordArt no Aspose.Slides for Java. Este guia passo a passo ajuda desenvolvedores a melhorar apresentações com texto profissional em Java."
 ---
 ## **Visão geral**
 
-Os efeitos WordArt permitem estilizar texto com preenchimentos, contornos, sombras, reflexos, brilho, transformações e formatação 3D. Este artigo explica como criar e personalizar esses efeitos em apresentações do PowerPoint usando Aspose.Slides for Java, sem a necessidade de ter o Microsoft Office instalado.
+Os efeitos de WordArt permitem estilizar texto com preenchimentos, contornos, sombras, reflexos, brilho, transformações e formatação 3D. Este artigo explica como criar e personalizar esses efeitos em apresentações do PowerPoint usando Aspose.Slides for Java, sem o Microsoft Office instalado.
 
-## **Criar um modelo WordArt simples e aplicá‑lo ao texto**
+## **Criar um modelo simples de WordArt e aplicá‑lo ao texto**
 
-Os exemplos a seguir criam um estilo WordArt simples definindo o texto, a fonte, o preenchimento de padrão e o contorno.
+Os exemplos a seguir criam um estilo simples de WordArt definindo o texto, a fonte, o preenchimento de padrão e o contorno.
 
-Cada exemplo cria uma nova apresentação e adiciona um retângulo ao seu primeiro slide; nenhum arquivo de entrada é necessário. O primeiro exemplo define o texto como "Aspose.Slides". A posição e as dimensões da forma são medidas em pontos:
+Cada exemplo cria uma nova apresentação e adiciona um retângulo ao seu primeiro slide; nenhum arquivo de entrada é necessário. O primeiro exemplo define o texto como “Aspose.Slides”. A posição e as dimensões da forma são medidas em pontos:
 
 ```java
 import com.aspose.slides.*;
@@ -68,7 +68,7 @@ try {
 }
 ```
 
-Aplique um padrão [SmallGrid](https://reference.aspose.com/slides/pt/java/com.aspose.slides/patternstyle/#SmallGrid) com primeiro plano laranja escuro e plano de fundo branco, e depois adicione um contorno de texto preto com largura de 1 ponto:
+Aplique um padrão [SmallGrid](https://reference.aspose.com/slides/java/com.aspose.slides/patternstyle/#SmallGrid) com primeiro plano laranja escuro e fundo branco, em seguida adicione um contorno de texto preto com largura de 1 ponto:
 
 ```java
 import com.aspose.slides.*;
@@ -102,9 +102,9 @@ try {
 
 O texto resultante:
 
-![O modelo WordArt simples](WordArt_template.png)
+![O modelo simples de WordArt](WordArt_template.png)
 
-## **Aplicar outros efeitos WordArt**
+## **Aplicar outros efeitos de WordArt**
 
 Os exemplos a seguir demonstram como aplicar sombras, reflexos, brilho, transformações e efeitos 3D ao texto.
 
@@ -112,7 +112,7 @@ Os exemplos a seguir demonstram como aplicar sombras, reflexos, brilho, transfor
 
 Uma sombra externa adiciona profundidade ao colocar uma sombra atrás do texto. Você pode personalizar sua cor, direção, distância, raio de desfoque, escala e inclinação.
 
-Este exemplo chama [enableOuterShadowEffect](https://reference.aspose.com/slides/pt/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) e define uma sombra preta com raio de desfoque de 4 pontos, direção de 230 graus e distância de 30 pontos. Valores de escala 100 preservam o tamanho da sombra, enquanto a inclinação horizontal a inclina em 20 graus. A transformação alfa define sua opacidade para 32%:
+Este exemplo chama [enableOuterShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) e define uma sombra preta com raio de desfoque de 4 pontos, direção de 230 graus e distância de 30 pontos. Valores de escala de 100 preservam o tamanho da sombra, enquanto a inclinação horizontal a inclina em 20 graus. A transformação alfa define sua opacidade em 32 %:
 
 ```java
 import com.aspose.slides.*;
@@ -150,15 +150,15 @@ O texto resultante:
 ![O efeito de sombra externa](outer_shadow_effect.png)
 
 {{% alert color="info" title="Nota" %}}
-- Quando sombras externa e predefinidas são usadas juntas, apenas a sombra externa é aplicada.
-- Se sombras externa e interna forem usadas simultaneamente, o efeito resultante depende da versão do PowerPoint. Por exemplo, no PowerPoint 2013, o efeito é dobrado, enquanto no PowerPoint 2007, apenas a sombra externa é aplicada.
+- Quando sombras externas e predefinidas são usadas juntas, apenas a sombra externa é aplicada.  
+- Se sombras externas e internas forem usadas simultaneamente, o efeito resultante depende da versão do PowerPoint. Por exemplo, no PowerPoint 2013 o efeito é dobrado, enquanto no PowerPoint 2007 apenas a sombra externa é aplicada.
 {{% /alert %}}
 
 ### **Aplicar efeitos de reflexão**
 
 Uma reflexão cria uma cópia espelhada do texto. Ajuste sua posição, escala, desfoque e opacidade para controlar sua aparência.
 
-Este exemplo chama [enableReflectionEffect](https://reference.aspose.com/slides/pt/java/com.aspose.slides/effectformat/#enableReflectionEffect--) e inverte a reflexão verticalmente com escala de -100%. Usa um raio de desfoque de 0,5 ponto e uma distância de 4,72 pontos. A opacidade diminui de 60% para 0,9% entre as posições 0% e 60% ao longo da reflexão:
+Este exemplo chama [enableReflectionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableReflectionEffect--) e inverte a reflexão verticalmente com escala de –100 %. Usa um raio de desfoque de 0,5 ponto e distância de 4,72 pontos. A opacidade diminui de 60 % para 0,9 % entre as posições 0 % e 60 % ao longo da reflexão:
 
 ```java
 import com.aspose.slides.*;
@@ -195,11 +195,13 @@ O texto resultante:
 
 ![O efeito de reflexão](reflection_effect.png)
 
+Para uma comparação visual das posições de gradiente, valores de opacidade e ângulos de desvanecimento, veja [Controlar o Desvanecimento da Reflexão](/slides/pt/java/shape-effect/#control-the-reflection-fade).
+
 ### **Aplicar efeitos de brilho**
 
 Um brilho adiciona um contorno colorido suave ao redor do texto. Ajuste sua cor, opacidade e raio para controlar o efeito.
 
-Este exemplo chama [enableGlowEffect](https://reference.aspose.com/slides/pt/java/com.aspose.slides/effectformat/#enableGlowEffect--) e aplica um brilho vermelho com opacidade de 54% e raio de 7 pontos:
+Este exemplo chama [enableGlowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableGlowEffect--) e aplica um brilho vermelho com 54 % de opacidade e raio de 7 pontos:
 
 ```java
 import com.aspose.slides.*;
@@ -230,11 +232,11 @@ O texto resultante:
 
 ![O efeito de brilho](glow_effect.png)
 
-### **Aplicar transformações WordArt**
+### **Aplicar transformações de WordArt**
 
-As transformações WordArt dobram, esticam ou deformam um bloco de texto.
+As transformações de WordArt curvam, esticam ou deformam um bloco de texto.
 
-Defina [setTransform](https://reference.aspose.com/slides/pt/java/com.aspose.slides/textframeformat/#setTransform-int-) para [ArchUpPour](https://reference.aspose.com/slides/pt/java/com.aspose.slides/textshapetype/#ArchUpPour) para curvar todo o quadro de texto para cima:
+Defina [setTransform](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#setTransform-byte-) para [ArchUpPour](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/#ArchUpPour) para curvar todo o quadro de texto para cima:
 
 ```java
 import com.aspose.slides.*;
@@ -255,17 +257,17 @@ try {
 
 O texto resultante:
 
-![A transformação WordArt](transform_effect.png)
+![A transformação de WordArt](transform_effect.png)
 
 {{% alert color="info" title="Nota" %}}
-Aspose.Slides for Java fornece um conjunto de [tipos de transformação](https://reference.aspose.com/slides/pt/java/com.aspose.slides/textshapetype/) predefinidos.
+Aspose.Slides for Java fornece um conjunto de [tipos de transformação](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/) predefinidos.
 {{% /alert %}}
 
 ### **Aplicar efeitos 3D a formas e texto**
 
-Você pode aplicar efeitos 3D a uma forma ou ao seu texto. Bisel, extrusão, iluminação e configurações de câmera controlam a aparência resultante.
+Você pode aplicar efeitos 3D a uma forma ou ao seu texto. Chanfros, extrusão, iluminação e configurações de câmera controlam a aparência resultante.
 
-O exemplo a seguir usa [ThreeDFormat](https://reference.aspose.com/slides/pt/java/com.aspose.slides/threedformat/) para adicionar biséis circulares, extrusão laranja e um contorno vermelho escuro ao retângulo. As dimensões do bisel, altura da extrusão, largura do contorno e profundidade são medidas em pontos. Um material plástico, iluminação equilibrada girada 40 graus ao redor do eixo Z, e uma câmera em perspectiva definem sua aparência:
+O exemplo a seguir usa [ThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/) para adicionar chanfros circulares, extrusão laranja e contorno vermelho escuro ao retângulo. As dimensões do chanfro, altura da extrusão, largura do contorno e profundidade são medidas em pontos. Um material plástico, iluminação balanceada girada 40 graus em torno do eixo Z e uma câmera em perspectiva definem sua aparência:
 
 ```java
 import com.aspose.slides.*;
@@ -312,7 +314,7 @@ A forma resultante:
 
 ![O efeito 3D da forma](shape_3D_effect.png)
 
-Este exemplo aplica formatação 3D semelhante ao texto através de [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/pt/java/com.aspose.slides/textframeformat/#getThreeDFormat--). Biséis menores dão forma às bordas das letras, enquanto a extrusão e a iluminação conferem profundidade ao texto:
+Este exemplo aplica formatação 3D semelhante ao texto através de [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#getThreeDFormat--). Chanfros menores modelam as bordas das letras, enquanto extrusão e iluminação dão profundidade ao texto:
 
 ```java
 import com.aspose.slides.*;
@@ -363,29 +365,29 @@ O texto resultante:
 {{% alert color="info" title="Nota" %}}
 A aplicação de efeitos 3D ao texto ou às suas formas — e a interação entre esses efeitos — é regida por regras específicas. Considere uma cena envolvendo tanto o texto quanto a forma que o contém. Um efeito 3D inclui a representação 3D do objeto e a cena em que ele está inserido.
 
-- Se uma cena for definida tanto para a forma quanto para o texto, a cena da forma tem prioridade e a cena do texto é ignorada.
-- Se a forma não tiver sua própria cena, mas possuir uma representação 3D, a cena do texto será usada.
-- Se a forma não tiver nenhum efeito 3D, ela será tratada como plana, e o efeito 3D será aplicado somente ao texto.
+- Se uma cena estiver definida tanto para a forma quanto para o texto, a cena da forma tem prioridade e a cena do texto é ignorada.  
+- Se a forma não possuir sua própria cena, mas tiver uma representação 3D, a cena do texto será usada.  
+- Se a forma não tiver nenhum efeito 3D, ela será tratada como plana, e o efeito 3D será aplicado apenas ao texto.
 
-Esses comportamentos estão relacionados aos métodos [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/pt/java/com.aspose.slides/threedformat/#getLightRig--) e [ThreeDFormat.getCamera](https://reference.aspose.com/slides/pt/java/com.aspose.slides/threedformat/#getCamera--).
+Esses comportamentos relacionam‑se aos métodos [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getLightRig--) e [ThreeDFormat.getCamera](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-Para manter o texto plano e legível, mantendo a formatação 3D da forma, veja [Manter texto plano em uma forma 3D](/slides/pt/java/3d-presentation/) para uma comparação de ambas as configurações e um exemplo Java completo.
+Para manter o texto plano e legível enquanto preserva a formatação 3D da forma, veja [Manter o Texto Plano em uma Forma 3D](/slides/pt/java/3d-presentation/) para uma comparação de ambas as configurações e um exemplo completo em Java.
 
-## **Perguntas frequentes**
+## **FAQ**
 
-**Posso usar efeitos WordArt com diferentes fontes ou scripts (por exemplo, árabe, chinês)?**
+**Posso usar efeitos de WordArt com fontes ou scripts diferentes (por exemplo, árabe, chinês)?**
 
-Sim, o Aspose.Slides for Java suporta Unicode e funciona com todas as principais fontes e scripts. Efetos WordArt como sombra, preenchimento e contorno podem ser aplicados independentemente do idioma, embora a disponibilidade da fonte e a renderização possam depender das fontes do sistema.
+Sim, Aspose.Slides for Java oferece suporte a Unicode e funciona com todas as principais fontes e scripts. Efeitos de WordArt como sombra, preenchimento e contorno podem ser aplicados independentemente do idioma, embora a disponibilidade da fonte e a renderização possam depender das fontes do sistema.
 
-**Posso aplicar efeitos WordArt a elementos do mestre de slides?**
+**Posso aplicar efeitos de WordArt a elementos do slide mestre?**
 
-Sim, você pode aplicar efeitos WordArt a formas nos mestres de slides, incluindo marcadores de posição de título, rodapés ou texto de fundo. As alterações feitas no layout mestre serão refletidas em todos os slides associados.
+Sim, você pode aplicar efeitos de WordArt a formas nos slides mestres, incluindo espaços reservados de título, rodapés ou texto de fundo. Alterações feitas no layout mestre serão refletidas em todos os slides associados.
 
-**Os efeitos WordArt afetam o tamanho do arquivo da apresentação?**
+**Os efeitos de WordArt afetam o tamanho do arquivo da apresentação?**
 
-Um pouco. Os efeitos WordArt, como sombras, brilhos e preenchimentos em gradiente, podem aumentar ligeiramente o tamanho do arquivo devido aos metadados de formatação adicionados, mas a diferença geralmente é negligenciável.
+Um pouco. Efeitos de WordArt como sombras, brilhos e preenchimentos com gradiente podem aumentar ligeiramente o tamanho do arquivo devido ao metadado de formatação adicional, mas a diferença geralmente é insignificante.
 
-**Posso pré‑visualizar o resultado dos efeitos WordArt sem salvar a apresentação?**
+**Posso pré‑visualizar o resultado dos efeitos de WordArt sem salvar a apresentação?**
 
-Sim, você pode renderizar slides contendo WordArt em imagens (por exemplo, PNG, JPEG) usando [ISlide.getImage](https://reference.aspose.com/slides/pt/java/com.aspose.slides/islide/#getImage--), ou renderizar formas individuais usando [IShape.getImage](https://reference.aspose.com/slides/pt/java/com.aspose.slides/ishape/#getImage--). Isso permite pré‑visualizar o resultado na memória ou na tela antes de salvar ou exportar a apresentação completa.
+Sim, você pode renderizar slides que contêm WordArt em imagens (por exemplo, PNG, JPEG) usando [ISlide.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/islide/#getImage--), ou renderizar formas individuais usando [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--). Isso permite que você visualize o resultado na memória ou na tela antes de salvar ou exportar a apresentação completa.

@@ -1,43 +1,43 @@
 ---
-title: Aplikace efektů tvarů v prezentacích pomocí PHP
+title: Použití efektů tvarů v prezentacích pomocí PHP
 linktitle: Efekt tvaru
 type: docs
 weight: 30
 url: /cs/php-java/shape-effect/
 keywords:
-- efekt tvaru
-- efekt stínu
-- efekt odrazu
-- efekt záře
-- efekt měkkých okrajů
-- formát efektu
-- PowerPoint
-- prezentace
-- PHP
-- Aspose.Slides
-description: "Transformujte své soubory PPT a PPTX pomocí pokročilých efektů tvarů s Aspose.Slides pro PHP přes Java - vytvořte úchvatné, profesionální snímky během několika sekund."
+  - efekt tvaru
+  - stínový efekt
+  - odrazový efekt
+  - efekt záře
+  - efekt měkkých okrajů
+  - formát efektu
+  - PowerPoint
+  - prezentace
+  - PHP
+  - Aspose.Slides
+description: "Přetvořte své soubory PPT a PPTX pomocí pokročilých efektů tvarů s Aspose.Slides pro PHP přes Java—vytvořte působivé, profesionální snímky během několika sekund."
 ---
 ## **Úvod**
 
-Zatímco efekty v PowerPointu lze použít k zvýraznění tvaru, liší se od [vyplnění](/slides/cs/php-java/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů v PowerPointu můžete vytvořit přesvědčivé odrazy na tvaru, rozšířit jeho záři apod.
+Zatímco efekty v PowerPointu lze použít k zvýraznění tvaru, liší se od [výplní](/slides/cs/php-java/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů v PowerPointu můžete vytvořit věrohodné odrazy na tvaru, rozšířit záři tvaru atd.
 
 ![Efekt tvaru](shape-effect.png)
 
-PowerPoint poskytuje šest efektů, které lze použít na tvary. Můžete použít jeden nebo více efektů na tvar.
+PowerPoint poskytuje šest efektů, které lze použít na tvary. Můžete použít jeden nebo více efektů na jeden tvar.
 
-Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu PowerPoint nabízí možnosti pod **Předvolbou**. Možnosti Předvolby jsou kombinace dvou nebo více efektů, o nichž je známo, že vypadají dobře. Tímto způsobem, když vyberete předvolbu, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů, abyste našli hezkou kombinaci.
+Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu PowerPoint nabízí možnosti pod **Preset**. Možnosti Preset jsou kombinace dvou nebo více efektů, o nichž se ví, že vypadají dobře. Tímto způsobem, když vyberete přednastavení, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů, abyste našli hezkou kombinaci.
 
-Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/), které vám umožní použít stejné efekty na tvary v prezentacích PowerPoint.
+Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/), které umožňují aplikovat stejné efekty na tvary v prezentacích PowerPointu.
 
-## **Použít efekt stínu**
+## **Použití stínového efektu**
 
-Aspose.Slides pro PHP přes Java podporuje vnější a vnitřní stíny pro tvary. Můžete přizpůsobit jejich barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly designu vaší prezentace.
+Aspose.Slides for PHP via Java podporuje vnější a vnitřní stíny pro tvary. Můžete přizpůsobit jejich barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly designu vaší prezentace.
 
-### **Použít vnější stín**
+### **Použití vnějšího stínu**
 
-Použijte vnější stín, aby se karta nebo panel odlišily od pozadí snímku. Stín přesahuje hranice tvaru a vytváří dojem, že je tvar nad snímkem. Nastavte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly osvětlení a stylu vaší šablony.
+Použijte vnější stín, aby karta nebo panel vynikl na pozadí snímku. Stín přesahuje okraje tvaru a vytváří dojem, že je tvar zvednutý nad snímek. Nastavte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby ladily s osvětlením a stylem vaší šablony.
 
-Tento PHP kód ukazuje, jak použít [efekt vnějšího stínu](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) na obdélník:
+Tento PHP kód ukazuje, jak aplikovat [vnější stínový efekt](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) na obdélník:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![Efekt stínu](shadow_effect.png)
+![Stínový efekt](shadow_effect.png)
 
 #### **Ovládání směru stínu při otáčení tvaru**
 
-Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Aby se tvary s různým natočením jevily osvětlené ze stejného směru, zavolejte [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) s hodnotou `false` a použijte [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection), aby jejich stíny měly stejný směr.
+Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Pokud chcete, aby tvary s různými otočeními vypadaly, že jsou osvíceny ze stejného směru, zavolejte [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) s `false` a použijte [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) k nastavení stejného směru stínů.
 
-Příklad vytvoří dvě modré šipky se šedými stíny posunutými o 42 bodů doprava (0°). Pak duplikuje snímek a otočí obě šipky o 90° po směru hodinových ruček.
+Příklad vytvoří dvě modré šipky s šedými stíny posunutými o 42 bodů doprava (0°). Poté duplikuje snímek a otočí obě šipky o 90° po směru hodinových ručiček.
 
 ```php
 use aspose\slides\FillType;
@@ -108,15 +108,15 @@ try {
 }
 ```
 
-Na druhém snímku vrhá levá šipka svůj stín dolů, zatímco pravá šipka stále vrhá svůj stín doprava. Nastavený směr zůstává 0° pro oba stíny.
+Na druhém snímku levá šipka vrhá svůj stín dolů, zatímco pravá šipka stále vrhá stín doprava. Konfigurovaný směr zůstává 0° pro oba stíny.
 
 ![Zobrazení PowerPointu před a po otočení o 90°. Oba stíny začínají vpravo. Po otočení se stín přesune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
 
-### **Použít vnitřní stín**
+### **Použití vnitřního stínu**
 
-Při reprodukci vizuálního stylu šablony použijte vnitřní stín, aby karta nebo panel získaly zapuštěný vzhled. Vnější stín se rozprostírá mimo tvar a dává mu vzhled vyvýšeného, zatímco vnitřní stín stínuje vnitřek jeho hran.
+Při reprodukci vizuálního stylu šablony použijte vnitřní stín, aby karta nebo panel získaly zapuštěný vzhled. Vnější stín se rozprostírá mimo tvar a způsobí, že vypadá zvednutě, zatímco vnitřní stín stínuje vnitřek jeho okrajů.
 
-Zavolejte [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) a poté nastavte stín vrácený metodou [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). Větší hodnoty poloměru rozostření vytvářejí měkčí hrany.
+Zavolejte [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect), poté nakonfigurujte stín vrácený metodou [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). Větší hodnoty poloměru rozostření produkují měkčí hrany.
 
 Tento PHP příklad vytvoří světle modrou kartu s tmavě šedým vnitřním stínem a uloží ji jako soubor PPTX. Směr stínu je 225 stupňů, jeho vzdálenost je 7 bodů a poloměr rozostření je 6 bodů:
 
@@ -154,11 +154,11 @@ try {
 
 Pro odstranění vnitřního stínu zavolejte [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formátu efektu tvaru.
 
-### **Použít, změnit a odebrat předdefinovaný stín**
+### **Použití, změna a odebrání přednastaveného stínu**
 
-Zavolejte [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) pro povolení předdefinovaného stínu. Použijte [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) k výběru [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) nebo přepněte na jiný styl na stejném tvaru. Zavolejte [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) pro odstranění stínu při zachování výplně a obrysu.
+Zavolejte [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) pro povolení přednastaveného stínu. Pomocí [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) vyberte [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) nebo přepněte na jiný styl na stejném tvaru. Zavolejte [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) pro odebrání stínu při zachování výplně a obrysu.
 
-Tento PHP příklad klonuje obdélník po každé ze tří prvních fází, abyste mohli porovnat všechny čtyři fáze vedle sebe na jednom snímku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umístí první stín nad a vlevo od obdélníku a 45° umístí druhý pod a vpravo.
+Tento PHP příklad klonuje obdélník po každé ze tří prvních fází, abyste mohli porovnat všechny čtyři fáze vedle sebe na jednom snímku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umisťuje první stín nad a vlevo od obdélníku, a 45° umisťuje druhý pod a vpravo.
 
 ```php
 use aspose\slides\FillType;
@@ -212,15 +212,15 @@ try {
 }
 ```
 
-| Původní | První předvolba | Druhá předvolba | Po odebrání |
+| Originál | První přednastavení | Druhé přednastavení | Po odebrání |
 | :---: | :---: | :---: | :---: |
-| ![Žádný stín](preset_shadow_original.png) | ![Stín nahoře vlevo](preset_shadow_top_left.png) | ![Stín vpravo dole](preset_shadow_bottom_right.png) | ![Žádný stín po odebrání](preset_shadow_removed.png) |
+| ![Žádný stín](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Žádný stín po odebrání](preset_shadow_removed.png) |
 
-## **Použít efekt odrazu**
+## **Použití odrazového efektu**
 
-Chcete‑li použít efekt odrazu v Aspose.Slides pro PHP přes Java, můžete přidat zrcadlový odraz k tvarům a upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že tvarům dodá uhlazenější a sofistikovanější vzhled. Je snadno implementovatelný pomocí jednoduchého kódu, což umožňuje rychlé použití na více prvcích pro jednotný design.
+Pro aplikaci odrazového efektu v Aspose.Slides for PHP via Java můžete přidat zrcadlový odraz k tvarům a upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že tvarům dodává uhlazenější a sofistikovanější vzhled. Je snadné jej implementovat pomocí jednoduchého kódu, který umožňuje rychlé použití napříč více prvky pro konzistentní design.
 
-Tento PHP kód ukazuje, jak použít [efekt odrazu](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) na tvar:
+Tento PHP kód ukazuje, jak aplikovat [odrazový efekt](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) na tvar:
 
 ```php
 use aspose\slides\Presentation;
@@ -245,13 +245,75 @@ try {
 }
 ```
 
-![Efekt odrazu](reflection_effect.png)
+![Odrazový efekt](reflection_effect.png)
 
-## **Použít efekt záře**
+### **Ovládání zeslabení odrazu**
 
-Chcete‑li použít efekt záře na tvar v Aspose.Slides pro PHP přes Java, můžete přidat jemnou, zářivou auru kolem tvarů a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá tvarům vyniknout a přidává atraktivní, poutavý vizuální prvek do vaší prezentace. Je snadno implementovatelný s minimálním kódem, což zlepšuje celkový vzhled vašich snímků.
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) a [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha) určují **kde** začíná a končí zeslabení, jako procenta vzdálenosti podél gradientu. [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) a [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity) určují **jak neprůhledný** je odraz v těchto pozicích. Například při pozicích 0 % a 50 % a neprůhlednostech 80 % a 0 % odraz začíná s 80 % neprůhledností a v polovině gradientu se stane plně průhledným.
 
-Tento PHP kód ukazuje, jak použít [efekt záře](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) na tvar:
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection) nastavuje úhel, pod kterým je odraz posunut od tvaru. [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection) nastavuje úhel podél kterého se mění neprůhlednost. Příklad umisťuje všech pět odrazů pod jejich obdélníky a zachovává jejich měřítko, vzdálenost a rozostření identické.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // Počáteční pozice (%), koncová pozice (%), počáteční neprůhlednost (%), koncová neprůhlednost (%), úhel zeslabení (stupně).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![Pět označených obdélníků v jednom řádku. První čtyři odrazy zeslabují směrem dolů a poslední zeslabuje doprava.](reflection_fade.png)
+
+Ilustrace ukazuje pět nastavení zleva doprava.
+
+- **Základní linie.** Neprůhlednost klesá z 80 % na 0 % po celé výšce odrazu.
+- **Pozdější začátek.** Horní polovina zůstává na 80 % neprůhlednosti. Zeslabení začíná v půli výšky.
+- **Skoro dříve konec.** Odraz dosáhne 0 % neprůhlednosti v polovině výšky, zbytek zůstane průhledný.
+- **Různé neprůhlednosti.** Zeslabení pokrývá celou výšku, začíná na 50 % neprůhlednosti a končí na 25 %, takže spodní okraj zůstává viditelný.
+- **Horizontální zeslabení.** Porovnejte poslední obdélník se základní linií úplně vlevo. Oba odrazy jsou posunuty dolů pod úhlem 90°. Změna úhlu zeslabení z 90° na 0° otočí gradient doprava.
+
+## **Použití efektu záře**
+
+Pro aplikaci efektu záře na tvar v Aspose.Slides for PHP via Java můžete přidat jemnou, svítivou auru kolem tvarů a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá tvarům vyniknout a přidává atraktivní, upoutávající vizuální prvek do vaší prezentace. Je snadné jej implementovat s minimálním kódem, což zlepšuje celkový vzhled vašich snímků.
+
+Tento PHP kód ukazuje, jak aplikovat [efekt záře](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) na tvar:
 
 ```php
 use aspose\slides\Presentation;
@@ -275,11 +337,11 @@ try {
 
 ![Efekt záře](glow_effect.png)
 
-## **Použít efekt měkkých okrajů**
+## **Použití efektu měkkých okrajů**
 
-Chcete‑li použít efekt měkkých okrajů v Aspose.Slides pro PHP přes Java, můžete vytvořit hladký, rozostřený přechod kolem okrajů tvaru. Tento efekt přidává jemnější a vyladěnější vzhled, ideální pro návrhy, které vyžadují jemný, měkčí vzhled. Parametry jako poloměr můžete snadno upravit, aby byl dosažen požadovaný efekt na různých tvarech ve vaší prezentaci.
+Pro aplikaci efektu měkkých okrajů v Aspose.Slides for PHP via Java můžete vytvořit hladký, rozmazaný přechod kolem okrajů tvaru. Tento efekt přidává jemnější a rafinovanější vzhled, ideální pro návrhy, které potřebují jemný, měkký vzhled. Můžete snadno upravit parametry jako poloměr, abyste dosáhli požadovaného efektu na různých tvarech ve vaší prezentaci.
 
-Tento PHP kód ukazuje, jak použít [efekt měkkých okrajů](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) na tvar:
+Tento PHP kód ukazuje, jak aplikovat [efekt měkkých okrajů](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) na tvar:
 
 ```php
 use aspose\slides\Presentation;
@@ -302,17 +364,17 @@ try {
 
 ![Efekt měkkých okrajů](soft_edges_effect.png)
 
-## **Použít efekt rozostření**
+## **Použití efektu rozostření**
 
-Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úprav. Zavolejte [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) na formátu efektu tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž vyšší hodnoty produkují silnější rozostření. Poloměr nula ponechá vzhled beze změny.
+Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úpravy tvaru. Zavolejte [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) na formátu efektu tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž vyšší hodnoty produkují silnější rozostření. Poloměr nula ponechává vzhled beze změny.
 
-Nastavení [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) řídí viditelné ohraničení efektu. S hodnotou `false` je rozostření oříznuto na původní nakreslené ohraničení, včetně obrysu. S hodnotou `true` může rozostření zasáhnout i za tato ohraničení. Žádné z nastavení nemění pozici ani rozměry tvaru.
+Nastavení [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) řídí viditelné hranice efektu. S `false` je rozostření oříznuto na původní kreslené hranice, včetně obrysu. S `true` může rozostření přesahovat tyto hranice. Žádné z nastavení nemění pozici ani rozměry tvaru.
 
 Níže uvedené srovnání používá po celou dobu stejnou výplň, obrys a rozměry tvaru. Horní řada používá `grow = false`; spodní řada používá `grow = true`.
 
-![Původní obdélník porovnán s poloměry rozostření 5 a 15 bodů, s grow vypnutým a zapnutým](shape_blur_comparison.png)
+![Původní obdélník porovnán s rozostřeními 5 a 15 bodů, s vypnutým a zapnutým růstem](shape_blur_comparison.png)
 
-Tento PHP příklad vytvoří oranžový obdélník s tmavě modrým obrysem, použije rozostření o 5 bodů a poté jej aktualizuje na rozostření o 15 bodů opětovným voláním [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect). Uloží oba rozostřené stavy, poté zavolá [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) a uloží tvar bez rozostření.
+Tento PHP příklad vytvoří oranžový obdélník s tmavě modrým obrysem, použije rozostření 5 bodů a poté jej aktualizuje na rozostření 15 bodů voláním [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) znovu. Uloží oba rozostřené stavy, poté zavolá [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) a uloží tvar bez rozostření.
 
 ```php
 use aspose\slides\FillType;
@@ -346,13 +408,13 @@ try {
 }
 ```
 
-Rozostření tvaru ovlivňuje výplň i obrys najednou. Efekt měkkých okrajů zeslabuje hrany tvaru, zatímco rozostření stínu zeslabuje jen stín. Efekty transformace obrazu působí na obsah obrázku; tento příklad aplikuje rozostření přímo na formát efektu tvaru, aniž by tvar převáděl na obrázek.
+Rozostření tvaru ovlivňuje výplň i obrys společně. Efekt měkkých okrajů zeslabuje okraje tvaru, zatímco rozostření stínu zmírňuje pouze stín. Efekty transformace obrazu působí na obsah obrazu; tento příklad aplikuje rozostření přímo na formát efektu tvaru, aniž by se tvar převáděl na obraz.
 
-## **Použít překrytí výplní**
+## **Použití překrytí výplní**
 
-Metoda [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) tvaru vrací jeho základní nastavení výplně. Zavolejte [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) pro přidání druhé výplně. Použijte [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) na překrytí vrácené metodou [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect), abyste nastavili barvu překrytí. Jeho metoda [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) přijímá hodnotu [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/), která řídí, jak se dvě výplně kombinují.
+Metoda [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) tvaru vrací jeho základní nastavení výplně. Zavolejte [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) pro přidání druhé výplně. Použijte [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) na překryvu vráceném metodou [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) a nastavte barvu překrytí. Jeho metoda [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) přijímá hodnotu [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/), která řídí, jak se dvě výplně kombinují.
 
-Příklad zachovává původní modrý obdélník pro srovnání. Na kopii použije plnou korálovou výplň, poté na další kopii změní pouze režim míchání. Na poslední kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) odstraní překrytí a odhalí základní výplň.
+Příklad ponechává původní modrý obdélník pro srovnání. Aplikuje pevný korálový překrytí na kopii, pak změní pouze režim míchání na další kopii. Na poslední kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) odstraňuje překrytí a odhaluje základní výplň.
 
 ```php
 use aspose\slides\FillBlendMode;
@@ -392,19 +454,19 @@ try {
 }
 ```
 
-V PowerPointu `Multiply` ztmaví modrý obdélník a `Screen` jej zesvětlí. Po odstranění překrytí poslední obdélník odpovídá původnímu.
+V PowerPointu `Multiply` (Násobení) tmaví modrý obdélník a `Screen` (Skrín) jej zesvětluje. Po odstranění překrytí poslední obdélník odpovídá původnímu.
 
-![Čtyři obdélníky v PowerPointu, zleva doprava: originální modrý, ztmavený pomocí Multiply, zesvětlený pomocí Screen a opět modrý po odstranění překrytí](fill_overlay_comparison.png)
+![Čtyři obdélníky v PowerPointu, zleva doprava: původní modrý, tmavě s Multiply, světlý se Screen, a opět modrý po odstranění překrytí](fill_overlay_comparison.png)
 
 ## **Často kladené otázky**
 
 **Mohu použít více efektů na stejný tvar?**
 
-Ano, můžete kombinovat různé efekty, jako stín, odraz a záři, na jediném tvaru a vytvořit tak dynamičtější vzhled.
+Ano, můžete kombinovat různé efekty, jako stín, odraz a záře, na jeden jediný tvar pro vytvoření dynamičtějšího vzhledu.
 
 **Na jaké tvary mohu aplikovat efekty?**
 
-Efekty můžete použít na různé tvary, včetně automatických tvarů, grafů, tabulek, obrázků, objektů SmartArt, OLE objektů a dalších.
+Můžete aplikovat efekty na různé tvary, včetně automatických tvarů, grafů, tabulek, obrázků, objektů SmartArt, OLE objektů a dalších.
 
 **Mohu aplikovat efekty na seskupené tvary?**
 

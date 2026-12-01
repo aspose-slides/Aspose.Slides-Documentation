@@ -9,26 +9,26 @@ keywords:
 - crear WordArt
 - plantilla WordArt
 - efecto WordArt
-- efecto sombra
-- efecto reflexión
-- efecto resplandor
+- efecto de sombra
+- efecto de reflejo
+- efecto de resplandor
 - transformación WordArt
 - efecto 3D
-- efecto sombra externa
-- efecto sombra interna
+- efecto de sombra exterior
+- efecto de sombra interior
 - C++
 - Aspose.Slides
 description: "Crear y personalizar efectos WordArt en Aspose.Slides para C++. Esta guía paso a paso ayuda a los desarrolladores a mejorar presentaciones con texto profesional en C++."
 ---
-## **Visión general**
+## **Descripción general**
 
-Los efectos de WordArt le permiten dar estilo al texto con rellenos, contornos, sombras, reflejos, resplandor, transformaciones y formato 3D. Este artículo explica cómo crear y personalizar estos efectos en presentaciones de PowerPoint usando Aspose.Slides para C++, sin necesidad de tener Microsoft Office instalado.
+Los efectos de WordArt le permiten dar estilo al texto con rellenos, contornos, sombras, reflejos, resplandor, transformaciones y formato 3D. Este artículo explica cómo crear y personalizar estos efectos en presentaciones de PowerPoint usando Aspose.Slides para C++, sin necesidad de instalar Microsoft Office.
 
-## **Crear una plantilla WordArt simple y aplicarla al texto**
+## **Crear una plantilla WordArt sencilla y aplicarla al texto**
 
-Los siguientes ejemplos crean un estilo WordArt simple estableciendo el texto, la fuente, el relleno de patrón y el contorno.
+Los siguientes ejemplos crean un estilo WordArt sencillo estableciendo el texto, la fuente, el relleno de patrón y el contorno.
 
-Cada ejemplo crea una nueva presentación y añade un rectángulo a su primera diapositiva; no se necesita un archivo de entrada. El primer ejemplo establece el texto a "Aspose.Slides". La posición y dimensiones de la forma se miden en puntos:
+Cada ejemplo crea una nueva presentación y agrega un rectángulo a su primera diapositiva; no se requiere un archivo de entrada. El primer ejemplo establece el texto a "Aspose.Slides". La posición y dimensiones de la forma se miden en puntos:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Establezca la fuente en Arial Black a 36 puntos para que el formato sea más visible:
+Establezca la fuente a Arial Black a 36 puntos para que el formato sea más visible:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Aplique un patrón [SmallGrid](https://reference.aspose.com/slides/es/cpp/aspose.slides/patternstyle/) con un primer plano naranja oscuro y un fondo blanco, y luego añada un contorno de texto negro con un ancho de 1 punto:
+Aplique un patrón [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) con un primer plano naranja oscuro y un fondo blanco, y luego agregue un contorno de texto negro con un ancho de 1 punto:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -140,17 +140,17 @@ lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 
 El texto resultante:
 
-![La plantilla WordArt simple](WordArt_template.png)
+![La plantilla WordArt sencilla](WordArt_template.png)
 
 ## **Aplicar otros efectos WordArt**
 
-Los siguientes ejemplos demuestran cómo aplicar sombras, reflejos, resplandor, transformaciones y efectos 3D al texto.
+Los siguientes ejemplos demuestran cómo aplicar sombras, reflejos, resplandores, transformaciones y efectos 3D al texto.
 
 ### **Aplicar efectos de sombra externa**
 
 Una sombra externa añade profundidad colocando una sombra detrás del texto. Puede personalizar su color, dirección, distancia, radio de desenfoque, escala y sesgo.
 
-Este ejemplo llama a [EnableOuterShadowEffect](https://reference.aspose.com/slides/es/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) y establece una sombra negra con un radio de desenfoque de 4 puntos, una dirección de 230 grados y una distancia de 30 puntos. Los valores de escala de 100 conservan el tamaño de la sombra, mientras que el sesgo horizontal la inclina 20 grados. La transformación alfa establece su opacidad al 32%:
+Este ejemplo llama a [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) y establece una sombra negra con un radio de desenfoque de 4 puntos, una dirección de 230 grados y una distancia de 30 puntos. Los valores de escala de 100 conservan el tamaño de la sombra, mientras que el sesgo horizontal la inclina 20 grados. La transformación alfa establece su opacidad al 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -208,15 +208,15 @@ El texto resultante:
 ![El efecto de sombra externa](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Cuando se usan sombras externas y predefinidas juntas, solo se aplica la sombra externa.
-- Si se usan sombras externas e internas simultáneamente, el efecto resultante depende de la versión de PowerPoint. Por ejemplo, en PowerPoint 2013 el efecto se duplica, mientras que en PowerPoint 2007 solo se aplica la sombra externa.
+- Cuando se usan conjuntamente sombras externas y sombras predefinidas, solo se aplica la sombra externa.
+- Si se utilizan simultáneamente sombras externas e internas, el efecto resultante depende de la versión de PowerPoint. Por ejemplo, en PowerPoint 2013 el efecto se duplica, mientras que en PowerPoint 2007 solo se aplica la sombra externa.
 {{% /alert %}}
 
 ### **Aplicar efectos de reflejo**
 
 Un reflejo crea una copia espejo del texto. Ajuste su posición, escala, desenfoque y opacidad para controlar su apariencia.
 
-Este ejemplo llama a [EnableReflectionEffect](https://reference.aspose.com/slides/es/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) y voltea el reflejo verticalmente con una escala de -100%. Utiliza un radio de desenfoque de 0.5 puntos y una distancia de 4.72 puntos. La opacidad disminuye del 60% al 0.9% entre las posiciones 0% y 60% a lo largo del reflejo:
+Este ejemplo llama a [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) e invierte el reflejo verticalmente con una escala de -100 %. Utiliza un radio de desenfoque de 0,5 puntos y una distancia de 4,72 puntos. La opacidad disminuye del 60 % al 0,9 % entre las posiciones 0 % y 60 % a lo largo del reflejo:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -270,11 +270,13 @@ El texto resultante:
 
 ![El efecto de reflejo](reflection_effect.png)
 
+For a visual comparison of gradient positions, opacity values, and fade angles, see [Controlar el desvanecimiento del reflejo](/slides/es/cpp/shape-effect/#control-the-reflection-fade).
+
 ### **Aplicar efectos de resplandor**
 
-El resplandor añade un contorno de color suave alrededor del texto. Ajuste su color, opacidad y radio para controlar el efecto.
+Un resplandor añade un contorno coloreado suave alrededor del texto. Ajuste su color, opacidad y radio para controlar el efecto.
 
-Este ejemplo llama a [EnableGlowEffect](https://reference.aspose.com/slides/es/cpp/aspose.slides/ieffectformat/enablegloweffect/) y aplica un resplandor rojo con un 54% de opacidad y un radio de 7 puntos:
+Este ejemplo llama a [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) y aplica un resplandor rojo con un 54 % de opacidad y un radio de 7 puntos:
 
 ```cpp
 #include <drawing/color.h>
@@ -329,7 +331,7 @@ El texto resultante:
 
 Las transformaciones WordArt doblan, estiran o deforman un bloque de texto.
 
-Establezca [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/es/cpp/aspose.slides/itextframeformat/set_transform/) a [ArchUpPour](https://reference.aspose.com/slides/es/cpp/aspose.slides/textshapetype/) para curvar el marco de texto completo hacia arriba:
+Establezca [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) a [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) para curvar todo el marco de texto hacia arriba:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -358,14 +360,14 @@ El texto resultante:
 ![La transformación WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides para C++ proporciona un conjunto de [tipos de transformación](https://reference.aspose.com/slides/es/cpp/aspose.slides/textshapetype/) predefinidos.
+Aspose.Slides for C++ proporciona un conjunto de [tipos de transformación](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) predefinidos.
 {{% /alert %}}
 
 ### **Aplicar efectos 3D a formas y texto**
 
-Puede aplicar efectos 3D a una forma o a su texto. Los biseles, la extrusión, la iluminación y la configuración de cámara controlan la apariencia resultante.
+Puede aplicar efectos 3D a una forma o a su texto. Los biseles, la extrusión, la iluminación y los ajustes de cámara controlan la apariencia resultante.
 
-El siguiente ejemplo usa [IThreeDFormat](https://reference.aspose.com/slides/es/cpp/aspose.slides/ithreedformat/) para añadir biseles circulares, extrusión naranja y un contorno rojo oscuro al rectángulo. Las dimensiones del bisel, la altura de extrusión, el ancho y la profundidad del contorno se miden en puntos. Un material plástico, iluminación equilibrada girada 40 grados alrededor del eje Z y una cámara en perspectiva definen su apariencia:
+El siguiente ejemplo utiliza [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) para agregar biseles circulares, extrusión naranja y un contorno rojo oscuro al rectángulo. Las dimensiones del bisel, la altura de extrusión, el ancho y la profundidad del contorno se miden en puntos. Un material plástico, iluminación equilibrada girada 40 grados alrededor del eje Z, y una cámara en perspectiva definen su apariencia:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -426,7 +428,7 @@ La forma resultante:
 
 ![El efecto 3D de la forma](shape_3D_effect.png)
 
-Este ejemplo aplica un formato 3D similar al texto mediante [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/es/cpp/aspose.slides/itextframeformat/get_threedformat/). Biseles más pequeños forman los bordes de las letras, mientras que la extrusión y la iluminación añaden profundidad al texto:
+Este ejemplo aplica un formato 3D similar al texto mediante [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Los biseles más pequeños dan forma a los bordes de las letras, mientras que la extrusión y la iluminación proporcionan profundidad al texto:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -491,31 +493,31 @@ El texto resultante:
 ![El efecto 3D del texto](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-La aplicación de efectos 3D al texto o a sus formas —y la interacción entre estos efectos— está regida por reglas específicas. Considere una escena que involucre tanto el texto como la forma que lo contiene. Un efecto 3D incluye la representación 3D del objeto y la escena en la que se coloca.
+La aplicación de efectos 3D al texto o a sus formas —y la interacción entre estos efectos— está regida por reglas específicas. Considere una escena que implique tanto el texto como la forma que lo contiene. Un efecto 3D incluye la representación 3D del objeto y la escena en la que se coloca.
 
-- Si se establece una escena tanto para la forma como para el texto, la escena de la forma tiene prioridad y la escena del texto se ignora.
-- Si la forma no tiene su propia escena pero posee una representación 3D, se utiliza la escena del texto.
+- Si se define una escena tanto para la forma como para el texto, la escena de la forma tiene prioridad y la escena del texto se ignora.
+- Si la forma no tiene su propia escena pero sí una representación 3D, se utiliza la escena del texto.
 - Si la forma no tiene ningún efecto 3D, se trata como plana y el efecto 3D se aplica solo al texto.
 
-Estos comportamientos están relacionados con los métodos [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/es/cpp/aspose.slides/ithreedformat/get_lightrig/) y [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/es/cpp/aspose.slides/ithreedformat/get_camera/).
+Estos comportamientos están relacionados con los métodos [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) y [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Para mantener el texto plano y legible conservando el formato 3D de la forma, consulte [Keep Text Flat on a 3D Shape](/slides/es/cpp/3d-presentation/) para una comparación de ambas configuraciones y un ejemplo completo en C++.
+Para mantener el texto plano y legible mientras se conserva el formato 3D de la forma, consulte [Mantener el texto plano en una forma 3D](/slides/es/cpp/3d-presentation/) para una comparación de ambas configuraciones y un ejemplo completo en C++.
 
 ## **Preguntas frecuentes**
 
-**¿Puedo usar los efectos WordArt con diferentes fuentes o escrituras (p.ej., árabe, chino)?**
+**¿Puedo usar los efectos WordArt con diferentes fuentes o sistemas de escritura (p. ej., árabe, chino)?**
 
-Sí, Aspose.Slides para C++ admite Unicode y funciona con todas las fuentes y escrituras principales. Los efectos WordArt como sombra, relleno y contorno pueden aplicarse sin importar el idioma, aunque la disponibilidad de fuentes y el renderizado pueden depender de las fuentes del sistema.
+Sí, Aspose.Slides for C++ soporta Unicode y funciona con todas las fuentes y sistemas de escritura principales. Los efectos WordArt como sombra, relleno y contorno pueden aplicarse independientemente del idioma, aunque la disponibilidad de fuentes y el renderizado pueden depender de las fuentes del sistema.
 
-**¿Puedo aplicar efectos WordArt a elementos de la diapositiva maestra?**
+**¿Puedo aplicar efectos WordArt a los elementos de la diapositiva maestra?**
 
-Sí, puede aplicar efectos WordArt a las formas en las diapositivas maestras, incluidas los marcadores de posición de título, pies de página o texto de fondo. Los cambios realizados en el diseño maestro se reflejarán en todas las diapositivas asociadas.
+Sí, puede aplicar efectos WordArt a las formas en las diapositivas maestras, incluidos los marcadores de posición de título, pies de página o texto de fondo. Los cambios realizados en el diseño maestro se reflejarán en todas las diapositivas asociadas.
 
 **¿Los efectos WordArt afectan al tamaño del archivo de la presentación?**
 
-Levemente. Los efectos WordArt como sombras, resplandores y rellenos degradados pueden aumentar ligeramente el tamaño del archivo debido a los metadatos de formato añadidos, pero la diferencia suele ser insignificante.
+En cierta medida. Los efectos WordArt como sombras, resplandores y rellenos de degradado pueden aumentar ligeramente el tamaño del archivo debido a los metadatos de formato añadidos, pero la diferencia suele ser insignificante.
 
 **¿Puedo previsualizar el resultado de los efectos WordArt sin guardar la presentación?**
 
-Sí, puede renderizar diapositivas que contengan WordArt a imágenes (p.ej., PNG, JPEG) usando [ISlide::GetImage](https://reference.aspose.com/slides/es/cpp/aspose.slides/islide/getimage/), o renderizar formas individuales usando [IShape::GetImage](https://reference.aspose.com/slides/es/cpp/aspose.slides/ishape/getimage/). Esto le permite previsualizar el resultado en memoria o en pantalla antes de guardar o exportar la presentación completa.
+Sí, puede renderizar las diapositivas que contienen WordArt a imágenes (p. ej., PNG, JPEG) usando [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), o renderizar formas individuales usando [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). Esto le permite previsualizar el resultado en memoria o en pantalla antes de guardar o exportar la presentación completa.

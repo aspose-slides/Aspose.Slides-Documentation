@@ -1,43 +1,43 @@
 ---
-title: PHP का उपयोग करके प्रस्तुतियों में आकार प्रभाव लागू करें
-linktitle: आकार प्रभाव
+title: "PHP का उपयोग करके प्रस्तुतियों में आकार प्रभाव लागू करें"
+linktitle: "आकार प्रभाव"
 type: docs
 weight: 30
 url: /hi/php-java/shape-effect/
 keywords:
-- आकार प्रभाव
-- छाया प्रभाव
-- परावर्तन प्रभाव
-- ग्लो प्रभाव
-- नरम किनारों का प्रभाव
-- प्रभाव फ़ॉर्मेट
-- PowerPoint
-- प्रस्तुति
-- PHP
-- Aspose.Slides
-description: "Aspose.Slides for PHP via Java का उपयोग करके उन्नत आकार प्रभावों के साथ अपने PPT और PPTX फ़ाइलों को बदलें—सेकंडों में प्रभावशाली, पेशेवर स्लाइड्स बनाएँ।"
+- "आकार प्रभाव"
+- "छाया प्रभाव"
+- "प्रतिबिंब प्रभाव"
+- "ग्लो प्रभाव"
+- "नरम किनारा प्रभाव"
+- "इफ़ेक्ट फ़ॉर्मेट"
+- "PowerPoint"
+- "प्रस्तुति"
+- "PHP"
+- "Aspose.Slides"
+description: "Aspose.Slides for PHP via Java का उपयोग करके अपने PPT और PPTX फ़ाइलों को उन्नत आकार प्रभावों से बदलें—सेकंड में आकर्षक, पेशेवर स्लाइड बनाएं।"
 ---
 ## **परिचय**
 
-जबकि PowerPoint में प्रभावों का उपयोग किसी आकार को प्रमुख बनाने के लिए किया जा सकता है, वे [भरण](/slides/hi/php-java/shape-formatting/#gradient-fill) या रूपरेखा से भिन्न होते हैं। PowerPoint प्रभावों का उपयोग करके आप किसी आकार पर विश्वसनीय प्रतिबिंब बना सकते हैं, आकार की चमक फैला सकते हैं, आदि।
+जब PowerPoint में प्रभावों का उपयोग करके आप किसी आकार को प्रमुख बना सकते हैं, लेकिन ये [फ़िल्स](/slides/hi/php-java/shape-formatting/#gradient-fill) या outlines से अलग होते हैं। PowerPoint प्रभावों का उपयोग करके आप किसी आकार पर विश्वसनीय प्रतिबिंब, आकार की चमक फैलाना आदि बना सकते हैं।
 
-![Shape effect](shape-effect.png)
+![आकार प्रभाव](shape-effect.png)
 
 PowerPoint छह प्रभाव प्रदान करता है जिन्हें आकारों पर लागू किया जा सकता है। आप एक आकार पर एक या अधिक प्रभाव लागू कर सकते हैं।
 
-कुछ प्रभाव संयोजन अन्य की तुलना में बेहतर लगते हैं। इसलिए PowerPoint **Preset** के तहत विकल्प प्रदान करता है। प्रीसेट विकल्प दो या अधिक प्रभावों के ऐसे संयोजन होते हैं जो अच्छे दिखने के लिए ज्ञात हैं। इस प्रकार, प्रीसेट चुनकर आपको समय बर्बाद किए बिना विभिन्न प्रभावों का परीक्षण या संयोजन करने की आवश्यकता नहीं होगी।
+कुछ प्रभाव संयोजन दूसरों की तुलना में बेहतर दिखते हैं। इसलिए, PowerPoint **Preset** के तहत विकल्प प्रदान करता है। प्रीसेट विकल्प दो या अधिक प्रभावों का ऐसा संयोजन होते हैं जो अच्छी दिखते हैं। इस तरह, एक प्रीसेट का चयन करके आपको विभिन्न प्रभावों को परीक्षण या संयोजन करने में समय बर्बाद नहीं करना पड़ता।
 
-Aspose.Slides [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) क्लास के तहत गुण और विधियाँ प्रदान करता है जो आपको PowerPoint प्रस्तुतियों में आकारों पर समान प्रभाव लागू करने की अनुमति देती हैं।
+Aspose.Slides [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) क्लास के तहत प्रॉपर्टीज़ और मेथड्स प्रदान करता है, जिससे आप PowerPoint प्रस्तुतियों में आकारों पर समान प्रभाव लागू कर सकते हैं।
 
 ## **छाया प्रभाव लागू करें**
 
-Aspose.Slides for PHP via Java आकारों के लिए बाहरी और आंतरिक छायाओं का समर्थन करता है। आप उनके रंग, दिशा, दूरी और ब्लर त्रिज्या को अपनी प्रस्तुति के डिज़ाइन से मिलाने के लिए अनुकूलित कर सकते हैं।
+Aspose.Slides for PHP via Java आकारों के लिए बाहरी और आंतरिक छायाओं का समर्थन करता है। आप उनके रंग, दिशा, दूरी, और ब्लर रेडियस को अपनी प्रस्तुतियों के डिज़ाइन के अनुसार अनुकूलित कर सकते हैं।
 
 ### **बाहरी छाया लागू करें**
 
-बाहरी छाया का उपयोग करके कार्ड या पैनल को स्लाइड पृष्ठभूमि के मुकाबले प्रमुख बनाएं। छाया आकार की किनारों से बाहर जाती है, जिससे ऐसा लगाता है कि आकार स्लाइड के ऊपर उठाया गया है। रंग, दिशा, दूरी और ब्लर त्रिज्या को अपने टेम्पलेट की रोशनी और शैली से मिलाने के लिए समायोजित करें।
+स्लाइड पृष्ठभूमि के खिलाफ एक कार्ड या पैनल को प्रमुख बनाने के लिए बाहरी छाया का उपयोग करें। छाया आकार के किनारों से बाहर तक बढ़ती है, जिससे ऐसा प्रतीत होता है कि आकार स्लाइड से उठा हुआ है। अपने टेम्प्लेट की प्रकाश व्यवस्था और शैली के अनुसार रंग, दिशा, दूरी और ब्लर रेडियस को समायोजित करें।
 
-यह PHP कोड दिखाता है कि कैसे एक आयत पर [outer shadow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) लागू किया जाए:
+यह PHP कोड दिखाता है कि कैसे आयत पर [outer shadow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) लागू किया जाए:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![Shadow effect](shadow_effect.png)
+![छाया प्रभाव](shadow_effect.png)
 
-#### **आकार घूमने पर छाया की दिशा नियंत्रित करें**
+#### **जब आकार घुमाया जाता है तो छाया दिशा को नियंत्रित करें**
 
-डिफ़ॉल्ट रूप से, बाहरी छाया आकार के साथ घूमती है। विभिन्न घूर्णन वाले आकारों को समान दिशा से प्रकाशित दिखाने के लिए, `false` के साथ [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) कॉल करें और उनके छायाओं को समान दिशा देने के लिए [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) उपयोग करें।
+डिफ़ॉल्ट रूप से, बाहरी छाया आकार के साथ घुमती है। विभिन्न घुमाव वाले आकारों को एक ही दिशा से प्रकाशित दिखाने के लिए, `false` के साथ [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) को कॉल करें और उनकी छायाओं को समान दिशा देने के लिए [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) का उपयोग करें।
 
-उदाहरण दो नीले तीर बनाता है जिनकी धूसर छाया 42 पॉइंट दाएँ (0°) ऑफ़सेट है। फिर स्लाइड को क़िश्त में दोहराता है और दोनों तीरों को 90° घड़ी की दिशा में घुमाता है।
+उदाहरण दो नीले तीर बनाता है जिसमें ग्रे छायाएं 42 पॉइंट दाईं ओर (0°) ऑफसेट होती हैं। फिर स्लाइड को डुप्लिकेट करके दोनों तीरों को 90° clockwise घुमाया जाता है।
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-दूसरी स्लाइड पर, बायाँ तीर अपनी छाया नीचे की ओर डालता है, जबकि दायाँ तीर अभी भी अपनी छाया दाएँ की ओर डालता है। कॉन्फ़िगर की गई दिशा दोनों छायाओं के लिए 0° बनी रहती है।
+दूसरी स्लाइड पर, बायाँ तीर अपनी छाया नीचे की ओर डालता है, जबकि दायाँ तीर अभी भी अपनी छाया दाईं ओर डालता है। दोनों छायाओं की कॉन्फ़िगर की गई दिशा 0° बनी रहती है।
 
 ![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
 
 ### **आंतरिक छाया लागू करें**
 
-टेम्पलेट की दृश्य शैली को पुनः बनाते समय, एक आंतरिक छाया का उपयोग करके कार्ड या पैनल को धँसती हुई अनुभूति दें। बाहरी छाया आकार के बाहर विस्तारित होती है और इसे उठाया हुआ दिखाती है, जबकि आंतरिक छाया इसके किनारों के भीतर छाया डालती है।
+किसी टेम्प्लेट की दृश्य शैली को दोहराते समय, कार्ड या पैनल को रिकॉज़्ड दिखाने के लिए आंतरिक छाया का उपयोग करें। बाहरी छाया आकार के बाहर विस्तारित होती है और उसे उठे हुए बनाती है, जबकि आंतरिक छाया किनारों के अंदर को छायांकित करती है।
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) को कॉल करें, फिर [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) द्वारा लौटाए गए छाया को कॉन्फ़िगर करें। बड़ी ब्लर त्रिज्या मान नर्म किनारे बनाते हैं।
+[enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) को कॉल करें, फिर [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) द्वारा लौटाए गए छाया को कॉन्फ़िगर करें। बड़े ब्लर रेडियस मान नरम किनारे उत्पन्न करते हैं।
 
-यह PHP उदाहरण एक हल्के नीले कार्ड को गहरे धूसर आंतरिक छाया के साथ बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है। छाया दिशा 225 डिग्री है, दूरी 7 पॉइंट है, और ब्लर त्रिज्या 6 पॉइंट है:
+यह PHP उदाहरण हल्के नीले कार्ड पर गहरी ग्रे आंतरिक छाया बनाता है और इसे PPTX फ़ाइल के रूप में सेव करता है। छाया दिशा 225 डिग्री, दूरी 7 पॉइंट, और ब्लर रेडियस 6 पॉइंट है:
 
 ```php
 use aspose\slides\FillType;
@@ -150,15 +150,15 @@ try {
 }
 ```
 
-![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
+![हल्का नीला आयत आंतरिक छाया के साथ](inner_shadow_effect.png)
 
-आंतरिक छाया को हटाने के लिए, आकार के इफ़ेक्ट फ़ॉर्मेट पर [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) को कॉल करें।
+आंतरिक छाया हटाने के लिए, आकार के इफ़ेक्ट फ़ॉर्मेट पर [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) को कॉल करें।
 
-### **एक प्रीसेट छाया लागू करें, बदलें और हटाएँ**
+### **प्रीसेट छाया लागू करें, बदलें और हटाएं**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) को कॉल करके प्रीसेट छाया को सक्षम करें। किसी [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) को चुनने या उसी आकार पर किसी अन्य शैली पर स्विच करने के लिए [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) का उपयोग करें। छाया को हटाते समय भराव और रूपरेखा को बरकरार रखने के लिए [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) को कॉल करें।
+प्रीसेट छाया को सक्षम करने के लिए [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) को कॉल करें। किसी [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) को चुनने या उसी आकार पर अन्य शैली पर स्विच करने के लिए [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) का उपयोग करें। छाया को हटाने और फ़िल और आउटलाइन को बरकरार रखने के लिए [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) को कॉल करें।
 
-यह PHP उदाहरण पहले तीन चरणों के बाद आयत को क्लोन करता है ताकि आप एक स्लाइड पर सभी चार चरणों की तुलना कर सकें। दोनों छायाएं 10 पॉइंट ऑफ़सेट हैं। 225° दिशा पहली छाया को आयत के ऊपर और बाएँ रखती है, और 45° दिशा दूसरी छाया को नीचे और दाएँ रखती है।
+यह PHP उदाहरण पहले तीन चरणों के बाद आयत को क्लोन करता है ताकि आप एक ही स्लाइड पर चारों चरणों की तुलना कर सकें। दोनों छायाएं 10 पॉइंट ऑफसेट हैं। 225° दिशा पहली छाया को आयत के ऊपर और बाएँ रखती है, और 45° दिशा दूसरी छाया को नीचे और दाएँ रखती है।
 
 ```php
 use aspose\slides\FillType;
@@ -214,13 +214,13 @@ try {
 
 | मूल | पहला प्रीसेट | दूसरा प्रीसेट | हटाने के बाद |
 | :---: | :---: | :---: | :---: |
-| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपरी बाएँ ड्रॉप छाया](preset_shadow_top_left.png) | ![निचला दायाँ ड्रॉप छाया](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
+| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपरी बायाँ ड्रॉप शैडो](preset_shadow_top_left.png) | ![निचला दायाँ ड्रॉप शैडो](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
 
-## **परावर्तन प्रभाव लागू करें**
+## **प्रतिबिंब प्रभाव लागू करें**
 
-Aspose.Slides for PHP via Java में परावर्तन प्रभाव लागू करने के लिए, आप आकारों में दर्पण जैसी परावर्तन जोड़ सकते हैं, दूरी, पारदर्शिता और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह प्रभाव आपके प्रस्तुतियों की सौंदर्यशास्त्र को बेहतर बनाता है, आकारों को अधिक परिष्कृत लुक देता है। सरल कोड के साथ इसे लागू करना आसान है, जिससे कई तत्वों पर निरंतर डिज़ाइन के लिए तेज़ी से लागू किया जा सकता है।
+Aspose.Slides for PHP via Java में प्रतिबिंब प्रभाव लागू करने के लिए, आप आकारों पर दर्पण जैसी प्रतिबिंब जोड़ सकते हैं, दूरी, पारदर्शिता और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह प्रभाव आपकी प्रस्तुतियों की सौंदर्यता को बढ़ाता है, जिससे आकार अधिक परिष्कृत दिखते हैं। इसे सरल कोड के साथ जल्दी लागू किया जा सकता है, जिससे कई तत्वों में सुसंगत डिज़ाइन प्राप्त होता है।
 
-यह PHP कोड दिखाता है कि कैसे किसी आकार पर [reflection effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) लागू किया जाए:
+यह PHP कोड दिखाता है कि कैसे आकार पर [reflection effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) लागू किया जाए:
 
 ```php
 use aspose\slides\Presentation;
@@ -245,13 +245,75 @@ try {
 }
 ```
 
-![Reflection effect](reflection_effect.png)
+![प्रतिबिंब प्रभाव](reflection_effect.png)
+
+### **प्रतिबिंब फेड को नियंत्रित करें**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) और [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha) यह निर्धारित करते हैं कि फेड **कहाँ** शुरू और समाप्त होती है, ग्रेडिएंट के साथ दूरी के प्रतिशत के रूप में। [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) और [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity) यह निर्धारित करते हैं कि उन स्थितियों पर प्रतिबिंब **कितना अपारदर्शी** है। उदाहरण के लिए, 0% और 50% स्थितियों तथा 80% और 0% अपारदर्शिता के साथ, प्रतिबिंब 80% अपारदर्शिता से शुरू होता है और ग्रेडिएंट के आधे रास्ते पर पूरी तरह पारदर्शी हो जाता है।
+
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection) वह कोण सेट करता है जिससे प्रतिबिंब आकार से ऑफसेट होता है। [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection) वह कोण सेट करता है जिसके साथ अपारदर्शिता बदलती है। उदाहरण सभी पाँच प्रतिबिंबों को उनके आयतों के नीचे रखता है और उनका स्केल, दूरी, और ब्लर समान रखता है।
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // प्रारंभिक स्थिति (%), अंतिम स्थिति (%), प्रारंभिक अपारदर्शिता (%), अंतिम अपारदर्शिता (%), फेड कोण (डिग्री).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![पाँच लेबल किए गए आयत एक पंक्ति में। पहले चार प्रतिबिंब नीचे की ओर फेड होते हैं और अंतिम दाईं ओर फेड होता है।](reflection_fade.png)
+
+चित्र बाएं से दाएं तक पाँच सेटिंग्स दिखाता है।
+
+- **Baseline.** अपारदर्शिता 80% से 0% तक पूरे प्रतिबिंब की ऊँचाई पर घटती है।
+- **Later start.** ऊपरी आधा 80% अपारदर्शिता पर रहता है। फेड आधे रास्ते से शुरू होती है।
+- **Earlier end.** प्रतिबिंब आधे रास्ते पर 0% अपारदर्शिता तक पहुँचता है, जिससे निचला आधा पारदर्शी रह जाता है।
+- **Different opacities.** फेड पूरे ऊँचाई पर फैला है, 50% अपारदर्शिता से शुरू होकर 25% पर समाप्त, इसलिए निचला किनारा दृश्यमान रहता है।
+- **Horizontal fade.** दाएँmost आयत को बाएँmost बेसलाइन आयत से तुलना करें। दोनों प्रतिबिंब 90° नीचे ऑफसेट हैं। फेड कोण को 90° से 0° करने से ग्रेडिएंट दाईं ओर मुड़ जाता है।
 
 ## **ग्लो प्रभाव लागू करें**
 
-Aspose.Slides for PHP via Java में किसी आकार पर ग्लो प्रभाव लागू करने के लिए, आप आकारों के चारों ओर एक नरम, चमकदार आभा जोड़ सकते हैं, रंग और आकार जैसी गुणों को समायोजित कर सकते हैं। यह प्रभाव आकारों को प्रमुख बनाता है और आपकी प्रस्तुति में आकर्षक, ध्यान खींचने वाला दृश्य तत्व जोड़ता है। न्यूनतम कोड के साथ इसे लागू करना आसान है, जिससे आपकी स्लाइड्स का समग्र लुक सुधरता है।
+Aspose.Slides for PHP via Java में आकार पर ग्लो प्रभाव लागू करने के लिए, आप आकारों के आसपास एक नरम, चमकदार आभा जोड़ सकते हैं, रंग और आकार जैसे गुणों को समायोजित कर सकते हैं। यह प्रभाव आकारों को प्रमुख बनाता है और आपके प्रस्तुतिकरण में आकर्षक दृश्य तत्व जोड़ता है। न्यूनतम कोड के साथ इसे लागू करना आसान है, जिससे आपकी स्लाइड्स का समग्र रूप सुधरता है।
 
-यह PHP कोड दिखाता है कि कैसे किसी आकार पर [glow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) लागू किया जाए:
+यह PHP कोड दिखाता है कि कैसे आकार पर [glow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) लागू किया जाए:
 
 ```php
 use aspose\slides\Presentation;
@@ -273,13 +335,13 @@ try {
 }
 ```
 
-![Glow effect](glow_effect.png)
+![ग्लो प्रभाव](glow_effect.png)
 
-## **सॉफ्ट एजेज प्रभाव लागू करें**
+## **सॉफ्ट एजेस प्रभाव लागू करें**
 
-Aspose.Slides for PHP via Java में सॉफ्ट एजेज प्रभाव लागू करने के लिए, आप आकार के किनारों के चारों ओर एक मुलायम, धुंधला संक्रमण बना सकते हैं। यह प्रभाव अधिक सूक्ष्म और परिष्कृत लुक देता है, जो उन डिज़ाइनों के लिए उपयुक्त है जिन्हें नरम, कोमल उपस्थिति चाहिए। आप रेडियस जैसे पैरामीटर को आसानी से समायोजित कर विभिन्न आकारों में इच्छित प्रभाव प्राप्त कर सकते हैं।
+Aspose.Slides for PHP via Java में सॉफ्ट एजेस प्रभाव लागू करने के लिए, आप आकार के किनारों के आसपास एक मुलायम, धुंधला संक्रमण बना सकते हैं। यह प्रभाव अधिक सूक्ष्म और परिष्कृत दिखावट जोड़ता है, जो डिज़ाइन के लिए उपयुक्त है जहाँ हल्की, नरम उपस्थिति चाहिए। आप आसानी से रेडियस जैसे पैरामीटर समायोजित करके विभिन्न आकारों में वांछित प्रभाव प्राप्त कर सकते हैं।
 
-यह PHP कोड दिखाता है कि कैसे किसी आकार पर [soft edges effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) लागू किया जाए:
+यह PHP कोड दिखाता है कि कैसे आकार पर [soft edges effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) लागू किया जाए:
 
 ```php
 use aspose\slides\Presentation;
@@ -300,19 +362,19 @@ try {
 }
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![सॉफ्ट एजेस प्रभाव](soft_edges_effect.png)
 
 ## **ब्लर प्रभाव लागू करें**
 
-आकार ब्लर का उपयोग करके आकार की भराव और रूपरेखा को नरम किया जाता है जबकि आकार को संपादन योग्य रखा जाता है। आकार के इफ़ेक्ट फ़ॉर्मेट पर [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) को कॉल करें। त्रिज्या पॉइंट में मापी जाती है (1/72 इंच): गैर‑नकारात्मक मान उपयोग करें, बड़ी मान अधिक तेज़ ब्लर बनाते हैं। शून्य त्रिज्या रहने पर दिखावट अपरिवर्तित रहती है।
+आकार ब्लर का उपयोग करके आकार की फ़िल और आउटलाइन को नरम किया जा सकता है जबकि आकार को संपादन योग्य रखा जाता है। आकार के इफ़ेक्ट फ़ॉर्मेट पर [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) को कॉल करें। रेडियस पॉइंट्स (1/72 इंच) में मापा जाता है: एक गैर-नकारात्मक मान उपयोग करें, जहाँ बड़े मान अधिक मजबूत ब्लर बनाते हैं। शून्य रेडियस वाला प्रभाव मूल रूप से अपरिवर्तित रहता है।
 
-[getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) सेटिंग प्रभाव की दृश्य सीमा को नियंत्रित करती है। `false` होने पर ब्लर मूल पेंट किए गए सीमा में रहता है, जिसमें रूपरेखा भी शामिल है। `true` होने पर ब्लर उन सीमाओं से बाहर तक फैल सकता है। दोनों सेटिंग आकार की स्थिति या आयाम नहीं बदलतीं।
+[getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) सेटिंग प्रभाव के दृश्यमान बॉउंड्स को नियंत्रित करती है। `false` के साथ, ब्लर मूल पेंट किए गए बॉउंड्स तक सीमित रहता है, जिसमें आउटलाइन भी शामिल है। `true` के साथ, ब्लर उन बॉउंड्स से बाहर भी विस्तारित हो सकता है। कोई भी सेटिंग आकार की स्थिति या आयाम को नहीं बदलती।
 
-नीचे की तुलना में सभी चरणों में समान भराव, रूपरेखा और आकार आयाम उपयोग किए गए हैं। शीर्ष पंक्ति में `grow = false` है; नीचे पंक्ति में `grow = true` है।
+नीचे की तुलना में पूरी तरह समान फ़िल, आउटलाइन और आकार आयाम उपयोग किए गए हैं। शीर्ष पंक्ति में `grow = false` है; नीचे की पंक्ति में `grow = true` है।
 
 ![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
 
-यह PHP उदाहरण एक नारंगी आयत को गहरी नीली रूपरेखा के साथ बनाता है, 5‑पॉइंट ब्लर लागू करता है, फिर फिर से [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) कॉल करके इसे 15‑पॉइंट ब्लर में बदलता है। यह दोनों ब्लर किए हुए अवस्थाएँ सहेजता है, फिर [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) को कॉल करके बिना ब्लर के आकार को सहेजता है।
+यह PHP उदाहरण एक नारंगी आयत को डार्क ब्लू आउटलाइन के साथ बनाता है, 5 पॉइंट ब्लर लागू करता है, फिर फिर से [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) को कॉल करके 15 पॉइंट ब्लर पर अपडेट करता है। दोनों ब्लर स्थितियों को सेव करता है, फिर [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) को कॉल करके ब्लर के बिना आकार को सेव करता है।
 
 ```php
 use aspose\slides\FillType;
@@ -346,13 +408,13 @@ try {
 }
 ```
 
-आकार ब्लर भराव और रूपरेखा को एक साथ प्रभावित करता है। सॉफ्ट एजेज प्रभाव आकार के किनारों को फीका करता है, जबकि छाया ब्लर केवल छाया को नरम करता है। इमेज ट्रांसफ़ॉर्मेशन प्रभाव छवि सामग्री पर कार्य करते हैं; यह उदाहरण आकार को इमेज में परिवर्तित किए बिना सीधे आकार के इफ़ेक्ट फ़ॉर्मेट पर ब्लर लागू करता है।
+आकार ब्लर फ़िल और आउटलाइन दोनों को प्रभावित करता है। सॉफ्ट एजेस प्रभाव आकार के किनारों को फेड करता है, जबकि शैडो ब्लर केवल शैडो को नरम करता है। इमेज ट्रांसफ़ॉर्मेशन प्रभाव इमेज कंटेंट पर लागू होते हैं; यह उदाहरण आकार को इमेज में बदलें बिना सीधे आकार के इफ़ेक्ट फ़ॉर्मेट पर ब्लर लागू करता है।
 
 ## **फ़िल ओवरले लागू करें**
 
-एक आकार का [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) मेथड उसकी मूल भराव सेटिंग्स लौटाता है। दूसरे भराव को जोड़ने के लिए [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) को कॉल करें। ओवरले द्वारा लौटाए गए [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) पर [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) का उपयोग करके ओवरले रंग सेट करें। इसकी [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) मेथड एक [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) मान लेती है जो दो भरावों के संयोजन को नियंत्रित करती है।
+एक आकार की [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) मेथड उसकी बेस फ़िल सेटिंग्स लौटाती है। द्वितीयक फ़िल जोड़ने के लिए [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) को कॉल करें। ओवरले पर वापस लौटाए गए [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) के द्वारा प्राप्त ओवरले पर [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) को कॉल करके ओवरले रंग सेट करें। उसकी [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) मेथड एक [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) मान लेती है जो दो फ़िलों के संयोजन को नियंत्रित करती है।
 
-उदाहरण तुलना के लिए मूल नीली आयत को बरकरार रखता है। एक कॉपी पर ठोस कोरल ओवरले लागू करता है, फिर अगले कॉपी पर केवल ब्लेंड मोड बदलता है। अंतिम कॉपी पर, [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) ओवरले को हटाता है जिससे मूल भराव पुनः प्रदर्शित होता है।
+उदाहरण तुलना के लिए मूल नीला आयत रखता है। एक कॉपी पर ठोस कोरल ओवरले लागू करता है, फिर अगली कॉपी पर केवल ब्लेंड मोड बदलता है। अंतिम कॉपी पर [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) ओवरले को हटाता है जिससे बेस फ़िल फिर प्रदर्शित हो जाता है।
 
 ```php
 use aspose\slides\FillBlendMode;
@@ -392,20 +454,20 @@ try {
 }
 ```
 
-PowerPoint में, `Multiply` नीली आयत को गहरा करता है और `Screen` इसे हल्का करता है। ओवरले हटाने के बाद, अंतिम आयत मूल आयत से मेल खाती है।
+PowerPoint में, `Multiply` नीले आयत को गहरा करता है और `Screen` उसे हल्का करता है। ओवरले हटाने के बाद, अंतिम आयत मूल के समान दिखती है।
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
-## **अक्सर पूछे जाने वाले प्रश्न**
+## **FAQ**
 
-**क्या मैं एक ही आकार पर कई प्रभाव लागू कर सकता हूँ?**
+**क्या मैं एक ही आकार पर कई प्रभाव लागू कर सकता हूं?**
 
-हाँ, आप एक ही आकार पर विभिन्न प्रभाव, जैसे छाया, परावर्तन और ग्लो, को मिलाकर अधिक गतिशील उपस्थिति बना सकते हैं।
+हां, आप एक ही आकार पर विभिन्न प्रभाव जैसे छाया, प्रतिबिंब और ग्लो को संयोजित करके अधिक गतिशील रूप बना सकते हैं।
 
-**मैं किन आकारों पर प्रभाव लागू कर सकता हूँ?**
+**मैं किन आकारों पर प्रभाव लागू कर सकता हूं?**
 
-आप विभिन्न आकारों पर प्रभाव लागू कर सकते हैं, जिसमें ऑटोज़ॉन्स, चार्ट, टेबल, चित्र, SmartArt ऑब्जेक्ट, OLE ऑब्जेक्ट और अन्य शामिल हैं।
+आप विभिन्न आकारों पर प्रभाव लागू कर सकते हैं, जिनमें ऑटोषेप्स, चार्ट, टेबल, चित्र, SmartArt ऑब्जेक्ट, OLE ऑब्जेक्ट आदि शामिल हैं।
 
-**क्या मैं समूहित आकारों पर प्रभाव लागू कर सकता हूँ?**
+**क्या मैं समूहित आकारों पर प्रभाव लागू कर सकता हूं?**
 
-हाँ, आप समूहित आकारों पर प्रभाव लागू कर सकते हैं। प्रभाव पूरे समूह पर लागू होगा।
+हां, आप समूहित आकारों पर प्रभाव लागू कर सकते हैं। प्रभाव पूरे समूह पर लागू होगा।

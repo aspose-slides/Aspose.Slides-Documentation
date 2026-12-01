@@ -1,12 +1,12 @@
 ---
-title: Android'de WordArt Efektleri Oluştur ve Uygula
+title: Android'de WordArt Efektlerini Oluşturma ve Uygulama
 linktitle: WordArt
 type: docs
 weight: 110
 url: /tr/androidjava/wordart/
 keywords:
 - WordArt
-- WordArt Oluştur
+- WordArt Oluşturma
 - WordArt Şablonu
 - WordArt Efekti
 - Gölge Efekti
@@ -23,13 +23,13 @@ description: "Aspose.Slides for Android via Java'da WordArt efektlerini oluştur
 ---
 ## **Genel Bakış**
 
-WordArt efektleri, metni dolgu, kenarlık, gölge, yansıma, parıltı, dönüşüm ve 3B biçimlendirme ile stil vermenizi sağlar. Bu makale, Microsoft Office kurulu olmadan, Aspose.Slides for Android via Java kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturup özelleştireceğinizi açıklar.
+WordArt efektleri, metni dolgular, konturlar, gölgeler, yansımalar, parıltı, dönüşümler ve 3B biçimlendirme ile biçimlendirmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for Android via Java kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturacağınızı ve özelleştireceğinizi açıklar.
 
 ## **Basit Bir WordArt Şablonu Oluşturun ve Metne Uygulayın**
 
-Aşağıdaki örnekler, metin, yazı tipi, desen dolgu ve kenarlık ayarlanarak basit bir WordArt stili oluşturur.
+Aşağıdaki örnekler, metni, yazı tipini, desen doldurmasını ve konturu ayarlayarak basit bir WordArt stili oluşturur.
 
-Her örnek yeni bir sunum oluşturur ve ilk slayta bir dikdörtgen ekler; giriş dosyasına gerek yoktur. İlk örnek, metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsinden ölçülür:
+Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; herhangi bir giriş dosyasına ihtiyaç yoktur. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsinden ölçülür:
 
 ```java
 import com.aspose.slides.*;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Biçimlendirmenin daha belirgin olmasını sağlamak için yazı tipini Arial Black, 36 puan olarak ayarlayın:
+Biçimlendirmeyi daha belirgin hale getirmek için yazı tipini Arial Black olarak 36 puana ayarlayın:
 
 ```java
 import com.aspose.slides.*;
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Koyu turuncu ön plan ve beyaz arka planlı bir [SmallGrid](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin kenarlığı ekleyin:
+Uygula bir [SmallGrid](https://reference.aspose.com/slides/androidjava/com.aspose.slides/patternstyle/#SmallGrid) deseni koyu turuncu ön plan ve beyaz arka planla, ardından 1 puan genişliğinde siyah bir metin konturu ekle:
 
 ```java
 import com.aspose.slides.*;
@@ -101,19 +101,19 @@ try {
 }
 ```
 
-Ortaya çıkan metin:
+Elde edilen metin:
 
-![Basit WordArt şablonu](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Diğer WordArt Efektlerini Uygulama**
+## **Diğer WordArt Efektlerini Uygula**
 
-Aşağıdaki örnekler, metne gölgeler, yansımalar, parıltı, dönüşümler ve 3B efektler nasıl uygulanır gösterir.
+Aşağıdaki örnekler gölgeler, yansımalar, parıltı, dönüşümler ve 3B efektleri metne nasıl uygulayacağınızı gösterir.
 
 ### **Dış Gölge Efektlerini Uygula**
 
-Dış gölge, metnin arkasına bir gölge koyarak derinlik ekler. Renk, yön, mesafe, bulanıklık yarıçapı, ölçek ve eğim gibi özelliklerini özelleştirebilirsiniz.
+Dış gölge, metnin arkasına bir gölge yerleştirerek derinlik katar. Rengini, yönünü, mesafesini, bulanıklık yarıçapını, ölçeğini ve eğimini özelleştirebilirsiniz.
 
-Bu örnek, [enableOuterShadowEffect](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metodunu çağırır ve 4 puan bulanıklık yarıçapı, 230 derece yön ve 30 puan mesafe ile siyah bir gölge ayarlar. Ölçek değerleri 100 gölgenin boyutunu korur, yatay eğim ise 20 derece eğer. Alfa dönüşümü ise opaklığını %32 olarak ayarlar:
+Bu örnek [enableOuterShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metodunu çağırır ve 4 puan bulanıklık yarıçapı, 230 derece yön ve 30 puan mesafe ile siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay eğim ise onu 20 derece eğtirir. Alfa dönüşümü opaklığını %32 olarak ayarlar:
 
 ```java
 import com.aspose.slides.*;
@@ -146,20 +146,20 @@ try {
 }
 ```
 
-Ortaya çıkan metin:
+Elde edilen metin:
 
-![Dış Gölge efekti](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Dış ve önceden ayarlanmış gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
-- Dış ve iç gölgeler aynı anda kullanılırsa, ortaya çıkan etki PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te etki iki katına çıkar, PowerPoint 2007'de ise sadece dış gölge uygulanır.
+- Dış ve hazır gölgeler birlikte kullanıldığında yalnızca dış gölge uygulanır.
+- Dış ve iç gölgeler aynı anda kullanılırsa, oluşan etki PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki kat olur, PowerPoint 2007'de ise yalnızca dış gölge uygulanır.
 {{% /alert %}}
 
 ### **Yansıma Efektlerini Uygula**
 
 Yansıma, metnin ayna gibi bir kopyasını oluşturur. Konumunu, ölçeğini, bulanıklığını ve opaklığını ayarlayarak görünümünü kontrol edebilirsiniz.
 
-Bu örnek, [enableReflectionEffect](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) metodunu çağırır ve -%100 ölçekle yansıma dikey olarak ters çevirir. 0,5 puan bulanıklık yarıçapı ve 4,72 puan mesafe kullanır. Opaklık, yansımanın 0% ile 60% arasındaki konumlarında %60'tan %0,9'a düşer:
+Bu örnek [enableReflectionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) metodunu çağırır ve yansımayı -%100 ölçekle dikey olarak ters çevirir. 0,5 puan bulanıklık yarıçapı ve 4,72 puan mesafe kullanır. Opaklık, yansıma boyunca %0 ile %60 konumları arasında %60'tan %0,9'a düşer:
 
 ```java
 import com.aspose.slides.*;
@@ -192,15 +192,17 @@ try {
 }
 ```
 
-Ortaya çıkan metin:
+Elde edilen metin:
 
-![Yansıma efekti](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
+
+Gradyan konumları, opaklık değerleri ve solma açıları için görsel bir karşılaştırma görmek isterseniz, [Control the Reflection Fade](/slides/tr/androidjava/shape-effect/#control-the-reflection-fade) bölümüne bakın.
 
 ### **Parıltı Efektlerini Uygula**
 
-Parıltı, metnin etrafına yumuşak renkli bir kenarlık ekler. Renk, opaklık ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
+Parıltı, metnin etrafına yumuşak renkli bir kontur ekler. Rengini, opaklığını ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
 
-Bu örnek, [enableGlowEffect](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) metodunu çağırır ve %54 opaklık ve 7 puan yarıçapta kırmızı bir parıltı uygular:
+Bu örnek [enableGlowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) metodunu çağırır ve %54 opaklıkta, 7 puan yarıçaplı kırmızı bir parıltı uygular:
 
 ```java
 import com.aspose.slides.*;
@@ -227,15 +229,15 @@ try {
 }
 ```
 
-Ortaya çıkan metin:
+Elde edilen metin:
 
-![Parıltı efekti](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
 ### **WordArt Dönüşümlerini Uygula**
 
-WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya saptırabilir.
+WordArt dönüşümleri bir metin bloğunu bükebilir, uzatabilir veya şekillendirebilir.
 
-[setTransform](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) yöntemini [ArchUpPour](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) değerine ayarlayarak tüm metin çerçevesini yukarı doğru eğrileştirin:
+Tam metin çerçevesini yukarı doğru kıvrmak için [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) değerini [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) olarak ayarlayın:
 
 ```java
 import com.aspose.slides.*;
@@ -254,19 +256,19 @@ try {
 }
 ```
 
-Ortaya çıkan metin:
+Elde edilen metin:
 
-![WordArt dönüşümü](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Android via Java, önceden tanımlanmış bir dizi [dönüşüm tipi](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/textshapetype/) sunar.
+Aspose.Slides for Android via Java, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/) sunar.
 {{% /alert %}}
 
 ### **Şekillere ve Metne 3B Efektler Uygula**
 
-Bir şekle veya şeklin metnine 3B efektler uygulayabilirsiniz. Koni kenarları (bevel), ekstrüzyon, aydınlatma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
+Bir şekle veya metnine 3B efektler uygulayabilirsiniz. Kirişler, ekstrüzyon, aydınlatma ve kamera ayarları son görünümü belirler.
 
-Aşağıdaki örnek, [ThreeDFormat](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/threedformat/) kullanarak dikdörtgene dairesel kenarlıklar, turuncu ekstrüzyon ve koyu kırmızı bir kontur ekler. Kenarlık boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsinden ölçülür. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve bir perspektif kamera görünümünü tanımlar:
+Bu örnek, dikdörtgene dairesel kirişler, turuncu ekstrüzyon ve koyu kırmızı bir kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/) kullanır. Kiriş boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve perspektif bir kamera görünümünü tanımlar:
 
 ```java
 import com.aspose.slides.*;
@@ -309,11 +311,11 @@ try {
 }
 ```
 
-Ortaya çıkan şekil:
+Elde edilen şekil:
 
-![Şekil 3B efekti](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Bu örnek, [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--) kullanarak metne benzer 3B biçimlendirme uygular. Daha küçük kenarlıklar harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik katar:
+Bu örnek, metne benzer 3B biçimlendirmeyi [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--) üzerinden uygular. Daha küçük kirişler harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik kazandırır:
 
 ```java
 import com.aspose.slides.*;
@@ -357,36 +359,36 @@ try {
 }
 ```
 
-Ortaya çıkan metin:
+Elde edilen metin:
 
-![Metin 3B efekti](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Metne veya şekillerine 3B efektlerin uygulanması—ve bu efektler arasındaki etkileşim—belirli kurallara tabidir. Metin ve onu içeren şekli kapsayan bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsilini ve yerleştirildiği sahneyi içerir.
+Metne veya şekillerine 3B efektlerin uygulanması—ve bu efektler arasındaki etkileşim—belirli kurallara tabidir. Hem metni hem de içinde bulunduğu şekli içeren bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsili ve yerleştirildiği sahneyi içerir.
 
-- Şekil ve metin için sahne her ikisi için de ayarlanmışsa, şeklin sahnesi öncelikli olur ve metnin sahnesi göz ardı edilir.
-- Şeklin kendi sahnesi yok ama bir 3B temsili varsa, metnin sahnesi kullanılır.
-- Şeklin hiç 3B efekti yoksa, düz olarak kabul edilir ve 3B efekt yalnızca metne uygulanır.
+- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi önceliklidir ve metnin sahnesi yok sayılır.
+- Eğer şeklin kendi sahnesi yok ama bir 3B temsili varsa, metnin sahnesi kullanılır.
+- Eğer şeklin hiç 3B efekti yoksa, düz kabul edilir ve 3B efekt yalnızca metne uygulanır.
 
-Bu davranışlar, [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/threedformat/#getLightRig--) ve [ThreeDFormat.getCamera](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/threedformat/#getCamera--) metodlarıyla ilgilidir.
+Bu davranışlar, [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getLightRig--) ve [ThreeDFormat.getCamera](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getCamera--) yöntemleriyle ilgilidir.
 {{% /alert %}}
 
-Metni düz ve okunaklı tutarken şeklin 3B biçimlendirmesini korumak için, her iki ayarın karşılaştırmasını ve eksiksiz bir Java örneğini görmek üzere [Keep Text Flat on a 3D Shape](/slides/tr/androidjava/3d-presentation/) sayfasına bakın.
+Metni düz ve okunabilir tutarken şeklinin 3B biçimlendirmesini korumak için, her iki ayarın da karşılaştırmasını ve tam bir Java örneğini içeren [Keep Text Flat on a 3D Shape](/slides/tr/androidjava/3d-presentation/) bölümüne bakın.
 
 ## **SSS**
 
-**WordArt efektlerini farklı yazı tipleri veya betiklerle (ör. Arapça, Çince) kullanabilir miyim?**
+**Farklı yazı tipleri veya betikler (ör. Arapça, Çince) ile WordArt efektlerini kullanabilir miyim?**
 
-Evet, Aspose.Slides for Android via Java Unicode'u destekler ve tüm büyük yazı tipleri ve betiklerle çalışır. Gölge, dolgu ve kenarlık gibi WordArt efektleri, dil ne olursa olsun uygulanabilir, ancak yazı tipi kullanılabilirliği ve renderleme sistem yazı tiplerine bağlı olabilir.
+Evet, Aspose.Slides for Android via Java Unicode desteği sunar ve tüm büyük yazı tipleri ve betiklerle çalışır. WordArt efektleri (gölge, dolgu, kontur gibi) dil ne olursa olsun uygulanabilir, ancak yazı tipi kullanılabilirliği ve renderleme sistem yazı tiplerine bağlı olabilir.
 
-**WordArt efektlerini slayt ana tasarım öğelerine uygulayabilir miyim?**
+**WordArt efektlerini slayt ana şablonu öğelerine uygulayabilir miyim?**
 
-Evet, ana slaytlardaki şekillere, başlık yer tutucularına, altbilgilere veya arka plan metnine WordArt efektleri uygulayabilirsiniz. Ana taslakta yapılan değişiklikler, ilişkili tüm slaytlara yansır.
+Evet, ana slaytlardaki şekillere, başlık yer tutucularına, altbilgilere veya arka plan metnine WordArt efektleri uygulayabilirsiniz. Ana düzen üzerinde yapılan değişiklikler, tüm ilişkili slaytlara yansır.
 
-**WordArt efektleri sunum dosya boyutunu etkiler mi?**
+**WordArt efektleri sunum dosyasının boyutunu etkiler mi?**
 
-Biraz. Gölge, parıltı ve degrade dolgu gibi WordArt efektleri, ek biçimlendirme meta verileri nedeniyle dosya boyutunu hafifçe artırabilir, ancak fark genellikle ihmal edilebilir.
+Biraz. Gölgeler, parıltılar ve degradeli doldurmalar gibi WordArt efektleri, ek biçimlendirme meta verileri nedeniyle dosya boyutunu biraz artırabilir, ancak fark genellikle önemsizdir.
 
-**Sunumu kaydetmeden WordArt efektlerinin sonucunu önizleyebilir miyim?**
+**WordArt efektlerinin sonucunu sunumu kaydetmeden ön izleyebilir miyim?**
 
-Evet, [ISlide.getImage](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/islide/#getImage--) veya [IShape.getImage](https://reference.aspose.com/slides/tr/androidjava/com.aspose.slides/ishape/#getImage--) kullanarak WordArt içeren slaytları görüntülere (ör. PNG, JPEG) renderleyebilirsiniz. Bu, tam sunumu kaydetmeden veya dışa aktarmadan önce sonucu bellekte veya ekranda önizlemenizi sağlar.
+Evet, WordArt içeren slaytları [ISlide.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/#getImage--) ile görüntülere (ör. PNG, JPEG) renderleyebilir veya tek tek şekilleri [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) ile renderleyebilirsiniz. Bu sayede tüm sunumu kaydetmeden veya dışa aktarmadan önce sonucu bellek içinde veya ekranda ön izleyebilirsiniz.

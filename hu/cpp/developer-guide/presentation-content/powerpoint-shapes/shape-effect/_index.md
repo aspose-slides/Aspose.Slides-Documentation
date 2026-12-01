@@ -1,44 +1,43 @@
 ---
-title: Alakzat hatások alkalmazása prezentációkban C++ használatával
+title: Alakzat hatások alkalmazása prezentációkban C++-ban
 linktitle: Alakzat hatás
 type: docs
 weight: 30
 url: /hu/cpp/shape-effect/
 keywords:
 - alakzat hatás
-- árnyékhatás
-- reflexióhatás
-- fénylő hatás
-- lágy élek hatása
-- hatásformátum
+- árnyék hatás
+- tükröződés hatás
+- fénycsóva hatás
+- lágy szélek hatás
+- effektus formátum
 - PowerPoint
 - prezentáció
 - C++
 - Aspose.Slides
-description: "Alakítsa át PPT és PPTX fájljait fejlett alakzati hatásokkal az Aspose.Slides for C++ segítségével — készítsen látványos, professzionális diákat percek alatt."
+description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat hatásokkal az Aspose.Slides for C++ használatával — hozzon létre lenyűgöző, professzionális diákot néhány másodperc alatt."
 ---
 ## **Bevezetés**
 
-Miközben a PowerPoint hatásait arra lehet használni, hogy egy alakzat kitűnjön, különböznek a [kitöltésektől](/slides/hu/cpp/shape-formatting/#gradient-fill) vagy a vonalvázaktól. A PowerPoint hatásainak használatával meggyőző tükröződéseket hozhatunk létre egy alakzaton, szórhatjuk az alakzat fénylődését stb.
+Miközben a PowerPoint‑effektusokkal egy alakzatot kiemelhetünk, ezek különböznek a [kitöltésektől](/slides/hu/cpp/shape-formatting/#gradient-fill) vagy a körvonalaktól. A PowerPoint‑effektusok segítségével meggyőző tükröződéseket hozhatunk létre egy alakzaton, szórhatjuk az alakzat fénylő hatását stb.
 
-![Alakzati hatás](shape-effect.png)
+![Alakzat effektus](shape-effect.png)
 
-A PowerPoint hat hatást biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több hatást is alkalmazhat egy alakzatra.
+A PowerPoint hat hatást biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több effektust is alkalmazhat egy alakzatra.
 
-Néhány hatáskombináció jobban néz ki, mint mások. Emiatt a PowerPointnek vannak lehetőségei a **Preset** alatt. A Preset opciók lényegében két vagy több egymással jól kombinálható hatás kombinációja. Így egy preset kiválasztásával nem kell időt vesztegetni a különböző hatások tesztelésével vagy kombinálásával a megfelelő kombináció megtalálásához.
+Néhány effektuskombináció jobban néz ki, mint mások. Emiatt a PowerPoint rendelkezik **Preset** (előre beállított) opciókkal. A Preset beállítások valójában két vagy több, együtt jól kinéző effektus kombinációja. Így egy előre beállítást kiválasztva nem kell időt vesztegetni a különböző effektusok tesztelésével vagy kombinálásával, hogy szép kombinációt találjon.
 
-Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) osztály alatt olyan tulajdonságokat és metódusokat biztosít, amelyek lehetővé teszik ugyanazoknak a hatásoknak az alkalmazását PowerPoint prezentációk alakzataira.
+Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) osztályban olyan tulajdonságokat és metódusokat biztosít, amelyek lehetővé teszik a PowerPoint‑prezentációkban található alakzatokra ugyanazon effektusok alkalmazását.
 
-## **Árnyékhatás alkalmazása**
+## **Árnyék Effektus Alkalmazása**
 
-Az Aspose.Slides for C++ külső és belső árnyékokat támogat a alakzatokhoz. Színét, irányát, távolságát és elmosódási sugarát testre szabhatja, hogy illeszkedjen a prezentációja tervezéséhez.
+Az Aspose.Slides for C++ támogatja a külső és belső árnyékokat alakzatokhoz. Testreszabhatja azok színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjenek a prezentációja dizájnjához.
 
-### **Külső árnyék alkalmazása**
+### **Külső Árnyék Alkalmazása**
 
-Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttérből. Az árnyék a alakzat szélei túlra nyúlik, így a benyomást kelti, mintha az alakzat a dia felett lenne felemelve. Állítsa be a színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjen a sablon megvilágításához és stílusához.
+Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttérrel szemben. Az árnyék a alakzat szélein túlnyúl, így a benyomást kelti, mintha az alakzat a dia fölött emelkedne. Állítsa be a színét, irányát, távolságát és elmosódási sugarát, hogy illeszkedjen a sablon világításához és stílusához.
 
-Ez a C++ kód bemutatja, hogyan lehet alkalmazni a [külső árnyék hatását](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) egy téglalapra:
-
+Ez a C++ kód bemutatja, hogyan lehet alkalmazni a [külső árnyék effektust](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) egy téglalapra:
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
 #include <DOM/IAutoShape.h>
@@ -69,14 +68,13 @@ outerShadowEffect->set_Direction(45.0f);
 presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Árnyék hatás](shadow_effect.png)
+![Árnyék effektus](shadow_effect.png)
 
-#### **Az árnyék irányának vezérlése, amikor egy alakzat forog**
+#### **Az Árnyék Irányának Vezérlése Alakzat Forgatásakor**
 
-Alapértelmezés szerint egy külső árnyék a saját alakzatával együtt forog. Azonban, ha különböző forgatással rendelkező alakzatok árnyékát ugyanabból az irányból szeretnénk megvilágítani, hívja a [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) metódust `false` értékkel, és használja a [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) metódust, hogy az árnyékok ugyanazzal a szöggel rendelkezzenek.
+Alapértelmezés szerint a külső árnyék az alakzattal együtt forog. Ahhoz, hogy a különböző forgatású alakzatok ugyanabból az irányból legyenek megvilágítva, hívja meg a [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) metódust `false` értékkel, és használja a [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) metódust, hogy az árnyékok ugyanazt a szöget kapják.
 
-A példa két nyilat hoz létre szürke árnyékokkal, amelyek jobbra vannak eltolva (0°). Ezután duplikálja a diát, és mindkét nyilat 90°-kal óramutató járásával megegyező irányba forgatja.
-
+A példa két nyilat hoz létre szürke árnyékokkal, amelyek jobbra vannak eltolva (0°). Ezután megkettőzi a diát, és mindkét nyilat 90°-kal jobbra forgatja.
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
 #include <DOM/FillType.h>
@@ -126,18 +124,16 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-A második dián a bal nyíl árnyéka lefelé vetül, míg a jobb nyíl árnyéka továbbra is jobbra mutat. A beállított irány mindkét árnyék esetén 0° marad.
+A második dián a balra mutató nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet árnyékot. A beállított irány mindkét árnyék esetén 0° marad.
+![PowerPoint megjelenítés 90° forgatás előtt és után. Mindkét árnyék a jobbra indul. Forgatás után az árnyék a bal nyíl alá kerül, a jobb nyílnál jobbra marad.](arrow-shadow-rotation.png)
 
-![PowerPoint megjelenítés 90° forgatás előtt és után. Mindkét árnyék a jobb oldalon kezdődik. Forgatás után az árnyék a bal nyíl alá kerül, a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
+### **Belső Árnyék Alkalmazása**
 
-### **Belső árnyék alkalmazása**
+Sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy a kártya vagy panel mélyedett hatást kapjon. A külső árnyék az alakzat kívülére nyúlik, és felhúzottnak tűnik, míg a belső árnyék az él belsejét árnyékolja.
 
-Egy sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy a kártya vagy panel recesszív megjelenést kapjon. A külső árnyék a alakzat kívülére nyúlik, és azt emeltnek mutatja, míg a belső árnyék az élek belsejét árnyékolja.
+Hívja meg a [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) metódust, majd állítsa be az [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) paramétereit. A nagyobb elmosódási sugár puhább széleket eredményez.
 
-Hívja meg a [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) metódust, majd konfigurálja a [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) beállításait. A nagyobb elmosódási sugárértékek lágyabb éleket eredményeznek.
-
-Ez a C++ példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti:
-
+Ez a C++ példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként elmenti:
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
 #include <DOM/IAutoShape.h>
@@ -181,10 +177,9 @@ A belső árnyék eltávolításához hívja meg a [DisableInnerShadowEffect](ht
 
 ### **Előre beállított árnyék alkalmazása, módosítása és eltávolítása**
 
-Hívja meg a [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) metódust, és használja a [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) metódust egy [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) kiválasztásához. A stílusok váltásához módosítsa a presetet ugyanazon az alakzaton. Hívja a [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) metódust az árnyék eltávolításához, miközben megőrzi a kitöltést és a vonalvázat.
+Hívja meg a [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) metódust, és használja a [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) metódust egy [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) kiválasztásához. A stílusok váltásához változtassa meg a presetet ugyanazon alakzaton. Az árnyék eltávolításához, miközben a kitöltés és a körvonal megmarad, hívja meg a [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) metódust.
 
-Ez a példa a téglalap egy példányát megtartja minden lépésben. Mindkét árnyék 10 ponttal van eltolva. A 225° irányú árnyék a téglalap fölé és balra kerül, míg a 45°-os irányú a téglalap alá és jobbra.
-
+Ez a példa minden lépésnél megőriz egy másolatot a téglalapról. Mindkét árnyék 10 ponttal van eltolva. A 225°-os irány az első árnyékot a téglalap fölé és balra helyezi, míg a 45°-os irány a másodikat alulra és jobbra.
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
 #include <DOM/FillType.h>
@@ -252,14 +247,13 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Eredeti | Első előre beállítás | Második előre beállítás | Eltávolítás után |
 | :---: | :---: | :---: | :---: |
-| ![Nincs árnyék](preset_shadow_original.png) | ![Bal felső vetett árnyék](preset_shadow_top_left.png) | ![Jobb alsó vetett árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **Reflexióhatás alkalmazása**
+## **Tükröződés Effektus Alkalmazása**
 
-Az Aspose.Slides for C++-ban egy reflexióhatás alkalmazásához tükröződő reflexiót adhat a alakzatokhoz, és módosíthatja a távolság, átlátszóság és méret paramétereit. Ez a hatás fokozza a prezentációk esztétikáját, elegáns és kifinomult megjelenést kölcsönözve az alakzatoknak. Egyszerű kóddal könnyen megvalósítható, lehetővé téve a gyors alkalmazást több elemre a konzisztens dizájn érdekében.
+Az Aspose.Slides for C++-ban a tükröződés effektus alkalmazásához hozzáadhat tükörszerű tükröződést alakzatokhoz, beállítva például a távolságot, átlátszóságot és méretet. Ez az effektus javítja a prezentációk esztétikáját, mivel az alakzatoknak letisztultabb és kifinomultabb megjelenést kölcsönöz. Egyszerű kóddal könnyen megvalósítható, lehetővé téve a gyors alkalmazást több elemre a konzisztens dizájn érdekében.
 
-Ez a C++ kód bemutatja, hogyan lehet alkalmazni a [reflexióhatást](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) egy alakzatra:
-
+Ez a C++ kód bemutatja, hogyan kell alkalmazni a [tükröződés effektust](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) egy alakzatra:
 ```cpp
 #include <DOM/Effects/IReflection.h>
 #include <DOM/IAutoShape.h>
@@ -289,14 +283,89 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Reflexióhatás](reflection_effect.png)
+![Tükröződés effektus](reflection_effect.png)
 
-## **Fénylő hatás alkalmazása**
+### **A Tükröződés Halványodásának Szabályozása**
 
-Az Aspose.Slides for C++-ban egy fénylő hatás alkalmazásához lágy, ragyogó aurát adhat a alakzatok köré, és módosíthatja a szín és méret tulajdonságait. Ez a hatás segít kiemelni az alakzatokat, és vonzó, szemet gyönyörködtető vizuális elemet ad a prezentációhoz. Minimális kóddal könnyen megvalósítható, javítva a diákat.
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) és a [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) határozzák meg, **hol** kezdődik és ér véget a halványodás, a gradienstől való távolság százalékában. A [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) és a [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) határozzák meg, **mennyire átlátszatlan** a tükröződés azon pozíciókban. Például, ha a pozíciók 0% és 50%, az átlátszatlanság 80% és 0%, a tükröződés 80% átlátszatlansággal indul, és a gradienstől félúton teljesen áttetszővé válik.
 
-Ez a C++ kód bemutatja, hogyan lehet alkalmazni a [fénylő hatást](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) egy alakzatra:
+A [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) beállítja azt a szöget, amely alatt a tükröződés el van tolva az alakzattól. A [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) beállítja azt a szöget, amely mentén az átlátszatlanság változik. A példa az összes öt tükröződést a saját téglalapjuk alá helyezi, méretüket, távolságukat és elmosódásukat azonosan hagyva.
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
 
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Öt felcímkézett téglalap egy sorban. Az első négy tükröződés lefelé halványul, az utolsó jobbra halványul.](reflection_fade.png)
+
+A ábra balról jobbra mutatja az öt beállítást.
+
+- **Alapvonal.** Az átlátszatlanság 80%-ról 0%-ra csökken a tükröződés teljes magassága alatt.
+- **Későbbi kezdés.** A felső fele 80% átlátszatlanságot tart, a halványodás a közép alatti ponton kezdődik.
+- **Korábbi vége.** A tükröződés a közép alatti pontban eléri a 0% átlátszatlanságot, így az alsó fele átlátszó marad.
+- **Eltérő átlátszatlanságok.** A halványodás teljes magasságot lefed, 50%-os átlátszatlansággal kezd és 25%-on ér véget, így az alsó él látható marad.
+- **Vízszintes halványodás.** Hasonlítsa össze az utolsó téglalapot a bal szélen lévő alapvonallal. Mindkét tükröződés 90°-ra lefelé van eltolva. A halványodási szög 90°-ról 0°-ra változtatása a gradienst jobbra fordítja.
+
+## **Fénycsóva Effektus Alkalmazása**
+
+Az Aspose.Slides for C++-ban a fénycsóva effektus alkalmazásához hozzáadhat egy puha, ragyogó aurát az alakzatok köré, módosítva például a színt és a méretet. Ez az effektus segít kiemelni az alakzatokat, és vonzó, szemfelkeltő vizuális elemet ad a prezentációhoz. Minimális kóddal könnyen megvalósítható, javítva a diák összképét.
+
+Ez a C++ kód bemutatja, hogyan kell alkalmazni a [fénycsóva effektust](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) egy alakzatra:
 ```cpp
 #include <DOM/Effects/IGlow.h>
 #include <DOM/IAutoShape.h>
@@ -326,14 +395,13 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Fénylő hatás](glow_effect.png)
+![Fénycsóva effektus](glow_effect.png)
 
-## **Lágy élek hatása**
+## **Lágy Szélek Effektus Alkalmazása**
 
-Az Aspose.Slides for C++-ban a lágy élek hatás alkalmazásához sima, elmosódott átmenetet hozhat létre az alakzat élei körül. Ez a hatás finomabb és kifinomultabb megjelenést ad, tökéletes olyan tervekhez, amelyeknek gyengéd, lágyabb megjelenésre van szükségük. Könnyen módosíthatja a paramétereket, például a sugarat, hogy a kívánt hatást elérje a prezentáció különböző alakzatai között.
+Az Aspose.Slides for C++-ban a lágy szélek effektus alkalmazásához létrehozhat egy sima, elmosódott átmenetet az alakzat szélein. Ez az effektus finomabb és kifinomultabb megjelenést ad, tökéletes olyan tervekhez, amelyeknek enyhe, lágyabb kinézetre van szükségük. Könnyen módosíthatja a paramétereket, például a sugarat, a kívánt hatás eléréséhez különböző alakzatokban.
 
-Ez a C++ kód bemutatja, hogyan lehet alkalmazni a [lágy éleket](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) egy alakzatra:
-
+Ez a C++ kód bemutatja, hogyan kell alkalmazni a [lágy széleket](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) egy alakzatra:
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
 #include <DOM/IAutoShape.h>
@@ -359,20 +427,18 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Lágy élek hatása](soft_edges_effect.png)
+![Lágy szélek effektus](soft_edges_effect.png)
 
-## **Elmosódás hatása**
+## **Elmosódás Effektus Alkalmazása**
 
-Használja a alakzat elmosódását a kitöltés és a vonalváz lágyításához, miközben az alakzat szerkeszthető marad. Hívja meg a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) metódust az alakzat effektusformátumán. A sugár pontban (1/72 hüvelyk) mérhető: használjon nem negatív értéket, nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár változatlan megjelenést hagy.
+Használja az alakzati elmosódást, hogy lágyítsa az alakzat kitöltését és körvonalát, miközben az alakzat szerkeszthető marad. Hívja meg a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) metódust az alakzat effektusformátumán. A sugár pontban mérhető (1/72 hüvelyk): használjon nem negatív értéket, a nagyobb érték erősebb elmosódást eredményez. A nulla sugár változatlan megjelenést hagy.
 
-A [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) beállítás vezérli a hatás látható határait. `false` esetén az elmosódás az eredeti festett határokra, beleértve a vonalvázat, van vágva. `true` esetén az elmosódás kiterjedhet ezen határokon túl. Egyik beállítás sem változtatja meg az alakzat pozícióját vagy méreteit.
+A [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) beállítás szabályozza az effektus látható határait. `false` esetén az elmosódás az eredeti festett határokra, a körvonallal együtt vágott. `true` esetén az elmosódás túlnyúlhat ezeken a határokon. Egyik beállítás sem módosítja az alakzat helyzetét vagy méreteit.
 
-Az alábbi összehasonlítás ugyanazt a kitöltést, vonalvazat és alakzati méreteket használja mindenhol. A felső sor `grow = false` értéket használ; az alsó sor `grow = true` értéket.
+Az alábbi összehasonlításban mindenhol ugyanazt a kitöltést, körvonalat és alakzati méreteket használjuk. A felső sor `grow = false` értéket, az alsó sor `grow = true` értéket használ.
+![Eredeti téglalap összehasonlítva 5 és 15 pont elmosódási sugárral, a növekedés ki- és bekapcsolt állapotban](shape_blur_comparison.png)
 
-![Eredeti téglalap összehasonlítva 5 és 15 pont elmosódási sugarakkal, a grow letiltott és engedélyezett állapotban](shape_blur_comparison.png)
-
-Ez a C++ példa egy narancssárga téglalapot hoz létre sötétkék vonalvázval, alkalmaz 5 pontos elmosódást, majd újra meghívva a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) metódust 15 pontos elmosódásra frissíti. Mindkét elmosódott állapotot menti, majd meghívja a [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) metódust, és menti az árnyék nélküli alakzatot.
-
+Ez a C++ példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5 pont elmosódást alkalmaz, majd újra meghívja a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) metódust, hogy 15 pont elmosódásra állítsa. Mindkét elmosódott állapotot elmenti, majd meghívja a [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) metódust, és elmenti az alakzatot elmosás nélkül.
 ```cpp
 #include <DOM/IAutoShape.h>
 #include <DOM/IColorFormat.h>
@@ -411,14 +477,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Az alakzat elmosódása a kitöltést és a vonalvázat együtt befolyásolja. A lágy élek hatás az alakzat éleit halványítja, míg az árnyék elmosódása csak az árnyékot lágyítja. A képátalakító hatások a kép tartalmán működnek; ez a példa közvetlenül az alakzat effektusformátumára alkalmaz elmosódást anélkül, hogy az alakzatot képpé konvertálná.
+Az alakzati elmosódás egyszerre érinti a kitöltést és a körvonalat. A lágy szélek effektus az alakzat széleit halványítja, míg az árnyék elmosódása csak az árnyékot lágyítja. A képegen átalakító hatások a képtartalomra hatnak; ez a példa közvetlenül az alakzat effektusformátumára alkalmaz elmosódást anélkül, hogy alakzatot képpé konvertálná.
 
-## **Kitöltés átlapolás alkalmazása**
+## **Kitöltés Átfedés Alkalmazása**
 
-Az alakzat [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) metódusa visszaadja az alap kitöltés formátumát. Hívja meg a [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) metódust egy második kitöltés hozzáadásához. Használja a [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) metódust az átfedésen, amelyet a [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) visszaad, az átfedés színének beállításához. Adjon át egy [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) értéket a [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) metódusnak, hogy szabályozza a két kitöltés kombinációját.
+Az alakzat [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) metódusa visszaadja az alap kitöltési formátumot. Hívja meg a [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) metódust, hogy egy második kitöltést adjon hozzá. Használja a [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) metódust az átfedésen, amelyet a [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) ad vissza, az átfedés színének beállításához. Adjon át egy [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) értéket a [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) metódusnak, hogy szabályozza a két kitöltés egyesülését.
 
-A példa az eredeti kék téglalapot megtartja összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, majd a következő másolaton csak a keverési módot módosítja. Az utolsó másolaton a [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) eltávolítja az átfedést, így láthatóvá válik az alap kitöltés.
-
+A példa a kék eredeti téglalapot megtartja összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, majd a következő másolaton csak a keverési módot változtatja. Az utolsó másolaton a [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) eltávolítja az átfedést, így az alap kitöltés láthatóvá válik.
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
 #include <DOM/FillBlendMode.h>
@@ -466,20 +531,16 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-PowerPointban a `Multiply` sötétíti a kék téglalapot, a `Screen` pedig világosítja. Az átfedés eltávolítása után az utolsó téglalap megegyezik az eredetivel.
-
-![Négy téglalap a PowerPointban, balról jobbra: eredeti kék, Multiply-szal sötétítve, Screen-nel világosítva, és ismét kék az átfedés eltávolítása után](fill_overlay_comparison.png)
+PowerPointban a `Multiply` sötétíti a kék téglalapot, a `Screen` világosítja. Az átfedés eltávolítása után az utolsó téglalap megegyezik az eredetivel.
+![Négy téglalap a PowerPointban, balról jobbra: eredeti kék, Multiply‑szal elsötétítve, Screen‑szel felvilágosítva, és az átfedés eltávolítása után ismét kék](fill_overlay_comparison.png)
 
 ## **GYIK**
 
-**Alkalmazhatok több hatást ugyanarra az alakzatra?**
+**Alkalmazhatok több effektust ugyanarra az alakzatra?**  
+Igen, különböző effektusokat – például árnyékot, tükröződést és fénycsóvát – kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
 
-Igen, különböző hatásokat, például árnyékot, reflexiót és fénylőt kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
+**Milyen alakzatokra alkalmazhatok effektusokat?**  
+Különféle alakzatokra alkalmazhat effektusokat, többek között automatikus alakzatokra, diagramokra, táblázatokra, képekre, SmartArt objektumokra, OLE objektumokra és egyéb elemekre.
 
-**Milyen alakzatokra alkalmazhatok hatásokat?**
-
-Különféle alakzatokra alkalmazhat hatásokat, többek között autóalakzatokra, diagramokra, táblázatokra, képekre, SmartArt objektumokra, OLE objektumokra és egyebekre.
-
-**Alkalmazhatok hatásokat csoportos alakzatokra?**
-
-Igen, csoportos alakzatokra is alkalmazhat hatásokat. A hatás az egész csoportra lesz érvényes.
+**Alkalmazhatok effektusokat csoportosított alakzatokra?**  
+Igen, csoportosított alakzatokra is alkalmazhat effektusokat. A hatás az egész csoportra vonatkozik.

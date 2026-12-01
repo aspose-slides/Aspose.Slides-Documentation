@@ -16,29 +16,29 @@ keywords:
 - عرض تقديمي
 - Python
 - Aspose.Slides
-description: "حوّل ملفات PPT و PPTX و ODP الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر Aspose.Slides for Python — أنشئ شرائح جذابة واحترافية في ثوانٍ."
+description: "حوّل ملفات PPT و PPTX و ODP الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر Aspose.Slides for Python—أنشئ شرائح جذابة ومهنية في ثوانٍ."
 ---
 ## **المقدمة**
 
-في حين يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فإنها تختلف عن [ملء](/slides/ar/python-net/shape-formatting/#gradient-fill) أو المخططات. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، أو نشر توهج الشكل، إلخ.
+بينما يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فإنها تختلف عن [الملء](/slides/ar/python-net/shape-formatting/#gradient-fill) أو الخطوط الخارجية. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، ونشر توهج الشكل، وما إلى ذلك.
 
 ![تأثير الشكل](shape-effect.png)
 
 يقدم PowerPoint ستة تأثيرات يمكن تطبيقها على الأشكال. يمكنك تطبيق تأثير واحد أو أكثر على الشكل.
 
-بعض تركيبات التأثيرات تبدو أفضل من غيرها. لهذا السبب، يحتوي PowerPoint على خيارات تحت **Preset**. خيارات Preset هي في الأساس تركيبة معروفة بمظهر جيد من تأثيرين أو أكثر. بهذه الطريقة، عند اختيار إعداد مسبق، لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة مناسبة.
+بعض تركيبات التأثيرات تبدو أفضل من غيرها. لهذا السبب، يحتوي PowerPoint على خيارات تحت **Preset**. خيارات Preset هي في الأساس تركيبة معروفة المظهر من اثنين أو أكثر من التأثيرات. بهذه الطريقة، عند اختيار إعداد مسبق، لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة جيدة.
 
-توفر Aspose.Slides خصائص وأساليب ضمن الفئة [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) التي تتيح لك تطبيق نفس التأثيرات على الأشكال في عروض PowerPoint التقديمية.
+توفر Aspose.Slides خصائص وطرق ضمن فئة [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) التي تسمح لك بتطبيق نفس التأثيرات على الأشكال في عروض PowerPoint التقديمية.
 
 ## **تطبيق تأثير الظل**
 
-يدعم Aspose.Slides for Python عبر .NET الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص اللون والاتجاه والمسافة ونصف قطر التشويش لتتناسب مع تصميم عرضك التقديمي.
+يدعم Aspose.Slides for Python عبر .NET الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص لونها، اتجاهها، مسافتها، ونصف قطر الضبابية لتتناسب مع تصميم عرضك التقديمي.
 
 ### **تطبيق ظل خارجي**
 
-استخدم الظل الخارجي لجعل بطاقة أو لوحة تبرز مقابل خلفية الشريحة. يمتد الظل خارج حواف الشكل، مما يخلق انطباعًا بأن الشكل مرتفع فوق الشريحة. عدل لونه واتجاهه ومسافته ونصف قطر التشويش ليتناسب مع إضاءة ونمط القالب الخاص بك.
+استخدم الظل الخارجي لجعل بطاقة أو لوحة تبرز مقابل خلفية الشريحة. يمتد الظل خارج حدود الشكل، مما يخلق انطباعًا بأن الشكل مرتفع فوق الشريحة. اضبط لونه، اتجاهه، مسافته، ونصف قطر الضبابية ليتطابق مع الإضاءة والتصميم في القالب الخاص بك.
 
-يظهر هذا الكود بلغة Python كيفية تطبيق [تأثير الظل الخارجي](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) على مستطيل:
+هذا الكود بلغة Python يوضح كيفية تطبيق [تأثير الظل الخارجي](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) على مستطيل:
 
 ```python
 import aspose.slides as slides
@@ -59,9 +59,9 @@ with slides.Presentation() as presentation:
 
 #### **التحكم في اتجاه الظل عندما يدور الشكل**
 
-افتراضيًا، تكون قيمة [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True`، لذا يدور الظل مع الشكل. لجعل الأشكال ذات الدورانات المختلفة تبدو مضاءة من نفس الاتجاه، اضبط هذه الخاصية إلى `False` ومنح ظلالها نفس الـ[direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/).
+افتراضيًا، تكون قيمة [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True`، لذا يدور الظل مع الشكل. لجعل الأشكال ذات الدورانات المختلفة تبدو مضاءة من نفس الاتجاه، اضبط هذه الخاصية إلى `False` ومنح ظلالها نفس [direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/).
 
-ينشئ المثال سهمين بظلال رمادية إزاحة 42 نقطة إلى اليمين (`direction = 0`). ثم يكرر الشريحة وي دور كلا السهمين 90° باتجاه عقارب الساعة.
+ينشئ المثال سهمين مع ظل رمادي يبعد 42 نقطة إلى اليمين (`direction = 0`). ثم يكرر الشريحة ويدور كلا السهمين بزاوية 90° باتجاه عقارب الساعة.
 
 ```python
 import aspose.slides as slides
@@ -93,17 +93,17 @@ with slides.Presentation() as presentation:
     presentation.save("arrow_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-في الشريحة الثانية، يلقي السهم الأيسر ظله إلى الأسفل، بينما يظل السهم الأيمن يلقي ظله إلى اليمين. يظل الاتجاه المضبط 0° لكلا الظلين.
+في الشريحة الثانية، يُسقط السهم الأيسر ظله إلى الأسفل، بينما لا يزال السهم الأيمن يُسقط ظله إلى اليمين. يبقى الاتجاه المُعد 0° للظلّين.
 
-![عرض PowerPoint قبل وبعد دوران 90°. يبدأ الظلان على اليمين. بعد الدوران، يتحرك الظل أسفل السهم الأيسر ويبقى على يمين السهم الأيمن.](arrow-shadow-rotation.png)
+![عرض PowerPoint قبل وبعد تدوير 90°. كلا الظلال يبدأ على اليمين. بعد التدوير، يتحرك الظل إلى أسفل السهم الأيسر ويبقى إلى يمين السهم الأيمن.](arrow-shadow-rotation.png)
 
 ### **تطبيق ظل داخلي**
 
-عند إعادة إنتاج النمط البصري للقالب، استخدم الظل الداخلي لإعطاء البطاقة أو اللوحة مظهرًا غائرًا. الظل الخارجي يمتد خارج الشكل ويجعله يبدو مرتفعًا، بينما يظلل الظل الداخلي داخل حواف الشكل.
+عند إعادة إنتاج نمط التصميم البصري للقالب، استخدم ظلًا داخليًا لإعطاء البطاقة أو اللوحة مظهرًا متراجعًا. يمتد الظل الخارجي خارج الشكل ويجعله يبدو مرتفعًا، بينما يظلل الظل الداخلي داخل حواف الشكل.
 
-استدعِ [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/)، ثم قم بتهيئة [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). تؤدي قيم نصف القطر الأكبر للتشويش إلى حواف أكثر نعومة.
+استدعِ [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/)، ثم قم بتكوين [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). قيم نصف قطر الضبابية الأكبر تنتج حوافًا أكثر نعومة.
 
-هذا المثال بلغة Python ينشئ بطاقة زرقاء فاتحة بظل داخلي رمادي داكن ويحفظها كملف PPTX:
+هذا المثال بلغة Python ينشئ بطاقة زرقاء فاتحة مع ظل داخلي رمادي داكن ويحفظها كملف PPTX:
 
 ```python
 import aspose.slides as slides
@@ -130,11 +130,11 @@ with slides.Presentation() as presentation:
 
 لإزالة الظل الداخلي، استدعِ [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) على تنسيق تأثير الشكل.
 
-### **تطبيق، تغيير وإزالة ظل مسبق**
+### **تطبيق، تغيير، وإزالة ظل مسبق**
 
-استدعِ [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/)، ثم اضبط خاصية [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) للظل إلى قيمة من نوع [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/). لتبديل الأنماط، غير الإعداد المسبق على نفس الشكل. استدعِ [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) لإزالة الظل مع الحفاظ على التعبئة والمخطط.
+استدعِ [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) واضبط خاصية [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) للظل إلى قيمة من نوع [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/). لتبديل الأنماط، غّير الإعداد المسبق على نفس الشكل. استدعِ [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) لإزالة الظل مع الحفاظ على الملء والحد.
 
-يعرض هذا المثال أربع مراحل جنبًا إلى جنب في شريحة واحدة. ينسخ المستطيل قبل كل تعديل لتتمكن من مقارنة النتائج. كلا الظلين إزاحة 10 نقاط. اتجاه 225° يضع الظل الأول أعلى ويسار المستطيل، و45° يضع الظل الثاني أسفل ويسار المستطيل.
+يعرض هذا المثال أربع مراحل جنبًا إلى جنب على شريحة واحدة. ينسخ المستطيل قبل كل تغيير لتتمكن من مقارنة النتائج. كلا الظلين يبعدان 10 نقاط. اتجاه 225° يضع الظل الأول أعلى ويسار المستطيل، و45° يضع الظل الثاني أسفل ويمين المستطيل.
 
 ```python
 import aspose.slides as slides
@@ -174,15 +174,15 @@ with slides.Presentation() as presentation:
     presentation.save("preset_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| الأصل | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
+| الأصلي | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
 | :---: | :---: | :---: | :---: |
-| ![بدون ظل](preset_shadow_original.png) | ![ظل إسقاط أعلى إلى اليسار](preset_shadow_top_left.png) | ![ظل إسقاط أسفل إلى اليمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
+| ![بدون ظل](preset_shadow_original.png) | ![ظل إسقاط أعلى-يسار](preset_shadow_top_left.png) | ![ظل إسقاط أسفل-يمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
 
 ## **تطبيق تأثير الانعكاس**
 
-لتطبيق تأثير الانعكاس في Aspose.Slides for Python عبر .NET، يمكنك إضافة انعكاس شبيه بالمرآة إلى الأشكال، مع تعديل معلمات مثل المسافة والشفافية والحجم. يعزز هذا التأثير الجمالية لعروضك التقديمية من خلال إعطاء الأشكال مظهرًا أكثر صقلًا وتطورًا. من السهل تنفيذه باستخدام كود بسيط، مما يتيح تطبيقًا سريعًا عبر عناصر متعددة لتصميم متسق.
+لتطبيق تأثير الانعكاس في Aspose.Slides for Python عبر .NET، يمكنك إضافة انعكاس يشبه المرآة إلى الأشكال، وضبط معلمات مثل المسافة، الشفافية، والحجم. هذا التأثير يعزز جمال عروضك التقديمية بمنح الأشكال مظهرًا أكثر صقلًا وأناقة. من السهل تنفيذ ذلك عبر كود بسيط، مما يتيح تطبيقًا سريعًا عبر عناصر متعددة لتصميم متسق.
 
-يظهر هذا الكود بلغة Python كيفية تطبيق [تأثير الانعكاس](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) على شكل:
+هذا الكود بلغة Python يوضح كيفية تطبيق [تأثير الانعكاس](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) على شكل:
 
 ```python
 import aspose.slides as slides
@@ -202,11 +202,62 @@ with slides.Presentation() as presentation:
 
 ![تأثير الانعكاس](reflection_effect.png)
 
+### **التحكم في تلاشي الانعكاس**
+
+[start_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_pos_alpha/) و [end_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_pos_alpha/) يحددان **مكان** بدء وانتهاء التلاشي، كنسب مئوية من المسافة على طول التدرج. [start_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_reflection_opacity/) و [end_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_reflection_opacity/) يحددان **درجة الشفافية** للانعكاس في تلك المواضع. على سبيل المثال، مع مواضع 0% و50% وشفافية 80% و0%، يبدأ الانعكاس بشفافية 80% ويصبح شفافًا تمامًا في منتصف التدرج.
+
+[direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/direction/) يحدد الزاوية التي يُزاح فيها الانعكاس عن الشكل. [fade_direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/fade_direction/) يحدد الزاوية التي تتغير على طولها الشفافية. يضع المثال جميع الانعكاسات الخمسة أسفل مستطيلاتها مع الحفاظ على المقياس والمسافة والضبابية متطابقة.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    presentation.slide_size.set_size(720, 200, slides.SlideSizeScaleType.DO_NOT_SCALE)
+    slide = presentation.slides[0]
+
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 48, 112, 62)
+        shape.effect_format.enable_reflection_effect()
+        reflection = shape.effect_format.reflection_effect
+        reflection.rectangle_align = slides.RectangleAlignment.BOTTOM
+        reflection.direction = 90
+        reflection.distance = 6
+        reflection.scale_horizontal = 100
+        reflection.scale_vertical = -100
+        reflection.blur_radius = 0
+        reflection.start_pos_alpha = start_pos
+        reflection.end_pos_alpha = end_pos
+        reflection.start_reflection_opacity = start_opacity
+        reflection.end_reflection_opacity = end_opacity
+        reflection.fade_direction = fade_angle
+
+    presentation.save("reflection_fade.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![خمسة مستطيلات مُعلمة في صف واحد. أول أربعة انعكاسات تتلاشى للأسفل والأخير يتلاشى إلى اليمين.](reflection_fade.png)
+
+المخطط يوضح الإعدادات الخمسة من اليسار إلى اليمين.
+
+- **الخط الأساسي.** تتناقص الشفافية من 80% إلى 0% على كامل ارتفاع الانعكاس.
+- **بداية لاحقة.** النصف العلوي يبقى بشفافية 80%، وتبدأ التلاشي في منتصف الارتفاع.
+- **نهاية مبكرة.** يصل الانعكاس إلى شفافية 0% في منتصف الارتفاع، مما يجعل النصف السفلي شفافًا.
+- **شفافية مختلفة.** يغطي التلاشي كامل الارتفاع، يبدأ بشفافية 50% وينتهي بـ 25%، لذا يبقى الحافة السفلية مرئية.
+- **تلاشي أفقي.** قارن المستطيل الأخير بالخط الأساسي في أقصى اليسار. كلا الانعكاسين مُزاحان للأسفل بزاوية 90°. تغيير زاوية التلاشي من 90° إلى 0° يجعل التدرج يتجه إلى اليمين.
+
 ## **تطبيق تأثير التوهج**
 
-لتطبيق تأثير التوهج على شكل في Aspose.Slides for Python عبر .NET، يمكنك إضافة هالة لامعة ناعمة حول الأشكال، مع تعديل خصائص مثل اللون والحجم. يساعد هذا التأثير على إبراز الأشكال ويضيف عنصرًا بصريًا جذابًا إلى عرضك. من السهل تنفيذه بكود بسيط، مما يعزز المظهر العام لشرائحك.
+لتطبيق تأثير التوهج على شكل في Aspose.Slides for Python عبر .NET، يمكنك إضافة هالة ناعمة ومضيئة حول الأشكال، وضبط خصائص مثل اللون والحجم. هذا التأثير يساعد على إبراز الأشكال ويضيف عنصرًا بصريًا جذابًا إلى عرضك التقديمي. من السهل تنفيذه بقليل من الكود، مما يحسن المظهر العام لشرائحك.
 
-يظهر هذا الكود بلغة Python كيفية تطبيق [تأثير التوهج](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) على شكل:
+هذا الكود بلغة Python يوضح كيفية تطبيق [تأثير التوهج](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) على شكل:
 
 ```python
 import aspose.slides as slides
@@ -226,9 +277,9 @@ with slides.Presentation() as presentation:
 
 ## **تطبيق تأثير الحواف الناعمة**
 
-لتطبيق تأثير الحواف الناعمة في Aspose.Slides for Python عبر .NET، يمكنك إنشاء انتقال سلس ومشوش حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة ودقة، مثالي للتصاميم التي تحتاج إلى مظهر ناعم. يمكنك بسهولة تعديل معلمات مثل نصف القطر لتحقيق التأثير المطلوب عبر أشكال مختلفة في عرضك.
+لتطبيق تأثير الحواف الناعمة في Aspose.Slides for Python عبر .NET، يمكنك إنشاء انتقال سلس وممزوج حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة وتحكمًا، وهو مثالي للتصاميم التي تحتاج إلى مظهر ناعم. يمكنك بسهولة تعديل معلمات مثل نصف القطر لتحقيق النتيجة المرغوبة عبر الأشكال المختلفة في عرضك.
 
-يظهر هذا الكود بلغة Python كيفية تطبيق [الحواف الناعمة](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) على شكل:
+هذا الكود بلغة Python يوضح كيفية تطبيق [soft edges](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) على شكل:
 
 ```python
 import aspose.slides as slides
@@ -245,17 +296,17 @@ with slides.Presentation() as presentation:
 
 ![تأثير الحواف الناعمة](soft_edges_effect.png)
 
-## **تطبيق تأثير التشويش**
+## **تطبيق تأثير الضبابية**
 
-استخدم تشويش الشكل لتنعيم تعبئة وشكل الحدود مع الحفاظ على إمكانية تعديل الشكل. استدعِ [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) على تنسيق تأثير الشكل. يتم قياس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سلبية، مع قيم أكبر تُنتج تشويشًا أقوى. نصف القطر صفر يترك المظهر دون تغيير.
+استخدم ضبابية الشكل لتنعيم ملء الشكل وحدوده مع الحفاظ على إمكانية تحرير الشكل. استدعِ [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) على تنسيق تأثير الشكل. يُقاس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، مع قيم أكبر تُنتج ضبابية أقوى. نصف القطر صفر يترك المظهر دون تغيير.
 
-تحكم إعداد [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) في حدود التأثير المرئية. عند `False`، يُقَصّ التشويش إلى الحدود الأصلية المرسومة، بما في ذلك المخطط. عند `True`، يمكن للتشويش أن يمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موقع الشكل أو أبعادّه.
+إعداد [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) يتحكم في حدود التأثير المرئية. إذا كان `False`، تُقص الضبابية إلى الحدود المرسومة الأصلية، بما في ذلك الحد. إذا كان `True`، يمكن للضبابية أن تمتد خارج تلك الحدود. لا تغير أي من الإعدادين موضع الشكل أو أبعاده.
 
-المقارنة أدناه تستخدم نفس التعبئة والمخطط وأبعاد الشكل طوال الوقت. الصف العلوي يستخدم `grow = False`؛ الصف السفلي يستخدم `grow = True`.
+المقارنة أدناه تستخدم نفس الملء، الحد، وأبعاد الشكل طوال الوقت. الصف العلوي يستخدم `grow = False`؛ الصف السفلي يستخدم `grow = True`.
 
-![مستطيل أصلي مقارنةً بنصف قطر تشويش 5 و15 نقطة، مع تعطيل وتمكين خاصية النمو](shape_blur_comparison.png)
+![المستطيل الأصلي مقارنةً بأقطار ضبابية 5 و15 نقطة، مع تعطيل وتمكين النمو](shape_blur_comparison.png)
 
-ينشئ هذا المثال بلغة Python مستطيلًا برتقاليًا مع مخطط أزرق داكن، يطبق تشويشًا بـ5 نقاط، ثم يحدّثه إلى تشويش بـ15 نقطة باستدعاء [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) مرة أخرى. يحفظ كلا الحالتين المشوشتين، ثم يستدعي [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) ويحفظ الشكل بدون تشويش.
+هذا المثال بلغة Python ينشئ مستطيلًا برتقاليًا بحدود زرقاء داكنة، يطبق ضبابية 5 نقاط، ثم يحدّثها إلى 15 نقطة عبر استدعاء [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) مرة أخرى. يحفظ الحالتين الضبابيتين، ثم يستدعي [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) ويحفظ الشكل بدون ضبابية.
 
 ```python
 import aspose.slides as slides
@@ -280,13 +331,13 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-تؤثر تشويش الشكل على التعبئة والمخطط معًا. يخفف تأثير الحواف الناعمة حواف الشكل، بينما ينعّم تشويش الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ يطبق هذا المثال التشويش مباشرة على تنسيق تأثير الشكل دون تحويله إلى صورة.
+تؤثر ضبابية الشكل على الملء والحد معًا. يُطفئ تأثير الحواف الناعمة حواف الشكل، بينما يخفف ضبابية الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ يطبق هذا المثال الضبابية مباشرة على تنسيق تأثير الشكل دون تحويله إلى صورة.
 
-## **تطبيق تراكب التعبئة**
+## **تطبيق تغطية تعبئة**
 
-تحدد خاصية [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) لل形 شكل التعبئة الأساسية. استدعِ [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) لإضافة تعبئة ثانية. استخدم [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) الخاص بـ[fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) لتعيين لون التراكب. خاصية [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) تقبل قيمة من نوع [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) التي تتحكم في طريقة دمج التعبئتين.
+يحدد [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) للشكل ملئه الأساسي. استدعِ [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) لإضافة ملء ثانٍ. استخدم [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) لـ [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) لتحديد لون التغطية. خاصية [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) تقبل قيمة من [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) تتحكم في كيفية دمج الملءين.
 
-يحافظ المثال على المستطيل الأزرق الأصلي للمقارنة. يضيف تراكبًا صلبًا بلون المرجان على نسخة، ثم يغيّر وضعية الدمج فقط على النسخة التالية. في النسخة الأخيرة، يزيل [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) التراكب ليظهر التعبئة الأساسية.
+يحافظ المثال على المستطيل الأزرق الأصلي للمقارنة. يطبق تغطية صلبة باللون المرجاني على نسخة، ثم يغيّر وضعية الدمج فقط على النسخة التالية. في النسخة الأخيرة، يزيل [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) التغطية لتظهر الملء الأساسي.
 
 ```python
 import aspose.slides as slides
@@ -318,19 +369,19 @@ with slides.Presentation() as presentation:
     presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-في PowerPoint، يُظلم `MULTIPLY` المستطيل الأزرق و`SCREEN` يضيئه. بعد إزالة التراكب، يتطابق المستطيل الأخير مع الأصلي.
+في PowerPoint، `MULTIPLY` يُغتم المستطيل الأزرق و`SCREEN` يُضيء اللون. بعد إزالة التغطية، يصبح المستطيل الأخير مطابقًا للأصلي.
 
-![أربعة مستطيلات في PowerPoint من اليسار إلى اليمين: الأزرق الأصلي، مظلم بـ Multiply، مضاء بـ Screen، وأزرق مرة أخرى بعد إزالة التراكب](fill_overlay_comparison.png)
+![أربعة مستطيلات في PowerPoint، من اليسار إلى اليمين: الأصلي أزرق، مُغتم باستخدام Multiply، مُضاء باستخدام Screen، وأزرق مجددًا بعد إزالة التغطية](fill_overlay_comparison.png)
 
 ## **الأسئلة المتكررة**
 
 **هل يمكنني تطبيق تأثيرات متعددة على نفس الشكل؟**
 
-نعم، يمكنك دمج تأثيرات مختلفة، مثل الظل والانعكاس والتوهج، على شكل واحد لإنشاء مظهر أكثر ديناميكية.
+نعم، يمكنك دمج تأثيرات مختلفة مثل الظل، الانعكاس، والتوهج على شكل واحد لخلق مظهر أكثر ديناميكية.
 
 **ما الأشكال التي يمكنني تطبيق التأثيرات عليها؟**
 
-يمكنك تطبيق التأثيرات على أشكال مختلفة، بما في ذلك الأشكال التلقائية، المخططات، الجداول، الصور، كائنات SmartArt، كائنات OLE، وغيرها.
+يمكنك تطبيق التأثيرات على مجموعة متنوعة من الأشكال، بما في ذلك الأشكال التلقائية، المخططات، الجداول، الصور، كائنات SmartArt، كائنات OLE، والمزيد.
 
 **هل يمكنني تطبيق التأثيرات على الأشكال المجمعة؟**
 

@@ -21,18 +21,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides للـ Python عبر Java. هذا الدليل خطوة بخطوة يساعد المطورين على تعزيز العروض التقديمية بنص احترافي في Python عبر Java."
+description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides للغة Python عبر Java. هذا الدليل خطوة بخطوة يساعد المطورين على تحسين العروض التقديمية بنص احترافي في Python عبر Java."
 ---
 ## **نظرة عامة**
 
-تتيح تأثيرات WordArt لك تنسيق النص باستخدام التعبئات، والحدود، والظلال، والانعكاسات، والتوهج، والتحولات، وتنسيق ثلاثي الأبعاد. يشرح هذا المقال كيفية إنشاء وتخصيص هذه التأثيرات في عروض PowerPoint باستخدام Aspose.Slides للـ Python عبر Java، دون تثبيت Microsoft Office.
+تتيح لك تأثيرات WordArt تنسيق النص باستخدام التعبئات، والحدود، والظلال، والانعكاسات، والإضاءة اللامعة، والتحويلات، وتنسيق ثلاثي الأبعاد. توضح هذه المقالة كيفية إنشاء وتخصيص هذه التأثيرات في عروض PowerPoint باستخدام Aspose.Slides للغة Python عبر Java، دون الحاجة لتثبيت Microsoft Office.
 
 ## **إنشاء قالب WordArt بسيط وتطبيقه على النص**
 
-الأمثلة التالية تنشئ نمط WordArt بسيط عن طريق ضبط النص، الخط، تعبئة النمط، والحد.
+تبني الأمثلة التالية نمط WordArt بسيط عن طريق تعيين النص، الخط، تعبئة النمط، والحد.
 
-كل مثال ينشئ عرض تقديمي جديد ويضيف مستطيلًا إلى شريحته الأولى؛ لا يلزم ملف إدخال. المثال الأول يضع النص على "Aspose.Slides". موضع الشكل وأبعاده تقاس بالنقاط:
-
+كل مثال ينشئ عرض تقديمي جديد ويضيف مستطيلًا إلى الشريحة الأولى؛ لا يلزم ملف إدخال. المثال الأول يضبط النص إلى "Aspose.Slides". يتم قياس موضع الشكل وأبعاده بالنقاط:
 ```python
 import jpype
 import asposeslides
@@ -55,8 +54,7 @@ finally:
     presentation.dispose()
 ```
 
-اضبط الخط على Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
-
+اضبط الخط إلى Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
 ```python
 import jpype
 import asposeslides
@@ -81,8 +79,7 @@ finally:
     presentation.dispose()
 ```
 
-طبق نمط [SmallGrid](https://reference.aspose.com/slides/ar/python-java/aspose.slides/patternstyle/#SmallGrid) بخلفية برتقالية داكنة ولون أمامي أبيض، ثم أضف حدًا أسودًا للنص بعرض نقطة واحدة:
-
+تطبيق نمط [SmallGrid](https://reference.aspose.com/slides/python-java/aspose.slides/patternstyle/#SmallGrid) بخلفية برتقالية داكنة ومقدمة بيضاء، ثم إضافة حد نص أسود بعرض نقطة واحدة:
 ```python
 import jpype
 import asposeslides
@@ -119,19 +116,17 @@ finally:
 ```
 
 النص الناتج:
-
 ![قالب WordArt البسيط](WordArt_template.png)
 
 ## **تطبيق تأثيرات WordArt الأخرى**
 
-تظهر الأمثلة التالية كيفية تطبيق الظلال، الانعكاسات، التوهج، التحولات، وتأثيرات ثلاثية الأبعاد على النص.
+توضح الأمثلة التالية كيفية تطبيق الظلال، والانعكاسات، والإضاءة اللامعة، والتحويلات، وتأثيرات ثلاثية الأبعاد على النص.
 
 ### **تطبيق تأثيرات الظل الخارجي**
 
-يضيف الظل الخارجي عمقًا بوضع ظل خلف النص. يمكنك تخصيص لونه، اتجاهه، مسافته، نصف قطر الضبابية، المقياس، والميل.
+يضيف الظل الخارجي عمقًا بوضع ظل خلف النص. يمكنك تخصيص لونه، واتجاهه، والمسافة، ونصف قطر الضبابية، والقياس، والانحراف.
 
-هذا المثال يستدعي [enableOuterShadowEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) ويضبط ظلًا أسود بنصف قطر ضبابية 4 نقاط، باتجاه 230 درجة، ومسافة 30 نقطة. قيم المقياس 100 تحافظ على حجم الظل، بينما الميل الأفقي يميل به 20 درجة. تحويل ألفا يضبط شفافيته إلى 32%:
-
+هذا المثال يستدعي [enableOuterShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) ويضبط ظلًا أسود بنصف قطر ضبابية 4 نقاط، واتجاه 230 درجة، ومسافة 30 نقطة. قيم القياس 100 تحافظ على حجم الظل، بينما الانحراف الأفقي يميل الظل بـ20 درجة. تحويل الألفا يحدد شفافيته إلى 32%:
 ```python
 import jpype
 import asposeslides
@@ -169,20 +164,18 @@ finally:
 ```
 
 النص الناتج:
-
 ![تأثير الظل الخارجي](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- عند استخدام الظلال الخارجية والمحددة معًا، يتم تطبيق الظل الخارجي فقط.
-- إذا تم استخدام الظلال الخارجية والداخلية في آنٍ واحد، يعتمد التأثير الناتج على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013 يتضاعف التأثير، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
+- عندما يتم استخدام الظل الخارجي والظل المُعدل معًا، يتم تطبيق الظل الخارجي فقط.
+- إذا تم استخدام الظل الخارجي والظل الداخلي في وقت واحد، يعتمد التأثير الناتج على نسخة PowerPoint. على سبيل المثال، في PowerPoint 2013 يكون التأثير مضاعفًا، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
 {{% /alert %}}
 
 ### **تطبيق تأثيرات الانعكاس**
 
-يخلق الانعكاس نسخةً معكوسةً من النص. اضبط موقعه، مقياسه، ضبابيته، وشفافيته للتحكم في مظهره.
+الانعكاس ينشئ نسخةً مطابقةً للنص. اضبط موضعه، وتدرجه، والضبابية، والشفافية للتحكم في مظهره.
 
-هذا المثال يستدعي [enableReflectionEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effectformat/#enableReflectionEffect) ويقلب الانعكاس عموديًا بمقياس -100%. يستخدم نصف قطر ضبابية 0.5 نقطة ومسافة 4.72 نقطة. تتناقص الشفافية من 60% إلى 0.9% بين المواضع 0% و60% على طول الانعكاس:
-
+هذا المثال يستدعي [enableReflectionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableReflectionEffect) ويعكس الانعكاس عموديًا بمقياس -100٪. يستخدم نصف قطر ضبابية 0.5 نقطة ومسافة 4.72 نقطة. الشفافية تنخفض من 60٪ إلى 0.9٪ بين الموضعين 0٪ و60٪ على طول الانعكاس:
 ```python
 import jpype
 import asposeslides
@@ -220,15 +213,15 @@ finally:
 ```
 
 النص الناتج:
-
 ![تأثير الانعكاس](reflection_effect.png)
 
-### **تطبيق تأثيرات التوهج**
+للمقارنة البصرية بين مواضع التدرج، وقيم الشفافية، وزوايا التلاشي، انظر إلى [التحكم في تلاشي الانعكاس](/slides/ar/python-java/shape-effect/#control-the-reflection-fade).
 
-يضيف التوهج حدودًا ملونةً ناعمةً حول النص. اضبط لونه، شفافيته، ونصف قطره للتحكم في التأثير.
+### **تطبيق تأثير الإضاءة اللامعة**
 
-هذا المثال يستدعي [enableGlowEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effectformat/#enableGlowEffect) ويطبق توهجًا أحمر بنسبة شفافية 54% ونصف قطر 7 نقاط:
+تضيف الإضاءة اللامعة حدًا ملونًا ناعمًا حول النص. اضبط لونه، وشفافيته، ونصف قطره للتحكم في التأثير.
 
+هذا المثال يستدعي [enableGlowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableGlowEffect) ويطبق إضاءة لامعة حمراء بشفافية 54٪ ونصف قطر 7 نقاط:
 ```python
 import jpype
 import asposeslides
@@ -260,15 +253,13 @@ finally:
 ```
 
 النص الناتج:
-
-![تأثير التوهج](glow_effect.png)
+![تأثير الإضاءة اللامعة](glow_effect.png)
 
 ### **تطبيق تحويلات WordArt**
 
-تحويلات WordArt تنحني أو تمط أو تشوه كتلة النص.
+تحويلات WordArt تُنحني أو تُمدد أو تُشوه كتلة من النص.
 
-اضبط [setTransform](https://reference.aspose.com/slides/ar/python-java/aspose.slides/textframeformat/#setTransform) إلى [ArchUpPour](https://reference.aspose.com/slides/ar/python-java/aspose.slides/textshapetype/#ArchUpPour) لتقوس إطار النص بالكامل إلى الأعلى:
-
+قم بتعيين [setTransform](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setTransform) إلى [ArchUpPour](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/#ArchUpPour) لتقويس إطار النص بالكامل لأعلى:
 ```python
 import jpype
 import asposeslides
@@ -292,19 +283,18 @@ finally:
 ```
 
 النص الناتج:
-
 ![تحويل WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-توفر Aspose.Slides للـ Python عبر Java مجموعة من [أنواع التحويل المعرّفة مسبقًا](https://reference.aspose.com/slides/ar/python-java/aspose.slides/textshapetype/).
+توفر Aspose.Slides للغة Python عبر Java مجموعة من [أنواع التحويل](
+https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **تطبيق تأثيرات ثلاثية الأبعاد على الأشكال والنص**
 
-يمكنك تطبيق تأثيرات ثلاثية الأبعاد على شكل أو على نصه. تتحكم الحواف، والبروز، والإضاءة، وإعدادات الكاميرا في المظهر الناتج.
+يمكنك تطبيق تأثيرات ثلاثية الأبعاد على شكل أو على نصه. القواطع، والبروز، والإضاءة، وإعدادات الكاميرا تتحكم في المظهر الناتج.
 
-يستخدم المثال التالي [ThreeDFormat](https://reference.aspose.com/slides/ar/python-java/aspose.slides/threedformat/) لإضافة حواف دائرية، بروز برتقالي، وحواف حمراء داكنة إلى المستطيل. تُقاس أبعاد الحافة، ارتفاع البروز، عرض الحافة، والعمق بالنقاط. مادة بلاستيكية، إضاءة متوازنة تدور بزاوية 40 درجة حول المحور Z، وكاميرا منظور تحدد مظهره:
-
+يستخدم المثال التالي [ThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/) لإضافة قواطع دائرية، وبروز برتقالي، وحدود حمراء داكنة إلى المستطيل. تُقاس أبعاد القواطع، وارتفاع البروز، وعرض الحد، والعمق بالنقاط. مادة بلاستيك، وإضاءة متوازنة مدورة 40 درجة حول المحور Z، وكاميرا منظور تحدد مظهره:
 ```python
 import jpype
 import asposeslides
@@ -352,11 +342,9 @@ finally:
 ```
 
 الشكل الناتج:
-
 ![تأثير الشكل ثلاثي الأبعاد](shape_3D_effect.png)
 
-يطبق هذا المثال تنسيقًا ثلاثيًا أبعادًا مماثلًا على النص عبر [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/ar/python-java/aspose.slides/textframeformat/#getThreeDFormat). تُشكل الحواف الصغيرة حواف الحروف، بينما يمنح البروز والإضاءة النص عمقًا:
-
+هذا المثال يطبق تنسيقًا ثلاثي الأبعاد مشابهًا على النص عبر [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#getThreeDFormat). القواطع الصغيرة تُشكل حواف الأحرف، بينما البروز والإضاءة يضيفان عمقًا للنص:
 ```python
 import jpype
 import asposeslides
@@ -405,35 +393,34 @@ finally:
 ```
 
 النص الناتج:
-
 ![تأثير النص ثلاثي الأبعاد](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-تطبيق تأثيرات ثلاثية الأبعاد على النص أو أشكالها—وتفاعل هذه التأثيرات—يحكمه قواعد محددة. اعتبر مشهدًا يشمل كلًا من النص والشكل الذي يحتويه. يتضمن تأثير ثلاثي الأبعد تمثيلًا ثلاثيًا للعنصر والمشهد الذي يُوضع فيه.
+تطبيق تأثيرات ثلاثية الأبعاد على النص أو أشكالها — والتفاعل بين هذه التأثيرات — يُحكم بقواعد محددة. ضع في الاعتبار مشهدًا يتضمن كلًا من النص والشكل الذي يحتويه. يتضمن تأثير ثلاثي الأبعاد تمثيلًا ثلاثيًا للعنصر والمشهد الذي يُوضع فيه.
 
-- إذا تم تعيين مشهد لكل من الشكل والنص، يأخذ مشهد الشكل الأولوية وتُتجاهل مشهد النص.
-- إذا كان الشكل يفتقر إلى مشهد خاص به لكنه يملك تمثيلًا ثلاثيًا، يُستخدم مشهد النص.
-- إذا لم يكن لدى الشكل أي تأثير ثلاثي أبعاد، يُعامل كمسطح، ويُطبق التأثير ثلاثي الأبعاد فقط على النص.
+- إذا تم تعيين مشهد لكلٍ من الشكل والنص، يكون مشهد الشكل هو الأولوية ويتم تجاهل مشهد النص.
+- إذا كان الشكل يفتقر إلى مشهد خاص به ولكنه يمتلك تمثيلًا ثلاثيًا، يُستخدم مشهد النص.
+- إذا لم يكن لدى الشكل أي تأثير ثلاثي الأبعاد، يُعامل كمسطح، ويُطبق التأثير الثلاثي الأبعاد فقط على النص.
 
-هذه السلوكيات تتعلق بطريقتي [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/ar/python-java/aspose.slides/threedformat/#getLightRig) و[ThreeDFormat.getCamera](https://reference.aspose.com/slides/ar/python-java/aspose.slides/threedformat/#getCamera).
+هذه السلوكيات مرتبطة بأساليب [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getLightRig) و[ThreeDFormat.getCamera](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-للحفاظ على النص مسطحًا وقابلًا للقراءة مع الاحتفاظ بتنسيق ثلاثي الأبعاد للشكل، اطلع على [حافظ على النص مسطحًا على شكل ثلاثي الأبعاد](/slides/ar/python-java/3d-presentation/) للمقارنة بين الإعدادين ومثال كامل للـ Python.
+للحفاظ على النص مسطحًا وقابلًا للقراءة مع الاحتفاظ بتنسيق الشكل ثلاثي الأبعاد، انظر إلى [إبقاء النص مسطحًا على شكل ثلاثي الأبعاد](/slides/ar/python-java/3d-presentation/) للمقارنة بين الإعدادين ومثال Python كامل.
 
-## **الأسئلة المتكررة**
+## **الأسئلة الشائعة**
 
-**هل يمكنني استخدام تأثيرات WordArt مع خطوط أو نصوص مختلفة (مثل العربية، الصينية)؟**
+**هل يمكنني استخدام تأثيرات WordArt مع خطوط أو أنظمة كتابة مختلفة (مثل العربية، الصينية)؟**
 
-نعم، يدعم Aspose.Slides للـ Python عبر Java Unicode ويعمل مع جميع الخطوط والنصوص الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، التعبئة، والحد بغض النظر عن اللغة، رغم أن توفر الخط وعرضه قد يعتمد على خطوط النظام.
+نعم، تدعم Aspose.Slides للغة Python عبر Java الترميز Unicode وتعمل مع جميع الخطوط والأنظمة الكتابية الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، والتعبئة، والحد بغض النظر عن اللغة، على الرغم من أن توفر الخطوط وعرضها قد يعتمد على خطوط النظام.
 
-**هل يمكنني تطبيق تأثيرات WordArt على عناصر الشريحة الأم؟**
+**هل يمكنني تطبيق تأثيرات WordArt على عناصر الشريحة الرئيسية؟**
 
-نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح القالب، بما في ذلك عناصر العنونة، التذييلات، أو النص الخلفي. ستنعكس التغييرات التي تجريها على القالب على جميع الشرائح المرتبطة به.
+نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح القالب الرئيسي، بما في ذلك نائيات العنوان، والتذييلات، أو النص الخلفي. سيتم انعكاس التغييرات التي تجريها على تخطيط القالب على جميع الشرائح المرتبطة.
 
 **هل تؤثر تأثيرات WordArt على حجم ملف العرض التقديمي؟**
 
-قليلًا. قد تزيد تأثيرات WordArt مثل الظلال، التوهجات، وتعبئات التدرج من حجم الملف قليلًا بسبب بيانات التنسيق المضافة، لكن الاختلاف عادة ما يكون ضئيلًا.
+قليلًا. قد تزيد تأثيرات WordArt مثل الظلال، والإضاءة اللامعة، وتعبئات التدرج من حجم الملف بصورة طفيفة بسبب إضافة بيانات تنسيق، لكن الفرق عادةً ما يكون ضئيلًا.
 
-**هل يمكنني معاينة نتيجة تأثيرات WordArt دون حفظ العرض؟**
+**هل يمكنني معاينة نتيجة تأثيرات WordArt دون حفظ العرض التقديمي؟**
 
-نعم، يمكنك تحويل الشرائح التي تحتوي على WordArt إلى صور (مثل PNG أو JPEG) باستخدام [Slide.getImage](https://reference.aspose.com/slides/ar/python-java/aspose.slides/slide/#getImage)، أو تحويل أشكال فردية باستخدام [Shape.getImage](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shape/#getImage). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض بالكامل.
+نعم، يمكنك تصيير الشرائح التي تحتوي على WordArt إلى صور (مثل PNG، JPEG) باستخدام [Slide.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getImage)، أو تصيير الأشكال الفردية باستخدام [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض التقديمي كاملًا.

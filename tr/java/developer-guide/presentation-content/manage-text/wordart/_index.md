@@ -6,29 +6,29 @@ weight: 110
 url: /tr/java/wordart/
 keywords:
 - WordArt
-- WordArt oluştur
-- WordArt şablonu
-- WordArt efekti
-- gölge efekti
-- yansıma efekti
-- parlaklık efekti
-- WordArt dönüşümü
-- 3B efekti
-- dış gölge efekti
-- iç gölge efekti
+- WordArt Oluştur
+- WordArt Şablonu
+- WordArt Efekti
+- Gölge Efekti
+- Yansıma Efekti
+- Parıltı Efekti
+- WordArt Dönüşümü
+- 3D Efekti
+- Dış Gölge Efekti
+- İç Gölge Efekti
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java'da WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım rehber, geliştiricilerin Java'da profesyonel metinle sunumları geliştirmelerine yardımcı olur."
+description: "Aspose.Slides for Java'da WordArt efektlerini oluşturma ve özelleştirme. Bu adım adım kılavuz, geliştiricilerin Java'da profesyonel metinle sunumları geliştirmesine yardımcı olur."
 ---
 ## **Genel Bakış**
 
-WordArt efektleri metni dolgular, kenarlıklar, gölgeler, yansımalar, parlaklık, dönüşümler ve 3B biçimlendirme ile stillendirmeye olanak tanır. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for Java kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturup özelleştireceğinizi açıklar.
+WordArt efektleri, metni dolgu, kenarlık, gölge, yansıma, parıltı, dönüşüm ve 3D biçimlendirme ile stillendirmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for Java kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturacağınızı ve özelleştireceğinizi açıklar.
 
-## **Basit bir WordArt Şablonu Oluşturma ve Metne Uygulama**
+## **Basit bir WordArt Şablonu Oluşturun ve Metne Uygulayın**
 
-Aşağıdaki örnekler, metni, yazı tipini, desen dolgusu ve kenarlığı ayarlayarak basit bir WordArt stili oluşturur.
+Aşağıdaki örnekler, metin, yazı tipi, desen dolgusu ve kenarlık ayarlanarak basit bir WordArt stili oluşturur.
 
-Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; hiçbir giriş dosyasına ihtiyaç duyulmaz. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsinden ölçülür:
+Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; giriş dosyasına ihtiyaç yoktur. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şekil konumu ve boyutları puan cinsindendir:
 
 ```java
 import com.aspose.slides.*;
@@ -47,7 +47,7 @@ try {
 }
 ```
 
-Yazı tipini Arial Black, 36 puan olarak ayarlayarak formatlamayı daha belirgin hale getirin:
+Biçimlendirmenin daha belirgin olmasını sağlamak için yazı tipini Arial Black, 36 puan olarak ayarlayın:
 
 ```java
 import com.aspose.slides.*;
@@ -68,7 +68,7 @@ try {
 }
 ```
 
-Koyu turuncu ön plan ve beyaz arka plan ile bir [SmallGrid](https://reference.aspose.com/slides/tr/java/com.aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin kenarlığı ekleyin:
+Koyu turuncu ön plan ve beyaz arka plan içeren bir [SmallGrid](https://reference.aspose.com/slides/java/com.aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin kenarlığı ekleyin:
 
 ```java
 import com.aspose.slides.*;
@@ -100,19 +100,17 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![The simple WordArt template](WordArt_template.png)
+![Basit WordArt şablonu](WordArt_template.png)
 
-## **Diğer WordArt Efektlerini Uygulama**
+## **Diğer WordArt Efektlerini Uygula**
 
-Aşağıdaki örnekler, gölgeler, yansımalar, parlaklık, dönüşümler ve 3B efektlerin metne nasıl uygulanacağını gösterir.
+### **Dış Gölge Efektlerini Uygula**
 
-### **Dış Gölge Efektlerini Uygulama**
+Dış gölge, metnin arkasına gölge ekleyerek derinlik kazandırır. Renk, yön, mesafe, bulanıklık yarıçapı, ölçek ve eğim gibi özellikleri özelleştirebilirsiniz.
 
-Bir dış gölge, metnin arkasına gölge ekleyerek derinlik kazandırır. Rengini, yönünü, uzaklığını, bulanıklaştırma yarıçapını, ölçeğini ve eğimini özelleştirebilirsiniz.
-
-Bu örnek, [enableOuterShadowEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metodunu çağırır ve 4 puan bulanıklaştırma yarıçapı, 230 derece yön ve 30 puan uzaklıkta siyah bir gölge ayarlar. Ölçek değerleri %100 gölgenin boyutunu korur, yatay eğim ise %20 açıyla eğilir. Alfa dönüşümü opaklığı %32 olarak ayarlar:
+Bu örnek [enableOuterShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metodunu çağırır ve 4 puan bulanıklık yarıçapına, 230 derece yöne ve 30 puan mesafeye sahip siyah bir gölge ayarlar. %100 ölçek değerleri gölge boyutunu korur, yatay eğim ise 20 derece eğilir. Alfa dönüşümü opaklığı %32 olarak ayarlar:
 
 ```java
 import com.aspose.slides.*;
@@ -145,20 +143,20 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![Dış Gölge etkisi](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Dış ve ön tanımlı gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
-- Dış ve iç gölgeler aynı anda kullanılırsa, sonuç PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013’te efekt iki katı olur, PowerPoint 2007’de ise yalnızca dış gölge uygulanır.
+- Dış ve önceden ayarlanmış gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
+- Dış ve iç gölgeler aynı anda kullanılırsa, ortaya çıkan etki PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki kat olur, PowerPoint 2007'de ise yalnızca dış gölge uygulanır.
 {{% /alert %}}
 
-### **Yansıma Efektlerini Uygulama**
+### **Yansıma Efektlerini Uygula**
 
-Yansıma, metnin ayna gibi bir kopyasını oluşturur. Konumunu, ölçeğini, bulanıklığını ve opaklığını ayarlayarak görünümünü kontrol edebilirsiniz.
+Yansıma, metnin aynalı bir kopyasını oluşturur. Konum, ölçek, bulanıklık ve opaklığı ayarlayarak görünümünü kontrol edebilirsiniz.
 
-Bu örnek, [enableReflectionEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/effectformat/#enableReflectionEffect--) metodunu çağırır ve yansımayı %‑100 ölçekle dikey ters çevirir. 0,5 puan bulanıklaştırma yarıçapı ve 4,72 puan uzaklık kullanır. Opaklık, yansımanın %0‑%60 konumları arasında %60’tan %0,9’a düşer:
+Bu örnek [enableReflectionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableReflectionEffect--) metodunu çağırır ve yansımayı -100% ölçekle dikey olarak ters çevirir. 0.5 puan bulanıklık yarıçapı ve 4.72 puan mesafe kullanılır. Opaklık, yansımanın 0% ile 60% konumları arasında %60'tan %0.9'a düşer:
 
 ```java
 import com.aspose.slides.*;
@@ -191,15 +189,17 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![The Reflection effect](reflection_effect.png)
+![Yansıma etkisi](reflection_effect.png)
 
-### **Parlaklık Efektlerini Uygulama**
+Degrade konumları, opaklık değerleri ve solma açıları için görsel karşılaştırma görmek isterseniz, [Yansıma Solmasını Kontrol Et](/slides/tr/java/shape-effect/#control-the-reflection-fade) sayfasına bakın.
 
-Parlaklık, metnin etrafına yumuşak renkli bir kenarlık ekler. Rengini, opaklığını ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
+### **Parıltı Efektlerini Uygula**
 
-Bu örnek, [enableGlowEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/effectformat/#enableGlowEffect--) metodunu çağırır ve %54 opaklıkta, 7 puan yarıçaplı kırmızı bir parlaklık uygular:
+Parıltı, metnin etrafına yumuşak renklendirilmiş bir kenarlık ekler. Renk, opaklık ve yarıçapı ayarlayarak efekti kontrol edebilirsiniz.
+
+Bu örnek [enableGlowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableGlowEffect--) metodunu çağırır ve %54 opaklığa sahip kırmızı bir parıltı, 7 puan yarıçap ile uygular:
 
 ```java
 import com.aspose.slides.*;
@@ -226,15 +226,15 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![The Glow effect](glow_effect.png)
+![Parıltı etkisi](glow_effect.png)
 
-### **WordArt Dönüşümlerini Uygulama**
+### **WordArt Dönüşümlerini Uygula**
 
-WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya şekillendirebilir.
+WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya çarpıtabilir.
 
-[setTransform](https://reference.aspose.com/slides/tr/java/com.aspose.slides/textframeformat/#setTransform-int-) metodunu [ArchUpPour](https://reference.aspose.com/slides/tr/java/com.aspose.slides/textshapetype/#ArchUpPour) ile ayarlayarak tüm metin çerçevesini yukarı doğru kıvrımlı hale getirin:
+[setTransform](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#setTransform-byte-) metodunu [ArchUpPour](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/#ArchUpPour) olarak ayarlayarak tüm metin çerçevesini yukarı doğru eğin:
 
 ```java
 import com.aspose.slides.*;
@@ -253,21 +253,19 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![The WordArt transformation](transform_effect.png)
+![WordArt dönüşümü](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-
-Aspose.Slides for Java, önceden tanımlı bir dizi [dönüşüm türü](https://reference.aspose.com/slides/tr/java/com.aspose.slides/textshapetype/) sunar.
-
+Aspose.Slides for Java, önceden tanımlanmış bir dizi [dönüşüm türleri](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/) sağlar.
 {{% /alert %}}
 
-### **Şekillere ve Metne 3B Efektleri Uygulama**
+### **Şekillere ve Metne 3D Efektleri Uygula**
 
-Bir şekle veya metnine 3B efektler uygulayabilirsiniz. Keskin kenarlar, ekstrüzyon, aydınlatma ve kamera ayarları sonucu belirler.
+Bir şekle veya metnine 3D efektler uygulayabilirsiniz. Keskin kenarlar, ekstrüzyon, ışıklandırma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
 
-Aşağıdaki örnek, [ThreeDFormat](https://reference.aspose.com/slides/tr/java/com.aspose.slides/threedformat/) kullanarak dikdörtgene dairesel keskin kenarlar, turuncu ekstrüzyon ve koyu kırmızı kontur ekler. Keskin kenar boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve perspektif kamera görünümünü tanımlar:
+Aşağıdaki örnek, [ThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/) kullanarak dikdörtgene dairesel kenar keskinliği, turuncu ekstrüzyon ve koyu kırmızı kontur ekler. Kenar keskinliği, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli bir ışıklandırma ve perspektif kamera görünümü belirler:
 
 ```java
 import com.aspose.slides.*;
@@ -310,11 +308,11 @@ try {
 }
 ```
 
-Oluşan şekil:
+Ortaya çıkan şekil:
 
-![The shape 3D effect](shape_3D_effect.png)
+![Şeklin 3D etkisi](shape_3D_effect.png)
 
-Bu örnek, [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/tr/java/com.aspose.slides/textframeformat/#getThreeDFormat--) aracılığıyla metne benzer bir 3B biçimlendirme uygular. Daha küçük keskin kenarlar harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik katar:
+Bu örnek, aynı 3D biçimlendirmeyi [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#getThreeDFormat--) aracılığıyla metne uygular. Daha küçük kenar keskinlikleri harf kenarlarını şekillendirirken, ekstrüzyon ve ışıklandırma metne derinlik kazandırır:
 
 ```java
 import com.aspose.slides.*;
@@ -358,36 +356,36 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![The text 3D effect](text_3D_effect.png)
+![Metnin 3D etkisi](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Metne veya şekline uygulanan 3B efektlerin ve bu efektlerin etkileşiminin belirli kuralları vardır. Metni ve onu içeren şekli içeren bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsilini ve yerleştirildiği sahneyi içerir.
+Metne veya şekline 3D efektlerin uygulanması ve bu efektlerin etkileşimi belirli kurallara tabidir. Metni ve onu içeren şekli içeren bir sahneyi düşünün. Bir 3D efekt, nesnenin 3D temsili ve yerleştirildiği sahneyi içerir.
 
-- Eğer hem şekil hem de metin için bir sahne ayarlanmışsa, şeklin sahnesi önceliklidir ve metnin sahnesi göz ardı edilir.
-- Şeklin kendi sahnesi yok ancak bir 3B temsili varsa, metnin sahnesi kullanılır.
-- Şeklin hiç 3B efekti yoksa, düz kabul edilir ve 3B efekt yalnızca metne uygulanır.
+- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi önceliklidir ve metnin sahnesi göz ardı edilir.
+- Şeklin kendi sahnesi yoksa ancak 3D temsili varsa, metnin sahnesi kullanılır.
+- Şeklin hiç 3D efekti yoksa, düz kabul edilir ve 3D efekt sadece metne uygulanır.
 
-Bu davranışlar, [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/tr/java/com.aspose.slides/threedformat/#getLightRig--) ve [ThreeDFormat.getCamera](https://reference.aspose.com/slides/tr/java/com.aspose.slides/threedformat/#getCamera--) metodlarıyla ilgilidir.
+Bu davranışlar, [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getLightRig--) ve [ThreeDFormat.getCamera](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getCamera--) metodlarıyla ilgilidir.
 {{% /alert %}}
 
-Metnin düz kalmasını ve şeklin 3B biçimlendirmesini korumak için, hem ayarların karşılaştırıldığı hem de eksiksiz bir Java örneğinin bulunduğu [3B Şekilde Metni Düz Tutma](/slides/tr/java/3d-presentation/) bölümüne bakın.
+Metnin düz ve okunabilir kalmasını sağlarken şeklin 3D biçimlendirmesini korumak için, hem ayarların hem de tam bir Java örneğinin karşılaştırıldığı [3D Şekilde Metni Düz Tut](/slides/tr/java/3d-presentation/) sayfasına bakın.
 
 ## **SSS**
 
-**Farklı yazı tipleri veya diller (ör. Arapça, Çince) ile WordArt efektlerini kullanabilir miyim?**
+**Farklı yazı tipleri veya diller (örn. Arapça, Çince) ile WordArt efektlerini kullanabilir miyim?**
 
-Evet, Aspose.Slides for Java Unicode’u destekler ve tüm yaygın yazı tipleri ve dillerle çalışır. WordArt efektleri (gölge, dolgu, kenarlık vb.) dilinden bağımsız olarak uygulanabilir; ancak yazı tipi bulunabilirliği ve render performansı sistem yazı tiplerine bağlıdır.
+Evet, Aspose.Slides for Java Unicode'u destekler ve tüm başlıca yazı tipleri ve dillerle çalışır. Gölge, dolgu ve kenarlık gibi WordArt efektleri dil bağımsızdır; ancak yazı tipi bulunabilirliği ve renderleme sistem yazı tiplerine bağlı olabilir.
 
-**WordArt efektlerini slayt master öğelerine uygulayabilir miyim?**
+**WordArt efektlerini slayt ana tasarım öğelerine uygulayabilir miyim?**
 
-Evet, başlık yer tutucuları, altbilgi alanları veya arka plan metni gibi master slayt üzerindeki şekillere WordArt efektleri ekleyebilirsiniz. Master düzeninde yapılan değişiklikler, ilişkili tüm slaytlara otomatik olarak yansır.
+Evet, ana slaytlardaki şekillere, başlık yer tutucularına, altbilgilere veya arka plan metnine WordArt efektleri uygulayabilirsiniz. Ana tasarımda yapılan değişiklikler tüm ilişkili slaytlara yansır.
 
-**WordArt efektleri sunum dosyasının boyutunu etkiler mi?**
+**WordArt efektleri sunum dosya boyutunu etkiler mi?**
 
-Biraz. Gölgeler, parlaklık ve degrade dolgu gibi WordArt efektleri, ek biçimlendirme meta verileri eklediği için dosya boyutunu hafifçe artırabilir; ancak fark genellikle ihmal edilebilir düzeydedir.
+Bir miktar etkiler. Gölge, parıltı ve degrade dolgu gibi efektler ek formatlama meta verisi eklediği için dosya boyutunu hafifçe artırabilir, ancak fark genellikle ihmal edilebilir seviyededir.
 
 **Sunumu kaydetmeden WordArt efektlerinin sonucunu önizleyebilir miyim?**
 
-Evet, [ISlide.getImage](https://reference.aspose.com/slides/tr/java/com.aspose.slides/islide/#getImage--) metodunu kullanarak WordArt içeren slaytları (PNG, JPEG vb.) resim olarak oluşturabilir veya [IShape.getImage](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ishape/#getImage--) ile tek tek şekilleri resme dönüştürebilirsiniz. Böylece tam sunumu kaydetmeden veya dışa aktarmadan hafızada veya ekranda önizleme yapabilirsiniz.
+Evet, [ISlide.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/islide/#getImage--) ile WordArt içeren slaytları görsellere (PNG, JPEG vb.) renderlayabilir veya [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) ile tek tek şekilleri renderlayabilirsiniz. Bu sayede sunumu kaydetmeden veya dışa aktarmadan önce sonuçları bellekte veya ekranda önizleyebilirsiniz.

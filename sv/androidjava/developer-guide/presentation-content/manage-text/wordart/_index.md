@@ -14,7 +14,7 @@ keywords:
 - glödeffekt
 - WordArt‑transformation
 - 3D‑effekt
-- yttre skuggeffekt
+- yttra skuggeffekt
 - inre skuggeffekt
 - Android
 - Java
@@ -23,13 +23,13 @@ description: "Skapa och anpassa WordArt‑effekter i Aspose.Slides för Android 
 ---
 ## **Översikt**
 
-WordArt‑effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Denna artikel förklarar hur du skapar och anpassar dessa effekter i PowerPoint-presentationer med Aspose.Slides för Android via Java, utan att Microsoft Office är installerat.
+WordArt‑effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Den här artikeln förklarar hur du skapar och anpassar dessa effekter i PowerPoint‑presentationer med Aspose.Slides för Android via Java, utan att Microsoft Office är installerat.
 
-## **Skapa en enkel WordArt-mall och tillämpa den på text**
+## **Skapa en enkel WordArt‑mall och tillämpa den på text**
 
-Följande exempel bygger en enkel WordArt-stil genom att ange text, typsnitt, mönsterfyllning och kontur.
+Följande exempel bygger en enkel WordArt‑stil genom att ange text, teckensnitt, mönsterfyllning och kontur.
 
-Varje exempel skapar en ny presentation och lägger till en rektangel på den första bilden; ingen inmatningsfil krävs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
+Varje exempel skapar en ny presentation och lägger till en rektangel på den första bilden; ingen indatafil krävs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
 
 ```java
 import com.aspose.slides.*;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Ställ in typsnittet till Arial Black med 36 punkter för att göra formateringen mer märkbar:
+Ställ in teckensnittet till Arial Black i 36 punkter för att göra formateringen mer märkbar:
 
 ```java
 import com.aspose.slides.*;
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Applicera ett [SmallGrid](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/patternstyle/#SmallGrid)-mönster med en mörkorange förgrund och en vit bakgrund, och lägg sedan till en svart textkontur med en bredd på 1 punkt:
+Tillämpa ett [SmallGrid](https://reference.aspose.com/slides/androidjava/com.aspose.slides/patternstyle/#SmallGrid)-mönster med en mörkorange förgrund och en vit bakgrund, lägg sedan till en svart textkontur med en bredd på 1 punkt:
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 
 Den resulterande texten:
 
-![Den enkla WordArt-mallen](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Tillämpa andra WordArt-effekter**
+## **Tillämpa andra WordArt‑effekter**
 
-Följande exempel demonstrerar hur du tillämpar skuggor, reflektioner, glöd, transformationer och 3D‑effekter på text.
+Följande exempel visar hur du tillämpar skuggor, reflektioner, glöd, transformationer och 3D‑effekter på text.
 
 ### **Tillämpa yttre skuggeffekter**
 
-En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpedradie, skala och skevning.
+En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpe‑radie, skala och skevning.
 
-Detta exempel anropar [enableOuterShadowEffect](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) och ställer in en svart skugga med en oskärpedradie på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skalavärden på 100 bevarar skuggans storlek, medan horisontell skevning lutar den 20 grader. Alfa-transformen sätter dess opacitet till 32%:
+Detta exempel anropar [enableOuterShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) och anger en svart skugga med en oskärpe‑radie på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skala‑värden på 100 bevarar skuggans storlek, medan horisontell skevning lutar den 20 grader. Alfa‑transformeringen sätter dess opacitet till 32%:
 
 ```java
 import com.aspose.slides.*;
@@ -148,18 +148,18 @@ try {
 
 Den resulterande texten:
 
-![Yttre skuggeffekten](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- När yttre och förinställda skuggor används tillsammans tillämpas endast den yttre skuggan.
-- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 dubbleras effekten, medan i PowerPoint 2007 tillämpas endast den yttre skuggan.
+- När yttre och förinställda skuggor används tillsammans, tillämpas endast den yttre skuggan.
+- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 fördubblas effekten, medan i PowerPoint 2007 tillämpas endast den yttre skuggan.
 {{% /alert %}}
 
 ### **Tillämpa reflektionseffekter**
 
 En reflektion skapar en speglad kopia av texten. Justera dess position, skala, oskärpa och opacitet för att styra dess utseende.
 
-Detta exempel anropar [enableReflectionEffect](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) och vänder reflektionen vertikalt med en skala på -100%. Den använder en oskärpedradie på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60% till 0,9% mellan positionerna 0% och 60% längs reflektionen:
+Detta exempel anropar [enableReflectionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) och vänder reflektionen vertikalt med en skala på -100 %. Det använder en oskärpe‑radie på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60 % till 0,9 % mellan positionerna 0 % och 60 % längs reflektionen:
 
 ```java
 import com.aspose.slides.*;
@@ -194,13 +194,15 @@ try {
 
 Den resulterande texten:
 
-![Reflektionseffekten](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
+
+För en visuell jämförelse av gradientpositioner, opacitetsvärden och toningsvinklar, se [Kontrollera reflektionens toning](/slides/sv/androidjava/shape-effect/#control-the-reflection-fade).
 
 ### **Tillämpa glödeffekter**
 
-Ett glöd lägger till en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att styra effekten.
+Ett glöd ger en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att styra effekten.
 
-Detta exempel anropar [enableGlowEffect](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) och tillämpar ett rött glöd med 54% opacitet och en radie på 7 punkter:
+Detta exempel anropar [enableGlowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) och tillämpar ett rött glöd med 54 % opacitet och en radie på 7 punkter:
 
 ```java
 import com.aspose.slides.*;
@@ -229,13 +231,13 @@ try {
 
 Den resulterande texten:
 
-![Glödeffekten](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
-### **Tillämpa WordArt-transformationer**
+### **Tillämpa WordArt‑transformationer**
 
-WordArt‑transformationer böjer, sträcker eller förvränger ett textblock.
+WordArt‑transformationer böjer, sträcker eller vrider en textblock.
 
-Ange [setTransform](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) till [ArchUpPour](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) för att böja hela textramen uppåt:
+Ange [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) till [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) för att kurva hela textramen uppåt:
 
 ```java
 import com.aspose.slides.*;
@@ -256,17 +258,17 @@ try {
 
 Den resulterande texten:
 
-![WordArt-transformationen](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides för Android via Java tillhandahåller en uppsättning fördefinierade [transformationstyper](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/textshapetype/).
+Aspose.Slides for Android via Java tillhandahåller en uppsättning fördefinierade [transformationstyper](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **Tillämpa 3D‑effekter på former och text**
 
-Du kan tillämpa 3D‑effekter på en form eller på dess text. Fällningar, extrusion, belysning och kamerainställningar styr det resulterande utseendet.
+Du kan tillämpa 3D‑effekter på en form eller på dess text. Avfasningar, extrusion, belysning och kamerasättingar styr det resulterande utseendet.
 
-Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/threedformat/) för att lägga till cirkulära fällningar, orange extrusion och en mörkröd kontur till rektangeln. Fällningsdimensioner, extrusionhöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader runt Z‑axeln, och en perspektivkamera definierar dess utseende:
+Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/) för att lägga till cirkulära avfasningar, orange extrusion och en mörkröd kontur på rektangeln. Avfasningsdimensioner, extrusionhöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader runt Z‑axeln och en perspektivkamera definierar dess utseende:
 
 ```java
 import com.aspose.slides.*;
@@ -311,9 +313,9 @@ try {
 
 Den resulterande formen:
 
-![Formens 3D‑effekt](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Detta exempel tillämpar liknande 3D‑formatering på texten via [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). Mindre fällningar formar bokstavskanterna, medan extrusion och belysning ger texten djup:
+Detta exempel tillämpar liknande 3D‑formatering på texten via [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). Små avfasningar formar bokstavskanterna, medan extrusion och belysning ger texten djup:
 
 ```java
 import com.aspose.slides.*;
@@ -359,34 +361,34 @@ try {
 
 Den resulterande texten:
 
-![Textens 3D‑effekt](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Tillämpningen av 3D‑effekter på text eller deras former — och interaktionen mellan dessa effekter — styrs av specifika regler. Tänk på en scen som involverar både text och formen som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och scenen där det placeras.
+Appliceringen av 3D‑effekter på text eller deras former — och interaktionen mellan dessa effekter — styrs av specifika regler. Tänk på en scen som involverar både text och formen som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och scenen där den är placerad.
 
-- Om en scen är inställd för både formen och texten har formens scen företräde och textens scen ignoreras.
-- Om formen saknar egen scen men har en 3D‑representation används textens scen.
-- Om formen inte har någon 3D‑effekt alls behandlas den som platt, och 3D‑effekten tillämpas endast på texten.
+- Om en scen är angiven för både formen och texten, prioriteras formens scen och textens scen ignoreras.
+- Om formen saknar egen scen men har en 3D‑representation, används textens scen.
+- Om formen inte har någon 3D‑effekt alls, behandlas den som platt, och 3D‑effekten tillämpas endast på texten.
 
-Detta beteende relaterar till metoderna [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/threedformat/#getLightRig--) och [ThreeDFormat.getCamera](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/threedformat/#getCamera--).
+Dessa beteenden relaterar till metoderna [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getLightRig--) och [ThreeDFormat.getCamera](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-För att hålla texten platt och läsbar samtidigt som dess formats 3D‑formatering behålls, se [Keep Text Flat on a 3D Shape](/slides/sv/androidjava/3d-presentation/) för en jämförelse av båda inställningarna och ett komplett Java‑exempel.
+För att hålla texten platt och läsbar samtidigt som du behåller formens 3D‑formatering, se [Behåll text platt på en 3D‑form](/slides/sv/androidjava/3d-presentation/) för en jämförelse av båda inställningarna och ett komplett Java‑exempel.
 
 ## **FAQ**
 
-**Kan jag använda WordArt‑effekter med olika typsnitt eller skript (t.ex. Arabiska, Kinesiska)?**
+**Kan jag använda WordArt‑effekter med olika teckensnitt eller skript (t.ex. Arabiska, Kinesiska)?**
 
-Ja, Aspose.Slides för Android via Java stödjer Unicode och fungerar med alla vanliga typsnitt och skript. WordArt‑effekter som skugga, fyllning och kontur kan appliceras oavsett språk, även om typsnittstillgänglighet och rendering kan bero på systemets teckensnitt.
+Ja, Aspose.Slides for Android via Java stöder Unicode och fungerar med alla större teckensnitt och skript. WordArt‑effekter som skugga, fyllning och kontur kan tillämpas oavsett språk, även om teckensnittstillgänglighet och rendering kan bero på systemets teckensnitt.
 
-**Kan jag tillämpa WordArt‑effekter på element i bildmaster?**
+**Kan jag tillämpa WordArt‑effekter på master‑bildernas element?**
 
-Ja, du kan tillämpa WordArt‑effekter på former i bildmaster, inklusive titelplatshållare, sidfot eller bakgrundstext. Ändringar som görs i master‑layouten kommer att återspeglas på alla relaterade bilder.
+Ja, du kan tillämpa WordArt‑effekter på former i masterbilder, inklusive titel‑platshållare, sidfötter eller bakgrundstext. Ändringar som görs i master‑layouten kommer att återspeglas i alla associerade bilder.
 
 **Påverkar WordArt‑effekter presentationsfilens storlek?**
 
-Lite grann. WordArt‑effekter som skuggor, glöd och gradientfyllningar kan något öka filstorleken på grund av extra formateringsmetadata, men skillnaden är vanligtvis försumbar.
+Lite. WordArt‑effekter som skuggor, glöd och gradientfyllningar kan något öka filstorleken på grund av extra formateringsmetadata, men skillnaden är vanligtvis obetydlig.
 
 **Kan jag förhandsgranska resultatet av WordArt‑effekter utan att spara presentationen?**
 
-Ja, du kan rendera bilder som innehåller WordArt till bilder (t.ex. PNG, JPEG) med hjälp av [ISlide.getImage](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/islide/#getImage--), eller rendera enskilda former med [IShape.getImage](https://reference.aspose.com/slides/sv/androidjava/com.aspose.slides/ishape/#getImage--). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.
+Ja, du kan rendera bilder som innehåller WordArt till bilder (t.ex. PNG, JPEG) med hjälp av [ISlide.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/#getImage--), eller rendera enskilda former med [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.

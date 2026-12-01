@@ -9,26 +9,26 @@ keywords:
 - WordArt létrehozása
 - WordArt sablon
 - WordArt hatás
-- árnyékhatás
-- tükröződés hatása
-- ragyogás hatása
-- WordArt átalakítás
+- árnyék hatás
+- tükröződés hatás
+- ragyogás hatás
+- WordArt transzformáció
 - 3D hatás
 - külső árnyék hatás
 - belső árnyék hatás
 - Python
 - Aspose.Slides
-description: "WordArt hatások létrehozása és testreszabása az Aspose.Slides for Python via .NET-ben. Ez a lépésről lépésre útmutató segít a fejlesztőknek professzionális szöveggel gazdagítani a prezentációkat Pythonban."
+description: "WordArt hatások létrehozása és testreszabása az Aspose.Slides for Python via .NET segítségével. Ez a lépésről‑lépésre útmutató segít a fejlesztőknek a prezentációk professzionális szövegekkel való gazdagításában Pythonban."
 ---
 ## **Áttekintés**
 
-A WordArt hatások lehetővé teszik a szöveg formázását kitöltésekkel, körvonalakkal, árnyékokkal, tükröződésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for Python via .NET használatával, Microsoft Office telepítése nélkül.
+A WordArt hatások lehetővé teszik, hogy szöveget töltsék ki, körvonalazzanak, árnyékot, tükröződést, ragyogást, átalakításokat és 3D formázást alkalmazzanak. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for Python via .NET használatával, Microsoft Office telepítése nélkül.
 
 ## **Egyszerű WordArt sablon létrehozása és alkalmazása szövegre**
 
-A következő példák egyszerű WordArt stílust építenek fel a szöveg, a betűtípus, a mintás kitöltés és a körvonal beállításával.
+A következő példák egy egyszerű WordArt stílust hoznak létre a szöveg, betűtípus, mintatöltés és körvonal beállításával.
 
-Minden példa új prezentációt hoz létre és egy téglalapot ad az első diájához; bemeneti fájlra nincs szükség. Az első példában a szöveg "Aspose.Slides" lesz. Az alakzati pozíciót és méreteket pontban mérik:
+Mindegyik példa egy új prezentációt hoz létre, és egy téglalapot ad hozzá az első diára; bemeneti fájl nem szükséges. Az első példa a szöveget "Aspose.Slides"-re állítja. Az alakzat pozíciója és méretei pontban vannak megadva:
 
 ```python
 import aspose.slides as slides
@@ -43,7 +43,7 @@ with slides.Presentation() as presentation:
     portion.text = "Aspose.Slides"
 ```
 
-Állítsa a betűtípust Arial Black-ra 36 pont méretben, hogy a formázás jobban észrevehető legyen:
+Állítsa a betűtípust Arial Black-re 36 pontra, hogy a formázás jobban látható legyen:
 
 ```python
 import aspose.slides as slides
@@ -59,7 +59,7 @@ with slides.Presentation() as presentation:
     portion.portion_format.font_height = 36
 ```
 
-Alkalmazzon egy [SMALL_GRID](https://reference.aspose.com/slides/hu/python-net/aspose.slides/patternstyle/) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy fekete szöveg körvonalat 1 pont szélességgel:
+Alkalmazzon egy [SMALL_GRID](https://reference.aspose.com/slides/python-net/aspose.slides/patternstyle/) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy fekete szövegkeretet 1 pont szélességgel:
 
 ```python
 import aspose.slides as slides
@@ -85,19 +85,19 @@ with slides.Presentation() as presentation:
     portion.portion_format.line_format.fill_format.solid_fill_color.color = draw.Color.black
 ```
 
-Az eredményül kapott szöveg:
+A kapott szöveg:
 
 ![Az egyszerű WordArt sablon](WordArt_template.png)
 
-## **Egyéb WordArt hatások alkalmazása**
+## **Más WordArt hatások alkalmazása**
 
-A következő példák bemutatják, hogyan lehet árnyékokat, tükröződéseket, ragyogást, átalakításokat és 3D hatásokat alkalmazni a szövegre.
+A következő példák bemutatják, hogyan lehet árnyékot, tükröződést, ragyogást, átalakításokat és 3D hatásokat alkalmazni a szövegre.
 
-### **Külső árnyék hatások alkalmazása**
+### **Külső árnyékhatások alkalmazása**
 
-A külső árnyék mélységet ad a szöveg mögé helyezett árnyékkal. Testreszabhatja annak színét, irányát, távolságát, elmosódási sugarát, méretezését és ferdeségét.
+Külső árnyék ad mélységet a szöveg mögé helyezett árnyékkal. Testreszabhatja a színét, irányát, távolságát, elmosódási sugarát, méretét és ferdeségét.
 
-Ez a példa meghívja a [enable_outer_shadow_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) metódust, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100 értékű méretezés megőrzi az árnyék méretét, míg a vízszintes ferdeség 20 fokkal dönti el. Az alfa transzformáció 32 % átlátszóságra állítja:
+Ez a példa meghívja a [enable_outer_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) függvényt, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100-as méretérték megőrzi az árnyék méretét, míg a vízszintes ferdeség 20 fokkal dől el. Az alfa transzformáció 32%-os átlátszatlanságot állít be:
 
 ```python
 import aspose.slides as slides
@@ -125,20 +125,20 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.outer_shadow_effect.shadow_color.color_transform.add(slides.ColorTransformOperation.SET_ALPHA, 0.32)
 ```
 
-Az eredményül kapott szöveg:
+A kapott szöveg:
 
 ![A külső árnyék hatás](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
 - Ha a külső és az előre beállított árnyékok együtt vannak használva, csak a külső árnyék kerül alkalmazásra.
-- Ha a külső és a belső árnyékok egyszerre vannak használva, a kapott hatás a PowerPoint verziójától függ. Például a PowerPoint 2013‑ban a hatás duplázódik, míg a PowerPoint 2007‑ben csak a külső árnyék kerül alkalmazásra.
+- Ha a külső és belső árnyékok egyszerre vannak alkalmazva, a kapott hatás a PowerPoint verziójától függ. Például a PowerPoint 2013‑ban a hatás duplázódik, míg a PowerPoint 2007‑ben csak a külső árnyék kerül alkalmazásra.
 {{% /alert %}}
 
 ### **Tükröződés hatások alkalmazása**
 
-A tükröződés a szöveg tükörképét hozza létre. Állítsa be a pozícióját, méretezését, elmosódását és átlátszóságát a megjelenés szabályozásához.
+Egy tükröződés tükörképet hoz létre a szövegről. Állítsa be a pozícióját, méretét, elmosódását és átlátszatlanságát a megjelenés szabályozásához.
 
-Ez a példa meghívja a [enable_reflection_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides/effectformat/enable_reflection_effect/) metódust, és függőlegesen tükrözi a tükröződést -100 % méretezéssel. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszóság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között a tükröződésen:
+Ez a példa meghívja a [enable_reflection_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_reflection_effect/) függvényt, és függőlegesen tükrözi a tükröződést -100% mérettel. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60%-ról 0,9%-ra csökken a 0% és 60% közötti pozíciók között a tükrözés mentén:
 
 ```python
 import aspose.slides as slides
@@ -166,15 +166,17 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.reflection_effect.rectangle_align = slides.RectangleAlignment.BOTTOM_LEFT
 ```
 
-Az eredményül kapott szöveg:
+A kapott szöveg:
 
-![A tükröződés hatás](reflection_effect.png)
+![A tükrözés hatás](reflection_effect.png)
 
-### **Ragyogás hatások alkalmazása**
+A vizuális összehasonlításhoz a színátmenet pozíciók, átlátszatlansági értékek és elhalványítási szögek tekintetében lásd a [A tükrözés elhalványításának szabályozása](/slides/hu/python-net/shape-effect/#control-the-reflection-fade) oldalt.
 
-A ragyogás puha színes körvonalat ad a szöveg köré. Állítsa be a színét, átlátszóságát és sugarát a hatás szabályozásához.
+### **Ragyogás hatás alkalmazása**
 
-Ez a példa meghívja a [enable_glow_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides/effectformat/enable_glow_effect/) metódust, és 54 % átlátszóságú, 7 pont sugarú piros ragyogást alkalmaz:
+Egy ragyogás lágy színes körvonalat ad a szöveg körül. Állítsa be a színét, átlátszatlanságát és sugarát a hatás szabályozásához.
+
+Ez a példa meghívja a [enable_glow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_glow_effect/) függvényt, és 54%-os átlátszatlanságú, 7 pont sugarú piros ragyogást alkalmaz:
 
 ```python
 import aspose.slides as slides
@@ -196,15 +198,15 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.glow_effect.radius = 7
 ```
 
-Az eredményül kapott szöveg:
+A kapott szöveg:
 
 ![A ragyogás hatás](glow_effect.png)
 
 ### **WordArt átalakítások alkalmazása**
 
-A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegrészt.
+A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegtömböt.
 
-Állítsa a [transform](https://reference.aspose.com/slides/hu/python-net/aspose.slides/textframeformat/transform/) értékét [ARCH_UP_POUR](https://reference.aspose.com/slides/hu/python-net/aspose.slides/textshapetype/)‑re, hogy az egész szövegkeretet felfelé ívbe hajtsa:
+Állítsa a [transform](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/transform/) értékét [ARCH_UP_POUR](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/)‑ra, hogy az egész szövegkeretet felfelé ívben hajtsa:
 
 ```python
 import aspose.slides as slides
@@ -219,19 +221,19 @@ with slides.Presentation() as presentation:
     text_frame.text_frame_format.transform = slides.TextShapeType.ARCH_UP_POUR
 ```
 
-Az eredményül kapott szöveg:
+A kapott szöveg:
 
 ![A WordArt átalakítás](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Az Aspose.Slides for Python via .NET előre definiált [transformation types](https://reference.aspose.com/slides/hu/python-net/aspose.slides/textshapetype/) halmazt biztosít.
+Az Aspose.Slides for Python via .NET előre definiált [transzformáció típusok](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) halmazt biztosít.
 {{% /alert %}}
 
 ### **3D hatások alkalmazása alakzatokra és szövegre**
 
-3D hatásokat lehet alkalmazni egy alakzatra vagy annak szövegére. A levágások, kihúzások, megvilágítás és kamera beállítások szabályozzák az eredő megjelenést.
+3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A letörés, kiemelés, világítás és kamera beállítások szabályozzák a kapott megjelenést.
 
-A következő példa a [ThreeDFormat](https://reference.aspose.com/slides/hu/python-net/aspose.slides/threedformat/) használatával körkörös levágásokat, narancssárga kihúzást és sötétvörös körvonalat ad a téglalaphoz. A levágás méretei, a kihúzás magassága, a körvonal szélessége és a mélység pontban van megadva. Műanyag anyag, 40 fokkal Z tengely körül elforgatott kiegyensúlyozott megvilágítás és perspektív kamera határozza meg a megjelenést:
+Az alábbi példában a [ThreeDFormat](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/) használatával körkörös letöréseket, narancssárga kiemelést és sötétvörös kontúrt adunk a téglalaphoz. A letörés méretei, kiemelés magassága, kontúr szélessége és mélysége pontban van megadva. Egy műanyag anyag, kiegyensúlyozott világítás, amely 40 fokkal a Z tengely körül van elfordítva, és egy perspektív kamera határozza meg a megjelenését:
 
 ```python
 import aspose.slides as slides
@@ -272,7 +274,7 @@ Az eredményül kapott alakzat:
 
 ![Az alakzat 3D hatása](shape_3D_effect.png)
 
-Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/hu/python-net/aspose.slides/textframeformat/three_d_format/) segítségével. A kisebb levágások alakítják a betűk széleit, míg a kihúzás és a megvilágítás mélységet ad a szövegnek:
+Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/three_d_format/) használatával. Kisebb letörések formálják a betűk szélét, míg a kiemelés és a világítás mélységet adnak a szövegnek:
 
 ```python
 import aspose.slides as slides
@@ -315,31 +317,31 @@ Az eredményül kapott szöveg:
 ![A szöveg 3D hatása](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-3D hatások szövegre vagy azok alakzataira – és ezek hatásainak kölcsönhatása – meghatározott szabályok szerint működik. Tekintsünk egy jelenetet, amely magában foglalja a szöveget és a szöveget tartalmazó alakzatot. A 3D hatás tartalmazza az objektum 3D ábrázolását és a benne elhelyezett jelenetet.
+3D hatások alkalmazása szövegre vagy azok alakzataira – és ezen hatások közötti kölcsönhatás – konkrét szabályok szerint működik. Vegyen egy példát, amely mind a szöveget, mind a tartalmazó alakzatot érinti. Egy 3D hatás magában foglalja az objektum 3D ábrázolását és azt a jelenetet, amelyben elhelyezkedik.
 
-- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete élvez előnyt, a szöveg jelenete mellőzve lesz.
-- Ha az alakzatnak nincs saját jelenete, de rendelkezik 3D ábrázolással, a szöveg jelenete lesz használva.
-- Ha az alakzat egyáltalán nem rendelkezik 3D hatással, akkor laposnak tekintik, és a 3D hatás csak a szövegre kerül alkalmazásra.
+- Ha mind az alakzatra, mind a szövegre van beállítva jelenet, az alakzat jelenete lesz előnyben, a szöveg jelenete figyelmen kívül marad.
+- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, a szöveg jelenete kerül felhasználásra.
+- Ha az alakzatnak egyáltalán nincs 3D hatása, laposként kezelik, és a 3D hatás csak a szövegre kerül alkalmazásra.
 
-Ezek a viselkedések a [ThreeDFormat.light_rig](https://reference.aspose.com/slides/hu/python-net/aspose.slides/threedformat/light_rig/) és a [ThreeDFormat.camera](https://reference.aspose.com/slides/hu/python-net/aspose.slides/threedformat/camera/) tulajdonságokra vonatkoznak.
+Ez a viselkedés a [ThreeDFormat.light_rig](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/light_rig/) és a [ThreeDFormat.camera](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/camera/) tulajdonságokra vonatkoznak.
 {{% /alert %}}
 
-A szöveg lapos és olvasható tartásához, miközben megtartja az alakzat 3D formázását, tekintse meg a [Keep Text Flat on a 3D Shape](/slides/hu/python-net/3d-presentation/) oldalt, amely összehasonlítja a két beállítást és tartalmaz egy teljes Python példát.
+A szöveg lapos és olvasható tartása, miközben az alakzat 3D formázása megmarad, lásd a [Szöveg lapos megtartása 3D alakzaton](/slides/hu/python-net/3d-presentation/) oldalon a két beállítás összehasonlításáért és egy teljes Python példáért.
 
 ## **GYIK**
 
-**Alkalmazhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (például arab, kínai)?**
+**Használhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
 
-Igen, az Aspose.Slides for Python via .NET támogatja az Unicode-ot, és minden főbb betűtípussal és írásrendszerrel működik. A WordArt hatásokat, mint az árnyék, kitöltés és körvonal, a nyelvtől függetlenül alkalmazhatja, bár a betűtípusok elérhetősége és a megjelenítés a rendszer betűtípusaitól függhet.
+Igen, az Aspose.Slides for Python via .NET támogatja az Unicode-ot, és minden főbb betűtípussal és írásrendszerrel működik. A WordArt hatásokat, mint az árnyék, kitöltés és körvonal, a nyelvtől függetlenül alkalmazhatók, bár a betűtípus elérhetősége és renderelése a rendszer betűtípusaitól függhet.
 
-**Alkalmazhatok WordArt hatásokat a dia mester elemére?**
+**Alkalmazhatok WordArt hatásokat dia mester elemeire?**
 
-Igen, WordArt hatásokat alkalmazhat a mesterdiák alakzataira, beleértve a címhelyettesítőket, lábléceket vagy háttérszöveget. A mesterelrendezésben végzett módosítások az összes kapcsolódó diához átkerülnek.
+Igen, WordArt hatásokat alkalmazhat a mesterdiák alakzataira, beleértve a címhelyettesítőket, láblécet vagy háttérszöveget. A mesterelrendezésen végzett módosítások minden kapcsolódó diára kihatnak.
 
-**Növelik-e a WordArt hatások a prezentáció fájlméretét?**
+**A WordArt hatások befolyásolják a prezentáció fájlméretét?**
 
-Enyhe mértékben. Az árnyékok, ragyogások és színátmenetes kitöltésekhez hasonló WordArt hatások a formázási metaadatok miatt kissé növelhetik a fájlméretet, de a különbség általában elhanyagolható.
+Enyhén. A WordArt hatások, mint az árnyékok, ragyogások és színátmenetes kitöltések kismértékben növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
 
-**Előnézhetem a WordArt hatások eredményét a prezentáció mentése nélkül?**
+**Előnézhetem a WordArt hatások eredményét anélkül, hogy a prezentációt elmenteném?**
 
-Igen, a WordArt-ot tartalmazó diák képekké (például PNG, JPEG) renderelhetők a [Slide.get_image](https://reference.aspose.com/slides/hu/python-net/aspose.slides/slide/get_image/) segítségével, vagy az egyes alakzatok a [Shape.get_image](https://reference.aspose.com/slides/hu/python-net/aspose.slides/shape/get_image/) metódussal. Ez lehetővé teszi az eredmény előnézetét memóriában vagy a képernyőn a teljes prezentáció mentése vagy exportálása előtt.
+Igen, a WordArt‑ot tartalmazó diákat képekké (pl. PNG, JPEG) renderelheti a [Slide.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/slide/get_image/) használatával, vagy az egyes alakzatokat a [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/)‑vel. Ez lehetővé teszi az eredmény előnézetét memóriában vagy a képernyőn, mielőtt a teljes prezentációt mentené vagy exportálná.

@@ -1,44 +1,44 @@
 ---
-title: اعمال افکت‌های شکل در ارائه‌ها با استفاده از Python از طریق Java
-linktitle: افکت شکل
+title: اعمال جلوه‌های شکل در ارائه‌ها با استفاده از Python از طریق Java
+linktitle: جلوه شکل
 type: docs
 weight: 30
 url: /fa/python-java/shape-effect/
 keywords:
-- افکت شکل
-- افکت سایه
-- افکت بازتاب
-- افکت تابش
-- افکت لبه‌های نرم
-- قالب افکت
+- جلوه شکل
+- جلوه سایه
+- جلوه بازتاب
+- جلوه تابش
+- جلوه لبه‌های نرم
+- قالب جلوه
 - PowerPoint
 - ارائه
 - Python
 - Java
 - Aspose.Slides
-description: "فایل‌های PPT و PPTX خود را با استفاده از افکت‌های پیشرفته شکل در Aspose.Slides برای Python via Java تبدیل کنید—در چند ثانیه اسلایدهای چشم‌نواز و حرفه‌ای بسازید."
+description: "فایل‌های PPT و PPTX خود را با استفاده از جلوه‌های پیشرفتهٔ شکل در Aspose.Slides برای Python از طریق Java تبدیل کنید—اسلایدهای چشم‌نواز و حرفه‌ای را در چند ثانیه بسازید."
 ---
 ## **مقدمه**
 
-در حالی که افکت‌ها در PowerPoint می‌توانند برای برجسته کردن یک شکل استفاده شوند، با [پرکردن](/slides/fa/python-java/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از افکت‌های PowerPoint می‌توانید بازتاب‌های قابل‌اعتمادی بر روی شکل ایجاد کنید، تابش شکل را گسترش دهید و غیره.
+در حالی که جلوه‌ها در پاورپوینت می‌توانند برای برجسته کردن یک شکل استفاده شوند، آن‌ها با [پرکننده‌ها](/slides/fa/python-java/shape-formatting/#gradient-fill) یا خطوط مرزی متفاوت هستند. با استفاده از جلوه‌های پاورپوینت می‌توانید بازتاب‌های قانع‌کننده‌ای روی یک شکل ایجاد کنید، نوردهی (glow) شکل را گسترش دهید و غیره.
 
-![افکت شکل](shape-effect.png)
+![Shape effect](shape-effect.png)
 
-PowerPoint شش افکت ارائه می‌دهد که می‌توانند بر روی اشکال اعمال شوند. می‌توانید یک یا چند افکت را بر روی یک شکل اعمال کنید.
+پاورپوینت شش جلوه را که می‌توان بر روی اشکال اعمال کرد، فراهم می‌کند. می‌توانید یک یا چند جلوه را بر روی یک شکل اعمال کنید.
 
-برخی ترکیب‌های افکت بهتر از دیگران به‌نظر می‌رسند. به همین دلیل، PowerPoint گزینه‌هایی تحت **Preset** فراهم می‌کند. گزینه‌های Preset ترکیبی از دو یا چند افکت هستند که می‌دانیم ظاهر خوبی دارند. به این ترتیب، با انتخاب یک پیش‌تنظیم، نیازی به صرف زمان برای آزمایش یا ترکیب افکت‌های مختلف برای یافتن ترکیب مناسب نخواهید داشت.
+برخی ترکیب‌های جلوه‌ بهتر از دیگران به نظر می‌رسند. به همین دلیل، پاورپوینت گزینه‌هایی تحت **Preset** ارائه می‌دهد. گزینه‌های Preset ترکیب دو یا چند جلوه هستند که به‌نظر می‌رسد خوبند. به این ترتیب، با انتخاب یک پیش‌تنظیم، دیگر نیازی به صرف زمان برای آزمایش یا ترکیب جلوه‌های مختلف برای یافتن ترکیب مناسب ندارید.
 
-Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان افکت‌ها را بر روی اشکال در ارائه‌های PowerPoint اعمال کنید.
+Aspose.Slides ویژگی‌ها و متدهایی تحت کلاس [کلاس EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) ارائه می‌دهد که به شما امکان می‌دهد همان جلوه‌ها را بر روی اشکال در ارائه‌های پاورپوینت اعمال کنید.
 
-## **اعمال افکت سایه**
+## **اعمال جلوه سایه**
 
-Aspose.Slides برای Python via Java از سایه‌های بیرونی و داخلی برای اشکال پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع محو آن‌ها را مطابق طراحی ارائه‌تان تنظیم کنید.
+Aspose.Slides برای Python از طریق Java، از سایه‌های خارجی و داخلی برای اشکال پشتیبانی می‌کند. می‌توانید رنگ، جهت، فاصله و شعاع تار شدن آن‌ها را طوری تنظیم کنید که با طراحی ارائهٔ شما منطبق باشد.
 
-### **اعمال سایه بیرونی**
+### **اعمال سایهٔ خارجی**
 
-از سایه بیرونی برای برجسته کردن یک کارت یا پانل نسبت به پس‌زمینه اسلاید استفاده کنید. سایه بیرون از لبه‌های شکل گسترش می‌یابد و تصور می‌کند شکل بالای اسلاید قرار دارد. رنگ، جهت، فاصله و شعاع محو آن را مطابق نورپردازی و استایل قالب‌تان تنظیم کنید.
+از سایهٔ خارجی برای برجسته کردن یک کارت یا پنل نسبت به پس‌زمینهٔ اسلاید استفاده کنید. سایه فراتر از لبه‌های شکل امتداد می‌یابد و این حس را می‌دهد که شکل از اسلاید بالا آمده است. رنگ، جهت، فاصله و شعاع تار شدن آن را مطابق نورپردازی و استایل قالب‌تان تنظیم کنید.
 
-این کد پایتون نشان می‌دهد چگونه [افکت سایه بیرونی](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) را به یک مستطیل اعمال کنید:
+این کد Python نشان می‌دهد چگونه [جلوه سایهٔ خارجی](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) را به یک مستطیل اعمال کنید:
 
 ```python
 import jpype
@@ -65,13 +65,13 @@ finally:
     presentation.dispose()
 ```
 
-![افکت سایه](shadow_effect.png)
+![Shadow effect](shadow_effect.png)
 
 #### **کنترل جهت سایه هنگام چرخش شکل**
 
-به‌صورت پیش‌فرض، سایه بیرونی همراه با شکل می‌چرخد. برای اینکه اشکالی با چرخش‌های متفاوت از همان جهت نوردهی شوند، [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) را با مقدار `False` فراخوانی کنید و از [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) برای تنظیم جهت یکسان سایه‌ها استفاده کنید.
+به‌صورت پیش‌فرض، سایهٔ خارجی با شکل می‌چرخد. برای اینکه شکل‌های دارای چرخش‌های متفاوت به‌نظر برسند که از همان جهت نور می‌گیرند، با `False` به [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) فراخوانی کنید و با [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) جهت یکسانی به سایه‌ها بدهید.
 
-مثال دو فلش آبی با سایه خاکستری که ۴۲ نقطه به راست (۰°) جابجا شده‌اند ایجاد می‌کند. سپس اسلاید را کپی می‌کند و هر دو فلش را ۹۰° ساعتگرد می‌چرخاند.
+مثال دو فلش آبی با سایه‌های خاکستری که ۴۲ نقطه به‌راست سمت راست (۰°) جابجا شده‌اند، ایجاد می‌کند. سپس اسلاید را تکثیر می‌کند و هر دو فلش را ۹۰° ساعتگرد می‌چرخاند.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-در اسلاید دوم، فلش سمت چپ سایه خود را به سمت پایین می‌اندازد، در حالی که فلش سمت راست همچنان سایه خود را به سمت راست می‌اندازد. جهت تنظیم‌شده برای هر دو سایه ۰° باقی می‌ماند.
+در اسلاید دوم، فلش چپ سایه‌اش را به‌صورت عمودی به‌پایین می‌اندازد، در حالی که فلش راست همچنان سایه‌اش به‌راست سمت راست می‌افتد. جهت تنظیم‌شده برای هر دو سایه ۰° باقی می‌ماند.
 
-![رندر PowerPoint قبل و بعد از چرخش 90°. هر دو سایه ابتدا در سمت راست هستند. پس از چرخش، سایه زیر فلش چپ حرکت می‌کند و در سمت راست فلش راست می‌ماند.](arrow-shadow-rotation.png)
+![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
 
-### **اعمال سایه داخلی**
+### **اعمال سایهٔ داخلی**
 
-زمانی که می‌خواهید سبک بصری یک قالب را بازآفرینی کنید، از سایه داخلی برای دادن ظاهر فرورفته به کارت یا پانل استفاده کنید. سایه بیرونی خارج از شکل گسترش می‌یابد و آن را بالا می‌آورد، در حالی که سایه داخلی داخل لبه‌های شکل را سایه می‌زند.
+زمانی که بخواهید استایل بصری یک قالب را بازآفرینی کنید، از سایهٔ داخلی برای ایجاد ظاهری فرو رفته استفاده کنید. سایهٔ خارجی خارج از شکل گسترش می‌یابد و باعث می‌شود شکل برجسته به‌نظر برسد، در حالی که سایهٔ داخلی داخل لبه‌های آن را تیرگی می‌دهد.
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) را فراخوانی کنید، سپس سایه‌ای که توسط [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) بازگردانده می‌شود را پیکربندی کنید. مقادیر بزرگتر شعاع محو، لبه‌های نرم‌تری تولید می‌کند.
+با فراخوانی [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) سپس تنظیم سایه‌ای که توسط [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) برگردانده می‌شود، ادامه دهید. مقادیر بزرگ‌تر شعاع تار شدن لبه‌های نرم‌تری تولید می‌کند.
 
-این مثال پایتون یک کارت آبی روشن با سایه داخلی خاکستری تیره ایجاد می‌کند و آن را به‌صورت فایل PPTX ذخیره می‌نماید. جهت سایه ۲۲۵ درجه، فاصله آن ۷ نقطه و شعاع محو ۶ نقطه است:
+این مثال Python یک کارت آبی روشن با سایهٔ داخلی خاکستری تیره ایجاد می‌کند و آن را به‌صورت فایل PPTX ذخیره می‌دارد. جهت سایه ۲۲۵ درجه، فاصلهٔ آن ۷ نقطه و شعاع تار شدن ۶ نقطه است:
 
 ```python
 import jpype
@@ -156,15 +156,15 @@ finally:
     presentation.dispose()
 ```
 
-![مستطیل آبی روشن با سایه داخلی](inner_shadow_effect.png)
+![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
 
-برای حذف سایه داخلی، [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) را بر روی فرمت افکت شکل فراخوانی کنید.
+برای حذف سایهٔ داخلی، با [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) بر روی فرمت اثر شکل فراخوانی کنید.
 
-### **اعمال، تغییر و حذف یک سایه پیش‌تنظیم شده**
+### **اعمال، تغییر و حذف یک پیش‌تنظیم سایه**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) را فراخوانی کنید، سپس از [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) برای انتخاب یک [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) استفاده کنید. برای جابجایی سبک‌ها، پیش‌تنظیم را بر روی همان شکل تغییر دهید. برای حذف سایه در حالی که پرکردن و خطوط مرزی حفظ می‌شود، [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) را صدا بزنید.
+با فراخوانی [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) سپس استفاده از [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) یک [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) را انتخاب کنید. برای تغییر سبک، پیش‌تنظیم را بر همان شکل تغییر دهید. برای حذف سایه در حالی که پرکننده و خط مرزی حفظ می‌شوند، از [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) استفاده کنید.
 
-مثال مستطیل را در هر مرحله کلون می‌کند تا بتوانید چهار وضعیت را به‌صورت کنار هم بر روی یک اسلاید مقایسه کنید. هر دو سایه ۱۰ نقطه جابجا شده‌اند. جهت ۲۲۵° اولین سایه را در بالای سمت چپ مستطیل قرار می‌دهد. جهت ۴۵° دومین سایه را در پایین سمت راست مستطیل می‌گذارد.
+مثال مستطیل را در هر مرحله کلون می‌کند تا بتوانید تمام چهار حالت را به‌صورت کنار هم در یک اسلاید مقایسه کنید. هر دو سایه ۱۰ نقطه جابجا شده‌اند. جهت ۲۲۵° سایهٔ اول را بالای چپ مستطیل قرار می‌دهد. جهت ۴۵° سایهٔ دوم را پایین راست قرار می‌دهد.
 
 ```python
 import jpype
@@ -218,13 +218,13 @@ finally:
 
 | اصلی | پیش‌تنظیم اول | پیش‌تنظیم دوم | پس از حذف |
 | :---: | :---: | :---: | :---: |
-| ![بدون سایه](preset_shadow_original.png) | ![سایه DropShadow بالای چپ](preset_shadow_top_left.png) | ![سایه DropShadow پایین راست](preset_shadow_bottom_right.png) | ![بدون سایه پس از حذف](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **اعمال افکت بازتاب**
+## **اعمال جلوه بازتاب**
 
-برای اعمال افکت بازتاب در Aspose.Slides برای Python via Java، می‌توانید بازتابی شبیه آینه به اشکال اضافه کنید و پارامترهایی مانند فاصله، شفافیت و اندازه را تنظیم کنید. این افکت زیبایی ارائه‌های شما را با دادن ظاهری صیقلی و پیشرفته به اشکال افزایش می‌دهد. پیاده‌سازی آن با کد ساده آسان است و امکان اعمال سریع بر روی عناصر متعدد برای داشتن طراحی یکنواخت را فراهم می‌کند.
+برای اعمال جلوه بازتاب در Aspose.Slides برای Python از طریق Java، می‌توانید انعکاسی شبیه آینه به اشکال اضافه کنید و پارامترهایی نظیر فاصله، شفافیت و اندازه را تنظیم نمایید. این جلوه ظاهر ارائه‌های شما را با دادن ظاهری صیقلی و شیک‌تر ارتقا می‌دهد. پیاده‌سازی آن با کد ساده آسان است و امکان اعمال سریع در چندین عنصر برای یک طراحی یک‌دست را فراهم می‌کند.
 
-این کد پایتون نشان می‌دهد چگونه [افکت بازتاب](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) را به یک شکل اعمال کنید:
+این کد Python نشان می‌دهد چگونه [جلوه بازتاب](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) را به یک شکل اعمال کنید:
 
 ```python
 import jpype
@@ -251,13 +251,74 @@ finally:
     presentation.dispose()
 ```
 
-![افکت بازتاب](reflection_effect.png)
+![Reflection effect](reflection_effect.png)
 
-## **اعمال افکت تابش**
+### **کنترل محو شدن بازتاب**
 
-برای اعمال افکت تابش به یک شکل در Aspose.Slides برای Python via Java، می‌توانید هاله‌ای نرم و نورانی دور اشکال اضافه کنید و ویژگی‌هایی مانند رنگ و اندازه را تنظیم نمایید. این افکت به برجسته شدن شکل‌ها کمک می‌کند و عنصر بصری جذابی به ارائه شما می‌افزاید. پیاده‌سازی آن با حداقل کد آسان است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) و [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) مشخص می‌کنند **کجا** محو شدن شروع و پایان می‌یابد، به‌عنوان درصدی از فاصله‌ی طول گرادیان. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) و [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) مشخص می‌کنند **چقدر** بازتاب در آن موقعیت‌ها مات است. به‌عنوان مثال، با موقعیت‌های 0٪ و 50٪ و مات‌بودن 80٪ و 0٪، بازتاب با مات‌بودن 80٪ شروع می‌شود و در میانهٔ گرادیان کاملاً شفاف می‌گردد.
 
-این کد پایتون نشان می‌دهد چگونه [افکت تابش](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) را به یک شکل اعمال کنید:
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) زاویه‌ای که بازتاب از شکل جابه‌جا می‌شود را تنظیم می‌کند. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) زاویه‌ای که در طول آن شفافیت تغییر می‌کند را تنظیم می‌کند. مثال تمام پنج بازتاب را زیر مستطیل‌هایشان قرار می‌دهد و مقیاس، فاصله و تار شدن آن‌ها را یکسان نگه می‌دارد.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # موقعیت شروع (%)، موقعیت پایان (%)، شفافیت شروع (%), شفافیت پایان (%), زاویه محو شدن (درجه).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Five labeled rectangles in one row. The first four reflections fade downward and the last fades to the right.](reflection_fade.png)
+
+این تصویر پنج تنظیم را از چپ به راست نشان می‌دهد.
+
+- **پایه.** شفافیت از 80٪ به 0٪ در تمام طول ارتفاع بازتاب کاهش می‌یابد.
+- **شروع دیرتر.** نیمهٔ بالایی در 80٪ شفافیت می‌ماند. محو شدن از میانهٔ ارتفاع شروع می‌شود.
+- **پایان زودتر.** بازتاب در میانهٔ ارتفاع به 0٪ شفافیت می‌رسد و نیمهٔ پایین شفافیت کامل دارد.
+- **شفافیت‌های مختلف.** محو شدن کل ارتفاع را پوشش می‌دهد، با شفافیت شروع 50٪ و پایان 25٪، به‌طوری که لبهٔ پایین دیده می‌شود.
+- **محو شدن افقی.** آخرین مستطیل را با پایه در سمت چپ مقایسه کنید. هر دو بازتاب به‌صورت 90 درجه به‌پایین جابه‌جا شده‌اند. تغییر زاویه محو شدن از 90° به 0°، گرادیان را به سمت راست می‌چرخاند.
+
+## **اعمال جلوه تابش (Glow)**
+
+برای اعمال جلوه تابش به یک شکل در Aspose.Slides برای Python از طریق Java، می‌توانید هاله‌ای نرم و روشن اطراف شکل اضافه کنید و خصوصیت‌هایی نظیر رنگ و اندازه را تنظیم کنید. این جلوه به شکل کمک می‌کند که برجسته شود و به ارائهٔ شما یک عنصر بصری جذاب اضافه می‌کند. پیاده‌سازی آن با کد کم‌حجم آسان است و ظاهر کلی اسلایدهای شما را بهبود می‌بخشد.
+
+این کد Python نشان می‌دهد چگونه [جلوه تابش](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) را به یک شکل اعمال کنید:
 
 ```python
 import jpype
@@ -283,13 +344,13 @@ finally:
     presentation.dispose()
 ```
 
-![افکت تابش](glow_effect.png)
+![Glow effect](glow_effect.png)
 
-## **اعمال افکت لبه‌های نرم**
+## **اعمال جلوه لبه‌های نرم (Soft Edges)**
 
-برای اعمال افکت لبه‌های نرم در Aspose.Slides برای Python via Java، می‌توانید انتقالی صاف و محو در اطراف لبه‌های یک شکل ایجاد کنید. این افکت ظاهر ظریف‌تر و صیقلی‌تری می‌دهد که برای طراحی‌هایی که نیاز به ظاهر ملایم‌تری دارند، مناسب است. می‌توانید به‌راحتی پارامترهایی مانند شعاع را تنظیم کنید تا افکت دلخواه را بر روی اشکال مختلف در ارائه خود به‌دست آورید.
+برای اعمال جلوه لبه‌های نرم در Aspose.Slides برای Python از طریق Java، می‌توانید انتقالی صاف و مات اطراف لبه‌های یک شکل ایجاد کنید. این جلوه ظاهری آرام‌تر و براق‌تر می‌دهد که برای طرح‌هایی که به ظاهر ملایم نیاز دارند مناسب است. می‌توانید پارامترهایی نظیر شعاع را به‌راحتی تنظیم کنید تا جلوهٔ دل‌خواه را در اشکال مختلف ارائه‌تان به‌دست آورید.
 
-این کد پایتون نشان می‌دهد چگونه [افکت لبه‌های نرم](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) را به یک شکل اعمال کنید:
+این کد Python نشان می‌دهد چگونه [جلوه لبه‌های نرم](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) را به یک شکل اعمال کنید:
 
 ```python
 import jpype
@@ -313,19 +374,19 @@ finally:
     presentation.dispose()
 ```
 
-![افکت لبه‌های نرم](soft_edges_effect.png)
+![Soft edges effect](soft_edges_effect.png)
 
-## **اعمال افکت محو**
+## **اعمال جلوه تاری (Blur)**
 
-از محو کردن شکل برای نرم کردن پرکردن و خطوط مرزی شکل استفاده کنید در حالی که شکل قابل ویرایش باقی می‌ماند. با فراخوانی [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) بر روی فرمت افکت شکل، شعاع به نقطه (۱/۷۲ اینچ) سنجیده می‌شود: از مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگتر محو قوی‌تری ایجاد می‌کنند. شعاع صفر ظاهر را بدون تغییر می‌گذارد.
+از تاری شکل برای نرم کردن پرکننده و خط مرزی شکل استفاده کنید در حالی که شکل قابل ویرایش می‌ماند. با فراخوانی [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) بر روی فرمت اثر شکل، این کار را انجام دهید. شعاع بر حسب نقطه (1/72 اینچ) اندازه‌گیری می‌شود: از مقدار غیرمنفی استفاده کنید؛ مقادیر بزرگتر تاری قوی‌تری تولید می‌کند. شعاع صفر ظاهر را دست‌نخورده می‌گذارد.
 
-تنظیم [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) مرزهای قابل مشاهده افکت را کنترل می‌کند. با `False`، محو در مرزهای اصلی نقاشی‌شده (شامل خطوط مرزی) بریده می‌شود. با `True`، محو می‌تواند خارج از آن مرزها گسترش یابد. هیچ‌یک از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
+تنظیم [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) مرزهای قابل مشاهدهٔ جلوه را کنترل می‌کند. با `False`، تاری به مرزهای نقاشی اولیه (شامل خط مرزی) محدود می‌شود. با `True`، تاری می‌تواند فراتر از آن مرزها گسترش یابد. هیچ‌کدام از این تنظیمات موقعیت یا ابعاد شکل را تغییر نمی‌دهند.
 
-مقایسه زیر از همان پرکردن، خطوط مرزی و ابعاد شکل در تمام مثال‌ها استفاده می‌کند. ردیف بالا `grow = False` را به‌کار می‌برد؛ ردیف پایین `grow = True` را.
+مقایسهٔ زیر از همان پرکننده، خط مرزی و ابعاد شکل در تمام مثال‌ها استفاده می‌کند. ردیف بالا `grow = False` دارد؛ ردیف پایین `grow = True`.
 
-![مستطیل اصلی مقایسه‌شده با شعاع‌های محو ۵ و ۱۵ نقطه، با فعال و غیرفعال بودن grow](shape_blur_comparison.png)
+![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
 
-این مثال پایتون یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، محو ۵ نقطه‌ای اعمال می‌نماید، سپس آن را به محو ۱۵ نقطه‌ای به‌وسیله فراخوانی مجدد [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) به‌روزرسانی می‌کند. هر دو وضعیت محو را ذخیره می‌کند، سپس [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) را صدا می‌زند و شکل بدون محو را ذخیره می‌کند.
+این مثال Python یک مستطیل نارنجی با خط مرزی آبی تیره ایجاد می‌کند، تاری 5‑نقطه‌ای اعمال می‌کند و سپس با فراخوانی دوبارهٔ [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) آن را به تاری 15‑نقطه‌ای ارتقا می‌دهد. هر دو حالت تاری را ذخیره می‌کند، سپس با فراخوانی [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) شکل را بدون تاری ذخیره می‌کند.
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-محو کردن شکل بر روی پرکردن و خطوط مرزی هر دو اثر می‌گذارد. افکت لبه‌های نرم لبه‌های شکل را محو می‌کند، در حالی که محو سایه فقط سایه را نرم می‌کند. افکت‌های تبدیل تصویر بر روی محتوای تصویر عمل می‌کنند؛ این مثال محو را مستقیم بر روی فرمت افکت شکل بدون تبدیل به تصویر اعمال می‌کند.
+تاری شکل هم پرکننده و هم خط مرزی را تحت‌تاثیر قرار می‌دهد. جلوهٔ لبه‌های نرم لبه‌های شکل را نرم می‌کند، در حالی که تاری سایه فقط سایه را نرم می‌کند. جلوه‌های تبدیل تصویر بر روی محتوای تصویر عمل می‌کنند؛ این مثال تاری را مستقیماً بر روی فرمت اثر شکل اعمال می‌کند بدون تبدیل شکل به تصویر.
 
-## **اعمال پوشش پرکردن**
+## **اعمال پوشش پرکننده (Fill Overlay)**
 
-متد [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) یک شکل تنظیمات پایه پرکردن آن را برمی‌گرداند. برای افزودن پرکردن دوم، [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) را فراخوانی کنید. از [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) بر روی پوشش بازگشتی از [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) برای تنظیم رنگ پوشش استفاده کنید. متد [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) یک مقدار از نوع [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) می‌گیرد که کنترل می‌کند دو پرکردن چگونه ترکیب شوند.
+متد [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) یک شکل، تنظیمات پایهٔ پرکننده را برمی‌گرداند. با فراخوانی [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) می‌توانید یک پرکنندهٔ دوم اضافه کنید. برای تنظیم رنگ پوشش، بر روی پوششی که توسط [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) برگردانده می‌شود، متد [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) را فراخوانی کنید. متد [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) یک مقدار از نوع [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) می‌گیرد که نحوهٔ ترکیب دو پرکننده را تعیین می‌کند.
 
-مثال مستطیل آبی اصلی را برای مقایسه نگه می‌دارد. یک پوشش همواری کورال به یک نسخه کپی‌شده اعمال می‌کند، سپس فقط حالت ترکیب را در نسخه بعدی تغییر می‌دهد. در آخرین نسخه، [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) پوشش را حذف می‌کند تا پرکردن پایه دیده شود.
+مثال شکل آبی اصلی را برای مقایسه حفظ می‌کند. یک نسخهٔ کپی را با پوشش جامد رنگ مرجانی اضافه می‌کند، سپس فقط حالت ترکیب را در کپی بعدی تغییر می‌دهد. در آخرین کپی، با [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) پوشش حذف می‌شود تا پرکنندهٔ پایه نمایان شود.
 
 ```python
 import jpype
@@ -408,20 +469,20 @@ finally:
     presentation.dispose()
 ```
 
-در PowerPoint، `Multiply` مستطیل آبی را تیره می‌کند و `Screen` آن را روشن می‌سازد. پس از حذف پوشش، مستطیل نهایی با اصلی مطابقت دارد.
+در پاورپوینت، `Multiply` شکل آبی را تیره می‌کند و `Screen` آن را روشن می‌سازد. پس از حذف پوشش، شکل آخر با شکل اصلی مطابقت دارد.
 
-![چهار مستطیل در PowerPoint، از چپ به راست: اصلی آبی، تیره‌شده با Multiply، روشن‌شده با Screen، و دوباره آبی پس از حذف پوشش](fill_overlay_comparison.png)
+![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
 ## **سوالات متداول**
 
-**آیا می‌توانم چندین افکت را بر روی یک شکل اعمال کنم؟**
+**آیا می‌توانم چندین جلوه را روی یک شکل اعمال کنم؟**
 
-بله، می‌توانید افکت‌های مختلفی مانند سایه، بازتاب و تابش را بر روی یک شکل ترکیب کنید تا ظاهر دینامیک‌تری به دست آورید.
+بله، می‌توانید جلوه‌های مختلفی مانند سایه، بازتاب و تابش را روی یک شکل ترکیب کنید تا ظاهر پویاتری ایجاد کنید.
 
-**به چه اشکالی می‌توانم افکت اعمال کنم؟**
+**کدام اشکال می‌توانم به آن‌ها جلوه اعمال کنم؟**
 
-می‌توانید افکت‌ها را بر روی انواع شکل‌ها اعمال کنید، از جمله اشکال خودکار، نمودارها، جداول، تصاویر، اشیاء SmartArt، اشیاء OLE و موارد دیگر.
+می‌توانید جلوه‌ها را به انواع مختلفی از اشکال شامل اشکال خودکار، نمودارها، جدول‌ها، تصاویر، اشیای SmartArt، اشیای OLE و غیره اعمال کنید.
 
-**آیا می‌توانم افکت‌ها را بر روی اشکال گروهی اعمال کنم؟**
+**آیا می‌توانم جلوه‌ها را به اشکال گروهی اعمال کنم؟**
 
-بله، می‌توانید افکت‌ها را بر روی اشکال گروهی اعمال کنید. افکت بر کل گروه اعمال خواهد شد.
+بله، می‌توانید جلوه‌ها را به اشکال گروهی اعمال کنید. جلوه بر کل گروه اعمال خواهد شد.

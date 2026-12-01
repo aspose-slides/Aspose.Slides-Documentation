@@ -1,5 +1,5 @@
 ---
-title: Vytvoření a aplikace WordArt efektů v Javě
+title: Vytvoření a použití efektů WordArt v Javě
 linktitle: WordArt
 type: docs
 weight: 110
@@ -9,8 +9,8 @@ keywords:
 - vytvořit WordArt
 - šablona WordArt
 - efekt WordArt
-- efekt stínu
-- efekt odrazu
+- stínový efekt
+- odrazový efekt
 - efekt záře
 - transformace WordArt
 - 3D efekt
@@ -18,17 +18,17 @@ keywords:
 - efekt vnitřního stínu
 - Java
 - Aspose.Slides
-description: "Vytvořte a přizpůsobte WordArt efekty v Aspose.Slides pro Java. Tento krok za krokem průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v Javě."
+description: "Vytvořte a přizpůsobte efekty WordArt v Aspose.Slides pro Javu. Tento průvodce krok za krokem pomáhá vývojářům vylepšit prezentace profesionálním textem v Javě."
 ---
 ## **Přehled**
 
-Efekty WordArt vám umožňují stylizovat text pomocí výplní, obrysů, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvářet a přizpůsobovat tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides pro Java, bez nainstalovaného Microsoft Office.
+WordArt efekty vám umožňují stylizovat text výplněmi, obrysy, stíny, odrazy, záři, transformacemi a 3D formátováním. Tento článek vysvětluje, jak vytvářet a přizpůsobovat tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides for Java, bez nainstalovaného Microsoft Office.
 
-## **Vytvořte jednoduchou šablonu WordArt a použijte ji na text**
+## **Vytvoření jednoduché šablony WordArt a její použití na text**
 
-Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, výplně vzorem a obrysu.
+Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, vzorové výplně a obrysu.
 
-Každý příklad vytvoří novou prezentaci a přidá obdélník na její první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na "Aspose.Slides". Pozice a rozměry tvaru jsou měřeny v bodech:
+Každý příklad vytvoří novou prezentaci a přidá obdélník na její první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na „Aspose.Slides“. Pozice a rozměry tvaru jsou měřeny v bodech:
 
 ```java
 import com.aspose.slides.*;
@@ -68,7 +68,7 @@ try {
 }
 ```
 
-Použijte vzor [SmallGrid](https://reference.aspose.com/slides/cs/java/com.aspose.slides/patternstyle/#SmallGrid) s tmavě oranžovou popředím a bílým pozadím a poté přidejte černý obrys textu šířky 1 bod:
+Použijte vzor [SmallGrid](https://reference.aspose.com/slides/java/com.aspose.slides/patternstyle/#SmallGrid) s tmavě oranžovým popředím a bílým pozadím a poté přidejte černý obrys textu o šířce 1 bod:
 
 ```java
 import com.aspose.slides.*;
@@ -102,17 +102,17 @@ try {
 
 Výsledný text:
 
-![The simple WordArt template](WordArt_template.png)
+![Jednoduchá šablona WordArt](WordArt_template.png)
 
-## **Použijte další efekty WordArt**
+## **Použití dalších efektů WordArt**
 
-Následující příklady ukazují, jak použít stíny, odrazy, záři, transformace a 3D efekty na text.
+Následující příklady ukazují, jak na text použít stíny, odrazy, záři, transformace a 3D efekty.
 
-### **Použijte efekty vnějšího stínu**
+### **Použití vnějších stínových efektů**
 
-Vnější stín přidává hloubku umístěním stínu za text. Můžete přizpůsobit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a zkosení.
+Vnější stín přidává hloubku umístěním stínu za text. Můžete přizpůsobit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a sklon.
 
-Tento příklad volá [enableOuterShadowEffect](https://reference.aspose.com/slides/cs/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovávají velikost stínu, zatímco horizontální zkosení jej naklání o 20 stupňů. Alfa transformace nastaví průhlednost na 32 %:
+Tento příklad volá [enableOuterShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovávají velikost stínu, zatímco horizontální sklon ho naklání o 20 stupňů. Alfa transformace nastaví jeho neprůhlednost na 32 %:
 
 ```java
 import com.aspose.slides.*;
@@ -147,18 +147,18 @@ try {
 
 Výsledný text:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![Efekt vnějšího stínu](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Když jsou použity současně vnější a předdefinované stíny, použije se pouze vnější stín.
-- Pokud jsou současně použity vnější a vnitřní stíny, výsledek závisí na verzi PowerPointu. Například ve PowerPoint 2013 se efekt zdvojnásobí, zatímco ve PowerPoint 2007 se použije jen vnější stín.
+- Když jsou použity zároveň vnější a přednastavené stíny, použije se pouze vnější stín.
+- Pokud jsou použity zároveň vnější a vnitřní stíny, výsledný efekt závisí na verzi PowerPointu. Například ve PowerPointu 2013 se efekt zdvojnásobí, zatímco ve PowerPointu 2007 se použije pouze vnější stín.
 {{% /alert %}}
 
-### **Použijte efekty odrazu**
+### **Použití odrazových efektů**
 
-Odraz vytvoří zrcadlovou kopii textu. Upravením jeho polohy, měřítka, rozostření a průhlednosti můžete ovládat jeho vzhled.
+Odraz vytvoří zrcadlovou kopii textu. Nastavte jeho pozici, měřítko, rozostření a neprůhlednost, abyste ovládali jeho vzhled.
 
-Tento příklad volá [enableReflectionEffect](https://reference.aspose.com/slides/cs/java/com.aspose.slides/effectformat/#enableReflectionEffect--) a převrátí odraz vertikálně se škálou -100 %. Používá poloměr rozostření 0,5 bodu a vzdálenost 4,72 bodu. Průhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
+Tento příklad volá [enableReflectionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableReflectionEffect--) a převrátí odraz vertikálně se škálou -100 %. Používá poloměr rozostření 0,5 bodu a vzdálenost 4,72 bodu. Neprůhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
 
 ```java
 import com.aspose.slides.*;
@@ -193,13 +193,15 @@ try {
 
 Výsledný text:
 
-![The Reflection effect](reflection_effect.png)
+![Efekt odrazu](reflection_effect.png)
 
-### **Použijte efekty záře**
+Pro vizuální srovnání pozic gradientu, hodnot neprůhlednosti a úhlů vyblednutí, viz [Ovládání vyblednutí odrazu](/slides/cs/java/shape-effect/#control-the-reflection-fade).
 
-Záře přidává kolem textu měkký barevný obrys. Přizpůsobením barvy, průhlednosti a poloměru můžete efekt řídit.
+### **Použití zářivých efektů**
 
-Tento příklad volá [enableGlowEffect](https://reference.aspose.com/slides/cs/java/com.aspose.slides/effectformat/#enableGlowEffect--) a použije červenou záři s průhledností 54 % a poloměrem 7 bodů:
+Záře přidává kolem textu měkký barevný obrys. Nastavte její barvu, neprůhlednost a poloměr, abyste ovládali efekt.
+
+Tento příklad volá [enableGlowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableGlowEffect--) a použije červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
 
 ```java
 import com.aspose.slides.*;
@@ -228,13 +230,13 @@ try {
 
 Výsledný text:
 
-![The Glow effect](glow_effect.png)
+![Efekt záře](glow_effect.png)
 
-### **Použijte transformace WordArt**
+### **Použití transformací WordArt**
 
 Transformace WordArt ohýbají, natahují nebo deformují blok textu.
 
-Nastavte [setTransform](https://reference.aspose.com/slides/cs/java/com.aspose.slides/textframeformat/#setTransform-int-) na [ArchUpPour](https://reference.aspose.com/slides/cs/java/com.aspose.slides/textshapetype/#ArchUpPour) pro zakřivení celého textového rámce směrem nahoru:
+Nastavte [setTransform](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#setTransform-byte-) na [ArchUpPour](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/#ArchUpPour), aby se celý textový rámec zakřivil směrem nahoru:
 
 ```java
 import com.aspose.slides.*;
@@ -255,17 +257,17 @@ try {
 
 Výsledný text:
 
-![The WordArt transformation](transform_effect.png)
+![Transformace WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides pro Java poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/cs/java/com.aspose.slides/textshapetype/).
+Aspose.Slides for Java poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Použijte 3D efekty na tvary a text**
+### **Použití 3D efektů na tvary a text**
 
-Můžete použít 3D efekty na tvar nebo na jeho text. Šikmé řezy, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
+Můžete použít 3D efekty na tvar nebo na jeho text. Šikmé hrany, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
 
-Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/cs/java/com.aspose.slides/threedformat/) k přidání kulatých šikmých řezů, oranžové extruze a tmavě červeného obrysu k obdélníku. Rozměry šikmých řezů, výška extruze, šířka kontury a hloubka jsou měřeny v bodech. Plastický materiál, vyvážené osvětlení otočené o 40 ° kolem osy Z a perspektivní kamera definují jeho vzhled:
+Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/) k přidání kulatých šikmých hran, oranžové extruze a tmavě červeného konturu k obdélníku. Rozměry šikmých hran, výška extruze, šířka konturu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 ° kolem osy Z a perspektivní kamera definují jeho vzhled:
 
 ```java
 import com.aspose.slides.*;
@@ -310,9 +312,9 @@ try {
 
 Výsledný tvar:
 
-![The shape 3D effect](shape_3D_effect.png)
+![3D efekt tvaru](shape_3D_effect.png)
 
-Tento příklad aplikuje podobné 3D formátování na text pomocí [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/cs/java/com.aspose.slides/textframeformat/#getThreeDFormat--). Menší šikmé řezy tvarují okraje písmen, zatímco extruze a osvětlení dodávají textu hloubku:
+Tento příklad použije podobné 3D formátování na text pomocí [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#getThreeDFormat--). Menší šikmé hrany tvarují okraje písmen, zatímco extruze a osvětlení dodávají textu hloubku:
 
 ```java
 import com.aspose.slides.*;
@@ -358,34 +360,34 @@ try {
 
 Výsledný text:
 
-![The text 3D effect](text_3D_effect.png)
+![3D efekt textu](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aplikace 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízena specifickými pravidly. Uvažujte scénu, která zahrnuje jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
+Aplikace 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízena specifickými pravidly. Zvažte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
 
-- Pokud je scéna nastavena jak pro tvar, tak pro text, má prioritu scéna tvaru a scéna textu je ignorována.
+- Pokud je scéna nastavena jak pro tvar, tak pro text, scéna tvaru má přednost a scéna textu je ignorována.
 - Pokud tvar nemá vlastní scénu, ale má 3D reprezentaci, použije se scéna textu.
-- Pokud tvar vůbec nemá 3D efekt, je považován za plochý a 3D efekt se použije pouze na text.
+- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se aplikuje jen na text.
 
-Tyto chování souvisejí s metodami [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/cs/java/com.aspose.slides/threedformat/#getLightRig--) a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/cs/java/com.aspose.slides/threedformat/#getCamera--).
+Tyto chování se vztahují k metodám [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getLightRig--) a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-Chcete-li zachovat text plochý a čitelný při zachování 3D formátování svého tvaru, podívejte se na [Keep Text Flat on a 3D Shape](/slides/cs/java/3d-presentation/) pro srovnání obou nastavení a kompletní Java příklad.
+Aby byl text plochý a čitelný při zachování 3D formátování tvaru, viz [Udržet text plochý na 3D tvaru](/slides/cs/java/3d-presentation/) pro srovnání obou nastavení a kompletní Java příklad.
 
 ## **Často kladené otázky**
 
-**Mohu používat efekty WordArt s různými písmy nebo skripty (např. arabština, čínština)?**
+**Mohu použít WordArt efekty s různými fonty nebo skripty (např. arabština, čínština)?**
 
-Ano, Aspose.Slides pro Java podporuje Unicode a funguje se všemi hlavními písmy a skripty. Efekty WordArt, jako jsou stín, výplň a obrys, lze použít bez ohledu na jazyk, i když dostupnost písma a vykreslování mohou záviset na systémových fontech.
+Ano, Aspose.Slides for Java podporuje Unicode a funguje se všemi hlavními fonty a skripty. WordArt efekty jako stín, výplň a obrys lze použít nezávisle na jazyku, i když dostupnost fontů a renderování může záviset na systémových fontech.
 
-**Mohu aplikovat efekty WordArt na prvky master snímku?**
+**Mohu použít WordArt efekty na prvky hlavního snímku?**
 
-Ano, můžete aplikovat efekty WordArt na tvary v master snímcích, včetně zástupců titulků, zápatí nebo textu na pozadí. Změny provedené v rozložení masteru se projeví ve všech souvisejících snímcích.
+Ano, můžete použít WordArt efekty na tvary v hlavních snímcích, včetně zástupců titulků, zápatí nebo textu na pozadí. Změny provedené v rozvržení hlavního snímku se projeví na všech přidružených snímcích.
 
-**Ovlivňují efekty WordArt velikost souboru prezentace?**
+**Ovlivňují WordArt efekty velikost souboru prezentace?**
 
-Mírně. Efekty WordArt, jako jsou stíny, záře a gradientové výplně, mohou mírně zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
+Mírně. WordArt efekty jako stíny, záře a gradientové výplně mohou mírně zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
 
-**Mohu zobrazit náhled výsledku efektů WordArt bez uložení prezentace?**
+**Mohu si zobrazit výsledek WordArt efektů bez uložení prezentace?**
 
-Ano, můžete vykreslovat snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [ISlide.getImage](https://reference.aspose.com/slides/cs/java/com.aspose.slides/islide/#getImage--), nebo vykreslovat jednotlivé tvary pomocí [IShape.getImage](https://reference.aspose.com/slides/cs/java/com.aspose.slides/ishape/#getImage--). To vám umožní zobrazit náhled výsledku v paměti nebo na obrazovce před uložením nebo exportem celé prezentace.
+Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [ISlide.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/islide/#getImage--), nebo vykreslit jednotlivé tvary pomocí [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--). To vám umožní náhled výsledku v paměti nebo na obrazovce před uložením nebo exportem celé prezentace.

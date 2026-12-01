@@ -1,35 +1,35 @@
 ---
-title: Node.js में WordArt प्रभाव बनाएं और लागू करें
+title: Node.js में WordArt इफ़ेक्ट्स बनाएं और लागू करें
 linktitle: WordArt
 type: docs
 weight: 110
 url: /hi/nodejs-java/wordart/
 keywords:
 - WordArt
-- WordArt बनाना
+- WordArt बनाएं
 - WordArt टेम्प्लेट
-- WordArt प्रभाव
-- छाया प्रभाव
-- परावर्तन प्रभाव
-- ग्लो प्रभाव
-- WordArt रूपांतरण
-- 3D प्रभाव
-- बाहरी छाया प्रभाव
-- आंतरिक छाया प्रभाव
+- WordArt इफ़ेक्ट
+- शैडो इफ़ेक्ट
+- रिफ्लेक्शन इफ़ेक्ट
+- ग्लो इफ़ेक्ट
+- WordArt ट्रांसफ़ॉर्मेशन
+- 3D इफ़ेक्ट
+- आउटर शैडो इफ़ेक्ट
+- इन्नर शैडो इफ़ेक्ट
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Aspose.Slides for Node.js via Java में WordArt प्रभाव बनाएं और अनुकूलित करें। यह क्रमवार मार्गदर्शिका डेवलपर्स को Node.js में पेशेवर टेक्स्ट के साथ प्रस्तुतियों को बेहतर बनाने में मदद करती है।"
+description: "Aspose.Slides for Node.js via Java में WordArt इफ़ेक्ट्स बनाएं और अनुकूलित करें। यह चरण-दर-चरण मार्गदर्शिका विकासकर्ताओं को Node.js में पेशेवर टेक्स्ट के साथ प्रस्तुतियों को बेहतर बनाने में मदद करती है।"
 ---
 ## **अवलोकन**
 
-WordArt प्रभाव आपको टेक्स्ट को फ़िल, आउटलाइन, शैडो, रिफ्लेक्शन, ग्लो, ट्रांसफ़ॉर्मेशन और 3D फ़ॉर्मेटिंग के साथ स्टाइल करने देते हैं। यह लेख Aspose.Slides for Node.js via Java का उपयोग करके PowerPoint प्रस्तुतियों में इन प्रभावों को बनाने और अनुकूलित करने का तरीका समझाता है, बिना Microsoft Office स्थापित किए।
+WordArt इफ़ेक्ट्स आपको टेक्स्ट को फ़िल्स, outlines, shadows, reflections, glow, transformations, और 3D फ़ॉर्मेटिंग के साथ स्टाइल करने की अनुमति देते हैं। यह लेख PowerPoint प्रस्तुतियों में Aspose.Slides for Node.js via Java का उपयोग करके, बिना Microsoft Office स्थापित किए, इन इफ़ेक्ट्स को बनाना और अनुकूलित करना समझाता है।
 
-## **एक सरल WordArt टेम्प्लेट बनाएं और इसे टेक्स्ट पर लागू करें**
+## **एक सरल WordArt टेम्पलेट बनाएं और इसे टेक्स्ट पर लागू करें**
 
-निम्न उदाहरण टेक्स्ट, फ़ॉन्ट, पैटर्न फ़िल और आउटलाइन सेट करके एक सरल WordArt शैली बनाते हैं।
+निम्नलिखित उदाहरण टेक्स्ट, फ़ॉन्ट, पैटर्न फ़िल और outline सेट करके एक सरल WordArt शैली बनाते हैं।
 
-प्रत्येक उदाहरण नया प्रेजेंटेशन बनाता है और उसकी पहली स्लाइड में एक आयत जोड़ता है; कोई इनपुट फ़ाइल आवश्यक नहीं है। पहला उदाहरण टेक्स्ट को "Aspose.Slides" सेट करता है। आकार की स्थिति और आयाम पॉइंट्स में मापे जाते हैं:
+प्रत्येक उदाहरण एक नई प्रस्तुति बनाता है और उसकी पहली स्लाइड में एक आयत जोड़ता है; कोई इनपुट फ़ाइल आवश्यक नहीं है। पहला उदाहरण टेक्स्ट को "Aspose.Slides" सेट करता है। आकार की स्थिति और आयाम पॉइंट्स में मापे जाते हैं:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-फ़ॉर्मेटिंग को अधिक स्पष्ट करने के लिए फ़ॉन्ट को Arial Black 36 पॉइंट पर सेट करें:
+फ़ॉर्मेटिंग को अधिक स्पष्ट करने के लिए फ़ॉन्ट को Arial Black, 36 पॉइंट्स पर सेट करें:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-एक गहरा नारंगी फ़ॉरग्राउंड और सफ़ेद बैकग्राउंड वाला [SmallGrid](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/patternstyle/#SmallGrid) पैटर्न लागू करें, फिर 1 पॉइंट की चौड़ाई वाला काले टेक्स्ट आउटलाइन जोड़ें:
+एक [SmallGrid](https://reference.aspose.com/slides/nodejs-java/aspose.slides/patternstyle/#SmallGrid) पैटर्न को डार्क ऑरेंज फ़ोरग्राउंड और सफ़ेद बैकग्राउंड के साथ लागू करें, फिर एक काले टेक्स्ट outline को 1 पॉइंट की चौड़ाई के साथ जोड़ें:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -101,19 +101,19 @@ try {
 }
 ```
 
-परिणामस्वरूप टेक्स्ट:
+परिणामस्वरुप टेक्स्ट:
 
-![सरल WordArt टेम्प्लेट](WordArt_template.png)
+![सरल WordArt टेम्पलेट](WordArt_template.png)
 
-## **अन्य WordArt प्रभाव लागू करें**
+## **अन्य WordArt इफ़ेक्ट्स लागू करें**
 
-निम्न उदाहरण शैडो, रिफ्लेक्शन, ग्लो, ट्रांसफ़ॉर्मेशन और 3D प्रभावों को टेक्स्ट पर लागू करने का प्रदर्शन करते हैं।
+निम्नलिखित उदाहरण दर्शाते हैं कि टेक्स्ट पर shadows, reflections, glow, transformations, और 3D इफ़ेक्ट्स कैसे लागू किए जाएँ।
 
-### **बाहरी छाया प्रभाव लागू करें**
+### **बाहरी शैडो इफ़ेक्ट्स लागू करें**
 
-एक बाहरी छाया टेक्स्ट के पीछे छाया रखकर गहराई जोड़ती है। आप इसका रंग, दिशा, दूरी, ब्लर रेडियस, स्केल और स्क्यू कस्टमाइज़ कर सकते हैं।
+एक outer shadow टेक्स्ट के पीछे शैडो रखकर गहराई जोड़ता है। आप इसका रंग, दिशा, दूरी, ब्लर radius, स्केल, और skew को अनुकूलित कर सकते हैं।
 
-यह उदाहरण [enableOuterShadowEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) को कॉल करता है और 4‑पॉइंट ब्लर रेडियस, 230‑डिग्री दिशा और 30‑पॉइंट दूरी वाला काला शैडो सेट करता है। स्केल मान 100 छाया का आकार बनाए रखते हैं, जबकि क्षैतिज स्क्यू इसे 20 डिग्री झुकाता है। अल्फ़ा ट्रांसफ़ॉर्म इसकी अपारदर्शिता को 32 % सेट करता है:
+यह उदाहरण [enableOuterShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) को कॉल करता है और 4‑पॉइंट ब्लर radius, 230‑डिग्री दिशा, और 30‑पॉइंट दूरी के साथ एक काला शैडो सेट करता है। 100 के स्केल मान शैडो का आकार बनाए रखते हैं, जबकि क्षैतिज skew इसे 20 डिग्री झुकाता है। अल्फ़ा ट्रांसफ़ॉर्म इसकी अपारदर्शिता को 32% बनाता है:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -146,20 +146,22 @@ try {
 }
 ```
 
-परिणामस्वरूप टेक्स्ट:
+परिणामस्वरुप टेक्स्ट:
 
-![बाहरी छाया प्रभाव](outer_shadow_effect.png)
+![बाहरी शैडो इफ़ेक्ट](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- जब बाहरी और प्रीसेट शैडो एक साथ उपयोग किए जाते हैं, तब केवल बाहरी शैडो लागू होता है।
-- यदि बाहरी और आंतरिक शैडो एक साथ उपयोग किए जाते हैं, तो परिणामस्वरूप प्रभाव PowerPoint संस्करण पर निर्भर करता है। उदाहरण के लिए, PowerPoint 2013 में प्रभाव दो倍 हो जाता है, जबकि PowerPoint 2007 में केवल बाहरी शैडो लागू होता है।
+
+- जब outer और preset शैडो एक साथ उपयोग किए जाते हैं, तो केवल outer शैडो लागू होता है।
+- यदि outer और inner शैडो एक साथ उपयोग किए जाएँ, तो परिणामस्वरूप इफ़ेक्ट PowerPoint संस्करण पर निर्भर करता है। उदाहरण के लिए, PowerPoint 2013 में इफ़ेक्ट दो गुना हो जाता है, जबकि PowerPoint 2007 में केवल outer शैडो लागू होता है।
+
 {{% /alert %}}
 
-### **परावर्तन प्रभाव लागू करें**
+### **रिफ्लेक्शन इफ़ेक्ट्स लागू करें**
 
-परावर्तन टेक्स्ट की एक प्रतिबिंबित प्रतिलिपि बनाता है। उसकी स्थिति, स्केल, ब्लर और अपारदर्शिता को समायोजित करके आप उसकी उपस्थिति नियंत्रित कर सकते हैं।
+एक reflection टेक्स्ट की दर्पण जैसी प्रतिलिपि बनाता है। उसकी स्थिति, स्केल, ब्लर, और अपारदर्शिता को समायोजित करके उसकी उपस्थिति को नियंत्रित किया जा सकता है।
 
-यह उदाहरण [enableReflectionEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) को कॉल करता है और -100 % स्केल के साथ परावर्तन को लंबवत घुमा देता है। यह 0.5‑पॉइंट ब्लर रेडियस और 4.72‑पॉइंट दूरी का उपयोग करता है। अपारदर्शिता 60 % से 0.9 % तक घटती है जब परावर्तन 0 % से 60 % स्थितियों के बीच जाता है:
+यह उदाहरण [enableReflectionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) को कॉल करता है और -100% स्केल के साथ reflection को लंबवत फ़्लिप करता है। यह 0.5‑पॉइंट ब्लर radius और 4.72‑पॉइंट दूरी का उपयोग करता है। अपारदर्शिता 60% से 0.9% तक घटती है, जो positions 0% और 60% के बीच reflection पर लागू होती है:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -193,15 +195,15 @@ try {
 }
 ```
 
-परिणामस्वरूप टेक्स्ट:
+![रिफ्लेक्शन इफ़ेक्ट](reflection_effect.png)
 
-![परावर्तन प्रभाव](reflection_effect.png)
+ग्रेडिएंट स्थितियों, अपारदर्शिता मानों, और फ़ेड एंगल्स की दृश्य तुलना के लिए देखें [रिफ्लेक्शन फ़ेड को नियंत्रित करें](/slides/hi/nodejs-java/shape-effect/#control-the-reflection-fade).
 
-### **ग्लो प्रभाव लागू करें**
+### **ग्लो इफ़ेक्ट्स लागू करें**
 
-ग्लो टेक्स्ट के चारों ओर एक कोमल रंगीन आउटलाइन जोड़ता है। आप इसका रंग, अपारदर्शिता और रेडियस समायोजित करके प्रभाव को नियंत्रित कर सकते हैं।
+एक glow टेक्स्ट के चारों ओर एक नरम रंगीन outline जोड़ता है। इफ़ेक्ट को नियंत्रित करने के लिए उसके रंग, अपारदर्शिता, और radius को समायोजित करें।
 
-यह उदाहरण [enableGlowEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) को कॉल करता है और 54 % अपारदर्शिता तथा 7 पॉइंट रेडियस वाला लाल ग्लो लागू करता है:
+यह उदाहरण [enableGlowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) को कॉल करता है और 54% अपारदर्शिता और 7 पॉइंट्स radius वाले लाल glow को लागू करता है:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -228,15 +230,13 @@ try {
 }
 ```
 
-परिणामस्वरूप टेक्स्ट:
+![ग्लो इफ़ेक्ट](glow_effect.png)
 
-![ग्लो प्रभाव](glow_effect.png)
+### **WordArt ट्रांसफ़ॉर्मेशन लागू करें**
 
-### **WordArt रूपांतरण लागू करें**
+WordArt ट्रांसफ़ॉर्मेशन टेक्स्ट ब्लॉक को मोड़ते, खींचते या विकृत करते हैं।
 
-WordArt रूपांतरण टेक्स्ट ब्लॉक को मोड़ते, खींचते या विकृत करते हैं।
-
-[setTransform](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/textframeformat/#setTransform) को [ArchUpPour](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) पर सेट करके पूरे टेक्स्ट फ्रेम को ऊपर की ओर वक्र बनाएं:
+पूरा टेक्स्ट फ़्रेम ऊपर की ओर घुमाने के लिए [setTransform](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTransform) को [ArchUpPour](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) पर सेट करें:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -256,19 +256,19 @@ try {
 }
 ```
 
-परिणामस्वरूप टेक्स्ट:
-
-![WordArt रूपांतरण](transform_effect.png)
+![WordArt ट्रांसफ़ॉर्मेशन](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Node.js via Java पूर्वनिर्धारित [रूपांतरण प्रकार](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/textshapetype/) का सेट प्रदान करता है।
+
+Aspose.Slides for Node.js via Java पूर्वनिर्धारित [ट्रांसफ़ॉर्मेशन प्रकार](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/) प्रदान करता है।
+
 {{% /alert %}}
 
-### **आकार और टेक्स्ट पर 3D प्रभाव लागू करें**
+### **आकार और टेक्स्ट पर 3D इफ़ेक्ट्स लागू करें**
 
-आप आकार या उसके टेक्स्ट पर 3D प्रभाव लगा सकते हैं। बिवेल, एक्सट्रूज़न, लाइटिंग और कैमरा सेटिंग्स परिणामस्वरूप उपस्थिति को नियंत्रित करती हैं।
+आप एक shape या उसके टेक्स्ट पर 3D इफ़ेक्ट्स लागू कर सकते हैं। बीवेल्स, एक्सट्रूज़न, लाइटिंग, और कैमरा सेटिंग्स परिणामस्वरुप उपस्थिति को नियंत्रित करती हैं।
 
-निम्न उदाहरण [ThreeDFormat](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/threedformat/) का उपयोग करके आयत में वृत्ताकार बिवेल, नारंगी एक्सट्रूज़न और गहरे लाल कॉर्नर जोड़ता है। बिवेल आयाम, एक्सट्रूज़न ऊँचाई, कॉर्नर चौड़ाई और गहराई पॉइंट्स में मापे जाते हैं। प्लास्टिक सामग्री, Z‑अक्ष के चारों ओर 40 डिग्री रोटेटेड बैलेंस्ड लाइटिंग और परस्पेक्टिव कैमरा इसकी उपस्थिति को परिभाषित करते हैं:
+निम्नलिखित उदाहरण [ThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/) का उपयोग करके आयत में गोलाकार बीवेल्स, नारंगी एक्सट्रूज़न, और डार्क रेड कंटूर जोड़ता है। बीवेल आयाम, एक्सट्रूज़न ऊँचाई, कंटूर चौड़ाई, और गहराई पॉइंट्स में मापी जाती है। प्लास्टिक सामग्री, Z अक्ष के चारों ओर 40 डिग्री घुमाया गया संतुलित लाइटिंग, और एक पर्सपेक्टिव कैमरा उसकी उपस्थिति को परिभाषित करते हैं:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -311,11 +311,9 @@ try {
 }
 ```
 
-परिणामस्वरूप आकार:
+![shape 3D इफ़ेक्ट](shape_3D_effect.png)
 
-![आकार 3D प्रभाव](shape_3D_effect.png)
-
-यह उदाहरण टेक्स्ट पर समान 3D फ़ॉर्मेटिंग लागू करता है, इसके लिए [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) का उपयोग किया जाता है। छोटे बिवेल अक्षर किनारों को आकार देते हैं, जबकि एक्सट्रूज़न और लाइटिंग टेक्स्ट को गहराई देते हैं:
+यह उदाहरण [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) के माध्यम से टेक्स्ट पर समान 3D फ़ॉर्मेटिंग लागू करता है। छोटे बीवेल्स अक्षर किनारों को आकार देते हैं, जबकि एक्सट्रूज़न और लाइटिंग टेक्स्ट को गहराई प्रदान करती हैं:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -359,32 +357,36 @@ try {
 }
 ```
 
-परिणामस्वरूप टेक्स्ट:
-
-![टेक्स्ट 3D प्रभाव](text_3D_effect.png)
+![टेक्स्ट 3D इफ़ेक्ट](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-टेक्स्ट या उसके आकार पर 3D प्रभावों का अनुप्रयोग—और इन प्रभावों के बीच की परस्पर क्रिया—विशिष्ट नियमों द्वारा निर्धारित होती है। विचार करें कि टेक्स्ट और उसे सम्मिलित करने वाला आकार दोनों एक ही दृश्य में हैं। 3D प्रभाव में वस्तु का 3D प्रतिनिधित्व और वह दृश्य शामिल है जिसमें वह रखा गया है।
 
-- यदि दोनों आकार और टेक्स्ट के लिए दृश्य निर्धारित किया गया है, तो आकार का दृश्य प्राथमिकता लेता है और टेक्स्ट का दृश्य अनदेखा किया जाता है।
-- यदि आकार का अपना दृश्य नहीं है लेकिन उसके पास 3D प्रतिनिधित्व है, तो टेक्स्ट का दृश्य उपयोग किया जाता है।
-- यदि आकार में बिल्कुल भी 3D प्रभाव नहीं है, तो इसे समतल माना जाता है, और 3D प्रभाव केवल टेक्स्ट पर लागू होता है।
+टेक्स्ट या उनके shapes पर 3D इफ़ेक्ट्स का अनुप्रयोग—और इन इफ़ेक्ट्स के बीच अंतःक्रिया—विशिष्ट नियमों द्वारा शासित होती है। उन दोनों को शामिल करने वाले एक दृश्य की कल्पना करें जिसमें टेक्स्ट और उसे सम्मिलित करने वाला shape है। एक 3D इफ़ेक्ट ऑब्जेक्ट के 3D प्रतिनिधित्व और उस दृश्य को शामिल करता है जिसमें वह रखा गया है।
 
-ये व्यवहार [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/threedformat/#getLightRig) और [ThreeDFormat.getCamera](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/threedformat/#getCamera) विधियों से संबंधित हैं।
+- यदि shape और टेक्स्ट दोनों के लिए एक scene सेट किया गया है, तो shape का scene प्राथमिकता लेता है और टेक्स्ट का scene अनुपालन नहीं किया जाता।
+- यदि shape का अपना scene नहीं है लेकिन उसका 3D प्रतिनिधित्व है, तो टेक्स्ट का scene उपयोग किया जाता है।
+- यदि shape में कोई भी 3D इफ़ेक्ट नहीं है, तो उसे फ्लैट माना जाता है, और 3D इफ़ेक्ट केवल टेक्स्ट पर लागू होता है।
+
+ये व्यवहार [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getLightRig) और [ThreeDFormat.getCamera](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getCamera) विधियों से संबंधित हैं।
+
 {{% /alert %}}
 
-टेक्स्ट को सपाट और पठनीय रखने के साथ-साथ उसके आकार के 3D फ़ॉर्मेटिंग को बनाए रखने के लिए, दोनों सेटिंग्स की तुलना और एक पूर्ण JavaScript उदाहरण के लिए देखें [Keep Text Flat on a 3D Shape](/slides/hi/nodejs-java/3d-presentation/)।
+टेक्स्ट को फ्लैट और पठनीय रखकर उसके shape के 3D फ़ॉर्मेटिंग को बनाए रखने के लिए, दोनों सेटिंग्स की तुलना और पूर्ण JavaScript उदाहरण के लिए देखें [3D Shape पर टेक्स्ट को फ्लैट रखें](/slides/hi/nodejs-java/3d-presentation/)।
 
-## **अक्सर पूछे जाने वाले प्रश्न**
+## **प्रश्नोत्तर**
 
-**क्या मैं WordArt प्रभावों को विभिन्न फ़ॉन्ट या स्क्रिप्ट (जैसे Arabic, Chinese) के साथ उपयोग कर सकता हूँ?**  
-हाँ, Aspose.Slides for Node.js via Java Unicode का समर्थन करता है और सभी प्रमुख फ़ॉन्ट तथा स्क्रिप्ट के साथ काम करता है। शैडो, फ़िल और आउटलाइन जैसे WordArt प्रभाव भाषा की परवाह किए बिना लागू किए जा सकते हैं, हालांकि फ़ॉन्ट की उपलब्धता और रेंडरिंग सिस्टम फ़ॉन्ट पर निर्भर हो सकती है।
+**क्या मैं WordArt इफ़ेक्ट्स को विभिन्न फ़ॉन्ट्स या स्क्रिप्ट्स (जैसे, Arabic, Chinese) के साथ उपयोग कर सकता हूँ?**
 
-**क्या मैं स्लाईड मास्टर तत्वों पर WordArt प्रभाव लागू कर सकता हूँ?**  
-हाँ, आप मास्टर स्लाइड्स पर स्थित आकारों, जैसे शीर्षक प्लेसहोल्डर, फुटर या बैकग्राउंड टेक्स्ट, पर WordArt प्रभाव लागू कर सकते हैं। मास्टर लेआउट में किए गए परिवर्तन सभी संबंधित स्लाइड्स में परिलक्षित होंगे।
+हाँ, Aspose.Slides for Node.js via Java Unicode का समर्थन करता है और सभी प्रमुख फ़ॉन्ट्स और स्क्रिप्ट्स के साथ काम करता है। WordArt इफ़ेक्ट्स जैसे शैडो, फ़िल, और outline भाषा की परवाह किए बिना लागू किए जा सकते हैं, हालांकि फ़ॉन्ट की उपलब्धता और रेंडरिंग सिस्टम फ़ॉन्ट्स पर निर्भर हो सकती है।
 
-**क्या WordArt प्रभाव प्रस्तुति फ़ाइल के आकार को प्रभावित करते हैं?**  
-थोड़ा। शैडो, ग्लो और ग्रेडिएंट फ़िल जैसे WordArt प्रभाव स्वरूपण मेटाडेटा जोड़ते हैं, जिससे फ़ाइल आकार में हल्का वृद्धि हो सकता है, लेकिन आमतौर पर यह नगण्य रहता है।
+**क्या मैं स्लाइड मास्टर तत्वों पर WordArt इफ़ेक्ट्स लागू कर सकता हूँ?**
 
-**क्या मैं प्रस्तुति को सहेजे बिना WordArt प्रभावों का परिणाम पूर्वावलोकन कर सकता हूँ?**  
-हाँ, आप WordArt वाले स्लाइड्स को छवियों (जैसे PNG, JPEG) में रेंडर कर सकते हैं, इसके लिए [Slide.getImage](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/slide/#getImage) का उपयोग करें, या व्यक्तिगत आकारों को रेंडर करने के लिए [Shape.getImage](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/shape/#getImage) का उपयोग करें। यह आपको पूर्ण प्रस्तुति सहेजने या निर्यात करने से पहले मेमोरी या स्क्रीन पर परिणाम का पूर्वावलोकन करने देता है।
+हाँ, आप मास्टर स्लाइड्स पर शैप्स, जैसे टाइटल प्लेहोल्डर्स, फुटर्स, या बैकग्राउंड टेक्स्ट, पर WordArt इफ़ेक्ट्स लागू कर सकते हैं। मास्टर लेआउट में किए गए परिवर्तन सभी संबंधित स्लाइड्स में परिलक्षित होंगे।
+
+**क्या WordArt इफ़ेक्ट्स प्रस्तुति फ़ाइल आकार को प्रभावित करते हैं?**
+
+थोड़ी मात्रा में। शैडो, ग्लो, और ग्रेडिएंट फ़िल जैसे WordArt इफ़ेक्ट्स फ़ॉर्मेटिंग मेटाडेटा जोड़ने के कारण फ़ाइल आकार को हल्का बढ़ा सकते हैं, लेकिन अंतर आमतौर पर नगण्य होता है।
+
+**क्या मैं WordArt इफ़ेक्ट्स का परिणाम बिना प्रस्तुति को सहेजे पूर्वावलोकन कर सकता हूँ?**
+
+हाँ, आप WordArt वाले स्लाइड्स को छवियों (जैसे PNG, JPEG) में रेंडर कर सकते हैं [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage) का उपयोग करके, या व्यक्तिगत शैप्स को रेंडर कर सकते हैं [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) से। इससे आप पूर्ण प्रस्तुति को सहेजे या निर्यात करने से पहले मेमोरी या स्क्रीन पर परिणाम का पूर्वावलोकन कर सकते हैं।

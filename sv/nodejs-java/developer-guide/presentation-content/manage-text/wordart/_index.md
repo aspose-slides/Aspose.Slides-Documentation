@@ -1,5 +1,5 @@
 ---
-title: Skapa och tillämpa WordArt-effekter i Node.js
+title: Skapa och tillämpa WordArt‑effekter i Node.js
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,29 +7,29 @@ url: /sv/nodejs-java/wordart/
 keywords:
 - WordArt
 - skapa WordArt
-- WordArt-mall
-- WordArt-effekt
+- WordArt‑mall
+- WordArt‑effekt
 - skuggeffekt
 - reflektionseffekt
 - glödeffekt
-- WordArt-transformation
-- 3D-effekt
+- WordArt‑transformation
+- 3D‑effekt
 - yttre skuggeffekt
 - inre skuggeffekt
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Skapa och anpassa WordArt-effekter i Aspose.Slides för Node.js via Java. Denna steg-för-steg-guide hjälper utvecklare att förbättra presentationer med professionell text i Node.js."
+description: "Skapa och anpassa WordArt‑effekter i Aspose.Slides för Node.js via Java. Denna steg‑för‑steg‑guide hjälper utvecklare att förbättra presentationer med professionell text i Node.js."
 ---
 ## **Översikt**
 
-WordArt‑effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Denna artikel förklarar hur du skapar och anpassar dessa effekter i PowerPoint‑presentationer med Aspose.Slides för Node.js via Java, utan att Microsoft Office är installerat.
+WordArt‑effekter låter dig utforma text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Den här artikeln förklarar hur du skapar och anpassar dessa effekter i PowerPoint‑presentationer med Aspose.Slides för Node.js via Java, utan att Microsoft Office är installerat.
 
 ## **Skapa en enkel WordArt‑mall och tillämpa den på text**
 
 Följande exempel bygger en enkel WordArt‑stil genom att ange text, teckensnitt, mönsterfyllning och kontur.
 
-Varje exempel skapar en ny presentation och lägger till en rektangel på den första bilden; ingen indatafil krävs. Det första exemplet anger texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
+Varje exempel skapar en ny presentation och lägger till en rektangel på den första bilden; ingen indatafil krävs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Ställ in teckensnittet till Arial Black på 36 punkter för att göra formateringen mer märkbar:
+Ställ in teckensnittet till Arial Black med 36 punkter för att göra formateringen mer märkbar:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Tillämpa ett [SmallGrid](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/patternstyle/#SmallGrid)-mönster med en mörkorange förgrund och en vit bakgrund, lägg sedan till en svart textkontur med en bredd på 1 punkt:
+Applicera ett [SmallGrid](https://reference.aspose.com/slides/nodejs-java/aspose.slides/patternstyle/#SmallGrid)-mönster med en mörkorange förgrund och en vit bakgrund, lägg sedan till en svart textkontur med en bredd på 1 punkt:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -103,7 +103,7 @@ try {
 
 Den resulterande texten:
 
-![The simple WordArt template](WordArt_template.png)
+![Den enkla WordArt‑mallen](WordArt_template.png)
 
 ## **Tillämpa andra WordArt‑effekter**
 
@@ -111,9 +111,9 @@ Följande exempel visar hur man tillämpar skuggor, reflektioner, glöd, transfo
 
 ### **Tillämpa yttre skuggeffekter**
 
-En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpegrad, skala och skevning.
+En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpegrad, skala och skevhet.
 
-Detta exempel anropar [enableOuterShadowEffect](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) och anger en svart skugga med en oskärpegrad på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skalavärden på 100 bevarar skuggans storlek, medan horisontell skevning vinklar den 20 grader. Alfa‑transformen sätter dess opacitet till 32%:
+Detta exempel anropar [enableOuterShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) och sätter en svart skugga med en oskärpegrad på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skala‑värden på 100 bevarar skuggans storlek, medan horisontell skevhet lutar den 20 grader. Alfa‑transformen sätter dess opacitet till 32%:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -148,18 +148,18 @@ try {
 
 Den resulterande texten:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![Den yttre skuggeffekten](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- När yttre och förinställda skuggor används tillsammans, tillämpas endast den yttre skuggan.
-- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 dubblas effekten, medan i PowerPoint 2007 appliceras endast den yttre skuggan.
+- När yttre och förinställda skuggor används tillsammans appliceras endast den yttre skuggan.
+- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 fördubblas effekten, medan i PowerPoint 2007 endast den yttre skuggan appliceras.
 {{% /alert %}}
 
 ### **Tillämpa reflektionseffekter**
 
-En reflektion skapar en spegelvänd kopia av texten. Justera dess position, skala, oskärpa och opacitet för att kontrollera dess utseende.
+En reflektion skapar en spegelvänd kopia av texten. Justera dess position, skala, oskärpa och opacitet för att styra dess utseende.
 
-Detta exempel anropar [enableReflectionEffect](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) och vänder reflektionen vertikalt med en skala på -100%. Det använder en oskärpegrad på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60% till 0,9% mellan positionerna 0% och 60% längs reflektionen:
+Detta exempel anropar [enableReflectionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) och vänder reflektionen vertikalt med en skala på -100 %. Det använder en oskärpegrad på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60 % till 0,9 % mellan positionerna 0 % och 60 % längs reflektionen:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -195,13 +195,15 @@ try {
 
 Den resulterande texten:
 
-![The Reflection effect](reflection_effect.png)
+![Reflektionseffekten](reflection_effect.png)
 
-### **Tillämpa glödeffekter**
+För en visuell jämförelse av gradientpositioner, opacitetsvärden och toningsvinklar, se [Styr reflektionens toning](/slides/sv/nodejs-java/shape-effect/#control-the-reflection-fade).
 
-Ett glöd ger en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att kontrollera effekten.
+### **Tillämpa glöd‑effekter**
 
-Detta exempel anropar [enableGlowEffect](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) och tillämpar ett rött glöd med 54% opacitet och en radie på 7 punkter:
+En glöd lägger till en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att kontrollera effekten.
+
+Detta exempel anropar [enableGlowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) och applicerar en röd glöd med 54 % opacitet och en radie på 7 punkter:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -230,13 +232,13 @@ try {
 
 Den resulterande texten:
 
-![The Glow effect](glow_effect.png)
+![Glöd‑effekten](glow_effect.png)
 
 ### **Tillämpa WordArt‑transformationer**
 
-WordArt‑transformationer böjer, sträcker eller deformerar ett textblock.
+WordArt‑transformationer böjer, sträcker eller vrider en textblock.
 
-Sätt [setTransform](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/textframeformat/#setTransform) till [ArchUpPour](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) för att kurva hela textramen uppåt:
+Använd [setTransform](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTransform) till [ArchUpPour](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) för att böja hela textramen uppåt:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -258,17 +260,17 @@ try {
 
 Den resulterande texten:
 
-![The WordArt transformation](transform_effect.png)
+![WordArt‑transformationen](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides för Node.js via Java tillhandahåller en uppsättning fördefinierade [transformationstyper](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/textshapetype/).
+Aspose.Slides för Node.js via Java tillhandahåller en uppsättning fördefinierade [transformationstyper](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **Tillämpa 3D‑effekter på former och text**
 
-Du kan tillämpa 3D‑effekter på en form eller på dess text. Fasar, extrudering, belysning och kamerainställningar styr det resulterande utseendet.
+Du kan tillämpa 3D‑effekter på en form eller på dess text. Avfasningar, extrusion, belysning och kamerainställningar styr det resulterande utseendet.
 
-Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/threedformat/) för att lägga till cirkulära fasar, orange extrudering och en mörkröd kontur till rektangeln. Fasernas dimensioner, extruderingshöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader runt Z‑axeln och en perspektivkamera definierar dess utseende:
+Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/) för att lägga till cirkulära avfasningar, orange extrusion och en mörkröd kontur till rektangeln. Avfasningsdimensioner, extrusionhöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader runt Z‑axeln, och en perspektivkamera definierar dess utseende:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -313,9 +315,9 @@ try {
 
 Den resulterande formen:
 
-![The shape 3D effect](shape_3D_effect.png)
+![Formens 3D‑effekt](shape_3D_effect.png)
 
-Detta exempel tillämpar liknande 3D‑formatering på texten via [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat). Mindre fasar formar bokstavskanterna, medan extrudering och belysning ger texten djup:
+Detta exempel tillämpar liknande 3D‑formatering på texten via [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat). Mindre avfasningar formar bokstavskanter, medan extrusion och belysning ger texten djup:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -361,34 +363,34 @@ try {
 
 Den resulterande texten:
 
-![The text 3D effect](text_3D_effect.png)
+![Textens 3D‑effekt](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Tillämpning av 3D‑effekter på text eller deras former — och interaktionen mellan dessa effekter — styrs av specifika regler. Tänk på en scen som involverar både text och den form som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och den scen där den placeras.
+Tillämpning av 3D‑effekter på text eller deras former — och interaktionen mellan dessa effekter — styrs av specifika regler. Tänk på en scen som involverar både text och formen som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och scenen där det är placerat.
 
-- Om en scen är inställd för både formen och texten, har formens scen företräde och textens scen ignoreras.
-- Om formen saknar sin egen scen men har en 3D‑representation, används textens scen.
-- Om formen inte har någon 3D‑effekt alls behandlas den som platt, och 3D‑effekten tillämpas endast på texten.
+- Om en scen är inställd för både formen och texten, får formens scen prioritet och textens scen ignoreras.
+- Om formen saknar egen scen men har en 3D‑representation, används textens scen.
+- Om formen inte har någon 3D‑effekt alls, behandlas den som platt, och 3D‑effekten appliceras endast på texten.
 
-Detta beteende relaterar till metoderna [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/threedformat/#getLightRig) och [ThreeDFormat.getCamera](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/threedformat/#getCamera).
+Dessa beteenden relaterar till [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getLightRig)- och [ThreeDFormat.getCamera](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getCamera)-metoderna.
 {{% /alert %}}
 
-För att hålla texten platt och läsbar samtidigt som du behåller formens 3D‑formatering, se [Keep Text Flat on a 3D Shape](/slides/sv/nodejs-java/3d-presentation/) för en jämförelse av båda inställningarna och ett komplett JavaScript‑exempel.
+För att hålla texten platt och läsbar samtidigt som du behåller formens 3D‑formatering, se [Behåll text platt på en 3D‑form](/slides/sv/nodejs-java/3d-presentation/) för en jämförelse av båda inställningarna och ett komplett JavaScript‑exempel.
 
 ## **FAQ**
 
-**Kan jag använda WordArt‑effekter med olika teckensnitt eller skript (t.ex. arabiska, kinesiska)?**
+**Kan jag använda WordArt‑effekter med olika teckensnitt eller skript (t.ex. arabisk, kinesiska)?**
 
-Ja, Aspose.Slides för Node.js via Java stödjer Unicode och fungerar med alla större teckensnitt och skript. WordArt‑effekter såsom skugga, fyllning och kontur kan tillämpas oavsett språk, även om tillgänglighet och rendering av teckensnitt kan bero på systemets teckensnitt.
+Ja, Aspose.Slides för Node.js via Java stödjer Unicode och fungerar med alla större teckensnitt och skript. WordArt‑effekter såsom skugga, fyllning och kontur kan tillämpas oavsett språk, även om teckensnittstillgänglighet och rendering kan bero på systemets teckensnitt.
 
-**Kan jag tillämpa WordArt‑effekter på element i slide‑mastern?**
+**Kan jag tillämpa WordArt‑effekter på element i bildmaster?**
 
-Ja, du kan tillämpa WordArt‑effekter på former i master‑slides, inklusive titelplatshållare, sidfötter eller bakgrundstext. Ändringar som görs i master‑layouten kommer att återspeglas på alla associerade slides.
+Ja, du kan tillämpa WordArt‑effekter på former i bildmaster, inklusive titplatshållare, sidfötter eller bakgrundstext. Ändringar som görs i masterlayouten kommer att återspeglas i alla associerade bilder.
 
 **Påverkar WordArt‑effekter presentationsfilens storlek?**
 
-Lite grann. WordArt‑effekter som skuggor, glöd och gradientfyllningar kan något öka filstorleken på grund av extra formateringsmetadata, men skillnaden är vanligtvis försumbar.
+Lite grann. WordArt‑effekter som skuggor, glöd och gradientfyllningar kan öka filstorleken marginellt på grund av extra formateringsmetadata, men skillnaden är vanligtvis försumbar.
 
 **Kan jag förhandsgranska resultatet av WordArt‑effekter utan att spara presentationen?**
 
-Ja, du kan rendera slides som innehåller WordArt till bilder (t.ex. PNG, JPEG) med [Slide.getImage](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/slide/#getImage), eller rendera enskilda former med [Shape.getImage](https://reference.aspose.com/slides/sv/nodejs-java/aspose.slides/shape/#getImage). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.
+Ja, du kan rendera bilder som innehåller WordArt till bilder (t.ex. PNG, JPEG) med [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage), eller rendera enskilda former med [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage). Detta låter dig förhandsvisa resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.

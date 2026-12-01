@@ -1,12 +1,12 @@
 ---
-title: Vytvoření a použití WordArt efektů v C++
+title: Vytvoření a použití efektů WordArt v C++
 linktitle: WordArt
 type: docs
 weight: 110
 url: /cs/cpp/wordart/
 keywords:
 - WordArt
-- vytváření WordArt
+- vytvořit WordArt
 - šablona WordArt
 - efekt WordArt
 - efekt stínu
@@ -18,17 +18,17 @@ keywords:
 - efekt vnitřního stínu
 - C++
 - Aspose.Slides
-description: "Vytvořte a přizpůsobte WordArt efekty v Aspose.Slides pro C++. Tento krok-za-krokem průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v C++."
+description: "Vytvořte a přizpůsobte efekty WordArt v Aspose.Slides pro C++. Tento podrobný návod pomáhá vývojářům vylepšit prezentace profesionálním textem v C++."
 ---
 ## **Přehled**
 
-Efekty WordArt vám umožňují stylovat text pomocí výplní, obrysů, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvářet a přizpůsobovat tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides pro C++, aniž by byl nainstalován Microsoft Office.
+Efekty WordArt vám umožňují stylizovat text pomocí výplní, obrysů, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvářet a přizpůsobovat tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides pro C++, bez nainstalovaného Microsoft Office.
 
 ## **Vytvoření jednoduché šablony WordArt a její použití na text**
 
-Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, vzorové výplně a obrysu.
+Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, výplně vzorem a obrysu.
 
-Každý příklad vytvoří novou prezentaci a přidá obdélník na první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na „Aspose.Slides“. Pozice a rozměry tvaru jsou měřeny v bodech:
+Každý příklad vytvoří novou prezentaci a přidá obdélník na první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na "Aspose.Slides". Pozice a rozměry tvaru jsou měřeny v bodech:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Použijte vzor [SmallGrid](https://reference.aspose.com/slides/cs/cpp/aspose.slides/patternstyle/) s tmavě oranžovým popředím a bílým pozadím, poté přidejte černý obrys textu šířky 1 bod:
+Použijte vzor [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) s tmavě oranžovým popředím a bílým pozadím a poté přidejte černý obrys textu šířky 1 bod:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -146,11 +146,11 @@ Výsledný text:
 
 Následující příklady ukazují, jak aplikovat stíny, odrazy, záři, transformace a 3D efekty na text.
 
-### **Použití vnějších stínových efektů**
+### **Použití efektu vnějšího stínu**
 
-Vnější stín přidává hloubku tím, že umístí stín za text. Můžete přizpůsobit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a zkosení.
+Přidání vnějšího stínu zvyšuje hloubku umístěním stínu za text. Můžete upravit jeho barvu, směr, vzdálenost, poloměr rozmazání, měřítko a sklon.
 
-Tento příklad volá [EnableOuterShadowEffect](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovají velikost stínu, zatímco horizontální zkosení ji nakloní o 20 stupňů. Alfa transformace nastaví jeho neprůhlednost na 32%:
+Tento příklad volá [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) a nastaví černý stín s poloměrem rozmazání 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnota měřítka 100 zachovává velikost stínu, zatímco horizontální sklon ho nakloní o 20 stupňů. Alfa transformace nastaví jeho neprůhlednost na 32 %:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -208,15 +208,15 @@ Výsledný text:
 ![Efekt vnějšího stínu](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Když jsou použity vnější a přednastavené stíny současně, použije se pouze vnější stín.
-- Pokud jsou použity vnější a vnitřní stíny najednou, výsledek závisí na verzi PowerPointu. Například v PowerPointu 2013 se efekt zdvojí, zatímco v PowerPointu 2007 se použije pouze vnější stín.
+- Když jsou použity současně vnější a přednastavené stíny, použije se pouze vnější stín.
+- Pokud jsou současně použity vnější a vnitřní stíny, výsledek závisí na verzi PowerPointu. Například v PowerPointu 2013 je efekt dvojnásobný, zatímco v PowerPointu 2007 se použije pouze vnější stín.
 {{% /alert %}}
 
-### **Použití odrazových efektů**
+### **Použití efektu odrazu**
 
-Odraz vytvoří zrcadlovou kopii textu. Upravte jeho pozici, měřítko, rozostření a neprůhlednost, abyste řídili jeho vzhled.
+Odraz vytvoří zrcadlovou kopii textu. Nastavte jeho pozici, měřítko, rozostření a neprůhlednost, abyste ovládali jeho vzhled.
 
-Tento příklad volá [EnableReflectionEffect](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) a převrátí odraz vertikálně se měřítkem -100%. Používá poloměr rozostření 0.5 bodu a vzdálenost 4.72 bodu. Neprůhlednost klesá z 60% na 0.9% mezi pozicemi 0% a 60% podél odrazu:
+Tento příklad volá [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) a otočí odraz vertikálně se škálou -100 %. Používá poloměr rozmazání 0,5 bodu a vzdálenost 4,72 bodu. Nepřehlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -270,11 +270,13 @@ Výsledný text:
 
 ![Efekt odrazu](reflection_effect.png)
 
-### **Použití zářivých efektů**
+Pro vizuální srovnání pozic gradientu, hodnot neprůhlednosti a úhlů zeslabení, viz [Ovládání zeslabení odrazu](/slides/cs/cpp/shape-effect/#control-the-reflection-fade).
 
-Záře přidává měkký barevný obrys kolem textu. Upravte její barvu, neprůhlednost a poloměr, abyste řídili efekt.
+### **Použití efektu záře**
 
-Tento příklad volá [EnableGlowEffect](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ieffectformat/enablegloweffect/) a použije červenou záři s neprůhledností 54% a poloměrem 7 bodů:
+Záře přidává měkký barevný obrys kolem textu. Nastavte její barvu, neprůhlednost a poloměr, abyste ovlivnili efekt.
+
+Tento příklad volá [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) a použije červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
 
 ```cpp
 #include <drawing/color.h>
@@ -325,11 +327,11 @@ Výsledný text:
 
 ![Efekt záře](glow_effect.png)
 
-### **Použití WordArt transformací**
+### **Použití transformací WordArt**
 
-WordArt transformace ohýbají, roztahují nebo deformují blok textu.
+Transformace WordArt ohýbají, natahují nebo deformují blok textu.
 
-Nastavte [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cs/cpp/aspose.slides/itextframeformat/set_transform/) na [ArchUpPour](https://reference.aspose.com/slides/cs/cpp/aspose.slides/textshapetype/), aby se celý textový rámec zakřivil vzhůru:
+Nastavte [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) na [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/), aby se celý textový rámec zakřivil směrem vzhůru:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -355,17 +357,17 @@ textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 
 Výsledný text:
 
-![WordArt transformace](transform_effect.png)
+![Transformace WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides pro C++ poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/cs/cpp/aspose.slides/textshapetype/).
+Aspose.Slides pro C++ poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **Použití 3D efektů na tvary a text**
 
-Můžete aplikovat 3D efekty na tvar nebo na jeho text. Šikmé řezání, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
+Můžete aplikovat 3D efekty na tvar nebo na jeho text. Srážky, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
 
-Následující příklad používá [IThreeDFormat](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ithreedformat/) k přidání kulatých šikmých řezů, oranžové extruze a tmavě červeného obrysu k obdélníku. Rozměry šikmých řezů, výška extruze, šířka obrysu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
+Následující příklad používá [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) k přidání kruhových srážek, oranžové extruze a tmavě červeného konturu k obdélníku. Rozměry srážek, výška extruze, šířka konturu a hloubka jsou měřeny v bodech. Plastický materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -422,9 +424,11 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
+Výsledný tvar:
+
 ![3D efekt tvaru](shape_3D_effect.png)
 
-Tento příklad aplikuje podobné 3D formátování na text pomocí [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cs/cpp/aspose.slides/itextframeformat/get_threedformat/). Menší šikmé řezání tvarují hrany písmen, zatímco extruze a osvětlení dodávají textu hloubku:
+Tento příklad aplikuje podobné 3D formátování na text pomocí [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Menší srážky tvarují okraje písmen, zatímco extruze a osvětlení dodávají textu hloubku:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -484,34 +488,36 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
+Výsledný text:
+
 ![3D efekt textu](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aplikace 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízena specifickými pravidly. Zvažte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
+Použití 3D efektů na text nebo na jejich tvary — a interakce mezi těmito efekty — je řízeno konkrétními pravidly. Uvažujte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
 
-- Pokud je scéna nastavena jak pro tvar, tak pro text, scéna tvaru má přednost a scéna textu je ignorována.
+- Pokud je scéna nastavena jak pro tvar, tak pro text, má přednost scéna tvaru a scéna textu je ignorována.
 - Pokud tvar nemá vlastní scénu, ale má 3D reprezentaci, použije se scéna textu.
-- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se aplikuje pouze na text.
+- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se použije pouze na text.
 
-Tyto chování souvisejí s metodami [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ithreedformat/get_lightrig/) a [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ithreedformat/get_camera/).
+Tyto chování se vztahují k metodám [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) a [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Chcete‑li udržet text plochý a čitelný při zachování 3D formátování tvaru, podívejte se na [Keep Text Flat on a 3D Shape](/slides/cs/cpp/3d-presentation/) pro srovnání obou nastavení a kompletní C++ příklad.
+Pro zachování textu plochého a čitelného při zachování 3D formátování tvaru, viz [Udržení textu plochého na 3D tvaru](/slides/cs/cpp/3d-presentation/) pro srovnání obou nastavení a kompletní C++ příklad.
 
 ## **Často kladené otázky**
 
-**Mohu používat WordArt efekty s různými fonty nebo skripty (např. arabština, čínština)?**
+**Mohu používat efekty WordArt s různými fonty nebo skripty (např. arabština, čínština)?**
 
-Ano, Aspose.Slides pro C++ podporuje Unicode a funguje se všemi hlavními fonty a skripty. Efekty WordArt, jako stín, výplň a obrys, lze použít bez ohledu na jazyk, ačkoli dostupnost fontů a jejich vykreslení mohou záviset na systémových fontech.
+Ano, Aspose.Slides pro C++ podporuje Unicode a funguje se všemi hlavními fonty a skripty. Efekty WordArt, jako jsou stín, výplň a obrys, lze aplikovat bez ohledu na jazyk, i když dostupnost fontů a jejich vykreslování mohou záviset na systémových fontech.
 
-**Mohu aplikovat WordArt efekty na prvky master slide?**
+**Mohu aplikovat efekty WordArt na prvky hlavního snímku?**
 
-Ano, můžete aplikovat WordArt efekty na tvary na master slide, včetně zástupných symbolů pro titul, zápatí nebo text na pozadí. Změny provedené v rozložení masteru se projeví na všech přidružených slidech.
+Ano, můžete aplikovat efekty WordArt na tvary v hlavních snímcích, včetně zástupců titulku, zápatí nebo textu na pozadí. Změny provedené v rozvržení hlavního snímku se projeví ve všech souvisejících snímcích.
 
-**Ovlivňují WordArt efekty velikost souboru prezentace?**
+**Ovlivňují efekty WordArt velikost souboru prezentace?**
 
-Mírně. WordArt efekty, jako stíny, záře a gradientové výplně, mohou o něco zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
+Mírně. Efekty WordArt, jako jsou stíny, záře a výplně gradientem, mohou mírně zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
 
-**Mohu si prohlédnout výsledek WordArt efektů bez ukládání prezentace?**
+**Mohu si prohlédnout výsledek efektů WordArt bez uložení prezentace?**
 
-Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [ISlide::GetImage](https://reference.aspose.com/slides/cs/cpp/aspose.slides/islide/getimage/), nebo vykreslit jednotlivé tvary pomocí [IShape::GetImage](https://reference.aspose.com/slides/cs/cpp/aspose.slides/ishape/getimage/). To vám umožní náhled výsledku v paměti nebo na obrazovce před uložením či exportem celé prezentace.
+Ano, můžete vykreslovat snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), nebo vykreslovat jednotlivé tvary pomocí [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). To vám umožní předzobrazit výsledek v paměti nebo na obrazovce před uložením či exportem celé prezentace.

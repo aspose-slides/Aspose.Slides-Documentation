@@ -1,5 +1,5 @@
 ---
-title: ایجاد و اعمال افکت‌های WordArt در .NET
+title: ایجاد و اعمال اثرهای WordArt در .NET
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,29 +7,29 @@ url: /fa/net/wordart/
 keywords:
 - WordArt
 - ایجاد WordArt
-- قالب WordArt
-- افکت WordArt
-- افکت سایه
-- افکت انعکاس
-- افکت نوردهی
-- تغییر شکل WordArt
-- افکت 3بعدی
-- افکت سایه بیرونی
-- افکت سایه داخلی
+- الگوی WordArt
+- اثر WordArt
+- اثر سایه
+- اثر بازتاب
+- اثر تابش
+- تبدیل WordArt
+- اثر 3D
+- اثر سایه خارجی
+- اثر سایه داخلی
 - .NET
 - C#
 - Aspose.Slides
-description: "ایجاد و سفارشی‌سازی افکت‌های WordArt در Aspose.Slides برای .NET. این راهنمای گام‌به‌گام به توسعه‌دهندگان کمک می‌کند تا ارائه‌ها را با متن حرفه‌ای در C# بهبود دهند."
+description: ایجاد و سفارشی‌سازی اثرهای WordArt در Aspose.Slides برای .NET. این راهنمای گام‌به‌گام به توسعه‌دهندگان کمک می‌کند تا ارائه‌ها را با متن حرفه‌ای در C# ارتقا دهند.
 ---
-## **بررسی کلی**
+## **نمای کلی**
 
-WordArt effects به شما امکان می‌دهند متن را با پرکننده‌ها، خطوط دور، سایه‌ها، انعکاس‌ها، نوردهی، تغییر شکل‌ها و قالب‌بندی سه‌بعدی استایل کنید. این مقاله توضیح می‌دهد چگونه این افکت‌ها را در ارائه‌های PowerPoint با استفاده از Aspose.Slides برای .NET ایجاد و سفارشی کنید، بدون نصب Microsoft Office.
+اثرهای WordArt به شما امکان می‌دهند متن را با پرکننده‌ها، خطوط دور، سایه‌ها، بازتاب‌ها، تابش، تغییر شکل و قالب‌بندی 3D استایل کنید. این مقاله توضیح می‌دهد چگونه می‌توانید این اثرها را در ارائه‌های PowerPoint با استفاده از Aspose.Slides برای .NET، بدون نصب Microsoft Office، ایجاد و سفارشی کنید.
 
-## **ایجاد یک قالب ساده WordArt و اعمال آن بر متن**
+## **ایجاد یک قالب WordArt ساده و اعمال آن بر متن**
 
-مثال‌های زیر یک سبک ساده WordArt را با تنظیم متن، قلم، پرکردن الگو و خطوط دور ایجاد می‌کنند.
+مثال‌های زیر یک استایل ساده WordArt را با تنظیم متن، قلم، پرکننده الگو و خط دور می‌سازند.
 
-هر مثال یک ارائه جدید ایجاد می‌کند و یک مستطیل به اسلاید اول آن اضافه می‌نماید؛ نیازی به فایل ورودی نیست. مثال اول متن را به "Aspose.Slides" تنظیم می‌کند. موقعیت و ابعاد شکل بر حسب پوینت اندازه‌گیری می‌شوند:
+هر مثال یک ارائه جدید ایجاد می‌کند و یک مستطیل را به اولین اسلاید آن اضافه می‌کند؛ نیازی به فایل ورودی نیست. مثال اول متن را به «Aspose.Slides» تنظیم می‌کند. موقعیت و ابعاد شکل بر حسب پوینت اندازه‌گیری می‌شود:
 
 ```cs
 using Aspose.Slides;
@@ -44,7 +44,7 @@ var portion = textFrame.Paragraphs[0].Portions[0];
 portion.Text = "Aspose.Slides";
 ```
 
-قلم را به Arial Black با اندازه 36 پوینت تنظیم کنید تا قالب‌بندی واضح‌تر شود:
+قلم را به Arial Black با اندازه 36 پوینت تنظیم کنید تا قالب‌بندی بیشتر دیده شود:
 
 ```cs
 using Aspose.Slides;
@@ -60,7 +60,7 @@ portion.PortionFormat.LatinFont = new FontData("Arial Black");
 portion.PortionFormat.FontHeight = 36;
 ```
 
-یک الگوی [SmallGrid](https://reference.aspose.com/slides/fa/net/aspose.slides/patternstyle/) با پیش‌زمینه نارنجی تیره و زمینه سفید اعمال کنید، سپس یک خطوط دور متنی سیاه با عرض 1 پوینت اضافه کنید:
+یک الگوی [SmallGrid](https://reference.aspose.com/slides/net/aspose.slides/patternstyle/) با پیش‌زمینه نارنجی تیره و پس‌زمینه سفید اعمال کنید، سپس یک خط دور سیاه برای متن با عرض 1 پوینت اضافه کنید:
 
 ```cs
 using System.Drawing;
@@ -90,15 +90,15 @@ portion.PortionFormat.LineFormat.FillFormat.SolidFillColor.Color = Color.Black;
 
 ![قالب ساده WordArt](WordArt_template.png)
 
-## **اعمال افکت‌های دیگر WordArt**
+## **اعمال دیگر اثرات WordArt**
 
-مثال‌های زیر نحوه اعمال سایه‌ها، انعکاس‌ها، نوردهی، تغییر شکل‌ها و افکت‌های سه‌بعدی بر متن را نشان می‌دهند.
+مثال‌های زیر نشان می‌دهند چگونه می‌توانید سایه‌ها، بازتاب‌ها، تابش، تبدیلات و اثرات 3D را به متن اعمال کنید.
 
-### **اعمال افکت سایه بیرونی**
+### **اعمال اثرات سایه خارجی**
 
-سایه بیرونی با قرار دادن سایه‌ای پشت متن عمق می‌بخشد. می‌توانید رنگ، جهت، فاصله، شعاع تاری، مقیاس و کج‌شدگی آن را سفارشی کنید.
+سایه خارجی با قرار دادن سایه پشت متن عمق می‌افزاید. می‌توانید رنگ، جهت، فاصله، شعاع تار، مقیاس و تکانش آن را سفارشی کنید.
 
-این مثال [EnableOuterShadowEffect](https://reference.aspose.com/slides/fa/net/aspose.slides/effectformat/enableoutershadoweffect/) را فراخوانی می‌کند و یک سایهٔ سیاه با شعاع تاری 4 پوینت، جهت 230 درجه و فاصله 30 پوینت تنظیم می‌نماید. مقادیر مقیاس 100 اندازهٔ سایه را حفظ می‌کند، در حالی که کج‑شدگی افقی آن را 20 درجه می‌چرخاند. تبدیل آلفا شفافیت آن را به 32% تنظیم می‌کند:
+این مثال [EnableOuterShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableoutershadoweffect/) را فراخوانی می‌کند و یک سایه سیاه با شعاع تار 4 پوینت، جهت 230 درجه و فاصله 30 پوینت تنظیم می‌کند. مقادیر مقیاس 100 سایز سایه را حفظ می‌کند، در حالی که تکانش افقی آن را 20 درجه می‌چرخاند. تبدیل آلفا شفافیت را به 32٪ تنظیم می‌کند:
 
 ```cs
 using System.Drawing;
@@ -128,18 +128,18 @@ portion.PortionFormat.EffectFormat.OuterShadowEffect.ShadowColor.ColorTransform.
 
 متن حاصل:
 
-![افکت سایه بیرونی](outer_shadow_effect.png)
+![اثر سایه خارجی](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- وقتی سایه‌های بیرونی و از پیش تعیین‌شده با هم استفاده شوند، فقط سایهٔ بیرونی اعمال می‌شود.
-- اگر سایه‌های بیرونی و داخلی به‌طور همزمان استفاده شوند، اثر نهایی به نسخهٔ PowerPoint بستگی دارد. به‌عنوان مثال، در PowerPoint 2013 اثر دو برابر می‌شود، در حالی که در PowerPoint 2007 فقط سایهٔ بیرونی اعمال می‌شود.
+- وقتی سایه‌های خارجی و پیش‌تنظیم شده همزمان استفاده شوند، تنها سایه خارجی اعمال می‌شود.
+- اگر سایه‌های خارجی و داخلی همزمان باشند، اثر نهایی به نسخه PowerPoint بستگی دارد؛ برای مثال در PowerPoint 2013 اثر دو برابر می‌شود، در حالی که در PowerPoint 2007 فقط سایه خارجی اعمال می‌شود.
 {{% /alert %}}
 
-### **اعمال افکت انعکاس**
+### **اعمال اثرات بازتاب**
 
-انعکاس یک نسخهٔ آینه‌ای از متن ایجاد می‌کند. می‌توانید موقعیت، مقیاس، تاری و شفافیت آن را تنظیم کنید تا ظاهر آن را کنترل کنید.
+بازتاب یک نسخهٔ آینه‌ای از متن ایجاد می‌کند. می‌توانید موقعیت، مقیاس، تاری و شفافیت آن را برای کنترل ظاهر تنظیم کنید.
 
-این مثال [EnableReflectionEffect](https://reference.aspose.com/slides/fa/net/aspose.slides/effectformat/enablereflectioneffect/) را فراخوانی می‌کند و انعکاس را به صورت عمودی با مقیاس -100٪ می‌چرخاند. از شعاع تاری 0.5 پوینت و فاصله 4.72 پوینت استفاده می‌کند. شفافیت بین موقعیت‌های 0٪ و 60٪ در طول انعکاس از 60٪ به 0.9٪ کاهش می‌یابد:
+این مثال [EnableReflectionEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablereflectioneffect/) را فراخوانی می‌کند و بازتاب را به صورت عمودی با مقیاس -100٪ برعکس می‌کند. از شعاع تار 0.5 پوینت و فاصله 4.72 پوینت استفاده می‌کند. شفافیت بین موقعیت‌های 0٪ و 60٪ در طول بازتاب از 60٪ به 0.9٪ کاهش می‌یابد:
 
 ```cs
 using Aspose.Slides;
@@ -169,13 +169,15 @@ portion.PortionFormat.EffectFormat.ReflectionEffect.RectangleAlign = RectangleAl
 
 متن حاصل:
 
-![افکت انعکاس](reflection_effect.png)
+![اثر بازتاب](reflection_effect.png)
 
-### **اعمال افکت نوردهی**
+برای مقایسهٔ بصری موقعیت‌های گرادیان، مقادیر شفافیت و زوایای محو شدن، به [Control the Reflection Fade](/slides/fa/net/shape-effect/#control-the-reflection-fade) مراجعه کنید.
 
-نوردهی یک خط دور نرم و رنگی در اطراف متن اضافه می‌کند. می‌توانید رنگ، شفافیت و شعاع آن را تنظیم کنید تا افکت را کنترل نمایید.
+### **اعمال اثرات تابش**
 
-این مثال [EnableGlowEffect](https://reference.aspose.com/slides/fa/net/aspose.slides/effectformat/enablegloweffect/) را فراخوانی می‌کند و یک نوردهی قرمز با شفافیت 54% و شعاع 7 پوینت اعمال می‌نماید:
+تابش یک خط دور نرم و رنگی دور متن اضافه می‌کند. می‌توانید رنگ، شفافیت و شعاع آن را تنظیم کنید.
+
+این مثال [EnableGlowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablegloweffect/) را فراخوانی می‌کند و یک تابش قرمز با شفافیت 54٪ و شعاع 7 پوینت اضافه می‌کند:
 
 ```cs
 using Aspose.Slides;
@@ -198,13 +200,13 @@ portion.PortionFormat.EffectFormat.GlowEffect.Radius = 7;
 
 متن حاصل:
 
-![افکت نوردهی](glow_effect.png)
+![اثر تابش](glow_effect.png)
 
-### **اعمال تغییر شکل‌های WordArt**
+### **اعمال تبدیلات WordArt**
 
-تغییر شکل‌های WordArt یک بلوک متن را خم، کشیده یا پیچیده می‌کنند.
+تبدیلات WordArt متن را خم، کشیده یا تاب می‌دهند.
 
-تغییر [Transform](https://reference.aspose.com/slides/fa/net/aspose.slides/textframeformat/transform/) را به [ArchUpPour](https://reference.aspose.com/slides/fa/net/aspose.slides/textshapetype/) تنظیم کنید تا فریم متنی تماماً به سمت بالا منحنی شود:
+[Transform](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/transform/) را به [ArchUpPour](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) تنظیم کنید تا فریم کل متن به سمت بالا منحنی شود:
 
 ```cs
 using Aspose.Slides;
@@ -221,17 +223,17 @@ textFrame.TextFrameFormat.Transform = TextShapeType.ArchUpPour;
 
 متن حاصل:
 
-![تغییر شکل WordArt](transform_effect.png)
+![تبدیل WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides برای .NET مجموعه‌ای از [انواع تغییر شکل](https://reference.aspose.com/slides/fa/net/aspose.slides/textshapetype/) از پیش تعریف‌شده را فراهم می‌کند.
+Aspose.Slides برای .NET مجموعه‌ای از [transformation types](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) پیش‌تعریف‌شده را فراهم می‌کند.
 {{% /alert %}}
 
-### **اعمال افکت‌های 3D بر اشکال و متن**
+### **اعمال اثرات 3D بر اشکال و متن**
 
-می‌توانید افکت‌های 3D را بر یک شکل یا متن آن اعمال کنید. برش‌ها (Bevels)، برون‌سپاری (extrusion)، روشنایی و تنظیمات دوربین ظاهر نهایی را کنترل می‌کنند.
+می‌توانید اثرات 3D را بر یک شکل یا روی متن آن اعمال کنید. برش‌ها، برآمدگی، نورپردازی و تنظیمات دوربین ظاهر نهایی را کنترل می‌کنند.
 
-مثال زیر از [ThreeDFormat](https://reference.aspose.com/slides/fa/net/aspose.slides/threedformat/) برای افزودن برش‌های دایره‌ای، برون‌سپاری نارنجی و حاشیهٔ قرمز تیره به مستطیل استفاده می‌کند. ابعاد برش، ارتفاع برون‌سپاری، عرض حاشیه و عمق بر حسب پوینت محاسبه می‌شوند. یک مادهٔ پلاستیک، روشنایی متعادل که 40 درجه حول محور Z چرخانده شده و دوربینی پرسپکتیو ظاهر آن را تعریف می‌کنند:
+مثال زیر از [ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/threedformat/) برای افزودن برش‌های دایره‌ای، برآمدگی نارنجی و پیرامون قرمز تیره به مستطیل استفاده می‌کند. ابعاد برش، ارتفاع برآمدگی، عرض پیرامون و عمق بر حسب پوینت اندازه‌گیری می‌شوند. یک مادهٔ پلاستیکی، نورپردازی متعادل با چرخش 40 درجه حول محور Z و یک دوربین پرسپکتیو ظاهر را تعریف می‌کنند:
 
 ```cs
 using System.Drawing;
@@ -270,9 +272,9 @@ autoShape.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrasti
 
 شکل حاصل:
 
-![افکت 3D شکل](shape_3D_effect.png)
+![اثر 3D شکل](shape_3D_effect.png)
 
-این مثال قالب‌بندی 3D مشابهی را بر متن از طریق [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/fa/net/aspose.slides/textframeformat/threedformat/) اعمال می‌کند. برش‌های کوچکتر لبه‌های حروف را شکل می‌دهند، در حالی که برون‌سپاری و روشنایی به متن عمق می‌بخشند:
+این مثال قالب‌بندی 3D مشابهی را بر متن از طریق [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/threedformat/) اعمال می‌کند. برش‌های کوچکتر لبه‌های حروف را شکل می‌دهند، در حالی که برآمدگی و نورپردازی عمق متن را می‌بخشند:
 
 ```cs
 using System.Drawing;
@@ -312,34 +314,34 @@ textFrame.TextFrameFormat.ThreeDFormat.Camera.CameraType = CameraPresetType.Pers
 
 متن حاصل:
 
-![افکت 3D متن](text_3D_effect.png)
+![اثر 3D متن](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-اعمال افکت‌های 3D بر متن یا شکل‌های آن—و تعامل بین این افکت‌ها—بر پایه قوانین خاصی تنظیم می‌شود. صحنه‌ای که هم متن و هم شکل حاوی آن را در بر می‌گیرد در نظر بگیرید. یک افکت 3D شامل نمایش 3D شیء و صحنه‌ای است که در آن قرار دارد.
+اعمال اثرات 3D بر متن یا شکل‌هایشان—and تعامل بین این اثرات—بر اساس قوانین خاصی مدیریت می‌شود. صحنه‌ای را در نظر بگیرید که شامل هر دو متن و شکل حاوی آن باشد. یک اثر 3D شامل نمایش 3D شی و صحنه‌ای است که در آن قرار گرفته است.
 
-- اگر صحنه‌ای برای هر دو شکل و متن تنظیم شده باشد، صحنهٔ شکل اولویت دارد و صحنهٔ متن نادیده گرفته می‌شود.
-- اگر شکل صحنهٔ خود را نداشته باشد اما نمایش 3D داشته باشد، صحنهٔ متن استفاده می‌شود.
-- اگر شکل هیچ افکت 3D نداشته باشد، به صورت صاف در نظر گرفته می‌شود و افکت 3D فقط بر متن اعمال می‌شود.
+- اگر صحنه‌ای برای هر دو شکل و متن تنظیم شود، صحنهٔ شکل اولویت دارد و صحنهٔ متن نادیده گرفته می‌شود.
+- اگر شکل صحنهٔ خود را نداشته باشد اما نمای 3D داشته باشد، صحنهٔ متن استفاده می‌شود.
+- اگر شکل هیچ اثر 3D نداشته باشد، به‌عنوان مسطح درنظر گرفته می‌شود و اثر 3D فقط بر متن اعمال می‌شود.
 
-این رفتارها به ویژگی‌های [ThreeDFormat.LightRig](https://reference.aspose.com/slides/fa/net/aspose.slides/threedformat/lightrig/) و [ThreeDFormat.Camera](https://reference.aspose.com/slides/fa/net/aspose.slides/threedformat/camera/) مربوط می‌شوند.
+این رفتارها به ویژگی‌های [ThreeDFormat.LightRig](https://reference.aspose.com/slides/net/aspose.slides/threedformat/lightrig/) و [ThreeDFormat.Camera](https://reference.aspose.com/slides/net/aspose.slides/threedformat/camera/) مربوط می‌شود.
 {{% /alert %}}
 
-برای نگه داشتن متن صاف و قابل خواندن در حالی که قالب‌بندی 3D شکل آن حفظ می‌شود، به [Keep Text Flat on a 3D Shape](/slides/fa/net/3d-presentation/) برای مقایسهٔ هر دو تنظیم و یک مثال کامل C# مراجعه کنید.
+برای حفظ متن به‌صورت مسطح و قابل‌خواندن در حالی که قالب‌بندی 3D شکل حفظ می‌شود، به [Keep Text Flat on a 3D Shape](/slides/fa/net/3d-presentation/) برای مقایسهٔ هر دو تنظیم و مثال کامل C# مراجعه کنید.
 
 ## **پرسش‌های متداول**
 
-**آیا می‌توانم از افکت‌های WordArt با فونت‌ها یا اسکریپت‌های مختلف (مانند عربی، چینی) استفاده کنم؟**
+**آیا می‌توانم اثرهای WordArt را با قلم‌ها یا اسکریپت‌های مختلف (مثلاً عربی، چینی) استفاده کنم؟**
 
-بله، Aspose.Slides برای .NET از یونیکد پشتیبانی می‌کند و با تمام فونت‌ها و اسکریپت‌های اصلی کار می‌کند. افکت‌های WordArt مانند سایه، پرکننده و خطوط دور می‌توانند صرف‌نظر از زبان اعمال شوند، اگرچه در دسترس بودن و رندر شدن فونت ممکن است به فونت‌های سیستم بستگی داشته باشد.
+بله، Aspose.Slides برای .NET از یونیکد پشتیبانی می‌کند و با تمام قلم‌ها و اسکریپت‌های اصلی کار می‌کند. اثرهای WordArt مانند سایه، پرکننده و خط دور می‌توانند بدون توجه به زبان اعمال شوند، اگرچه در دسترس بودن قلم و رندر ممکن است به قلم‌های سیستمی بستگی داشته باشد.
 
-**آیا می‌توانم افکت‌های WordArt را بر عناصر مستر اسلاید اعمال کنم؟**
+**آیا می‌توانم اثرهای WordArt را بر عناصر مستر اسلاید اعمال کنم؟**
 
-بله، می‌توانید افکت‌های WordArt را بر اشکال موجود در اسلایدهای مستر، از جمله نگهدارنده‌های عنوان، فوترها یا متن پس‌زمینه اعمال کنید. تغییرات اعمال‌شده به طرح مستر در تمام اسلایدهای مرتبط بازتاب خواهد یافت.
+بله، می‌توانید اثرهای WordArt را بر اشکال موجود در اسلایدهای مستر، از جمله نگهدارنده‌های عنوان، پاورقی‌ها یا متن پس‌زمینه اعمال کنید. تغییرات اعمال‌شده به قالب مستر در تمام اسلایدهای مرتبط منعکس خواهد شد.
 
-**آیا افکت‌های WordArt بر اندازهٔ فایل ارائه تأثیر می‌گذارند؟**
+**آیا اثرهای WordArt بر حجم فایل ارائه تأثیر می‌گذارند؟**
 
-به‌صورت جزئی. افکت‌های WordArt مانند سایه‌ها، نوردهی و پرکننده‌های گرادیان ممکن است به‌دلیل اضافه شدن متادیتای قالب‌بندی، اندازهٔ فایل را کمی افزایش دهند، اما تفاوت معمولاً ناچیز است.
+کمی. اثرهای WordArt مانند سایه‌ها، تابش‌ها و پرکننده‌های گرادیان ممکن است متادیتای قالب‌بندی اضافه‌شده باعث افزایش جزئی حجم فایل شوند، اما این تفاوت معمولاً قابل‌توجه نیست.
 
-**آیا می‌توانم نتیجهٔ افکت‌های WordArt را بدون ذخیرهٔ ارائه پیش‌نمایش کنم؟**
+**آیا می‌توانم پیش‌نمایش نتیجهٔ اثرهای WordArt را بدون ذخیرهٔ ارائه ببینم؟**
 
-بله، می‌توانید اسلایدهای حاوی WordArt را به تصویر (مثلاً PNG، JPEG) با استفاده از [ISlide.GetImage](https://reference.aspose.com/slides/fa/net/aspose.slides/islide/getimage/) تبدیل کنید یا اشکال جداگانه را با استفاده از [IShape.GetImage](https://reference.aspose.com/slides/fa/net/aspose.slides/ishape/getimage/) رندر کنید. این امکان را می‌دهد که نتیجه را در حافظه یا روی صفحه نمایش پیش‌نمایش کنید قبل از اینکه ارائه را ذخیره یا صادر کنید.
+بله، می‌توانید اسلایدهای حاوی WordArt را به تصاویر (مانند PNG، JPEG) با استفاده از [ISlide.GetImage](https://reference.aspose.com/slides/net/aspose.slides/islide/getimage/) رندر کنید، یا اشکال منفرد را با [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) رندر کنید. این امکان پیش‌نمایش نتیجه را در حافظه یا روی صفحه نمایش قبل از ذخیره یا خروجی‌گیری کل ارائه فراهم می‌کند.

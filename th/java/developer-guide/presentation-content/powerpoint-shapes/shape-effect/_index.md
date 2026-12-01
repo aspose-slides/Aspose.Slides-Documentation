@@ -8,36 +8,36 @@ keywords:
 - เอฟเฟกต์รูปร่าง
 - เอฟเฟกต์เงา
 - เอฟเฟกต์การสะท้อน
-- เอฟเฟกต์เรืองแสง
+- เอฟเฟกต์แสงเรือง
 - เอฟเฟกต์ขอบนุ่ม
 - รูปแบบเอฟเฟกต์
 - PowerPoint
-- การนำเสนอ
+- งานนำเสนอ
 - Java
 - Aspose.Slides
-description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ Aspose.Slides for Java—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในเวลาไม่กี่วินาที."
+description: "เปลี่ยนไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ Aspose.Slides สำหรับ Java—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพภายในไม่กี่วินาที"
 ---
 ## **บทนำ**
 
-ขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้เพื่อทำให้รูปร่างโดดเด่นได้ แต่พวกมันแตกต่างจาก [การเติม](/slides/th/java/shape-formatting/#gradient-fill) หรือโครงร่าง การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง กระจายแสงเรืองแสงของรูปร่าง ฯลฯ
+แม้ว่าเอฟเฟกต์ใน PowerPoint สามารถใช้ทำให้รูปร่างโดดเด่นได้ แต่พวกมันจะแตกต่างจาก [การเติม](/slides/th/java/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง, แพร่กระจายแสงเรืองของรูปร่าง, ฯลฯ
 
 ![เอฟเฟกต์รูปร่าง](shape-effect.png)
 
-PowerPoint มีเอฟเฟกต์ทั้งหมดหกอย่างที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปร่างได้
+PowerPoint มีเอฟเฟกต์ทั้งหมดหกแบบที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปร่างหนึ่งได้
 
-บางการผสมผสานของเอฟเฟกต์ดูดีขึ้นกว่าอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset คือการผสมผสานของสองหรือมากกว่าของเอฟเฟกต์ที่รู้ว่าดูดี วิธีนี้โดยการเลือกพรีเซ็ตคุณจะไม่ต้องเสียเวลาในการทดสอบหรือผสมผสานเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมที่ดี
+บางการผสมผสานของเอฟเฟกต์ดูดีมากกว่าการผสมอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset คือการผสมผสานของสองหรือมากกว่าหนึ่งเอฟเฟกต์ที่รู้ว่าดูดี ด้วยวิธีนี้โดยการเลือก Preset คุณจะไม่ต้องเสียเวลาในการทดสอบหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อค้นหาการผสมที่ดี
 
-Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) ที่ช่วยให้คุณสามารถนำเอฟเฟกต์เดียวกันไปใช้กับรูปร่างในพรีเซนเทชัน PowerPoint
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) ที่ทำให้คุณสามารถนำเอฟเฟกต์เดียวกันไปใช้กับรูปร่างในงานนำเสนอ PowerPoint
 
 ## **ใช้เอฟเฟกต์เงา**
 
-Aspose.Slides for Java รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับแต่งสี ทิศทาง ระยะทาง และรัศมีเบลอร์ของพวกมันให้ตรงกับการออกแบบพรีเซนเทชันของคุณ
+Aspose.Slides สำหรับ Java รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับแต่งสี, ทิศทาง, ระยะทาง และรัศมีเบลอร์ให้สอดคล้องกับการออกแบบของงานนำเสนอของคุณ
 
 ### **ใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงโดดเด่นจากพื้นหลังของสไลด์ เงาจะขยายออกนอกขอบของรูปร่าง ทำให้ดูเหมือนรูปร่างยกขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้ตรงกับแสงและสไตล์ของเทมเพลตของคุณ
+ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นขึ้นจากพื้นหลังสไลด์ เงาจะขยายออกไปนอกขอบของรูปร่าง ทำให้ดูเหมือนรูปร่างลอยขึ้นเหนือสไลด์ ปรับสี, ทิศทาง, ระยะทาง และรัศมีเบลอร์ให้ตรงกับแสงและสไตล์ของเทมเพลตของคุณ
 
-โค้ด Java นี้แสดงวิธีใช้ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) กับสี่เหลี่ยม:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) กับสี่เหลี่ยมผืนผ้า:
 
 ```java
 import com.aspose.slides.*;
@@ -63,9 +63,9 @@ try {
 
 #### **ควบคุมทิศทางเงาเมื่อรูปร่างหมุน**
 
-โดยค่าเริ่มต้น เงานอกจะหมุนตามรูปร่าง เพื่อทำให้รูปร่างที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศทางเดียวกัน ให้เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) ด้วยค่า `false` และใช้ [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) เพื่อกำหนดให้เงาของพวกมันมีทิศทางเดียวกัน
+โดยค่าเริ่มต้น เงานอกจะหมุนตามรูปร่าง เพื่อทำให้รูปร่างที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศเดียว ให้เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) ด้วยค่า `false` แล้วใช้ [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) เพื่อกำหนดทิศทางเดียวกันให้กับเงา
 
-ตัวอย่างสร้างลูกศรสีฟ้าสองลูกที่มีเงาสีเทาเลื่อน 42 จุดไปทางขวา (0°) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ไปตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสีน้ำเงินสองหัวพร้อมเงาสีเทาเลื่อนไปทางขวา 42 จุด (0°) จากนั้นทำซ้ำสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 }
 ```
 
-บนสไลด์ที่สอง ลูกศรซ้ายทำเงาตกลงล่าง ในขณะที่ลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
+บนสไลด์ที่สอง ลูกศรซ้ายทำเงาลงด้านล่าง ในขณะที่ลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่ตั้งค่าอยู่ที่ 0° สำหรับเงาทั้งสอง
 
-![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° ทั้งสองเงาเริ่มจากขวา หลังการหมุน เงาย้ายไปด้านล่างของลูกศรซ้ายและยังคงอยู่ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
+![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° ทั้งสองเงาเริ่มที่ด้านขวา หลังการหมุนเงาย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
 ### **ใช้เงาภายใน**
 
-เมื่อต้องการทำซ้ำสไตล์ภาพของเทมเพลต ใช้เงาภายในเพื่อให้การ์ดหรือแผงมีลักษณะถมลึก เงานอกจะขยายออกนอกรูปร่างและทำให้ดูยกขึ้น ในขณะที่เงาภายในให้เงาที่ด้านในของขอบ
+เมื่อทำสำเนาการออกแบบของเทมเพลต ให้ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเหมือนถูกกดลงไปด้านใน เงานอกขยายออกนอกรูปร่างทำให้ดูเด่นขึ้น ขณะที่เงาภายในทำให้ขอบด้านในมืดลง
 
-เรียก [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) จากนั้นกำหนดค่าเงาที่ได้จาก [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--) ค่ารัศมีเบลอร์ที่ใหญ่กว่าจะทำให้ขอบนุ่มขึ้น
+เรียก [เปิดใช้เอฟเฟกต์เงาภายใน](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) แล้วกำหนดค่าเงาที่ได้รับจาก [รับเอฟเฟกต์เงาภายใน](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--) ค่ารัศมีเบลอร์ที่ใหญ่กว่าจะให้ขอบนุ่มขึ้น
 
-ตัวอย่าง Java นี้สร้างการ์ดสีฟ้าอ่อนที่มีเงาภายในสีเทาดำและบันทึกเป็นไฟล์ PPTX ทิศทางเงาอยู่ที่ 225 องศา ระยะห่าง 7 จุด และรัศมีเบลอร์ 6 จุด:
+โค้ด Java นี้สร้างการ์ดสีฟ้าอ่อนพร้อมเงาภายในสีเทาดำและบันทึกเป็นไฟล์ PPTX ทิศทางเงา 225 องศา ระยะทาง 7 จุด และรัศมีเบลอร์ 6 จุด:
 
 ```java
 import com.aspose.slides.*;
@@ -143,13 +143,13 @@ try {
 
 ![สี่เหลี่ยมสีฟ้าอ่อนพร้อมเงาภายใน](inner_shadow_effect.png)
 
-เพื่อเอาเงาภายในออก ให้เรียก [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) บนรูปแบบเอฟเฟกต์ของรูปร่าง
+เพื่อปิดใช้งานเงาภายใน ให้เรียก [ปิดใช้งานเอฟเฟกต์เงาภายใน](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) บนรูปแบบเอฟเฟกต์ของรูปร่าง
 
-### **ใช้, เปลี่ยน, และลบเงาพรีเซ็ต**
+### **ใช้, เปลี่ยน, และลบเงา Preset**
 
-เรียก [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) และใช้ [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). เพื่อสลับสไตล์ ให้เปลี่ยนพรีเซ็ตบนรูปร่างเดียวกัน เรียก [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) เพื่อลบเงาโดยยังคงรักษาการเติมและโครงร่างไว้
+เรียก [เปิดใช้เอฟเฟกต์เงา Preset](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) แล้วใช้ [ตั้งค่า Preset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/) เพื่อสลับสไตล์ ให้เปลี่ยน Preset บนรูปร่างเดียวกันได้ การเรียก [ปิดใช้งานเอฟเฟ็กต์เงา Preset](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) จะลบเงาโดยคงการเติมและเส้นขอบไว้
 
-ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงกันบนสไลด์เดียว ทั้งสองเงาเลื่อน 10 จุด ทิศทาง 225° ทำให้เงาแรกอยู่ด้านบนและด้านซ้ายของสี่เหลี่ยม และ 45° ทำให้เงาที่สองอยู่ด้านล่างและด้านขวา
+ตัวอย่างนี้แสดงสี่ขั้นตอนเคียงกันบนสไลด์เดียว ทั้งสองเงาเลื่อนออก 10 จุด ทิศทาง 225° ทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° ทำให้เงาที่สองอยู่ด้านล่างขวา
 
 ```java
 import com.aspose.slides.*;
@@ -194,15 +194,15 @@ try {
 }
 ```
 
-| ต้นฉบับ | พรีเซ็ตแรก | พรีเซ็ตที่สอง | หลังการลบ |
+| ดั้งเดิม | Preset แรก | Preset ที่สอง | หลังการลบ |
 | :---: | :---: | :---: | :---: |
-| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาตกซ้ายบน](preset_shadow_top_left.png) | ![เงาตกล่างขวา](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังลบ](preset_shadow_removed.png) |
+| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาตกด้านบนซ้าย](preset_shadow_top_left.png) | ![เงาตกด้านล่างขวา](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังลบ](preset_shadow_removed.png) |
 
 ## **ใช้เอฟเฟกต์การสะท้อน**
 
-เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for Java คุณสามารถเพิ่มการสะท้อนแบบกระจกให้กับรูปร่าง โดยปรับพารามิเตอร์เช่น ระยะ, ความโปร่งใส, และขนาด เอฟเฟกต์นี้ช่วยเพิ่มความสวยงามให้กับพรีเซนเทชันของคุณโดยทำให้รูปร่างดูเรียบหรูและเป็นมืออาชีพ สามารถทำได้ง่ายด้วยโค้ดง่าย ๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อการออกแบบที่สอดคล้องกัน
+เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides สำหรับ Java คุณสามารถเพิ่มการสะท้อนแบบกระจกบนรูปร่างโดยปรับระยะทาง, ความโปร่งใส, และขนาด เอฟเฟกต์นี้ทำให้การนำเสนอของคุณดูมีความประณีตและเป็นมืออาชีพมากขึ้น ใช้งานง่ายด้วยโค้ดสั้น ๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อให้การออกแบบสอดคล้องกัน
 
-โค้ด Java นี้แสดงวิธีใช้ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) กับรูปร่าง:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) กับรูปร่าง:
 
 ```java
 import com.aspose.slides.*;
@@ -226,11 +226,70 @@ try {
 
 ![เอฟเฟกต์การสะท้อน](reflection_effect.png)
 
-## **ใช้เอฟเฟกต์เรืองแสง**
+### **ควบคุมการจางของการสะท้อน**
 
-เพื่อใช้เอฟเฟกต์เรืองแสงกับรูปร่างใน Aspose.Slides for Java คุณสามารถเพิ่มออร่านุ่มนวลและสดใสรอบ ๆ รูปร่าง โดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยทำให้รูปร่างโดดเด่นและเพิ่มองค์ประกอบภาพที่ดึงดูดตให้กับพรีเซนเทชันของคุณ สามารถทำได้ง่ายด้วยโค้ดเพียงเล็กน้อย ทำให้ภาพรวมของสไลด์ดูดีขึ้น
+[setStartPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartPosAlpha-float-) และ [setEndPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndPosAlpha-float-) ระบุ **ตำแหน่ง** ที่การจางเริ่มและจบเป็นเปอร์เซ็นต์ของระยะตามการไล่สี [setStartReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) และ [setEndReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) ระบุ **ความทึบ** ของการสะท้อนที่ตำแหน่งเหล่านั้น ตัวอย่างเช่น ตั้งตำแหน่ง 0% และ 50% พร้อมความทึบ 80% และ 0% การสะท้อนจะเริ่มที่ความทึบ 80% แล้วค่อยจางจนโปร่งใสครึ่งหนึ่งของการไล่สี
 
-โค้ด Java นี้แสดงวิธีใช้ [เอฟเฟกต์เรืองแสง](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) กับรูปร่าง:
+[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setDirection-float-) กำหนดมุมที่การสะท้อนถูกเลื่อนออกจากรูปร่าง [setFadeDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setFadeDirection-float-) กำหนดมุมที่ความทึบเปลี่ยน ตัวอย่างวางการสะท้อนทั้งห้าตำแหน่งด้านล่างสี่เหลี่ยมและคงสเกล, ระยะทาง, และเบลอร์เท่าเดิม
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // ตำแหน่งเริ่มต้น (%), ตำแหน่งสิ้นสุด (%), ความทึบเริ่มต้น (%), ความทึบสิ้นสุด (%), มุมจาง (องศา).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![ห้าสี่เหลี่ยมที่มีป้ายกำกับในแถวเดียว การสะท้อนแรกสี่อันจางลงด้านล่างและอันสุดท้ายจางไปทางขวา](reflection_fade.png)
+
+ภาพแสดงการตั้งค่าห้ารูปจากซ้ายไปขวา
+
+- **พื้นฐาน**. ความทึบลดจาก 80% ไป 0% ตลอดความสูงของการสะท้อน
+- **เริ่มช้ากว่า**. ครึ่งบนคงที่ที่ความทึบ 80% การจางเริ่มที่กลางความสูง
+- **จบเร็วกว่า**. การสะท้อนถึงความทึบ 0% ที่กลางความสูง ทำให้ครึ่งล่างโปร่งใส
+- **ความทึบต่างกัน**. การจางครอบความสูงทั้งหมด เริ่มที่ความทึบ 50% แล้วจบที่ 25% ทำให้ขอบล่างยังมองเห็นได้
+- **การจางแนวนอน**. เปรียบเทียบสี่เหลี่ยมสุดท้ายกับพื้นฐานที่ซ้ายสุด ทั้งสองการสะท้อนเลื่อนลงที่มุม 90° การเปลี่ยนมุมจางจาก 90° เป็น 0° ทำให้การไล่สีหันไปทางขวา
+
+## **ใช้เอฟเฟกต์แสงเรืองรอบ**
+
+เพื่อใช้เอฟเฟกต์แสงเรืองรอบบนรูปร่างใน Aspose.Slides สำหรับ Java คุณสามารถเพิ่มแสงเรืองรอบรูปร่างโดยปรับสีและขนาด เอฟเฟกต์นี้ช่วยให้รูปร่างเด่นชัดและเพิ่มความสวยงามให้กับงานนำเสนอ ใช้งานง่ายด้วยโค้ดสั้น ๆ ทำให้สไลด์ทั้งหมดดูสว่างและน่าสนใจยิ่งขึ้น
+
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์แสงเรือง](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) กับรูปร่าง:
 
 ```java
 import com.aspose.slides.*;
@@ -251,13 +310,13 @@ try {
 }
 ```
 
-![เอฟเฟกต์เรืองแสง](glow_effect.png)
+![เอฟเฟกต์แสงเรือง](glow_effect.png)
 
 ## **ใช้เอฟเฟกต์ขอบนุ่ม**
 
-เพื่อใช้เอฟเฟกต์ขอบนุ่มใน Aspose.Slides for Java คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอรอบขอบของรูปร่าง เอฟเฟกต์นี้เพิ่มลุคที่ละเอียดอ่อนและประณีต เหมาะกับการออกแบบที่ต้องการลุคอ่อนโยนและนุ่มนวล คุณสามารถปรับพารามิเตอร์เช่น รัศมี เพื่อให้ได้เอฟเฟกต์ที่ต้องการบนรูปร่างต่าง ๆ ในพรีเซนเทชันของคุณได้ง่าย
+เพื่อใช้เอฟเฟกต์ขอบนุ่มใน Aspose.Slides สำหรับ Java คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอร์รอบขอบของรูปร่าง เอฟเฟกต์นี้ให้ลุคที่ละเอียดอ่อนและมีระดับ เหมาะสำหรับการออกแบบที่ต้องการรูปลักษณ์นุ่มนวล คุณสามารถปรับค่ารัศมีได้ตามต้องการเพื่อให้ได้ผลลัพธ์ที่ต้องการบนหลายรูปแบบในงานนำเสนอ
 
-โค้ด Java นี้แสดงวิธีใช้ [เอฟเฟกต์ขอบนุ่ม](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) กับรูปร่าง:
+โค้ด Java นี้แสดงวิธีการใช้ [เอฟเฟกต์ขอบนุ่ม](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) กับรูปร่าง:
 
 ```java
 import com.aspose.slides.*;
@@ -278,17 +337,17 @@ try {
 
 ![เอฟเฟกต์ขอบนุ่ม](soft_edges_effect.png)
 
-## **ใช้เอฟเฟกต์เบลอ**
+## **ใช้เอฟเฟกต์เบลอร์**
 
-ใช้การเบลอรูปร่างเพื่อทำให้การเติมและโครงร่างของรูปร่างนุ่มนวลขึ้นขณะยังคงให้รูปทรงแก้ไขได้ เรียก [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) บนรูปแบบเอฟเฟกต์ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่เป็นศูนย์หรือบวก โดยค่าใหญ่จะทำให้เบลอแรงขึ้น รัศมีเป็นศูนย์จะไม่เปลี่ยนลักษณะใด ๆ
+ใช้เบลอร์บนรูปร่างเพื่อทำให้สีเติมและเส้นขอบนุ่มขึ้นโดยยังคงให้รูปร่างแก้ไขได้ เรียก [ตั้งค่าเอฟเฟกต์เบลอร์](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) บนรูปแบบเอฟเฟกต์ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าไม่เป็นลบ ค่ายิ่งใหญ่ก็ทำให้เบลอร์ยิ่งแรง รัศมีศูนย์จะไม่เปลี่ยนลุคใด ๆ
 
-การตั้งค่า [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ ด้วยค่า `false` การเบลอจะถูกตัดให้ตรงกับขอบเขตที่ทาด้วยสีเดิม รวมถึงโครงร่าง ด้วยค่า `true` การเบลอสามารถขยายเกินขอบเขตเหล่านั้นได้ การตั้งค่าใด ๆ จะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปร่าง
+การตั้งค่า [รับการขยาย](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) ควบคุมขอบที่มองเห็นของเอฟเฟกต์ หากเป็น `false` เบลอร์จะถูกตัดให้พอดีกับขอบที่วาดเดิมรวมถึงเส้นขอบ หากเป็น `true` เบลอร์จะขยายออกนอกขอบนั้น ทั้งสองค่าจะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปร่าง
 
-การเปรียบเทียบด้านล่างใช้การเติม, โครงร่างและขนาดรูปร่างเดียวกันทั้งหมด แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`.
+การเปรียบเทียบด้านล่างใช้สีเติม, เส้นขอบ, และขนาดรูปร่างเดียวกันทั้งหมด แถวบนใช้ `grow = false` แถวล่างใช้ `grow = true`
 
-![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอร์ 5 และ 15 จุด, พร้อม grow ปิดและเปิด](shape_blur_comparison.png)
+![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอร์ 5 และ 15 จุด พร้อมการขยายปิดและเปิด](shape_blur_comparison.png)
 
-ตัวอย่าง Java นี้สร้างสี่เหลี่ยมส้มที่มีโครงรอบสีฟ้าเข้ม ใช้เบลอร์ 5 จุด แล้วอัปเดตเป็นเบลอร์ 15 จุดโดยเรียก [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) อีกครั้ง บันทึกสถานะเบลอร์ทั้งสอง จากนั้นเรียก [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) และบันทึกรูปร่างโดยไม่มีเบลอ
+ตัวอย่าง Java นี้สร้างสี่เหลี่ยมสีส้มพร้อมเส้นขอบสีน้ำเงินเข้ม ใช้เบลอร์ 5 จุด แล้วอัปเดตเป็น 15 จุดโดยเรียก [ตั้งค่าเอฟเฟกต์เบลอร์](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) อีกครั้ง บันทึกสถานะเบลอร์ทั้งสอง แล้วเรียก [ปิดใช้งานเอฟเฟกต์เบลอร์](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) และบันทึกรูปร่างโดยไม่มีเบลอร์
 
 ```java
 import com.aspose.slides.*;
@@ -318,13 +377,13 @@ try {
 }
 ```
 
-การเบลอรูปร่างส่งผลต่อการเติมและโครงร่างพร้อมกัน เอฟเฟกต์ขอบนุ่มทำให้ขอบของรูปร่างจางหายไป ในขณะที่การเบลอเงาจะทำให้เงานุ่มนวลเท่านั้น เอฟเฟกต์การแปลงภาพทำงานบนเนื้อหารูปภาพ; ตัวอย่างนี้ใช้การเบลอตรงบนรูปแบบเอฟเฟกต์ของรูปร่างโดยไม่แปลงรูปร่างเป็นภาพ
+เบลอร์บนรูปร่างกระทบทั้งสีเติมและเส้นขอบ ในขณะที่เอฟเฟกต์ขอบนุ่มทำให้ขอบของรูปร่างจางเบลอร์บนเงาจำกัดเฉพาะเงา การเปลี่ยนแปลงภาพทำงานบนเนื้อหาภาพ; ตัวอย่างนี้ใช้เบลอร์โดยตรงบนรูปแบบเอฟเฟกต์ของรูปร่างโดยไม่ต้องแปลงรูปร่างเป็นภาพ
 
-## **ใช้การทับสีเติม**
+## **ใช้เอฟเฟกต์การทับสี**
 
-เมธอด [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) ของรูปร่างจะคืนค่าการตั้งค่าการเติมฐานของมัน เรียก [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) เพื่อเพิ่มการเติมครั้งที่สอง ใช้ [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) บนการทับที่ได้จาก [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) เพื่อตั้งค่าสีของการทับ วิธีการ [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) รับค่า [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) ที่ควบคุมวิธีการรวมการเติมสองอย่าง
+เมธอด [รับรูปแบบการเติม](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) ของรูปร่างจะคืนค่าการตั้งค่าการเติมพื้นฐาน เรียก [เปิดใช้เอฟเฟกต์การทับสี](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) เพื่อเพิ่มการเติมที่สอง ใช้ [รับรูปแบบการเติม](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) บนการทับสีที่ได้จาก [รับเอฟเฟกต์การทับสี](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) เพื่อตั้งค่าสีทับ สีของมันใช้เมธอด [ตั้งค่า Blend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) ที่รับค่า [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) เพื่อกำหนดวิธีการผสานการเติมสองชั้น
 
-ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับไว้เพื่อเปรียบเทียบ ใช้การทับสีคอรัลทึบบนสำเนา แล้วเปลี่ยนโหมดผสมบนสำเนาถัดไปเท่านั้น ในสำเนาสุดท้าย [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) ลบการทับเพื่อเปิดเผยการเติมฐาน
+ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินดั้งเดิมไว้เพื่อเปรียบเทียบ ใช้การทับสีคอรัลแบบทึบบนสำเนา แล้วเปลี่ยนโหมดการผสานบนสำเนาถัดไป ในสำเนาสุดท้ายเรียก [ปิดใช้เอฟเฟกต์การทับสี](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) เพื่อลบการทับสีและเผยการเติมพื้นฐาน
 
 ```java
 import com.aspose.slides.*;
@@ -361,17 +420,20 @@ try {
 }
 ```
 
-ใน PowerPoint, `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินมืดลง และ `Screen` ทำให้สว่างขึ้น หลังจากลบการทับแล้ว สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
+ใน PowerPoint, `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินดูมืดลงและ `Screen` ทำให้สีอุ่นขึ้น หลังจากลบการทับสี สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
 
-![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีน้ำเงินต้นฉบับ, มืดด้วย Multiply, สว่างด้วย Screen, และสีน้ำเงินอีกครั้งหลังลบการทับ](fill_overlay_comparison.png)
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: ดั้งเดิมสีฟ้า, มืดโดย Multiply, สว่างโดย Screen, และสีฟ้าหลังลบการทับสี](fill_overlay_comparison.png)
 
-## **คำถามที่พบบ่อย**
+## **FAQ**
 
-**ฉันสามารถใช้หลายเอฟเฟกต์บนรูปร่างเดียวกันได้หรือไม่?**  
-ใช่ คุณสามารถผสมผสานเอฟเฟกต์ต่าง ๆ เช่น เงา การสะท้อน และเรืองแสง บนรูปร่างเดียวเพื่อสร้างลุคที่ไดนามิกมากขึ้น
+**ฉันสามารถใช้หลายเอฟเฟกต์กับรูปร่างเดียวกันได้หรือไม่?**
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างใดได้บ้าง?**  
-คุณสามารถใช้เอฟเฟกต์กับรูปร่างต่าง ๆ ได้รวมถึงออโต้ช์ พล็อต แผนภูมิ ตาราง รูปภาพ วัตถุ SmartArt วัตถุ OLE และอื่น ๆ
+ได้ คุณสามารถผสมเอฟเฟกต์ต่าง ๆ เช่น เงา, การสะท้อน, และแสงเรืองรอบบนรูปร่างหนึ่งเพื่อสร้างลุคที่ไดนามิกมากขึ้น
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างที่กลุ่มเป็นกลุ่มได้หรือไม่?**  
-ใช่ คุณสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างใดได้บ้าง?**
+
+คุณสามารถใช้เอฟเฟกต์กับรูปร่างหลายประเภท รวมถึงอัตสไปรต์, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่น ๆ
+
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างที่รวมเป็นกลุ่มได้หรือไม่?**
+
+ได้ คุณสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดเป็นกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมดโดยรวม

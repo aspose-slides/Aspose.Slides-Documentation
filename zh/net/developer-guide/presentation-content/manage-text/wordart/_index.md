@@ -12,24 +12,24 @@ keywords:
 - 阴影效果
 - 反射效果
 - 辉光效果
-- WordArt 变形
+- WordArt 变换
 - 3D 效果
 - 外部阴影效果
 - 内部阴影效果
 - .NET
 - C#
 - Aspose.Slides
-description: "在 Aspose.Slides for .NET 中创建和自定义 WordArt 效果。此分步指南帮助开发者使用 C# 为演示文稿添加专业文本。"
+description: "在 Aspose.Slides for .NET 中创建和自定义 WordArt 效果。本分步指南帮助开发者使用 C# 为演示文稿添加专业文本。"
 ---
 ## **概述**
 
-WordArt 效果可让您使用填充、描边、阴影、反射、辉光、变形和 3D 格式化来美化文本。本文介绍如何使用 Aspose.Slides for .NET 在未安装 Microsoft Office 的情况下，在 PowerPoint 演示文稿中创建和自定义这些效果。
+WordArt 效果允许您使用填充、轮廓、阴影、反射、辉光、变换和 3D 格式来为文本设置样式。本文说明如何在未安装 Microsoft Office 的情况下，使用 Aspose.Slides for .NET 在 PowerPoint 演示文稿中创建和自定义这些效果。
 
-## **创建简单的WordArt模板并将其应用于文本**
+## **创建一个简单的 WordArt 模板并将其应用于文本**
 
-以下示例通过设置文本、字体、图案填充和描边来构建一个简单的 WordArt 样式。
+以下示例通过设置文本、字体、图案填充和轮廓来构建一个简单的 WordArt 样式。
 
-每个示例都会创建一个新演示文稿并在其第一张幻灯片上添加一个矩形；无需输入文件。第一个示例将文本设置为 “Aspose.Slides”。形状的位置和尺寸以点为单位：
+每个示例都会创建一个新演示文稿并在其第一张幻灯片上添加一个矩形；不需要输入文件。第一个示例将文本设置为 “Aspose.Slides”。形状的位置和尺寸以点为单位测量：
 
 ```cs
 using Aspose.Slides;
@@ -44,7 +44,7 @@ var portion = textFrame.Paragraphs[0].Portions[0];
 portion.Text = "Aspose.Slides";
 ```
 
-将字体设置为 36 点的 Arial Black，以便更明显地显示格式：
+将字体设置为 36 磅的 Arial Black，以更明显地显示格式：
 
 ```cs
 using Aspose.Slides;
@@ -60,7 +60,7 @@ portion.PortionFormat.LatinFont = new FontData("Arial Black");
 portion.PortionFormat.FontHeight = 36;
 ```
 
-应用 [SmallGrid](https://reference.aspose.com/slides/zh/net/aspose.slides/patternstyle/) 图案，前景为深橙色、背景为白色，然后添加宽度为 1 点的黑色文本描边：
+应用具有深橙色前景和白色背景的 [SmallGrid](https://reference.aspose.com/slides/net/aspose.slides/patternstyle/) 图案，然后添加宽度为 1 点的黑色文本轮廓：
 
 ```cs
 using System.Drawing;
@@ -88,17 +88,17 @@ portion.PortionFormat.LineFormat.FillFormat.SolidFillColor.Color = Color.Black;
 
 生成的文本：
 
-![简易WordArt模板](WordArt_template.png)
+![简单的 WordArt 模板](WordArt_template.png)
 
-## **应用其他WordArt效果**
+## **应用其他 WordArt 效果**
 
-以下示例演示如何对文本应用阴影、反射、辉光、变形和 3D 效果。
+以下示例演示如何对文本应用阴影、反射、辉光、变换和 3D 效果。
 
 ### **应用外部阴影效果**
 
-外部阴影通过在文本后方放置阴影来增加深度。您可以自定义其颜色、方向、距离、模糊半径、比例和倾斜。
+外部阴影通过在文本后方放置阴影来添加深度。您可以自定义其颜色、方向、距离、模糊半径、缩放和倾斜。
 
-此示例调用 [EnableOuterShadowEffect](https://reference.aspose.com/slides/zh/net/aspose.slides/effectformat/enableoutershadoweffect/) 并设置黑色阴影，模糊半径为 4 点，方向为 230 度，距离为 30 点。比例值为 100 可保持阴影大小，水平倾斜将其倾斜 20 度。Alpha 变换将不透明度设置为 32%：
+此示例调用 [EnableOuterShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableoutershadoweffect/) 并设置一个黑色阴影，模糊半径为 4 点，方向为 230 度，距离为 30 点。缩放值为 100 可保持阴影大小，而水平倾斜将其倾斜 20 度。Alpha 变换将不透明度设为 32%：
 
 ```cs
 using System.Drawing;
@@ -131,15 +131,15 @@ portion.PortionFormat.EffectFormat.OuterShadowEffect.ShadowColor.ColorTransform.
 ![外部阴影效果](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- 同时使用外部阴影和预设阴影时，仅应用外部阴影。
-- 同时使用外部阴影和内部阴影时，效果取决于 PowerPoint 版本。例如，在 PowerPoint 2013 中，效果会加倍；而在 PowerPoint 2007 中，仅应用外部阴影。
+- 当外部阴影和预设阴影一起使用时，仅应用外部阴影。
+- 当外部阴影和内部阴影同时使用时，效果取决于 PowerPoint 版本。例如，在 PowerPoint 2013 中，效果会加倍，而在 PowerPoint 2007 中，仅应用外部阴影。
 {{% /alert %}}
 
 ### **应用反射效果**
 
-反射会创建文本的镜像副本。通过调整位置、比例、模糊和不透明度来控制其外观。
+反射会创建文本的镜像副本。调整其位置、缩放、模糊和不透明度以控制外观。
 
-此示例调用 [EnableReflectionEffect](https://reference.aspose.com/slides/zh/net/aspose.slides/effectformat/enablereflectioneffect/) 并将反射垂直翻转，比例为 -100%。使用 0.5 点的模糊半径和 4.72 点的距离。不透明度在反射沿着位置 0% 到 60% 之间从 60% 下降到 0.9%：
+此示例调用 [EnableReflectionEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablereflectioneffect/) 并将反射垂直翻转，缩放为 -100%。它使用 0.5 点的模糊半径和 4.72 点的距离。沿反射的 0% 到 60% 位置，不透明度从 60% 下降到 0.9%：
 
 ```cs
 using Aspose.Slides;
@@ -171,11 +171,13 @@ portion.PortionFormat.EffectFormat.ReflectionEffect.RectangleAlign = RectangleAl
 
 ![反射效果](reflection_effect.png)
 
+有关渐变位置、不透明度值和淡入角度的可视化比较，请参阅 [控制反射淡入](/slides/zh/net/shape-effect/#control-the-reflection-fade)。
+
 ### **应用辉光效果**
 
-辉光在文本周围添加柔和的彩色轮廓。通过调整颜色、不透明度和半径来控制效果。
+辉光在文本周围添加柔和的彩色轮廓。调整其颜色、不透明度和半径以控制效果。
 
-此示例调用 [EnableGlowEffect](https://reference.aspose.com/slides/zh/net/aspose.slides/effectformat/enablegloweffect/) 并应用红色辉光，透明度为 54%，半径为 7 点：
+此示例调用 [EnableGlowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablegloweffect/) 并应用红色辉光，透明度为 54%，半径为 7 点：
 
 ```cs
 using Aspose.Slides;
@@ -200,11 +202,11 @@ portion.PortionFormat.EffectFormat.GlowEffect.Radius = 7;
 
 ![辉光效果](glow_effect.png)
 
-### **应用WordArt变形**
+### **应用 WordArt 变换**
 
-WordArt 变形可以弯曲、拉伸或扭曲一段文本。
+WordArt 变换可弯曲、拉伸或扭曲一段文本。
 
-将 [Transform](https://reference.aspose.com/slides/zh/net/aspose.slides/textframeformat/transform/) 设置为 [ArchUpPour](https://reference.aspose.com/slides/zh/net/aspose.slides/textshapetype/) 可使整个文本框向上弧形：
+将 [Transform](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/transform/) 设置为 [ArchUpPour](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) 以向上弯曲整个文本框：
 
 ```cs
 using Aspose.Slides;
@@ -221,17 +223,17 @@ textFrame.TextFrameFormat.Transform = TextShapeType.ArchUpPour;
 
 生成的文本：
 
-![WordArt变形](transform_effect.png)
+![WordArt 变换](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for .NET 提供了一组预定义的 [变形类型](https://reference.aspose.com/slides/zh/net/aspose.slides/textshapetype/)。
+Aspose.Slides for .NET 提供了一组预定义的 [变换类型](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/)。
 {{% /alert %}}
 
-### **对形状和文本应用3D效果**
+### **对形状和文本应用 3D 效果**
 
-您可以对形状或其文本应用 3D 效果。斜角、挤压、光照和摄像机设置决定最终外观。
+您可以对形状或其文本应用 3D 效果。斜角、拉伸、光照和摄像机设置决定最终外观。
 
-下面的示例使用 [ThreeDFormat](https://reference.aspose.com/slides/zh/net/aspose.slides/threedformat/) 为矩形添加圆形斜角、橙色挤压和深红色轮廓。斜角尺寸、挤压高度、轮廓宽度和深度均以点为单位。使用塑料材质、围绕 Z 轴旋转 40 度的平衡光照以及透视摄像机来定义外观：
+以下示例使用 [ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/threedformat/) 为矩形添加圆形斜角、橙色拉伸和深红色轮廓。斜角尺寸、拉伸高度、轮廓宽度和深度均以点为单位。塑料材质、围绕 Z 轴旋转 40 度的均衡光照以及透视摄像机构成其外观：
 
 ```cs
 using System.Drawing;
@@ -270,9 +272,9 @@ autoShape.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrasti
 
 生成的形状：
 
-![形状3D效果](shape_3D_effect.png)
+![形状 3D 效果](shape_3D_effect.png)
 
-此示例通过 [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/zh/net/aspose.slides/textframeformat/threedformat/) 对文本应用类似的 3D 格式。较小的斜角塑造字母边缘，而挤压和光照则为文本提供深度：
+此示例通过 [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/threedformat/) 将类似的 3D 格式应用于文本。较小的斜角塑造字母边缘，而拉伸和光照为文本提供深度：
 
 ```cs
 using System.Drawing;
@@ -312,34 +314,34 @@ textFrame.TextFrameFormat.ThreeDFormat.Camera.CameraType = CameraPresetType.Pers
 
 生成的文本：
 
-![文本3D效果](text_3D_effect.png)
+![文本 3D 效果](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-将 3D 效果应用于文本或其形状以及这些效果之间的交互受特定规则约束。考虑包含文本的形状场景时，3D 效果包括对象的 3D 表示以及其所在的场景。
+对文本或其形状应用 3D 效果——以及这些效果之间的交互——受特定规则约束。考虑一个同时涉及文本和包含该文本的形状的场景。3D 效果包括对象的 3D 表现以及其所在的场景。
 
-- 如果形状和文本都设置了场景，则以形状的场景为主，文本的场景被忽略。
-- 如果形状没有自己的场景但有 3D 表示，则使用文本的场景。
+- 如果形状和文本都设置了场景，则以形状的场景为优先，文本的场景被忽略。
+- 如果形状没有自己的场景但具有 3D 表现，则使用文本的场景。
 - 如果形状根本没有 3D 效果，则视为平面，仅对文本应用 3D 效果。
 
-这些行为与 [ThreeDFormat.LightRig](https://reference.aspose.com/slides/zh/net/aspose.slides/threedformat/lightrig/) 和 [ThreeDFormat.Camera](https://reference.aspose.com/slides/zh/net/aspose.slides/threedformat/camera/) 属性有关。
+这些行为与 [ThreeDFormat.LightRig](https://reference.aspose.com/slides/net/aspose.slides/threedformat/lightrig/) 和 [ThreeDFormat.Camera](https://reference.aspose.com/slides/net/aspose.slides/threedformat/camera/) 属性有关。
 {{% /alert %}}
 
-若希望在保持形状的 3D 格式的同时让文本保持平坦可读，请参阅 [Keep Text Flat on a 3D Shape](/slides/zh/net/3d-presentation/)，了解两种设置的对比以及完整的 C# 示例。
+要在保持形状的 3D 格式的同时使文本保持平面且可读，请参阅 [保持文本在 3D 形状上平面](/slides/zh/net/3d-presentation/)，了解两种设置的比较以及完整的 C# 示例。
 
 ## **常见问题**
 
-**我可以在不同字体或脚本（例如阿拉伯语、中文）中使用 WordArt 效果吗？**
+**我可以在不同的字体或文字（例如阿拉伯文、中文）上使用 WordArt 效果吗？**
 
-是的，Aspose.Slides for .NET 支持 Unicode，适用于所有主流字体和脚本。阴影、填充和描边等 WordArt 效果可在任何语言下应用，尽管字体的可用性和渲染可能取决于系统字体。
+是的，Aspose.Slides for .NET 支持 Unicode，可与所有主流字体和文字一起使用。无论语言如何，都可以应用阴影、填充和轮廓等 WordArt 效果，但字体的可用性和渲染可能取决于系统字体。
 
-**我可以将 WordArt 效果应用于母版幻灯片元素吗？**
+**我可以将 WordArt 效果应用于幻灯片母版元素吗？**
 
-可以，您可以对母版幻灯片上的形状（包括标题占位符、页脚或背景文本）应用 WordArt 效果。对母版布局的更改会反映到所有关联的幻灯片中。
+是的，您可以将 WordArt 效果应用于母版幻灯片上的形状，包括标题占位符、页脚或背景文字。对母版布局的更改将反映在所有关联的幻灯片上。
 
-**WordArt 效果会影响演示文稿的文件大小吗？**
+**WordArt 效果会影响演示文稿文件大小吗？**
 
-会略有影响。阴影、辉光和渐变填充等 WordArt 效果会因为额外的格式化元数据而稍微增大文件大小，但差异通常可以忽略不计。
+会有轻微影响。阴影、辉光和渐变填充等 WordArt 效果可能会因添加的格式元数据而略微增大文件大小，但差异通常可以忽略不计。
 
 **我可以在不保存演示文稿的情况下预览 WordArt 效果的结果吗？**
 
-可以，您可以使用 [ISlide.GetImage](https://reference.aspose.com/slides/zh/net/aspose.slides/islide/getimage/) 将包含 WordArt 的幻灯片渲染为图像（如 PNG、JPEG），或使用 [IShape.GetImage](https://reference.aspose.com/slides/zh/net/aspose.slides/ishape/getimage/) 单独渲染形状。这使您能够在内存中或屏幕上预览效果，而无需保存或导出完整的演示文稿。
+是的，您可以使用 [ISlide.GetImage](https://reference.aspose.com/slides/net/aspose.slides/islide/getimage/) 将包含 WordArt 的幻灯片渲染为图像（例如 PNG、JPEG），或使用 [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) 渲染单个形状。这样您可以在保存或导出完整演示文稿之前，在内存中或屏幕上预览结果。

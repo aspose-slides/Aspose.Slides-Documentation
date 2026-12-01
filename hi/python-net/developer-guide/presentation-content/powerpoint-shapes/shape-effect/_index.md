@@ -7,39 +7,38 @@ url: /hi/python-net/shape-effect
 keywords:
 - आकार प्रभाव
 - छाया प्रभाव
-- परावर्तक प्रभाव
+- प्रतिबिंब प्रभाव
 - ग्लो प्रभाव
-- नरम किनारा प्रभाव
-- इफ़ेक्ट फ़ॉर्मेट
+- नरम किनारे प्रभाव
+- प्रभाव स्वरूप
 - PowerPoint
 - OpenDocument
 - प्रस्तुति
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python का उपयोग करके उन्नत आकार प्रभावों के साथ अपने PPT, PPTX और ODP फ़ाइलों को बदलें—सेकंड में प्रभावशाली, पेशेवर स्लाइड बनाएं।"
+description: "Aspose.Slides for Python का उपयोग करके उन्नत आकार प्रभावों के साथ अपने PPT, PPTX और ODP फ़ाइलों को बदलें—सेकंडों में प्रभावशाली, पेशेवर स्लाइड बनाएँ।"
 ---
 ## **परिचय**
 
-जबकि PowerPoint में इफ़ेक्ट्स का उपयोग किसी आकार को उभारा जा सकता है, वे [भरण](/slides/hi/python-net/shape-formatting/#gradient-fill) या रूपरेखा से अलग होते हैं। PowerPoint इफ़ेक्ट्स का उपयोग करके आप किसी आकार पर विश्वसनीय प्रतिबिंब, आकार की चमक आदि बना सकते हैं।
+PowerPoint में प्रभावों का उपयोग किसी आकार को प्रमुख बनाने के लिए किया जा सकता है, लेकिन ये [भरण](/slides/hi/python-net/shape-formatting/#gradient-fill) या रेखांकन से अलग होते हैं। PowerPoint प्रभावों का उपयोग करके आप किसी आकार पर वास्तविक प्रतिबिंब बना सकते हैं, आकार की चमक फैला सकते हैं, आदि।
 
 ![आकार प्रभाव](shape-effect.png)
 
-PowerPoint छह इफ़ेक्ट्स प्रदान करता है जिन्हें आकारों पर लागू किया जा सकता है। आप एक या अधिक इफ़ेक्ट्स को आकार पर लागू कर सकते हैं।
+PowerPoint छह प्रभाव प्रदान करता है जिन्हें आकारों पर लागू किया जा सकता है। आप एक आकार पर एक या अधिक प्रभाव लागू कर सकते हैं।
 
-कुछ इफ़ेक्ट संयोजन दूसरों से बेहतर दिखते हैं। इस कारण से, PowerPoint में **Preset** के तहत विकल्प होते हैं। प्रीसेट विकल्प मूल रूप से दो या अधिक इफ़ेक्ट्स के एक ज्ञात सुंदर संयोजन होते हैं। इस तरह, एक प्रीसेट चुनकर, आपको विभिन्न इफ़ेक्ट्स को परीक्षण या मिलाने में समय बर्बाद नहीं करना पड़ेगा।
+कुछ संयोजन अन्य की तुलना में बेहतर दिखते हैं। इसी कारण से, PowerPoint में **Preset** के तहत विकल्प होते हैं। Preset विकल्प मूलतः दो या अधिक प्रभावों का ज्ञात अच्छा संयोजन होता है। इस तरह, एक प्रीसेट चुनकर, आपको विभिन्न प्रभावों को परीक्षण करने या संयोजित करने में समय बर्बाद नहीं करना पड़ेगा।
 
-Aspose.Slides में [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) क्लास के तहत प्रॉपर्टीज़ और मेथड्स हैं जो आपको PowerPoint प्रस्तुतियों में आकारों पर वही इफ़ेक्ट्स लागू करने की अनुमति देते हैं।
+Aspose.Slides [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) वर्ग के तहत प्रॉपर्टी और मेथड प्रदान करता है जो आपको PowerPoint प्रस्तुतियों में आकारों पर समान प्रभाव लागू करने की अनुमति देता है।
 
-## **एक छाया इफ़ेक्ट लागू करें**
+## **छाया प्रभाव लागू करें**
 
-Aspose.Slides for Python via .NET आकारों के लिए बाहरी और आंतरिक छायाओं का समर्थन करता है। आप उनके रंग, दिशा, दूरी, और ब्लर त्रिज्या को अपनी प्रस्तुति के डिज़ाइन के अनुसार अनुकूलित कर सकते हैं।
+Aspose.Slides for Python via .NET आकारों के लिए बाहरी और आंतरिक छायाएँ समर्थन करता है। आप उनके रंग, दिशा, दूरी और धुंध के त्रिज्या को अपनी प्रस्तुति की डिजाइन के अनुरूप अनुकूलित कर सकते हैं।
 
 ### **बाहरी छाया लागू करें**
 
-बाहरी छाया का उपयोग करके आप एक कार्ड या पैनल को स्लाइड पृष्ठभूमि के खिलाफ उभार सकते हैं। छाया आकार की किनारों से परे विस्तारित होती है, जिससे ऐसा प्रभाव मिलता है कि आकार स्लाइड से ऊपर उठा हुआ है। रंग, दिशा, दूरी, और ब्लर त्रिज्या को अपने टेम्पलेट की रोशनी और शैली के अनुसार समायोजित करें।
+एक बाहरी छाया का उपयोग करके कार्ड या पैनल को स्लाइड पृष्ठभूमि के खिलाफ प्रमुख बनाएं। छाया आकार की किनारों से बाहर तक फैली होती है, जिससे ऐसा प्रभाव मिलता है कि आकार स्लाइड से ऊपर उठाया गया है। इसके रंग, दिशा, दूरी और धुंध त्रिज्या को टेम्पलेट की प्रकाश व्यवस्था और शैली के अनुरूप समायोजित करें।
 
-यह Python कोड दिखाता है कि कैसे एक आयत पर [बाहरी छाया इफ़ेक्ट](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) लागू किया जाए:
-
+यह Python कोड दिखाता है कि कैसे [बाहरी छाया प्रभाव](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) को एक आयत पर लागू किया जाए:
 ```python
 import aspose.slides as slides
 
@@ -55,14 +54,13 @@ with slides.Presentation() as presentation:
     presentation.save("shadow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![छाया इफ़ेक्ट](shadow_effect.png)
+![छाया प्रभाव](shadow_effect.png)
 
-#### **आकार घूमने पर छाया दिशा नियंत्रित करें**
+#### **जब आकार घुमता है तो छाया दिशा को नियंत्रित करें**
 
-डिफ़ॉल्ट रूप से, [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True` होती है, इसलिए छाया आकार के साथ घूमती है। समान दिशा से प्रकाशित दिखाने के लिए विभिन्न घुमाव वाले आकारों की छाया को समान बनाना चाहते हैं, तो इस प्रॉपर्टी को `False` सेट करें और उनकी छाया को समान [दिशा](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) दें।
+डिफ़ॉल्ट रूप से, [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True` है, इसलिए छाया आकार के साथ घूमती है। विभिन्न घूर्णन वाले आकारों को समान दिशा से प्रकाशित दिखाने के लिए, इस प्रॉपर्टी को `False` सेट करें और उनकी छायाओं को समान [direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) दें।
 
-यह उदाहरण दो तीर बनाता है जिनकी धूसर छाया 42 पॉइंट दाएँ (`direction = 0`) ऑफ़सेट है। फिर यह स्लाइड को डुप्लिकेट करता है और दोनों तीरों को 90° clockwise घुमाता है।
-
+यह उदाहरण दो तीर बनाता है जिनकी ग्रे छाया 42 पॉइंट दाएँ की ओर ऑफसेट है (`direction = 0`)। फिर यह स्लाइड को डुप्लिकेट करता है और दोनों तीरों को 90° घड़ी की दिशा में घुमाता है।
 ```python
 import aspose.slides as slides
 
@@ -93,18 +91,17 @@ with slides.Presentation() as presentation:
     presentation.save("arrow_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-दूसरी स्लाइड में, बायाँ तीर अपनी छाया नीचे की ओर डालता है, जबकि दायाँ तीर अभी भी अपनी छाया दाएँ की ओर डालता है। कॉन्फ़िगर की गई दिशा दोनों छायाओं के लिए 0° बनी रहती है।
+दूसरी स्लाइड में, बाएँ तीर की छाया नीचे की ओर डालती है, जबकि दाएँ तीर की छाया अभी भी दाएँ की ओर डालती है। दोनों छायाओं की कॉन्फ़िगर की गई दिशा दोनों के लिए 0° बनी रहती है।
 
-![PowerPoint रेंडरिंग पहले और बाद में 90° घुमाव के बाद। दोनों छायाएँ दाएँ से शुरू होती हैं। घुमाव के बाद, बाएँ तीर के नीचे छाया आती है और दाएँ तीर के दाएँ बनी रहती है।](arrow-shadow-rotation.png)
+![90° घूर्णन से पहले और बाद में PowerPoint रेंडरिंग। दोनों छायाएँ दाएँ से शुरू होती हैं। घूर्णन के बाद, बाएँ तीर की छाया नीचे चली जाती है और दाएँ तीर की छाया दाएँ बनी रहती है।](arrow-shadow-rotation.png)
 
-### **आंतरिक छाया लागू करें**
+### **अंतरिक छाया लागू करें**
 
-टेम्पलेट की दृश्य शैली को पुनः निर्मित करते समय, एक आंतरिक छाया का उपयोग करके कार्ड या पैनल को अवतल दिखा सकते हैं। बाहरी छाया आकार के बाहर विस्तारित होती है और इसे उठाया हुआ दिखाती है, जबकि आंतरिक छाया इसके किनारों के भीतर शेड देती है।
+किसी टेम्पलेट की दृश्य शैली को पुन: उत्पन्न करते हुए, एक अंतरिक छाया का उपयोग करके कार्ड या पैनल को बसे हुए जैसा दिखा सकते हैं। बाहरी छाया आकार के बाहर तक विस्तारित होती है और इसे उठे हुए बनाती है, जबकि अंतरिक छाया उसकी किनारों के भीतर का भाग शेड करती है।
 
-[enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) को कॉल करें, फिर [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/) को कॉन्फ़िगर करें। बड़ी ब्लर‑त्रिज्या मान नरम किनारे बनाते हैं।
+[enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) को कॉल करें, फिर [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/) को कॉन्फ़िगर करें। बड़े blur-radius मान नरम किनारे उत्पन्न करेंगे।
 
-यह Python उदाहरण एक हल्के नीले कार्ड पर गहरी धूसर आंतरिक छाया बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है:
-
+यह Python उदाहरण हल्के नीले कार्ड को गहरे ग्रे अंतरिक छाया के साथ बनाता है और इसे PPTX फ़ाइल के रूप में सहेजता है:
 ```python
 import aspose.slides as slides
 
@@ -128,14 +125,13 @@ with slides.Presentation() as presentation:
 
 ![आंतरिक छाया के साथ हल्का नीला आयत](inner_shadow_effect.png)
 
-आंतरिक छाया हटाने के लिए, आकार के इफ़ेक्ट फ़ॉर्मेट पर [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) को कॉल करें।
+आंतरिक छाया को हटाने के लिए, आकार के effect format पर [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) को कॉल करें।
 
 ### **प्रीसेट छाया लागू करें, बदलें और हटाएँ**
 
-[enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) को कॉल करें और छाया के [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) प्रॉपर्टी को किसी [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/) मान पर सेट करें। शैली बदलने के लिए, उसी आकार पर प्रीसेट बदलें। छाया को हटाने के लिए, जबकि भरण और रूपरेखा बरकरार रखे, [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) को कॉल करें।
+[enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) को कॉल करें और छाया की [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) प्रॉपर्टी को एक [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/) मान पर सेट करें। शैली बदलने के लिए, उसी आकार पर प्रीसेट बदलें। छाया को हटाने के लिए [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) को कॉल करें, जिससे fill और outline बनी रहती है।
 
-यह उदाहरण एक स्लाइड पर चार चरणों को साइड‑बाय‑साइड दिखाता है। प्रत्येक परिवर्तन से पहले आयत को क्लोन किया जाता है ताकि आप परिणामों की तुलना कर सकें। दोनों छायाएँ 10 पॉइंट ऑफ़सेट हैं। 225° दिशा पहली छाया को आयत के ऊपर‑बाएँ रखती है, और 45° दिशा दूसरी छाया को नीचे‑दाएँ रखती है।
-
+यह उदाहरण एक स्लाइड पर चार चरणों को साइड बाय साइड दिखाता है। यह प्रत्येक परिवर्तन से पहले आयत को क्लोन करता है ताकि आप परिणामों की तुलना कर सकें। दोनों छायाएँ 10 पॉइंट ऑफसेट हैं। 225° की दिशा पहले छाया को आयत के ऊपर और बाएँ रखती है, और 45° की दिशा दूसरे को नीचे और दाएँ रखती है।
 ```python
 import aspose.slides as slides
 
@@ -176,14 +172,13 @@ with slides.Presentation() as presentation:
 
 | मूल | पहला प्रीसेट | दूसरा प्रीसेट | हटाने के बाद |
 | :---: | :---: | :---: | :---: |
-| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपर‑बाएँ ड्रॉप छाया](preset_shadow_top_left.png) | ![नीचे‑दाएँ ड्रॉप छाया](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
+| ![कोई छाया नहीं](preset_shadow_original.png) | ![ऊपर बाएँ ड्रॉप छाया](preset_shadow_top_left.png) | ![नीचे दाएँ ड्रॉप छाया](preset_shadow_bottom_right.png) | ![हटाने के बाद कोई छाया नहीं](preset_shadow_removed.png) |
 
-## **परावर्तक इफ़ेक्ट लागू करें**
+## **प्रतिबिंब प्रभाव लागू करें**
 
-Aspose.Slides for Python via .NET में परावर्तक इफ़ेक्ट लागू करने के लिए, आप आकारों में एक दर्पण‑समान प्रतिबिंब जोड़ सकते हैं, दूरी, पारदर्शिता, और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह इफ़ेक्ट आपकी प्रस्तुतियों की सौंदर्यशास्त्र को अधिक परिष्कृत बनाता है। इसे सरल कोड के साथ लागू करना आसान है, जिससे कई तत्वों पर समान डिज़ाइन तेज़ी से लागू किया जा सके।
+Aspose.Slides for Python via .NET में प्रतिबिंब प्रभाव लागू करने के लिए, आप आकारों में दर्पण जैसी प्रतिबिंब जोड़ सकते हैं, दूरी, पारदर्शिता और आकार जैसे पैरामीटर समायोजित कर सकते हैं। यह प्रभाव आपके प्रस्तुतियों की सौंदर्यशास्त्र को बेहतर बनाता है, आकारों को अधिक polished और sophisticated दिखाता है। इसे सरल कोड के साथ लागू करना आसान है, जिससे कई तत्वों पर लगातार डिजाइन के लिए तेज़ी से लागू किया जा सके।
 
-यह Python कोड दिखाता है कि कैसे एक आकार पर [परावर्तक इफ़ेक्ट](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) लागू किया जाए:
-
+यह Python कोड दिखाता है कि कैसे [reflection effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) को एक आकार पर लागू किया जाए:
 ```python
 import aspose.slides as slides
 
@@ -200,14 +195,63 @@ with slides.Presentation() as presentation:
     presentation.save("reflection_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![परावर्तक इफ़ेक्ट](reflection_effect.png)
+![प्रतिबिंब प्रभाव](reflection_effect.png)
 
-## **ग्लो इफ़ेक्ट लागू करें**
+### **प्रतिबिंब फ़ेड को नियंत्रित करें**
 
-Aspose.Slides for Python via .NET में किसी आकार पर ग्लो इफ़ेक्ट लागू करने के लिए, आप आकार के चारों ओर एक मुलायम, चमकदार आभा जोड़ सकते हैं, रंग और आकार जैसी प्रॉपर्टीज़ को समायोजित कर सकते हैं। यह इफ़ेक्ट आकारों को प्रमुख बनाता है और आपके प्रस्तुति को आकर्षक दृश्य तत्व देता है। न्यूनतम कोड के साथ इसे लागू करना आसान है, जिससे आपके स्लाइड्स की समग्र रूपरेखा सुधरती है।
+[start_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_pos_alpha/) और [end_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_pos_alpha/) **कहाँ** फ़ेड शुरू और समाप्त होता है, को ग्रेडिएंट के साथ दूरी के प्रतिशत के रूप में निर्दिष्ट करते हैं। [start_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_reflection_opacity/) और [end_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_reflection_opacity/) **कितनी अपारदर्शी** प्रतिबिंब है, को उन स्थानों पर निर्दिष्ट करते हैं। उदाहरण के लिए, 0% और 50% स्थितियों तथा 80% और 0% अपारदर्शिता के साथ, प्रतिबिंब 80% अपारदर्शिता से शुरू होता है और ग्रेडिएंट के आधे रास्ते पर पूरी तरह पारदर्शी हो जाता है।
 
-यह Python कोड दिखाता है कि कैसे एक आकार पर [ग्लो इफ़ेक्ट](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) लागू किया जाए:
+[direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/direction/) आकार से प्रतिबिंब के ऑफसेट का कोण निर्धारित करता है। [fade_direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/fade_direction/) अपरिच्छेदता परिवर्तन का कोण निर्धारित करता है। उदाहरण सभी पाँच प्रतिबिंबों को उनके आयतों के नीचे रखता है और उनके स्केल, दूरी और धुंध को समान रखता है।
+```python
+import aspose.slides as slides
 
+with slides.Presentation() as presentation:
+    presentation.slide_size.set_size(720, 200, slides.SlideSizeScaleType.DO_NOT_SCALE)
+    slide = presentation.slides[0]
+
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 48, 112, 62)
+        shape.effect_format.enable_reflection_effect()
+        reflection = shape.effect_format.reflection_effect
+        reflection.rectangle_align = slides.RectangleAlignment.BOTTOM
+        reflection.direction = 90
+        reflection.distance = 6
+        reflection.scale_horizontal = 100
+        reflection.scale_vertical = -100
+        reflection.blur_radius = 0
+        reflection.start_pos_alpha = start_pos
+        reflection.end_pos_alpha = end_pos
+        reflection.start_reflection_opacity = start_opacity
+        reflection.end_reflection_opacity = end_opacity
+        reflection.fade_direction = fade_angle
+
+    presentation.save("reflection_fade.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![एक पंक्ति में पाँच लेबल वाले आयत। पहले चार प्रतिबिंब नीचे की ओर फ़ेड होते हैं और अंतिम दाएँ की ओर फ़ेड होता है।](reflection_fade.png)
+
+आरेख बाएँ से दाएँ तक पाँच सेटिंग्स दिखाता है।
+
+- **बेसलाइन।** अपारदर्शिता 80% से 0% तक पूरी प्रतिबिंब की ऊँचाई पर घटती है।
+- **बाद में शुरुआत।** ऊपर का आधा भाग 80% अपारदर्शिता पर रहता है। फ़ेड आधे नीचे से शुरू होता है।
+- **जल्दी समाप्त।** प्रतिबिंब आधे नीचे पहुँचते ही 0% अपारदर्शिता तक पहुँचता है, नीचे का आधा भाग पारदर्शी रहता है।
+- **विभिन्न अपारदर्शिताएँ।** फ़ेड पूरी ऊँचाई को कवर करता है, 50% अपारदर्शिता से शुरू होकर 25% पर समाप्त होता है, इसलिए नीचे का किनारा दिखाई देता है।
+- **क्षैतिज फ़ेड।** अंतिम आयत की तुलना बाएँ सबसे बाएँ बेसलाइन से करें। दोनों प्रतिबिंब 90° पर नीचे की ओर ऑफसेट हैं। फ़ेड का कोण 90° से 0° में बदलने से ग्रेडिएंट दाएँ की ओर जाता है।
+
+## **ग्लो प्रभाव लागू करें**
+
+Aspose.Slides for Python via .NET में आकार पर ग्लो प्रभाव लागू करने के लिए, आप आकारों के चारों ओर एक नरम, चमकीली आभा जोड़ सकते हैं, रंग और आकार जैसे गुणों को समायोजित कर सकते हैं। यह प्रभाव आकारों को प्रमुख बनाता है और आपके प्रस्तुतियों में आकर्षक, दृष्टिपूर्ण दृश्य तत्व जोड़ता है। इसे न्यूनतम कोड के साथ लागू करना आसान है, जो आपके स्लाइड्स की समग्र लुक को बढ़ाता है।
+
+यह Python कोड दिखाता है कि कैसे [glow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) को एक आकार पर लागू किया जाए:
 ```python
 import aspose.slides as slides
 
@@ -222,14 +266,13 @@ with slides.Presentation() as presentation:
     presentation.save("glow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![ग्लो इफ़ेक्ट](glow_effect.png)
+![ग्लो प्रभाव](glow_effect.png)
 
-## **सॉफ्ट एजेज इफ़ेक्ट लागू करें**
+## **नरम किनारे प्रभाव लागू करें**
 
-Aspose.Slides for Python via .NET में सॉफ्ट एजेज इफ़ेक्ट लागू करने के लिए, आप आकार के किनारों के आसपास एक स्मूद, धुंधला संक्रमण बना सकते हैं। यह इफ़ेक्ट अधिक सूक्ष्म और परिष्कृत दिखावट जोड़ता है, खासकर उन डिज़ाइनों के लिए जिनमें कोमल, नरम रूप चाहिए। आप विभिन्न आकारों पर समान प्रभाव प्राप्त करने के लिए त्रिज्या जैसे पैरामीटर आसानी से समायोजित कर सकते हैं।
+Aspose.Slides for Python via .NET में नरम किनारे प्रभाव लागू करने के लिए, आप आकार के किनारों के आसपास एक स्मूथ, धुंधला संक्रमण बना सकते हैं। यह प्रभाव अधिक सूक्ष्म और परिष्कृत लुक जोड़ता है, जो उन डिज़ाइनों के लिए उपयुक्त है जिन्हें कोमल, नरम उपस्थिति चाहिए। आप आसानी से त्रिज्या जैसे पैरामीटर समायोजित करके इच्छित प्रभाव विभिन्न आकारों में प्राप्त कर सकते हैं।
 
-यह Python कोड दिखाता है कि कैसे एक आकार पर [सॉफ्ट एजेज](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) लागू किया जाए:
-
+यह Python कोड दिखाता है कि कैसे [soft edges](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) को एक आकार पर लागू किया जाए:
 ```python
 import aspose.slides as slides
 
@@ -243,20 +286,19 @@ with slides.Presentation() as presentation:
     presentation.save("soft_edges_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![सॉफ्ट एजेज इफ़ेक्ट](soft_edges_effect.png)
+![नरम किनारे प्रभाव](soft_edges_effect.png)
 
-## **ब्लर इफ़ेक्ट लागू करें**
+## **ब्लर प्रभाव लागू करें**
 
-आकार ब्लर का उपयोग करके आप आकार के भरण और रूपरेखा को नरम कर सकते हैं जबकि आकार को संपादन योग्य रख सकते हैं। आकार के इफ़ेक्ट फ़ॉर्मेट पर [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) को कॉल करें। त्रिज्या पॉइंट्स (1/72 इंच) में मापी जाती है: एक गैर‑नकारात्मक मान उपयोग करें, बड़ी मान अधिक मजबूत ब्लर पैदा करती हैं। शून्य त्रिज्या दिखावट को अनछुआ छोड़ देती है।
+आकार ब्लर का उपयोग करके आप आकार की fill और outline को नरम कर सकते हैं जबकि आकार संपादन योग्य रहता है। आकार के effect format पर [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) को कॉल करें। त्रिज्या पॉइंट में मापी जाती है (1/72 इंच): एक गैर-नकारात्मक मान उपयोग करें, बड़े मान अधिक मजबूत ब्लर उत्पन्न करेंगे। शून्य त्रिज्या उपस्थिति को अपरिवर्तित रखती है।
 
-[grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) सेटिंग प्रभाव की दृश्यमान सीमा को नियंत्रित करती है। `False` होने पर, ब्लर मूल पेंटेड सीमा, जिसमें रूपरेखा शामिल है, तक सीमित रहता है। `True` होने पर, ब्लर उन सीमाओं से बाहर भी फैल सकता है। दोनों सेटिंग्स आकार की स्थिति या आयामों को नहीं बदलतीं।
+[grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) सेटिंग प्रभाव की दिखाई देने वाली सीमा को नियंत्रित करती है। `False` होने पर, ब्लर मूल रंगित सीमा तक सीमित रहता है, जिसमें outline भी शामिल है। `True` होने पर, ब्लर उन सीमाओं से बाहर तक विस्तारित हो सकता है। कोई भी सेटिंग आकार की स्थिति या आयामों को नहीं बदलती।
 
-नीचे की तुलना समान भरण, रूपरेखा, और आकार आयामों को पूरे समय उपयोग करती है। ऊपर की पंक्ति `grow = False` में है; नीचे की पंक्ति `grow = True` में।
+नीचे दिया गया तुलना समान fill, outline और आकार आयामों का उपयोग करता है। शीर्ष पंक्ति `grow = False` उपयोग करती है; निचली पंक्ति `grow = True` उपयोग करती है।
 
-![मूल आयत की तुलना 5 और 15 पॉइंट ब्लर त्रिज्या के साथ, grow अक्षम और सक्षम दोनों स्थितियों में](shape_blur_comparison.png)
+![मूल आयत की तुलना 5 और 15 पॉइंट ब्लर त्रिज्यों के साथ, जिसमें grow निष्क्रिय और सक्रिय है](shape_blur_comparison.png)
 
-यह Python उदाहरण एक नारंगी आयत को गहरी नीली रूपरेखा के साथ बनाता है, 5‑पॉइंट ब्लर लागू करता है, फिर फिर से [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) को कॉल करके 15‑पॉइंट ब्लर अपडेट करता है। यह दोनों ब्लर वाले अवस्थाओं को सहेजता है, फिर [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) को कॉल करके ब्लर के बिना आकार को सहेजता है।
-
+यह Python उदाहरण एक नारंगी आयत को काला नीला outline के साथ बनाता है, 5‑पॉइंट ब्लर लागू करता है, और फिर इसे फिर से [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) कॉल करके 15‑पॉइंट ब्लर में अपडेट करता है। यह दोनों ब्लर स्थितियों को सहेजता है, फिर [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) को कॉल करके ब्लर के बिना आकार को सहेजता है।
 ```python
 import aspose.slides as slides
 
@@ -280,14 +322,13 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-आकार ब्लर भरण और रूपरेखा दोनों को प्रभावित करता है। सॉफ्ट एजेज इफ़ेक्ट आकार के किनारों को फेड करता है, जबकि शैडो ब्लर केवल छाया को नरम करता है। इमेज ट्रांसफ़ॉर्मेशन इफ़ेक्ट चित्र सामग्री पर काम करते हैं; यह उदाहरण सीधे आकार के इफ़ेक्ट फ़ॉर्मेट पर ब्लर लागू करता है बिना आकार को इमेज में परिवर्तित किए।
+आकार ब्लर fill और outline को साथ में प्रभावित करता है। नरम किनारे प्रभाव आकार के किनारों को फ़ेड करता है, जबकि छाया ब्लर केवल छाया को नरम करता है। छवि रूपांतरण प्रभाव छवि सामग्री पर काम करते हैं; यह उदाहरण आकार को छवि में बदलें बिना सीधे आकार के effect format पर ब्लर लागू करता है।
 
-## **फ़िल ओवरले लागू करें**
+## **फिल ओवरले लागू करें**
 
-एक आकार का [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) उसकी बेस फ़िल परिभाषित करता है। [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) को कॉल करके दूसरा फ़िल जोड़ें। [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) के [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) का उपयोग करके ओवरले रंग सेट करें। इसका [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) प्रॉपर्टी एक [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) मान लेता है जो दो फ़िलों के संयोजन को नियंत्रित करता है।
+एक आकार का [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) उसकी मूल fill को परिभाषित करता है। द्वितीयक fill जोड़ने के लिए [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) को कॉल करें। ओवरले रंग सेट करने के लिए [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) के [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) का उपयोग करें। इसका [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) प्रॉपर्टी एक [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) मान लेता है जो दो fills के संयोजन को नियंत्रित करता है।
 
-उदाहरण मूल नीले आयत को तुलना के लिए रखता है। यह एक कॉपी पर ठोस कोरल ओवरले लागू करता है, फिर अगली कॉपी पर केवल ब्लेंड मोड बदलता है। अंतिम कॉपी पर, [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) ओवरले को हटाता है जिससे बेस फ़िल प्रदर्शित हो।
-
+उदाहरण तुलना के लिए मूल नीला आयत रखता है। यह एक कॉपी पर ठोस कोरल ओवरले लागू करता है, फिर अगले कॉपी पर केवल blend mode बदलता है। अंतिम कॉपी पर, [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) ओवरले को हटाकर बेस fill को प्रकट करता है।
 ```python
 import aspose.slides as slides
 
@@ -318,20 +359,20 @@ with slides.Presentation() as presentation:
     presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-PowerPoint में, `MULTIPLY` नीले आयत को गहरा करता है और `SCREEN` इसे हल्का करता है। ओवरले हटाने के बाद, अंतिम आयत मूल के समान हो जाती है।
+PowerPoint में, `MULTIPLY` नीले आयत को गहरा करता है और `SCREEN` इसे हल्का करता है। ओवरले हटाने के बाद, अंतिम आयत मूल के समान रहती है।
 
-![PowerPoint में चार आयतें, बाएँ से दाएँ: मूल नीला, Multiply से गहरा, Screen से हल्का, और ओवरले हटाने के बाद फिर से नीला](fill_overlay_comparison.png)
+![PowerPoint में चार आयत, बाएँ से दायाँ: मूल नीला, Multiply से गहरा, Screen से हल्का, और ओवरले हटाने के बाद फिर से नीला](fill_overlay_comparison.png)
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**क्या मैं एक ही आकार पर कई इफ़ेक्ट्स लागू कर सकता हूँ?**
+**क्या मैं एक ही आकार पर कई प्रभाव लागू कर सकता हूँ?**
 
-हाँ, आप एक ही आकार पर छाया, परावर्तक, और ग्लो जैसे विभिन्न इफ़ेक्ट्स को मिलाकर अधिक गतिशील दिखावट बना सकते हैं।
+हाँ, आप एक ही आकार पर विभिन्न प्रभावों, जैसे छाया, प्रतिबिंब, और ग्लो, को संयोजित कर अधिक गतिशील रूप दे सकते हैं।
 
-**मैं किन आकारों पर इफ़ेक्ट्स लागू कर सकता हूँ?**
+**मैं किन आकारों पर प्रभाव लागू कर सकता हूँ?**
 
-आप ऑटोशेप्स, चार्ट, टेबल, चित्र, SmartArt ऑब्जेक्ट्स, OLE ऑब्जेक्ट्स, आदि सहित विभिन्न आकारों पर इफ़ेक्ट्स लागू कर सकते हैं।
+आप विभिन्न आकारों पर प्रभाव लगा सकते हैं, जिसमें autoshapes, charts, tables, pictures, SmartArt objects, OLE objects, और कई अन्य शामिल हैं।
 
-**क्या मैं समूहबद्ध आकारों पर इफ़ेक्ट्स लागू कर सकता हूँ?**
+**क्या मैं समूहित आकारों पर प्रभाव लागू कर सकता हूँ?**
 
-हाँ, आप समूहबद्ध आकारों पर इफ़ेक्ट्स लागू कर सकते हैं। इफ़ेक्ट पूरे समूह पर लागू होगा।
+हाँ, आप समूहित आकारों पर प्रभाव लागू कर सकते हैं। प्रभाव पूरा समूह पर लागू होगा।

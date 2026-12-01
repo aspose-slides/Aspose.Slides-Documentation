@@ -7,11 +7,11 @@ url: /id/nodejs-java/wordart/
 keywords:
 - WordArt
 - buat WordArt
-- template WordArt
+- templat WordArt
 - efek WordArt
 - efek bayangan
 - efek refleksi
-- efek cahaya bersinar
+- efek cahaya lembut
 - transformasi WordArt
 - efek 3D
 - efek bayangan luar
@@ -19,17 +19,17 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Buat dan sesuaikan efek WordArt di Aspose.Slides untuk Node.js via Java. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional di Node.js."
+description: "Buat dan sesuaikan efek WordArt dalam Aspose.Slides untuk Node.js via Java. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional di Node.js."
 ---
-## **Gambaran Umum**
+## **Ikhtisar**
 
-Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis luar, bayangan, refleksi, cahaya bersinar, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides untuk Node.js via Java, tanpa perlu menginstal Microsoft Office.
+Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis tepi, bayangan, refleksi, cahaya lembut, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides untuk Node.js via Java, tanpa harus menginstal Microsoft Office.
 
-## **Buat Template WordArt Sederhana dan Terapkan ke Teks**
+## **Buat Template WordArt Sederhana dan Terapkan pada Teks**
 
-Contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, pola isian, dan garis luar.
+Contoh‑contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, pola isi, dan garis tepi.
 
-Setiap contoh membuat presentasi baru dan menambahkan sebuah persegi panjang ke slide pertama; tidak diperlukan file masukan. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
+Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file masukan. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi shape diukur dalam poin:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Atur font ke Arial Black dengan ukuran 36 poin agar pemformatan lebih terlihat:
+Atur font ke Arial Black dengan ukuran 36 poin agar format lebih terlihat:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Terapkan pola [SmallGrid](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis luar teks berwarna hitam dengan lebar 1 poin:
+Terapkan pola [SmallGrid](https://reference.aspose.com/slides/nodejs-java/aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye gelap dan latar belakang putih, lalu tambahkan garis tepi teks hitam dengan lebar 1 poin:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -107,13 +107,13 @@ Teks yang dihasilkan:
 
 ## **Terapkan Efek WordArt Lainnya**
 
-Contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya bersinar, transformasi, dan efek 3D pada teks.
+Contoh‑contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya lembut, transformasi, dan efek 3D pada teks.
 
 ### **Terapkan Efek Bayangan Luar**
 
 Bayangan luar menambah kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringan.
 
-Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitas menjadi 32%:
+Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya 20 derajat. Transformasi alpha menetapkan opacity menjadi 32%:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -150,16 +150,16 @@ Teks yang dihasilkan:
 
 ![Efek Bayangan Luar](outer_shadow_effect.png)
 
-{{% alert color="info" title="Catatan" %}}
+{{% alert color="info" title="Note" %}}
 - Ketika bayangan luar dan bayangan preset digunakan bersamaan, hanya bayangan luar yang diterapkan.
-- Jika bayangan luar dan bayangan dalam digunakan secara simultan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013, efeknya menjadi dua kali lipat, sedangkan di PowerPoint 2007, hanya bayangan luar yang diterapkan.
+- Jika bayangan luar dan dalam digunakan secara simultan, efek yang dihasilkan bergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013 efeknya menjadi dua kali lipat, sedangkan di PowerPoint 2007 hanya bayangan luar yang diterapkan.
 {{% /alert %}}
 
 ### **Terapkan Efek Refleksi**
 
-Refleksi membuat salinan teks yang dicerminkan. Sesuaikan posisi, skala, blur, dan opasitas untuk mengontrol penampilannya.
+Refleksi membuat salinan teks yang terpantul. Sesuaikan posisinya, skala, blur, dan opacity untuk mengontrol penampilannya.
 
-Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) dan membalik refleksi secara vertikal dengan skala -100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
+Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) dan membalikkan refleksi secara vertikal dengan skala –100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opacity menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -197,11 +197,13 @@ Teks yang dihasilkan:
 
 ![Efek Refleksi](reflection_effect.png)
 
-### **Terapkan Efek Cahaya Bersinar**
+Untuk perbandingan visual posisi gradien, nilai opacity, dan sudut memudar, lihat [Control the Reflection Fade](/slides/id/nodejs-java/shape-effect/#control-the-reflection-fade).
 
-Cahaya bersinar menambahkan garis luar berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efeknya.
+### **Terapkan Efek Cahaya Lembut**
 
-Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) dan menerapkan cahaya bersinar merah dengan opasitas 54% serta radius 7 poin:
+Cahaya lembut menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warnanya, opacity, dan radius untuk mengontrol efek.
+
+Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) dan menerapkan cahaya lembut merah dengan opacity 54% serta radius 7 poin:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -230,13 +232,13 @@ try {
 
 Teks yang dihasilkan:
 
-![Efek Cahaya Bersinar](glow_effect.png)
+![Efek Cahaya Lembut](glow_effect.png)
 
 ### **Terapkan Transformasi WordArt**
 
-Transformasi WordArt melengkungkan, meregangkan, atau memelintir blok teks.
+Transformasi WordArt membengkokkan, meregangkan, atau memelintir blok teks.
 
-Atur [setTransform](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/textframeformat/#setTransform) ke [ArchUpPour](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh rangka teks ke atas:
+Atur [setTransform](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTransform) ke [ArchUpPour](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh bingkai teks ke atas:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -260,15 +262,15 @@ Teks yang dihasilkan:
 
 ![Transformasi WordArt](transform_effect.png)
 
-{{% alert color="info" title="Catatan" %}}
-Aspose.Slides untuk Node.js via Java menyediakan sekumpulan [tipe transformasi](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/textshapetype/) yang telah ditentukan sebelumnya.
+{{% alert color="info" title="Note" %}}
+Aspose.Slides untuk Node.js via Java menyediakan sekumpulan [tipe transformasi yang telah ditentukan](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **Terapkan Efek 3D pada Bentuk dan Teks**
 
-Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan hasil.
+Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
 
-Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang yang diputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan penampilannya:
+Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang berputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan tampilannya:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -315,7 +317,7 @@ Bentuk yang dihasilkan:
 
 ![Efek 3D pada bentuk](shape_3D_effect.png)
 
-Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
+Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberikan kedalaman pada teks:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -363,32 +365,32 @@ Teks yang dihasilkan:
 
 ![Efek 3D pada teks](text_3D_effect.png)
 
-{{% alert color="info" title="Catatan" %}}
-Penerapan efek 3D pada teks atau bentuknya—dan interaksi antara efek-efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek serta adegan tempat objek tersebut ditempatkan.
+{{% alert color="info" title="Note" %}}
+Penerapan efek 3D pada teks atau bentuknya—serta interaksi antar efek—diatur oleh aturan khusus. Pertimbangkan sebuah skena yang melibatkan baik teks maupun bentuk yang menampungnya. Sebuah efek 3D mencakup representasi 3D objek dan skena tempat ia ditempatkan.
 
-- Jika sebuah adegan ditetapkan untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
-- Jika bentuk tidak memiliki adegan sendiri tetapi memiliki representasi 3D, adegan teks yang digunakan.
-- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D diterapkan hanya pada teks.
+- Jika skena diatur untuk baik bentuk maupun teks, skena bentuk memiliki prioritas dan skena teks diabaikan.
+- Jika bentuk tidak memiliki skena sendiri tetapi memiliki representasi 3D, skena teks yang digunakan.
+- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan datar, dan efek 3D diterapkan hanya pada teks.
 
-Perilaku ini terkait dengan metode [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/threedformat/#getLightRig) dan [ThreeDFormat.getCamera](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/threedformat/#getCamera).
+Perilaku ini terkait dengan metode [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getLightRig) dan [ThreeDFormat.getCamera](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Jaga Teks Tetap Datar pada Bentuk 3D](/slides/id/nodejs-java/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh JavaScript lengkap.
+Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Keep Text Flat on a 3D Shape](/slides/id/nodejs-java/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh JavaScript lengkap.
 
 ## **FAQ**
 
-**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip yang berbeda (mis., Arab, Cina)?**
+**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip yang berbeda (mis. Arab, Cina)?**
 
-Ya, Aspose.Slides untuk Node.js via Java mendukung Unicode dan berfungsi dengan semua font dan skrip utama. Efek WordArt seperti bayangan, isian, dan garis luar dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
+Ya, Aspose.Slides untuk Node.js via Java mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isi, dan garis tepi dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendernya dapat bergantung pada font sistem.
 
 **Apakah saya dapat menerapkan efek WordArt pada elemen master slide?**
 
-Ya, Anda dapat menerapkan efek WordArt pada bentuk di slide master, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide yang terkait.
+Ya, Anda dapat menerapkan efek WordArt pada shape di master slide, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide yang terkait.
 
-**Apakah efek WordArt memengaruhi ukuran berkas presentasi?**
+**Apakah efek WordArt memengaruhi ukuran file presentasi?**
 
-Sedikit. Efek WordArt seperti bayangan, cahaya bersinar, dan isian gradasi dapat sedikit menambah ukuran berkas karena metadata pemformatan tambahan, tetapi perbedaannya biasanya dapat diabaikan.
+Sedikit. Efek WordArt seperti bayangan, cahaya lembut, dan isian gradien dapat menambah ukuran file secara marginal karena metadata format tambahan, namun perbedaannya biasanya tidak signifikan.
 
 **Apakah saya dapat melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
 
-Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (mis., PNG, JPEG) menggunakan [Slide.getImage](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/slide/#getImage), atau merender bentuk individual menggunakan [Shape.getImage](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/shape/#getImage). Ini memungkinkan Anda meninjau hasil dalam memori atau di layar sebelum menyimpan atau mengekspor presentasi secara lengkap.
+Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (mis. PNG, JPEG) menggunakan [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage), atau merender shape individu menggunakan [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage). Ini memungkinkan Anda meninjau hasil di memori atau layar sebelum menyimpan atau mengekspor presentasi lengkap.

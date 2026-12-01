@@ -1,43 +1,43 @@
 ---
-title: Použití tvarových efektů v prezentacích pomocí C++
-linktitle: Tvarový efekt
+title: Aplikace efektů tvarů v prezentacích pomocí C++
+linktitle: Efekt tvaru
 type: docs
 weight: 30
 url: /cs/cpp/shape-effect/
 keywords:
-- tvarový efekt
-- stínový efekt
-- odrazový efekt
-- zářivý efekt
-- efekt měkkých okrajů
+- efekt tvaru
+- efekt stínu
+- efekt odrazu
+- efekt záře
+- efekt měkkých hran
 - formát efektu
 - PowerPoint
 - prezentace
 - C++
 - Aspose.Slides
-description: "Transformujte své soubory PPT a PPTX pomocí pokročilých tvarových efektů s Aspose.Slides pro C++ — vytvořte úchvatné, profesionální snímky během několika sekund."
+description: "Transformujte své soubory PPT a PPTX pomocí pokročilých efektů tvarů v Aspose.Slides pro C++ — vytvořte během několika sekund působivé, profesionální snímky."
 ---
 ## **Úvod**
 
-Zatímco efekty v PowerPointu lze použít k zvýraznění tvaru, liší se od [vyplnění](/slides/cs/cpp/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů PowerPointu můžete vytvořit přesvědčivé odrazy na tvaru, rozšířit záři tvaru atd.
+Zatímco efekty v PowerPointu lze použít k zvýraznění tvaru, liší se od [vyplnění](/slides/cs/cpp/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů PowerPointu můžete vytvořit přesvědčivé odrazy na tvaru, rozšířit jeho záři atd.
 
 ![Efekt tvaru](shape-effect.png)
 
-PowerPoint poskytuje šest efektů, které lze použít na tvary. Můžete použít jeden nebo více efektů na tvar.
+PowerPoint poskytuje šest efektů, které lze použít na tvary. Jeden nebo více efektů můžete aplikovat na jeden tvar.
 
-Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu má PowerPoint možnosti pod **Předvolbou**. Možnosti Předvolby jsou v podstatě kombinací dvou nebo více efektů, o nichž je známo, že spolu dobře vypadají. Tímto způsobem, výběrem předvolby, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů, abyste našli vhodnou kombinaci.
+Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu má PowerPoint možnosti pod **Preset**. Předvolby jsou ve skutečnosti kombinací dvou nebo více efektů, o nichž je známo, že spolu dobře ladí. Tímto způsobem, výběrem předvolby, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů, abyste našli hezkou kombinaci.
 
-Aspose.Slides poskytuje vlastnosti a metody pod třídou [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/), které umožňují použít stejné efekty na tvary v prezentacích PowerPoint.
+Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/), které umožňují aplikovat stejné efekty na tvary v prezentacích PowerPointu.
 
-## **Použití stínového efektu**
+## **Použití efektu stínu**
 
 Aspose.Slides pro C++ podporuje vnější a vnitřní stíny pro tvary. Můžete přizpůsobit jejich barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly designu vaší prezentace.
 
 ### **Použití vnějšího stínu**
 
-Použijte vnější stín, aby karta nebo panel vynikly oproti pozadí snímku. Stín se rozprostírá za okraje tvaru, vytváří dojem, že tvar vystupuje nad snímek. Přizpůsobte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly osvětlení a stylu vaší šablony.
+Použijte vnější stín, aby karta nebo panel vynikl oproti pozadí snímku. Stín přesahuje hranice tvaru a vytváří dojem, že je tvar nad snímkem. Nastavte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby ladily s osvětlením a stylem vaší šablony.
 
-Tento C++ kód ukazuje, jak použít [vnější stínový efekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) na obdélník:
+Tento C++ kód ukazuje, jak aplikovat [vnější efekt stínu](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) na obdélník:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -69,13 +69,13 @@ outerShadowEffect->set_Direction(45.0f);
 presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Stínový efekt](shadow_effect.png)
+![Efekt stínu](shadow_effect.png)
 
-#### **Ovládání směru stínu při otáčení tvaru**
+#### **Řízení směru stínu při otáčení tvaru**
 
-Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Aby se tvary s různým natočením jevily osvětlené ze stejného směru, zavolejte [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) s hodnotou `false` a použijte [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) pro nastavení stejného úhlu stínů.
+Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Aby se tvary s různými otáčkami jevily osvětlené ze stejného směru, zavolejte [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) s hodnotou `false` a použijte [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) k nastavení stejného úhlu pro jejich stíny.
 
-Příklad vytvoří dvě šipky s šedými stíny posunutými doprava (0°). Pak duplikuje snímek a otočí obě šipky o 90° po směru hodinových ručiček.
+Příklad vytváří dvě šipky s šedými stíny posunutými doprava (0°). Pak duplikuje snímek a otáčí obě šipky o 90° ve směru hodinových ručiček.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-Na druhém snímku vrhá levá šipka svůj stín dolů, zatímco pravá šipka stále vrhá stín doprava. Nastavený směr zůstává 0° pro oba stíny.
+Na druhém snímku levá šipka vrhá stín dolů, zatímco pravá šipka stále vrhá stín doprava. Nastavený směr zůstává 0° pro oba stíny.
 
-![Vykreslení PowerPointu před a po otočení o 90°. Oba stíny začínají vpravo. Po otočení se stín přesune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
+![Vykreslení PowerPointu před a po otočení o 90°. Oba stíny začínají vpravo. Po otočení se stín posune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
 
 ### **Použití vnitřního stínu**
 
-Při reprodukci vizuálního stylu šablony použijte vnitřní stín, který kartě nebo panelu dodá zapuštěný vzhled. Vnější stín se rozprostírá mimo tvar a způsobí, že vypadá vyvýšeně, zatímco vnitřní stín stínuje vnitřek jeho okrajů.
+Když reprodukujete vizuální styl šablony, použijte vnitřní stín, aby karta nebo panel získaly zapuštěný vzhled. Vnější stín se rozprostírá mimo tvar a dává mu dojem, že je vyvýšený, zatímco vnitřní stín stínuje vnitřek jeho okrajů.
 
-Zavolejte [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), poté nakonfigurujte [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Větší hodnoty poloměru rozostření vytvářejí měkčí hrany.
+Zavolejte [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), pak nakonfigurujte [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Větší hodnoty poloměru rozostření vytvářejí měkčí okraje.
 
-Tento C++ příklad vytvoří světle modrou kartu s tmavě šedým vnitřním stínem a uloží ji jako soubor PPTX:
+Tento C++ příklad vytváří světle modrou kartu s tmavě šedým vnitřním stínem a ukládá ji jako soubor PPTX:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -177,13 +177,13 @@ presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 
 ![Světle modrý obdélník s vnitřním stínem](inner_shadow_effect.png)
 
-Pro odstranění vnitřního stínu zavolejte [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) na formát efektů tvaru.
+Pro odebrání vnitřního stínu zavolejte [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) na formátu efektů tvaru.
 
-### **Použití, změna a odstranění předvoleného stínu**
+### **Použití, změna a odebrání přednastaveného stínu**
 
-Zavolejte [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) a použijte [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) k výběru [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Pro změnu stylu změňte předvolbu na stejném tvaru. Zavolejte [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) pro odstranění stínu při zachování výplně a obrysu.
+Zavolejte [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) a použijte [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) k výběru [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Pro přepínání stylů změňte předvolbu na stejném tvaru. Zavolejte [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) k odebrání stínu při zachování výplně a obrysu.
 
-Tento příklad uchovává kopii obdélníku v každé fázi. Oba stíny jsou posunuty o 10 bodů. Směr 225° umístí první stín nad a vlevo od obdélníku a 45° umístí druhý pod a vpravo.
+Tento příklad uchovává kopii obdélníku v každém kroku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umisťuje první stín nad a vlevo od obdélníku a 45° umisťuje druhý pod a vpravo.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,13 +252,13 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Originál | První předvolba | Druhá předvolba | Po odebrání |
 | :---: | :---: | :---: | :---: |
-| ![Žádný stín](preset_shadow_original.png) | ![Stín vlevo nahoře](preset_shadow_top_left.png) | ![Stín vpravo dole](preset_shadow_bottom_right.png) | ![Žádný stín po odebrání](preset_shadow_removed.png) |
+| ![Bez stínu](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Bez stínu po odebrání](preset_shadow_removed.png) |
 
-## **Použití odrazového efektu**
+## **Použití efektu odrazu**
 
-Pro použití odrazového efektu v Aspose.Slides pro C++ můžete přidat zrcadlový odraz k tvarům a upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že tvarům dodává uhlazenější a sofistikovanější vzhled. Je snadné jej implementovat jednoduchým kódem, což umožňuje rychlé použití na více prvcích pro jednotný design.
+Pro použití efektu odrazu v Aspose.Slides pro C++ můžete přidat zrcadlový odraz k tvarům a upravit parametry, jako jsou vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že tvarům dodává vylepšený a sofistikovaný vzhled. Implementace je jednoduchá pomocí krátkého kódu, což umožňuje rychlé použití napříč více prvky pro konzistentní design.
 
-Tento C++ kód ukazuje, jak použít [odrazový efekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) na tvar:
+Tento C++ kód ukazuje, jak aplikovat [efekt odrazu](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) na tvar:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -289,13 +289,90 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Odrazový efekt](reflection_effect.png)
+![Efekt odrazu](reflection_effect.png)
 
-## **Použití zářivého efektu**
+### **Řízení zeslabování odrazu**
 
-Pro použití zářivého efektu na tvar v Aspose.Slides pro C++ můžete přidat měkkou, světelnou aurou kolem tvarů a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá tvarům vystoupit a přidává atraktivní, poutavý vizuální prvek do vaší prezentace. Je snadné jej implementovat s minimálním kódem, což vylepšuje celkový vzhled vašich snímků.
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) a [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) určují **kde** zeslabování začíná a končí, jako procenta vzdálenosti podél gradientu. [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) a [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) určují **jak neprůhledný** odraz je na těchto pozicích. Například při pozicích 0 % a 50 % a neprůhlednostech 80 % a 0 % odraz začíná s neprůhledností 80 % a v polovině gradientu se stává zcela průhledným.
 
-Tento C++ kód ukazuje, jak použít [zářivý efekt](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) na tvar:
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) nastavuje úhel, pod kterým je odraz posunut od tvaru. [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) nastavuje úhel, podél kterého se mění neprůhlednost. Příklad umisťuje všech pět odrazů pod jejich obdélníky a zachovává stejnou měřítko, vzdálenost i rozostření.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Pět označených obdélníků v jednom řádku. První čtyři odrazy zeslabují dolů a poslední zeslabuje doprava.](reflection_fade.png)
+
+Ilustrace ukazuje pět nastavení zleva doprava.
+
+- **Základní.** Neprůhlednost klesá z 80 % na 0 % po celou výšku odrazu.
+- **Pozdější začátek.** Horní polovina zůstává na 80 % neprůhlednosti. Zeslabování začíná v polovině dolů.
+- **Dřívější konec.** Odraz dosáhne 0 % neprůhlednosti v polovině dolů, zbytek je průhledný.
+- **Různé neprůhlednosti.** Zeslabování probíhá po celé výšce, začíná na 50 % a končí na 25 %, takže spodní okraj zůstává viditelný.
+- **Horizontální zeslabování.** Porovnejte poslední obdélník se základní uprostřed vlevo. Oba odrazy jsou posunuty dolů pod 90°. Změna úhlu zeslabování z 90° na 0° otáčí gradient doprava.
+
+## **Použití efektu záře**
+
+Pro použití efektu záře na tvar v Aspose.Slides pro C++ můžete přidat měkkou, světélkující auru kolem tvarů a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá tvarům vyniknout a přidává atraktivní, poutavý vizuální prvek do vaší prezentace. Implementace je snadná s minimálním kódem, což vylepšuje celkový vzhled vašich snímků.
+
+Tento C++ kód ukazuje, jak aplikovat [efekt záře](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) na tvar:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -326,13 +403,13 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Zářivý efekt](glow_effect.png)
+![Efekt záře](glow_effect.png)
 
-## **Použití efektu měkkých okrajů**
+## **Použití efektu měkkých hran**
 
-Pro použití efektu měkkých okrajů v Aspose.Slides pro C++ můžete vytvořit plynulý, rozmazaný přechod kolem hran tvaru. Tento efekt přidává jemnější a vylepšený vzhled, ideální pro návrhy, které vyžadují jemný, měkčí vzhled. Můžete snadno upravit parametry jako poloměr, abyste dosáhli požadovaného efektu na různých tvarech ve vaší prezentaci.
+Pro použití efektu měkkých hran v Aspose.Slides pro C++ můžete vytvořit plynulý, rozmazaný přechod kolem okrajů tvaru. Tento efekt dodává jemnější a rafinovanější vzhled, ideální pro návrhy, které vyžadují jemnější vzhled. Parametry, jako je poloměr, lze snadno upravit pro dosažení požadovaného efektu na různých tvarech ve vaší prezentaci.
 
-Tento C++ kód ukazuje, jak použít [měkké okraje](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) na tvar:
+Tento C++ kód ukazuje, jak aplikovat [měkké hrany](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) na tvar:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -359,19 +436,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Efekt měkkých okrajů](soft_edges_effect.png)
+![Efekt měkkých hran](soft_edges_effect.png)
 
-## **Použití rozostřovacího efektu**
+## **Použití efektu rozostření**
 
-Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úprav tvaru. Zavolejte [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) na formát efektů tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž větší hodnoty vytvářejí silnější rozostření. Poloměr nula ponechává vzhled beze změny.
+Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úpravy tvaru. Zavolejte [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) na formát efektů tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž větší hodnoty produkují silnější rozostření. Poloměr nula ponechává vzhled beze změny.
 
-Nastavení [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) řídí viditelné hranice efektu. S hodnotou `false` je rozostření oříznuto podle původních vykreslených hranic, včetně obrysu. S hodnotou `true` může rozostření přesáhnout tyto hranice. Žádné nastavení nemění pozici ani rozměry tvaru.
+Nastavení [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) řídí viditelné hranice efektu. S `false` je rozostření oříznuto na původní vybarvené hranice, včetně obrysu. S `true` může rozostření přesáhnout tyto hranice. Žádné nastavení nemění pozici ani rozměry tvaru.
 
-Níže uvedené srovnání používá po celou dobu stejnou výplň, obrys a rozměry tvaru. Horní řada používá `grow = false`; spodní řada používá `grow = true`.
+Porovnání níže používá po celou dobu stejnou výplň, obrys a rozměry tvaru. Horní řada používá `grow = false`; spodní řada používá `grow = true`.
 
-![Původní obdélník porovnaný s poloměry rozostření 5 a 15 bodů, s grow vypnutým a zapnutým](shape_blur_comparison.png)
+![Původní obdélník porovnán s rozostřením o poloměrech 5 a 15 bodů, s vypnutým a zapnutým růstem](shape_blur_comparison.png)
 
-Tento C++ příklad vytvoří oranžový obdélník s tmavě modrým obrysem, použije rozostření 5 bodů a poté jej aktualizuje na rozostření 15 bodů opětovným voláním [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Uloží oba rozostřené stavy, poté zavolá [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) a uloží tvar bez rozostření.
+Tento C++ příklad vytváří oranžový obdélník s tmavě modrým obrysem, aplikuje rozostření o 5 bodů a pak jej aktualizuje na 15 bodů voláním [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) znovu. Uloží oba rozostřené stavy, poté zavolá [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) a uloží tvar bez rozostření.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Rozostření tvaru ovlivňuje výplň i obrys společně. Efekt měkkých okrajů zeslabení hran tvaru, zatímco rozostření stínu změkčuje jen stín. Efekty transformace obrázku působí na obsah obrázku; tento příklad použije rozostření přímo na formát efektu tvaru, aniž by tvar převáděl na obrázek.
+Rozostření tvaru ovlivňuje výplň i obrys dohromady. Efekt měkkých hran zeslabuje okraje tvaru, zatímco rozostření stínu změkčuje jen stín. Efekty transformace obrázku působí na obsah obrázku; tento příklad aplikuje rozostření přímo na formát efektů tvaru bez převodu tvaru na obrázek.
 
-## **Použití překrytí výplní**
+## **Použití překrytí výplně**
 
-Metoda [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) tvaru vrací jeho základní formát výplně. Zavolejte [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) pro přidání druhé výplně. Použijte [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) na překrytí vrácené metodou [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) k nastavení barvy překrytí. Předejte hodnotu [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) metodě [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) pro řízení, jak se dvě výplně kombinují.
+Metoda [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) tvaru vrací jeho základní formát výplně. Zavolejte [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) k přidání druhé výplně. Použijte [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) na překrytí vrácené metodou [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) pro nastavení barvy překrytí. Předejte hodnotu [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) metodě [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) k řízení toho, jak se dvě výplně kombinují.
 
-Příklad zachovává původní modrý obdélník pro srovnání. Na kopii aplikuje pevné korálové překrytí, poté na další kopii změní pouze režim míchání. Na poslední kopii [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) odstraní překrytí a odhalí základní výplň.
+Příklad ponechává původní modrý obdélník pro srovnání. Na kopii aplikuje plné korálové překrytí, potom na další kopii mění pouze režim prolnutí. Na poslední kopii [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) odstraňuje překrytí a odhaluje základní výplň.
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -466,18 +543,20 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-![Čtyři obdélníky v PowerPointu, zleva doprava: původní modrý, ztmavený pomocí Multiply, zesvětlený pomocí Screen a opět modrý po odstranění překrytí](fill_overlay_comparison.png)
+V PowerPointu `Multiply` ztmaví modrý obdélník a `Screen` jej zesvětluje. Po odebrání překrytí poslední obdélník odpovídá původnímu.
+
+![Čtyři obdélníky v PowerPointu zleva doprava: původní modrý, ztmavený pomocí Multiply, zesvětlený pomocí Screen a znovu modrý po odebrání překrytí](fill_overlay_comparison.png)
 
 ## **Často kladené otázky**
 
-**Mohu použít více efektů na stejný tvar?**
+**Mohu na stejný tvar aplikovat více efektů?**
 
-Ano, můžete kombinovat různé efekty, jako je stín, odraz a záře, na jednom tvaru a vytvořit tak dynamičtější vzhled.
+Ano, můžete kombinovat různé efekty, jako jsou stín, odraz a záře, na jediný tvar a vytvořit tak dynamičtější vzhled.
 
-**Na jaké tvary mohu aplikovat efekty?**
+**Na jaké typy tvarů mohu aplikovat efekty?**
 
-Efekty můžete aplikovat na různé tvary, včetně automatických tvarů, grafů, tabulek, obrázků, objektů SmartArt, OLE objektů a dalších.
+Efekty můžete použít na různé typy tvarů, včetně automatických tvarů, grafů, tabulek, obrázků, objektů SmartArt, OLE objektů a dalších.
 
 **Mohu aplikovat efekty na seskupené tvary?**
 
-Ano, můžete aplikovat efekty na seskupené tvary. Efekt se použije na celou skupinu.
+Ano, efekty můžete aplikovat na seskupené tvary. Efekt bude aplikován na celou skupinu.

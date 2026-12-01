@@ -9,7 +9,7 @@ keywords:
 - WordArt létrehozása
 - WordArt sablon
 - WordArt hatás
-- árnyék hatás
+- árnyékhatás
 - tükröződés hatás
 - ragyogás hatás
 - WordArt átalakítás
@@ -19,17 +19,17 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "WordArt hatásokat hozhat létre és testreszabhat az Aspose.Slides for Android via Java segítségével. Ez a lépésről lépésre útmutató segít a fejlesztőknek professzionális szöveggel gazdagítani a prezentációkat Androidon."
+description: "Hozzon létre és testreszabjon WordArt hatásokat az Aspose.Slides for Android via Java segítségével. Ez a lépésről lépésre útmutató segít a fejlesztőknek professzionális szöveggel bővíteni a prezentációkat Androidon."
 ---
 ## **Áttekintés**
 
-A WordArt hatások lehetővé teszik a szöveg stílusozását kitöltésekkel, körvonalakkal, árnyékokkal, tükröződésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for Android via Java segítségével, anélkül, hogy a Microsoft Office telepítve lenne.
+A WordArt hatások lehetővé teszik, hogy kitöltésekkel, körvonalakkal, árnyékokkal, tükröződésekkel, ragyogással, átalakításokkal és 3D formázással stílusossá tegye a szöveget. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások a PowerPoint előadásokban az Aspose.Slides for Android via Java használatával, a Microsoft Office telepítése nélkül.
 
 ## **Egyszerű WordArt sablon létrehozása és alkalmazása szövegre**
 
-Az alábbi példák egy egyszerű WordArt stílust építenek fel a szöveg, a betűtípus, a minta kitöltés és a körvonal beállításával.
+A következő példák egyszerű WordArt stílust építenek fel a szöveg, betűkészlet, mintakialakítás és körvonal beállításával.
 
-Minden példa új prezentációt hoz létre, és egy téglalapot ad az első diájához; bemeneti fájlra nincs szükség. Az első példa a szöveget „Aspose.Slides”‑re állítja. A forma pozíciója és méretei pontban vannak megadva:
+Minden példa új prezentációt hoz létre, és egy téglalapot ad hozzá az első diájához; bemeneti fájl nem szükséges. Az első példa a szöveget "Aspose.Slides"-re állítja. Az alakzat pozíciója és méretei pontban vannak mérve:
 
 ```java
 import com.aspose.slides.*;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Állítsa a betűtípust Arial Black-ra 36 pont méretben, hogy a formázás jobban látható legyen:
+Állítsa a betűtípust Arial Black-re 36 pont méretben, hogy a formázás jobban látható legyen:
 
 ```java
 import com.aspose.slides.*;
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/patternstyle/#SmallGrid) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy fekete szöveg körvonalat 1 pont szélességgel:
+Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/androidjava/com.aspose.slides/patternstyle/#SmallGrid) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy 1 pont széles fekete szövegkontúrt:
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 
 Az eredményül kapott szöveg:
 
-![The simple WordArt template](WordArt_template.png)
+![Az egyszerű WordArt sablon](WordArt_template.png)
 
-## **Egyéb WordArt hatások alkalmazása**
+## **Más WordArt hatások alkalmazása**
 
-Az alábbi példák bemutatják, hogyan alkalmazhatók árnyékok, tükröződések, ragyogás, átalakítások és 3D hatások a szövegre.
+A következő példák bemutatják, hogyan alkalmazhatók árnyékok, tükröződések, ragyogás, átalakítások és 3D hatások a szövegre.
 
 ### **Külső árnyék hatások alkalmazása**
 
-A külső árnyék mélységet ad azáltal, hogy a szöveg mögé helyez árnyékot. Testreszabhatja a színét, irányát, távolságát, elmosódási sugarát, méretarányát és döntését.
+A külső árnyék mélységet ad azzal, hogy a szöveg mögé helyez egy árnyékot. Testreszabhatja a színét, irányát, távolságát, elmosódási sugarát, méretét és ferdeségét.
 
-Ez a példa a [enableOuterShadowEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metódust hívja, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 240 fokos irányban és 30 pont távolsággal. A 100‑as méretarány megőrzi az árnyék méretét, míg a vízszintes döntés 20 fokkal döntja el. Az alfa transzformáció 32 %-os átlátszatlanságot állít be:
+Ez a példa meghívja a [enableOuterShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) metódust, és beállít egy fekete árnyékot 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100-as méretezési értékek megőrzik az árnyék méretét, míg a vízszintes ferde 20 fokkal dönti. Az alfa átalakítás 32%-os áttetszőséget ad:
 
 ```java
 import com.aspose.slides.*;
@@ -148,18 +148,18 @@ try {
 
 Az eredményül kapott szöveg:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![A külső árnyék hatás](outer_shadow_effect.png)
 
-{{% alert color="info" title="Note" %}}
-- Ha a külső és a beépített árnyékok együtt vannak használva, csak a külső árnyék lesz alkalmazva.
-- Ha a külső és a belső árnyékok egyszerre vannak használva, a kapott hatás a PowerPoint verziójától függ. Például a PowerPoint 2013‑ban a hatás duplázódik, míg a PowerPoint 2007‑ben csak a külső árnyék érvényesül.
+{{% alert color="info" title="Megjegyzés" %}}
+- Ha a külső és az előre beállított árnyékok együtt vannak használva, csak a külső árnyék kerül alkalmazásra.
+- Ha a külső és a belső árnyékok egyszerre vannak használva, az eredményül kapott hatás a PowerPoint verziójától függ. Például a PowerPoint 2013-ban a hatás duplázódik, míg a PowerPoint 2007-ben csak a külső árnyék kerül alkalmazásra.
 {{% /alert %}}
 
 ### **Tükröződés hatások alkalmazása**
 
-A tükröződés a szöveg tükörképes másolatát hozza létre. Pozíciójának, méretarányának, elmosódásának és átlátszatlanságának beállításával szabályozhatja a megjelenést.
+A tükröződés egy tükrözött másolatot hoz létre a szövegről. Állítsa be a pozíciót, méretet, elmosódást és áttetszőséget a megjelenés szabályozásához.
 
-Ez a példa a [enableReflectionEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) metódust hívja, és függőlegesen fordítja meg a tükröződést -100 % méretarányban. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a tükröződés 0 % és 60 % közötti pozíciói között:
+Ez a példa meghívja a [enableReflectionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) metódust, és függőlegesen tükrözi a reflektálást -100%-os méretezéssel. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az áttetszőség 60%-ról 0,9%-ra csökken a 0% és 60% pozíciók között a tükröződés mentén:
 
 ```java
 import com.aspose.slides.*;
@@ -194,13 +194,15 @@ try {
 
 Az eredményül kapott szöveg:
 
-![The Reflection effect](reflection_effect.png)
+![A tükröződés hatás](reflection_effect.png)
+
+A gradient pozíciók, áttetszőségi értékek és elhalványulási szögek vizuális összehasonlításáért tekintse meg a [A tükröződés elhalványulásának szabályozása](/slides/hu/androidjava/shape-effect/#control-the-reflection-fade) oldalt.
 
 ### **Ragyogás hatások alkalmazása**
 
-A ragyogás egy puha színes körvonalat ad a szöveg köré. Szín, átlátszatlanság és sugár beállításával szabályozhatja a hatást.
+A ragyogás puha színes körvonalat ad a szöveg köré. Állítsa be a színét, áttetszőségét és sugarát a hatás szabályozásához.
 
-Ez a példa a [enableGlowEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) metódust hívja, és egy vörös ragyogást alkalmaz 54 %-os átlátszatlansággal és 7 pont sugarú körvonallal:
+Ez a példa meghívja a [enableGlowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) metódust, és egy piros ragyogást alkalmaz 54%-os áttetszőséggel és 7 pontos sugárral:
 
 ```java
 import com.aspose.slides.*;
@@ -229,13 +231,13 @@ try {
 
 Az eredményül kapott szöveg:
 
-![The Glow effect](glow_effect.png)
+![A ragyogás hatás](glow_effect.png)
 
 ### **WordArt átalakítások alkalmazása**
 
 A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegrészt.
 
-Állítsa a [setTransform](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) értékét [ArchUpPour](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/textshapetype/#ArchUpPour)‑ra, hogy a teljes szövegkeret felfelé íveljen:
+Állítsa a [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) értékét [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) módra, hogy az egész szövegdobozt felfelé görbületi formába hozza:
 
 ```java
 import com.aspose.slides.*;
@@ -256,17 +258,17 @@ try {
 
 Az eredményül kapott szöveg:
 
-![The WordArt transformation](transform_effect.png)
+![A WordArt átalakítás](transform_effect.png)
 
-{{% alert color="info" title="Note" %}}
-Az Aspose.Slides for Android via Java egy előre definiált [átalakítási típusok](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/textshapetype/) készletet biztosít.
+{{% alert color="info" title="Megjegyzés" %}}
+Az Aspose.Slides for Android via Java előre definiált [átalakítási típusok](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/) sorozatát biztosítja.
 {{% /alert %}}
 
 ### **3D hatások alkalmazása alakzatokra és szövegre**
 
-3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A letapadás, az extrúzió, a megvilágítás és a kamera beállításai szabják a végeredményt.
+3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A letörések, extrudálás, megvilágítás és kamera beállítások szabályozzák a végeredményt.
 
-Az alábbi példa a [ThreeDFormat](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/threedformat/) használatával körkörös letapadásokat, narancssárga extrúziót és sötétvörös kontúrt ad a téglalapnak. A letapadás méretei, az extrúzió magassága, a kontúr szélessége és a mélység pontban van megadva. Egy műanyag anyag, 40 fokkal a Z‑tengely körül elforgatott kiegyensúlyozott megvilágítás és egy perspektív kamera határozza meg a megjelenést:
+Az alábbi példa a [ThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/) használatával körkörös letöréseket, narancssárga extrudálást és sötétvörös körvonalat ad a téglalaphoz. A letörés méretei, az extrudálás magassága, a körvonal szélessége és mélysége pontban van mérve. Egy műanyag anyag, egyensúlyban lévő megvilágítás, amely 40 fokkal körbeforog a Z tengely körül, valamint egy perspektív kamera határozzák meg a megjelenést:
 
 ```java
 import com.aspose.slides.*;
@@ -311,9 +313,9 @@ try {
 
 Az eredményül kapott alakzat:
 
-![The shape 3D effect](shape_3D_effect.png)
+![Az alakzat 3D hatás](shape_3D_effect.png)
 
-Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--) segítségével. A kisebb letapadások formálják a betűk széleit, míg az extrúzió és a megvilágítás mélységet ad a szövegnek:
+Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--) segítségével. A kisebb letörések formálják a betűk széleit, míg az extrudálás és a megvilágítás mélységet ad a szövegnek:
 
 ```java
 import com.aspose.slides.*;
@@ -359,34 +361,34 @@ try {
 
 Az eredményül kapott szöveg:
 
-![The text 3D effect](text_3D_effect.png)
+![A szöveg 3D hatás](text_3D_effect.png)
 
-{{% alert color="info" title="Note" %}}
-A 3D hatások alkalmazása szövegre vagy azok alakzataira – valamint ezek kölcsönhatása – meghatározott szabályok szerint működik. Tekintsen meg egy jelenetet, amely mind a szöveget, mind a szöveget tartalmazó alakzatot magában foglalja. Egy 3D hatás magában foglalja az objektum 3D ábrázolását és a benne elhelyezett jelenetet.
+{{% alert color="info" title="Megjegyzés" %}}
+A 3D hatások szövegre vagy azok alakzataira történő alkalmazását – és ezen hatások közötti kölcsönhatást – konkrét szabályok határozzák meg. Tekintsünk egy jelenetre, amely magában foglalja a szöveget és a azt tartalmazó alakzatot. Egy 3D hatás magában foglalja az objektum 3D ábrázolását és a benne elhelyezett jelenetet.
 
-- Ha egy jelenet mind a alakzatra, mind a szövegre be van állítva, az alakzat jelenete élvez elsőbbséget, a szöveg jelenete mellőzve lesz.
-- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, a szöveg jelenete kerül felhasználásra.
+- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete kap elsőbbséget, a szöveg jelenete figyelmen kívül marad.
+- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, akkor a szöveg jelenete kerül használatra.
 - Ha az alakzatnak egyáltalán nincs 3D hatása, laposnak tekintik, és a 3D hatás csak a szövegre kerül alkalmazásra.
 
-Ezek a viselkedések a [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/threedformat/#getLightRig--) és a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/threedformat/#getCamera--) metódusokra vonatkoznak.
+Ezek a viselkedések a [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getLightRig--) és a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getCamera--) metódusokra vonatkoznak.
 {{% /alert %}}
 
-A szöveg lapos és olvasható tartása, miközben megtartja az alakzat 3D formázását, tekintse meg a [Keep Text Flat on a 3D Shape](/slides/hu/androidjava/3d-presentation/) oldalon, ahol összehasonlítjuk a két beállítást és egy teljes Java példát mutatunk be.
+A szöveg sík és olvasható tartásához, miközben az alakzat 3D formázását megtartja, tekintse meg a [Szöveg sík tartása 3D alakzaton](/slides/hu/androidjava/3d-presentation/) oldalt a beállítások összehasonlításáért és egy komplett Java példáért.
 
 ## **GYIK**
 
-**Használhatók a WordArt hatások különböző betűtípusokkal vagy írásrendszerekkel (például arab, kínai)?**
+**Használhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
 
-Igen, az Aspose.Slides for Android via Java támogatja az Unicode‑ot és működik minden nagyobb betűtípussal és írásrendszerrel. A WordArt hatások, mint árnyék, kitöltés és körvonal, alkalmazhatók a nyelvtől függetlenül, bár a betűtípus elérhetősége és renderelése a rendszerszintű betűtípusoktól függhet.
+Igen, Az Aspose.Slides for Android via Java támogatja az Unicode-ot, és működik minden fő betűtípussal és írásrendszerrel. A WordArt hatások, mint az árnyék, kitöltés és körvonal, alkalmazhatók a nyelvtől függetlenül, bár a betűtípus elérhetősége és megjelenítése a rendszer betűtípusaitól függhet.
 
-**Alkalmazhatók a WordArt hatások a dia‑mester elemeire?**
+**Alkalmazhatok WordArt hatásokat a dia-mester elemeire?**
 
-Igen, a WordArt hatásokat a mesterdiák alakzataira is alkalmazhatja, beleértve a címtartalékot, láblécet vagy háttérszöveget. A mesterelrendezésen végzett módosítások minden kapcsolódó diára kihatnak.
+Igen, alkalmazhat WordArt hatásokat a mester diákon lévő alakzatokra, beleértve a címsorhelyőrzőket, lábléceket vagy háttérszöveget. A mester elrendezésén végzett módosítások minden kapcsolódó dián megjelennek.
 
 **A WordArt hatások befolyásolják a prezentáció fájlméretét?**
 
-Kissé. A WordArt hatások, mint árnyékok, ragyogások és színátmenetes kitöltések, enyhén növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
+Kissé. A WordArt hatások, mint az árnyékok, ragyogás és gradient kitöltések, enyhén növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
 
-**Előnézhetem a WordArt hatások eredményét anélkül, hogy elmenteném a prezentációt?**
+**Megtekinthetem a WordArt hatások eredményét a prezentáció mentése nélkül?**
 
-Igen, a WordArt‑t tartalmazó diák renderelhetők képként (például PNG, JPEG) a [ISlide.getImage](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/islide/#getImage--) vagy az egyes alakzatok a [IShape.getImage](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ishape/#getImage--) segítségével. Így a memóriában vagy a képernyőn is megtekintheti az eredményt a mentés vagy exportálás előtt.
+Igen, megjelenítheti a WordArt-ot tartalmazó diákot képekbe (pl. PNG, JPEG) a [ISlide.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/#getImage--) használatával, vagy egyedi alakzatokat a [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--) segítségével. Ez lehetővé teszi az eredmény előnézetét memóriában vagy a képernyőn a teljes prezentáció mentése vagy exportálása előtt.

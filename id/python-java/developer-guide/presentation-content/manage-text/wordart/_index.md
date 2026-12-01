@@ -11,7 +11,7 @@ keywords:
 - efek WordArt
 - efek bayangan
 - efek refleksi
-- efek cahaya bersinar
+- efek cahaya
 - transformasi WordArt
 - efek 3D
 - efek bayangan luar
@@ -23,15 +23,15 @@ keywords:
 - Aspose.Slides
 description: "Buat dan sesuaikan efek WordArt di Aspose.Slides untuk Python via Java. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional di Python via Java."
 ---
-## **Ikhtisar**
+## **Ringkasan**
 
-Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis tepi, bayangan, refleksi, cahaya bersinar, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides untuk Python via Java, tanpa Microsoft Office terpasang.
+Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis luar, bayangan, refleksi, cahaya, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides for Python via Java, tanpa harus menginstal Microsoft Office.
 
 ## **Buat Template WordArt Sederhana dan Terapkan ke Teks**
 
-Contoh‑contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, pola isian, dan garis tepi.
+Contoh-contoh berikut membuat gaya WordArt sederhana dengan mengatur teks, font, pola isian, dan garis luar.
 
-Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertamanya; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
+Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
 
 ```python
 import jpype
@@ -81,7 +81,7 @@ finally:
     presentation.dispose()
 ```
 
-Terapkan pola [SmallGrid](https://reference.aspose.com/slides/id/python-java/aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis tepi teks hitam dengan lebar 1 poin:
+Terapkan pola [SmallGrid](https://reference.aspose.com/slides/python-java/aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis luar teks hitam dengan lebar 1 poin:
 
 ```python
 import jpype
@@ -124,13 +124,13 @@ Teks yang dihasilkan:
 
 ## **Terapkan Efek WordArt Lainnya**
 
-Contoh‑contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya bersinar, transformasi, dan efek 3D ke teks.
+Contoh-contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya, transformasi, dan efek 3D pada teks.
 
 ### **Terapkan Efek Bayangan Luar**
 
-Bayangan luar menambah kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringan.
+Bayangan luar menambahkan kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringan bayangan.
 
-Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, serta jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitas menjadi 32%:
+Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitas menjadi 32%:
 
 ```python
 import jpype
@@ -174,14 +174,14 @@ Teks yang dihasilkan:
 
 {{% alert color="info" title="Catatan" %}}
 - Ketika bayangan luar dan bayangan preset digunakan bersama, hanya bayangan luar yang diterapkan.
-- Jika bayangan luar dan dalam digunakan secara bersamaan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013 efeknya menjadi ganda, sementara di PowerPoint 2007 hanya bayangan luar yang diterapkan.
+- Jika bayangan luar dan dalam digunakan secara simultan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013, efeknya menjadi dua kali lipat, sedangkan di PowerPoint 2007, hanya bayangan luar yang diterapkan.
 {{% /alert %}}
 
 ### **Terapkan Efek Refleksi**
 
-Refleksi menciptakan salinan teks yang dipantulkan. Sesuaikan posisi, skala, blur, dan opasitas untuk mengontrol tampilannya.
+Refleksi membuat salinan teks yang dipantulkan. Sesuaikan posisi, skala, blur, dan opasitas untuk mengontrol tampilannya.
 
-Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/effectformat/#enableReflectionEffect) dan membalikkan refleksi secara vertikal dengan skala -100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas menurun dari 60% menjadi 0,9% antara posisi 0% hingga 60% sepanjang refleksi:
+Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableReflectionEffect) dan membalikkan refleksi secara vertikal dengan skala -100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas turun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
 
 ```python
 import jpype
@@ -223,11 +223,13 @@ Teks yang dihasilkan:
 
 ![Efek Refleksi](reflection_effect.png)
 
-### **Terapkan Efek Cahaya Bersinar**
+Untuk perbandingan visual posisi gradien, nilai opasitas, dan sudut pudar, lihat [Kontrol Pudar Refleksi](/slides/id/python-java/shape-effect/#control-the-reflection-fade).
 
-Cahaya bersinar menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efeknya.
+### **Terapkan Efek Cahaya**
 
-Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/effectformat/#enableGlowEffect) dan menerapkan cahaya bersinar merah dengan opasitas 54% serta radius 7 poin:
+Cahaya menambahkan garis luar berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efek.
+
+Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableGlowEffect) dan menerapkan cahaya merah dengan opasitas 54% serta radius 7 poin:
 
 ```python
 import jpype
@@ -261,13 +263,13 @@ finally:
 
 Teks yang dihasilkan:
 
-![Efek Cahaya Bersinar](glow_effect.png)
+![Efek Cahaya](glow_effect.png)
 
 ### **Terapkan Transformasi WordArt**
 
-Transformasi WordArt melengkungkan, meregangkan, atau memutar blok teks.
+Transformasi WordArt membengkokkan, meregangkan, atau melengkungkan blok teks.
 
-Setel [setTransform](https://reference.aspose.com/slides/id/python-java/aspose.slides/textframeformat/#setTransform) ke [ArchUpPour](https://reference.aspose.com/slides/id/python-java/aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh bingkai teks ke atas:
+Setel [setTransform](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setTransform) ke [ArchUpPour](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh bingkai teks ke atas:
 
 ```python
 import jpype
@@ -296,14 +298,14 @@ Teks yang dihasilkan:
 ![Transformasi WordArt](transform_effect.png)
 
 {{% alert color="info" title="Catatan" %}}
-Aspose.Slides untuk Python via Java menyediakan satu set [tipe transformasi](https://reference.aspose.com/slides/id/python-java/aspose.slides/textshapetype/) yang telah ditentukan.
+Aspose.Slides for Python via Java menyediakan sekumpulan [tipe transformasi yang telah ditentukan sebelumnya](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Terapkan Efek 3D ke Bentuk dan Teks**
+### **Terapkan Efek 3D pada Bentuk dan Teks**
 
-Anda dapat menerapkan efek 3D ke bentuk atau ke teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
+Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
 
-Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/id/python-java/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah gelap ke persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang yang diputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan tampilannya:
+Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang yang diputar 40 derajat sekitar sumbu Z, serta kamera perspektif menentukan penampilannya:
 
 ```python
 import jpype
@@ -353,9 +355,9 @@ finally:
 
 Bentuk yang dihasilkan:
 
-![Efek 3D pada bentuk](shape_3D_effect.png)
+![Efek 3D bentuk](shape_3D_effect.png)
 
-Contoh ini menerapkan pemformatan 3D serupa ke teks melalui [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/id/python-java/aspose.slides/textframeformat/#getThreeDFormat). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
+Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#getThreeDFormat). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
 
 ```python
 import jpype
@@ -406,34 +408,34 @@ finally:
 
 Teks yang dihasilkan:
 
-![Efek 3D pada teks](text_3D_effect.png)
+![Efek 3D teks](text_3D_effect.png)
 
 {{% alert color="info" title="Catatan" %}}
-Penerapan efek 3D ke teks atau bentuknya—dan interaksi antar efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempat objek ditempatkan.
+Penerapan efek 3D pada teks atau bentuknya—serta interaksi antara efek-efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Sebuah efek 3D mencakup representasi 3D objek dan adegan tempat objek tersebut ditempatkan.
 
 - Jika adegan ditetapkan untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
-- Jika bentuk tidak memiliki adegan sendiri tetapi memiliki representasi 3D, adegan teks yang digunakan.
-- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D hanya diterapkan pada teks.
+- Jika bentuk tidak memiliki adegan sendiri namun memiliki representasi 3D, adegan teks yang digunakan.
+- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D diterapkan hanya pada teks.
 
-Perilaku ini terkait dengan metode [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/id/python-java/aspose.slides/threedformat/#getLightRig) dan [ThreeDFormat.getCamera](https://reference.aspose.com/slides/id/python-java/aspose.slides/threedformat/#getCamera).
+Perilaku ini terkait dengan metode [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getLightRig) dan [ThreeDFormat.getCamera](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Keep Text Flat on a 3D Shape](/slides/id/python-java/3d-presentation/) untuk perbandingan keduanya serta contoh Python lengkap.
+Untuk menjaga teks tetap datar dan mudah dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Keep Text Flat on a 3D Shape](/slides/id/python-java/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh Python lengkap.
 
 ## **FAQ**
 
-**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip yang berbeda (misalnya Arab, Cina)?**
+**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip yang berbeda (mis., Arab, Cina)?**
 
-Ya, Aspose.Slides untuk Python via Java mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis tepi dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
+Ya, Aspose.Slides for Python via Java mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis luar dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
 
-**Apakah saya dapat menerapkan efek WordArt ke elemen master slide?**
+**Apakah saya dapat menerapkan efek WordArt pada elemen master slide?**
 
-Ya, Anda dapat menerapkan efek WordArt ke bentuk pada slide master, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide terkait.
+Ya, Anda dapat menerapkan efek WordArt pada bentuk di master slide, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide yang terkait.
 
 **Apakah efek WordArt memengaruhi ukuran file presentasi?**
 
-Sedikit. Efek WordArt seperti bayangan, cahaya bersinar, dan isian gradien dapat menambah ukuran file sedikit karena metadata pemformatan tambahan, namun perbedaannya biasanya dapat diabaikan.
+Sedikit. Efek WordArt seperti bayangan, cahaya, dan isian gradien dapat sedikit menambah ukuran file karena metadata pemformatan tambahan, namun perbedaannya biasanya tidak signifikan.
 
 **Apakah saya dapat melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
 
-Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (misalnya PNG, JPEG) menggunakan [Slide.getImage](https://reference.aspose.com/slides/id/python-java/aspose.slides/slide/#getImage), atau merender bentuk individual menggunakan [Shape.getImage](https://reference.aspose.com/slides/id/python-java/aspose.slides/shape/#getImage). Dengan cara ini Anda dapat meninjau hasil di memori atau layar sebelum menyimpan atau mengekspor presentasi lengkap.
+Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (mis., PNG, JPEG) menggunakan [Slide.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getImage), atau merender bentuk individual menggunakan [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage). Hal ini memungkinkan Anda melihat pratinjau hasil di memori atau di layar sebelum menyimpan atau mengekspor seluruh presentasi.

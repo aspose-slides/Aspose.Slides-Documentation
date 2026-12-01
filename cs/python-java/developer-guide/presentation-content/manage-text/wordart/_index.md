@@ -1,5 +1,5 @@
 ---
-title: Vytvořte a použijte efekty WordArt v Pythonu přes Java
+title: Vytvořte a použijte WordArt efekty v Pythonu přes Java
 linktitle: WordArt
 type: docs
 weight: 110
@@ -21,17 +21,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Vytvořte a přizpůsobte efekty WordArt v Aspose.Slides pro Python přes Java. Tento podrobný průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v Pythonu přes Java."
+description: "Vytvořte a přizpůsobte WordArt efekty v Aspose.Slides pro Python přes Java. Tento krok za krokem průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v Pythonu přes Java."
 ---
 ## **Přehled**
 
-Efekty WordArt vám umožňují stylizovat text pomocí výplní, obrysů, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvořit a přizpůsobit tyto efekty v prezentacích PowerPointu pomocí Aspose.Slides pro Python přes Java, bez nainstalovaného Microsoft Office.
+WordArt efekty vám umožňují stylizovat text výplněmi, obrysy, stíny, odrazy, záři, transformacemi a 3D formátováním. Tento článek vysvětluje, jak vytvořit a přizpůsobit tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides for Python via Java, bez nainstalovaného Microsoft Office.
 
-## **Vytvoření jednoduché šablony WordArt a její použití na text**
+## **Vytvořte jednoduchou šablonu WordArt a použijte ji na text**
 
 Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, výplně vzorem a obrysu.
 
-Každý příklad vytvoří novou prezentaci a přidá obdélník na první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na „Aspose.Slides“. Pozice a rozměry tvaru jsou měřeny v bodech:
+Každý příklad vytvoří novou prezentaci a přidá obdélník na první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na "Aspose.Slides". Pozice a rozměry tvaru jsou měřeny v bodech:
 
 ```python
 import jpype
@@ -81,7 +81,7 @@ finally:
     presentation.dispose()
 ```
 
-Použijte vzor [SmallGrid](https://reference.aspose.com/slides/cs/python-java/aspose.slides/patternstyle/#SmallGrid) s tmavě oranžovým popředím a bílým pozadím a poté přidejte černý obrys textu o šířce 1 bod:
+Použijte vzor [SmallGrid](https://reference.aspose.com/slides/python-java/aspose.slides/patternstyle/#SmallGrid) s tmavě oranžovou popředím a bílým pozadím, poté přidejte černý obrys textu o šířce 1 bod:
 
 ```python
 import jpype
@@ -120,17 +120,17 @@ finally:
 
 Výsledný text:
 
-![Jednoduchá šablona WordArt](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Použití dalších efektů WordArt**
+## **Použít další WordArt efekty**
 
-Následující příklady ukazují, jak aplikovat stíny, odrazy, záři, transformace a 3D efekty na text.
+Následující příklady ukazují, jak použít stíny, odrazy, záři, transformace a 3D efekty na text.
 
-### **Použití vnějších stínů**
+### **Použít efekty vnějšího stínu**
 
-Vnější stín přidává hloubku umístěním stínu za text. Můžete upravit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a zkosení.
+Vnější stín přidává hloubku umístěním stínu za text. Jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a zkosení můžete přizpůsobit.
 
-Tento příklad volá [enableOuterShadowEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) a nastavuje černý stín s poloměrem rozostření 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovávají velikost stínu, zatímco horizontální zkosení ho naklání o 20 stupňů. Alfa transformace nastaví jeho neprůhlednost na 32 %:
+Tento příklad volá [enableOuterShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230° a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovají velikost stínu, zatímco horizontální zkosení jej nakloní o 20°. Alfa transformace nastaví průhlednost na 32 %:
 
 ```python
 import jpype
@@ -170,18 +170,18 @@ finally:
 
 Výsledný text:
 
-![Efekt vnějšího stínu](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
-{{% alert color="info" title="Poznámka" %}}
-- Když jsou použity současně vnější a předdefinované stíny, použije se pouze vnější stín.
-- Pokud jsou použity současně vnější a vnitřní stíny, výsledný efekt závisí na verzi PowerPointu. Například v PowerPointu 2013 se efekt zdvojnásobí, zatímco v PowerPointu 2007 se použije jen vnější stín.
+{{% alert color="info" title="Note" %}}
+- Když jsou použity současně vnější a přednastavené stíny, použije se jen vnější stín.
+- Pokud jsou použity současně vnější a vnitřní stíny, výsledek závisí na verzi PowerPointu. Například ve PowerPoint 2013 je efekt zdvojený, zatímco ve PowerPoint 2007 se použije pouze vnější stín.
 {{% /alert %}}
 
-### **Použití odrazových efektů**
+### **Použít efekty odrazu**
 
-Odraz vytvoří zrcadlovou kopii textu. Upravením jeho polohy, měřítka, rozostření a neprůhlednosti můžete kontrolovat vzhled.
+Odraz vytvoří zrcadlovou kopii textu. Upravením jeho pozice, měřítka, rozostření a průhlednosti můžete ovládat vzhled.
 
-Tento příklad volá [enableReflectionEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effectformat/#enableReflectionEffect) a otočí odraz vertikálně se škálou -100 %. Používá poloměr rozostření 0,5 bodu a vzdálenost 4,72 bodu. Neprůhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
+Tento příklad volá [enableReflectionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableReflectionEffect) a převrátí odraz vertikálně se měřítkem –100 %. Používá poloměr rozostření 0,5 body a vzdálenost 4,72 body. Průhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
 
 ```python
 import jpype
@@ -221,13 +221,15 @@ finally:
 
 Výsledný text:
 
-![Efekt odrazu](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
 
-### **Použití efektu záře**
+Pro vizuální srovnání pozic gradientu, hodnot průhlednosti a úhlů rozplynutí viz [Control the Reflection Fade](/slides/cs/python-java/shape-effect/#control-the-reflection-fade).
 
-Záře přidává kolem textu měkký barevný obrys. Upravením barvy, neprůhlednosti a poloměru můžete efekt řídit.
+### **Použít efekty záře**
 
-Tento příklad volá [enableGlowEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effectformat/#enableGlowEffect) a použije červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
+Záře přidává měkký barevný obrys kolem textu. Upravením její barvy, průhlednosti a poloměru můžete efekt řídit.
+
+Tento příklad volá [enableGlowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableGlowEffect) a použije červenou záři s průhledností 54 % a poloměrem 7 bodů:
 
 ```python
 import jpype
@@ -261,13 +263,13 @@ finally:
 
 Výsledný text:
 
-![Efekt záře](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
-### **Použití transformací WordArt**
+### **Použít WordArt transformace**
 
-Transformace WordArt ohýbají, roztačují nebo deformují blok textu.
+WordArt transformace ohýbají, natahují nebo deformují blok textu.
 
-Nastavte [setTransform](https://reference.aspose.com/slides/cs/python-java/aspose.slides/textframeformat/#setTransform) na [ArchUpPour](https://reference.aspose.com/slides/cs/python-java/aspose.slides/textshapetype/#ArchUpPour), aby se celý rámec textu zakřivil směrem vzhůru:
+Nastavte [setTransform](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setTransform) na [ArchUpPour](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/#ArchUpPour), aby se celý textový rámec zakřivil směrem nahoru:
 
 ```python
 import jpype
@@ -293,17 +295,17 @@ finally:
 
 Výsledný text:
 
-![Transformace WordArt](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
-{{% alert color="info" title="Poznámka" %}}
-Aspose.Slides pro Python přes Java poskytuje sadu předdefinovaných [transformation types](https://reference.aspose.com/slides/cs/python-java/aspose.slides/textshapetype/).
+{{% alert color="info" title="Note" %}}
+Aspose.Slides for Python via Java poskytuje sadu předdefinovaných [transformation types](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Použití 3D efektů na tvary a text**
+### **Použít 3D efekty na tvary a text**
 
-Můžete aplikovat 3D efekty na tvar nebo na jeho text. Šikmé řezy, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
+Můžete použít 3D efekty na tvar nebo na jeho text. Sklonování, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
 
-Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/cs/python-java/aspose.slides/threedformat/) k přidání kulatých šikmých řezů, oranžové extruze a tmavě červeného konturu k obdélníku. Rozměry šikmých řezů, výška extruze, šířka konturu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
+Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/) k přidání kruhových sklopení, oranžové extruze a tmavě červeného obrysu k obdélníku. Rozměry sklopení, výška extruze, šířka obrysu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 ° kolem osy Z a perspektivní kamera definují jeho vzhled:
 
 ```python
 import jpype
@@ -353,9 +355,9 @@ finally:
 
 Výsledný tvar:
 
-![3D efekt tvaru](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Tento příklad aplikuje podobné 3D formátování na text pomocí [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/cs/python-java/aspose.slides/textframeformat/#getThreeDFormat). Menší šikmé řezy tvarují okraje písmen, zatímco extruze a osvětlení dodávají textu hloubku:
+Tento příklad použije podobné 3D formátování na text prostřednictvím [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#getThreeDFormat). Menší sklopení tvarují hrany písmen, zatímco extruze a osvětlení dodávají textu hloubku:
 
 ```python
 import jpype
@@ -406,34 +408,34 @@ finally:
 
 Výsledný text:
 
-![3D efekt textu](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
-{{% alert color="info" title="Poznámka" %}}
-Aplikace 3D efektů na text nebo jejich tvary – a interakce mezi těmito efekty – je řízena konkrétními pravidly. Uvažujte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
+{{% alert color="info" title="Note" %}}
+Aplikace 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízena specifickými pravidly. Zvažte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
 
-- Pokud je scéna nastavena jak pro tvar, tak pro text, scéna tvaru má přednost a scéna textu je ignorována.
+- Pokud je scéna nastavena pro jak tvar, tak text, přednost má scéna tvaru a scéna textu se ignoruje.
 - Pokud tvar nemá vlastní scénu, ale má 3D reprezentaci, použije se scéna textu.
-- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se použije jen na text.
+- Pokud tvar nemá žádný 3D efekt, považuje se za plochý a 3D efekt se použije jen na text.
 
-Tyto chování souvisejí s metodami [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/cs/python-java/aspose.slides/threedformat/#getLightRig) a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/cs/python-java/aspose.slides/threedformat/#getCamera).
+Tyto chování souvisejí s metodami [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getLightRig) a [ThreeDFormat.getCamera](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Pro zachování plochého a čitelného textu při zachování 3D formátování tvaru, viz [Udržet text plochý na 3D tvaru](/slides/cs/python-java/3d-presentation/) pro srovnání obou nastavení a kompletní Python příklad.
+Pro udržení textu plochého a čitelného při zachování 3D formátování tvaru viz [Keep Text Flat on a 3D Shape](/slides/cs/python-java/3d-presentation/) pro srovnání obou nastavení a kompletní Python ukázku.
 
 ## **Často kladené otázky**
 
-**Mohu použít efekty WordArt s různými fonty nebo písmy (např. arabské, čínské)?**
+**Mohu použít WordArt efekty s různými fonty nebo skripty (např. arabština, čínština)?**
 
-Ano, Aspose.Slides pro Python přes Java podporuje Unicode a funguje se všemi hlavními fonty a písmy. Efekty WordArt, jako jsou stín, výplň a obrys, lze použít bez ohledu na jazyk, i když dostupnost fontu a rendering mohou záviset na systémových fontech.
+Ano, Aspose.Slides for Python via Java podporuje Unicode a funguje se všemi hlavními fonty a skripty. WordArt efekty jako stín, výplň a obrys lze použít bez ohledu na jazyk, i když dostupnost fontu a vykreslování může záviset na systémových fontech.
 
-**Mohu aplikovat efekty WordArt na prvky hlavní snímku?**
+**Mohu použít WordArt efekty na prvky hlavního snímku?**
 
-Ano, můžete aplikovat efekty WordArt na tvary v hlavních snímcích, včetně zástupných symbolů názvu, zápatí nebo textu na pozadí. Změny provedené v rozložení hlavního snímku se projeví na všech souvisejících snímcích.
+Ano, můžete aplikovat WordArt efekty na tvary v hlavních snímcích, včetně zástupců nadpisu, zápatí nebo textu na pozadí. Změny provedené v hlavním rozvržení se projeví na všech přidružených snímcích.
 
-**Ovlivňují efekty WordArt velikost souboru prezentace?**
+**Ovlivňují WordArt efekty velikost souboru prezentace?**
 
-Mírně. Efekty WordArt, jako jsou stíny, záře a gradientové výplně, mohou mírně zvětšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
+Mírně. WordArt efekty jako stíny, záře a gradientové výplně mohou mírně navýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
 
-**Mohu náhlednout výsledek efektů WordArt bez uložení prezentace?**
+**Mohu zobrazit náhled výsledku WordArt efektů bez uložení prezentace?**
 
-Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [Slide.getImage](https://reference.aspose.com/slides/cs/python-java/aspose.slides/slide/#getImage) nebo vykreslit samostatné tvary pomocí [Shape.getImage](https://reference.aspose.com/slides/cs/python-java/aspose.slides/shape/#getImage). To vám umožní náhlednout výsledek v paměti nebo na obrazovce před uložením nebo exportem celé prezentace.
+Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [Slide.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getImage) nebo vykreslit jednotlivé tvary pomocí [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage). To vám umožní náhled výsledku v paměti nebo na obrazovce před uložením či exportem celé prezentace.

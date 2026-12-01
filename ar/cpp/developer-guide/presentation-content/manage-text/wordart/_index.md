@@ -1,5 +1,5 @@
 ---
-title: "إنشاء وتطبيق تأثيرات WordArt في C++"
+title: إنشاء وتطبيق تأثيرات WordArt في C++
 linktitle: WordArt
 type: docs
 weight: 110
@@ -11,24 +11,24 @@ keywords:
 - تأثير WordArt
 - تأثير الظل
 - تأثير الانعكاس
-- تأثير التوهج
+- تأثير الوهج
 - تحويل WordArt
 - تأثير ثلاثي الأبعاد
 - تأثير الظل الخارجي
 - تأثير الظل الداخلي
 - C++
 - Aspose.Slides
-description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides للغة C++. يقدّم هذا الدليل خطوة بخطوة لمساعدة المطورين على تحسين العروض التقديمية بنص احترافي باستخدام C++."
+description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides للغة C++. دليل خطوة بخطوة يساعد المطورين على تحسين العروض التقديمية بنص احترافي في C++."
 ---
 ## **نظرة عامة**
 
-تمكنك تأثيرات WordArt من تنسيق النص باستخدام التعبئات والحدود والظلال والانعكاسات والتوهج والتحويلات وتنسيق ثلاثي الأبعاد. تشرح هذه المقالة كيفية إنشاء وتخصيص هذه التأثيرات في عروض PowerPoint باستخدام Aspose.Slides للـ C++، دون الحاجة إلى تثبيت Microsoft Office.
+تتيح لك تأثيرات WordArt تنسيق النص باستخدام التعبئات، والحدود، والظلال، والانعكاسات، والوهج، والتحويلات، وتنسيق ثلاثي الأبعاد. يشرح هذا المقال كيفية إنشاء وتخصيص هذه التأثيرات في عروض PowerPoint باستخدام Aspose.Slides للغة C++، دون تثبيت Microsoft Office.
 
 ## **إنشاء قالب WordArt بسيط وتطبيقه على النص**
 
-الأمثلة التالية تنشئ نمط WordArt بسيط عن طريق تعيين النص والخط وتعبئة النمط والحد.
+الأمثلة التالية تنشئ نمط WordArt بسيط عن طريق ضبط النص، الخط، تعبئة النمط، والحد.
 
-كل مثال ينشئ عرض تقديمي جديد ويضيف مستطيلاً إلى الشريحة الأولى؛ لا يلزم ملف إدخال. المثال الأول يضبط النص على "Aspose.Slides". يتم قياس موضع الشكل وأبعاده بالنقاط:
+كل مثال ينشئ عرض تقديمي جديد ويضيف مستطيلًا إلى الشريحة الأولى؛ لا يلزم ملف إدخال. يحدد المثال الأول النص إلى "Aspose.Slides". يتم قياس موضع الشكل وأبعاده بالنقاط:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-قم بتعيين الخط إلى Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
+قم بضبط الخط إلى Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-طبق نمط [SmallGrid](https://reference.aspose.com/slides/ar/cpp/aspose.slides/patternstyle/) بلون أمامي برتقالي غامق وخلفية بيضاء، ثم أضف حدًا للنص باللون الأسود بعرض نقطة واحدة:
+طبق نمط [شبكة صغيرة](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) بخلفية برتقالية داكنة و خلفية بيضاء، ثم أضف حدود نص سوداء بعرض نقطة واحدة:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -144,13 +144,13 @@ lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 
 ## **تطبيق تأثيرات WordArt الأخرى**
 
-توضح الأمثلة التالية كيفية تطبيق الظلال والانعكاسات والتوهج والتحويلات والتأثيرات ثلاثية الأبعاد على النص.
+توضح الأمثلة التالية كيفية تطبيق الظلال، الانعكاسات، الوهج، التحويلات، وتأثيرات ثلاثية الأبعاد على النص.
 
 ### **تطبيق تأثيرات الظل الخارجي**
 
-يضيف الظل الخارجي عمقًا عن طريق وضع ظل خلف النص. يمكنك تخصيص لونه، واتجاهه، والمسافة، ونصف قطر التمويه، والقياس، والانحراف.
+يضيف الظل الخارجي عمقًا عن طريق وضع ظل خلف النص. يمكنك تخصيص لونه، اتجاهه، مسافته، نصف قطر الضبابية، مقياسه، وانحرافه.
 
-تستدعي هذه المثال [EnableOuterShadowEffect](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) وتضبط ظلًا أسود نصف قطر تمويه 4 نقاط، باتجاه 230 درجة، والمسافة 30 نقطة. قيم القياس 100 تحافظ على حجم الظل، بينما الانحراف الأفقي يميل الظل بزاوية 20 درجة. يضبط تحويل ألفا شفافيته إلى 32٪:
+هذا المثال يستدعي [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) ويضبط ظلًا أسودًا بنصف قطر ضبابية 4 نقاط، واتجاه 230 درجة، ومسافة 30 نقطة. قيم المقياس 100 تحافظ على حجم الظل، بينما يميل الانحراف الأفقيه 20 درجة. يضبط تحويل ألفا شفافيته إلى 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -208,15 +208,15 @@ outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOp
 ![تأثير الظل الخارجي](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- عندما يتم استخدام الظل الخارجي والظلال المسبقة معًا، يُطبق الظل الخارجي فقط.
-- إذا تم استخدام الظل الخارجي والظل الداخلي في آنٍ واحد، يعتمد التأثير الناتج على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013 يُضاعف التأثير، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
+- عند استخدام الظلال الخارجية والظلال المحددة معًا، يتم تطبيق الظل الخارجي فقط.
+- إذا تم استخدام الظلال الخارجية والداخلية في وقت واحد، يعتمد التأثير الناتج على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013، يتضاعف التأثير، بينما في PowerPoint 2007 يتم تطبيق الظل الخارجي فقط.
 {{% /alert %}}
 
 ### **تطبيق تأثيرات الانعكاس**
 
-يُنشئ الانعكاس نسخةً مرآةً من النص. قم بضبط موضعه، ومعاييره، والتمويه، والشفافية للتحكم في مظهره.
+يخلق الانعكاس نسخةً معكوسةً من النص. اضبط موضعه، مقياسه، الضبابية، والشفافية للتحكم في مظهره.
 
-تستدعي هذه المثال [EnableReflectionEffect](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) وتقلب الانعكاس عموديًا بمقياس -100٪. يستخدم نصف قطر تمويه 0.5 نقطة ومسافة 4.72 نقطة. تنخفض الشفافية من 60٪ إلى 0.9٪ بين الموضعين 0٪ و60٪ على طول الانعكاس:
+هذا المثال يستدعي [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) ويقلب الانعكاس عموديًا بمقياس -100٪. يستخدم نصف قطر ضبابية 0.5 نقطة ومسافة 4.72 نقطة. تنخفض الشفافية من 60٪ إلى 0.9٪ بين المواضع 0٪ و60٪ على طول الانعكاس:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -270,11 +270,13 @@ reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 
 ![تأثير الانعكاس](reflection_effect.png)
 
-### **تطبيق تأثيرات التوهج**
+لمقارنة بصرية لمواقع التدرج، قيم الشفافية، وزوايا التلاشي، راجع [التحكم في تلاشي الانعكاس](/slides/ar/cpp/shape-effect/#control-the-reflection-fade).
 
-يضيف التوهج حدًا ملونًا ناعمًا حول النص. اضبط لونه، وشفافيته، ونصف قطره للتحكم في التأثير.
+### **تطبيق تأثيرات الوهج**
 
-تستدعي هذه المثال [EnableGlowEffect](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ieffectformat/enablegloweffect/) وتطبق توهجًا أحمر بشفافية 54٪ ونصف قطر 7 نقاط:
+يضيف الوهج حدًا ملونًا ناعمًا حول النص. اضبط لونه، شفافيته، ونصف قطره للتحكم في التأثير.
+
+هذا المثال يستدعي [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) ويطبق وهجًا أحمر بشفافية 54٪ ونصف قطر 7 نقاط:
 
 ```cpp
 #include <drawing/color.h>
@@ -323,13 +325,13 @@ glowEffect->set_Radius(7);
 
 النص الناتج:
 
-![تأثير التوهج](glow_effect.png)
+![تأثير الوهج](glow_effect.png)
 
 ### **تطبيق تحويلات WordArt**
 
-تحويلات WordArt تقوم بثني أو تمديد أو تشويه كتلة النص.
+تحويلات WordArt تُنحني أو تُمدد أو تشوه كتلة من النص.
 
-قم بتعيين [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/ar/cpp/aspose.slides/itextframeformat/set_transform/) إلى [ArchUpPour](https://reference.aspose.com/slides/ar/cpp/aspose.slides/textshapetype/) لتقوس إطار النص بالكامل إلى الأعلى:
+قم بتعيين [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) إلى [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) لإنحناء إطار النص بالكامل إلى الأعلى:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -358,14 +360,14 @@ textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 ![تحويل WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for C++ يوفر مجموعة من [أنواع التحويل المعرّفة مسبقًا](https://reference.aspose.com/slides/ar/cpp/aspose.slides/textshapetype/).
+يوفر Aspose.Slides للغة C++ مجموعة من [أنواع التحويل](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) المعرفة مسبقًا.
 {{% /alert %}}
 
 ### **تطبيق تأثيرات ثلاثية الأبعاد على الأشكال والنص**
 
-يمكنك تطبيق تأثيرات ثلاثية الأبعاد على شكل أو على نصه. تتحكم الحواف المائلة (Bevels)، والاختلاط (extrusion)، والإضاءة، وإعدادات الكاميرا في المظهر الناتج.
+يمكنك تطبيق تأثيرات ثلاثية الأبعاد على الشكل أو على نصه. تتحكم الحواف المائلة، والإخراج، والإضاءة، وإعدادات الكاميرا في المظهر الناتج.
 
-تستخدم المثال التالي [IThreeDFormat](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ithreedformat/) لإضافة حواف مائلة دائرية، وااختلاط برتقالي، وحدود حمراء داكنة إلى المستطيل. تُقاس أبعاد الحافة، وارتفاع الاختلاط، وعرض الحد، والعمق بالنقاط. مادة بلاستيكية، إضاءة متوازنة تدور 40 درجة حول محور Z، وكاميرا منظور تحدد مظهره:
+المثال التالي يستخدم [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) لإضافة حواف مائلة دائرية، وإخراج برتقالي، وحدود حمراء داكنة إلى المستطيل. تُقاس أبعاد الحواف، ارتفاع الإخراج، عرض الحد، والعمق بالنقاط. مادة بلاستيكية، إضاءة متوازنة تدور 40 درجة حول المحور Z، وكاميرا منظور تحدد مظهره:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -426,7 +428,7 @@ threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrast
 
 ![تأثير الشكل ثلاثي الأبعاد](shape_3D_effect.png)
 
-يطبق هذا المثال تنسيقًا ثلاثيًا أبعادًا مماثلاً على النص عبر [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/ar/cpp/aspose.slides/itextframeformat/get_threedformat/). تشكل الحواف الصغيرة حواف الأحرف، بينما يمنح الاختلاط والإضاءة النص عمقًا:
+هذا المثال يطبق تنسيقًا ثلاثيًا مشابهًا على النص عبر [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). الحواف الصغيرة تشكل حواف الحروف، بينما الإخراج والإضاءة يمنحان النص عمقًا:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -491,31 +493,31 @@ threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrast
 ![تأثير النص ثلاثي الأبعاد](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-تطبيق تأثيرات ثلاثية الأبعاد على النص أو أشكاله — والتفاعل بين هذه التأثيرات — يخضع لقواعد محددة. ضع في الاعتبار مشهدًا يشمل النص والشكل الذي يحتويه. يتضمن التأثير ثلاثي الأبعاد تمثيلًا ثلاثيًا للعنصر والمشهد الذي يُوضع فيه.
+تُحكم تطبيقات تأثيرات ثلاثية الأبعاد على النص أو أشكالها — وتفاعل هذه التأثيرات — بقواعد محددة. ضع في الاعتبار مشهدًا يشمل كلًا من النص والشكل الذي يحتويه. يتضمن التأثير ثلاثي الأبعاد تمثيلًا ثلاثيًا للكائن والمشهد الذي يتم وضعه فيه.
 
-- إذا تم تعيين مشهد لكل من الشكل والنص، يكون مشهد الشكل هو الأولوية ويتم تجاهل مشهد النص.
-- إذا كان الشكل لا يملك مشهدًا خاصًا ولكنه يمتلك تمثيلًا ثلاثيًا، يُستخدم مشهد النص.
-- إذا لم يكن لدى الشكل أي تأثير ثلاثي الأبعاد، يُعامل كمسطح، ويُطبق التأثير ثلاثي الأبعاد فقط على النص.
+- إذا تم تعيين مشهد لكل من الشكل والنص، يُعطى أولوية لمشهد الشكل ويتم تجاهل مشهد النص.
+- إذا كان الشكل يفتقر إلى مشهد خاص به ولكن لديه تمثيل ثلاثي الأبعاد، يُستخدم مشهد النص.
+- إذا لم يكن لدى الشكل أي تأثير ثلاثي الأبعاد على الإطلاق، يُعامل كشكل مسطح، ويُطبق التأثير ثلاثي الأبعاد فقط على النص.
 
-هذه السلوكيات تتعلق بطرق [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ithreedformat/get_lightrig/) و[IThreeDFormat::get_Camera](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ithreedformat/get_camera/).
+هذه السلوكيات تتعلق بطرق [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) و[IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-للحفاظ على النص مسطحًا وقابلًا للقراءة مع الاحتفاظ بتنسيق الشكل ثلاثي الأبعاد، راجع [Keep Text Flat on a 3D Shape](/slides/ar/cpp/3d-presentation/) للمقارنة بين الإعدادين ومثال C++ كامل.
+للحفاظ على النص مسطحًا وقابلًا للقراءة مع الاحتفاظ بتنسيق الشكل ثلاثي الأبعاد، راجع [إبقاء النص مسطحًا على شكل ثلاثي الأبعاد](/slides/ar/cpp/3d-presentation/) للمقارنة بين الإعدادين ومثال كامل بلغة C++.
 
 ## **الأسئلة الشائعة**
 
-**هل يمكنني استخدام تأثيرات WordArt مع خطوط أو أنظمة كتابة مختلفة (مثل العربية، الصينية)؟**
+**هل يمكنني استخدام تأثيرات WordArt مع خطوط أو نصوص مختلفة (مثل العربية، الصينية)؟**
 
-نعم، يدعم Aspose.Slides للـ C++ Unicode ويعمل مع جميع الخطوط والأنظمة الكتابية الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، التعبئة، والحد على أي لغة، على الرغم من أن توفر الخطوط وعرضها قد يعتمد على خطوط النظام.
+نعم، يدعم Aspose.Slides للغة C++ Unicode ويعمل مع جميع الخطوط والنصوص الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، التعبئة، والحد بغض النظر عن اللغة، رغم أن توفر الخطوط وعرضها قد يعتمد على خطوط النظام.
 
-**هل يمكنني تطبيق تأثيرات WordArt على عناصر شريحة الرئيس (master)؟**
+**هل يمكنني تطبيق تأثيرات WordArt على عناصر شريحة القالب الرئيسي؟**
 
-نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح الرئيس، بما في ذلك عناصر العنونة، التذييل، أو النص الخلفي. ستنعكس التغييرات التي تُجرى على تخطيط الرئيس عبر جميع الشرائح المرتبطة.
+نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح القالب الرئيسي، بما في ذلك عناصر نواة العنوان، التذييل، أو النص الخلفي. ستنعكس التغييرات التي تُجرى على تخطيط القالب على جميع الشرائح المرتبطة.
 
 **هل تؤثر تأثيرات WordArt على حجم ملف العرض التقديمي؟**
 
-قليلًا. قد تزيد تأثيرات WordArt مثل الظلال، التوهجات، وتعبئات التدرج حجم الملف قليلًا بسبب إضافة بيانات التنسيق الوصفية، لكن الفرق عادةً ما يكون ضئيلًا.
+قليلًا. قد تزيد تأثيرات WordArt مثل الظلال، الوهج، وتعبئات التدرج من حجم الملف بشكل طفيف بسبب إضافة بيانات التعريف الخاصة بالتنسيق، لكن الفرق عادةً ما يكون ضئيلًا.
 
 **هل يمكنني معاينة نتيجة تأثيرات WordArt دون حفظ العرض التقديمي؟**
 
-نعم، يمكنك تصيير الشرائح التي تحتوي على WordArt إلى صور (مثل PNG، JPEG) باستخدام [ISlide::GetImage](https://reference.aspose.com/slides/ar/cpp/aspose.slides/islide/getimage/)، أو تصيير الأشكال الفردية باستخدام [IShape::GetImage](https://reference.aspose.com/slides/ar/cpp/aspose.slides/ishape/getimage/). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض الكامل.
+نعم، يمكنك تحويل الشرائح التي تحتوي على WordArt إلى صور (مثل PNG، JPEG) باستخدام [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/)، أو تحويل الأشكال الفردية باستخدام [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض التقديمي بالكامل.

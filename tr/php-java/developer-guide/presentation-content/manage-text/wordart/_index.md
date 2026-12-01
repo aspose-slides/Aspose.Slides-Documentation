@@ -18,17 +18,17 @@ keywords:
 - iç gölge efekti
 - PHP
 - Aspose.Slides
-description: "Aspose.Slides for PHP via Java'da WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım rehber, geliştiricilerin PHP'de profesyonel metinle sunumları geliştirmesine yardımcı olur."
+description: "Aspose.Slides for PHP via Java içinde WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım kılavuz, geliştiricilerin PHP'de profesyonel metinle sunumları geliştirmesine yardımcı olur."
 ---
 ## **Genel Bakış**
 
-WordArt efektleri, metni doldurmalar, konturlar, gölgeler, yansımalar, parıltı, dönüşümler ve 3B biçimlendirme ile stilize etmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for PHP via Java kullanarak PowerPoint sunumlarında bu efektlerin nasıl oluşturulacağını ve özelleştirileceğini açıklar.
+WordArt efektleri, metni doldurmalar, kenarlıklar, gölgeler, yansımalar, parıltı, dönüşümler ve 3B biçimlendirme ile stilize etmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for PHP via Java kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturup özelleştireceğinizi açıklar.
 
-## **Basit bir WordArt Şablonu Oluşturun ve Metne Uygulayın**
+## **Basit bir WordArt Şablonu Oluşturma ve Metne Uygulama**
 
-Aşağıdaki örnekler, metni, yazı tipini, desen dolgusunu ve konturu ayarlayarak basit bir WordArt stili oluşturur.
+Aşağıdaki örnekler, metni, yazı tipini, desen doldurmasını ve kenarlığı ayarlayarak basit bir WordArt stili oluşturur.
 
-Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; giriş dosyası gerektirmez. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsinden ölçülür:
+Her bir örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; giriş dosyası gerektirmez. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şekil konumu ve boyutları puan cinsindendir:
 
 ```php
 use aspose\slides\Presentation;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Biçimin daha belirgin olmasını sağlamak için yazı tipini Arial Black olarak 36 puanda ayarlayın:
+Biçimlendirmenin daha belirgin olması için yazı tipini Arial Black ve 36 punto olarak ayarlayın:
 
 ```php
 use aspose\slides\FontData;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Koyu turuncu ön plan ve beyaz arka plan ile bir [SmallGrid](https://reference.aspose.com/slides/tr/php-java/aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin konturu ekleyin:
+Koyu turuncu ön plan ve beyaz arka plan ile bir [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 punto genişliğinde siyah bir metin kenarlığı ekleyin:
 
 ```php
 use aspose\slides\FillType;
@@ -110,15 +110,15 @@ Ortaya çıkan metin:
 
 ![Basit WordArt şablonu](WordArt_template.png)
 
-## **Diğer WordArt Efektlerini Uygulayın**
+## **Diğer WordArt Efektlerini Uygulama**
 
-Aşağıdaki örnekler, metne gölgeler, yansımalar, parıltı, dönüşümler ve 3B efektler nasıl uygulanacağını gösterir.
+Aşağıdaki örnekler, gölgeler, yansımalar, parıltı, dönüşümler ve 3B efektlerin metne nasıl uygulanacağını gösterir.
 
-### **Dış Gölge Efektlerini Uygula**
+### **Dış Gölge Efektlerini Uygulama**
 
-Bir dış gölge, metnin arkasına gölge yerleştirerek derinlik katar. Rengini, yönünü, mesafesini, bulanıklık yarıçapını, ölçeğini ve eğimini özelleştirebilirsiniz.
+Dış gölge, metnin arkasına bir gölge yerleştirerek derinlik ekler. Renk, yön, mesafe, bulanıklık yarıçapı, ölçek ve kaydırma özelliklerini özelleştirebilirsiniz.
 
-Bu örnek [enableOuterShadowEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) metodunu çağırır ve 4 puan bulanıklık yarıçapı, 230 derece yön ve 30 puan mesafe ile siyah bir gölge ayarlar. 100 ölçek değerleri gölgenin boyutunu korur, yatay eğim ise 20 derece döndürür. Alfa dönüşümü opaklığını %32 olarak ayarlar:
+Bu örnek [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) metodunu çağırır ve 4 punto bulanık yarıçap, 230 derece yön ve 30 punto mesafe ile siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay kaydırma ise 20 derece eğim verir. Alfa dönüşümü opaklığı %32 olarak ayarlar:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -155,18 +155,18 @@ try {
 
 Ortaya çıkan metin:
 
-![Dış Gölge etkisi](outer_shadow_effect.png)
+![Dış Gölge efekti](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Dış ve önceden tanımlı gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
-- Dış ve iç gölgeler aynı anda kullanılırsa, ortaya çıkan efekt PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki kat olur, PowerPoint 2007'de ise yalnızca dış gölge uygulanır.
+- Dış ve ön tanımlı gölgeler birlikte kullanıldığında yalnızca dış gölge uygulanır.
+- Dış ve iç gölgeler aynı anda kullanılırsa ortaya çıkan efekt PowerPoint sürümüne bağlıdır. Örneğin PowerPoint 2013’te efekt iki kat olur, PowerPoint 2007’de ise yalnızca dış gölge uygulanır.
 {{% /alert %}}
 
-### **Yansıma Efektlerini Uygula**
+### **Yansıtma Efektlerini Uygulama**
 
-Yansıma, metnin aynalı bir kopyasını oluşturur. Konumunu, ölçeğini, bulanıklığını ve opaklığını ayarlayarak görünümünü kontrol edebilirsiniz.
+Yansıma, metnin aynalı bir kopyasını oluşturur. Konum, ölçek, bulanıklık ve opaklığı ayarlayarak görünümünü kontrol edebilirsiniz.
 
-Bu örnek [enableReflectionEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/effectformat/#enableReflectionEffect--) metodunu çağırır ve yansımayı -100% ölçekle dikey olarak çevirir. 0,5 puan bulanıklık yarıçapı ve 4,72 puan mesafe kullanır. Opaklık, yansıma boyunca %0 ile %60 konumları arasında %60'tan %0,9'a düşer:
+Bu örnek [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) metodunu çağırır ve yansımayı -%100 ölçekle dikey olarak ters çevirir. 0,5 punto bulanık yarıçap ve 4,72 punto mesafe kullanır. Opaklık, yansımanın %0 konumundan %60 konumuna kadar %60’tan %0,9’a düşer:
 
 ```php
 use aspose\slides\FontData;
@@ -206,11 +206,13 @@ Ortaya çıkan metin:
 
 ![Yansıma efekti](reflection_effect.png)
 
-### **Parıltı Efektlerini Uygula**
+Daha fazla görsel karşılaştırma için gradient konumları, opaklık değerleri ve solma açılarını inceleyin: [Yansıma Solmasını Kontrol Et](/slides/tr/php-java/shape-effect/#control-the-reflection-fade).
 
-Parıltı, metnin etrafına yumuşak renkli bir kontur ekler. Rengini, opaklığını ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
+### **Parıltı Efektlerini Uygulama**
 
-Bu örnek [enableGlowEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/effectformat/#enableGlowEffect--) metodunu çağırır ve %54 opaklıkta, 7 puan yarıçapında kırmızı bir parıltı uygular:
+Parıltı, metnin etrafına yumuşak renkli bir kenarlık ekler. Renk, opaklık ve yarıçapı ayarlayarak efekti kontrol edebilirsiniz.
+
+Bu örnek [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) metodunu çağırır ve %54 opaklıkta kırmızı bir parıltı, 7 punto yarıçapla uygular:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -243,11 +245,11 @@ Ortaya çıkan metin:
 
 ![Parıltı efekti](glow_effect.png)
 
-### **WordArt Dönüşümlerini Uygula**
+### **WordArt Dönüşümlerini Uygulama**
 
 WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya şekillendirebilir.
 
-[setTransform](https://reference.aspose.com/slides/tr/php-java/aspose.slides/textframeformat/#setTransform-int-) metodunu [ArchUpPour](https://reference.aspose.com/slides/tr/php-java/aspose.slides/textshapetype/#ArchUpPour) olarak ayarlayarak tüm metin çerçevesini yukarı doğru eğin:
+[setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) metodunu [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) ile ayarlayarak tüm metin çerçevesini yukarı doğru kıvrımlı hale getirin:
 
 ```php
 use aspose\slides\Presentation;
@@ -273,14 +275,14 @@ Ortaya çıkan metin:
 ![WordArt dönüşümü](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for PHP via Java, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/tr/php-java/aspose.slides/textshapetype/) sunar.
+Aspose.Slides for PHP via Java, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/) sunar.
 {{% /alert %}}
 
-### **Şekillere ve Metne 3B Efektler Uygula**
+### **Şekillere ve Metne 3D Efektleri Uygulama**
 
-Bir şekle veya onun metnine 3B efektler uygulayabilirsiniz. Kaldırımlar, ekstrüzyon, aydınlatma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
+Bir şekle ya da metnine 3D efektler uygulayabilirsiniz. Kavis, ekstrüzyon, aydınlatma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
 
-Aşağıdaki örnek, dikdörtgene dairesel kaldırımlar, turuncu ekstrüzyon ve koyu kırmızı bir kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/tr/php-java/aspose.slides/threedformat/) kullanır. Kaldırım boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve bir perspektif kamera görünümünü tanımlar:
+Aşağıdaki örnek, dikdörtgene dairesel kavisler, turuncu ekstrüzyon ve koyu kırmızı kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) kullanır. Kavis ölçüleri, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik malzeme, Z ekseni etrafında 40 derece dönen dengeli aydınlatma ve perspektif kamera görünümünü tanımlar:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -328,9 +330,11 @@ try {
 }
 ```
 
-![Şekil 3B etkisi](shape_3D_effect.png)
+Ortaya çıkan şekil:
 
-Bu örnek, [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/tr/php-java/aspose.slides/textframeformat/#getThreeDFormat--) aracılığıyla metne benzer bir 3B biçimlendirme uygular. Daha küçük kaldırımlar harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik kazandırır:
+![Şekil 3D efekti](shape_3D_effect.png)
+
+Bu örnek, aynı 3D biçimlendirmeyi metne [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat) üzerinden uygular. Daha küçük kavisler harf kenarlarını şekillendirir, ekstrüzyon ve aydınlatma ise metne derinlik kazandırır:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -379,34 +383,36 @@ try {
 }
 ```
 
-![Metin 3B etkisi](text_3D_effect.png)
+Ortaya çıkan metin:
+
+![Metin 3D efekti](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Metne veya şekillerine 3B efektlerin uygulanması — ve bu efektler arasındaki etkileşim — belirli kurallarla yönetilir. Hem metni hem de onu içeren şekli içeren bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsilini ve yerleştirildiği sahneyi içerir.
+Metne veya şekline 3D efektlerin uygulanması – ve bu efektler arasındaki etkileşim – belirli kurallara tabidir. Metin ve onu içeren şeklin her ikisini de kapsayan bir sahneyi düşünün. 3D efekt, nesnenin 3D temsili ve içinde bulunduğu sahneyi içerir.
 
-- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi öncelikli olur ve metnin sahnesi göz ardı edilir.
-- Şeklin kendi sahnesi yoksa ancak 3B temsili varsa, metnin sahnesi kullanılır.
-- Şeklin hiç 3B efekti yoksa, düz olarak kabul edilir ve 3B efekt yalnızca metne uygulanır.
+- Şekil ve metin için ayrı ayrı sahne ayarlanmışsa, şeklin sahnesi önceliklidir ve metnin sahnesi yok sayılır.
+- Şeklin kendi sahnesi yok ancak 3D temsili varsa, metnin sahnesi kullanılır.
+- Şeklin hiç 3D efekti yoksa, düz olarak kabul edilir ve 3D efekt yalnızca metne uygulanır.
 
-Bu davranışlar, [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/tr/php-java/aspose.slides/threedformat/#getLightRig--) ve [ThreeDFormat::getCamera](https://reference.aspose.com/slides/tr/php-java/aspose.slides/threedformat/#getCamera--) yöntemleriyle ilişkilidir.
+Bu davranışlar, [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) ve [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera) yöntemleriyle ilişkilidir.
 {{% /alert %}}
 
-Daha fazla 3B biçimlendirme örneği için, [Create 3D Effects in Presentations Using PHP](/slides/tr/php-java/3d-presentation/) adresine bakın.
+Daha fazla 3D biçimlendirme örneği için bakın: [PHP Kullanarak Sunumlarda 3D Efektler Oluşturma](/slides/tr/php-java/3d-presentation/).
 
 ## **SSS**
 
-**Farklı yazı tipleri veya betikler (ör. Arapça, Çince) ile WordArt efektleri kullanabilir miyim?**
+**Farklı yazı tipleri veya betikler (ör. Arapça, Çince) ile WordArt efektlerini kullanabilir miyim?**
 
-Evet, Aspose.Slides for PHP via Java Unicode destekler ve tüm büyük yazı tipleri ve betikler ile çalışır. Gölge, dolgu ve kontur gibi WordArt efektleri, dili ne olursa olsun uygulanabilir; ancak yazı tipi bulunabilirliği ve renderleme sistem yazı tiplerine bağlı olabilir.
+Evet, Aspose.Slides for PHP via Java Unicode’u destekler ve tüm büyük yazı tipleri ve betiklerle çalışır. Gölge, dolgu ve kenarlık gibi WordArt efektleri dil bağımsızdır; ancak yazı tipi bulunabilirliği ve render edilmesi sistem yazı tiplerine bağlı olabilir.
 
 **WordArt efektlerini slayt ana düzeni öğelerine uygulayabilir miyim?**
 
-Evet, başlık yer tutucuları, alt bilgi alanları veya arka plan metni gibi ana slayt üzerindeki şekillere WordArt efektleri uygulayabilirsiniz. Ana düzente yapılan değişiklikler, ilişkili tüm slaytlara yansır.
+Evet, ana slaytlardaki şekillere, başlık yer tutucularına, altbilgilere veya arka plan metnine WordArt efektleri ekleyebilirsiniz. Ana düzente yapılan değişiklikler tüm ilişkili slaytlara yansır.
 
-**WordArt efektleri sunum dosyasının boyutunu etkiler mi?**
+**WordArt efektleri sunum dosya boyutunu etkiler mi?**
 
-Bir miktar. Gölge, parıltı ve degrade dolgu gibi WordArt efektleri, ek formatlama meta verileri nedeniyle dosya boyutunu hafifçe artırabilir, ancak fark genellikle ihmal edilebilir.
+Biraz. Gölgeler, parıltılar ve gradient dolgu gibi WordArt efektleri ek formatlama meta verileri nedeniyle dosya boyutunu hafifçe artırabilir, ancak fark genellikle ihmal edilebilir düzeydedir.
 
-**WordArt efektlerinin sonucunu sunumu kaydetmeden önizleyebilir miyim?**
+**Sunumu kaydetmeden WordArt efektlerinin sonucunu önizleyebilir miyim?**
 
-Evet, [Slide::getImage](https://reference.aspose.com/slides/tr/php-java/aspose.slides/slide/#getImage--) kullanarak WordArt içeren slaytları görüntülere (örn. PNG, JPEG) renderleyebilir veya [Shape::getImage](https://reference.aspose.com/slides/tr/php-java/aspose.slides/shape/#getImage--) ile tek tek şekilleri renderleyebilirsiniz. Bu sayede tam sunumu kaydetmeden veya dışa aktarmadan önce sonucu bellekte veya ekranda önizleyebilirsiniz.
+Evet, [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage) kullanarak WordArt içeren slaytları (PNG, JPEG vb.) görüntülere render edebilir veya [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) ile bireysel şekilleri render edebilirsiniz. Bu sayede tam sunumu kaydetmeden veya dışa aktarmadan hafıza içinde veya ekranda önizleme yapabilirsiniz.

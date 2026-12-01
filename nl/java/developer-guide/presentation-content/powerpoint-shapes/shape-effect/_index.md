@@ -1,43 +1,43 @@
 ---
 title: Toepassen van vormeffecten in presentaties met Java
-linktitle: Vormeffect
+linktitle: Vorm effect
 type: docs
 weight: 30
 url: /nl/java/shape-effect/
 keywords:
 - vorm effect
-- schaduweffect
-- reflectie‑effect
-- gloeieffect
-- zachte randen‑effect
-- effect format
+- schaduw effect
+- reflectie effect
+- gloed effect
+- zacht randen effect
+- effectformaat
 - PowerPoint
 - presentatie
 - Java
 - Aspose.Slides
-description: "Transformeer je PPT‑ en PPTX‑bestanden met geavanceerde vormeffecten met Aspose.Slides voor Java—maak in enkele seconden opvallende, professionele dia's."
+description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten met Aspose.Slides for Java—maak in enkele seconden opvallende, professionele dia's."
 ---
 ## **Inleiding**
 
-Hoewel effecten in PowerPoint gebruikt kunnen worden om een vorm te laten opvallen, verschillen ze van [vullingen](/slides/nl/java/shape-formatting/#gradient-fill) of contouren. Met PowerPoint‑effecten kun je overtuigende reflecties op een vorm maken, de gloed van een vorm verspreiden, enz.
+Hoewel effecten in PowerPoint kunnen worden gebruikt om een vorm te laten opvallen, verschillen ze van [vullingen](/slides/nl/java/shape-formatting/#gradient-fill) of contouren. Met PowerPoint-effecten kunt u overtuigende reflecties op een vorm creëren, de gloed van een vorm verspreiden, enz.
 
-![Effect op vorm](shape-effect.png)
+![Vorm-effect](shape-effect.png)
 
-PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. Je kunt een of meerdere effecten op een vorm toepassen.
+PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. U kunt één of meer effecten op een vorm toepassen.
 
-Sommige combinaties van effecten zien er beter uit dan andere. Om die reden biedt PowerPoint opties onder **Preset**. De preset‑opties zijn combinaties van twee of meer effecten die bekend staan om er goed uit te zien. Op deze manier hoef je bij het selecteren van een preset geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
+Sommige combinaties van effecten zien er beter uit dan andere. Om die reden biedt PowerPoint opties onder **Voorinstelling**. De Voorinstelling‑opties zijn combinaties van twee of meer effecten die bekend staan om er goed uit te zien. Op deze manier hoeft u door het selecteren van een voorinstelling geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
 
-Aspose.Slides biedt eigenschappen en methoden onder de [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/)‑klasse die het mogelijk maken om dezelfde effecten op vormen in PowerPoint‑presentaties toe te passen.
+Aspose.Slides biedt eigenschappen en methoden onder de [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/)‑klasse waarmee u dezelfde effecten op vormen in PowerPoint‑presentaties kunt toepassen.
 
-## **Toepassen van een schaduweffect**
+## **Een schaduweffect toepassen**
 
-Aspose.Slides for Java ondersteunt buitenste en binnenste schaduwen voor vormen. Je kunt hun kleur, richting, afstand en onscherpte‑straal aanpassen zodat ze bij het ontwerp van je presentatie passen.
+Aspose.Slides for Java ondersteunt buiten- en binnenschaduwen voor vormen. U kunt hun kleur, richting, afstand en onscherpte‑straal aanpassen om overeen te komen met het ontwerp van uw presentatie.
 
 ### **Een buitenste schaduw toepassen**
 
-Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de achtergrond van de dia. De schaduw strekt zich uit voorbij de randen van de vorm, waardoor de indruk ontstaat dat de vorm uit de dia omhoog komt. Pas de kleur, richting, afstand en onscherpte‑straal aan zodat ze overeenkomen met de verlichting en stijl van je sjabloon.
+Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de dia‑achtergrond. De schaduw strekt zich uit voorbij de randen van de vorm, waardoor de indruk ontstaat dat de vorm boven de dia zweeft. Pas de kleur, richting, afstand en onscherpte‑straal aan om overeen te komen met de verlichting en stijl van uw sjabloon.
 
-Deze Java‑code laat zien hoe je het [buitenste schaduweffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) op een rechthoek toepast:
+Deze Java‑code laat zien hoe u het [buitenste schaduweffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) toepast op een rechthoek:
 
 ```java
 import com.aspose.slides.*;
@@ -61,11 +61,11 @@ try {
 
 ![Schaduweffect](shadow_effect.png)
 
-#### **De richting van de schaduw regelen wanneer een vorm roteert**
+#### **De schaduwrichting regelen wanneer een vorm roteert**
 
-Standaard draait de buitenste schaduw mee met de vorm. Om vormen met verschillende rotaties vanuit dezelfde richting verlicht te laten lijken, roep je [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) aan met `false` en gebruik je [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) om hun schaduwen dezelfde richting te geven.
+Standaard roteert de buitenste schaduw mee met de vorm. Om vormen met verschillende rotaties vanuit dezelfde richting verlicht te laten lijken, roep [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) aan met `false` en gebruik [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) om hun schaduwen dezelfde richting te geven.
 
-Het voorbeeld maakt twee blauwe pijlen met grijze schaduwen die 42 punten naar rechts (0°) zijn verschoven. Vervolgens wordt de dia gedupliceerd en worden beide pijlen 90° met de klok mee geroteerd.
+Het voorbeeld maakt twee blauwe pijlen met grijze schaduwen die 42 punten naar rechts zijn verplaatst (0°). Vervolgens wordt de dia gekopieerd en worden beide pijlen 90° met de klok mee geroteerd.
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 }
 ```
 
-Op de tweede dia werpt de linker pijl zijn schaduw naar beneden, terwijl de rechter pijl nog steeds zijn schaduw naar rechts werpt. De geconfigureerde richting blijft voor beide schaduwen 0°.
+Op de tweede dia werpt de linker pijl zijn schaduw naar beneden, terwijl de rechter pijl zijn schaduw nog steeds naar rechts werpt. De ingestelde richting blijft 0° voor beide schaduwen.
 
-![PowerPoint‑weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen rechts. Na rotatie beweegt de schaduw onder de linker pijl en blijft rechts van de rechter pijl.](arrow-shadow-rotation.png)
+![PowerPoint-weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen rechts. Na rotatie beweegt de schaduw onder de linkerpijl en blijft rechts van de rechtermijlpijl.](arrow-shadow-rotation.png)
 
-### **Een binnenste schaduw toepassen**
+### **Een binnenschaduw toepassen**
 
-Wanneer je de visuele stijl van een sjabloon wilt reproduceren, gebruik je een binnenste schaduw om een kaart of paneel een verzonken uiterlijk te geven. Een buitenste schaduw strekt zich buiten de vorm uit en laat deze verhoogd lijken, terwijl een binnenste schaduw de binnenzijde van de randen verduistert.
+Wanneer u de visuele stijl van een sjabloon reproduceert, gebruikt u een binnenschaduw om een kaart of paneel een verzonken uiterlijk te geven. Een buitenste schaduw strekt zich buiten de vorm uit en laat deze verhoogd lijken, terwijl een binnenschaduw de binnenkant van de randen verduistert.
 
-Roep [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) aan en configureer vervolgens de schaduw die wordt teruggegeven door [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Grotere waarden voor de onscherpte‑straal geven zachtere randen.
+Roep [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) aan, configureer vervolgens de schaduw die wordt geretourneerd door [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Grotere waarden voor de onscherpte‑straal leveren zachtere randen op.
 
-Dit Java‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenste schaduw en slaat deze op als een PPTX‑bestand. De schaduwrichting is 225 graden, de afstand 7 punten en de onscherpte‑straal 6 punten:
+Dit Java‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenschaduw en slaat deze op als een PPTX‑bestand. De schaduwrichting is 225 graden, de afstand is 7 punten en de onscherpte‑straal is 6 punten:
 
 ```java
 import com.aspose.slides.*;
@@ -141,15 +141,15 @@ try {
 }
 ```
 
-![Lichtblauw rechthoek met een binnenste schaduw](inner_shadow_effect.png)
+![Lichtblauwe rechthoek met een binnenschaduw](inner_shadow_effect.png)
 
-Om de binnenste schaduw te verwijderen, roep je [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) aan op het effectformat van de vorm.
+Om de binnenschaduw te verwijderen, roep [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) aan op het effect‑formaat van de vorm.
 
-### **Een preset‑schaduw toepassen, wijzigen en verwijderen**
+### **Een voorinstellingsschaduw toepassen, wijzigen en verwijderen**
 
-Roep [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) aan en gebruik [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) om een [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/) te selecteren. Om stijlen te wisselen, wijzig je de preset op dezelfde vorm. Roep [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) aan om de schaduw te verwijderen terwijl de vulling en contour behouden blijven.
+Roep [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) aan en gebruik [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) om een [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/) te selecteren. Om de stijl te wisselen, wijzig de voorinstelling op dezelfde vorm. Roep [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) aan om de schaduw te verwijderen, terwijl de vulling en contour behouden blijven.
 
-Dit voorbeeld toont vier stadia naast elkaar op één dia. Beide schaduwen zijn 10 punten verschoven. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek, en 45° plaatst de tweede schaduw onder en rechts.
+Dit voorbeeld toont vier fasen naast elkaar op één dia. Beide schaduwen zijn 10 punten verplaatst. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek, en 45° plaatst de tweede onder en rechts.
 
 ```java
 import com.aspose.slides.*;
@@ -194,15 +194,15 @@ try {
 }
 ```
 
-| Origineel | Eerste preset | Tweede preset | Na verwijdering |
+| Origineel | Eerste voorinstelling | Tweede voorinstelling | Na verwijdering |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Geen schaduw](preset_shadow_original.png) | ![Bovenlinks vallende schaduw](preset_shadow_top_left.png) | ![Onderrechts vallende schaduw](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
 
 ## **Een reflectie‑effect toepassen**
 
-Om een reflectie‑effect toe te passen in Aspose.Slides for Java, kun je een spiegelachtige reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van je presentaties door vormen een meer gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met korte code, waardoor snelle toepassing over meerdere elementen voor een consistent ontwerp mogelijk is.
+Om een reflectie‑effect toe te passen in Aspose.Slides for Java, kunt u een spiegelachtige reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van uw presentaties door vormen een gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met eenvoudige code, waardoor snelle toepassing over meerdere elementen voor een consistent ontwerp mogelijk is.
 
-Deze Java‑code laat zien hoe je het [reflectie‑effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) op een vorm toepast:
+Deze Java‑code laat zien hoe u het [reflectie‑effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) toepast op een vorm:
 
 ```java
 import com.aspose.slides.*;
@@ -226,11 +226,70 @@ try {
 
 ![Reflectie‑effect](reflection_effect.png)
 
-## **Een gloeieffect toepassen**
+### **De vervaging van de reflectie regelen**
 
-Om een gloeieffect op een vorm toe te passen in Aspose.Slides for Java, kun je een zachte, lichtgevende aura rond vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen te laten opvallen en voegt een aantrekkelijk, opvallend visueel element toe aan je presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het algehele uiterlijk van je dia's wordt verbeterd.
+[setStartPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartPosAlpha-float-) en [setEndPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndPosAlpha-float-) bepalen **waar** de vervaging begint en eindigt, als percentages van de afstand langs de gradiënt. [setStartReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) en [setEndReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) bepalen **hoe ondoorzichtig** de reflectie is op die posities. Bijvoorbeeld, met posities van 0 % en 50 % en opaciteiten van 80 % en 0 % start de reflectie met 80 % opaciteit en wordt halverwege volledig transparant.
 
-Deze Java‑code laat zien hoe je het [gloeieffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) op een vorm toepast:
+[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setDirection-float-) stelt de hoek in waarop de reflectie ten opzichte van de vorm wordt verplaatst. [setFadeDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setFadeDirection-float-) bepaalt de hoek langs welke de opacity verandert. Het voorbeeld plaatst alle vijf reflecties onder hun rechthoeken en behoudt hun schaal, afstand en onscherpte identiek.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // Startpositie (%), eindpositie (%), startopaciteit (%), eindopaciteit (%), vervagingshoek (graden).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Vijf gelabelde rechthoeken in één rij. De eerste vier reflecties vervagen naar beneden en de laatste naar rechts.](reflection_fade.png)
+
+De illustratie toont de vijf instellingen van links naar rechts.
+
+- **Baseline.** Opaciteit neemt af van 80 % naar 0 % over de volledige hoogte van de reflectie.
+- **Later start.** De bovenste helft blijft op 80 % opaciteit. De vervaging begint halverwege.
+- **Earlier end.** De reflectie bereikt 0 % opaciteit halverwege, waardoor de onderkant transparant wordt.
+- **Different opacities.** De vervaging bestrijkt de volledige hoogte, start bij 50 % opaciteit en eindigt bij 25 %, zodat de onderrand zichtbaar blijft.
+- **Horizontal fade.** Vergelijk de laatste rechthoek met de baseline helemaal links. Beide reflecties zijn 90 ° naar beneden verschoven. Het veranderen van de vervagingshoek van 90 ° naar 0 ° draait de gradiënt naar rechts.
+
+## **Een gloed‑effect toepassen**
+
+Om een gloed‑effect op een vorm toe te passen in Aspose.Slides for Java, kunt u een zacht, lichtgevend aura rondom vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen te laten opvallen en voegt een aantrekkelijk, opvallend visueel element toe aan uw presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het algehele uiterlijk van uw dia’s wordt verbeterd.
+
+Deze Java‑code laat zien hoe u het [gloeieffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) toepast op een vorm:
 
 ```java
 import com.aspose.slides.*;
@@ -253,11 +312,11 @@ try {
 
 ![Gloeieffect](glow_effect.png)
 
-## **Een zacht‑rand‑effect toepassen**
+## **Een zacht‑randen‑effect toepassen**
 
-Om een zacht‑rand‑effect toe te passen in Aspose.Slides for Java, kun je een vloeiende, vervaagde overgang rond de randen van een vorm creëren. Dit effect geeft een subtielere en verfijndere uitstraling, perfect voor ontwerpen die een zachte, zachtere look nodig hebben. Je kunt eenvoudig parameters zoals de straal aanpassen om het gewenste effect te bereiken op diverse vormen in je presentatie.
+Om een zacht‑randen‑effect toe te passen in Aspose.Slides for Java, kunt u een vloeiende, onscherpe overgang rond de randen van een vorm creëren. Dit effect voegt een subtieler en verfijnder uiterlijk toe, perfect voor ontwerpen die een zachte, zachtere uitstraling nodig hebben. U kunt eenvoudig parameters zoals radius aanpassen om het gewenste effect te bereiken voor diverse vormen in uw presentatie.
 
-Deze Java‑code laat zien hoe je het [soft edges effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) op een vorm toepast:
+Deze Java‑code laat zien hoe u het [zacht‑randen‑effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) toepast op een vorm:
 
 ```java
 import com.aspose.slides.*;
@@ -276,19 +335,19 @@ try {
 }
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![Zacht‑randen‑effect](soft_edges_effect.png)
 
-## **Een vervagingseffect toepassen**
+## **Een vervagings‑effect toepassen**
 
-Gebruik vorm‑vervaging om de vulling en contour van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) aan op het effectformat van de vorm. De straal wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging opleveren. Een straal van nul laat het uiterlijk onveranderd.
+Gebruik vervaging van een vorm om de vulling en contour te verzachten terwijl de vorm bewerkbaar blijft. Roep [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) aan op het effect‑formaat van de vorm. De radius wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging geven. Een radius van nul laat het uiterlijk ongewijzigd.
 
-De [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--)‑instelling bepaalt de zichtbare grenzen van het effect. Met `false` wordt de vervaging begrensd tot de oorspronkelijk geschilderde grenzen, inclusief de contour. Met `true` kan de vervaging zich buiten die grenzen uitbreiden. Geen van beide instellingen verandert de positie of afmetingen van de vorm.
+De instelling [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) bepaalt de zichtbare grenzen van het effect. Met `false` wordt de vervaging begrensd tot de oorspronkelijk getekende grenzen, inclusief de contour. Met `true` kan de vervaging zich buiten die grenzen uitstrekken. Geen van beide instellingen verandert de positie of afmetingen van de vorm.
 
-De onderstaande vergelijking gebruikt doorlopend dezelfde vulling, contour en vormafmetingen. De bovenste rij gebruikt `grow = false`; de onderste rij gebruikt `grow = true`.
+De vergelijking hieronder gebruikt dezelfde vulling, contour en vormafmetingen overal. De bovenste rij gebruikt `grow = false`; de onderste rij gebruikt `grow = true`.
 
-![Originele rechthoek vergeleken met vervagingsstraal van 5 en 15 punten, met grow uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
+![Originele rechthoek vergeleken met vervagingsstraal van 5 en 15 punten, met groei uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
 
-Dit Java‑voorbeeld maakt een oranje rechthoek met een donkerblauwe contour, past een vervaging van 5 punten toe en werkt vervolgens bij naar een vervaging van 15 punten door opnieuw [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) aan te roepen. Beide vervaagde toestanden worden opgeslagen, waarna [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) wordt aangeroepen en de vorm zonder vervaging wordt opgeslagen.
+Dit Java‑voorbeeld maakt een oranje rechthoek met een donkerblauwe contour, past een vervaging van 5 punten toe, en werkt daarna bij naar een vervaging van 15 punten door opnieuw [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) aan te roepen. Het slaat beide vervaagde toestanden op, roep dan [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) aan en sla de vorm zonder vervaging op.
 
 ```java
 import com.aspose.slides.*;
@@ -318,13 +377,13 @@ try {
 }
 ```
 
-Vorm‑vervaging beïnvloedt zowel de vulling als de contour tegelijk. Een zacht‑rand‑effect vervaagt de randen van de vorm, terwijl een schaduw‑vervaging alleen de schaduw verzacht. Afbeeldingstransformatie‑effecten werken op afbeeldingsinhoud; dit voorbeeld past vervaging direct toe op het effectformat van de vorm zonder de vorm naar een afbeelding te converteren.
+Vervaging van een vorm beïnvloedt zowel de vulling als de contour. Een zacht‑randen‑effect doet de randen van de vorm vervagen, terwijl schaduw‑vervaging alleen de schaduw verzacht. Beeldovergangseffecten werken op de inhoud van een afbeelding; dit voorbeeld past vervaging direct toe op het effect‑formaat van de vorm zonder de vorm naar een afbeelding te converteren.
 
-## **Een vulling‑overlay toepassen**
+## **Een vullings‑overlay toepassen**
 
-De [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--)‑methode van een vorm retourneert de basis‑vullingsinstellingen. Roep [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) aan om een tweede vulling toe te voegen. Gebruik [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) op de overlay die wordt geretourneerd door [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) om de overlay‑kleur in te stellen. De [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-)‑methode neemt een [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/)‑waarde die bepaalt hoe de twee vullingen gecombineerd worden.
+De methode [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) van een vorm retourneert de basisvullingsinstellingen. Roep [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) aan om een tweede vulling toe te voegen. Gebruik [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) op de overlay die wordt geretourneerd door [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) om de overlay‑kleur in te stellen. De methode [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) neemt een [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/)‑waarde die bepaalt hoe de twee vullingen gecombineerd worden.
 
-Het voorbeeld behoudt de oorspronkelijke blauwe rechthoek voor vergelijking. Het past een soliede koraal‑overlay toe op een kopie, wijzigt vervolgens alleen de blend‑modus op de volgende kopie. In de laatste kopie wordt [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) aangeroepen om de overlay te verwijderen en de basis‑vulling te onthullen.
+Het voorbeeld behoudt de oorspronkelijke blauwe rechthoek voor vergelijking. Het past een solide koraal‑overlay toe op een kopie, wijzigt vervolgens alleen de blend‑modus op de volgende kopie. In de laatste kopie wordt [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) aangeroepen om de overlay te verwijderen en de basisvulling zichtbaar te maken.
 
 ```java
 import com.aspose.slides.*;
@@ -361,20 +420,20 @@ try {
 }
 ```
 
-In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en `Screen` deze lichter. Nadat de overlay is verwijderd, komt de laatste rechthoek overeen met het origineel.
+In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en `Screen` maakt deze lichter. Nadat de overlay is verwijderd, komt de laatste rechthoek overeen met het origineel.
 
-![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, donkerder met Multiply, lichter met Screen, en opnieuw blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
+![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, verduisterd met Multiply, opgehelderd met Screen, en opnieuw blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
 
-## **FAQ**
+## **Veelgestelde vragen**
 
 **Kan ik meerdere effecten op dezelfde vorm toepassen?**
 
-Ja, je kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een dynamischere uitstraling te creëren.
+Ja, u kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een dynamischer uiterlijk te creëren.
 
 **Op welke vormen kan ik effecten toepassen?**
 
-Je kunt effecten toepassen op diverse vormen, waaronder auto‑shapes, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
+U kunt effecten toepassen op diverse vormen, waaronder autoshapes, diagrammen, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
 
 **Kan ik effecten toepassen op gegroepeerde vormen?**
 
-Ja, je kunt effecten toepassen op gegroepeerde vormen. Het effect wordt dan op de gehele groep toegepast.
+Ja, u kunt effecten toepassen op gegroepeerde vormen. Het effect wordt dan op de volledige groep toegepast.

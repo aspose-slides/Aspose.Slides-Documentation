@@ -15,29 +15,29 @@ keywords:
 - prezentacja
 - C++
 - Aspose.Slides
-description: "Przekształcaj swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów wykorzystując Aspose.Slides dla C++ — twórz efektowne, profesjonalne slajdy w kilka sekund."
+description: "Przekształć swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu Aspose.Slides dla C++ — twórz imponujące, profesjonalne slajdy w kilka sekund."
 ---
 ## **Wstęp**
 
-Podczas gdy efekty w programie PowerPoint mogą być używane do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/cpp/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć realistyczne odbicia na kształcie, rozpraszać poświatę kształtu itp.
+Podczas gdy efekty w PowerPoint mogą być używane, aby wyróżnić kształt, różnią się od [wypełnień](/slides/pl/cpp/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozpraszać poświatę kształtu itp.
 
 ![Efekt kształtu](shape-effect.png)
 
-PowerPoint oferuje sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
+PowerPoint udostępnia sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
 
-Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint posiada opcje w sekcji **Preset**. Opcje Preset to w zasadzie kombinacja dwóch lub więcej efektów, które razem dobrze wyglądają. W ten sposób, wybierając preset, nie musisz tracić czasu na testowanie lub łączenie różnych efektów, aby znaleźć dobrą kombinację.
+Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint ma opcje w sekcji **Preset**. Opcje Preset to zasadniczo kombinacja dwóch lub więcej efektów, które dobrze ze sobą współgrają. Dzięki temu, wybierając preset, nie musisz tracić czasu na testowanie lub łącznie różnych efektów w celu znalezienia ładnej kombinacji.
 
 Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/), które pozwalają zastosować te same efekty do kształtów w prezentacjach PowerPoint.
 
 ## **Zastosowanie efektu cienia**
 
-Aspose.Slides dla C++ obsługuje zewnętrzne i wewnętrzne cienie dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby dopasować je do projektu prezentacji.
+Aspose.Slides dla C++ obsługuje zewnętrzne i wewnętrzne cienie dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby pasowały do projektu Twojej prezentacji.
 
 ### **Zastosowanie zewnętrznego cienia**
 
-Użyj zewnętrznego cienia, aby karta lub panel wyróżniały się na tle slajdu. Cień wykracza poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony ponad slajd. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
+Użyj zewnętrznego cienia, aby wyróżnić kartę lub panel na tle slajdu. Cień wykracza poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony nad slajdem. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu Twojego szablonu.
 
-Ten kod C++ pokazuje, jak zastosować [efekt zewnętrznego cienia](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) do prostokąta:
+Ten kod C++ pokazuje, jak zastosować [zewnętrzny efekt cienia](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) do prostokąta:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -73,7 +73,7 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 #### **Kontrola kierunku cienia przy obrocie kształtu**
 
-Domyślnie zewnętrzny cień obraca się razem z kształtem. Aby kształty o różnych obrotach były oświetlone z tego samego kierunku, wywołaj [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) z wartością `false` i użyj [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/), aby nadać ich cieniom ten sam kąt.
+Domyślnie zewnętrzny cień obraca się razem z kształtem. Aby kształty z różnymi obrotami wyglądały tak, jakby były oświetlone z tego samego kierunku, wywołaj [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) z wartością `false` i użyj [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/), aby nadać ich cieniom ten sam kąt.
 
 Przykład tworzy dwie strzałki z szarymi cieniami przesuniętymi w prawo (0°). Następnie duplikuje slajd i obraca obie strzałki o 90° zgodnie z ruchem wskazówek zegara.
 
@@ -126,15 +126,15 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-Na drugim slajdzie lewa strzałka rzuca cień w dół, natomiast prawa strzałka nadal rzuca cień w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
+Na drugim slajdzie lewa strzałka rzuca cień w dół, podczas gdy prawy cień nadal skierowany jest w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
 
-![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają po prawej. Po obrocie cień przesuwa się pod lewą strzałkę i pozostaje po prawej od prawej strzałki.](arrow-shadow-rotation.png)
+![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej. Po obrocie cień przemieszcza się pod lewą strzałkę i pozostaje po prawej stronie prawej strzałki.](arrow-shadow-rotation.png)
 
 ### **Zastosowanie wewnętrznego cienia**
 
-Podczas odtwarzania stylu wizualnego szablonu użyj wewnętrznego cienia, aby nadać karcie lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wygląda na podniesiony, natomiast wewnętrzny cień przyciemnia wnętrze jego krawędzi.
+Podczas odtwarzania stylu wizualnego szablonu użyj wewnętrznego cienia, aby nadać karcie lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wygląda on na podniesiony, natomiast wewnętrzny cień przyciemnia wnętrze krawędzi.
 
-Wywołaj [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), a następnie skonfiguruj [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Większe wartości promienia rozmycia dają bardziej miękkie krawędzie.
+Wywołaj [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), a następnie skonfiguruj [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Większe wartości promienia rozmycia dają łagodniejsze krawędzie.
 
 Ten przykład C++ tworzy jasnoniebieską kartę z ciemnoszarym wewnętrznym cieniem i zapisuje ją jako plik PPTX:
 
@@ -183,7 +183,7 @@ Aby usunąć wewnętrzny cień, wywołaj [DisableInnerShadowEffect](https://refe
 
 Wywołaj [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) i użyj [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/), aby wybrać [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/), aby usunąć cień, zachowując wypełnienie i kontur.
 
-Ten przykład zachowuje kopię prostokąta na każdym etapie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° umieszcza drugi poniżej i po prawej.
+Ten przykład zachowuje kopię prostokąta na każdym etapie. Oba cienie są przesunięte o 10 punktów. Kąt 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° umieszcza drugi poniżej i po prawej.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,11 +252,11 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Oryginalny | Pierwszy preset | Drugi preset | Po usunięciu |
 | :---: | :---: | :---: | :---: |
-| ![Bez cienia](preset_shadow_original.png) | ![Cień górny lewy](preset_shadow_top_left.png) | ![Cień dolny prawy](preset_shadow_bottom_right.png) | ![Bez cienia po usunięciu](preset_shadow_removed.png) |
+| ![Brak cienia](preset_shadow_original.png) | ![Cień górny lewy](preset_shadow_top_left.png) | ![Cień dolny prawy](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
 
 ## **Zastosowanie efektu odbicia**
 
-Aby zastosować efekt odbicia w Aspose.Slides dla C++, możesz dodać lustrzane odbicie do kształtów, dostosowując parametry takie jak odległość, przezroczystość i rozmiar. Efekt ten podnosi estetykę prezentacji, nadając kształtom bardziej dopracowany i wyrafinowany wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, umożliwiając szybkie zastosowanie w wielu elementach dla spójnego projektu.
+Aby zastosować efekt odbicia w Aspose.Slides dla C++, możesz dodać lustrzane odbicie do kształtów, regulując parametry takie jak odległość, przezroczystość i rozmiar. Ten efekt podnosi estetykę prezentacji, nadając kształtom bardziej wypolerowany i wyrafinowany wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, umożliwiając szybkie zastosowanie w wielu elementach dla spójnego projektu.
 
 Ten kod C++ pokazuje, jak zastosować [efekt odbicia](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) do kształtu:
 
@@ -291,9 +291,86 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![Efekt odbicia](reflection_effect.png)
 
+### **Kontrola zanikania odbicia**
+
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) i [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) określają **gdzie** zaczyna się i kończy zanikanie, jako procent odległości wzdłuż gradientu. [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) i [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) określają **jak nieprzezroczyste** jest odbicie w tych pozycjach. Na przykład przy pozycjach 0 % i 50 % oraz nieprzezroczystościach 80 % i 0 % odbicie zaczyna się z 80 % nieprzezroczystości i staje się całkowicie przezroczyste w połowie gradientu.
+
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) ustawia kąt, pod którym odbicie jest przesunięte względem kształtu. [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) ustawia kąt, wzdłuż którego zmienia się nieprzezroczystość. Przykład umieszcza wszystkie pięć odbić pod swoimi prostokątami i zachowuje ich skalę, odległość i rozmycie identyczne.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Pięć opisanych prostokątów w jednym rzędzie. Cztery pierwsze odbicia zanikają w dół, a ostatnie w prawo.](reflection_fade.png)
+
+Ilustracja pokazuje pięć ustawień od lewej do prawej.
+
+- **Podstawowe.** Nieprzezroczystość spada z 80 % do 0 % na pełnej wysokości odbicia.  
+- **Późniejszy start.** Górna połowa pozostaje przy 80 % nieprzezroczystości. Zanikanie zaczyna się w połowie wysokości.  
+- **Wcześniejsze zakończenie.** Odbicie osiąga 0 % nieprzezroczystości w połowie wysokości, pozostawiając dolną połowę przezroczystą.  
+- **Różne nieprzezroczystości.** Zanikanie obejmuje pełną wysokość, zaczynając od 50 % nieprzezroczystości i kończąc na 25 %, dzięki czemu dolna krawędź pozostaje widoczna.  
+- **Poziome zanikanie.** Porównaj ostatni prostokąt z podstawowym po lewej. Oba odbicia są przesunięte w dół pod kątem 90°. Zmiana kąta zanikania z 90° na 0° obraca gradient w prawo.
+
 ## **Zastosowanie efektu poświaty**
 
-Aby zastosować efekt poświaty do kształtu w Aspose.Slides dla C++, możesz dodać miękką, świetlistą aurę wokół kształtów, dostosowując właściwości takie jak kolor i rozmiar. Efekt ten pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający uwagę element wizualny do prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, poprawiając ogólny wygląd slajdów.
+Aby zastosować efekt poświaty do kształtu w Aspose.Slides dla C++, możesz dodać miękką, świecącą aurę wokół kształtów, regulując właściwości takie jak kolor i rozmiar. Ten efekt pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający wzrok element wizualny do Twojej prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, podnosząc ogólny wygląd slajdów.
 
 Ten kod C++ pokazuje, jak zastosować [efekt poświaty](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) do kształtu:
 
@@ -330,7 +407,7 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ## **Zastosowanie efektu miękkich krawędzi**
 
-Aby zastosować efekt miękkich krawędzi w Aspose.Slides dla C++, możesz stworzyć gładkie, rozmyte przejście wokół krawędzi kształtu. Efekt ten dodaje subtelny i wyrafinowany wygląd, idealny dla projektów, które wymagają delikatnego, łagodniejszego wyglądu. Łatwo możesz dostosować parametry, takie jak promień, aby uzyskać pożądany efekt w różnych kształtach w prezentacji.
+Aby zastosować efekt miękkich krawędzi w Aspose.Slides dla C++, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Ten efekt dodaje subtelny i wyrafinowany wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Możesz łatwo dostosować parametry, takie jak promień, aby uzyskać pożądany efekt dla różnych kształtów w prezentacji.
 
 Ten kod C++ pokazuje, jak zastosować [miękkie krawędzie](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) do kształtu:
 
@@ -363,15 +440,15 @@ presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 
 ## **Zastosowanie efektu rozmycia**
 
-Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, zachowując jednocześnie możliwość edycji. Wywołaj [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) na formacie efektów kształtu. Promień mierzony jest w punktach (1/72 cala): użyj nieujemnej wartości, przy czym większe wartości dają silniejsze rozmycie. Promień równy zero pozostawia wygląd niezmieniony.
+Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, jednocześnie pozostawiając go edytowalnym. Wywołaj [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) na formacie efektów kształtu. Promień jest mierzony w punktach (1/72 cala): użyj wartości nieujemnej, przy czym większe wartości dają silniejsze rozmycie. Promień zero pozostawia wygląd niezmieniony.
 
-Ustawienie [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) kontroluje widoczne granice efektu. Przy `false` rozmycie jest przycięte do oryginalnych pomalowanych granic, włącznie z konturem. Przy `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
+Ustawienie [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) kontroluje widoczne granice efektu. Przy `false` rozmycie jest przycinane do oryginalnych granic malowania, w tym konturu. Przy `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
 
-Poniższe porównanie używa tego samego wypełnienia, konturu i wymiarów kształtu w całej prezentacji. Górny wiersz używa `grow = false`; dolny wiersz używa `grow = true`.
+Poniższe porównanie używa tego samego wypełnienia, konturu i wymiarów kształtu w całej prezentacji. Górny rząd używa `grow = false`; dolny rząd używa `grow = true`.
 
-![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, z wyłączonym i włączonym grow](shape_blur_comparison.png)
+![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, z wyłączonym i włączonym powiększaniem](shape_blur_comparison.png)
 
-Ten przykład C++ tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie 5 punktów, a następnie aktualizuje je do 15 punktów, ponownie wywołując [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Zapisuje oba rozmyte stany, po czym wywołuje [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) i zapisuje kształt bez rozmycia.
+Ten przykład C++ tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie o promieniu 5 punktów, a następnie aktualizuje je do 15‑punktowego rozmycia, ponownie wywołując [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Zapisuje oba rozmyte stany, a potem wywołuje [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) i zapisuje kształt bez rozmycia.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi przyciemnia krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektów kształtu, nie konwertując kształtu na obraz.
+Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi rozmywa krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty przekształceń obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektów kształtu, bez konwertowania kształtu na obraz.
 
 ## **Zastosowanie nakładki wypełnienia**
 
-Metoda [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) kształtu zwraca jego podstawowy format wypełnienia. Wywołaj [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/), aby dodać drugie wypełnienie. Użyj [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) na nakładce zwróconej przez [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/), aby ustawić kolor nakładki. Przekaż wartość [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) do [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/), aby kontrolować, jak dwa wypełnienia się łączą.
+Metoda [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) kształtu zwraca jego podstawowy format wypełnienia. Wywołaj [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/), aby dodać drugie wypełnienie. Użyj [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) na nakładce zwróconej przez [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/), aby ustawić kolor nakładki. Przekaż wartość [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) do [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/), aby kontrolować sposób łączenia dwóch wypełnień.
 
-Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolite koralowe wypełnienie na kopię, a następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
+Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolite nakładki koralowe na kopię, a następnie zmienia jedynie tryb mieszania na kolejnej kopii. W ostatniej kopii [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -466,9 +543,9 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt jest identyczny z oryginałem.
+W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt jest identyczny jak oryginalny.
 
-![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony metodą Multiply, rozjaśniony metodą Screen oraz ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
+![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony przy użyciu Multiply, rozjaśniony przy użyciu Screen i ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
 
 ## **FAQ**
 
@@ -476,10 +553,10 @@ W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśn
 
 Tak, możesz łączyć różne efekty, takie jak cień, odbicie i poświata, na jednym kształcie, aby uzyskać bardziej dynamiczny wygląd.
 
-**Jakie kształty mogę poddać efektom?**
+**Do jakich kształtów mogę stosować efekty?**
 
-Możesz stosować efekty do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
+Możesz stosować efekty do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i wielu innych.
 
-**Czy mogę zastosować efekty do grupowanych kształtów?**
+**Czy mogę stosować efekty do grupowanych kształtów?**
 
-Tak, możesz zastosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.
+Tak, możesz stosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.

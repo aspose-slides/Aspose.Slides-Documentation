@@ -10,7 +10,7 @@ keywords:
 - template WordArt
 - efek WordArt
 - efek bayangan
-- efek pantulan
+- efek refleksi
 - efek cahaya
 - transformasi WordArt
 - efek 3D
@@ -18,17 +18,17 @@ keywords:
 - efek bayangan dalam
 - PHP
 - Aspose.Slides
-description: "Buat dan sesuaikan efek WordArt di Aspose.Slides untuk PHP via Java. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional dalam PHP."
+description: "Buat dan sesuaikan efek WordArt dalam Aspose.Slides untuk PHP via Java. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional di PHP."
 ---
-## **Gambaran Umum**
+## **Ikhtisar**
 
-Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis tepi, bayangan, pantulan, cahaya, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides for PHP via Java, tanpa Microsoft Office terpasang.
+Efek WordArt memungkinkan Anda memberi gaya pada teks dengan pengisian, garis tepi, bayangan, refleksi, cahaya (glow), transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek‑efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides for PHP via Java, tanpa harus menginstal Microsoft Office.
 
-## **Membuat Template WordArt Sederhana dan Menerapkannya ke Teks**
+## **Buat Template WordArt Sederhana dan Terapkan pada Teks**
 
-Contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, isian pola, dan garis tepi.
+Contoh‑contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, pola isi, dan garis tepi.
 
-Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi shape diukur dalam point:
+Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
 
 ```php
 use aspose\slides\Presentation;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Atur font menjadi Arial Black dengan ukuran 36 point agar pemformatan lebih terlihat:
+Atur font menjadi Arial Black dengan ukuran 36 poin agar pemformatan lebih terlihat:
 
 ```php
 use aspose\slides\FontData;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Terapkan pola [SmallGrid](https://reference.aspose.com/slides/id/php-java/aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis tepi teks hitam dengan lebar 1 point:
+Terapkan pola [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) dengan latar depan oranye gelap dan latar belakang putih, kemudian tambahkan garis tepi teks berwarna hitam dengan lebar 1 poin:
 
 ```php
 use aspose\slides\FillType;
@@ -106,19 +106,19 @@ try {
 }
 ```
 
-Teks hasilnya:
+Teks yang dihasilkan:
 
 ![Template WordArt sederhana](WordArt_template.png)
 
-## **Menerapkan Efek WordArt Lainnya**
+## **Terapkan Efek WordArt Lainnya**
 
-Contoh berikut menunjukkan cara menerapkan bayangan, pantulan, cahaya, transformasi, dan efek 3D ke teks.
+Contoh‑contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya (glow), transformasi, dan efek 3D pada teks.
 
-### **Menerapkan Efek Bayangan Luar**
+### **Terapkan Efek Bayangan Luar**
 
-Bayangan luar menambah kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan skew.
+Bayangan luar menambahkan kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringan.
 
-Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/id/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) dan mengatur bayangan hitam dengan radius blur 4 point, arah 230 derajat, serta jarak 30 point. Nilai skala 100 mempertahankan ukuran bayangan, sedangkan skew horizontal memiringkannya 20 derajat. Transformasi alpha mengatur opasitas menjadi 32%:
+Contoh ini memanggil [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, serta jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitasnya menjadi 32%:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -153,20 +153,20 @@ try {
 }
 ```
 
-Teks hasilnya:
+Teks yang dihasilkan:
 
 ![Efek Bayangan Luar](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Ketika bayangan luar dan bayangan prasetel digunakan bersama, hanya bayangan luar yang diterapkan.
-- Jika bayangan luar dan dalam digunakan secara bersamaan, efek yang dihasilkan bergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013 efeknya menjadi ganda, sedangkan di PowerPoint 2007 hanya bayangan luar yang diterapkan.
+- Ketika bayangan luar dan bayangan preset digunakan bersamaan, hanya bayangan luar yang diterapkan.
+- Jika bayangan luar dan dalam digunakan secara simultan, efek yang dihasilkan bergantung pada versi PowerPoint. Misalnya, pada PowerPoint 2013, efeknya menjadi ganda, sedangkan pada PowerPoint 2007, hanya bayangan luar yang diterapkan.
 {{% /alert %}}
 
-### **Menerapkan Efek Pantulan**
+### **Terapkan Efek Refleksi**
 
-Pantulan membuat salinan teks yang terpantul secara cermin. Sesuaikan posisi, skala, blur, dan opasitas untuk mengontrol tampilannya.
+Refleksi membuat salinan teks yang terpantul. Sesuaikan posisi, skala, blur, dan opasitas untuk mengontrol tampilan.
 
-Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/id/php-java/aspose.slides/effectformat/#enableReflectionEffect--) dan membalik pantulan secara vertikal dengan skala -100%. Ia menggunakan radius blur 0.5 point dan jarak 4.72 point. Opasitas menurun dari 60% menjadi 0.9% antara posisi 0% dan 60% sepanjang pantulan:
+Contoh ini memanggil [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) dan membalik refleksi secara vertikal dengan skala -100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
 
 ```php
 use aspose\slides\FontData;
@@ -202,15 +202,17 @@ try {
 }
 ```
 
-Teks hasilnya:
+Teks yang dihasilkan:
 
-![Efek Pantulan](reflection_effect.png)
+![Efek Refleksi](reflection_effect.png)
 
-### **Menerapkan Efek Cahaya**
+Untuk perbandingan visual posisi gradien, nilai opasitas, dan sudut memudar, lihat [Control the Reflection Fade](/slides/id/php-java/shape-effect/#control-the-reflection-fade).
 
-Cahaya menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efeknya.
+### **Terapkan Efek Cahaya (Glow)**
 
-Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/id/php-java/aspose.slides/effectformat/#enableGlowEffect--) dan menerapkan cahaya merah dengan opasitas 54% serta radius 7 point:
+Cahaya (glow) menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efek.
+
+Contoh ini memanggil [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) dan menerapkan cahaya merah dengan opasitas 54% serta radius 7 poin:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -239,15 +241,15 @@ try {
 }
 ```
 
-Teks hasilnya:
+Teks yang dihasilkan:
 
 ![Efek Cahaya](glow_effect.png)
 
-### **Menerapkan Transformasi WordArt**
+### **Terapkan Transformasi WordArt**
 
-Transformasi WordArt membengkokkan, meregangkan, atau melengkungkan blok teks.
+Transformasi WordArt melengkungkan, meregangkan, atau memelintir blok teks.
 
-Atur [setTransform](https://reference.aspose.com/slides/id/php-java/aspose.slides/textframeformat/#setTransform-int-) ke [ArchUpPour](https://reference.aspose.com/slides/id/php-java/aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh frame teks ke atas:
+Setel [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) ke [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) untuk melengkungkan seluruh bingkai teks ke atas:
 
 ```php
 use aspose\slides\Presentation;
@@ -268,19 +270,20 @@ try {
 }
 ```
 
-Teks hasilnya:
+Teks yang dihasilkan:
 
 ![Transformasi WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for PHP via Java menyediakan serangkaian [tipe transformasi](https://reference.aspose.com/slides/id/php-java/aspose.slides/textshapetype/) yang telah didefinisikan.
+
+Aspose.Slides for PHP via Java menyediakan sekumpulan [tipe transformasi](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/) yang telah diprakarsai.
 {{% /alert %}}
 
-### **Menerapkan Efek 3D pada Shape dan Teks**
+### **Terapkan Efek 3D pada Bentuk dan Teks**
 
-Anda dapat menerapkan efek 3D pada shape atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
+Anda dapat menerapkan efek 3D pada bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
 
-Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/id/php-java/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah gelap pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam point. Material plastik, pencahayaan seimbang berputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan penampilannya:
+Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah gelap pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang berputar 40 derajat sekitar sumbu Z, dan kamera perspektif menentukan penampilannya:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -328,11 +331,11 @@ try {
 }
 ```
 
-Shape hasilnya:
+Bentuk yang dihasilkan:
 
-![Efek 3D pada shape](shape_3D_effect.png)
+![Efek 3D pada bentuk](shape_3D_effect.png)
 
-Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/id/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
+Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -381,36 +384,36 @@ try {
 }
 ```
 
-Teks hasilnya:
+Teks yang dihasilkan:
 
 ![Efek 3D pada teks](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Penerapan efek 3D pada teks atau shape‑nya—serta interaksi di antara efek‑efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah skenario yang melibatkan teks dan shape yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempat objek tersebut ditempatkan.
+Penerapan efek 3D pada teks atau bentuknya—dan interaksi antar efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek serta adegan di mana objek tersebut ditempatkan.
 
-- Jika sebuah adegan ditetapkan untuk baik shape maupun teks, adegan shape memiliki prioritas dan adegan teks diabaikan.
-- Jika shape tidak memiliki adegan sendiri tetapi memiliki representasi 3D, adegan teks yang digunakan.
-- Jika shape tidak memiliki efek 3D sama sekali, shape diperlakukan datar, dan efek 3D hanya diterapkan pada teks.
+- Jika adegan ditetapkan untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
+- Jika bentuk tidak memiliki adegan sendiri namun memiliki representasi 3D, adegan teks yang digunakan.
+- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D hanya diterapkan pada teks.
 
-Perilaku ini terkait dengan metode [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/id/php-java/aspose.slides/threedformat/#getLightRig--) dan [ThreeDFormat::getCamera](https://reference.aspose.com/slides/id/php-java/aspose.slides/threedformat/#getCamera--).
+Perilaku ini terkait dengan metode [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) dan [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Untuk contoh lebih lanjut tentang pemformatan 3D, lihat [Buat Efek 3D dalam Presentasi Menggunakan PHP](/slides/id/php-java/3d-presentation/).
+Untuk contoh lebih lanjut tentang pemformatan 3D, lihat [Create 3D Effects in Presentations Using PHP](/slides/id/php-java/3d-presentation/).
 
 ## **FAQ**
 
 **Apakah saya dapat menggunakan efek WordArt dengan font atau skrip yang berbeda (misalnya Arab, Cina)?**
 
-Ya, Aspose.Slides for PHP via Java mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis tepi dapat diterapkan tanpa memandang bahasa, meskipun ketersediaan font dan rendernya dapat bergantung pada font sistem.
+Ya, Aspose.Slides for PHP via Java mendukung Unicode dan berfungsi dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isi, dan garis tepi dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
 
-**Apakah saya dapat menerapkan efek WordArt ke elemen master slide?**
+**Apakah saya dapat menerapkan efek WordArt pada elemen master slide?**
 
-Ya, Anda dapat menerapkan efek WordArt ke shape pada master slide, termasuk placeholder judul, footer, atau teks latar. Perubahan pada tata letak master akan tercermin di semua slide terkait.
+Ya, Anda dapat menerapkan efek WordArt pada bentuk di slide master, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide yang terkait.
 
 **Apakah efek WordArt memengaruhi ukuran file presentasi?**
 
-Sedikit. Efek WordArt seperti bayangan, cahaya, dan isian gradien dapat meningkatkan ukuran file sedikit karena penambahan metadata pemformatan, namun perbedaannya biasanya dapat diabaikan.
+Sedikit. Efek WordArt seperti bayangan, cahaya, dan isian gradasi dapat menambah ukuran file sedikit karena metadata pemformatan tambahan, tetapi perbedaannya biasanya tidak signifikan.
 
 **Apakah saya dapat melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
 
-Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (misalnya PNG, JPEG) menggunakan [Slide::getImage](https://reference.aspose.com/slides/id/php-java/aspose.slides/slide/#getImage--), atau merender shape individu menggunakan [Shape::getImage](https://reference.aspose.com/slides/id/php-java/aspose.slides/shape/#getImage--). Ini memungkinkan Anda melihat pratinjau hasil di memori atau di layar sebelum menyimpan atau mengekspor presentasi secara keseluruhan.
+Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (misalnya PNG, JPEG) menggunakan [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage), atau merender bentuk individual menggunakan [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). Hal ini memungkinkan Anda melihat pratinjau dalam memori atau di layar sebelum menyimpan atau mengekspor presentasi secara penuh.

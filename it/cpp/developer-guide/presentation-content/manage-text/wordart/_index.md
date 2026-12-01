@@ -1,5 +1,5 @@
 ---
-title: Crea e Applica WordArt Effects in C++
+title: Crea e applica effetti WordArt in C++
 linktitle: WordArt
 type: docs
 weight: 110
@@ -22,13 +22,13 @@ description: "Crea e personalizza gli effetti WordArt in Aspose.Slides per C++. 
 ---
 ## **Panoramica**
 
-Gli effetti WordArt ti consentono di formattare il testo con riempimenti, contorni, ombre, riflessi, bagliori, trasformazioni e formattazione 3D. Questo articolo spiega come creare e personalizzare questi effetti nelle presentazioni PowerPoint utilizzando Aspose.Slides per C++, senza Microsoft Office installato.
+Gli effetti WordArt consentono di formattare il testo con riempimenti, contorni, ombre, riflessi, bagliore, trasformazioni e formattazione 3D. Questo articolo spiega come creare e personalizzare questi effetti nelle presentazioni PowerPoint usando Aspose.Slides per C++, senza installare Microsoft Office.
 
-## **Creare un modello WordArt semplice e applicarlo al testo**
+## **Crea un modello WordArt semplice e applicalo al testo**
 
-Gli esempi seguenti creano uno stile WordArt semplice impostando il testo, il carattere, il riempimento a motivo e il contorno.
+Gli esempi seguenti creano uno stile WordArt semplice impostando il testo, il carattere, il riempimento a trama e il contorno.
 
-Ogni esempio crea una nuova presentazione e aggiunge un rettangolo alla prima diapositiva; non è necessario alcun file di input. Il primo esempio imposta il testo su "Aspose.Slides". La posizione e le dimensioni della forma sono misurate in punti:
+Ogni esempio crea una nuova presentazione e aggiunge un rettangolo alla sua prima diapositiva; non è necessario alcun file di input. Il primo esempio imposta il testo su "Aspose.Slides". La posizione e le dimensioni della forma sono misurate in punti:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Applica un motivo [SmallGrid](https://reference.aspose.com/slides/it/cpp/aspose.slides/patternstyle/) con un primo piano arancione scuro e uno sfondo bianco, quindi aggiungi un contorno del testo nero con larghezza di 1 punto:
+Applica un pattern [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) con un primo piano arancione scuro e uno sfondo bianco, poi aggiungi un contorno del testo nero con larghezza di 1 punto:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -142,15 +142,15 @@ Il testo risultante:
 
 ![Il modello WordArt semplice](WordArt_template.png)
 
-## **Applicare altri effetti WordArt**
+## **Applica altri effetti WordArt**
 
-Gli esempi seguenti dimostrano come applicare ombre, riflessi, bagliori, trasformazioni e effetti 3D al testo.
+Gli esempi seguenti dimostrano come applicare ombre, riflessi, bagliore, trasformazioni e effetti 3D al testo.
 
-### **Applicare effetti di ombra esterna**
+### **Applica effetti di ombra esterna**
 
-Un'ombra esterna aggiunge profondità posizionando un'ombra dietro il testo. È possibile personalizzare il colore, la direzione, la distanza, il raggio di sfocatura, la scala e l'inclinazione.
+Un'ombra esterna aggiunge profondità posizionando un'ombra dietro al testo. È possibile personalizzare il suo colore, direzione, distanza, raggio di sfocatura, scala e inclinazione.
 
-Questo esempio chiama [EnableOuterShadowEffect](https://reference.aspose.com/slides/it/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) e imposta un'ombra nera con un raggio di sfocatura di 4 punti, una direzione di 230 gradi e una distanza di 30 punti. Valori di scala pari a 100 preservano le dimensioni dell'ombra, mentre l'inclinazione orizzontale la ruota di 20 gradi. La trasformazione alfa ne imposta l'opacità al 32%:
+Questo esempio chiama [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) e imposta un'ombra nera con un raggio di sfocatura di 4 punti, una direzione di 230 gradi e una distanza di 30 punti. I valori di scala di 100 mantengono le dimensioni dell'ombra, mentre l'inclinazione orizzontale la ruota di 20 gradi. La trasformazione alfa imposta la sua opacità al 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -205,18 +205,18 @@ outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOp
 
 Il testo risultante:
 
-![L'effetto di ombra esterna](outer_shadow_effect.png)
+![L'effetto Ombra Esterna](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Quando le ombre esterne e le ombre predefinite sono usate insieme, viene applicata solo l'ombra esterna.
-- Se le ombre esterne e interne sono usate simultaneamente, l'effetto risultante dipende dalla versione di PowerPoint. Ad esempio, in PowerPoint 2013 l'effetto è raddoppiato, mentre in PowerPoint 2007 viene applicata solo l'ombra esterna.
+- Quando ombre esterne e predefinite vengono usate insieme, viene applicata solo l'ombra esterna.
+- Se ombre esterne e interne vengono usate simultaneamente, l'effetto risultante dipende dalla versione di PowerPoint. Ad esempio, in PowerPoint 2013 l'effetto è raddoppiato, mentre in PowerPoint 2007 viene applicata solo l'ombra esterna.
 {{% /alert %}}
 
-### **Applicare effetti di riflessione**
+### **Applica effetti di riflessione**
 
-Una riflessione crea una copia speculare del testo. Regola posizione, scala, sfocatura e opacità per controllare l'aspetto.
+Una riflessione crea una copia specchiata del testo. Regola la sua posizione, scala, sfocatura e opacità per controllarne l'aspetto.
 
-Questo esempio chiama [EnableReflectionEffect](https://reference.aspose.com/slides/it/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) e ribalta verticalmente la riflessione con una scala del -100 %. Utilizza un raggio di sfocatura di 0,5 punti e una distanza di 4,72 punti. L'opacità diminuisce dal 60 % allo 0,9 % tra le posizioni 0 % e 60 % lungo la riflessione:
+Questo esempio chiama [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) e capovolge verticalmente la riflessione con una scala del -100%. Utilizza un raggio di sfocatura di 0.5-point e una distanza di 4.72-point. L'opacità diminuisce dal 60% allo 0.9% tra le posizioni 0% e 60% lungo la riflessione:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -268,13 +268,15 @@ reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 
 Il testo risultante:
 
-![L'effetto di riflessione](reflection_effect.png)
+![L'effetto Riflesso](reflection_effect.png)
 
-### **Applicare effetti di bagliore**
+Per un confronto visivo di posizioni dei gradienti, valori di opacità e angoli di attenuazione, vedi [Controlla l'attenuazione della riflessione](/slides/it/cpp/shape-effect/#control-the-reflection-fade).
 
-Un bagliore aggiunge un contorno colorato morbido attorno al testo. Regola colore, opacità e raggio per controllare l'effetto.
+### **Applica effetti di bagliore**
 
-Questo esempio chiama [EnableGlowEffect](https://reference.aspose.com/slides/it/cpp/aspose.slides/ieffectformat/enablegloweffect/) e applica un bagliore rosso con opacità del 54 % e raggio di 7 punti:
+Un bagliore aggiunge un contorno colorato morbido attorno al testo. Regola il suo colore, opacità e raggio per controllare l'effetto.
+
+Questo esempio chiama [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) e applica un bagliore rosso con opacità del 54% e raggio di 7 punti:
 
 ```cpp
 #include <drawing/color.h>
@@ -323,13 +325,13 @@ glowEffect->set_Radius(7);
 
 Il testo risultante:
 
-![L'effetto di bagliore](glow_effect.png)
+![L'effetto Bagliore](glow_effect.png)
 
-### **Applicare trasformazioni WordArt**
+### **Applica trasformazioni WordArt**
 
-Le trasformazioni WordArt curvano, allungano o deformano un blocco di testo.
+Le trasformazioni WordArt piegano, allungano o deformano un blocco di testo.
 
-Imposta ITextFrameFormat::set_Transform su ArchUpPour per curvare l'intero riquadro di testo verso l'alto:
+Imposta [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) su [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) per curvare l'intero riquadro di testo verso l'alto:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -358,14 +360,14 @@ Il testo risultante:
 ![La trasformazione WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides per C++ fornisce un insieme di tipi di trasformazione predefiniti.
+Aspose.Slides for C++ fornisce un insieme di [tipi di trasformazione](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) predefiniti.
 {{% /alert %}}
 
-### **Applicare effetti 3D a forme e testo**
+### **Applica effetti 3D a forme e testo**
 
-È possibile applicare effetti 3D a una forma o al suo testo. Smussi, estrusione, illuminazione e impostazioni della fotocamera controllano l'aspetto finale.
+È possibile applicare effetti 3D a una forma o al suo testo. Smussi, estrusione, illuminazione e impostazioni della fotocamera controllano l'aspetto risultante.
 
-L'esempio seguente utilizza IThreeDFormat per aggiungere smussi circolari, estrusione arancione e un contorno rosso scuro al rettangolo. Dimensioni degli smussi, altezza dell'estrusione, larghezza e profondità del contorno sono misurate in punti. Un materiale plastico, illuminazione bilanciata ruotata di 40 gradi intorno all'asse Z e una fotocamera prospettica definiscono l'aspetto:
+L'esempio seguente utilizza [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) per aggiungere smussi circolari, estrusione arancione e un contorno rosso scuro al rettangolo. Le dimensioni dello smusso, l'altezza dell'estrusione, la larghezza e la profondità del contorno sono misurate in punti. Un materiale plastico, illuminazione bilanciata ruotata di 40 gradi attorno all'asse Z, e una fotocamera prospettica definiscono l'aspetto:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -426,7 +428,7 @@ La forma risultante:
 
 ![L'effetto 3D della forma](shape_3D_effect.png)
 
-Questo esempio applica una formattazione 3D simile al testo tramite ITextFrameFormat::get_ThreeDFormat. Smussi più piccoli modellano i bordi delle lettere, mentre estrusione e illuminazione conferiscono profondità al testo:
+Questo esempio applica una formattazione 3D simile al testo tramite [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Smussi più piccoli modellano i bordi delle lettere, mentre l'estrusione e l'illuminazione conferiscono profondità al testo:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -491,31 +493,31 @@ Il testo risultante:
 ![L'effetto 3D del testo](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-L'applicazione degli effetti 3D al testo o alle loro forme — e l'interazione tra questi effetti — è regolata da regole specifiche. Considera una scena che coinvolge sia il testo sia la forma che lo contiene. Un effetto 3D comprende la rappresentazione 3D dell'oggetto e la scena in cui è inserito.
+L'applicazione di effetti 3D al testo o alle loro forme — e l'interazione tra questi effetti — è regolata da regole specifiche. Considera una scena che coinvolge sia il testo sia la forma che lo contiene. Un effetto 3D include la rappresentazione 3D dell'oggetto e la scena in cui è inserito.
 
-- Se una scena è impostata sia per la forma sia per il testo, la scena della forma ha priorità e quella del testo viene ignorata.
-- Se la forma non ha una scena propria ma ha una rappresentazione 3D, viene utilizzata la scena del testo.
+- Se una scena è impostata sia per la forma sia per il testo, la scena della forma ha priorità e la scena del testo è ignorata.
+- Se la forma non ha una propria scena ma possiede una rappresentazione 3D, viene utilizzata la scena del testo.
 - Se la forma non ha alcun effetto 3D, viene trattata come piatta e l'effetto 3D viene applicato solo al testo.
 
-Questi comportamenti riguardano i metodi IThreeDFormat::get_LightRig e IThreeDFormat::get_Camera.
+Questi comportamenti riguardano i metodi [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) e [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Per mantenere il testo piatto e leggibile conservando la formattazione 3D della forma, vedere Keep Text Flat on a 3D Shape per un confronto di entrambe le impostazioni e un esempio completo in C++.
+Per mantenere il testo piatto e leggibile conservando la formattazione 3D della forma, consulta [Mantieni il testo piatto su una forma 3D](/slides/it/cpp/3d-presentation/) per un confronto delle impostazioni e un esempio completo in C++.
 
 ## **FAQ**
 
-**Posso utilizzare gli effetti WordArt con font o script diversi (ad esempio arabo, cinese)?**
+**Posso utilizzare gli effetti WordArt con diversi caratteri o script (ad es., arabo, cinese)?**
 
-Sì, Aspose.Slides per C++ supporta Unicode e funziona con tutti i principali font e script. Gli effetti WordArt come ombra, riempimento e contorno possono essere applicati indipendentemente dalla lingua, sebbene la disponibilità dei font e il rendering possano dipendere dai font di sistema.
+Sì, Aspose.Slides per C++ supporta Unicode e funziona con tutti i principali caratteri e script. Gli effetti WordArt come ombra, riempimento e contorno possono essere applicati indipendentemente dalla lingua, anche se la disponibilità dei caratteri e il rendering possono dipendere dai caratteri di sistema.
 
 **Posso applicare gli effetti WordArt agli elementi del master della diapositiva?**
 
-Sì, è possibile applicare gli effetti WordArt alle forme nei master delle diapositive, inclusi i segnaposto del titolo, i piè di pagina o il testo di sfondo. Le modifiche apportate al layout master verranno riflesse in tutte le diapositive associate.
+Sì, è possibile applicare gli effetti WordArt alle forme nei master slide, inclusi i segnaposti del titolo, i piè di pagina o il testo di sfondo. Le modifiche apportate al layout master verranno propagate a tutte le diapositive associate.
 
 **Gli effetti WordArt influenzano la dimensione del file della presentazione?**
 
-Leggermente. Effetti come ombre, bagliori e riempimenti sfumati possono aumentare marginalmente la dimensione del file a causa dei metadati di formattazione aggiunti, ma la differenza è generalmente trascurabile.
+Leggermente. Gli effetti WordArt come ombre, bagliori e riempimenti sfumati possono aumentare leggermente la dimensione del file a causa dei metadati di formattazione aggiunti, ma la differenza è solitamente trascurabile.
 
 **Posso visualizzare in anteprima il risultato degli effetti WordArt senza salvare la presentazione?**
 
-Sì, è possibile renderizzare le diapositive contenenti WordArt in immagini (ad es. PNG, JPEG) utilizzando [ISlide::GetImage](https://reference.aspose.com/slides/it/cpp/aspose.slides/islide/getimage/), o renderizzare singole forme con [IShape::GetImage](https://reference.aspose.com/slides/it/cpp/aspose.slides/ishape/getimage/). Questo consente di vedere il risultato in memoria o sullo schermo prima di salvare o esportare l'intera presentazione.
+Sì, è possibile renderizzare le diapositive contenenti WordArt in immagini (ad esempio PNG, JPEG) usando [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), oppure renderizzare forme singole usando [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). Questo consente di visualizzare in anteprima il risultato in memoria o sullo schermo prima di salvare o esportare l'intera presentazione.

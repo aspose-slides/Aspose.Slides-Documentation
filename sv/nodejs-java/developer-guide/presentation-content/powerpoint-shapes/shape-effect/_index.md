@@ -1,44 +1,44 @@
 ---
 title: Tillämpa formeffekter i presentationer med JavaScript
-linktitle: Formeffekt
+linktitle: Formseffekt
 type: docs
 weight: 30
 url: /sv/nodejs-java/shape-effect/
 keywords:
-- formeffect
+- formeffekt
 - skuggeffekt
-- reflektseffekt
+- reflektionseffekt
 - glödeffekt
-- mjuk kant effekt
+- mjuk kantseffekt
 - effektformat
 - PowerPoint
 - presentation
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Transformera dina PPT- och PPTX-filer med avancerade formeffekter med JavaScript och Aspose.Slides för Node.js — skapa slående, professionella bildspel på några sekunder."
+description: "Transformera dina PPT- och PPTX-filer med avancerade formeffekter med JavaScript och Aspose.Slides för Node.js—skapa slående, professionella bildspel på sekunder."
 ---
 ## **Introduktion**
 
 Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/nodejs-java/shape-formatting/#gradient-fill) eller konturer. Genom att använda PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd osv.
 
-![Formeffekt](shape-effect.png)
+![Formseffekt](shape-effect.png)
 
 PowerPoint erbjuder sex effekter som kan tillämpas på former. Du kan tillämpa en eller flera effekter på en form.
 
-Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen erbjuder PowerPoint alternativ under **Preset**. Preset‑alternativen är kombinationer av två eller fler effekter som är kända för att se bra ut. På så sätt, genom att välja en förinställning, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en bra kombination.
+Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen tillhandahåller PowerPoint alternativ under **Preset**. Preset‑alternativen är kombinationer av två eller fler effekter som är kända för att se bra ut. På så sätt, genom att välja ett förinställt alternativ, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en bra kombination.
 
 Aspose.Slides tillhandahåller egenskaper och metoder under klassen [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) som låter dig tillämpa samma effekter på former i PowerPoint‑presentationer.
 
-## **Tillämpa en skuggeffekt**
+## **Applicera en skuggeffekt**
 
-Aspose.Slides för Node.js via Java stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärperadie för att matcha din presentations design.
+Aspose.Slides för Node.js via Java stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och suddradie för att matcha din presentations design.
 
-### **Tillämpa en yttre skugga**
+### **Applicera en yttre skugga**
 
-Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig bortom formens kanter och skapar intrycket att formen är lyft över bilden. Justera dess färg, riktning, avstånd och oskärperadie för att matcha belysning och stil i din mall.
+Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildbakgrunden. Skuggan sträcker sig utanför formens kanter och ger intrycket att formen är förhöjd över bilden. Justera dess färg, riktning, avstånd och suddradie för att matcha belysning och stil i din mall.
 
-Denna JavaScript‑kod visar hur du använder [yttre skuggeffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) på en rektangel:
+Detta JavaScript‑kod visar hur du applicerar [yttre skuggeffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) på en rektangel:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -63,11 +63,11 @@ try {
 
 ![Skuggeffekt](shadow_effect.png)
 
-#### **Styr skuggans riktning när en form roterar**
+#### **Kontrollera skuggans riktning när en form roterar**
 
-Som standard roterar den yttre skuggan med formen. För att få former med olika rotationer att verka belysta från samma håll, anropa [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) med `false` och använd [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) för att ge deras skuggor samma riktning.
+Som standard roterar den yttre skuggan med formen. För att få former med olika rotationer att verka belysta från samma riktning, anropa [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) med `false` och använd [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) för att ge deras skuggor samma riktning.
 
-Exemplet skapar två blå pilar med gråa skuggor förskjutna 42 punkter åt höger (0°). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
+Exemplet skapar två blå pilar med grå skuggor förskjutna 42 punkter åt höger (0°). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -110,15 +110,15 @@ try {
 
 På den andra bilden kastar den vänstra pilen sin skugga nedåt, medan den högra pilen fortfarande kastar sin skugga åt höger. Den konfigurerade riktningen förblir 0° för båda skuggorna.
 
-![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
+![PowerPoint-rendering före och efter en 90° rotation. Båda skuggorna startar till höger. Efter rotationen flyttar skuggan sig under den vänstra pilen och stannar till höger om den högra pilen.](arrow-shadow-rotation.png)
 
-### **Tillämpa en inre skugga**
+### **Applicera en inre skugga**
 
-När du återger en mallens visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga mörkare insidan av dess kanter.
+När du återskapar en malls visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga skuggar insidan av dess kanter.
 
-Anropa [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), och konfigurera sedan skuggan som returneras av [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Större värden för oskärperadie ger mjukare kanter.
+Anropa [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), konfigurera sedan skuggan som returneras av [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Större värden för suddradie ger mjukare kanter.
 
-Detta JavaScript‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil. Skuggans riktning är 225 grader, dess avstånd är 7 punkter och dess oskärperadie är 6 punkter:
+Detta JavaScript‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil. Skuggans riktning är 225 grader, avståndet 7 punkter och suddradien 6 punkter:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -152,11 +152,11 @@ try {
 
 För att ta bort den inre skuggan, anropa [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) på formens effektformat.
 
-### **Tillämpa, ändra och ta bort en förinställd skugga**
+### **Applicera, ändra och ta bort en förinställd skugga**
 
-Anropa [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) och använd [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) för att välja en [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). För att byta stil, ändra förinställningen på samma form. Anropa [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) för att ta bort skuggan samtidigt som fyllning och kontur bevaras.
+Anropa [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) och använd [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) för att välja en [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). För att byta stil, ändra förinställningen på samma form. Anropa [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) för att ta bort skuggan medan fyllning och kontur bevaras.
 
-Detta exempel visar fyra steg sida vid sida på en bild. Båda skuggorna är förskjutna med 10 punkter. En riktning på 225° placerar den första skuggan ovanför och till vänster om rektangeln, och 45° placerar den andra nedanför och till höger.
+Detta exempel visar fyra steg sida vid sida på en bild. Båda skuggorna är förskjutna 10 punkter. En riktning på 225° placerar den första skuggan ovanför och till vänster om rektangeln, och 45° placerar den andra nedanför och till höger.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -205,13 +205,13 @@ try {
 
 | Original | Första förinställning | Andra förinställning | Efter borttagning |
 | :---: | :---: | :---: | :---: |
-| ![Ingen skugga](preset_shadow_original.png) | ![Övre vänster skuggfall](preset_shadow_top_left.png) | ![Nedre höger skuggfall](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
+| ![Ingen skugga](preset_shadow_original.png) | ![Övre vänstra drop‑skugga](preset_shadow_top_left.png) | ![Nedre högra drop‑skugga](preset_shadow_bottom_right.png) | ![Ingen skugga efter borttagning](preset_shadow_removed.png) |
 
-## **Tillämpa en reflektseffekt**
+## **Applicera en reflektionseffekt**
 
-För att tillämpa en reflektseffekt i Aspose.Slides för Node.js via Java kan du lägga till en spegel‑liknande reflektion på former, justera parametrar såsom avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Den är enkel att implementera med enkel kod, vilket möjliggör snabb tillämpning över flera element för en enhetlig design.
+För att applicera en reflektionseffekt i Aspose.Slides för Node.js via Java kan du lägga till en spegel‑liknande reflektion på former, justera parametrar såsom avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Det är enkelt att implementera med enkel kod, vilket möjliggör snabb tillämpning över flera element för en enhetlig design.
 
-Denna JavaScript‑kod visar hur du använder [reflektseffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) på en form:
+Detta JavaScript‑kod visar hur du applicerar [reflektionseffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) på en form:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -234,13 +234,71 @@ try {
 }
 ```
 
-![Reflektseffekt](reflection_effect.png)
+![Reflektionseffekt](reflection_effect.png)
 
-## **Tillämpa en glödeffekt**
+### **Kontrollera reflektionens blekning**
 
-För att tillämpa en glödeffekt på en form i Aspose.Slides för Node.js via Java kan du lägga till en mjuk, lysande aura runt former, justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och lägger till ett attraktivt, iögonfallande visuellt element i din presentation. Den är enkel att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
+[setStartPosAlpha](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setStartPosAlpha) och [setEndPosAlpha](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setEndPosAlpha) anger **var** blekningen börjar och slutar, som procent av avståndet längs gradienten. [setStartReflectionOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setStartReflectionOpacity) och [setEndReflectionOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setEndReflectionOpacity) anger **hur ogenomskinlig** reflektionen är på dessa positioner. Till exempel, med positioner på 0 % och 50 % samt opaciteter på 80 % och 0 % startar reflektionen med 80 % opacitet och blir helt genomskinlig halvvägs längs gradienten.
 
-Denna JavaScript‑kod visar hur du använder [glödeffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) på en form:
+[setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setDirection) sätter vinkeln som reflektionen är förskjuten från formen. [setFadeDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setFadeDirection) sätter vinkeln längs vilken opaciteten förändras. Exemplet placerar alla fem reflektioner under sina rektanglar och behåller deras skala, avstånd och suddradie identiska.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, aspose.slides.SlideSizeScaleType.DoNotScale);
+    const slide = presentation.getSlides().get_Item(0);
+
+    // Startposition (%), slutposition (%), startopacitet (%), slutopacitet (%), toningsvinkel (grader).
+    const settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    for (let i = 0; i < settings.length; i++) {
+        const fade = settings[i];
+        const x = 16 + 144 * i;
+
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        const reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(java.newByte(aspose.slides.RectangleAlignment.Bottom));
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Fem märkta rektanglar i en rad. De första fyra reflektionerna bleker nedåt och den sista bleker åt höger.](reflection_fade.png)
+
+- **Referenslinje.** Opaciteten minskar från 80 % till 0 % över hela reflexens höjd.
+- **Senare start.** Den övre halvan behåller 80 % opacitet. Blekningen börjar halvvägs ner.
+- **Tidigare slut.** Reflektionen når 0 % opacitet halvvägs ner, vilket lämnar den nedre halvan transparent.
+- **Olika opaciteter.** Blekningen sträcker sig över hela höjden, startar på 50 % opacitet och slutar på 25 %, så den nedre kanten förblir synlig.
+- **Horisontell blekning.** Jämför den sista rektangeln med referenslinjen längst till vänster. Båda reflektionerna är förskjutna nedåt med 90°. Att ändra blekningsvinkeln från 90° till 0° vänder gradienten åt höger.
+
+## **Applicera en glödeffekt**
+
+För att applicera en glödeffekt på en form i Aspose.Slides för Node.js via Java kan du lägga till en mjuk, ljus aura runt former, justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och ger ett attraktivt, iögonfallande visuellt element till din presentation. Det är enkelt att implementera med minimal kod, vilket förbättrar helhetsintrycket av dina bilder.
+
+Detta JavaScript‑kod visar hur du applicerar [glödeffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) på en form:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -264,11 +322,11 @@ try {
 
 ![Glödeffekt](glow_effect.png)
 
-## **Tillämpa en mjuk kant‑effekt**
+## **Applicera en mjuka kanter‑effekt**
 
-För att tillämpa en mjuk kant‑effekt i Aspose.Slides för Node.js via Java kan du skapa en jämn, suddig övergång runt en forms kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som behöver en mjukare, skonsammare framtoning. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
+För att applicera en mjuka kanter‑effekt i Aspose.Slides för Node.js via Java kan du skapa en jämn, suddig övergång runt en forms kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som kräver ett mjukt, mjukare intryck. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
 
-Denna JavaScript‑kod visar hur du använder [mjuk kant‑effekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) på en form:
+Detta JavaScript‑kod visar hur du applicerar [mjuk kanteffekt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) på en form:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -287,19 +345,19 @@ try {
 }
 ```
 
-![Mjuk kant‑effekt](soft_edges_effect.png)
+![Mjuk kanteffekt](soft_edges_effect.png)
 
-## **Tillämpa en suddighets‑effekt**
+## **Applicera en oskärpeeffekt**
 
-Använd formosblur för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
+Använd oskärpa på en form för att mjuka upp dess fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
 
-Inställningen [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) styr de synliga gränserna för effekten. Med `false` klipps oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
+Inställningen [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) styr de synliga gränserna för effekten. Med `false` klipps oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna förändrar formens position eller dimensioner.
 
-Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genom hela jämförelsen. Översta raden använder `grow = false`; nedersta raden använder `grow = true`.
+Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genom hela exemplet. Översta raden använder `grow = false`; nedersta raden använder `grow = true`.
 
-![Ursprunglig rektangel jämfört med oskärperadier på 5 och 15 punkter, med grow inaktiverad och aktiverad](shape_blur_comparison.png)
+![Original rektangel jämfört med oskärperadier på 5 och 15 punkter, med grow inaktiverad och aktiverad](shape_blur_comparison.png)
 
-Detta JavaScript‑exempel skapar en orange rektangel med en mörkblå kontur, tillämpar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) igen. Det sparar båda de oskärpade tillstånden, anropar sedan [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) och sparar formen utan oskärpa.
+Detta JavaScript‑exempel skapar en orange rektangel med en mörkblå kontur, applicerar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) igen. Det sparar båda oskarpa tillstånden, anropar sedan [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) och sparar formen utan oskärpa.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,13 +389,13 @@ try {
 }
 ```
 
-Formosblur påverkar både fyllning och kontur tillsammans. En mjuk kant‑effekt tonar bort formens kanter, medan skuggosblur bara mjukar upp skuggan. Bildtransformeringseffekter arbetar på bildinnehåll; detta exempel tillämpar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
+Oskärpa på formen påverkar både fyllning och kontur tillsammans. En mjuk kanter‑effekt tonar gradvis formens kanter, medan skuggsuddning mjukar endast skuggan. Bildtransformations‑effekter verkar på bildinnehåll; detta exempel applicerar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
 
-## **Tillämpa ett fyllnads‑överlägg**
+## **Applicera ett fyllnadsöverlägg**
 
-Ett formens [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat)-metod returnerar dess grundläggande fyllningsinställningar. Anropa [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) för att lägga till en sekundär fyllning. Använd [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) på överlägget som returneras av [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) för att sätta överläggets färg. Dess [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend)-metod tar ett [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/)-värde som styr hur de två fyllningarna kombineras.
+En forms [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat)‑metod returnerar dess grundläggande fyllningsinställningar. Anropa [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) för att lägga till en andra fyllning. Använd [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) på överlägget som returneras av [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) för att ange överläggets färg. Dess [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend)‑metod tar ett [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/)‑värde som styr hur de två fyllningarna kombineras.
 
-Exemplet behåller den ursprungliga blåa rektangeln för jämförelse. Det applicerar ett solidt korall‑överlägg på en kopia, ändrar sedan bara blandningsläget på nästa kopia. På den sista kopian tar [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) bort överlägget för att avslöja basfyllningen.
+Exemplet behåller den ursprungliga blå rektangeln för jämförelse. Det applicerar ett solitt korall‑överlägg på en kopia, ändrar sedan endast blandningsläget på nästa kopia. På den sista kopian tar [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) bort överlägget för att avslöja grundfyllningen.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -376,20 +434,20 @@ try {
 }
 ```
 
-I PowerPoint mörkar `Multiply` den blåa rektangeln och `Screen` ljusar upp den. Efter att överlägget har tagits bort matchar den sista rektangeln den ursprungliga.
+I PowerPoint mörker `Multiply` den blå rektangeln och `Screen` ljusnar den. Efter att överlägget tagits bort matchar den sista rektangeln den ursprungliga.
 
-![Fyra rektanglar i PowerPoint, från vänster till höger: originalblå, mörkare med Multiply, ljusare med Screen, och blå igen efter att överlägget tagits bort](fill_overlay_comparison.png)
+![Fyra rektanglar i PowerPoint, från vänster till höger: original blå, mörkare med Multiply, ljusare med Screen, och blå igen efter att överlägget tagits bort](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**Kan jag tillämpa flera effekter på samma form?**
+**Kan jag applicera flera effekter på samma form?**
 
 Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enskild form för att skapa ett mer dynamiskt utseende.
 
-**Vilka former kan jag tillämpa effekter på?**
+**Vilka former kan jag applicera effekter på?**
 
-Du kan tillämpa effekter på olika former, inklusive autografik, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
+Du kan applicera effekter på olika former, inklusive autogestaltade former, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt med mer.
 
-**Kan jag tillämpa effekter på grupperade former?**
+**Kan jag applicera effekter på grupperade former?**
 
-Ja, du kan tillämpa effekter på grupperade former. Effekten kommer att appliceras på hela gruppen.
+Ja, du kan applicera effekter på grupperade former. Effekten kommer att tillämpas på hela gruppen.

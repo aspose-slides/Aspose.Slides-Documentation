@@ -7,7 +7,7 @@ url: /es/java/shape-effect/
 keywords:
 - efecto de forma
 - efecto de sombra
-- efecto de reflejo
+- efecto de reflexión
 - efecto de resplandor
 - efecto de bordes suaves
 - formato de efecto
@@ -15,27 +15,27 @@ keywords:
 - presentación
 - Java
 - Aspose.Slides
-description: "Transforma tus archivos PPT y PPTX con efectos de forma avanzados usando Aspose.Slides para Java — crea diapositivas impactantes y profesionales en segundos."
+description: "Transforma tus archivos PPT y PPTX con efectos de forma avanzados usando Aspose.Slides for Java: crea diapositivas impactantes y profesionales en segundos."
 ---
 ## **Introducción**
 
-Aunque los efectos en PowerPoint pueden usarse para que una forma resalte, difieren de los [rellenos](/slides/es/java/shape-formatting/#gradient-fill) o contornos. Usando los efectos de PowerPoint, puedes crear reflejos convincentes en una forma, difundir el resplandor de una forma, etc.
+Mientras que los efectos en PowerPoint pueden usarse para resaltar una forma, difieren de los [rellenos](/slides/es/java/shape-formatting/#gradient-fill) o contornos. Con los efectos de PowerPoint, puedes crear reflejos convincentes en una forma, difundir el resplandor de una forma, etc.
 
 ![Efecto de forma](shape-effect.png)
 
 PowerPoint ofrece seis efectos que pueden aplicarse a las formas. Puedes aplicar uno o varios efectos a una forma.
 
-Algunas combinaciones de efectos se ven mejor que otras. Por esta razón, PowerPoint proporciona opciones bajo **Preset**. Las opciones de Preset son combinaciones de dos o más efectos que se sabe que quedan bien. Así, al seleccionar un preset, no tendrás que perder tiempo probando o combinando diferentes efectos para encontrar una buena combinación.
+Algunas combinaciones de efectos lucen mejor que otras. Por esta razón, PowerPoint ofrece opciones bajo **Preajuste**. Las opciones de Preajuste son combinaciones de dos o más efectos que se sabe que quedan bien. De este modo, al seleccionar un preajuste, no tendrás que perder tiempo probando o combinando diferentes efectos para encontrar una buena combinación.
 
-Aspose.Slides ofrece propiedades y métodos bajo la clase [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) que permiten aplicar los mismos efectos a las formas en presentaciones de PowerPoint.
+Aspose.Slides proporciona propiedades y métodos bajo la clase [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) que permiten aplicar los mismos efectos a las formas en presentaciones de PowerPoint.
 
 ## **Aplicar un efecto de sombra**
 
-Aspose.Slides para Java admite sombras externas e internas para las formas. Puedes personalizar su color, dirección, distancia y radio de difuminado para que coincidan con el diseño de tu presentación.
+Aspose.Slides for Java admite sombras externas e internas para las formas. Puedes personalizar su color, dirección, distancia y radio de desenfoque para que coincida con el diseño de tu presentación.
 
 ### **Aplicar una sombra externa**
 
-Utiliza una sombra externa para que una tarjeta o panel destaque sobre el fondo de la diapositiva. La sombra se extiende más allá de los bordes de la forma, creando la impresión de que la forma está elevada sobre la diapositiva. Ajusta su color, dirección, distancia y radio de difuminado para que coincidan con la iluminación y el estilo de tu plantilla.
+Usa una sombra externa para que una tarjeta o panel destaque contra el fondo de la diapositiva. La sombra se extiende más allá de los bordes de la forma, creando la impresión de que la forma está elevada sobre la diapositiva. Ajusta su color, dirección, distancia y radio de desenfoque para que coincida con la iluminación y el estilo de tu plantilla.
 
 Este código Java muestra cómo aplicar el [efecto de sombra externa](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) a un rectángulo:
 
@@ -103,17 +103,17 @@ try {
 }
 ```
 
-En la segunda diapositiva, la flecha izquierda proyecta su sombra hacia abajo, mientras que la flecha derecha sigue proyectando su sombra hacia la derecha. La dirección configurada permanece en 0° para ambas sombras.
+En la segunda diapositiva, la flecha izquierda proyecta su sombra hacia abajo, mientras que la flecha derecha sigue proyectando su sombra hacia la derecha. La dirección configurada sigue siendo 0° para ambas sombras.
 
-![Representación de PowerPoint antes y después de una rotación de 90°. Ambas sombras comienzan a la derecha. Tras la rotación, la sombra se desplaza bajo la flecha izquierda y permanece a la derecha de la flecha derecha.](arrow-shadow-rotation.png)
+![Representación de PowerPoint antes y después de una rotación de 90°. Ambas sombras comienzan a la derecha. Después de la rotación, la sombra se mueve debajo de la flecha izquierda y permanece a la derecha de la flecha derecha.](arrow-shadow-rotation.png)
 
 ### **Aplicar una sombra interna**
 
 Al reproducir el estilo visual de una plantilla, usa una sombra interna para dar a una tarjeta o panel una apariencia hundida. Una sombra externa se extiende fuera de la forma y la hace parecer elevada, mientras que una sombra interna sombrea el interior de sus bordes.
 
-Llama a [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--), luego configura la sombra devuelta por [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Valores mayores de radio de difuminado producen bordes más suaves.
+Llama a [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) y luego configura la sombra devuelta por [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Valores mayores de radio de desenfoque producen bordes más suaves.
 
-Este ejemplo Java crea una tarjeta azul claro con una sombra interna gris oscura y la guarda como archivo PPTX. La dirección de la sombra es 225 grados, su distancia es 7 puntos y su radio de difuminado es 6 puntos:
+Este ejemplo Java crea una tarjeta azul claro con una sombra interna gris oscuro y la guarda como archivo PPTX. La dirección de la sombra es 225 grados, su distancia es 7 puntos y su radio de desenfoque es 6 puntos:
 
 ```java
 import com.aspose.slides.*;
@@ -143,13 +143,13 @@ try {
 
 ![Rectángulo azul claro con una sombra interna](inner_shadow_effect.png)
 
-Para eliminar la sombra interna, llama a [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) sobre el formato de efecto de la forma.
+Para eliminar la sombra interna, llama a [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) en el formato de efectos de la forma.
 
-### **Aplicar, cambiar y eliminar una sombra preset**
+### **Aplicar, cambiar y eliminar una sombra preestablecida**
 
-Llama a [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) y usa [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) para seleccionar un [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Para cambiar estilos, modifica el preset en la misma forma. Llama a [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) para eliminar la sombra conservando el relleno y el contorno.
+Llama a [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) y usa [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) para seleccionar un [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Para cambiar de estilo, modifica el preajuste en la misma forma. Llama a [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) para eliminar la sombra mientras se conserva el relleno y el contorno.
 
-Este ejemplo muestra cuatro etapas lado a lado en una sola diapositiva. Ambas sombras están desplazadas 10 puntos. Una dirección de 225° coloca la primera sombra por encima y a la izquierda del rectángulo, y 45° coloca la segunda debajo y a la derecha.
+Este ejemplo muestra cuatro etapas una al lado de la otra en una diapositiva. Ambas sombras están desplazadas 10 puntos. Una dirección de 225° coloca la primera sombra arriba y a la izquierda del rectángulo, y 45° coloca la segunda abajo y a la derecha.
 
 ```java
 import com.aspose.slides.*;
@@ -194,15 +194,15 @@ try {
 }
 ```
 
-| Original | Primer preset | Segundo preset | Después de eliminar |
+| Original | Primer preajuste | Segundo preajuste | Después de eliminar |
 | :---: | :---: | :---: | :---: |
-| ![Sin sombra](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Sin sombra después de eliminar](preset_shadow_removed.png) |
+| ![Sin sombra](preset_shadow_original.png) | ![SombraCaídaSuperiorIzquierda](preset_shadow_top_left.png) | ![SombraCaídaInferiorDerecha](preset_shadow_bottom_right.png) | ![Sin sombra después de eliminar](preset_shadow_removed.png) |
 
-## **Aplicar un efecto de reflejo**
+## **Aplicar un efecto de reflexión**
 
-Para aplicar un efecto de reflejo en Aspose.Slides para Java, puedes añadir un reflejo tipo espejo a las formas, ajustando parámetros como distancia, transparencia y tamaño. Este efecto mejora la estética de tus presentaciones al dar a las formas un aspecto más pulido y sofisticado. Es fácil de implementar con código sencillo, permitiendo una aplicación rápida en varios elementos para un diseño coherente.
+Para aplicar un efecto de reflexión en Aspose.Slides for Java, puedes añadir una reflexión tipo espejo a las formas, ajustando parámetros como distancia, transparencia y tamaño. Este efecto mejora la estética de tus presentaciones al dar a las formas una apariencia más pulida y sofisticada. Es fácil de implementar con código sencillo, lo que permite una aplicación rápida en varios elementos para un diseño coherente.
 
-Este código Java muestra cómo aplicar el [efecto de reflejo](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) a una forma:
+Este código Java muestra cómo aplicar el [efecto de reflexión](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) a una forma:
 
 ```java
 import com.aspose.slides.*;
@@ -224,11 +224,70 @@ try {
 }
 ```
 
-![Efecto de reflejo](reflection_effect.png)
+![Efecto de reflexión](reflection_effect.png)
+
+### **Controlar el desvanecimiento de la reflexión**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartPosAlpha-float-) y [setEndPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndPosAlpha-float-) especifican **dónde** comienza y termina el desvanecimiento, como porcentajes de la distancia a lo largo del degradado. [setStartReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) y [setEndReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) especifican **cuán opaca** es la reflexión en esas posiciones. Por ejemplo, con posiciones del 0 % y 50 % y opacidades del 80 % y 0 %, la reflexión comienza con una opacidad del 80 % y se vuelve totalmente transparente a mitad del degradado.
+
+[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setDirection-float-) establece el ángulo en el que la reflexión se desplaza respecto a la forma. [setFadeDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setFadeDirection-float-) establece el ángulo a lo largo del cual cambia la opacidad. El ejemplo coloca las cinco reflexiones debajo de sus rectángulos y mantiene su escala, distancia y desenfoque idénticos.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // Posición de inicio (%), posición final (%), opacidad inicial (%), opacidad final (%), ángulo de desvanecimiento (grados).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Cinco rectángulos etiquetados en una fila. Las primeras cuatro reflexiones se desvanecen hacia abajo y la última se desvanece hacia la derecha.](reflection_fade.png)
+
+La ilustración muestra los cinco ajustes de izquierda a derecha.
+
+- **Línea base.** La opacidad disminuye del 80 % al 0 % a lo largo de toda la altura de la reflexión.
+- **Inicio tardío.** La mitad superior se mantiene al 80 % de opacidad. El desvanecimiento comienza a mitad de la altura.
+- **Fin temprano.** La reflexión llega al 0 % de opacidad a mitad de la altura, dejando la mitad inferior transparente.
+- **Opacidades diferentes.** El desvanecimiento abarca toda la altura, comenzando al 50 % de opacidad y terminando al 25 %, de modo que el borde inferior sigue visible.
+- **Desvanecimiento horizontal.** Compara el último rectángulo con la línea base en el extremo izquierdo. Ambas reflexiones están desplazadas hacia abajo a 90°. Cambiar el ángulo de desvanecimiento de 90° a 0° gira el degradado hacia la derecha.
 
 ## **Aplicar un efecto de resplandor**
 
-Para aplicar un efecto de resplandor a una forma en Aspose.Slides para Java, puedes añadir una aura suave y luminosa alrededor de las formas, ajustando propiedades como color y tamaño. Este efecto ayuda a que las formas destaquen y añade un elemento visual atractivo a tu presentación. Es fácil de implementar con código mínimo, mejorando el aspecto general de tus diapositivas.
+Para aplicar un efecto de resplandor a una forma en Aspose.Slides for Java, puedes añadir una aura suave y luminosa alrededor de las formas, ajustando propiedades como el color y el tamaño. Este efecto ayuda a que las formas destaquen y agrega un elemento visual atractivo y llamativo a tu presentación. Es fácil de implementar con poco código, mejorando el aspecto general de tus diapositivas.
 
 Este código Java muestra cómo aplicar el [efecto de resplandor](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) a una forma:
 
@@ -255,7 +314,7 @@ try {
 
 ## **Aplicar un efecto de bordes suaves**
 
-Para aplicar un efecto de bordes suaves en Aspose.Slides para Java, puedes crear una transición difusa y suavizada alrededor de los bordes de una forma. Este efecto aporta un aspecto más sutil y refinado, perfecto para diseños que necesitan una apariencia delicada. Puedes ajustar fácilmente parámetros como el radio para conseguir el efecto deseado en distintas formas de tu presentación.
+Para aplicar un efecto de bordes suaves en Aspose.Slides for Java, puedes crear una transición suave y difuminada alrededor de los bordes de una forma. Este efecto añade un aspecto más sutil y refinado, perfecto para diseños que requieren una apariencia delicada y más suave. Puedes ajustar fácilmente parámetros como el radio para lograr el efecto deseado en varias formas de tu presentación.
 
 Este código Java muestra cómo aplicar el [efecto de bordes suaves](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) a una forma:
 
@@ -278,17 +337,17 @@ try {
 
 ![Efecto de bordes suaves](soft_edges_effect.png)
 
-## **Aplicar un efecto de difuminado**
+## **Aplicar un efecto de desenfoque**
 
-Utiliza el difuminado de forma para suavizar el relleno y el contorno de una forma manteniéndola editable. Llama a [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) sobre el formato de efecto de la forma. El radio se mide en puntos (1/72 de pulgada): usa un valor no negativo, siendo los valores mayores los que producen un difuminado más fuerte. Un radio de cero deja la apariencia sin cambios.
+Utiliza desenfoque de forma para suavizar el relleno y el contorno de una forma manteniéndola editable. Llama a [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) en el formato de efectos de la forma. El radio se mide en puntos (1/72 de pulgada): usa un valor no negativo, con valores mayores que producen un desenfoque más fuerte. Un radio de cero deja la apariencia sin cambios.
 
-La configuración [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) controla los límites visibles del efecto. Con `false`, el difuminado se recorta a los límites pintados originales, incluido el contorno. Con `true`, el difuminado puede extenderse más allá de esos límites. Ninguna de las dos opciones modifica la posición o dimensiones de la forma.
+La configuración [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) controla los límites visibles del efecto. Con `false`, el desenfoque se recorta a los límites pintados originales, incluido el contorno. Con `true`, el desenfoque puede extenderse más allá de esos límites. Ninguna configuración altera la posición ni las dimensiones de la forma.
 
 La comparación a continuación usa el mismo relleno, contorno y dimensiones de forma en todo momento. La fila superior usa `grow = false`; la fila inferior usa `grow = true`.
 
-![Rectángulo original comparado con radios de difuminado de 5 y 15 puntos, con grow desactivado y activado](shape_blur_comparison.png)
+![Rectángulo original comparado con radios de desenfoque de 5 y 15 puntos, con crecer desactivado y activado](shape_blur_comparison.png)
 
-Este ejemplo Java crea un rectángulo naranja con un contorno azul oscuro, aplica un difuminado de 5 puntos y luego lo actualiza a un difuminado de 15 puntos llamando de nuevo a [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Guarda ambos estados difuminados, luego llama a [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) y guarda la forma sin difuminado.
+Este ejemplo Java crea un rectángulo naranja con un contorno azul oscuro, aplica un desenfoque de 5 puntos y luego lo actualiza a un desenfoque de 15 puntos llamando nuevamente a [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Guarda ambos estados desenfocados, luego llama a [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) y guarda la forma sin desenfoque.
 
 ```java
 import com.aspose.slides.*;
@@ -318,13 +377,13 @@ try {
 }
 ```
 
-El difuminado de forma afecta al relleno y al contorno conjuntamente. Un efecto de bordes suaves desvanece los bordes de la forma, mientras que el difuminado de sombra suaviza sólo la sombra. Los efectos de transformación de imagen actúan sobre el contenido de la imagen; este ejemplo aplica el difuminado directamente al formato de efecto de la forma sin convertirla en una imagen.
+El desenfoque de forma afecta al relleno y al contorno juntos. Un efecto de bordes suaves difumina los bordes de la forma, mientras que el desenfoque de sombra suaviza solo la sombra. Los efectos de transformación de imagen operan sobre el contenido de la imagen; este ejemplo aplica el desenfoque directamente al formato de efectos de la forma sin convertirla en una imagen.
 
 ## **Aplicar una superposición de relleno**
 
-El método [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) de una forma devuelve sus ajustes de relleno base. Llama a [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) para añadir un segundo relleno. Usa [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) sobre la superposición devuelta por [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) para establecer el color de la superposición. Su método [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) acepta un valor de [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) que controla cómo se combinan los dos rellenos.
+El método [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) de una forma devuelve sus ajustes de relleno base. Llama a [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) para añadir un segundo relleno. Usa [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) en la superposición devuelta por [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) para establecer el color de la superposición. Su método [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) acepta un valor [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) que controla cómo se combinan los dos rellenos.
 
-El ejemplo mantiene el rectángulo azul original para comparación. Aplica una superposición coral sólida a una copia, luego cambia sólo el modo de fusión en la copia siguiente. En la última copia, [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) elimina la superposición para revelar el relleno base.
+El ejemplo mantiene el rectángulo azul original para compararlo. Aplica una superposición de coral sólido a una copia, luego cambia solo el modo de fusión en la siguiente copia. En la última copia, [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) elimina la superposición para revelar el relleno base.
 
 ```java
 import com.aspose.slides.*;
@@ -361,19 +420,19 @@ try {
 }
 ```
 
-En PowerPoint, `Multiply` oscurece el rectángulo azul y `Screen` lo aclara. Después de eliminar la superposición, el último rectángulo coincide con el original.
+En PowerPoint, `Multiply` oscurece el rectángulo azul y `Screen` lo aclara. Después de que se elimina la superposición, el último rectángulo coincide con el original.
 
-![Cuatro rectángulos en PowerPoint, de izquierda a derecha: azul original, oscurecido con Multiply, aclarado con Screen y azul de nuevo tras eliminar la superposición](fill_overlay_comparison.png)
+![Cuatro rectángulos en PowerPoint, de izquierda a derecha: azul original, oscurecido con Multiply, aclarado con Screen y azul nuevamente después de eliminar la superposición](fill_overlay_comparison.png)
 
-## **FAQ**
+## **Preguntas frecuentes**
 
 **¿Puedo aplicar varios efectos a la misma forma?**
 
-Sí, puedes combinar diferentes efectos, como sombra, reflejo y resplandor, en una única forma para crear una apariencia más dinámica.
+Sí, puedes combinar diferentes efectos, como sombra, reflexión y resplandor, en una sola forma para crear una apariencia más dinámica.
 
-**¿A qué tipos de formas puedo aplicar efectos?**
+**¿A qué formas puedo aplicar efectos?**
 
-Puedes aplicar efectos a diversas formas, incluidos autoshapes, gráficos, tablas, imágenes, objetos SmartArt, objetos OLE y más.
+Puedes aplicar efectos a varias formas, incluidos autoshapes, gráficos, tablas, imágenes, objetos SmartArt, objetos OLE y más.
 
 **¿Puedo aplicar efectos a formas agrupadas?**
 

@@ -1,43 +1,43 @@
 ---
-title: Alakzat effektusok alkalmazása prezentációkban PHP-vel
-linktitle: Alakzat effektus
+title: Alakzat hatások alkalmazása prezentációkban PHP-val
+linktitle: Alakzat hatás
 type: docs
 weight: 30
 url: /hu/php-java/shape-effect/
 keywords:
-- alakzat effektus
-- árnyék effektus
-- reflexiós effektus
-- fénykibújás effektus
-- lágy szélek effektus
+- alakzat hatás
+- árnyék hatás
+- tükröződés hatás
+- ragyogás hatás
+- puha szélek hatás
 - effektus formátum
 - PowerPoint
 - prezentáció
 - PHP
 - Aspose.Slides
-description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat effektusokkal az Aspose.Slides for PHP via Java segítségével — hozzon létre lenyűgöző, professzionális diákat néhány másodperc alatt."
+description: "Alakítsa át PPT és PPTX fájljait fejlett alakzat hatásokkal az Aspose.Slides for PHP via Java segítségével—hozzon létre lenyűgöző, professzionális diákat másodpercek alatt."
 ---
 ## **Bevezetés**
 
-Miközben a PowerPoint effektusok segítségével egy alakzatot kiemelhetünk, ezek különböznek a [kitöltésektől](/slides/hu/php-java/shape-formatting/#gradient-fill) vagy vonalvonalaktól. A PowerPoint effektusok használatával meggyőző reflexiókat hozhat létre egy alakzaton, elterjesztheti az alakzat fénykibújását stb.
+A PowerPoint hatásokat fel lehet használni egy alakzat kiemelésére, de különböznek a [kitöltésektől](/slides/hu/php-java/shape-formatting/#gradient-fill) vagy a körvonalaktól. A PowerPoint hatásával meggyőző tükröződéseket hozhat létre egy alakzaton, kiterjesztheti az alakzat ragyogását stb.
 
-![Shape effect](shape-effect.png)
+![Alakzati effektus](shape-effect.png)
 
-A PowerPoint hat effektust biztosít, amelyeket alakzatokra lehet alkalmazni. Egy vagy több effektust is alkalmazhat egy alakzatra.
+A PowerPoint hat hatást kínál, amelyeket alakzatokra lehet alkalmazni. Egy vagy több hatást is alkalmazhat egy alakzatra.
 
-Az effektusok egyes kombinációi jobban néznek ki, mint mások. Emiatt a PowerPoint **Preset** (Előre beállított) beállításokat kínál. Az Előre beállított opciók két vagy több effektus kombinációi, amelyekről tudják, hogy jól mutatnak. Így, ha egy előre beállítást választ, nem kell időt vesztegetnie a különböző effektusok tesztelésével vagy kombinálásával, hogy jó kombinációt találjon.
+Néhány hatáskombináció jobban néz ki, mint mások. Emiatt a PowerPoint a **Preset** (Előre beállított) menüpont alatt biztosít lehetőségeket. Az előre beállított lehetőségek két vagy több hatás kombinációi, amelyekről ismert, hogy jól mutatnak. Így egy előre beállítást kiválasztva nem kell időt vesztegetni a hatások tesztelésével vagy kombinálásával egy szép kombináció megtalálásához.
 
-Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) osztályon belül tulajdonságokat és metódusokat biztosít, amelyek lehetővé teszik, hogy ugyanazokat az effektusokat alkalmazza a PowerPoint prezentációk alakzataira.
+Az Aspose.Slides a [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) osztály alatt biztosít tulajdonságokat és metódusokat, amelyek lehetővé teszik a PowerPoint prezentációk alakzatainak ugyanazon hatásainak alkalmazását.
 
 ## **Árnyék hatás alkalmazása**
 
-Az Aspose.Slides for PHP via Java külső és belső árnyékot támogat alakzatokhoz. Testreszabhatja a színüket, irányukat, távolságukat és a homálysági sugárukat, hogy megfeleljenek a prezentációja tervezésének.
+Az Aspose.Slides for PHP via Java támogatja a külső és belső árnyékokat az alakzatokhoz. Színe, iránya, távolsága és elmosásának sugara testreszabható a prezentációja tervezéséhez.
 
 ### **Külső árnyék alkalmazása**
 
-Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttérrel szemben. Az árnyék túlnyúlik az alakzat szélén, így az alakzat a dia fölé emelkedettnek tűnik. Állítsa be a színét, irányát, távolságát és homálysági sugárát, hogy megfeleljen a sablon megvilágításának és stílusának.
+Használjon külső árnyékot, hogy egy kártya vagy panel kiemelkedjen a dia háttérből. Az árnyék a alakzat szélén túlnyúlik, így a benyomást kelti, hogy az alakzat a dia fölött emelkedik. Állítsa be színét, irányát, távolságát és elmosásának sugarát, hogy illeszkedjen a sablon megvilágításához és stílusához.
 
-Ez a PHP kód megmutatja, hogyan kell alkalmazni a [külső árnyék hatás](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) egy téglalapra:
+Ez a PHP kód bemutatja, hogyan alkalmazható a [külső árnyék effektus](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) egy téglalapra:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,13 @@ try {
 }
 ```
 
-![Shadow effect](shadow_effect.png)
+![Árnyék effektus](shadow_effect.png)
 
-#### **Az árnyék irányának szabályozása alakzat forgatása esetén**
+#### **Az árnyék irányának vezérlése alakzat forgatásakor**
 
-Alapértelmezés szerint a külső árnyék az alakzattal együtt forog. Ahhoz, hogy a különböző forgatású alakzatok ugyanabból az irányból legyenek megvilágítva, hívja a [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) metódust `false` értékkel, és használja a [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) metódust, hogy az árnyékok ugyanazt az irányt kapják.
+Alapértelmezésként a külső árnyék az alakzattal együtt fordul. Ahhoz, hogy a különböző forgatású alakzatok ugyanabból az irányból legyenek megvilágítva, hívja meg a [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) metódust `false` értékkel, és használja a [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) metódust, hogy az árnyékok ugyanazt az irányt kapják.
 
-A példa két kék nyilat hoz létre szürke árnyékokkal, amelyek 42 ponttal jobbra vannak eltolva (0°). Ezután megkettőzi a diát, és mindkét nyilat 90°-kal az óramutató járásával megegyező irányba forgatja.
+A példa két kék nyilat hoz létre szürke árnyékokkal, amelyek 42 ponttal jobbra vannak eltolva (0°). Ezután megduplázza a diát, és mindkét nyilat 90°-kal óramutató járásával megegyező irányba forgatja.
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-A második dián a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet. A beállított irány mindkét árnyéknál 0° marad.
+A második dián a bal nyíl lefelé vet árnyékot, míg a jobb nyíl továbbra is jobbra vet árnyékot. A beállított irány mindkét árnyék esetén 0° marad.
 
-![PowerPoint megjelenítés 90° forgatás előtt és után. Mindkét árnyék jobbra indul. Forgatás után az árnyék a balra mutató nyíl alá kerül, és a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
+![PowerPoint renderelés 90° forgatás előtt és után. Mindkét árnyék a jobb oldalon kezdődik. Forgatás után az árnyék a bal nyíl alá kerül, és a jobb nyíl jobb oldalán marad.](arrow-shadow-rotation.png)
 
 ### **Belső árnyék alkalmazása**
 
-Ha egy sablon vizuális stílusát akarja reprodukálni, használjon belső árnyékot, hogy a kártya vagy panel recesszív megjelenést kapjon. A külső árnyék az alakzat külső részén terjed, és emelkedett hatást kölcsönöz, míg a belső árnyék az élek belsejét árnyékolja.
+Sablon vizuális stílusának reprodukálásakor használjon belső árnyékot, hogy egy kártya vagy panel mélyedést kapjon. A külső árnyék a alakzat kívülére nyúlik, és emeltté teszi, míg a belső árnyék a szélek belsejét árnyékolja.
 
-Hívja meg a [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) metódust, majd konfigurálja a [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) által visszaadott árnyékot. A nagyobb homálysági sugárértékek lágyabb éleket eredményeznek.
+Hívja meg a [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) metódust, majd konfigurálja a [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) által visszaadott árnyékot. A nagyobb elmosás sugár értékek lágyabb széleket eredményeznek.
 
-Ez a PHP példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti. Az árnyék iránya 225 fok, távolsága 7 pont, a homálysági sugár pedig 6 pont:
+Ez a PHP példa egy világoskék kártyát hoz létre sötétszürke belső árnyékkal, és PPTX fájlként menti. Az árnyék iránya 225 fok, távolsága 7 pont, elmosásának sugara pedig 6 pont:
 
 ```php
 use aspose\slides\FillType;
@@ -152,13 +152,13 @@ try {
 
 ![Világoskék téglalap belső árnyékkal](inner_shadow_effect.png)
 
-A belső árnyék eltávolításához hívja meg a [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) metódust az alakzat effektusformátumán.
+A belső árnyék eltávolításához hívja meg a [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) metódust az alakzat effektus formátumán.
 
 ### **Előre beállított árnyék alkalmazása, módosítása és eltávolítása**
 
-Hívja meg a [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) metódust, hogy engedélyezze az előre beállított árnyékot. Használja a [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) metódust egy [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) kiválasztásához, vagy válasszon egy másik stílust ugyanazon alakzaton. A [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) metódus eltávolítja az árnyékot, miközben megőrzi a kitöltést és a vonalat.
+Hívja meg a [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) metódust egy előre beállított árnyék engedélyezéséhez. Használja a [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) metódust egy [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) kiválasztásához vagy egy másik stílusra váltáshoz ugyanazon az alakzaton. Hívja meg a [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) metódust az árnyék eltávolításához, miközben megtartja a kitöltést és a körvonalat.
 
-Ez a PHP példa a téglalapot minden egyes első három szakasz után klónozza, hogy össze tudja hasonlítani a négy szakaszt egymás mellett egy dián. Mindkét árnyék 10 ponttal van eltolva. A 225°‑os irány az első árnyékot a téglalap felett és balra helyezi, a 45°‑os irány a másodikat alul és jobbra.
+Ez a PHP példa minden első három szakasz után lemásolja a téglalapot, így az összes négy szakaszt egymás mellett egy dián hasonlíthatja össze. Mindkét árnyék 10 ponttal van eltolva. A 225° irány az első árnyékot a téglalap fölé és balra helyezi, a 45° a másodikat alá és jobbra.
 
 ```php
 use aspose\slides\FillType;
@@ -214,13 +214,13 @@ try {
 
 | Eredeti | Első előre beállítás | Második előre beállítás | Eltávolítás után |
 | :---: | :---: | :---: | :---: |
-| ![Nincs árnyék](preset_shadow_original.png) | ![Bal felső eső árnyék](preset_shadow_top_left.png) | ![Jobb alsó eső árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
+| ![Nincs árnyék](preset_shadow_original.png) | ![Bal felső árnyék](preset_shadow_top_left.png) | ![Jobb alsó árnyék](preset_shadow_bottom_right.png) | ![Nincs árnyék eltávolítás után](preset_shadow_removed.png) |
 
-## **Reflexiós hatás alkalmazása**
+## **Tükröződés effektus alkalmazása**
 
-A reflexiós hatás alkalmazásához az Aspose.Slides for PHP via Java-ban hozzáadhat tükörszerű reflexiót alakzatokhoz, beállítva a távolság, átlátszóság és méret paramétereit. Ez a hatás javítja a prezentációk esztétikáját, szebbé és kifinomultabbá téve az alakzatokat. Egyszerű kóddal könnyen megvalósítható, gyorsan alkalmazható több elemre a konzisztens dizájn érdekében.
+A tükröződés effektus alkalmazásához az Aspose.Slides for PHP via Java-ban hozzáadhat tükörszerű tükröződést az alakzatokhoz, beállítva a távolság, átlátszóság és méret paramétereit. Ez a hatás fokozza a prezentációk esztétikáját az alakzatok kifinomultabb és elegánsabb megjelenésével. Egyszerű kóddal könnyen megvalósítható, lehetővé téve a gyors alkalmazást több elemre a konzisztens dizájn érdekében.
 
-Ez a PHP kód megmutatja, hogyan kell alkalmazni a [reflexiós hatás](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) egy alakzatra:
+Ez a PHP kód bemutatja, hogyan alkalmazható a [tükröződés effektus](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) egy alakzatra:
 
 ```php
 use aspose\slides\Presentation;
@@ -245,13 +245,73 @@ try {
 }
 ```
 
-![Reflection effect](reflection_effect.png)
+![Tükröződés effektus](reflection_effect.png)
 
-## **Fénykibújás hatás alkalmazása**
+### **A tükröződés elhalványulásának vezérlése**
 
-A fénykibújás hatás alkalmazásához az Aspose.Slides for PHP via Java-ban hozzáadhat egy lágy, ragyogó aurát alakzatok köré, beállítva például a színt és a méretet. Ez a hatás segít kiemelni az alakzatokat, és vonzó, szemnek jutó vizuális elemet ad a prezentációnak. Könnyen megvalósítható minimális kóddal, javítva a diák általános megjelenését.
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) és [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha) határozza meg, **hol** kezdődik és végződik a halványulás, a gradient mentén a távolság százalékában. [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) és [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity) adja meg, **milyen átlátszatlan** a tükröződés az adott pontoknál. Például 0 % és 50 % pozíciókkal, valamint 80 % és 0 % átlátszatlansággal a tükröződés 80 % átlátszatlansággal indul, és a gradient feléig teljesen átlátszó lesz.
 
-Ez a PHP kód megmutatja, hogyan kell alkalmazni a [fénykibújás hatás](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) egy alakzatra:
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection) állítja be azt a szöget, amellyel a tükröződés el van tolva az alakzattól. [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection) adja meg azt a szöget, mentén az átlátszatlanság változik. A példa az összes öt tükröződést a téglalapok alá helyezi, és a méretet, távolságot és elmosást azonosra hagyja.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // Kezdőpozíció (%), végpozíció (%), kezdő átlátszatlanság (%), vég átlátszatlanság (%), halványulási szög (fok).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![Öt felcímzett téglalap egy sorban. Az első négy tükröződés lefelé halványul, az utolsó jobbra.](reflection_fade.png)
+
+- **Alapvonal.** Az átlátszatlanság 80 %-ról 0 %-ra csökken a tükröződés teljes magasságán.
+- **Későbbi kezdés.** A felső felét 80 % átlátszatlanság tartja, a halványulás a középső ponttól indul.
+- **Korábbi befejezés.** A tükröződés félúton 0 % átlátszatlanságra ér, így az alsó felét teljesen átlátszóvá teszi.
+- **Eltérő átlátszatlanságok.** A halványulás a teljes magasságot lefedi, 50 % átlátszatlansággal indul és 25 %-nál ér véget, így az alsó él látható marad.
+- **Vízszintes halványulás.** Hasonlítsa össze az utolsó téglalapot a bal szélen lévő alapvonallal. Mindkét tükröződés 90 °-kal lefelé van eltolva. A halványulási szög 90 °-ról 0 °-ra változtatása a gradientet jobbra fordítja.
+
+## **Ragyogás effektus alkalmazása**
+
+A ragyogás effektus alkalmazásához egy alakzatra az Aspose.Slides for PHP via Java-ban lágy, fényes aurát vehet fel az alakzatok köré, a szín és méret tulajdonságok beállításával. Ez a hatás segít az alakzatok kiemelésében, és vonzó, szemrevaló vizuális elemet ad a prezentációnak. Minimális kóddal könnyen megvalósítható, és javítja a diák általános megjelenését.
+
+Ez a PHP kód bemutatja, hogyan alkalmazható a [ragyogás effektus](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) egy alakzatra:
 
 ```php
 use aspose\slides\Presentation;
@@ -273,13 +333,13 @@ try {
 }
 ```
 
-![Glow effect](glow_effect.png)
+![Ragyogás effektus](glow_effect.png)
 
-## **Lágy szélek hatás alkalmazása**
+## **Puha szélek effektus alkalmazása**
 
-A lágy szélek hatás alkalmazásához az Aspose.Slides for PHP via Java-ban sima, elmosódott átmenetet hozhat létre egy alakzat szélei körül. Ez a hatás finomabb és kifinomultabb megjelenést ad, tökéletes olyan tervezésekhez, amelyeknek enyhébb, lágyabb megjelenésre van szükségük. A sugár paramétereket könnyen állíthatja, hogy a kívánt hatást elérje különböző alakzatoknál a prezentációban.
+A puha szélek effektus alkalmazásához az Aspose.Slides for PHP via Java-ban sima, elmosott átmenetet hozhat létre az alakzat szélein. Ez a hatás finomabb és kifinomultabb megjelenést ad, ami tökéletes a gyengédebb, lágyabb kinézetet igénylő tervekhez. Könnyen beállíthatja a sugár paramétert a kívánt hatás eléréséhez különböző alakzatoknál a prezentációban.
 
-Ez a PHP kód megmutatja, hogyan kell alkalmazni a [lágy szélek hatás](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) egy alakzatra:
+Ez a PHP kód bemutatja, hogyan alkalmazható a [puha szélek effektus](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) egy alakzatra:
 
 ```php
 use aspose\slides\Presentation;
@@ -300,19 +360,19 @@ try {
 }
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![Puha szélek effektus](soft_edges_effect.png)
 
-## **Elmosódás hatás alkalmazása**
+## **Elmosás effektus alkalmazása**
 
-Használjon alakzat elmosódást, hogy lágyítsa az alakzat kitöltését és körvonalát, miközben az alakzat szerkeszthető marad. Hívja meg a [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) metódust az alakzat effektusformátumán. A sugár pontban (1/72 hüvelyk) mérve van: használjon nem negatív értéket, a nagyobb értékek erősebb elmosódást eredményeznek. A nulla sugár változatlan megjelenést hagy.
+Használja a shape blur-t, hogy az alakzat kitöltését és körvonalát lágyítsa, miközben az alakzat szerkeszthető marad. Hívja meg a [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) metódust az alakzat effektus formátumán. A sugár pontban (1/72 hüvelyk) van megadva: használjon nem negatív értéket, a nagyobb érték erősebb elmosást eredményez. A nulla sugár változatlan megjelenést hagy.
 
-A [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) beállítás szabályozza a hatás látható határait. `false` esetén az elmosódás az eredeti festett határokra, beleértve a körvonalat, van vágva. `true` esetén az elmosódás túlnyúlhat ezeken a határokon. Egyik beállítás sem változtatja meg az alakzat pozícióját vagy méretét.
+A [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) beállítás szabályozza a hatás látható határait. `false` esetén az elmosás az eredeti festett határokra, a körvonalra korlátozódik. `true` esetén az elmosás túlnyúlhat ezeken a határokon. Egyik beállítás sem változtatja meg az alakzat pozícióját vagy méreteit.
 
-Az alábbi összehasonlítás ugyanazt a kitöltést, körvonalat és alakzati méreteket használja mindvégig. A felső sorban `grow = false`; az alsó sorban `grow = true`.
+Az alábbi összehasonlításban a kitöltés, körvonal és alakzati méretek mindenhol azonosak. A felső sor `grow = false`; az alsó sor `grow = true`.
 
-![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
+![Eredeti téglalap összehasonlítva 5 és 15 pont elmosási sugárral, a növekedés letiltva és engedélyezve](shape_blur_comparison.png)
 
-Ez a PHP példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5 pontos elmosódást alkalmaz, majd ugyanazt a téglalapot 15 pontos elmosódásra frissíti a [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) újbóli meghívásával. Mindkét elmosódott állapotot elmenti, majd meghívja a [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) metódust, és elmenti az alakzatot elmosódás nélkül.
+Ez a PHP példa egy narancssárga téglalapot hoz létre sötétkék körvonallal, 5‑pontos elmosást alkalmaz, majd ugyanazt 15‑pontos elmosásra frissíti a [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) újbóli hívásával. Mindkét elmosott állapotot elmenti, majd a [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) hívásával elmenti az alakzatot elmosás nélkül.
 
 ```php
 use aspose\slides\FillType;
@@ -346,13 +406,13 @@ try {
 }
 ```
 
-Az alakzat elmosódása egyszerre a kitöltést és a körvonalat érinti. A lágy szélek hatás elhalványítja az alakzat széleit, míg az árnyék elmosódása csak az árnyékot lágyítja. A képátalakító hatások a képtartalmon működnek; ez a példa közvetlenül az alakzat effektusformátumára alkalmaz elmosódást anélkül, hogy az alakzatot képpé konvertálná.
+A shape blur egyszerre érinti a kitöltést és a körvonalat. A puha szélek effektus a forma széleit halványítja, míg az árnyék elmosás csak az árnyékot lágyítja. A képek átalakítási hatások kép tartalmon működnek; ez a példa közvetlenül az alakzat effektus formátumára alkalmaz elmosást, anélkül, hogy alakzatot képpé konvertálna.
 
 ## **Kitöltés átfedés alkalmazása**
 
-Egy alakzat [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) metódusa visszaadja az alap kitöltési beállításokat. Hívja meg az [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) metódust, hogy egy második kitöltést adjon hozzá. Használja a [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) metódust az [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) által visszaadott átfedésen, hogy beállítsa az átfedés színét. Az [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) metódusa egy [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) értéket vesz, amely szabályozza, hogyan kombinálódik a két kitöltés.
+Egy alakzat [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) metódusa visszaadja az alap kitöltési beállításokat. Hívja meg a [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) metódust egy második kitöltés hozzáadásához. Az átfedéshez a [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) által visszaadott objektumon a [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) hívható a szín beállításához. A [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) metódus egy [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) értéket vár, amely meghatározza, hogyan kombinálódik a két kitöltés.
 
-A példa megőrzi az eredeti kék téglalapot összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, majd a következő másolaton csak a keverési módot változtatja. Az utolsó másolaton a [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) eltávolítja az átfedést, hogy megjelenítse az alap kitöltést.
+A példa az eredeti kék téglalapot megtartja összehasonlításként. Egy másolatra szilárd korall átfedést alkalmaz, a többi másolatra csak a keverési módot változtatja. Az utolsó másolaton a [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) eltávolítja az átfedést, így láthatóvá válik az alap kitöltés.
 
 ```php
 use aspose\slides\FillBlendMode;
@@ -392,20 +452,20 @@ try {
 }
 ```
 
-PowerPointban a `Multiply` elsötétíti a kék téglalapot, a `Screen` pedig felvilágosítja. Az átfedés eltávolítása után az utolsó téglalap megegyezik az eredetivel.
+PowerPointban a `Multiply` sötétíti a kék téglalapot, a `Screen` világosítja. Az átfedés eltávolítása után az utolsó téglalap megegyezik az eredetivel.
 
-![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
+![Négy téglalap PowerPointban, balról jobbra: eredeti kék, `Multiply`‑nal sötétített, `Screen`‑nel világosított, és az átfedés eltávolítása után újra kék](fill_overlay_comparison.png)
 
 ## **GYIK**
 
-**Alkalmazhatok több effektust ugyanarra az alakzatra?**
+**Alkalmazhatok több hatást ugyanarra az alakzatra?**
 
-Igen, különböző effektusokat, például árnyékot, reflexiót és fénykibújást kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
+Igen, különböző hatásokat, például árnyékot, tükröződést és ragyogást kombinálhat egyetlen alakzaton, hogy dinamikusabb megjelenést érjen el.
 
-**Milyen alakzatokra alkalmazhatok effektusokat?**
+**Milyen alakzatokra alkalmazhatok hatásokat?**
 
-Különféle alakzatokra alkalmazhat effektusokat, beleértve az autoshape-eket, diagramokat, táblázatokat, képeket, SmartArt objektumokat, OLE objektumokat és még sok másra.
+Különféle alakzatokra alkalmazhat hatásokat, többek között automatikus alakzatokra, diagramokra, táblázatokra, képekre, SmartArt objektumokra, OLE objektumokra és egyéb elemre.
 
-**Alkalmazhatok effektusokat csoportosított alakzatokra?**
+**Alkalmazhatok hatásokat csoportosított alakzatokra?**
 
-Igen, csoportosított alakzatokra is alkalmazhat effektusokat. Az effektus az egész csoportra vonatkozik.
+Igen, hatásokat alkalmazhat csoportosított alakzatokra. A hatás a teljes csoportra lesz alkalmazva.

@@ -19,23 +19,23 @@ description: "Transforma tus archivos PPT y PPTX con efectos de forma avanzados 
 ---
 ## **Introducción**
 
-Mientras que los efectos en PowerPoint pueden usarse para que una forma destaque, difieren de [rellenos](/slides/es/cpp/shape-formatting/#gradient-fill) o contornos. Con los efectos de PowerPoint, puedes crear reflejos convincentes en una forma, difundir el resplandor de una forma, etc.
+Mientras los efectos en PowerPoint pueden usarse para que una forma destaque, difieren de [rellenos](/slides/es/cpp/shape-formatting/#gradient-fill) o contornos. Con los efectos de PowerPoint, puedes crear reflejos convincentes en una forma, difuminar el resplandor de una forma, etc.
 
-![Efecto de forma](shape-effect.png)
+![Shape effect](shape-effect.png)
 
 PowerPoint ofrece seis efectos que pueden aplicarse a las formas. Puedes aplicar uno o varios efectos a una forma.
 
-Algunas combinaciones de efectos se ven mejor que otras. Por esta razón, PowerPoint tiene opciones bajo **Predefinido**. Las opciones Predefinido son esencialmente una combinación de dos o más efectos que se sabe que lucen bien juntos. Así, al seleccionar un predefinido, no tendrás que perder tiempo probando o combinando diferentes efectos para encontrar una buena combinación.
+Algunas combinaciones de efectos se ven mejor que otras. Por esta razón, PowerPoint dispone de opciones bajo **Predefinido**. Las opciones Predefinido son esencialmente una combinación de dos o más efectos que se sabe que lucen bien juntos. De esta forma, al seleccionar un predefinido, no tendrás que perder tiempo probando o combinando diferentes efectos para encontrar una buena combinación.
 
-Aspose.Slides proporciona propiedades y métodos bajo la clase [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) que te permiten aplicar los mismos efectos a las formas en presentaciones de PowerPoint.
+Aspose.Slides ofrece propiedades y métodos bajo la clase [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) que permiten aplicar los mismos efectos a las formas en presentaciones de PowerPoint.
 
 ## **Aplicar un efecto de sombra**
 
-Aspose.Slides for C++ admite sombras externas e internas para las formas. Puedes personalizar su color, dirección, distancia y radio de desenfoque para que coincida con el diseño de tu presentación.
+Aspose.Slides para C++ admite sombras externas e internas para las formas. Puedes personalizar su color, dirección, distancia y radio de difuminado para que coincidan con el diseño de tu presentación.
 
 ### **Aplicar una sombra externa**
 
-Utiliza una sombra externa para que una tarjeta o panel destaque contra el fondo de la diapositiva. La sombra se extiende más allá de los bordes de la forma, creando la impresión de que la forma está elevada sobre la diapositiva. Ajusta su color, dirección, distancia y radio de desenfoque para que coincida con la iluminación y el estilo de tu plantilla.
+Utiliza una sombra externa para que una tarjeta o panel destaque sobre el fondo de la diapositiva. La sombra se extiende más allá de los bordes de la forma, creando la impresión de que la forma está elevada sobre la diapositiva. Ajusta su color, dirección, distancia y radio de difuminado para que coincidan con la iluminación y el estilo de tu plantilla.
 
 Este código C++ muestra cómo aplicar el [efecto de sombra externa](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) a un rectángulo:
 
@@ -69,11 +69,11 @@ outerShadowEffect->set_Direction(45.0f);
 presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Efecto de sombra](shadow_effect.png)
+![Shadow effect](shadow_effect.png)
 
 #### **Controlar la dirección de la sombra cuando una forma gira**
 
-Por defecto, una sombra externa gira con su forma. Para que formas con diferentes rotaciones parezcan iluminadas desde la misma dirección, llama a [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) con `false` y usa [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) para dar a sus sombras el mismo ángulo.
+Por defecto, una sombra externa rota con su forma. Para que las formas con distintas rotaciones parezcan iluminadas desde la misma dirección, llama a [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) con `false` y usa [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) para dar a sus sombras el mismo ángulo.
 
 El ejemplo crea dos flechas con sombras grises desplazadas a la derecha (0°). Luego duplica la diapositiva y rota ambas flechas 90° en sentido horario.
 
@@ -128,15 +128,15 @@ presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 
 En la segunda diapositiva, la flecha izquierda proyecta su sombra hacia abajo, mientras que la flecha derecha sigue proyectando su sombra hacia la derecha. La dirección configurada permanece en 0° para ambas sombras.
 
-![Renderizado de PowerPoint antes y después de una rotación de 90°. Ambas sombras comienzan a la derecha. Después de la rotación, la sombra se desplaza bajo la flecha izquierda y se mantiene a la derecha de la flecha derecha.](arrow-shadow-rotation.png)
+![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
 
 ### **Aplicar una sombra interna**
 
-Al reproducir el estilo visual de una plantilla, usa una sombra interna para dar a una tarjeta o panel una apariencia empotrada. Una sombra externa se extiende fuera de la forma y hace que parezca elevada, mientras que una sombra interna sombrea el interior de sus bordes.
+Al reproducir el estilo visual de una plantilla, usa una sombra interna para dar a una tarjeta o panel una apariencia hundida. Una sombra externa se extiende fuera de la forma y hace que parezca elevada, mientras que una sombra interna sombrea el interior de sus bordes.
 
-Llama a [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), luego configura [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Valores de radio de desenfoque más grandes producen bordes más suaves.
+Llama a [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), luego configura [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Valores mayores del radio de difuminado producen bordes más suaves.
 
-Este ejemplo C++ crea una tarjeta azul claro con una sombra interna gris oscura y la guarda como archivo PPTX:
+Este ejemplo C++ crea una tarjeta azul claro con una sombra interna gris oscuro y la guarda como archivo PPTX:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -181,9 +181,9 @@ Para eliminar la sombra interna, llama a [DisableInnerShadowEffect](https://refe
 
 ### **Aplicar, cambiar y eliminar una sombra predefinida**
 
-Llama a [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) y usa [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) para seleccionar un [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Para cambiar estilos, modifica el predefinido en la misma forma. Llama a [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) para eliminar la sombra mientras se conserva el relleno y el contorno.
+Llama a [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) y usa [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) para seleccionar un [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Para cambiar de estilo, modifica el predefinido en la misma forma. Llama a [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) para eliminar la sombra conservando el relleno y el contorno.
 
-Este ejemplo mantiene una copia del rectángulo en cada etapa. Ambas sombras están desplazadas 10 puntos. Una dirección de 225° coloca la primera sombra arriba y a la izquierda del rectángulo, y 45° coloca la segunda abajo y a la derecha.
+Este ejemplo mantiene una copia del rectángulo en cada etapa. Ambas sombras están desplazadas 10 puntos. Una dirección de 225° coloca la primera sombra por encima y a la izquierda del rectángulo, y 45° coloca la segunda por debajo y a la derecha.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,11 +252,11 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Original | Primer predefinido | Segundo predefinido | Después de eliminar |
 | :---: | :---: | :---: | :---: |
-| ![Sin sombra](preset_shadow_original.png) | ![Sombra superior izquierda](preset_shadow_top_left.png) | ![Sombra inferior derecha](preset_shadow_bottom_right.png) | ![Sin sombra después de eliminación](preset_shadow_removed.png) |
+| ![Sin sombra](preset_shadow_original.png) | ![SombraCaídaSuperiorIzquierda](preset_shadow_top_left.png) | ![SombraCaídaInferiorDerecha](preset_shadow_bottom_right.png) | ![Sin sombra después de eliminar](preset_shadow_removed.png) |
 
 ## **Aplicar un efecto de reflexión**
 
-Para aplicar un efecto de reflexión en Aspose.Slides for C++, puedes añadir una reflexión similar a un espejo a las formas, ajustando parámetros como distancia, transparencia y tamaño. Este efecto mejora la estética de tus presentaciones al dar a las formas un aspecto más pulido y sofisticado. Es fácil de implementar con código sencillo, lo que permite una aplicación rápida en múltiples elementos para un diseño coherente.
+Para aplicar un efecto de reflexión en Aspose.Slides para C++, puedes añadir una reflexión similar a un espejo a las formas, ajustando parámetros como distancia, transparencia y tamaño. Este efecto mejora la estética de tus presentaciones al dar a las formas un aspecto más pulido y sofisticado. Es fácil de implementar con código simple, lo que permite una aplicación rápida en varios elementos para lograr un diseño coherente.
 
 Este código C++ muestra cómo aplicar el [efecto de reflexión](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) a una forma:
 
@@ -291,9 +291,86 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![Efecto de reflexión](reflection_effect.png)
 
+### **Controlar la desvanecimiento de la reflexión**
+
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) y [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) especifican **dónde** comienza y termina el desvanecimiento, como porcentajes de la distancia a lo largo del degradado. [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) y [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) especifican **cuán opaca** es la reflexión en esas posiciones. Por ejemplo, con posiciones del 0 % y 50 % y opacidades del 80 % y 0 %, la reflexión comienza con una opacidad del 80 % y se vuelve totalmente transparente a mitad del degradado.
+
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) establece el ángulo en el que la reflexión se desplaza respecto a la forma. [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) establece el ángulo a lo largo del cual cambia la opacidad. El ejemplo coloca las cinco reflexiones debajo de sus rectángulos y mantiene idénticos su escala, distancia y difuminado.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Cinco rectángulos etiquetados en una fila. Las primeras cuatro reflexiones se desvanecen hacia abajo y la última se desvanece hacia la derecha.](reflection_fade.png)
+
+La ilustración muestra los cinco ajustes de izquierda a derecha.
+
+- **Línea base.** La opacidad disminuye del 80 % al 0 % a lo largo de toda la altura de la reflexión.
+- **Inicio más tarde.** La mitad superior mantiene una opacidad del 80 %. El desvanecimiento comienza a mitad de la altura.
+- **Fin más temprano.** La reflexión alcanza una opacidad del 0 % a mitad de la altura, dejando la mitad inferior transparente.
+- **Opacidades diferentes.** El desvanecimiento abarca toda la altura, comenzando con una opacidad del 50 % y terminando al 25 %, de modo que el borde inferior sigue visible.
+- **Desvanecimiento horizontal.** Compara el último rectángulo con la línea base a la izquierda. Ambas reflexiones están desplazadas hacia abajo a 90°. Cambiar el ángulo de desvanecimiento de 90° a 0° gira el degradado hacia la derecha.
+
 ## **Aplicar un efecto de resplandor**
 
-Para aplicar un efecto de resplandor a una forma en Aspose.Slides for C++, puedes añadir un aura suave y luminosa alrededor de las formas, ajustando propiedades como color y tamaño. Este efecto ayuda a que las formas destaquen y aporta un elemento visual atractivo a tu presentación. Es fácil de implementar con código mínimo, mejorando el aspecto general de tus diapositivas.
+Para aplicar un efecto de resplandor a una forma en Aspose.Slides para C++, puedes añadir una aura suave y luminosa alrededor de las formas, ajustando propiedades como el color y el tamaño. Este efecto ayuda a que las formas destaquen y añade un elemento visual atractivo y llamativo a tu presentación. Es fácil de implementar con código mínimo, mejorando la apariencia general de tus diapositivas.
 
 Este código C++ muestra cómo aplicar el [efecto de resplandor](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) a una forma:
 
@@ -330,9 +407,9 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ## **Aplicar un efecto de bordes suaves**
 
-Para aplicar un efecto de bordes suaves en Aspose.Slides for C++, puedes crear una transición difusa y suavizada alrededor de los bordes de una forma. Este efecto añade un aspecto más sutil y refinado, perfecto para diseños que necesitan una apariencia más delicada. Puedes ajustar fácilmente parámetros como el radio para lograr el efecto deseado en diversas formas de tu presentación.
+Para aplicar un efecto de bordes suaves en Aspose.Slides para C++, puedes crear una transición lisa y difuminada alrededor de los bordes de una forma. Este efecto aporta un aspecto más sutil y refinado, perfecto para diseños que requieren una apariencia suave y delicada. Puedes ajustar fácilmente parámetros como el radio para lograr el efecto deseado en diversas formas de tu presentación.
 
-Este código C++ muestra cómo aplicar los [bordes suaves](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) a una forma:
+Este código C++ muestra cómo aplicar [bordes suaves](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) a una forma:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -361,17 +438,17 @@ presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 
 ![Efecto de bordes suaves](soft_edges_effect.png)
 
-## **Aplicar un efecto de desenfoque**
+## **Aplicar un efecto de difuminado**
 
-Utiliza el desenfoque de forma para suavizar el relleno y el contorno de una forma manteniéndola editable. Llama a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) en el formato de efectos de la forma. El radio se mide en puntos (1/72 de pulgada): usa un valor no negativo, y valores mayores producen un desenfoque más intenso. Un radio de cero deja la apariencia sin cambios.
+Utiliza difuminado de forma para suavizar el relleno y contorno de una forma manteniéndola editable. Llama a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) en el formato de efectos de la forma. El radio se mide en puntos (1/72 de pulgada): usa un valor no negativo, y valores mayores producen un difuminado más fuerte. Un radio de cero deja la apariencia sin cambios.
 
-La configuración [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) controla los límites visibles del efecto. Con `false`, el desenfoque se recorta a los límites pintados originales, incluyendo el contorno. Con `true`, el desenfoque puede extenderse más allá de esos límites. Ninguna de las dos opciones cambia la posición o dimensiones de la forma.
+La configuración [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) controla los límites visibles del efecto. Con `false`, el difuminado se recorta a los límites pintados originales, incluido el contorno. Con `true`, el difuminado puede extenderse más allá de esos límites. Ninguna de las configuraciones cambia la posición o dimensiones de la forma.
 
 La comparación a continuación usa el mismo relleno, contorno y dimensiones de forma en todo momento. La fila superior usa `grow = false`; la fila inferior usa `grow = true`.
 
-![Rectángulo original comparado con radios de desenfoque de 5 y 15 puntos, con crecimiento desactivado y activado](shape_blur_comparison.png)
+![Rectángulo original comparado con radios de difuminado de 5 y 15 puntos, con grow desactivado y activado](shape_blur_comparison.png)
 
-Este ejemplo C++ crea un rectángulo naranja con un contorno azul oscuro, aplica un desenfoque de 5 puntos y luego lo actualiza a un desenfoque de 15 puntos llamando de nuevo a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Guarda ambos estados desenfocados, luego llama a [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) y guarda la forma sin desenfoque.
+Este ejemplo C++ crea un rectángulo naranja con un contorno azul oscuro, aplica un difuminado de 5 puntos y luego lo actualiza a un difuminado de 15 puntos llamando a [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) nuevamente. Guarda ambos estados difuminados, luego llama a [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) y guarda la forma sin difuminado.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-El desenfoque de forma afecta al relleno y al contorno juntos. Un efecto de bordes suaves difumina los bordes de la forma, mientras que el desenfoque de sombra suaviza solo la sombra. Los efectos de transformación de imagen operan sobre el contenido de la imagen; este ejemplo aplica desenfoque directamente al formato de efectos de la forma sin convertirla en una imagen.
+El difuminado de forma afecta al relleno y al contorno juntos. Un efecto de bordes suaves desvanece los bordes de la forma, mientras que el difuminado de sombra suaviza solo la sombra. Los efectos de transformación de imagen actúan sobre el contenido de la imagen; este ejemplo aplica difuminado directamente al formato de efectos de la forma sin convertirla en una imagen.
 
 ## **Aplicar una superposición de relleno**
 
-El método [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) de una forma devuelve su formato de relleno base. Llama a [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) para añadir un segundo relleno. Usa [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) en la superposición devuelta por [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) para establecer el color de la superposición. Pasa un valor [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) a [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) para controlar cómo se combinan los dos rellenos.
+El método [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) de una forma devuelve su formato base de relleno. Llama a [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) para añadir un segundo relleno. Usa [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) en la superposición devuelta por [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) para establecer el color de la superposición. Pasa un valor [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) a [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) para controlar cómo se combinan los dos rellenos.
 
-El ejemplo mantiene el rectángulo azul original para comparación. Aplica una superposición sólida coral a una copia, luego cambia solo el modo de mezcla en la siguiente copia. En la última copia, [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) elimina la superposición para revelar el relleno base.
+El ejemplo mantiene el rectángulo azul original para comparación. Aplica una superposición coral sólida a una copia, luego cambia solo el modo de fusión en la siguiente copia. En la última copia, [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) elimina la superposición para revelar el relleno base.
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -468,17 +545,17 @@ presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 
 En PowerPoint, `Multiply` oscurece el rectángulo azul y `Screen` lo aclara. Después de eliminar la superposición, el último rectángulo coincide con el original.
 
-![Cuatro rectángulos en PowerPoint, de izquierda a derecha: azul original, oscurecido con Multiply, aclarado con Screen, y azul nuevamente después de eliminar la superposición](fill_overlay_comparison.png)
+![Cuatro rectángulos en PowerPoint, de izquierda a derecha: azul original, oscurecido con Multiply, aclarado con Screen y azul nuevamente después de eliminar la superposición](fill_overlay_comparison.png)
 
 ## **Preguntas frecuentes**
 
 **¿Puedo aplicar varios efectos a la misma forma?**
 
-Sí, puedes combinar diferentes efectos, como sombra, reflexión y resplandor, en una sola forma para crear una apariencia más dinámica.
+Sí, puedes combinar diferentes efectos, como sombra, reflexión y resplandor, en una única forma para crear una apariencia más dinámica.
 
 **¿A qué formas puedo aplicar efectos?**
 
-Puedes aplicar efectos a diversas formas, incluidas autoshapes, gráficos, tablas, imágenes, objetos SmartArt, objetos OLE y más.
+Puedes aplicar efectos a varias formas, incluidas autoshapes, gráficos, tablas, imágenes, objetos SmartArt, objetos OLE y más.
 
 **¿Puedo aplicar efectos a formas agrupadas?**
 

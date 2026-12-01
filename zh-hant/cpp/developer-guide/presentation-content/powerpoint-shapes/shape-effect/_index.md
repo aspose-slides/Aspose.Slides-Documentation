@@ -9,35 +9,35 @@ keywords:
 - 陰影效果
 - 反射效果
 - 發光效果
-- 柔化邊緣效果
+- 柔和邊緣效果
 - 效果格式
 - PowerPoint
 - 簡報
 - C++
 - Aspose.Slides
-description: "使用 Aspose.Slides for C++ 以先進的形狀效果轉換您的 PPT 和 PPTX 檔案——在數秒內建立引人注目、專業的投影片。"
+description: "使用 Aspose.Slides for C++ 以先進的形狀效果轉換您的 PPT 與 PPTX 檔案——在數秒內建立引人注目且專業的投影片。"
 ---
 ## **簡介**
 
-雖然 PowerPoint 中的效果可用於讓形狀突出，但它們與 [填充](/slides/zh-hant/cpp/shape-formatting/#gradient-fill) 或輪廓不同。使用 PowerPoint 效果，您可以在形狀上建立逼真的倒影、擴散形狀的光暈等。
+在 PowerPoint 中，效果可用於讓形狀脫穎而出，但它們與 [填色](/slides/zh-hant/cpp/shape-formatting/#gradient-fill) 或輪廓不同。使用 PowerPoint 效果，您可以為形狀建立逼真的反射、擴散形狀的發光等。
 
 ![形狀效果](shape-effect.png)
 
 PowerPoint 提供六種可套用於形狀的效果。您可以對形狀套用一種或多種效果。
 
-某些效果組合看起來比其他組合更佳。為此，PowerPoint 在 **Preset** 下提供了選項。Preset 選項本質上是一組已知搭配良好的兩種或多種效果的組合。這樣，透過選取預設，您無需浪費時間測試或組合不同效果以找出合適的組合。
+某些效果組合看起來比其他組合更佳。因此，PowerPoint 在 **預設** 下提供選項。預設選項實質上是兩種或多種已知搭配良好的效果的組合。這樣，透過選取預設，您就不必浪費時間測試或組合不同效果以找到理想的搭配。
 
-Aspose.Slides 在 [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) 類別下提供屬性與方法，讓您在 PowerPoint 簡報中對形狀套用相同的效果。
+Aspose.Slides 在 [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) 類別中提供屬性與方法，讓您在 PowerPoint 簡報中對形狀套用相同的效果。
 
 ## **套用陰影效果**
 
-Aspose.Slides for C++ 支援形狀的外部陰影與內部陰影。您可以自訂其顏色、方向、距離與模糊半徑，以符合簡報的設計。
+Aspose.Slides for C++ 支援形狀的外部與內部陰影。您可以自訂其顏色、方向、距離與模糊半徑，以配合簡報的設計風格。
 
 ### **套用外部陰影**
 
-使用外部陰影可讓卡片或面板在投影片背景中脫穎而出。陰影延伸至形狀邊緣之外，營造形狀抬起於投影片之上的感覺。調整顏色、方向、距離與模糊半徑，以配合範本的光線與樣式。
+使用外部陰影可讓卡片或面板在投影片背景前凸顯。陰影延伸至形狀邊緣之外，營造形狀高於投影片的感覺。調整其顏色、方向、距離與模糊半徑，以配合範本的光源與樣式。
 
-此 C++ 程式碼示範如何將 [外部陰影效果](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) 套用於矩形：
+以下 C++ 程式碼示範如何將 [外部陰影效果](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) 套用到矩形：
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -73,9 +73,9 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 #### **控制形狀旋轉時的陰影方向**
 
-預設情況下，外部陰影會隨形狀旋轉。若要讓不同旋轉角度的形狀看起來皆受同一方向光源照射，請以 `false` 呼叫 [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/)，並使用 [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) 讓它們的陰影擁有相同角度。
+預設情況下，外部陰影會隨形狀一起旋轉。若要讓不同旋轉角度的形狀看起來光源方向相同，請將 [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) 設為 `false`，並使用 [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) 為陰影指定相同角度。
 
-此範例建立兩個帶有向右偏移（0°）灰色陰影的箭頭，接著複製投影片並將兩支箭頭順時針旋轉 90°。
+此範例建立兩個帶有向右偏移 (0°) 灰色陰影的箭頭，接著複製投影片並將兩個箭頭順時針旋轉 90°。
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -128,15 +128,15 @@ presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 
 在第二張投影片中，左側箭頭的陰影向下投射，而右側箭頭的陰影仍向右。兩個陰影的方向皆維持 0°。
 
-![PowerPoint 旋轉前後的呈現。兩個陰影起始皆在右側，旋轉後左側箭頭的陰影移至下方，右側箭頭的陰影仍在右側。](arrow-shadow-rotation.png)
+![PowerPoint 在 90° 旋轉前後的呈現。兩個陰影起始皆在右側。旋轉後，左側箭頭的陰影移至下方，右側箭頭的陰影仍在右側。](arrow-shadow-rotation.png)
 
 ### **套用內部陰影**
 
-在還原範本的視覺樣式時，可使用內部陰影讓卡片或面板呈現凹陷效果。外部陰影向形狀外部延伸，使其看起來抬起；內部陰影則在邊緣內側加暗。
+在復刻範本的視覺樣式時，使用內部陰影可讓卡片或面板呈現凹陷效果。外部陰影延伸至形狀之外，使其看起來凸起；內部陰影則在形狀邊緣內部產生陰影。
 
 呼叫 [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/)，再設定 [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/)。較大的模糊半徑會產生較柔和的邊緣。
 
-此 C++ 範例建立一張淡藍色卡片，內部加上深灰色陰影，並將其儲存為 PPTX 檔案：
+以下 C++ 範例建立一個淡藍色卡片，套用深灰色內部陰影，並將其儲存為 PPTX 檔案：
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -181,9 +181,9 @@ presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 
 ### **套用、變更與移除預設陰影**
 
-呼叫 [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) 並使用 [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) 以選擇 [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/)。若要切換樣式，只需在同一形狀上變更預設。呼叫 [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) 可在保留填色與輪廓的情況下移除陰影。
+呼叫 [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) 並使用 [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) 來選取 [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/)。若要切換樣式，只需在同一形狀上變更預設。呼叫 [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) 可在保留填色與輪廓的前提下移除陰影。
 
-此範例在每個階段皆保留矩形的副本。兩個陰影皆偏移 10 點。225° 的方向使第一個陰影位於矩形左上方，45° 則使第二個陰影位於右下方。
+此範例在每個階段保留矩形的副本。兩個陰影均偏移 10 點。225° 的方向將第一個陰影置於矩形左上方，45° 的方向則將第二個陰影置於右下方。
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,13 +252,13 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | 原始 | 第一個預設 | 第二個預設 | 移除後 |
 | :---: | :---: | :---: | :---: |
-| ![無陰影](preset_shadow_original.png) | ![左上投影](preset_shadow_top_left.png) | ![右下投影](preset_shadow_bottom_right.png) | ![移除後無陰影](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
 ## **套用反射效果**
 
-在 Aspose.Slides for C++ 中套用反射效果，您可以為形狀添加鏡面般的反射，調整距離、透明度與大小等參數。此效果可提升簡報的美感，使形狀更顯精緻與專業。只需簡單程式碼即可快速在多個元素上套用，以保持設計一致性。
+在 Aspose.Slides for C++ 中套用反射效果，只需為形狀加入類鏡面的反射，並調整距離、透明度與尺寸等參數。此效果透過簡單程式碼即可提升簡報的美感，使形狀更顯精緻與專業，且可快速應用於多個元素以維持一致設計。
 
-此 C++ 程式碼示範如何將 [反射效果](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) 套用於形狀：
+以下 C++ 程式碼示範如何將 [反射效果](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) 套用到形狀：
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -291,11 +291,88 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![反射效果](reflection_effect.png)
 
+### **控制反射淡出**
+
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) 與 [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) 指定**淡出起始與結束位置**，以距離比例的百分比表示。[set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) 與 [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) 指定**在這些位置的不透明度**。例如，位置為 0% 與 50%，不透明度為 80% 與 0% 時，反射從 80% 不透明度開始，於漸層中點完全透明。
+
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) 設定反射相對於形狀的偏移角度。[set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) 設定不透明度變化的角度。範例將五個反射全部放在矩形下方，且保持比例、距離與模糊相同。
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![五個標記矩形於同一列。前四個反射向下淡出，最後一個向右淡出。](reflection_fade.png)
+
+說明從左至右的五種設定：
+
+- **基線。** 不透明度從 80% 降至 0%，覆蓋整個反射高度。
+- **較晚開始。** 上半部保持 80% 不透明度，淡出從中間開始。
+- **較早結束。** 反射於中間即降至 0% 不透明度，底部保持透明。
+- **不同不透明度。** 淡出跨越全高，從 50% 不透明度開始，至 25% 結束，使底部邊緣仍可見。
+- **水平淡出。** 右側矩形與最左側的基線比較，兩者均以 90° 向下偏移。將淡出角度從 90° 改為 0° 後，漸層方向轉向右側。
+
 ## **套用發光效果**
 
-在 Aspose.Slides for C++ 中套用發光效果，您可以為形狀添加柔和的光暈，調整顏色與大小等屬性。此效果可使形狀更為突出，為簡報增添吸睛的視覺元素。實作簡單，只需少量程式碼，即可提升投影片的整體觀感。
+在 Aspose.Slides for C++ 中套用發光效果，只需在形狀周圍加入柔和的光暈，並調整顏色與大小等屬性。此效果可使形狀更為突出，為簡報增添吸睛的視覺元素，且只需少量程式碼即可實現，提升投影片的整體觀感。
 
-此 C++ 程式碼示範如何將 [發光效果](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) 套用於形狀：
+以下 C++ 程式碼示範如何將 [發光效果](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) 套用到形狀：
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -328,11 +405,11 @@ presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 
 ![發光效果](glow_effect.png)
 
-## **套用柔化邊緣效果**
+## **套用柔和邊緣效果**
 
-在 Aspose.Slides for C++ 中套用柔化邊緣效果，您可以在形狀的邊緣建立平滑、模糊的過渡。此效果為設計增添細膩、精緻的外觀，特別適合需要柔和外觀的版面。您可輕鬆調整半徑等參數，以在簡報的各種形狀上取得理想效果。
+在 Aspose.Slides for C++ 中套用柔和邊緣效果，可為形狀邊緣創建平滑、模糊的過渡。此效果為設計增添細膩且精緻的外觀，特別適合需要柔和呈現的版面。您只需調整半徑等參數，即可在簡報的各種形狀上取得理想效果。
 
-此 C++ 程式碼示範如何將 [柔化邊緣](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) 套用於形狀：
+以下 C++ 程式碼示範如何將 [柔和邊緣](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) 套用到形狀：
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -359,19 +436,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![柔化邊緣效果](soft_edges_effect.png)
+![柔和邊緣效果](soft_edges_effect.png)
 
 ## **套用模糊效果**
 
-使用形狀模糊可在不改變形狀可編輯性的前提下柔化其填色與輪廓。對形狀的 EffectFormat 呼叫 [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/)。半徑以點 (1/72 吋) 為單位：使用非負值，數值越大模糊程度越強。設定為零則不改變外觀。
+使用形狀模糊可同時柔化填色與輪廓，同時保持形狀可編輯。對形狀的 EffectFormat 呼叫 [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/)。半徑以點為單位 (1/72 吋)：使用非負值，值越大模糊越強。半徑為 0 時外觀保持不變。
 
-[Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) 設定控制效果的可見範圍。`false` 時，模糊僅限制於原始繪製範圍（包含輪廓）；`true` 時，模糊可延伸超出該範圍。兩種設定皆不會改變形狀的位置或尺寸。
+[Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) 設定控制效果的可見範圍。設為 `false` 時，模糊僅限於原始繪製範圍（包括輪廓）；設為 `true` 時，模糊可延伸至該範圍之外。兩種設定皆不會改變形狀的位置或尺寸。
 
-下方比較在相同填色、輪廓與形狀尺寸下的效果。上排使用 `grow = false`；下排使用 `grow = true`。
+以下比較使用相同的填色、輪廓與形狀尺寸。上排使用 `grow = false`；下排使用 `grow = true`。
 
-![原始矩形與模糊半徑 5 點與 15 點的比較，分別在未啟用與啟用 grow 時的呈現](shape_blur_comparison.png)
+![原始矩形與模糊半徑為 5 與 15 點的比較，分別在關閉與啟用 Grow 時顯示](shape_blur_comparison.png)
 
-此 C++ 範例建立一個橙色矩形，外框為深藍色，先套用 5 點模糊，然後再次呼叫 [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) 將其更新為 15 點模糊，並保存兩個模糊狀態；最後呼叫 [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) 並保存未模糊的形狀。
+此 C++ 範例建立一個橙色矩形，配以深藍色輪廓，先套用 5 點模糊，然後再次呼叫 [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) 改為 15 點模糊，並分別儲存兩個模糊狀態；最後呼叫 [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) 並儲存未模糊的形狀。
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-形狀模糊同時影響填色與輪廓。柔化邊緣效果只淡化形狀的邊緣，而陰影模糊僅柔化陰影本身。影像變換效果作用於影像內容；本範例直接在形狀的 EffectFormat 上套用模糊，未將形狀轉換為影像。
+形狀模糊同時影響填色與輪廓。柔和邊緣效果僅淡化形狀邊緣，而陰影模糊僅軟化陰影本身。影像轉換效果作用於圖像內容；本範例直接對形狀的 EffectFormat 套用模糊，未將形狀轉換為圖像。
 
-## **套用填色覆蓋**
+## **套用填充覆蓋**
 
-形狀的 [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) 方法會回傳其基礎填色格式。呼叫 [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) 可新增第二層填色。使用 [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) 取得的覆蓋層，再透過 [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) 設定覆蓋顏色。將 [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) 值傳遞給 [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) 以控制兩層填色的混合方式。
+形狀的 [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) 方法會回傳其基礎填充格式。呼叫 [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) 可新增第二層填充。對由 [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) 取得的覆蓋層呼叫 [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) 可設定覆蓋顏色。將 [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) 值傳遞給 [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) 以控制兩層填充的混合方式。
 
-此範例保留原始藍色矩形作為比較。先對副本套用實心珊瑚色覆蓋，再對下一個副本僅變更混合模式。最後對最後一個副本呼叫 [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) 移除覆蓋，還原基礎填色。
+範例保留原始藍色矩形作為比較基準。先對複本套用實心珊瑚色覆蓋，接著在下一個複本僅變更混合模式。最後一個複本呼叫 [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) 以移除覆蓋，顯示基礎填色。
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -468,18 +545,18 @@ presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 
 在 PowerPoint 中，`Multiply` 會使藍色矩形變暗，`Screen` 會使其變亮。移除覆蓋後，最後的矩形與原始相同。
 
-![PowerPoint 中的四個矩形，從左到右依序為：原始藍色、使用 Multiply 變暗、使用 Screen 變亮，以及移除覆蓋後的藍色](fill_overlay_comparison.png)
+![四個矩形於 PowerPoint，從左至右依序為：原始藍色、使用 Multiply 暗化、使用 Screen 亮化、移除覆蓋後的藍色](fill_overlay_comparison.png)
 
 ## **常見問題**
 
-**我可以在同一個形狀上套用多個效果嗎？**
+**我可以對同一個形狀套用多個效果嗎？**
 
-是的，您可以將陰影、反射、發光等不同效果組合在同一個形狀上，以打造更具動態的外觀。
+可以，您可以將陰影、反射、發光等不同效果組合在同一形狀上，以產生更具動態的外觀。
 
-**我可以對哪些形狀套用效果？**
+**可以套用效果的形狀類型有哪些？**
 
-您可以對各種形狀套用效果，包括自動圖案、圖表、表格、圖片、SmartArt 物件、OLE 物件等。
+您可以對自動圖案、圖表、表格、圖片、SmartArt 物件、OLE 物件等各種形狀套用效果。
 
-**我可以對群組形狀套用效果嗎？**
+**可以對群組形狀套用效果嗎？**
 
-可以，您可以對群組形狀套用效果，效果將會套用於整個群組。
+可以，效果會套用至整個群組。

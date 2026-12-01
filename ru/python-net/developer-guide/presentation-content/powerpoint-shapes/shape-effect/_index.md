@@ -9,36 +9,36 @@ keywords:
 - эффект тени
 - эффект отражения
 - эффект свечения
-- эффект мягких краев
+- эффект мягких краёв
 - формат эффекта
 - PowerPoint
 - OpenDocument
 - презентация
 - Python
 - Aspose.Slides
-description: "Преобразуйте ваши файлы PPT, PPTX и ODP с помощью продвинутых эффектов форм в Aspose.Slides для Python — создавайте яркие, профессиональные слайды за секунды."
+description: "Трансформируйте ваши файлы PPT, PPTX и ODP с помощью продвинутых эффектов форм, используя Aspose.Slides for Python — создавайте яркие, профессиональные слайды за секунды."
 ---
 ## **Введение**
 
-В то время как эффекты в PowerPoint можно использовать, чтобы выделить форму, они отличаются от [заливок](/slides/ru/python-net/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint можно создавать убедительные отражения на форме, распространять свечение формы и т.д.
+В то время как эффекты в PowerPoint могут использоваться, чтобы выделить форму, они отличаются от [заливки](/slides/ru/python-net/shape-formatting/#gradient-fill) или контуров. С помощью эффектов PowerPoint вы можете создавать правдоподобные отражения формы, распространять её светящийся ореол и т.п.
 
 ![Эффект формы](shape-effect.png)
 
-PowerPoint предоставляет шесть эффектов, которые можно применять к формам. Вы можете применить один или несколько эффектов к форме.
+PowerPoint предоставляет шесть эффектов, которые можно применять к формам. К форме можно применить один или несколько эффектов.
 
-Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине в PowerPoint есть параметры в разделе **Preset**. Параметры Preset по сути представляют собой известную эстетичную комбинацию из двух и более эффектов. Таким образом, выбирая предустановку, вам не придётся тратить время на тестирование или комбинирование различных эффектов для поиска подходящей комбинации.
+Некоторые комбинации эффектов выглядят лучше, чем другие. По этой причине в PowerPoint есть параметры **Preset**. Параметры Preset представляют собой проверенные комбинации из двух и более эффектов. Выбрав предустановку, вам не придётся тратить время на тестирование или сочетание разных эффектов в поисках удачной комбинации.
 
-Aspose.Slides предоставляет свойства и методы в классе [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/), которые позволяют применять те же эффекты к формам в презентациях PowerPoint.
+Aspose.Slides предоставляет свойства и методы класса [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/), которые позволяют применять те же эффекты к формам в презентациях PowerPoint.
 
-## **Применить эффект тени**
+## **Применение эффекта тени**
 
-Aspose.Slides for Python via .NET поддерживает внешние и внутренние тени для форм. Вы можете настраивать их цвет, направление, расстояние и радиус размытия, чтобы соответствовать дизайну вашей презентации.
+Aspose.Slides for Python via .NET поддерживает внешние и внутренние тени для форм. Вы можете настраивать их цвет, направление, расстояние и радиус размытия, чтобы они соответствовали дизайну вашей презентации.
 
-### **Применить внешнюю тень**
+### **Применение внешней тени**
 
-Используйте внешнюю тень, чтобы сделать карточку или панель более заметной на фоне слайда. Тень выходит за пределы границ формы, создавая ощущение, что форма поднята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия, чтобы они соответствовали освещению и стилю вашего шаблона.
+Используйте внешнюю тень, чтобы карта или панель выделялись на фоне слайда. Тень выходит за пределы формы, создавая ощущение, что форма поднята над слайдом. Настройте её цвет, направление, расстояние и радиус размытия, чтобы они соответствовали освещённости и стилю вашего шаблона.
 
-Этот пример кода на Python демонстрирует, как применить [эффект внешней тени](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) к прямоугольнику:
+Этот код на Python показывает, как применить [outer shadow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) к прямоугольнику:
 
 ```python
 import aspose.slides as slides
@@ -57,11 +57,11 @@ with slides.Presentation() as presentation:
 
 ![Эффект тени](shadow_effect.png)
 
-#### **Управление направлением тени при повороте формы**
+#### **Управление направлением тени при вращении формы**
 
-По умолчанию [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) имеет значение `True`, поэтому тень вращается вместе с формой. Чтобы формы с разными поворотами выглядели освещёнными из одного и того же направления, установите это свойство в `False` и задайте их теням одинаковое [направление](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/).
+По умолчанию [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) имеет значение `True`, поэтому тень вращается вместе с формой. Чтобы формы с разными вращениями выглядели освещёнными из одного направления, установите это свойство в `False` и задайте их теням одинаковое [direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/).
 
-В примере создаются две стрелки с серыми тенями, смещёнными на 42 пункта вправо (`direction = 0`). Затем слайд дублируется, и обе стрелки вращаются на 90° по часовой стрелке.
+В примере создаются две стрелки со серыми тенями, смещёнными на 42 пункта вправо (`direction = 0`). Затем слайд дублируется и обе стрелки вращаются на 90° по часовой стрелке.
 
 ```python
 import aspose.slides as slides
@@ -95,15 +95,15 @@ with slides.Presentation() as presentation:
 
 На втором слайде левая стрелка отбрасывает тень вниз, тогда как правая стрелка всё ещё отбрасывает тень вправо. Настроенное направление остаётся 0° для обеих теней.
 
-![Отображение PowerPoint до и после вращения на 90°. Обе тени начинаются справа. После вращения тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
+![Отображение PowerPoint до и после поворота на 90°. Обе тени начинаются справа. После поворота тень перемещается под левую стрелку и остаётся справа от правой стрелки.](arrow-shadow-rotation.png)
 
-### **Применить внутреннюю тень**
+### **Применение внутренней тени**
 
-При воспроизведении визуального стиля шаблона используйте внутреннюю тень, чтобы придать карточке или панели врезанный вид. Внешняя тень выходит за пределы формы и создаёт впечатление, что она поднята, тогда как внутренняя тень затемняет внутренние края.
+При воспроизводстве визуального стиля шаблона используйте внутреннюю тень, чтобы придать карте или панели врезанный вид. Внешняя тень выходит за пределы формы и делает её выглядящей поднятой, тогда как внутренняя тень затемняет внутренние края.
 
 Вызовите [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/), затем настройте [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). Большие значения радиуса размытия дают более мягкие края.
 
-Этот пример кода на Python создаёт светло‑голубую карточку с темно‑серой внутренней тенью и сохраняет её как файл PPTX:
+Этот пример на Python создаёт светло‑голубую карту с темно‑серой внутренней тенью и сохраняет её как файл PPTX:
 
 ```python
 import aspose.slides as slides
@@ -130,11 +130,11 @@ with slides.Presentation() as presentation:
 
 Чтобы удалить внутреннюю тень, вызовите [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) у формата эффектов формы.
 
-### **Применить, изменить и удалить предустановленную тень**
+### **Применение, изменение и удаление предустановленной тени**
 
-Вызовите [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) и задайте свойству тени [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) значение типа [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/). Чтобы переключить стили, измените предустановку на той же форме. Вызовите [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) для удаления тени, сохранив заливку и контур.
+Вызовите [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) и задайте свойству тени [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/) значение из перечисления [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/). Чтобы сменить стиль, измените предустановку у той же формы. Вызовите [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) для удаления тени, сохранив заливку и контур.
 
-В этом примере показаны четыре стадии рядом на одном слайде. Прямоугольник клонируется перед каждым изменением, чтобы вы могли сравнить результаты. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень выше и слева от прямоугольника, а 45° — вторую ниже и справа.
+В этом примере показаны четыре стадии рядом на одном слайде. Перед каждым изменением прямоугольник клонируется, чтобы вы могли сравнить результаты. Обе тени смещены на 10 пунктов. Направление 225° размещает первую тень выше и слева от прямоугольника, а 45° — вторую тень ниже и справа.
 
 ```python
 import aspose.slides as slides
@@ -174,15 +174,15 @@ with slides.Presentation() as presentation:
     presentation.save("preset_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Исходный | Первая предустановка | Вторая предустановка | После удаления |
+| Оригинал | Первая предустановка | Вторая предустановка | После удаления |
 | :---: | :---: | :---: | :---: |
 | ![Без тени](preset_shadow_original.png) | ![Тень сверху‑слева](preset_shadow_top_left.png) | ![Тень снизу‑справа](preset_shadow_bottom_right.png) | ![Без тени после удаления](preset_shadow_removed.png) |
 
-## **Применить эффект отражения**
+## **Применение эффекта отражения**
 
-Чтобы применить эффект отражения в Aspose.Slides for Python via .NET, можно добавить зеркальное отражение к формам, регулируя параметры такие как расстояние, прозрачность и размер. Этот эффект улучшает эстетический вид ваших презентаций, придавая форму более отполированный и изысканный вид. Реализация проста с помощью небольшого кода, позволяя быстро применять её к нескольким элементам для согласованного дизайна.
+Чтобы применить эффект отражения в Aspose.Slides for Python via .NET, вы можете добавить зеркальное отражение к формам, регулируя такие параметры, как расстояние, прозрачность и размер. Этот эффект улучшает внешний вид ваших презентаций, придавая формам более полированный и утончённый вид. Реализовать его легко с помощью простого кода, позволяющего быстро применять эффект к нескольким элементам для согласованного дизайна.
 
-Этот пример кода на Python демонстрирует, как применить [эффект отражения](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) к форме:
+Этот код на Python показывает, как применить [reflection effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) к форме:
 
 ```python
 import aspose.slides as slides
@@ -202,11 +202,62 @@ with slides.Presentation() as presentation:
 
 ![Эффект отражения](reflection_effect.png)
 
-## **Применить эффект свечения**
+### **Управление затуханием отражения**
 
-Чтобы применить эффект свечения к форме в Aspose.Slides for Python via .NET, можно добавить мягкое светящееся свечение вокруг формы, регулируя свойства такие как цвет и размер. Этот эффект помогает выделить формы и добавляет привлекательный, бросающийся в глаза визуальный элемент к вашей презентации. Реализация проста с минимальным кодом, улучшая общий вид ваших слайдов.
+[start_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_pos_alpha/) и [end_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_pos_alpha/) задают **где** начинается и заканчивается затухание, в процентах от расстояния вдоль градиента. [start_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_reflection_opacity/) и [end_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_reflection_opacity/) определяют **насколько непрозрачным** является отражение в этих позициях. Например, при позициях 0 % и 50 % и непрозрачностях 80 % и 0 % отражение начинается с 80 % непрозрачности и к середине градиента становится полностью прозрачным.
 
-Этот пример кода на Python демонстрирует, как применить [эффект свечения](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) к форме:
+[direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/direction/) задаёт угол, под которым отражение смещается от формы. [fade_direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/fade_direction/) задаёт угол, вдоль которого меняется непрозрачность. В примере все пять отражений размещаются под своими прямоугольниками и имеют одинаковый масштаб, расстояние и размытие.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    presentation.slide_size.set_size(720, 200, slides.SlideSizeScaleType.DO_NOT_SCALE)
+    slide = presentation.slides[0]
+
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 48, 112, 62)
+        shape.effect_format.enable_reflection_effect()
+        reflection = shape.effect_format.reflection_effect
+        reflection.rectangle_align = slides.RectangleAlignment.BOTTOM
+        reflection.direction = 90
+        reflection.distance = 6
+        reflection.scale_horizontal = 100
+        reflection.scale_vertical = -100
+        reflection.blur_radius = 0
+        reflection.start_pos_alpha = start_pos
+        reflection.end_pos_alpha = end_pos
+        reflection.start_reflection_opacity = start_opacity
+        reflection.end_reflection_opacity = end_opacity
+        reflection.fade_direction = fade_angle
+
+    presentation.save("reflection_fade.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![Пять подписанных прямоугольников в одном ряду. Первые четыре отражения затухают вниз, последнее — вправо.](reflection_fade.png)
+
+Иллюстрация демонстрирует пять настроек слева направо.
+
+- **База.** Непрозрачность падает с 80 % до 0 % по полной высоте отражения.
+- **Позднее начало.** Верхняя половина остаётся с 80 % непрозрачности. Затухание начинается в середине.
+- **Раннее окончание.** Отражение достигает 0 % непрозрачности в середине, нижняя половина становится прозрачной.
+- **Разные непрозрачности.** Затухание охватывает всю высоту, начиная с 50 % непрозрачности и заканчивая 25 %, поэтому нижний край остаётся видимым.
+- **Горизонтальное затухание.** Сравните последний прямоугольник с базовым слева. Обе отражения смещены вниз под углом 90 °. Поворот угла затухания с 90 ° на 0 ° меняет градиент вправо.
+
+## **Применение эффекта свечения**
+
+Чтобы применить эффект свечения к форме в Aspose.Slides for Python via .NET, вы можете добавить мягкое светящееся свечение вокруг формы, регулируя свойства, такие как цвет и размер. Этот эффект помогает выделить формы и добавить привлекательный визуальный элемент в вашу презентацию. Реализовать его просто, используя минимальный код, что улучшает общий вид ваших слайдов.
+
+Этот код на Python показывает, как применить [glow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) к форме:
 
 ```python
 import aspose.slides as slides
@@ -224,11 +275,11 @@ with slides.Presentation() as presentation:
 
 ![Эффект свечения](glow_effect.png)
 
-## **Применить эффект мягких краев**
+## **Применение эффекта мягких краёв**
 
-Чтобы применить эффект мягких краев в Aspose.Slides for Python via .NET, можно создать плавный размытый переход вдоль краёв формы. Этот эффект придаёт более тонкий и изысканный вид, идеален для дизайнов, требующих нежного, более мягкого внешнего вида. Вы легко можете регулировать параметры, такие как радиус, чтобы достичь желаемого эффекта на различных формах в вашей презентации.
+Чтобы применить эффект мягких краёв в Aspose.Slides for Python via .NET, вы можете создать плавный, размазанный переход вокруг краёв формы. Этот эффект придаёт более тонкий и изящный вид, идеальный для дизайнов, требующих нежного, более мягкого отображения. Вы легко можете регулировать такие параметры, как радиус, чтобы достичь желаемого эффекта для различных форм в вашей презентации.
 
-Этот пример кода на Python демонстрирует, как применить [мягкие края](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) к форме:
+Этот код на Python показывает, как применить [soft edges](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) к форме:
 
 ```python
 import aspose.slides as slides
@@ -243,19 +294,19 @@ with slides.Presentation() as presentation:
     presentation.save("soft_edges_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Эффект мягких краев](soft_edges_effect.png)
+![Эффект мягких краёв](soft_edges_effect.png)
 
-## **Применить эффект размытия**
+## **Применение эффекта размытия**
 
-Используйте размытие формы, чтобы смягчить заливку и контур формы, при этом оставляя её редактируемой. Вызовите [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, при этом большие значения дают более сильное размытие. Радиус, равный нулю, оставляет внешний вид без изменений.
+Используйте размытие формы, чтобы смягчить её заливку и контур, оставив форму редактируемой. Вызовите [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) у формата эффектов формы. Радиус измеряется в пунктах (1/72 дюйма): используйте неотрицательное значение, большие значения дают более сильное размытие. Радиус 0 оставляет внешний вид без изменений.
 
-Параметр [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) управляет видимыми границами эффекта. При `False` размытие обрезается до исходных нарисованных границ, включая контур. При `True` размытие может выходить за эти границы. Ни один из параметров не меняет позицию или размеры формы.
+Параметр [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) управляет видимыми границами эффекта. При `False` размытие ограничивается исходными нарисованными границами, включая контур. При `True` размытие может выходить за эти границы. Ни один из вариантов не меняет позицию или размеры формы.
 
-Сравнение ниже использует одинаковую заливку, контур и размеры формы. В верхней строке используется `grow = False`; в нижней — `grow = True`.
+Сравнение ниже использует одинаковую заливку, контур и размеры формы во всех примерах. В верхней строке используется `grow = False`; в нижней — `grow = True`.
 
-![Исходный прямоугольник в сравнении с радиусами размытия 5 и 15 пунктов, при выключенном и включённом параметре grow](shape_blur_comparison.png)
+![Исходный прямоугольник сравнивается с радиусами размытия 5 и 15 пунктов, при отключённом и включённом росте](shape_blur_comparison.png)
 
-Этот пример кода на Python создаёт оранжевый прямоугольник с тёмно‑синим контуром, применяет размытие радиусом 5 пунктов, а затем обновляет его до размытия радиусом 15 пунктов, повторно вызывая [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/). Он сохраняет оба состояния размытия, затем вызывает [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) и сохраняет форму без размытия.
+Этот пример на Python создаёт оранжевый прямоугольник с тёмно‑синей окантовкой, применяет размытие радиусом 5 пунктов, затем обновляет его до размытия 15 пунктов, вызвав [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) ещё раз. Оба состояния сохраняются, после чего вызывается [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) и сохраняется форма без размытия.
 
 ```python
 import aspose.slides as slides
@@ -266,7 +317,7 @@ with slides.Presentation() as presentation:
     shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 80, 160, 100)
     shape.fill_format.fill_type = slides.FillType.SOLID
     shape.fill_format.solid_fill_color.color = slides.Color.orange
-    shape.line_format.fill_format.fill_type = slides.FillFormat.SOLID
+    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
     shape.line_format.fill_format.solid_fill_color.color = slides.Color.dark_blue
     shape.line_format.width = 8
 
@@ -280,13 +331,13 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Размытие формы влияет одновременно на заливку и контур. Эффект мягких краев размывает края формы, тогда как размытие тени смягчает только тень. Эффекты преобразования изображения работают с содержимым изображения; в этом примере размытие применяется напрямую к формату эффектов формы без преобразования её в изображение.
+Размытие формы влияет одновременно на заливку и контур. Эффект мягких краёв размывает края формы, тогда как размытие тени смягчает только тень. Эффекты преобразования изображений работают с содержимым изображения; данный пример применяет размытие непосредственно к формату эффектов формы без преобразования её в изображение.
 
-## **Применить наложение заливки**
+## **Применение наложения заливки**
 
-Параметр [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) формы определяет её базовую заливку. Вызовите [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) чтобы добавить вторую заливку. Используйте [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) эффекта [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) для установки цвета наложения. Его свойство [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) принимает значение [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/), которое определяет способ комбинации двух заливок.
+[fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) формы определяет её базовую заливку. Вызовите [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) для добавления второй заливки. Используйте [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) эффекта [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/) для задания цвета наложения. Его свойство [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/) принимает значение [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/), которое определяет, как две заливки объединяются.
 
-В примере сохраняется исходный синий прямоугольник для сравнения. На копию накладывается сплошное коралловое наложение, затем на следующей копии меняется только режим смешивания. На последней копии [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) удаляет наложение, раскрывая базовую заливку.
+В примере оригинальный синий прямоугольник сохраняется для сравнения. К копии применяется сплошное коралловое наложение, затем на следующей копии меняется только режим смешивания. На последней копии [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) удаляет наложение, раскрывая базовую заливку.
 
 ```python
 import aspose.slides as slides
@@ -318,20 +369,20 @@ with slides.Presentation() as presentation:
     presentation.save("fill_overlay.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-В PowerPoint `MULTIPLY` затемняет синий прямоугольник, а `SCREEN` осветляет его. После удаления наложения последний прямоугольник совпадает с исходным.
+В PowerPoint `MULTIPLY` затемняет синий прямоугольник, а `SCREEN` осветляет его. После удаления наложения последний прямоугольник совпадает с оригиналом.
 
-![Четыре прямоугольника в PowerPoint слева направо: исходный синий, затемнённый с помощью Multiply, осветлённый с помощью Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
+![Четыре прямоугольника в PowerPoint слева направо: оригинальный синий, затемнённый Multiply, осветлённый Screen и снова синий после удаления наложения](fill_overlay_comparison.png)
 
-## **Часто задаваемые вопросы**
+## **FAQ**
 
 **Можно ли применить несколько эффектов к одной форме?**
 
-Да, вы можете комбинировать разные эффекты, такие как тень, отражение и свечение, на одной форме, чтобы создать более динамичный вид.
+Да, вы можете комбинировать разные эффекты, такие как тень, отражение и свечение, на одной форме, создавая более динамичный вид.
 
 **К каким формам можно применять эффекты?**
 
-Эффекты можно применять к различным формам, включая автоформы, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и т.д.
+Эффекты можно применять к различным формам, включая автофигуры, диаграммы, таблицы, изображения, объекты SmartArt, OLE‑объекты и многое другое.
 
 **Можно ли применять эффекты к сгруппированным формам?**
 
-Да, эффекты можно применять к сгруппированным формам. Эффект будет применён к всей группе.
+Да, вы можете применять эффекты к сгруппированным формам. Эффект будет применён ко всей группе.

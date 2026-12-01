@@ -1,5 +1,5 @@
 ---
-title: Aplicar efeitos de forma em apresentações usando PHP
+title: Aplicar Efeitos de Forma em Apresentações Usando PHP
 linktitle: Efeito de Forma
 type: docs
 weight: 30
@@ -15,27 +15,27 @@ keywords:
 - apresentação
 - PHP
 - Aspose.Slides
-description: "Transforme seus arquivos PPT e PPTX com efeitos avançados de forma usando Aspose.Slides para PHP via Java — crie slides impressionantes e profissionais em segundos."
+description: "Transforme seus arquivos PPT e PPTX com efeitos avançados de forma usando Aspose.Slides para PHP via Java — crie slides impactantes e profissionais em segundos."
 ---
 ## **Introdução**
 
-Embora os efeitos no PowerPoint possam ser usados para destacar uma forma, eles diferem de [preenchimentos](/slides/pt/php-java/shape-formatting/#gradient-fill) ou contornos. Usando os efeitos do PowerPoint, você pode criar reflexos convincentes em uma forma, espalhar o brilho de uma forma, etc.
+Enquanto os efeitos no PowerPoint podem ser usados para fazer uma forma se destacar, eles diferem de [preenchimentos](/slides/pt/php-java/shape-formatting/#gradient-fill) ou contornos. Usando os efeitos do PowerPoint, você pode criar reflexos convincentes em uma forma, espalhar o brilho de uma forma, etc.
 
 ![Efeito de forma](shape-effect.png)
 
-O PowerPoint fornece seis efeitos que podem ser aplicados a formas. Você pode aplicar um ou mais efeitos a uma forma.
+O PowerPoint oferece seis efeitos que podem ser aplicados a formas. Você pode aplicar um ou mais efeitos a uma forma.
 
-Algumas combinações de efeitos ficam melhores que outras. Por esse motivo, o PowerPoint oferece opções em **Predefinição**. As opções de Predefinição são combinações de dois ou mais efeitos que são conhecidos por ficar bem. Dessa forma, ao selecionar uma predefinição, você não precisará perder tempo testando ou combinando efeitos diferentes para encontrar uma boa combinação.
+Algumas combinações de efeitos ficam melhores que outras. Por esse motivo, o PowerPoint oferece opções em **Predefinição**. As opções de Predefinição são combinações de dois ou mais efeitos que se sabe que ficam bem. Dessa forma, ao selecionar uma predefinição, você não precisará perder tempo testando ou combinando efeitos diferentes para encontrar uma boa combinação.
 
 Aspose.Slides fornece propriedades e métodos na classe [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) que permitem aplicar os mesmos efeitos a formas em apresentações do PowerPoint.
 
 ## **Aplicar um Efeito de Sombra**
 
-Aspose.Slides para PHP via Java oferece suporte a sombras externas e internas para formas. Você pode personalizar a cor, direção, distância e raio de desfoque das sombras para corresponder ao design da sua apresentação.
+Aspose.Slides for PHP via Java suporta sombras externas e internas para formas. Você pode personalizar sua cor, direção, distância e raio de desfoque para corresponder ao design da sua apresentação.
 
 ### **Aplicar uma Sombra Externa**
 
-Use uma sombra externa para fazer um cartão ou painel se destacar contra o plano de fundo do slide. A sombra se estende além das bordas da forma, criando a impressão de que a forma está elevada acima do slide. Ajuste sua cor, direção, distância e raio de desfoque para combinar com a iluminação e o estilo do seu modelo.
+Use uma sombra externa para fazer um cartão ou painel se destacar contra o fundo do slide. A sombra se estende além das bordas da forma, criando a impressão de que a forma está elevada acima do slide. Ajuste sua cor, direção, distância e raio de desfoque para corresponder à iluminação e ao estilo do seu modelo.
 
 Este código PHP mostra como aplicar o [efeito de sombra externa](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) a um retângulo:
 
@@ -65,9 +65,9 @@ try {
 
 #### **Controlar a Direção da Sombra Quando uma Forma Gira**
 
-Por padrão, a sombra externa gira com a forma. Para que formas com rotações diferentes pareçam iluminadas a partir da mesma direção, chame [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) com `false` e use [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) para dar às sombras a mesma direção.
+Por padrão, a sombra externa gira com a forma. Para fazer com que formas com rotações diferentes pareçam iluminadas na mesma direção, chame [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) com `false` e use [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) para dar às sombras a mesma direção.
 
-O exemplo cria duas setas azuis com sombras cinzas deslocadas 42 pontos para a direita (0°). Em seguida, duplica o slide e gira ambas as setas 90° no sentido horário.
+O exemplo cria duas setas azuis com sombras cinzas deslocadas 42 pontos para a direita (0°). Em seguida duplica o slide e gira ambas as setas 90° no sentido horário.
 
 ```php
 use aspose\slides\FillType;
@@ -110,15 +110,15 @@ try {
 
 No segundo slide, a seta esquerda projeta sua sombra para baixo, enquanto a seta direita ainda projeta sua sombra para a direita. A direção configurada permanece 0° para ambas as sombras.
 
-![Renderização do PowerPoint antes e depois de uma rotação de 90°. Ambas as sombras começam à direita. Após a rotação, a sombra passa para baixo da seta esquerda e permanece à direita da seta direita.](arrow-shadow-rotation.png)
+![Renderização do PowerPoint antes e depois de uma rotação de 90°. Ambas as sombras começam à direita. Após a rotação, a sombra move‑se abaixo da seta esquerda e permanece à direita da seta direita.](arrow-shadow-rotation.png)
 
 ### **Aplicar uma Sombra Interna**
 
-Ao reproduzir o estilo visual de um modelo, use uma sombra interna para dar a um cartão ou painel uma aparência rebaixada. Uma sombra externa se estende fora da forma e a faz parecer elevada, enquanto uma sombra interna sombreia o interior de suas bordas.
+Ao reproduzir o estilo visual de um modelo, use uma sombra interna para dar a um cartão ou painel uma aparência rebaixada. Uma sombra externa se estende fora da forma e faz com que ela pareça elevada, enquanto uma sombra interna sombreia o interior de suas bordas.
 
 Chame [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect), então configure a sombra retornada por [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). Valores maiores de raio de desfoque produzem bordas mais suaves.
 
-Este exemplo PHP cria um cartão azul claro com uma sombra interna cinza escura e o salva como um arquivo PPTX. A direção da sombra é 225 graus, a distância é 7 pontos e o raio de desfoque é 6 pontos:
+Este exemplo PHP cria um cartão azul claro com uma sombra interna cinza escura e o salva como um arquivo PPTX. A direção da sombra é 225 graus, sua distância é 7 pontos e seu raio de desfoque é 6 pontos:
 
 ```php
 use aspose\slides\FillType;
@@ -156,9 +156,9 @@ Para remover a sombra interna, chame [disableInnerShadowEffect](https://referenc
 
 ### **Aplicar, Alterar e Remover uma Sombra Predefinida**
 
-Chame [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) para habilitar uma sombra predefinida. Use [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) para selecionar um [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) ou trocar para outro estilo na mesma forma. Chame [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) para remover a sombra mantendo o preenchimento e o contorno.
+Chame [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) para habilitar uma sombra predefinida. Use [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) para selecionar um [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) ou mudar para outro estilo na mesma forma. Chame [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) para remover a sombra mantendo o preenchimento e o contorno.
 
-Este exemplo PHP clona o retângulo após cada uma das três primeiras etapas para que você possa comparar as quatro etapas lado a lado em um slide. Ambas as sombras são deslocadas 10 pontos. Uma direção de 225° coloca a primeira sombra acima e à esquerda do retângulo, e 45° coloca a segunda abaixo e à direita.
+Este exemplo PHP clona o retângulo após cada uma das três primeiras etapas para que você possa comparar as quatro etapas lado a lado em um slide. Ambas as sombras estão deslocadas 10 pontos. Uma direção de 225° coloca a primeira sombra acima e à esquerda do retângulo, e 45° coloca a segunda abaixo e à direita.
 
 ```php
 use aspose\slides\FillType;
@@ -214,11 +214,11 @@ try {
 
 | Original | Primeira predefinição | Segunda predefinição | Após remoção |
 | :---: | :---: | :---: | :---: |
-| ![Sem sombra](preset_shadow_original.png) | ![Sombra de queda superior esquerda](preset_shadow_top_left.png) | ![Sombra de queda inferior direita](preset_shadow_bottom_right.png) | ![Sem sombra após remoção](preset_shadow_removed.png) |
+| ![Sem sombra](preset_shadow_original.png) | ![Sombra superior esquerda](preset_shadow_top_left.png) | ![Sombra inferior direita](preset_shadow_bottom_right.png) | ![Sem sombra após remoção](preset_shadow_removed.png) |
 
 ## **Aplicar um Efeito de Reflexão**
 
-Para aplicar um efeito de reflexão no Aspose.Slides para PHP via Java, você pode adicionar uma reflexão semelhante a um espelho nas formas, ajustando parâmetros como distância, transparência e tamanho. Esse efeito melhora a estética das suas apresentações, conferindo às formas um aspecto mais polido e sofisticado. É fácil de implementar com código simples, permitindo aplicação rápida em vários elementos para um design consistente.
+Para aplicar um efeito de reflexão no Aspose.Slides for PHP via Java, você pode adicionar uma reflexão semelhante a um espelho nas formas, ajustando parâmetros como distância, transparência e tamanho. Esse efeito realça a estética das suas apresentações ao dar às formas um aspecto mais polido e sofisticado. É fácil de implementar com código simples, permitindo aplicação rápida em vários elementos para um design consistente.
 
 Este código PHP mostra como aplicar o [efeito de reflexão](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) a uma forma:
 
@@ -247,9 +247,69 @@ try {
 
 ![Efeito de reflexão](reflection_effect.png)
 
+### **Controlar o Desbotamento da Reflexão**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) e [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha) especificam **onde** o desbotamento começa e termina, como porcentagens da distância ao longo do gradiente. [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) e [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity) especificam **quão opaca** a reflexão está nessas posições. Por exemplo, com posições de 0% e 50% e opacidades de 80% e 0%, a reflexão começa com 80% de opacidade e se torna totalmente transparente na metade do gradiente.
+
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection) define o ângulo no qual a reflexão é deslocada da forma. [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection) define o ângulo ao longo do qual a opacidade muda. O exemplo coloca todas as cinco reflexões abaixo de seus retângulos e mantém sua escala, distância e desfoque idênticos.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // Posição inicial (%), posição final (%), opacidade inicial (%), opacidade final (%), ângulo de desbotamento (graus).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![Cinco retângulos rotulados em uma linha. As quatro primeiras reflexões desbotam para baixo e a última desbota para a direita.](reflection_fade.png)
+
+- **Linha de base.** A opacidade diminui de 80% a 0% ao longo da altura total da reflexão.
+- **Início tardio.** A metade superior permanece com 80% de opacidade. O desbotamento começa na metade.
+- **Fim precoce.** A reflexão atinge 0% de opacidade na metade, deixando a metade inferior transparente.
+- **Opacidades diferentes.** O desbotamento abrange toda a altura, começando com 50% de opacidade e terminando com 25%, de modo que a borda inferior permanece visível.
+- **Desbotamento horizontal.** Compare o último retângulo com a linha de base à esquerda extrema. Ambas as reflexões são deslocadas para baixo em 90°. Alterar o ângulo de desbotamento de 90° para 0° gira o gradiente para a direita.
+
 ## **Aplicar um Efeito de Brilho**
 
-Para aplicar um efeito de brilho a uma forma no Aspose.Slides para PHP via Java, você pode adicionar uma aura suave e luminosa ao redor das formas, ajustando propriedades como cor e tamanho. Esse efeito ajuda a destacar as formas e adiciona um elemento visual atraente à sua apresentação. É fácil de implementar com código mínimo, realçando a aparência geral dos seus slides.
+Para aplicar um efeito de brilho a uma forma no Aspose.Slides for PHP via Java, você pode adicionar uma aura suave e luminosa ao redor das formas, ajustando propriedades como cor e tamanho. Esse efeito ajuda as formas a se destacarem e adiciona um elemento visual atraente à sua apresentação. É fácil de implementar com código mínimo, aprimorando a aparência geral dos seus slides.
 
 Este código PHP mostra como aplicar o [efeito de brilho](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) a uma forma:
 
@@ -275,9 +335,9 @@ try {
 
 ![Efeito de brilho](glow_effect.png)
 
-## **Aplicar um Efeito de Borda Suave**
+## **Aplicar um Efeito de Bordas Suaves**
 
-Para aplicar um efeito de bordas suaves no Aspose.Slides para PHP via Java, você pode criar uma transição lisa e desfocada nas bordas de uma forma. Esse efeito confere um visual mais sutil e refinado, ideal para designs que requerem uma aparência delicada. Você pode ajustar facilmente parâmetros como raio para obter o efeito desejado em várias formas da sua apresentação.
+Para aplicar um efeito de bordas suaves no Aspose.Slides for PHP via Java, você pode criar uma transição lisa e borrada ao redor das bordas de uma forma. Esse efeito adiciona um visual mais sutil e refinado, perfeito para designs que precisam de uma aparência mais delicada. Você pode ajustar facilmente parâmetros como raio para obter o efeito desejado em várias formas da sua apresentação.
 
 Este código PHP mostra como aplicar o [efeito de bordas suaves](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) a uma forma:
 
@@ -304,15 +364,15 @@ try {
 
 ## **Aplicar um Efeito de Desfoque**
 
-Use o desfoque de forma para suavizar o preenchimento e o contorno de uma forma mantendo-a editável. Chame [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) no formato de efeito da forma. O raio é medido em pontos (1/72 polegada): use um valor não negativo, sendo que valores maiores produzem um desfoque mais forte. Um raio zero deixa a aparência inalterada.
+Use desfoque de forma para suavizar o preenchimento e o contorno de uma forma mantendo-a editável. Chame [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) no formato de efeito da forma. O raio é medido em pontos (1/72 polegada): use um valor não negativo, com valores maiores produzindo desfoque mais forte. Um raio zero deixa a aparência inalterada.
 
-A configuração [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) controla os limites visíveis do efeito. Com `false`, o desfoque é recortado aos limites pintados originais, incluindo o contorno. Com `true`, o desfoque pode se estender além desses limites. Nenhuma das configurações altera a posição ou as dimensões da forma.
+A configuração [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) controla os limites visíveis do efeito. Com `false`, o desfoque é recortado aos limites originais pintados, incluindo o contorno. Com `true`, o desfoque pode se estender além desses limites. Nenhuma configuração altera a posição ou as dimensões da forma.
 
-A comparação abaixo usa o mesmo preenchimento, contorno e dimensões da forma em todas as etapas. A linha superior usa `grow = false`; a linha inferior usa `grow = true`.
+A comparação abaixo usa o mesmo preenchimento, contorno e dimensões da forma em todo o conteúdo. A linha superior usa `grow = false`; a linha inferior usa `grow = true`.
 
-![Retângulo original comparado com raios de desfoque de 5 e 15 pontos, com grow desativado e ativado](shape_blur_comparison.png)
+![Retângulo original comparado com raios de desfoque de 5 e 15 pontos, com expandir desativado e ativado](shape_blur_comparison.png)
 
-Este exemplo PHP cria um retângulo laranja com contorno azul escuro, aplica um desfoque de 5 pontos e depois o atualiza para 15 pontos chamando novamente [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect). Ele salva ambos os estados desfocados, então chama [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) e salva a forma sem desfoque.
+Este exemplo PHP cria um retângulo laranja com contorno azul escuro, aplica um desfoque de 5 pontos e, em seguida, atualiza para um desfoque de 15 pontos chamando novamente [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect). Ele salva ambos os estados borrados, depois chama [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) e salva a forma sem desfoque.
 
 ```php
 use aspose\slides\FillType;
@@ -346,13 +406,13 @@ try {
 }
 ```
 
-O desfoque de forma afeta o preenchimento e o contorno juntos. Um efeito de bordas suaves suaviza as bordas da forma, enquanto o desfoque de sombra suaviza apenas a sombra. Efeitos de transformação de imagem operam sobre o conteúdo da imagem; este exemplo aplica desfoque diretamente ao formato de efeito da forma sem convertê‑la em imagem.
+O desfoque de forma afeta o preenchimento e o contorno juntos. Um efeito de bordas suaves desfoca as bordas da forma, enquanto o desfoque de sombra suaviza apenas a sombra. Os efeitos de transformação de imagem operam no conteúdo da imagem; este exemplo aplica desfoque diretamente ao formato de efeito da forma sem converter a forma em imagem.
 
 ## **Aplicar uma Sobreposição de Preenchimento**
 
-O método [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) de uma forma retorna suas configurações base de preenchimento. Chame [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) para adicionar um segundo preenchimento. Use [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) na sobreposição retornada por [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) para definir a cor da sobreposição. Seu método [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) aceita um valor [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) que controla como os dois preenchimentos se combinam.
+O método [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) de uma forma retorna suas configurações de preenchimento base. Chame [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) para adicionar um segundo preenchimento. Use [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) na sobreposição retornada por [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) para definir a cor da sobreposição. Seu método [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) aceita um valor [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) que controla como os dois preenchimentos se combinam.
 
-O exemplo mantém o retângulo azul original para comparação. Aplica uma sobreposição sólida coral a uma cópia, altera apenas o modo de mesclagem na cópia seguinte e, na última cópia, chama [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) para remover a sobreposição e revelar o preenchimento base.
+O exemplo mantém o retângulo azul original para comparação. Ele aplica uma sobreposição sólida coral a uma cópia, depois altera apenas o modo de mesclagem na cópia seguinte. Na última cópia, [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) remove a sobreposição para revelar o preenchimento base.
 
 ```php
 use aspose\slides\FillBlendMode;
@@ -394,18 +454,18 @@ try {
 
 No PowerPoint, `Multiply` escurece o retângulo azul e `Screen` clareia. Após a remoção da sobreposição, o último retângulo corresponde ao original.
 
-![Quatro retângulos no PowerPoint, da esquerda para a direita: azul original, escurecido com Multiply, clareado com Screen e azul novamente após remover a sobreposição](fill_overlay_comparison.png)
+![Quatro retângulos no PowerPoint, da esquerda para a direita: azul original, escurecido com Multiplicar, clareado com Tela, e azul novamente após remover a sobreposição](fill_overlay_comparison.png)
 
 ## **Perguntas Frequentes**
 
-**Posso aplicar vários efeitos à mesma forma?**
+**Posso aplicar múltiplos efeitos à mesma forma?**
 
 Sim, você pode combinar diferentes efeitos, como sombra, reflexão e brilho, em uma única forma para criar uma aparência mais dinâmica.
 
-**A que formas posso aplicar efeitos?**
+**A quais formas posso aplicar efeitos?**
 
-Você pode aplicar efeitos a várias formas, incluindo autoshapes, gráficos, tabelas, imagens, objetos SmartArt, objetos OLE e muito mais.
+Você pode aplicar efeitos a várias formas, incluindo autoshapes, gráficos, tabelas, imagens, objetos SmartArt, objetos OLE e mais.
 
 **Posso aplicar efeitos a formas agrupadas?**
 
-Sim, você pode aplicar efeitos a formas agrupadas. O efeito será aplicado ao grupo inteiro.
+Sim, você pode aplicar efeitos a formas agrupadas. O efeito será aplicado a todo o grupo.
