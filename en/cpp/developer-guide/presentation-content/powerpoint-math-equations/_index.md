@@ -1331,6 +1331,58 @@ presentation->Save(u"overbar.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
+### **Use a Symbol Font in an Equation**
+
+To insert a Wingdings arrow between two operands, create a separate [MathematicalText](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/mathematicaltext/) element for the arrow. Call [set_SymbolFont](https://reference.aspose.com/slides/cpp/aspose.slides/baseportionformat/set_symbolfont/) on the format returned by [MathematicalText::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/mathematicaltext/get_format/). This gives only the arrow the Wingdings font and preserves the formatting of both operands.
+
+Choose the character code and symbol font together. Wingdings displays `U+F0E0` as a right arrow. Another font may display a different glyph at that code point or have no glyph for it.
+
+```cpp
+#include <DOM/Fonts/FontData.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IPortionFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/MathText/IMathParagraph.h>
+#include <DOM/MathText/MathBlock.h>
+#include <DOM/MathText/MathPortion.h>
+#include <DOM/MathText/MathematicalText.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::MathText;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto shape = slide->get_Shapes()->AddMathShape(20.0f, 20.0f, 240.0f, 90.0f);
+auto mathPortion = System::ExplicitCast<MathPortion>(shape->get_TextFrame()->get_Paragraph(0)->get_Portion(0));
+
+auto left = System::MakeObject<MathematicalText>(u"A");
+auto arrow = System::MakeObject<MathematicalText>(u"\uF0E0");
+auto right = System::MakeObject<MathematicalText>(u"B");
+arrow->get_Format()->set_SymbolFont(System::MakeObject<FontData>(u"Wingdings"));
+
+auto block = System::MakeObject<MathBlock>();
+block->Add(left);
+block->Add(arrow);
+block->Add(right);
+mathPortion->get_MathParagraph()->Add(block);
+
+presentation->Save(u"symbol-font-arrow.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+PowerPoint displays the saved equation as shown below. All three elements remain editable.
+
+![Editable equation with a Wingdings right arrow between A and B](symbol-font-arrow.png)
+
+[LoadOptions::set_DefaultSymbolFont](https://reference.aspose.com/slides/cpp/aspose.slides/loadoptions/set_defaultsymbolfont/) configures the default symbol font when loading a presentation. Assigning a symbol font to an individual element does not embed the font in the presentation. Wingdings must be available in the rendering environment.
+
 ### **Format Text in an Existing Equation**
 
 To format text throughout an existing equation, traverse each math block's element tree. [IMathElement::GetChildren](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/getchildren/) returns only the immediate children, so call it recursively to reach text inside fractions, scripts, radicals, and other nested structures. Check the current element as well as its children to include the starting element when it is [MathematicalText](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/mathematicaltext/).

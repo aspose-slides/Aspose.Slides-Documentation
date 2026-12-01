@@ -891,6 +891,43 @@ mathParagraph.Add(new MathBlock(overbar));
 presentation.Save("overbar.pptx", SaveFormat.Pptx);
 ```
 
+### **Use a Symbol Font in an Equation**
+
+To insert a Wingdings arrow between two operands, create a separate [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) element for the arrow. Set its [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/) through [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/). This gives only the arrow the Wingdings font and preserves the formatting of both operands.
+
+Choose the character code and symbol font together. Wingdings displays `U+F0E0` as a right arrow. Another font may display a different glyph at that code point or have no glyph for it.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddMathShape(20, 20, 240, 90);
+var mathPortion = (IMathPortion)shape.TextFrame.Paragraphs[0].Portions[0];
+
+var left = new MathematicalText("A");
+var arrow = new MathematicalText("\uF0E0");
+var right = new MathematicalText("B");
+arrow.Format.SymbolFont = new FontData("Wingdings");
+
+var block = new MathBlock();
+block.Add(left);
+block.Add(arrow);
+block.Add(right);
+mathPortion.MathParagraph.Add(block);
+
+presentation.Save("symbol-font-arrow.pptx", SaveFormat.Pptx);
+```
+
+PowerPoint displays the saved equation as shown below. All three elements remain editable.
+
+![Editable equation with a Wingdings right arrow between A and B](symbol-font-arrow.png)
+
+[LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) configures the default symbol font when loading a presentation. Assigning a symbol font to an individual element does not embed the font in the presentation. Wingdings must be available in the rendering environment.
+
 ### **Format Text in an Existing Equation**
 
 To format text throughout an existing equation, traverse each math block's element tree. [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) returns only the immediate children, so call it recursively to reach text inside fractions, scripts, radicals, and other nested structures. Check the current element as well as its children to include the starting element when it is [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/).

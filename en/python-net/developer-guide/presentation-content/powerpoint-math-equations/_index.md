@@ -852,6 +852,42 @@ with slides.Presentation() as presentation:
     presentation.save("overbar.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Use a Symbol Font in an Equation**
+
+To insert a Wingdings arrow between two operands, create a separate [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) element for the arrow. Set its [symbol_font](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/symbol_font/) through [MathematicalText.format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/). This gives only the arrow the Wingdings font and preserves the formatting of both operands.
+
+Choose the character code and symbol font together. Wingdings displays `U+F0E0` as a right arrow. Another font may display a different glyph at that code point or have no glyph for it.
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+    
+    math_shape = slide.shapes.add_math_shape(20, 20, 240, 90)
+    math_portion = math_shape.text_frame.paragraphs[0].portions[0]
+
+    left = math.MathematicalText("A")
+    arrow = math.MathematicalText("\uF0E0")
+    right = math.MathematicalText("B")
+    arrow.format.symbol_font = slides.FontData("Wingdings")
+
+    block = math.MathBlock()
+    block.add(left)
+    block.add(arrow)
+    block.add(right)
+    math_portion.math_paragraph.add(block)
+
+    presentation.save("symbol-font-arrow.pptx", slides.export.SaveFormat.PPTX)
+```
+
+PowerPoint displays the saved equation as shown below. All three elements remain editable.
+
+![Editable equation with a Wingdings right arrow between A and B](symbol-font-arrow.png)
+
+[LoadOptions.default_symbol_font](https://reference.aspose.com/slides/python-net/aspose.slides/loadoptions/default_symbol_font/) configures the default symbol font when loading a presentation. Assigning a symbol font to an individual element does not embed the font in the presentation. Wingdings must be available in the rendering environment.
+
 ### **Format Text in an Existing Equation**
 
 To format text throughout an existing equation, traverse each math block's element tree. [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) returns only the immediate children, so call it recursively to reach text inside fractions, scripts, radicals, and other nested structures. Check the current element as well as its children to include the starting element when it is [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/).
