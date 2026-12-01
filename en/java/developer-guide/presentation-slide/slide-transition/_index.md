@@ -97,6 +97,45 @@ try {
 
 Open the output presentation in PowerPoint and run the slide show. Advance from slide 1 to slide 2, then from slide 3 to slide 4. In PowerPoint playback, the verified spoke count of 1 reveals the slide with one clockwise sweep; the verified count of 8 reveals it through eight radial sectors simultaneously. The destination content and transition timing are identical, so the difference is the number of reveal sectors.
 
+## **Set Flythrough Direction and Bounce**
+
+On the destination slide, call [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) with `TransitionType.Flythrough` before casting the result of [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) to [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/). The selected type determines which settings are available. Pass `In` or `Out` from [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) to [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) to choose the direction of travel. Pass `true` to [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) to add a bounce to the movement.
+
+The example creates a slide with a rectangle and a slide with a circle, then clones the pair. Both transitions use the inward direction and last two seconds. Only the second has a bounce.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Open `flythrough.pptx` in PowerPoint and press **F5** to start the slide show. Advance from slide 1 to slide 2 to see the movement without a bounce, then from slide 3 to slide 4 to see it with a bounce. Static slide images show only the shapes at rest.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
 ## **Fade Through Black with the Reveal Transition**
 
 Set the destination slide's transition type to Reveal, then call [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) on its [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) settings. The example creates a teal source slide and a coral destination slide, then clones both. Each pair uses the same two-second Reveal transition. Only the second pair fades through black.

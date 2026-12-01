@@ -85,6 +85,40 @@ with slides.Presentation() as presentation:
 
 Open the output presentation in PowerPoint and run the slide show. Advance from slide 1 to slide 2, then from slide 3 to slide 4. In PowerPoint playback, the verified spoke count of 1 reveals the slide with one clockwise sweep; the verified count of 8 reveals it through eight radial sectors simultaneously. The destination content and transition timing are identical, so the difference is the number of reveal sectors.
 
+## **Set Flythrough Direction and Bounce**
+
+On the destination slide, set the transition [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) to [TransitionType.FLYTHROUGH](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) before accessing its [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) as a [FlyThroughTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/). The selected type determines which settings are available. Set [direction](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/direction/) to `IN` or `OUT` from [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitioninoutdirectiontype/) to choose the direction of travel. Enable [has_bounce](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/has_bounce/) to add a bounce to the movement.
+
+The example creates a slide with a rectangle and a slide with a circle, then clones the pair. Both transitions use the inward direction and last two seconds. Only the second has a bounce.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    source = presentation.slides[0]
+    destination = presentation.slides.add_empty_slide(source.layout_slide)
+    source.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 50, 100, 240, 150)
+    destination.shapes.add_auto_shape(slides.ShapeType.ELLIPSE, 380, 200, 200, 200)
+
+    presentation.slides.add_clone(source)
+    destination_with_bounce = presentation.slides.add_clone(destination)
+
+    for slide, has_bounce in ((destination, False), (destination_with_bounce, True)):
+        transition = slide.slide_show_transition
+        transition.type = slides.slideshow.TransitionType.FLYTHROUGH
+        transition.duration = 2000
+
+        flythrough = transition.value
+        flythrough.direction = slides.slideshow.TransitionInOutDirectionType.IN
+        flythrough.has_bounce = has_bounce
+
+    presentation.save("flythrough.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Open `flythrough.pptx` in PowerPoint and press **F5** to start the slide show. Advance from slide 1 to slide 2 to see the movement without a bounce, then from slide 3 to slide 4 to see it with a bounce. Static slide images show only the shapes at rest.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
 ## **Fade Through Black with the Reveal Transition**
 
 Set the destination slide's transition [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) to Reveal, then set [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) on the resulting [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/) object. The example creates a teal source slide and a coral destination slide, then clones the pair. Both pairs use the same two-second Reveal transition. Only the second pair fades through black.
