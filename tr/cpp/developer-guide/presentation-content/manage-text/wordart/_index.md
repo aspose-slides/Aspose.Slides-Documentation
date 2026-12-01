@@ -1,34 +1,34 @@
 ---
-title: C++'ta WordArt Efektleri Oluşturma ve Uygulama
+title: C++'ta WordArt Efektlerini Oluşturma ve Uygulama
 linktitle: WordArt
 type: docs
 weight: 110
 url: /tr/cpp/wordart/
 keywords:
-  - WordArt
-  - WordArt Oluştur
-  - WordArt Şablonu
-  - WordArt Efekti
-  - Gölge Efekti
-  - Yansıma Efekti
-  - Parıltı Efekti
-  - WordArt Dönüşümü
-  - 3D Efekti
-  - Dış Gölge Efekti
-  - İç Gölge Efekti
-  - C++
-  - Aspose.Slides
-description: "Aspose.Slides for C++'ta WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım rehber, geliştiricilerin C++'ta profesyonel metinle sunumları iyileştirmesine yardımcı olur."
+- WordArt
+- WordArt Oluştur
+- WordArt Şablonu
+- WordArt Efekti
+- Gölge Efekti
+- Yansıma Efekti
+- Parıltı Efekti
+- WordArt Dönüşümü
+- 3B Efekti
+- Dış Gölge Efekti
+- İç Gölge Efekti
+- C++
+- Aspose.Slides
+description: "Aspose.Slides for C++ içinde WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım kılavuz, geliştiricilerin C++ ile profesyonel metinle sunumları geliştirmelerine yardımcı olur."
 ---
 ## **Genel Bakış**
 
-WordArt efektleri, metni dolgu, kenarlık, gölge, yansıma, parıltı, dönüşüm ve 3D biçimlendirme ile biçimlendirmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for C++ kullanarak PowerPoint sunumlarında bu efektleri oluşturmayı ve özelleştirmeyi açıklar.
+WordArt efektleri, metni dolgu, kenarlık, gölge, yansıma, parıltı, dönüşüm ve 3B biçimlendirme ile stilize etmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for C++ kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturacağınızı ve özelleştireceğinizi açıklar.
 
 ## **Basit bir WordArt Şablonu Oluşturun ve Metne Uygulayın**
 
-Aşağıdaki örnekler, metin, yazı tipi, desen dolgu ve kenarlık ayarlanarak basit bir WordArt stili oluşturur.
+Aşağıdaki örnekler, metni, yazı tipini, desen dolgusunu ve konturu ayarlayarak basit bir WordArt stili oluşturur.
 
-Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; herhangi bir girdi dosyasına ihtiyaç yoktur. İlk örnek, metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsindendir:
+Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; herhangi bir giriş dosyasına ihtiyaç yoktur. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şekil konumu ve boyutları nokta cinsindendir:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Biçimlendirmenin daha belirgin olması için yazı tipini Arial Black ve 36 puan olarak ayarlayın:
+Yazı tipini, biçimlendirmeyi daha belirgin hâle getirmek için 36 puan Arial Black yapın:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Bir [SmallGrid](https://reference.aspose.com/slides/tr/cpp/aspose.slides/patternstyle/) deseni uygulayın; ön planı koyu turuncu, arka planı beyaz olsun ve ardından 1 puan genişliğinde siyah bir metin kenarlığı ekleyin:
+Koyu turuncu ön plan ve beyaz arka plan ile bir [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin konturu ekleyin:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -138,19 +138,19 @@ lineFillFormat->set_FillType(FillType::Solid);
 lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 ```
 
-Elde edilen metin:
+Oluşan metin:
 
 ![Basit WordArt şablonu](WordArt_template.png)
 
 ## **Diğer WordArt Efektlerini Uygula**
 
-Aşağıdaki örnekler, gölgeler, yansımalar, parıltılar, dönüşümler ve 3D efektlerini metne nasıl uygulayacağınızı gösterir.
+Aşağıdaki örnekler, metne gölgeler, yansımalar, parıltılar, dönüşümler ve 3B efektler eklemeyi gösterir.
 
 ### **Dış Gölge Efektlerini Uygula**
 
-Bir dış gölge, metnin arkasına gölge ekleyerek derinlik kazandırır. Rengini, yönünü, uzaklığını, bulanıklaştırma yarıçapını, ölçeğini ve eğimini özelleştirebilirsiniz.
+Bir dış gölge, metnin arkasına gölge ekleyerek derinlik kazandırır. Renk, yön, mesafe, bulanıklık yarıçapı, ölçek ve eğim gibi özellikleri özelleştirebilirsiniz.
 
-Bu örnek, [EnableOuterShadowEffect](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) metodunu çağırır ve 4 puan bulanıklaştırma yarıçapı, 230 derece yön ve 30 puan uzaklıkta siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay eğim ise 20 derece eğilir. Alfa dönüşümü opaklığı %32 olarak belirler:
+Bu örnek, [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) metodunu çağırır ve 4 puan bulanıklık yarıçapı, 230 derece yön ve 30 puan mesafe ile siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay eğim ise 20 derece eğim verir. Alfa dönüşümü opaklığı %32 olarak ayarlar:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -203,20 +203,20 @@ outerShadowEffect->set_SkewVertical(0);
 outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOperation::SetAlpha, 0.32f);
 ```
 
-Elde edilen metin:
+Oluşan metin:
 
 ![Dış Gölge efekti](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Dış ve ön ayarlı gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
-- Dış ve iç gölgeler aynı anda kullanıldığında, oluşan efekt PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki katına çıkar, PowerPoint 2007'de ise yalnızca dış gölge uygulanır.
+- Dış ve hazır gölgeler birlikte kullanıldığında yalnızca dış gölge uygulanır.
+- Dış ve iç gölgeler aynı anda kullanılırsa, sonuç PowerPoint sürümüne bağlıdır. Örneğin PowerPoint 2013'te efekt iki kat olurken, PowerPoint 2007'de yalnızca dış gölge uygulanır.
 {{% /alert %}}
 
 ### **Yansıma Efektlerini Uygula**
 
-Bir yansıma, metnin ayna gibi bir kopyasını oluşturur. Konumunu, ölçeğini, bulanıklığını ve opaklığını ayarlayarak görünümünü kontrol edebilirsiniz.
+Yansıma, metnin aynalı bir kopyasını oluşturur. Konum, ölçek, bulanıklık ve opaklığı ayarlayarak görünümünü kontrol edebilirsiniz.
 
-Bu örnek, [EnableReflectionEffect](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) metodunu çağırır ve yansımayı dikey olarak -100% ölçekle ters çevirir. 0,5 puan bulanıklaştırma yarıçapı ve 4,72 puan uzaklık kullanır. Opaklık, yansımanın %0 konumundan %60 konumuna kadar %60'tan %0,9'a düşer:
+Bu örnek, [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) metodunu çağırır ve yansımayı -100% ölçekle dikey olarak ters çevirir. 0,5 puan bulanıklık yarıçapı ve 4,72 puan mesafe kullanır. Opaklık, yansıma boyunca %0 ile %60 arasında %60'tan %0,9'a düşer:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -266,15 +266,17 @@ reflectionEffect->set_EndReflectionOpacity(0.9f);
 reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 ```
 
-Elde edilen metin:
+Oluşan metin:
 
 ![Yansıma efekti](reflection_effect.png)
 
+Gradient konumları, opaklık değerleri ve solma açıları için görsel karşılaştırma görmek üzere [Yansıma Solmasını Kontrol Et](/slides/tr/cpp/shape-effect/#control-the-reflection-fade).
+
 ### **Parıltı Efektlerini Uygula**
 
-Bir parıltı, metnin etrafına yumuşak renkli bir kenarlık ekler. Rengini, opaklığını ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
+Parıltı, metnin etrafına yumuşak renkli bir kontur ekler. Renk, opaklık ve yarıçapı ayarlayarak efekti kontrol edebilirsiniz.
 
-Bu örnek, [EnableGlowEffect](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ieffectformat/enablegloweffect/) metodunu çağırır ve %54 opaklıkta, 7 puan yarıçapta kırmızı bir parıltı uygular:
+Bu örnek, [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) metodunu çağırır ve %54 opaklıkta 7 puan yarıçapı olan kırmızı bir parıltı uygular:
 
 ```cpp
 #include <drawing/color.h>
@@ -321,15 +323,15 @@ glowEffect->get_Color()->get_ColorTransform()->Add(ColorTransformOperation::SetA
 glowEffect->set_Radius(7);
 ```
 
-Elde edilen metin:
+Oluşan metin:
 
 ![Parıltı efekti](glow_effect.png)
 
 ### **WordArt Dönüşümlerini Uygula**
 
-WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya şekillendirebilir.
+WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya eğebilir.
 
-[İTextFrameFormat::set_Transform](https://reference.aspose.com/slides/tr/cpp/aspose.slides/itextframeformat/set_transform/) yöntemini [ArchUpPour](https://reference.aspose.com/slides/tr/cpp/aspose.slides/textshapetype/) değerine ayarlayarak tüm metin çerçevesini yukarı doğru eğebilirsiniz:
+[ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) özelliğini [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) olarak ayarlayarak tüm metin çerçevesini yukarı doğru eğebilirsiniz:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -353,19 +355,19 @@ textFrame->set_Text(u"Aspose.Slides");
 textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 ```
 
-Elde edilen metin:
+Oluşan metin:
 
 ![WordArt dönüşümü](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for C++ önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/tr/cpp/aspose.slides/textshapetype/) sunar.
+Aspose.Slides for C++ önceden tanımlanmış bir dizi [dönüşüm türleri](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) sağlar.
 {{% /alert %}}
 
-### **Şekillere ve Metne 3D Efektleri Uygula**
+### **Şekillere ve Metne 3B Efektler Uygula**
 
-Bir şekle veya metnine 3D efektler uygulayabilirsiniz. Kenar yuvarlamaları, ekstrüzyon, aydınlatma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
+Bir şekle veya metnine 3B efektler ekleyebilirsiniz. Kavisler, ekstrüzyon, aydınlatma ve kamera ayarları sonuç görünümünü belirler.
 
-Aşağıdaki örnek, [IThreeDFormat](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ithreedformat/) kullanarak dikdörtgene dairesel kenar yuvarlamaları, turuncu ekstrüzyon ve koyu kırmızı kontur ekler. Kenar yuvarlama ölçüleri, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve perspektif kamera görünümünü belirler:
+Aşağıdaki örnek, [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) kullanarak dikdörtgene dairesel kavisler, turuncu ekstrüzyon ve koyu kırmızı kontur ekler. Kavis boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik nokta cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve bir perspektif kamera görünümü tanımlar:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -422,11 +424,11 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-Elde edilen şekil:
+Oluşan şekil:
 
-![şekil 3D efekti](shape_3D_effect.png)
+![Şekil 3B efekti](shape_3D_effect.png)
 
-Bu örnek, [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/tr/cpp/aspose.slides/itextframeformat/get_threedformat/) aracılığıyla metne benzer bir 3D biçimlendirme uygular. Daha küçük kenar yuvarlamaları harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik kazandırır:
+Bu örnek, [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/) aracılığıyla metne benzer bir 3B biçimlendirme uygular. Küçük kavisler harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik kazandırır:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -486,36 +488,36 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-Elde edilen metin:
+Oluşan metin:
 
-![metin 3D efekti](text_3D_effect.png)
+![Metin 3B efekti](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Metne veya şekillere 3D efektlerinin uygulanması ve bu efektler arasındaki etkileşim belirli kurallara tabidir. Metni ve onu içeren şekli içeren bir sahneyi düşünün. Bir 3D efekt, nesnenin 3D temsilini ve yer aldığı sahneyi içerir.
+Metne veya şekline uygulanan 3B efektlerin ve bu efektlerin etkileşiminin belirli kuralları vardır. Metni ve içinde bulunduğu şekli içeren bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsilini ve yerleştirildiği sahneyi içerir.
 
-- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi öncelikli olur ve metnin sahnesi yok sayılır.
-- Şeklin kendi sahnesi yok ama bir 3D temsili varsa, metnin sahnesi kullanılır.
-- Şeklin hiç 3D efekti yoksa, düz olarak ele alınır ve 3D efekt yalnızca metne uygulanır.
+- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi önceliklidir ve metnin sahnesi göz ardı edilir.
+- Şeklin kendi sahnesi yoksa ancak bir 3B temsili varsa, metnin sahnesi kullanılır.
+- Şeklin hiç 3B efekti yoksa, düz kabul edilir ve 3B efekt yalnızca metne uygulanır.
 
-Bu davranışlar, [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ithreedformat/get_lightrig/) ve [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ithreedformat/get_camera/) yöntemleriyle ilgilidir.
+Bu davranışlar, [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) ve [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/) yöntemleriyle ilgilidir.
 {{% /alert %}}
 
-Metni düz ve okunaklı tutarken şeklin 3D formatlamasını korumak için, hem ayarların karşılaştırmasını hem de tam bir C++ örneğini görmek üzere [Keep Text Flat on a 3D Shape](/slides/tr/cpp/3d-presentation/) sayfasına bakın.
+Metni düz ve okunabilir tutarken şeklin 3B biçimlendirmesini korumak için [Metni 3B Şekilde Düz Tut](/slides/tr/cpp/3d-presentation/) sayfasındaki karşılaştırmaya ve tam C++ örneğine bakın.
 
 ## **SSS**
 
-**WordArt efektlerini farklı yazı tipleri veya betiklerle (ör. Arapça, Çince) kullanabilir miyim?**
+**WordArt efektlerini farklı yazı tipleri veya diller (ör. Arapça, Çince) ile kullanabilir miyim?**
 
-Evet, Aspose.Slides for C++ Unicode’u destekler ve tüm büyük yazı tipleri ve betiklerle çalışır. Gölge, dolgu ve kenarlık gibi WordArt efektleri dil bağımsız olarak uygulanabilir; ancak yazı tipi bulunabilirliği ve render alma sistemdeki yazı tiplerine bağlı olabilir.
+Evet, Aspose.Slides for C++ Unicode destekler ve tüm ana yazı tipleri ve dillerle çalışır. WordArt efektleri gölge, dolgu ve kontur gibi dilden bağımsız uygulanabilir; ancak yazı tipi bulunabilirliği ve renderlama sistem yazı tiplerine bağlıdır.
 
-**WordArt efektlerini slayt ana düzeni (master) öğelerine uygulayabilir miyim?**
+**WordArt efektlerini slayt master öğelerine uygulayabilir miyim?**
 
-Evet, ana slayt düzenindeki şekillere, başlık yer tutucularına, alt bilgi alanlarına veya arka plan metnine WordArt efektleri uygulayabilirsiniz. Ana düzente yapılan değişiklikler ilişkili tüm slaytlara yansır.
+Evet, başlık yer tutucuları, altbilgiler veya arka plan metni dahil olmak üzere master slaytlardaki şekillere WordArt efektleri uygulayabilirsiniz. Master düzeninde yapılan değişiklikler ilgili tüm slaytlara yansır.
 
 **WordArt efektleri sunum dosya boyutunu etkiler mi?**
 
-Biraz. Gölge, parıltı ve degrade dolgu gibi WordArt efektleri, ek biçimlendirme meta verileri eklediği için dosya boyutunu hafifçe artırabilir, ancak fark genellikle ihmal edilebilir düzeydedir.
+Biraz. Gölge, parıltı ve degrade dolgu gibi WordArt efektleri, ek biçimlendirme meta verileri eklediği için dosya boyutunu hafifçe artırabilir, ancak fark genellikle önemsizdir.
 
-**Sunumu kaydetmeden WordArt efektlerinin sonucunu ön izleyebilir miyim?**
+**Sunumu kaydetmeden WordArt efektlerinin sonucunu önizleyebilir miyim?**
 
-Evet, [ISlide::GetImage](https://reference.aspose.com/slides/tr/cpp/aspose.slides/islide/getimage/) kullanarak WordArt içeren slaytları görüntülere (ör. PNG, JPEG) renderleyebilir veya [IShape::GetImage](https://reference.aspose.com/slides/tr/cpp/aspose.slides/ishape/getimage/) ile tek tek şekilleri renderleyebilirsiniz. Bu sayede sunumu kaydetmeden veya dışa aktarmadan önce bellekte veya ekranda sonucu ön izleyebilirsiniz.
+Evet, [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/) kullanarak WordArt içeren slaytları görüntülere (PNG, JPEG vb.) ya da [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) ile bireysel şekilleri görüntülere dönüştürebilirsiniz. Bu sayede tam sunumu kaydetmeden veya dışa aktarmadan bellekte ya da ekranda sonucu önizleyebilirsiniz.

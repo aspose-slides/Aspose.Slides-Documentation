@@ -8,7 +8,7 @@ keywords:
 - 図形効果
 - 影効果
 - 反射効果
-- 発光効果
+- グロー効果
 - ソフトエッジ効果
 - 効果フォーマット
 - PowerPoint
@@ -17,27 +17,27 @@ keywords:
 - Aspose.Slides
 description: "Aspose.Slides for Java を使用して高度な図形効果で PPT および PPTX ファイルを変換し、数秒で印象的でプロフェッショナルなスライドを作成します。"
 ---
-## **はじめに**
+## **導入**
 
-PowerPoint の効果は図形を目立たせるために使用できますが、[塗りつぶし](/slides/ja/java/shape-formatting/#gradient-fill)や輪郭とは異なります。PowerPoint の効果を使用すると、図形にリアルな反射を作成したり、図形の発光を広げたりすることができます。
+PowerPoint の効果は、図形を目立たせるために使用できますが、[fills](/slides/ja/java/shape-formatting/#gradient-fill) やアウトラインとは異なります。PowerPoint の効果を使用すると、図形に説得力のある反射を作成したり、図形のグローを広げたりできます。
 
 ![図形効果](shape-effect.png)
 
-PowerPoint では、図形に適用できる 6 つの効果が提供されています。1 つまたは複数の効果を図形に適用できます。
+PowerPoint には、図形に適用できる 6 つの効果が用意されています。1 つまたは複数の効果を図形に適用できます。
 
-効果の組み合わせの中には、他より見栄えが良いものがあります。そのため、PowerPoint は **Preset** の下にオプションを提供しています。Preset オプションは、見栄えが良いと分かっている 2 つ以上の効果の組み合わせです。これにより、プリセットを選択するだけで、さまざまな効果をテストしたり組み合わせたりして良い組み合わせを探す時間を節約できます。
+効果の組み合わせの中には、他よりも見栄えが良いものがあります。そのため、PowerPoint では **Preset** の下にオプションが用意されています。Preset オプションは、2 つ以上の効果の組み合わせで、見栄えが良いと知られているものです。このように、プリセットを選択するだけで、さまざまな効果をテストしたり組み合わせたりして、良い組み合わせを探す時間を節約できます。
 
-Aspose.Slides は、PowerPoint プレゼンテーションの図形に同じ効果を適用できるように、[EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) クラスのプロパティとメソッドを提供します。
+Aspose.Slides は、[EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/) クラスのプロパティとメソッドを提供し、PowerPoint プレゼンテーションの図形に同じ効果を適用できます。
 
-## **影効果の適用**
+## **シャドウ効果の適用**
 
-Aspose.Slides for Java は、図形に対して外側と内側の影をサポートしています。影の色、方向、距離、ぼかし半径をカスタマイズして、プレゼンテーションのデザインに合わせることができます。
+Aspose.Slides for Java は、図形に対して外部シャドウと内部シャドウをサポートしています。色、方向、距離、ぼかし半径をカスタマイズして、プレゼンテーションのデザインに合わせることができます。
 
-### **外側の影の適用**
+### **外部シャドウの適用**
 
-外側の影を使用すると、カードやパネルがスライドの背景から際立ちます。影は図形のエッジを超えて広がり、図形がスライド上に浮き上がっているように見えます。影の色、方向、距離、ぼかし半径を調整して、テンプレートの照明やスタイルに合わせます。
+外部シャドウを使用すると、カードやパネルがスライドの背景に対して際立ちます。シャドウは図形のエッジの外側に広がり、図形がスライド上に浮き上がっているように見せます。色、方向、距離、ぼかし半径を調整して、テンプレートの照明やスタイリングに合わせます。
 
-この Java コードは、長方形に [外側の影効果](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) を適用する方法を示しています:
+この Java コードは、長方形に [outer shadow effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) を適用する方法を示しています：
 
 ```java
 import com.aspose.slides.*;
@@ -61,11 +61,11 @@ try {
 
 ![シャドウ効果](shadow_effect.png)
 
-#### **図形が回転するときの影の方向の制御**
+#### **図形が回転したときのシャドウ方向の制御**
 
-デフォルトでは、外側の影は図形と共に回転します。回転が異なる図形でも同じ方向から照らされているようにするには、`false` を指定して [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) を呼び出し、[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) で影の方向を同じにします。
+デフォルトでは、外部シャドウは図形とともに回転します。同じ方向から光が当たっているように見せるため、`false` を指定して [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) を呼び出し、[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-) でシャドウの方向を統一します。
 
-この例では、右方向に 42 ポイントずらした灰色の影を持つ青い矢印を 2 本作成します (0°)。その後、スライドを複製し、両方の矢印を時計回りに 90° 回転させます。
+この例では、2 本の青い矢印を作成し、右に 42 ポイントオフセットした灰色のシャドウ (0°) を付けます。次にスライドを複製し、両方の矢印を時計回りに 90° 回転させます。
 
 ```java
 import com.aspose.slides.*;
@@ -103,17 +103,17 @@ try {
 }
 ```
 
-2 枚目のスライドでは、左側の矢印の影は下向きに投影され、右側の矢印の影は依然として右向きのままです。設定された方向は両方の影で 0° のままです。
+2 枚目のスライドでは、左側の矢印のシャドウは下向きに投影され、右側の矢印のシャドウは右向きのままです。設定された方向は両方のシャドウで 0° のままです。
 
-![PowerPoint の 90° 回転前後の表示。両方の影は右側から開始し、回転後、左矢印の影は下に移動し、右矢印の影は右側に残ります。](arrow-shadow-rotation.png)
+![90° 回転前後の PowerPoint 描画。両方のシャドウは右側から開始。回転後、左矢印の下にシャドウが移動し、右矢印は右側のまま。](arrow-shadow-rotation.png)
 
-### **内側の影の適用**
+### **内部シャドウの適用**
 
-テンプレートのビジュアルスタイルを再現する際は、内側の影を使用してカードやパネルに凹んだ外観を与えます。外側の影は図形の外側に広がり浮き上がって見えるのに対し、内側の影はエッジの内部を陰影付けします。
+テンプレートのビジュアルスタイリングを再現する場合、内部シャドウを使用してカードやパネルにくぼんだ外観を付けます。外部シャドウは図形の外側に広がり、浮き上がって見えますが、内部シャドウはエッジの内側を陰影付けします。
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) を呼び出し、その後 [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--) が返す影を設定します。ぼかし半径を大きくすると、エッジがより柔らかくなります。
+[enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--) を呼び出し、次に [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--) が返すシャドウを設定します。ぼかし半径の値が大きいほど、エッジは柔らかくなります。
 
-この Java の例は、淡い青色のカードに濃い灰色の内側の影を付けて PPTX ファイルとして保存します。影の方向は 225 度、距離は 7 ポイント、ぼかし半径は 6 ポイントです:
+この Java の例は、淡い青のカードに濃い灰色の内部シャドウを付け、PPTX ファイルとして保存します。シャドウ方向は 225 度、距離は 7 ポイント、ぼかし半径は 6 ポイントです：
 
 ```java
 import com.aspose.slides.*;
@@ -141,15 +141,15 @@ try {
 }
 ```
 
-![内側の影が付いた淡い青い長方形](inner_shadow_effect.png)
+![内部シャドウ付きの淡い青の長方形](inner_shadow_effect.png)
 
-内側の影を削除するには、対象図形の effect format で [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) を呼び出します。
+内部シャドウを削除するには、図形の effect format 上で [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) を呼び出します。
 
-### **プリセット影の適用、変更、削除**
+### **プリセットシャドウの適用、変更、削除**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) を呼び出し、[setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) を使って [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/) を選択します。同じ図形上でプリセットを変更するとスタイルを切り替えられます。塗りつぶしと輪郭は保持したまま影を削除するには、[disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) を呼び出します。
+[enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) を呼び出し、[setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) で [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/) を選択します。スタイルを切り替えるには、同じ図形の preset を変更します。[disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) を呼び出すと、塗りつぶしとアウトラインは保持したままシャドウだけを削除できます。
 
-この例は、1 つのスライド上に 4 つの段階を並べて示しています。両方の影は 10 ポイントずらしています。方向が 225° の場合、最初の影は長方形の左上に配置され、45° の場合、2 番目の影は右下に配置されます。
+この例は、1 枚のスライド上で 4 つの段階を横並びで示しています。両方のシャドウは 10 ポイントオフセットです。225° の方向は最初のシャドウを長方形の左上に、45° の方向は二番目のシャドウを右下に配置します。
 
 ```java
 import com.aspose.slides.*;
@@ -194,15 +194,15 @@ try {
 }
 ```
 
-| 元 | 最初のプリセット | 2番目のプリセット | 削除後 |
+| 元の状態 | 最初のプリセット | 2 番目のプリセット | 削除後 |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![影なし](preset_shadow_original.png) | ![左上ドロップシャドウ](preset_shadow_top_left.png) | ![右下ドロップシャドウ](preset_shadow_bottom_right.png) | ![削除後の影なし](preset_shadow_removed.png) |
 
 ## **反射効果の適用**
 
-Aspose.Slides for Java で反射効果を適用するには、図形に鏡面のような反射を追加し、距離、透明度、サイズなどのパラメータを調整します。この効果により、図形がより洗練された外観になり、プレゼンテーションの美しさが向上します。シンプルなコードで簡単に実装でき、複数の要素に素早く適用できるため、一貫したデザインが実現します。
+Java 用 Aspose.Slides で反射効果を適用するには、図形に鏡面のような反射を追加し、距離、透明度、サイズなどのパラメータを調整します。この効果は、図形に洗練された外観を付与し、プレゼンテーションの美観を向上させます。シンプルなコードで簡単に実装でき、複数の要素に一貫したデザインを迅速に適用できます。
 
-この Java コードは、図形に [反射効果](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) を適用する方法を示しています:
+この Java のコードは、図形に [reflection effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) を適用する方法を示しています：
 
 ```java
 import com.aspose.slides.*;
@@ -226,11 +226,68 @@ try {
 
 ![反射効果](reflection_effect.png)
 
-## **発光効果の適用**
+### **反射フェードの制御**
 
-Aspose.Slides for Java で図形に発光効果を適用するには、図形の周囲に柔らかく光るオーラを加え、色やサイズなどのプロパティを調整します。この効果は図形を際立たせ、プレゼンテーションに魅力的で目を引くビジュアル要素を追加します。最小限のコードで簡単に実装でき、スライド全体の見栄えを向上させます。
+[setStartPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartPosAlpha-float-) と [setEndPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndPosAlpha-float-) は、フェードの開始位置と終了位置をグラデーションの距離のパーセンテージで指定します。[setStartReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) と [setEndReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) は、これらの位置での反射の不透明度を指定します。たとえば、開始位置が 0%、終了位置が 50%、不透明度がそれぞれ 80% と 0% の場合、反射は 80% の不透明度で開始し、グラデーションの途中で完全に透明になります。
 
-この Java の例は、図形に [発光効果](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) を適用する方法を示しています:
+[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setDirection-float-) は、反射が図形からどの角度でオフセットされるかを設定します。[setFadeDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setFadeDirection-float-) は、透明度が変化する角度を設定します。この例では、5 つの反射すべてを長方形の下に配置し、スケール、距離、ぼかしは同一に保ちます。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // 開始位置（%）、終了位置（%）、開始不透明度（%）、終了不透明度（%）、フェード角度（度）。
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![5 つのラベル付き長方形と反射](reflection_fade.png)
+
+- **ベースライン。** 透明度は 80% から 0% へ、反射の全高さにわたって減少します。
+- **開始遅延。** 上半分は 80% の不透明度のままです。フェードは半分の位置から始まります。
+- **終了早め。** 反射は半分の位置で 0% の不透明度に達し、下半分は透明になります。
+- **異なる不透明度。** フェードは全高さにわたり、開始は 50% の不透明度、終了は 25% で、下端が見える状態です。
+- **水平フェード。** 左端のベースラインと比較してください。両方の反射は 90° 下向きにオフセットされています。フェード角度を 90° から 0° に変更すると、グラデーションが右向きになります。
+
+## **グロー効果の適用**
+
+Java 用 Aspose.Slides で図形にグロー効果を適用すると、図形の周囲に柔らかく光るオーラを追加でき、色やサイズなどのプロパティを調整できます。この効果は図形を際立たせ、プレゼンテーションに魅力的で目を引くビジュアル要素を加えます。最小限のコードで簡単に実装でき、スライド全体の外観を向上させます。
+
+この Java のコードは、図形に [glow effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) を適用する方法を示しています：
 
 ```java
 import com.aspose.slides.*;
@@ -251,13 +308,13 @@ try {
 }
 ```
 
-![発光効果](glow_effect.png)
+![グロー効果](glow_effect.png)
 
 ## **ソフトエッジ効果の適用**
 
-Aspose.Slides for Java でソフトエッジ効果を適用すると、図形のエッジ周辺に滑らかでぼかされた移行を作成できます。この効果は、より繊細で洗練された外観を加え、柔らかい外観が必要なデザインに最適です。半径などのパラメータを簡単に調整して、プレゼンテーション内のさまざまな図形に目的の効果を実現できます。
+Java 用 Aspose.Slides でソフトエッジ効果を適用すると、図形のエッジ周辺に滑らかでぼやけた遷移を作成できます。この効果は、穏やかで柔らかい外観が必要なデザインに最適で、半径などのパラメータを簡単に調整して、プレゼンテーション内のさまざまな図形に目的の効果を実現できます。
 
-この Java の例は、図形に [ソフトエッジ効果](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) を適用する方法を示しています:
+この Java のコードは、図形に [soft edges effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) を適用する方法を示しています：
 
 ```java
 import com.aspose.slides.*;
@@ -280,15 +337,15 @@ try {
 
 ## **ぼかし効果の適用**
 
-形状のぼかしを使用すると、形状を編集可能なまま塗りつぶしと輪郭を柔らかくできます。図形の effect format で [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) を呼び出します。半径はポイント (1/72 インチ) で測定され、負でない値を使用し、値が大きいほど強いぼかしになります。半径を 0 にすると外観は変わりません。
+シェイプぼかしを使用すると、図形の塗りつぶしとアウトラインを柔らかくしながら、図形は編集可能なままです。図形の effect format で [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) を呼び出します。半径はポイント (1/72 インチ) で測定し、非負の値を使用します。値が大きいほど強いぼかしになります。半径を 0 にすると外観は変更されません。
 
-[getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) 設定は効果の可視範囲を制御します。`false` の場合、ぼかしは元の描画領域（輪郭を含む）にクリップされます。`true` の場合、ぼかしはその領域を超えて広がります。どちらの設定も図形の位置やサイズは変更しません。
+[getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) 設定は、効果の表示範囲を制御します。`false` の場合、ぼかしは元の描画範囲 (アウトラインを含む) にクリップされます。`true` の場合、ぼかしはその範囲を超えて広がります。どちらの設定も図形の位置やサイズは変更しません。
 
-以下の比較では、塗りつぶし、輪郭、図形のサイズをすべて同じにしています。上段は `grow = false`、下段は `grow = true` を使用しています。
+以下の比較は、塗りつぶし、アウトライン、図形サイズをすべて同じにしたものです。上段は `grow = false`、下段は `grow = true` です。
 
-![ぼかし半径 5 ポイントと 15 ポイント、grow 無効・有効の比較](shape_blur_comparison.png)
+![ぼかし半径 5 ポイントと 15 ポイント、grow 無効・有効の元の長方形比較](shape_blur_comparison.png)
 
-この Java の例は、オレンジ色の長方形に濃い青の輪郭を付け、5 ポイントのぼかしを適用し、さらに [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) を再度呼び出して 15 ポイントのぼかしに更新します。両方のぼかし状態を保存し、その後 [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) を呼び出してぼかしなしの形状を保存します。
+この Java の例は、オレンジの長方形に濃い青のアウトラインを付け、5 ポイントのぼかしを適用し、次に [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) を再度呼び出して 15 ポイントのぼかしに更新します。両方のぼかし状態を保存し、[disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) を呼び出してぼかしなしの図形を保存します。
 
 ```java
 import com.aspose.slides.*;
@@ -318,13 +375,13 @@ try {
 }
 ```
 
-形状のぼかしは塗りつぶしと輪郭の両方に影響します。ソフトエッジ効果は図形のエッジをフェードさせ、影のぼかしは影だけを柔らかくします。画像変換効果は画像コンテンツに対して動作しますが、この例は形状を画像に変換せず、shape の effect format に直接ぼかしを適用しています。
+シェイプぼかしは塗りつぶしとアウトラインの両方に影響します。ソフトエッジ効果は図形のエッジをフェードさせ、シャドウぼかしはシャドウだけを柔らかくします。画像変換効果は画像コンテンツに適用されますが、この例では図形を画像に変換せず、直接シェイプの effect format にぼかしを適用しています。
 
 ## **塗りつぶしオーバーレイの適用**
 
-図形の [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) メソッドは基本的な塗り設定を返します。[enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) を呼び出して 2 番目の塗りを追加します。[getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) が返すオーバーレイに対して [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) を使用し、オーバーレイの色を設定します。その [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) メソッドは、2 つの塗りをどのように組み合わせるかを制御する [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) の値を受け取ります。
+図形の [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) メソッドは、基本的な塗りつぶし設定を返します。[enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) を呼び出すと、2 番目の塗りつぶしが追加されます。[getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) が返すオーバーレイ上で [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) を呼び出し、オーバーレイの色を設定します。その [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) メソッドは、2 つの塗りつぶしがどのように結合するかを制御する [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) の値を受け取ります。
 
-この例では、比較のために元の青い長方形を保持します。コピーにソリッドコーラルのオーバーレイを適用し、次のコピーではブレンドモードだけを変更します。最後のコピーでは、[disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) を呼び出してオーバーレイを削除し、基本の塗りを表示します。
+この例は、比較のために元の青い長方形を保持します。コピーにコーラルの単色オーバーレイを適用し、次のコピーではブレンドモードだけを変更します。最後のコピーで [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) を呼び出すと、オーバーレイが削除され、基本塗りつぶしが表示されます。
 
 ```java
 import com.aspose.slides.*;
@@ -361,15 +418,15 @@ try {
 }
 ```
 
-PowerPoint では、`Multiply` は青い長方形を暗くし、`Screen` は明るくします。オーバーレイを削除すると、最後の長方形は元のものと同じになります。
+PowerPoint では、`Multiply` は青い長方形を暗くし、`Screen` は明るくします。オーバーレイを削除した後、最後の長方形は元のものと一致します。
 
-![PowerPoint の 4 つの長方形（左から右へ）：元の青、Multiply で暗くしたもの、Screen で明るくしたもの、オーバーレイ削除後の青](fill_overlay_comparison.png)
+![PowerPoint の 4 つの長方形（左から順に：元の青、Multiply で暗くしたもの、Screen で明るくしたもの、オーバーレイ削除後の青）](fill_overlay_comparison.png)
 
 ## **FAQ**
 
 **同じ図形に複数の効果を適用できますか？**
 
-はい、影、反射、発光などの異なる効果を単一の図形に組み合わせて、よりダイナミックな外観を作ることができます。
+はい、影、反射、グローなど、さまざまな効果を組み合わせて単一の図形に適用し、より動的な外観を作成できます。
 
 **どのような図形に効果を適用できますか？**
 
@@ -377,4 +434,4 @@ PowerPoint では、`Multiply` は青い長方形を暗くし、`Screen` は明�
 
 **グループ化された図形に効果を適用できますか？**
 
-はい、グループ化された図形にも効果を適用できます。その効果はグループ全体に適用されます。
+はい、グループ化された図形全体に効果を適用できます。効果はグループ全体に適用されます。

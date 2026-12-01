@@ -1,35 +1,35 @@
 ---
-title: "Erstellen und Anwenden von WordArt‑Effekten in Node.js"
-linktitle: "WordArt"
+title: WordArt-Effekte in Node.js erstellen und anwenden
+linktitle: WordArt
 type: docs
 weight: 110
 url: /de/nodejs-java/wordart/
 keywords:
 - WordArt
 - WordArt erstellen
-- WordArt‑Vorlage
-- WordArt‑Effekt
-- Schatten‑Effekt
-- Reflexions‑Effekt
-- Leuchte‑Effekt
-- WordArt‑Transformation
-- 3D‑Effekt
-- äußerer Schatten‑Effekt
-- innerer Schatten‑Effekt
+- WordArt-Vorlage
+- WordArt-Effekt
+- Schatteneffekt
+- Spiegelungseffekt
+- Leuchteffekt
+- WordArt-Transformation
+- 3D-Effekt
+- äußerer Schatteneffekt
+- innerer Schatteneffekt
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Erstellen und Anpassen von WordArt‑Effekten in Aspose.Slides für Node.js via Java. Diese Schritt‑für‑Schritt‑Anleitung hilft Entwicklern, Präsentationen mit professionellem Text in Node.js zu verbessern."
+description: "Erstellen und Anpassen von WordArt-Effekten in Aspose.Slides für Node.js via Java. Diese Schritt-für-Schritt-Anleitung hilft Entwicklern, Präsentationen mit professionellem Text in Node.js zu verbessern."
 ---
 ## **Übersicht**
 
-WordArt‑Effekte ermöglichen das Gestalten von Text mit Füllungen, Konturen, Schatten, Reflexionen, Leuchteffekten, Transformationen und 3D‑Formatierung. Dieser Artikel erklärt, wie diese Effekte in PowerPoint-Präsentationen mithilfe von Aspose.Slides für Node.js via Java erstellt und angepasst werden können, ohne dass Microsoft Office installiert ist.
+WordArt-Effekte ermöglichen es Ihnen, Text mit Füllungen, Konturen, Schatten, Spiegelungen, Leuchten, Transformationen und 3D-Formatierung zu gestalten. Dieser Artikel erklärt, wie Sie diese Effekte in PowerPoint-Präsentationen mit Aspose.Slides für Node.js via Java erstellen und anpassen, ohne Microsoft Office installiert zu haben.
 
-## **Einfaches WordArt‑Template erstellen und auf Text anwenden**
+## **Einfaches WordArt-Template erstellen und auf Text anwenden**
 
-Die folgenden Beispiele erstellen einen einfachen WordArt‑Stil, indem sie Text, Schriftart, Musterfüllung und Kontur festlegen.
+Die folgenden Beispiele erstellen einen einfachen WordArt-Stil, indem sie den Text, die Schriftart, die Musterfüllung und die Kontur festlegen.
 
-Jedes Beispiel erstellt eine neue Präsentation und fügt ihrer ersten Folie ein Rechteck hinzu; eine Eingabedatei ist nicht erforderlich. Das erste Beispiel setzt den Text auf "Aspose.Slides". Die Position und Abmessungen der Form werden in Punkten gemessen:
+Jedes Beispiel erstellt eine neue Präsentation und fügt ihrem ersten Folienblatt ein Rechteck hinzu; eine Eingabedatei ist nicht erforderlich. Das erste Beispiel setzt den Text auf "Aspose.Slides". Die Position und Abmessungen der Form werden in Punkten gemessen:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Setze die Schriftart auf Arial Black mit 36 Punkten, um die Formatierung deutlicher zu machen:
+Setzen Sie die Schriftart auf Arial Black mit 36 Punkten, um die Formatierung deutlicher zu machen:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Wende ein [SmallGrid](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/patternstyle/#SmallGrid) Muster mit einem dunkelorangenen Vordergrund und einem weißen Hintergrund an und füge anschließend eine schwarze Textkontur mit einer Breite von 1 Punkt hinzu:
+Wenden Sie ein [SmallGrid](https://reference.aspose.com/slides/nodejs-java/aspose.slides/patternstyle/#SmallGrid) Muster mit einem dunkelorangefarbenen Vordergrund und einem weißen Hintergrund an und fügen Sie anschließend eine schwarze Textkontur mit einer Breite von 1 Punkt hinzu:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -103,17 +103,17 @@ try {
 
 Der resultierende Text:
 
-![The simple WordArt template](WordArt_template.png)
+![Das einfache WordArt-Template](WordArt_template.png)
 
-## **Weitere WordArt‑Effekte anwenden**
+## **Andere WordArt-Effekte anwenden**
 
-Die folgenden Beispiele zeigen, wie Schatten, Reflexionen, Leuchteffekte, Transformationen und 3D‑Effekte auf Text angewendet werden.
+Die folgenden Beispiele zeigen, wie man Schatten, Spiegelungen, Leuchten, Transformationen und 3D-Effekte auf Text anwendet.
 
-### **Äußere Schatteneffekte anwenden**
+### **Außen-Schatten-Effekte anwenden**
 
-Ein äußerer Schatten verleiht Tiefe, indem er einen Schatten hinter dem Text platziert. Sie können seine Farbe, Richtung, Entfernung, Unschärferadius, Skalierung und Schrägstellung anpassen.
+Ein äußerer Schatten verleiht Tiefe, indem er einen Schatten hinter den Text legt. Sie können seine Farbe, Richtung, Entfernung, Unschärferadius, Skalierung und Schrägstellung anpassen.
 
-Dieses Beispiel ruft [enableOuterShadowEffect](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) auf und legt einen schwarzen Schatten mit einem Unschärferadius von 4 Punkten, einer Richtung von 230 Grad und einer Entfernung von 30 Punkten fest. Skalierungswerte von 100 erhalten die Schattengröße, während die horizontale Schrägstellung ihn um 20 Grad kippt. Die Alpha‑Transformation setzt die Deckkraft auf 32 %:
+Dieses Beispiel ruft [enableOuterShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) auf und legt einen schwarzen Schatten mit einem Unschärferadius von 4 Punkten, einer Richtung von 230 Grad und einer Entfernung von 30 Punkten fest. Skalierungswerte von 100 erhalten die Schattengröße, während eine horizontale Schrägstellung ihn um 20 Grad kippt. Die Alpha-Transformation setzt seine Deckkraft auf 32 %:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -148,18 +148,18 @@ try {
 
 Der resultierende Text:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![Der Außen-Schatten-Effekt](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
 - Wenn äußere und voreingestellte Schatten zusammen verwendet werden, wird nur der äußere Schatten angewendet.
-- Wenn äußere und innere Schatten gleichzeitig verwendet werden, hängt der resultierende Effekt von der PowerPoint‑Version ab. Beispiel: In PowerPoint 2013 wird der Effekt verdoppelt, während in PowerPoint 2007 nur der äußere Schatten angewendet wird.
+- Wenn äußere und innere Schatten gleichzeitig verwendet werden, hängt der resultierende Effekt von der PowerPoint-Version ab. Beispielsweise wird der Effekt in PowerPoint 2013 verdoppelt, während in PowerPoint 2007 nur der äußere Schatten angewendet wird.
 {{% /alert %}}
 
-### **Reflexionseffekte anwenden**
+### **Spiegelungs-Effekte anwenden**
 
-Eine Reflexion erzeugt eine gespiegelte Kopie des Textes. Passen Sie Position, Skalierung, Unschärfe und Deckkraft an, um das Erscheinungsbild zu steuern.
+Eine Spiegelung erzeugt eine gespiegelte Kopie des Textes. Passen Sie Position, Skalierung, Unschärfe und Deckkraft an, um das Aussehen zu steuern.
 
-Dieses Beispiel ruft [enableReflectionEffect](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) auf und spiegelt die Reflexion vertikal mit einer Skalierung von -100 %. Es verwendet einen Unschärferadius von 0.5 Punkt und eine Entfernung von 4.72 Punkt. Die Deckkraft nimmt von 60 % auf 0.9 % zwischen den Positionen 0 % und 60 % entlang der Reflexion ab:
+Dieses Beispiel ruft [enableReflectionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) auf und spiegelt die Spiegelung vertikal mit einer Skalierung von -100 % um. Es verwendet einen Unschärferadius von 0,5 Punkten und eine Entfernung von 4,72 Punkten. Die Deckkraft sinkt von 60 % auf 0,9 % zwischen den Positionen 0 % und 60 % entlang der Spiegelung:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -195,13 +195,15 @@ try {
 
 Der resultierende Text:
 
-![The Reflection effect](reflection_effect.png)
+![Der Spiegelungs-Effekt](reflection_effect.png)
 
-### **Leuchteffekte anwenden**
+Für einen visuellen Vergleich von Farbverlaufpositionen, Deckkraftwerten und Verblassungswinkeln siehe [Steuern des Spiegelungs-Fades](/slides/de/nodejs-java/shape-effect/#control-the-reflection-fade).
 
-Ein Leuchteffekt fügt dem Text eine sanfte farbige Kontur hinzu. Passen Sie Farbe, Deckkraft und Radius an, um den Effekt zu steuern.
+### **Glow-Effekte anwenden**
 
-Dieses Beispiel ruft [enableGlowEffect](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) auf und wendet ein rotes Leuchten mit 54 % Deckkraft und einem Radius von 7 Punkten an:
+Ein Glow fügt dem Text eine weiche farbige Kontur hinzu. Passen Sie Farbe, Deckkraft und Radius an, um den Effekt zu steuern.
+
+Dieses Beispiel ruft [enableGlowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) auf und wendet ein rotes Glow mit 54 % Deckkraft und einem Radius von 7 Punkten an:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -230,13 +232,13 @@ try {
 
 Der resultierende Text:
 
-![The Glow effect](glow_effect.png)
+![Der Glow-Effekt](glow_effect.png)
 
-### **WordArt‑Transformationen anwenden**
+### **WordArt-Transformationen anwenden**
 
-WordArt‑Transformationen biegen, strecken oder verzerren einen Textblock.
+WordArt-Transformationen biegen, dehnen oder verzerren einen Textblock.
 
-Setzen Sie [setTransform](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/textframeformat/#setTransform) auf [ArchUpPour](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/textshapetype/#ArchUpPour), um den gesamten Textrahmen nach oben zu krümmen:
+Setzen Sie [setTransform](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTransform) auf [ArchUpPour](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/#ArchUpPour), um den gesamten Textrahmen nach oben zu biegen:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -258,17 +260,17 @@ try {
 
 Der resultierende Text:
 
-![The WordArt transformation](transform_effect.png)
+![Die WordArt-Transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides für Node.js via Java stellt eine Menge vordefinierter [Transformationstypen](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/textshapetype/) bereit.
+Aspose.Slides für Node.js via Java bietet eine Reihe vordefinierter [Transformationstypen](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **3D‑Effekte auf Formen und Text anwenden**
+### **3D-Effekte auf Formen und Text anwenden**
 
-Sie können 3D‑Effekte auf eine Form oder deren Text anwenden. Abschrägungen, Extrusion, Beleuchtung und Kameraeinstellungen bestimmen das resultierende Aussehen.
+Sie können 3D-Effekte auf eine Form oder auf deren Text anwenden. Abschrägungen, Extrusion, Beleuchtung und Kameraeinstellungen steuern das resultierende Aussehen.
 
-Das folgende Beispiel verwendet [ThreeDFormat](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/threedformat/) , um dem Rechteck kreisförmige Abschrägungen, orangefarbene Extrusion und eine dunkelrote Kontur hinzuzufügen. Die Abschrägungsmaße, Extrusionshöhe, Konturbreite und Tiefe werden in Punkten gemessen. Ein Kunststoffmaterial, ausgewogene Beleuchtung, um 40 Grad um die Z‑Achse rotiert, und eine Perspektivkamera definieren das Aussehen:
+Das folgende Beispiel verwendet [ThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/), um dem Rechteck kreisförmige Abschrägungen, orangefarbene Extrusion und eine dunkelrote Kontur hinzuzufügen. Abschrägungabmessungen, Extrusionshöhe, Konturbreite und Tiefe werden in Punkten gemessen. Ein Kunststoffmaterial, ausgewogene Beleuchtung, um 40 Grad um die Z-Achse gedreht, und eine Perspektivkamera definieren das Aussehen:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -311,11 +313,11 @@ try {
 }
 ```
 
-Der resultierende Form:
+Die resultierende Form:
 
-![The shape 3D effect](shape_3D_effect.png)
+![Der 3D-Effekt der Form](shape_3D_effect.png)
 
-Dieses Beispiel wendet eine ähnliche 3D‑Formatierung auf den Text mittels [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) an. Kleinere Abschrägungen formen die Buchstabenränder, während Extrusion und Beleuchtung dem Text Tiefe verleihen:
+Dieses Beispiel wendet über [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) eine ähnliche 3D-Formatierung auf den Text an. Kleinere Abschrägungen formen die Buchstabenränder, während Extrusion und Beleuchtung dem Text Tiefe verleihen:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -361,34 +363,34 @@ try {
 
 Der resultierende Text:
 
-![The text 3D effect](text_3D_effect.png)
+![Der 3D-Effekt des Textes](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Die Anwendung von 3D‑Effekten auf Text oder deren Formen – und die Interaktion zwischen diesen Effekten – wird durch spezifische Regeln gesteuert. Betrachten Sie eine Szene, die sowohl den Text als auch die Form, die ihn enthält, beinhaltet. Ein 3D‑Effekt umfasst die 3D‑Darstellung des Objekts und die Szene, in der es platziert ist.
+Die Anwendung von 3D-Effekten auf Text oder deren Formen – und die Interaktion zwischen diesen Effekten – wird durch spezifische Regeln gesteuert. Betrachten Sie eine Szene, die sowohl Text als auch die ihn enthaltende Form beinhaltet. Ein 3D-Effekt umfasst die 3D-Darstellung des Objekts und die Szene, in der es platziert ist.
 
 - Wenn für sowohl die Form als auch den Text eine Szene festgelegt ist, hat die Szene der Form Vorrang und die Szene des Textes wird ignoriert.
-- Wenn die Form keine eigene Szene hat, aber eine 3D‑Darstellung besitzt, wird die Szene des Textes verwendet.
-- Wenn die Form überhaupt keinen 3D‑Effekt hat, wird sie als flach behandelt und der 3D‑Effekt wird nur auf den Text angewendet.
+- Wenn die Form keine eigene Szene hat, aber eine 3D-Darstellung besitzt, wird die Szene des Textes verwendet.
+- Wenn die Form überhaupt keinen 3D-Effekt hat, wird sie als flach behandelt und der 3D-Effekt wird nur auf den Text angewendet.
 
-Diese Verhaltensweisen beziehen sich auf die Methoden [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/threedformat/#getLightRig) und [ThreeDFormat.getCamera](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/threedformat/#getCamera).
+Diese Verhaltensweisen beziehen sich auf die Methoden [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getLightRig) und [ThreeDFormat.getCamera](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Um den Text flach und lesbar zu halten, während die 3D‑Formatierung der Form beibehalten wird, siehe [Keep Text Flat on a 3D Shape](/slides/de/nodejs-java/3d-presentation/) für einen Vergleich beider Einstellungen und ein vollständiges JavaScript‑Beispiel.
+Um Text flach und lesbar zu halten und gleichzeitig die 3D-Formatierung der Form beizubehalten, siehe [Text flach auf einer 3D-Form halten](/slides/de/nodejs-java/3d-presentation/) für einen Vergleich beider Einstellungen und ein vollständiges JavaScript-Beispiel.
 
 ## **FAQ**
 
-**Kann ich WordArt‑Effekte mit verschiedenen Schriftarten oder Skripten (z. B. Arabisch, Chinesisch) verwenden?**
+**Kann ich WordArt-Effekte mit verschiedenen Schriftarten oder Skripten (z. B. Arabisch, Chinesisch) verwenden?**
 
-Ja, Aspose.Slides für Node.js via Java unterstützt Unicode und funktioniert mit allen gängigen Schriftarten und Skripten. WordArt‑Effekte wie Schatten, Füllung und Kontur können unabhängig von der Sprache angewendet werden, wobei die Verfügbarkeit und Darstellung von Schriftarten von den Systemschriftarten abhängen kann.
+Ja, Aspose.Slides für Node.js via Java unterstützt Unicode und funktioniert mit allen gängigen Schriftarten und Skripten. WordArt-Effekte wie Schatten, Füllungen und Konturen können unabhängig von der Sprache angewendet werden, obwohl die Verfügbarkeit von Schriftarten und die Darstellung vom System abhängen können.
 
-**Kann ich WordArt‑Effekte auf Elemente des Folienmasters anwenden?**
+**Kann ich WordArt-Effekte auf Elemente des Folienmasters anwenden?**
 
-Ja, Sie können WordArt‑Effekte auf Formen in Masterfolien anwenden, einschließlich Titel‑Platzhaltern, Fußzeilen oder Hintergrundtext. Änderungen am Master‑Layout werden auf alle zugehörigen Folien übertragen.
+Ja, Sie können WordArt-Effekte auf Formen in Masterfolien anwenden, einschließlich Titelplatzhaltern, Fußzeilen oder Hintergrundtext. Änderungen am Masterlayout werden in allen zugehörigen Folien übernommen.
 
-**Beeinflussen WordArt‑Effekte die Dateigröße der Präsentation?**
+**Beeinflussen WordArt-Effekte die Dateigröße der Präsentation?**
 
-Leicht. WordArt‑Effekte wie Schatten, Leuchteffekte und Farbverlauf‑Füllungen können die Dateigröße aufgrund zusätzlicher Formatierungs‑Metadaten geringfügig erhöhen, jedoch ist der Unterschied in der Regel vernachlässigbar.
+Leicht. WordArt-Effekte wie Schatten, Leuchten und Verlauffüllungen können die Dateigröße leicht erhöhen, da zusätzliche Formatierungs‑Metadaten hinzugefügt werden, aber der Unterschied ist in der Regel vernachlässigbar.
 
-**Kann ich das Ergebnis von WordArt‑Effekten ansehen, ohne die Präsentation zu speichern?**
+**Kann ich das Ergebnis von WordArt-Effekten ansehen, ohne die Präsentation zu speichern?**
 
-Ja, Sie können Folien mit WordArt in Bilder (z. B. PNG, JPEG) rendern, indem Sie [Slide.getImage](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/slide/#getImage) verwenden, oder einzelne Formen mit [Shape.getImage](https://reference.aspose.com/slides/de/nodejs-java/aspose.slides/shape/#getImage) rendern. So können Sie das Ergebnis im Speicher oder auf dem Bildschirm ansehen, bevor Sie die gesamte Präsentation speichern oder exportieren.
+Ja, Sie können Folien, die WordArt enthalten, zu Bildern (z. B. PNG, JPEG) rendern, indem Sie [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage) verwenden, oder einzelne Formen mit [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) rendern. So können Sie das Ergebnis im Speicher oder auf dem Bildschirm ansehen, bevor Sie die gesamte Präsentation speichern oder exportieren.

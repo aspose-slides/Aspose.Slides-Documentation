@@ -8,34 +8,34 @@ keywords:
 - เอฟเฟกต์รูปร่าง
 - เอฟเฟกต์เงา
 - เอฟเฟกต์การสะท้อน
-- เอฟเฟกต์แสงเรือง
+- เอฟเฟกต์เรืองแสง
 - เอฟเฟกต์ขอบนุ่ม
 - รูปแบบเอฟเฟกต์
 - PowerPoint
 - งานนำเสนอ
 - C++
 - Aspose.Slides
-description: "เปลี่ยนไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ Aspose.Slides สำหรับ C++ — สร้างสไลด์ที่น่าประทับใจและเป็นมืออาชีพในไม่กี่วินาที."
+description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปร่างขั้นสูงโดยใช้ Aspose.Slides สำหรับ C++ — สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในไม่กี่วินาที."
 ---
 ## **บทนำ**
 
-ขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้ทำให้รูปร่างโดดเด่นได้ แต่จะแตกต่างจาก [fills](/slides/th/cpp/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง กระจายแสงเรืองของรูปร่าง เป็นต้น
+แม้ว่าเอฟเฟกต์ใน PowerPoint จะใช้ทำให้รูปร่างโดดเด่นได้ แต่พวกมันแตกต่างจาก [การเติม](/slides/th/cpp/shape-formatting/#gradient-fill) หรือโครงร่าง การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปร่าง กระจายแสงเรืองแสงของรูปร่าง ฯลฯ
 
-![เอฟเฟกต์รูปร่าง](shape-effect.png)
+![ผลกระทบรูปร่าง](shape-effect.png)
 
-PowerPoint มีเอฟเฟกต์ทั้งหมดหกประเภทที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปร่างหนึ่งได้
+PowerPoint มีเอฟเฟกต์หกแบบที่สามารถนำไปใช้กับรูปร่างได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปร่างหนึ่งรูปได้
 
-บางการผสมผสานของเอฟเฟกต์ดูดีขึ้นกว่าการผสมอื่น ๆ ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกใน **Preset** ตัวเลือก Preset คือการผสมผสานของสองหรือหลายเอฟเฟกต์ที่รู้ว่าดูดีร่วมกัน ด้วยวิธีนี้ เมื่อเลือก Preset คุณจะไม่ต้องเสียเวลาทดสอบหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมที่เหมาะสม
+บางการจัดรวมของเอฟเฟกต์ดูดีมากกว่าการจัดอื่น ๆ ด้วยเหตุนี้ PowerPoint มีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset โดยพื้นฐานคือการรวมของสองหรือมากกว่าหนึ่งเอฟเฟกต์ที่รู้ว่าดูดีร่วมกัน วิธีนี้โดยการเลือก Preset คุณจะไม่ต้องเสียเวลาในการทดสอบหรือรวมเอฟเฟกต์ต่าง ๆ เพื่อค้นหาการจัดรวมที่ดี
 
-Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) ที่ทำให้คุณสามารถใช้เอฟเฟกต์เดียวกันกับรูปร่างในงานนำเสนอ PowerPoint ได้
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) ที่ทำให้คุณสามารถนำเอฟเฟกต์เดียวกันไปใช้กับรูปร่างในงานนำเสนอ PowerPoint ได้
 
 ## **ใช้เอฟเฟกต์เงา**
 
-Aspose.Slides for C++ รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับสี ทิศทาง ระยะห่าง และรัศมีเบลอร์ให้ตรงกับการออกแบบของงานนำเสนอของคุณ
+Aspose.Slides for C++ รองรับเงานอกและเงาภายในสำหรับรูปร่าง คุณสามารถปรับแต่งสี ทิศทาง ระยะทาง และรัศมีการเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
 
 ### **ใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นเหนือพื้นหลังสไลด์ เงาจะขยายออกไปนอกขอบของรูปร่าง ทำให้ดูเหมือนรูปร่างลอยขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะห่าง และรัศมีเบลอร์ให้ตรงกับแสงและสไตล์ของเทมเพลตของคุณ
+ใช้เงานอกเพื่อทำให้การ์ดหรือพาเนลโดดเด่นจากพื้นหลังสไลด์ เงาจะขยายออกนอกขอบของรูปร่าง สร้างความรู้สึกว่ารูปร่างนั้นยกขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะทาง และรัศมีการเบลอร์ให้ตรงกับแสงและสไตล์ของเทมเพลตของคุณ
 
 โค้ด C++ นี้แสดงวิธีการใช้ [เอฟเฟกต์เงานอก](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) กับสี่เหลี่ยมผืนผ้า:
 
@@ -71,11 +71,11 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 ![เอฟเฟกต์เงา](shadow_effect.png)
 
-#### **ควบคุมทิศทางเงาเมื่อรูปร่างหมุน**
+#### **ควบคุมทิศทางของเงาขณะรูปร่างหมุน**
 
-โดยค่าเริ่มต้น เงานอกจะหมุนตามรูปร่าง เพื่อให้รูปร่างที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศทางเดียวกัน ให้เรียก [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) ด้วยค่า `false` และใช้ [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) เพื่อกำหนดมุมเงาเดียวกัน
+ตามค่าเริ่มต้น เงานอกจะหมุนตามรูปร่างของมัน เพื่อทำให้รูปร่างที่มีการหมุนต่างกันดูเหมือนถูกส่องจากทิศทางเดียวกัน ให้เรียก [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) ด้วยค่า `false` และใช้ [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) เพื่อกำหนดมุมเดียวกันให้เงาของพวกมัน
 
-ตัวอย่างสร้างลูกศรสองลูกพร้อมเงาสีเทาที่เลื่อนไปทางขวา (0°) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสองลูกที่มีเงาสีเทาเลื่อนไปทางขวา (0°) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-ในสไลด์ที่สอง ลูกศรซ้ายทำเงาตกลงด้านล่าง ในขณะที่ลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
+ในสไลด์ที่สอง ลูกศรซ้ายทำเงาลงด้านล่างในขณะที่ลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่กำหนดยังคงเป็น 0° สำหรับเงาทั้งสอง
 
-![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° เงาทั้งสองเริ่มจากด้านขวา หลังหมุนเงาจะย้ายไปด้านล่างของลูกศรซ้ายและยังคงอยู่ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
+![การแสดงผล PowerPoint ก่อนและหลังการหมุน 90°. เงาทั้งสองเริ่มจากด้านขวา หลังการหมุน เงาจะย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ที่ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
 ### **ใช้เงาภายใน**
 
-เมื่อทำสำเนาการออกแบบของเทมเพลต ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูเหมือนถูกฝังลงไป เงานอกจะยื่นออกนอกรูปร่างและทำให้ดูยกขึ้น ส่วนเงาภายในจะทำให้ขอบในของรูปร่างเป็นเงา
+เมื่อทำสำเนาลักษณะการออกแบบของเทมเพลต ให้ใช้เงาภายในเพื่อให้การ์ดหรือพาเนลดูเหมือนฝังอยู่ภายใน เงานอกจะขยายออกนอกรูปร่างและทำให้ดูยกขึ้น ในขณะที่เงาภายในทำให้ด้านในของขอบมีเงา
 
-เรียก [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) แล้วกำหนดค่า [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) ค่ารัศมีเบลอร์ที่ใหญ่จะทำให้ขอบนุ่มขึ้น
+เรียก [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) แล้วกำหนดค่า [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/) ค่ารัศมีการเบลอร์ที่ใหญ่ขึ้นจะให้ขอบนุ่มขึ้น
 
-ตัวอย่าง C++ นี้สร้างการ์ดสีน้ำเงินอ่อนพร้อมเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX:
+ตัวอย่าง C++ นี้สร้างการ์ดสีฟ้าอ่อนที่มีเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -175,15 +175,15 @@ shadow->set_BlurRadius(6);
 presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![สี่เหลี่ยมสีน้ำเงินอ่อนที่มีเงาภายใน](inner_shadow_effect.png)
+![สี่เหลี่ยมสีฟ้าอ่อนที่มีเงาภายใน](inner_shadow_effect.png)
 
-เพื่อเอาเงาภายในออก ให้เรียก [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) บน EffectFormat ของรูปร่าง
+เพื่อเอาเงาภายในออก ให้เรียก [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) บนรูปแบบเอฟเฟกต์ของรูปร่าง
 
-### **ใช้, เปลี่ยนแและลบเงาตั้งล่วงหน้า**
+### **ใช้, แก้ไข, และลบ Preset Shadow**
 
-เรียก [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) แล้วใช้ [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) เพื่อเปลี่ยนสไตล์ ให้เปลี่ยนพรีเซ็ตบนรูปร่างเดียวกัน หากต้องการลบเงาแต่คงการเติมและเส้นขอบให้เรียก [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/)
+เรียก [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/)และใช้ [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) หากต้องการสลับสไตล์ ให้เปลี่ยน preset บนรูปร่างเดียวกัน เรียก [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) เพื่อลบเงาโดยคงการเติมและโครงร่างไว้
 
-ตัวอย่างนี้เก็บสำเนาของสี่เหลี่ยมในแต่ละขั้นตอน ทั้งสองเงาเลื่อนออก 10 จุด ทิศทาง 225° จะทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° จะทำให้เงาที่สองอยู่ด้านล่างขวา
+ตัวอย่างนี้เก็บสำเนาของสี่เหลี่ยมผืนผ้าในแต่ละขั้นตอน เงาทั้งสองเลื่อนตำแหน่ง 10 pt ทิศทาง 225° ทำให้เงาแรกอยู่เหนือและด้านซ้ายของสี่เหลี่ยม และ 45° ทำให้เงาที่สองอยู่ด้านล่างและด้านขวา
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -250,15 +250,15 @@ textFrame->set_Text(u"No shadow");
 presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 ```
 
-| ต้นฉบับ | พรีเซ็ตแรก | พรีเซ็ตที่สอง | หลังการลบ |
+| ต้นฉบับ | Preset แรก | Preset ที่สอง | หลังการลบ |
 | :---: | :---: | :---: | :---: |
-| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาตกด้านบนซ้าย](preset_shadow_top_left.png) | ![เงาตกด้านล่างขวา](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังการลบ](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **ใช้เอฟเฟ็กต์การสะท้อน**
+## **ใช้เอฟเฟกต์สะท้อน**
 
-เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for C++ คุณสามารถเพิ่มการสะท้อนคล้ายกระจกให้กับรูปร่างโดยปรับพารามิเตอร์เช่น ระยะทาง ความโปร่งใส และขนาด เอฟเฟกต์นี้ช่วยยกระดับความสวยงามของงานนำเสนอโดยทำให้รูปร่างดูเรียบหรูและทันสมัย สามารถทำได้ง่ายด้วยโค้ดไม่กี่บรรทัด ทำให้การนำไปใช้กับหลายองค์ประกอบทำได้อย่างรวดเร็วและสม่ำเสมอ
+เพื่อใช้เอฟเฟกต์สะท้อนใน Aspose.Slides for C++ คุณสามารถเพิ่มการสะท้อนแบบกระจกให้กับรูปร่างโดยปรับพารามิเตอร์เช่น ระยะทาง ความโปร่งใส และขนาด เอฟเฟกต์นี้ช่วยยกระดับความสวยงามของการนำเสนอของคุณโดยทำให้รูปร่างดูเป็นมืออาชีพและหรูหรา ใช้ง่ายด้วยโค้ดง่าย ๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อให้ได้การออกแบบที่สอดคล้องกัน
 
-โค้ด C++ นี้แสดงวิธีการใช้ [เอฟเฟกต์การสะท้อน](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) กับรูปร่าง:
+โค้ด C++ นี้แสดงวิธีการใช้ [เอฟเฟกต์สะท้อน](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) กับรูปร่าง:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -289,13 +289,90 @@ reflectionEffect->set_BlurRadius(2);
 presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 ```
 
-![เอฟเฟกต์การสะท้อน](reflection_effect.png)
+![เอฟเฟกต์สะท้อน](reflection_effect.png)
 
-## **ใช้เอฟเฟ็กต์แสงเรือง**
+### **ควบคุมการจางลงของการสะท้อน**
 
-เพื่อใช้เอฟเฟ็กต์แสงเรืองกับรูปร่างใน Aspose.Slides for C++ คุณสามารถเพิ่มออร่ากระจกอ่อน ๆ รอบรูปร่างโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยให้รูปร่างโดดเด่นและเพิ่มความดึงดูดในสายตาของผู้ชม การใช้งานง่ายด้วยโค้ดสั้น ๆ ทำให้การออกแบบสไลด์ทั้งหมดดูมีชีวิตชีวา
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) และ [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) ระบุ **ตำแหน่ง** ที่การจางเริ่มและจบเป็นเปอร์เซ็นต์ของระยะทางตามไล่สี [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) และ [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) ระบุ **ความทึบ** ของการสะท้อนที่ตำแหน่งเหล่านั้น ตัวอย่างเช่น ด้วยตำแหน่ง 0% และ 50% และความทึบ 80% และ 0% การสะท้อนจะเริ่มที่ความทึบ 80% และกลายเป็นโปร่งใสเต็มที่ครึ่งทางของไล่สี
 
-โค้ด C++ นี้แสดงวิธีการใช้ [เอฟเฟกต์แสงเรือง](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) กับรูปร่าง:
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) กำหนดมุมที่การสะท้อนออฟเซ็ตจากรูปร่าง [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) กำหนดมุมที่ความทึบเปลี่ยน ตัวอย่างวางการสะท้อนทั้งห้าลงใต้สี่เหลี่ยมและคงขนาด ระยะทาง และการเบลอร์ให้เหมือนกัน
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![ห้าสี่เหลี่ยมที่มีป้ายกำกับในแถวเดียว การสะท้อนสี่แรกจางลงด้านล่างและอันสุดท้ายจางไปทางขวา](reflection_fade.png)
+
+ภาพประกอบแสดงการตั้งค่าห้ารูปแบบจากซ้ายไปขวา.
+
+- **Baseline.** ความทึบลดจาก 80% ลงไป 0% ตลอดความสูงเต็มของการสะท้อน.
+- **Later start.** ครึ่งบนคงความทึบ 80% การจางเริ่มที่ครึ่งกลางด้านล่าง.
+- **Earlier end.** การสะท้อนถึงความทึบ 0% ที่ครึ่งทางด้านล่าง ทำให้ครึ่งล่างโปร่งใส.
+- **Different opacities.** การจางครอบคลุมความสูงเต็ม เริ่มที่ความทึบ 50% และจบที่ 25% ทำให้ขอบล่างยังมองเห็นได้.
+- **Horizontal fade.** เปรียบเทียบสี่เหลี่ยมสุดท้ายกับ baseline ที่ซ้ายสุด ทั้งสองการสะท้อนออฟเซ็ตลงด้านล่างที่ 90° การเปลี่ยนมุมจางจาก 90° เป็น 0° ทำให้ไล่สีหันไปทางขวา.
+
+## **ใช้เอฟเฟกต์เรืองแสง**
+
+เพื่อใช้เอฟเฟกต์เรืองแสงกับรูปร่างใน Aspose.Slides for C++ คุณสามารถเพิ่มแสงออร่าอ่อนโยนรอบรูปร่างโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยทำให้รูปร่างโดดเด่นและเพิ่มองค์ประกอบภาพที่น่าสนใจให้กับการนำเสนอของคุณ ใช้ง่ายด้วยโค้ดเพียงเล็กน้อยทำให้ภาพรวมของสไลด์ดูดีขึ้น
+
+โค้ด C++ นี้แสดงวิธีการใช้ [เอฟเฟกต์เรืองแสง](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) กับรูปร่าง:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -326,11 +403,11 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![เอฟเฟกต์แสงเรือง](glow_effect.png)
+![เอฟเฟกต์เรืองแสง](glow_effect.png)
 
-## **ใช้เอฟเฟ็กต์ขอบนุ่ม**
+## **ใช้เอฟเฟกต์ขอบนุ่ม**
 
-เพื่อใช้เอฟเฟ็กต์ขอบนุ่มใน Aspose.Slides for C++ คุณสามารถสร้างการเปลี่ยนแปลงที่นิ่มและเบลอร์รอบขอบของรูปร่าง เอฟเฟกต์นี้ให้รูปลักษณ์ที่ละเอียดอ่อนและสุภาพ เหมาะกับการออกแบบที่ต้องการความอ่อนโยน ปรับพารามิเตอร์เช่น รัศมีได้ง่ายตามต้องการ
+เพื่อใช้เอฟเฟกต์ขอบนุ่มใน Aspose.Slides for C++ คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอร์รอบขอบของรูปร่าง เอฟเฟกต์นี้เพิ่มลุคที่ละเอียดอ่อนและทำให้ดูเป็นระดับมากขึ้น เหมาะสำหรับการออกแบบที่ต้องการลุคอ่อนโยนและนุ่มนวล คุณสามารถปรับพารามิเตอร์เช่น รัศมี เพื่อให้ได้เอฟเฟกต์ที่ต้องการในรูปร่างต่าง ๆ ของการนำเสนอ
 
 โค้ด C++ นี้แสดงวิธีการใช้ [ขอบนุ่ม](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) กับรูปร่าง:
 
@@ -361,17 +438,17 @@ presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 
 ![เอฟเฟกต์ขอบนุ่ม](soft_edges_effect.png)
 
-## **ใช้เอฟเฟ็กต์เบลอ**
+## **ใช้เอฟเฟกต์เบลอ**
 
-ใช้ Blur ของรูปร่างเพื่อทำให้สีเติมและเส้นขอบของรูปร่างนุ่มลงโดยยังคงให้รูปร่างแก้ไขได้ เรียก [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) บน EffectFormat ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ ค่าใหญ่จะทำให้เบลอแรงขึ้น รัศมี 0 จะไม่เปลี่ยนลักษณะใด ๆ
+ใช้ Blur ของรูปทรัพย์เพื่อทำให้การเติมและโครงร่างของรูปร่างนุ่มขึ้นขณะยังคงแก้ไขรูปร่างได้ เรียก [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) บนรูปแบบเอฟเฟกต์ของรูปร่าง รัศมีวัดเป็นจุด (1/72 นิ้ว): ใช้ค่าที่ไม่เป็นลบ ค่ารัศมีที่ใหญ่กว่าจะทำให้เบลอมากขึ้น รัศมีศูนย์จะไม่มีการเปลี่ยนแปลงลักษณะ
 
-การตั้งค่า [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) ควบคุมขอบที่มองเห็นของเอฟเฟกต์ หาก `false` เบลอจะถูกตัดที่ขอบที่วาดเดิมรวมถึงเส้นขอบ หาก `true` เบลอสามารถขยายออกไปได้ ทั้งสองการตั้งค่าไม่เปลี่ยนตำแหน่งหรือขนาดของรูปร่าง
+การตั้งค่า [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) ควบคุมขอบเขตที่มองเห็นของเอฟเฟกต์ เมื่อใช้ `false` การเบลอร์จะถูกตัดให้อยู่ภายในขอบเขตที่วาดเดิมรวมถึงโครงร่าง เมื่อใช้ `true` การเบลอร์สามารถขยายออกนอกขอบเขตเหล่านั้น การตั้งค่าใด ๆ ไม่ทำให้ตำแหน่งหรือขนาดของรูปร่างเปลี่ยน
 
-การเปรียบเทียบด้านล่างใช้สีเติม เส้นขอบ และขนาดรูปร่างเดียวกัน ทั้งแถวบนใช้ `grow = false` และแถวล่างใช้ `grow = true`
+การเปรียบเทียบด้านล่างใช้การเติม, โครงร่าง, และขนาดรูปร่างเดียวกันทั้งหมด แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`.
 
-![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอ 5 และ 15 จุด โดยมี Grow ปิดและเปิดใช้งาน](shape_blur_comparison.png)
+![สี่เหลี่ยมต้นฉบับเทียบกับรัศมีการเบลอร์ 5 และ 15 จุด พร้อม grow ปิดและเปิด](shape_blur_comparison.png)
 
-ตัวอย่าง C++ นี้สร้างสี่เหลี่ยมส้มพร้อมเส้นขอบสีฟ้าเข้ม ใช้เบลอ 5 จุด แล้วอัปเดตเป็นเบลอ 15 จุดโดยเรียก [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) อีกครั้ง บันทึกสถานะที่เบลอทั้งสอง แล้วเรียก [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) เพื่อบันทึกรูปร่างโดยไม่มีเบลอ
+ตัวอย่าง C++ นี้สร้างสี่เหลี่ยมสีส้มที่มีโครงร่างสีน้ำเงินเข้ม ใช้ Blur 5 จุด จากนั้นอัพเดตเป็น Blur 15 จุดโดยเรียก [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) อีกครั้ง บันทึกสถานะที่เบลอร์สองแบบ แล้วเรียก [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) และบันทึกรูปร่างโดยไม่มี Blur
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Blur ของรูปร่างกระทบทั้งสีเติมและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบนุ่มจะทำให้ขอบของรูปร่างจางลง ในขณะที่ Blur ของเงาจะทำให้เงานุ่มลงเท่านั้น เอฟเฟกต์การแปลงภาพทำงานกับเนื้อหาภาพ; ตัวอย่างนี้ใช้ Blur โดยตรงบน EffectFormat ของรูปร่างโดยไม่ต้องแปลงรูปร่างเป็นภาพ
+Blur ของรูปทรัพย์มีผลต่อการเติมและโครงร่างพร้อมกัน เอฟเฟกต์ขอบนุ่มทำให้ขอบของรูปร่างจางลงในขณะที่ Blur ของเงาเพียงทำให้เงานุ่มขึ้น การแปลงภาพทำงานกับเนื้อหาภาพ; ตัวอย่างนี้ใช้ Blur โดยตรงกับรูปแบบเอฟเฟกต์ของรูปร่างโดยไม่แปลงรูปร่างเป็นภาพ
 
 ## **ใช้การซ้อนเติม**
 
-เมธอด [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) ของรูปร่างคืนค่าฟอร์แมตการเติมพื้นฐาน เรียก [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) เพื่อเพิ่มการเติมที่สอง ใช้ [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) บนการซ้อนเติมที่ได้จาก [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) เพื่อกำหนดสีของการซ้อน เติมค่า [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) ไปที่ [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) เพื่อควบคุมวิธีการรวมการเติมสองแบบ
+เมธอด [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) ของรูปร่างจะคืนรูปแบบการเติมพื้นฐาน เรียก [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) เพื่อเพิ่มการเติมที่สอง ใช้ [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) บนการซ้อนเติมที่คืนโดย [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) เพื่อกำหนดสีของการซ้อน เติมค่า [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) ไปยัง [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) เพื่อควบคุมวิธีที่การเติมสองชั้นรวมกัน
 
-ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับไว้เพื่อเปรียบเทียบ แล้วเพิ่มการซ้อนเติมสีปะการังบนสำเนาแรก จากนั้นเปลี่ยนโหมดผสมบนสำเนาถัดไป เท่านั้น ในสำเนาสุดท้ายเรียก [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) เพื่อลบการซ้อนเติมและแสดงสีพื้นฐาน
+ตัวอย่างนี้เก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับเพื่อเปรียบเทียบ ใช้การซ้อนเติมสีปะการังแบบหนาแน่นกับสำเนา แล้วเปลี่ยนโหมด blend เท่านั้นบนสำเนาถัดไป ในสำเนาสุดท้าย [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) จะลบการซ้อนเติมเพื่อเปิดเผยการเติมพื้นฐาน
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -466,20 +543,17 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-ใน PowerPoint `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินเข้มขึ้นและ `Screen` ทำให้สว่างขึ้น หลังจากลบการซ้อนเติม สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
+ใน PowerPoint, `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินมืดลงและ `Screen` ทำให้สว่างขึ้น หลังจากลบการซ้อนเติม สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
 
-![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีน้ำเงินต้นฉบับ, ถูกทำให้เข้มด้วย Multiply, ถูกทำให้สว่างด้วย Screen, และสีน้ำเงินอีกครั้งหลังลบการซ้อนเติม](fill_overlay_comparison.png)
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีฟ้าต้นฉบับ, มืดลงด้วย Multiply, สว่างขึ้นด้วย Screen, และสีฟ้าอีกครั้งหลังลบการซ้อนเติม](fill_overlay_comparison.png)
 
-## **คำถามที่พบบ่อย**
+## **FAQ**
 
-**ฉันสามารถใช้หลายเอฟเฟกต์กับรูปร่างเดียวกันได้หรือไม่?**
+**สามารถใช้หลายเอฟเฟกต์กับรูปร่างเดียวกันได้หรือไม่?**  
+ได้ คุณสามารถรวมเอฟเฟกต์ต่าง ๆ เช่น เงา, การสะท้อน, และเรืองแสง บนรูปร่างเดียวเพื่อสร้างลุคที่ไดนามิกยิ่งขึ้น.
 
-ได้ คุณสามารถผสมเอฟเฟกต์ต่าง ๆ เช่น เงา, การสะท้อน, และแสงเรือง บนรูปร่างเดียวเพื่อให้ได้ลุคที่ไดนามิกมากขึ้น
+**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างประเภทใดได้บ้าง?**  
+คุณสามารถใช้เอฟเฟกต์กับรูปร่างหลากหลายชนิด รวมถึง autoshapes, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE, และอื่น ๆ
 
-**ฉันสามารถใช้เอฟเฟกต์กับรูปร่างประเภทใดได้บ้าง?**
-
-คุณสามารถใช้เอฟเฟกต์กับรูปร่างหลากหลายประเภท รวมถึงอัตตรูปร่าง, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่น ๆ
-
-**ฉันสามารถใช้เอฟเฟกต์กับกลุ่มรูปร่างได้หรือไม่?**
-
-ได้ คุณสามารถใช้เอฟเฟกต์กับกลุ่มรูปร่างได้ เอฟเฟกต์จะนำไปใช้กับกลุ่มทั้งหมดโดยตรง
+**ฉันสามารถใช้เอฟเฟกต์กับรูปกลุ่มได้หรือไม่?**  
+ได้ คุณสามารถใช้เอฟเฟกต์กับรูปร่างที่จัดกลุ่มได้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด

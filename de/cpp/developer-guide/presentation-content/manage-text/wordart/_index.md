@@ -1,5 +1,5 @@
 ---
-title: Erstellen und Anwenden von WordArt‑Effekten in C++
+title: WordArt-Effekte in C++ erstellen und anwenden
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,28 +7,28 @@ url: /de/cpp/wordart/
 keywords:
 - WordArt
 - WordArt erstellen
-- WordArt‑Vorlage
-- WordArt‑Effekt
-- Schatten‑Effekt
-- Spiegelungs‑Effekt
-- Leucht‑Effekt
-- WordArt‑Transformation
-- 3D‑Effekt
-- Äußerer‑Schatten‑Effekt
-- Innerer‑Schatten‑Effekt
+- WordArt-Vorlage
+- WordArt-Effekt
+- Schatteneffekt
+- Reflexionseffekt
+- Leuchteffekt
+- WordArt-Transformation
+- 3D-Effekt
+- Außen-Schatteneffekt
+- Innen-Schatteneffekt
 - C++
 - Aspose.Slides
-description: "Erstellen und Anpassen von WordArt‑Effekten in Aspose.Slides für C++. Diese Schritt‑für‑Schritt‑Anleitung hilft Entwicklern, Präsentationen mit professionellem Text in C++ zu verbessern."
+description: "WordArt-Effekte in Aspose.Slides für C++ erstellen und anpassen. Diese Schritt-für-Schritt-Anleitung hilft Entwicklern, Präsentationen mit professionellem Text in C++ zu verbessern."
 ---
 ## **Übersicht**
 
-WordArt‑Effekte ermöglichen das Gestalten von Text mit Füllungen, Konturen, Schatten, Spiegelungen, Leuchten, Transformationen und 3D‑Formatierung. Dieser Artikel erklärt, wie Sie diese Effekte in PowerPoint‑Präsentationen mit Aspose.Slides für C++ erstellen und anpassen, ohne Microsoft Office installiert zu haben.
+WordArt-Effekte ermöglichen es, Text mit Füllungen, Konturen, Schatten, Reflexionen, Leuchteffekten, Transformationen und 3D-Formatierung zu gestalten. Dieser Artikel erklärt, wie man diese Effekte in PowerPoint-Präsentationen mit Aspose.Slides für C++ erstellt und anpasst, ohne dass Microsoft Office installiert ist.
 
-## **Ein einfaches WordArt‑Template erstellen und auf Text anwenden**
+## **Einfaches WordArt‑Vorlage erstellen und auf Text anwenden**
 
 Die folgenden Beispiele erstellen einen einfachen WordArt‑Stil, indem sie Text, Schriftart, Musterfüllung und Kontur festlegen.
 
-Jedes Beispiel erzeugt eine neue Präsentation und fügt ihrer ersten Folie ein Rechteck hinzu; eine Eingabedatei ist nicht erforderlich. Das erste Beispiel setzt den Text auf „Aspose.Slides“. Position und Größe der Form werden in Punkten gemessen:
+Jedes Beispiel erstellt eine neue Präsentation und fügt ein Rechteck zu ihrer ersten Folie hinzu; eine Eingabedatei ist nicht erforderlich. Das erste Beispiel setzt den Text auf "Aspose.Slides". Die Position und Abmessungen der Form werden in Punkten gemessen:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Setzen Sie die Schriftart auf Arial Black mit 36 Punkt, um die Formatierung deutlicher zu machen:
+Stellen Sie die Schriftart auf Arial Black mit 36 Punkten ein, um die Formatierung deutlicher zu machen:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Wenden Sie ein [SmallGrid](https://reference.aspose.com/slides/de/cpp/aspose.slides/patternstyle/)‑Muster mit einem dunkelorangenen Vordergrund und weißem Hintergrund an und fügen Sie eine schwarze Textkontur mit einer Breite von 1 Punkt hinzu:
+Wenden Sie ein [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/)‑Muster mit einem dunkelorangenen Vordergrund und einem weißen Hintergrund an und fügen Sie anschließend eine schwarze Textkontur mit einer Breite von 1 Punkt hinzu:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -140,17 +140,17 @@ lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 
 Der resultierende Text:
 
-![Das einfache WordArt‑Template](WordArt_template.png)
+![Die einfache WordArt‑Vorlage](WordArt_template.png)
 
 ## **Weitere WordArt‑Effekte anwenden**
 
-Die folgenden Beispiele zeigen, wie Sie Schatten, Spiegelungen, Leuchten, Transformationen und 3D‑Effekte auf Text anwenden.
+Die folgenden Beispiele zeigen, wie Schatten, Reflexionen, Leuchteffekte, Transformationen und 3D‑Effekte auf Text angewendet werden.
 
-### **Äußere Schatteneffekte anwenden**
+### **Außen‑Schatten‑Effekte anwenden**
 
-Ein äußerer Schatten verleiht Tiefe, indem er hinter dem Text platziert wird. Sie können Farbe, Richtung, Abstand, Unschärferadius, Skalierung und Schrägstellung anpassen.
+Ein Außen‑Schatten verleiht Tiefe, indem er einen Schatten hinter den Text legt. Sie können Farbe, Richtung, Abstand, Weichzeichneradius, Skalierung und Schrägstellung anpassen.
 
-Dieses Beispiel ruft [EnableOuterShadowEffect](https://reference.aspose.com/slides/de/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) auf und setzt einen schwarzen Schatten mit einem Unschärferadius von 4 Punkt, einer Richtung von 230 Grad und einem Abstand von 30 Punkt. Skalierungswerte von 100 erhalten die Schattengröße, während eine horizontale Schrägstellung um 20 Grad kippt. Die Alpha‑Transformation setzt die Deckkraft auf 32 %:
+Dieses Beispiel ruft [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) auf und legt einen schwarzen Schatten mit einem 4‑Punkt‑Weichzeichneradius, einer Richtung von 230 Grad und einem Abstand von 30 Punkten fest. Skalierungswerte von 100 erhalten die Schattengröße, während die horizontale Schrägstellung ihn um 20 Grad kippt. Die Alpha‑Transformation setzt die Deckkraft auf 32 %:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -205,18 +205,18 @@ outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOp
 
 Der resultierende Text:
 
-![Der äußere Schatteneffekt](outer_shadow_effect.png)
+![Der Außen‑Schatten‑Effekt](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Wenn äußere und vordefinierte Schatten zusammen verwendet werden, wird nur der äußere Schatten angewendet.
-- Bei gleichzeitiger Verwendung von äußeren und inneren Schatten hängt das Ergebnis von der PowerPoint‑Version ab. In PowerPoint 2013 wird der Effekt verdoppelt, in PowerPoint 2007 wird nur der äußere Schatten angewendet.
+- Wenn Außen‑ und Voreinstellungs‑Schatten zusammen verwendet werden, wird nur der Außen‑Schatten angewendet.
+- Wenn Außen‑ und Innen‑Schatten gleichzeitig verwendet werden, hängt der resultierende Effekt von der PowerPoint‑Version ab. Beispielsweise wird in PowerPoint 2013 der Effekt verdoppelt, während in PowerPoint 2007 nur der Außen‑Schatten angewendet wird.
 {{% /alert %}}
 
-### **Spiegelungseffekte anwenden**
+### **Reflexions‑Effekte anwenden**
 
-Eine Spiegelung erzeugt eine gespiegelte Kopie des Textes. Passen Sie Position, Skalierung, Unschärfe und Deckkraft an, um das Erscheinungsbild zu steuern.
+Eine Reflexion erzeugt eine gespiegelte Kopie des Textes. Passen Sie Position, Skalierung, Weichzeichnung und Deckkraft an, um das Aussehen zu steuern.
 
-Dieses Beispiel ruft [EnableReflectionEffect](https://reference.aspose.com/slides/de/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) auf und kippt die Spiegelung vertikal mit einer Skalierung von –100 %. Es verwendet einen Unschärferadius von 0,5 Punkt und einen Abstand von 4,72 Punkt. Die Deckkraft nimmt von 60 % auf 0,9 % zwischen den Positionen 0 % und 60 % entlang der Spiegelung ab:
+Dieses Beispiel ruft [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) auf und spiegelt die Reflexion vertikal mit einer Skalierung von -100 % um. Es verwendet einen Weichzeichneradius von 0,5 Punkt und einen Abstand von 4,72 Punkten. Die Deckkraft sinkt von 60 % auf 0,9 % zwischen den Positionen 0 % und 60 % entlang der Reflexion:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -268,13 +268,15 @@ reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 
 Der resultierende Text:
 
-![Der Spiegelungseffekt](reflection_effect.png)
+![Der Reflexions‑Effekt](reflection_effect.png)
+
+Für einen visuellen Vergleich von Verlaufs‑Positionen, Deckkraftwerten und Ausblend‑Winkeln siehe [Steuern des Reflexions‑Ausblends](/slides/de/cpp/shape-effect/#control-the-reflection-fade).
 
 ### **Leuchteffekte anwenden**
 
-Ein Leuchten fügt eine weiche farbige Kontur um den Text hinzu. Passen Sie Farbe, Deckkraft und Radius an, um den Effekt zu steuern.
+Ein Leuchteffekt fügt um den Text herum eine weiche farbige Kontur hinzu. Passen Sie Farbe, Deckkraft und Radius an, um den Effekt zu steuern.
 
-Dieses Beispiel ruft [EnableGlowEffect](https://reference.aspose.com/slides/de/cpp/aspose.slides/ieffectformat/enablegloweffect/) auf und wendet ein rotes Leuchten mit 54 % Deckkraft und einem Radius von 7 Punkt an:
+Dieses Beispiel ruft [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) auf und wendet ein rotes Leuchten mit 54 % Deckkraft und einem Radius von 7 Punkten an:
 
 ```cpp
 #include <drawing/color.h>
@@ -327,9 +329,9 @@ Der resultierende Text:
 
 ### **WordArt‑Transformationen anwenden**
 
-WordArt‑Transformationen biegen, strecken oder verzerren einen Textblock.
+WordArt‑Transformationen biegen, dehnen oder verzerren einen Textblock.
 
-Setzen Sie [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/de/cpp/aspose.slides/itextframeformat/set_transform/) auf [ArchUpPour](https://reference.aspose.com/slides/de/cpp/aspose.slides/textshapetype/), um den gesamten Textrahmen nach oben zu biegen:
+Setzen Sie [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) auf [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/), um den gesamten Textrahmen nach oben zu biegen:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -358,14 +360,14 @@ Der resultierende Text:
 ![Die WordArt‑Transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides für C++ bietet eine Reihe vordefinierter [Transformationsarten](https://reference.aspose.com/slides/de/cpp/aspose.slides/textshapetype/).
+Aspose.Slides für C++ bietet eine Reihe vordefinierter [Transformationstypen](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **3D‑Effekte auf Formen und Text anwenden**
 
-Sie können 3D‑Effekte auf eine Form oder auf deren Text anwenden. Abschrägungen, Extrusion, Beleuchtung und Kameraeinstellungen bestimmen das Ergebnis.
+Sie können 3D‑Effekte auf eine Form oder deren Text anwenden. Abschrägungen, Extrusion, Beleuchtung und Kameraeinstellungen steuern das resultierende Erscheinungsbild.
 
-Das folgende Beispiel verwendet [IThreeDFormat](https://reference.aspose.com/slides/de/cpp/aspose.slides/ithreedformat/), um runde Abschrägungen, orange Extrusion und eine dunkelrote Kontur zum Rechteck hinzuzufügen. Abschrägung‑Abmessungen, Extrusions‑höhe, Kontur‑Breite und Tiefe werden in Punkten angegeben. Ein Kunststoff‑Material, ausgewogene Beleuchtung, um 40 Grad um die Z‑Achse gedreht, und eine Perspektiv‑Kamera definieren das Aussehen:
+Das folgende Beispiel verwendet [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/), um dem Rechteck kreisförmige Abschrägungen, orangefarbene Extrusion und eine dunkelrote Kontur hinzuzufügen. Abschrägungsabmessungen, Extrusionshöhe, Konturbreite und Tiefe werden in Punkten gemessen. Ein Kunststoffmaterial, ausgewogene Beleuchtung, um 40 Grad um die Z‑Achse gedreht, und eine perspektivische Kamera bestimmen das Aussehen:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -424,9 +426,9 @@ threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrast
 
 Die resultierende Form:
 
-![Der 3D‑Formeffekt](shape_3D_effect.png)
+![Der 3D‑Effekt der Form](shape_3D_effect.png)
 
-Dieses Beispiel wendet eine ähnliche 3D‑Formatierung auf den Text über [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/de/cpp/aspose.slides/itextframeformat/get_threedformat/) an. Kleinere Abschrägungen formen die Buchstabenränder, während Extrusion und Beleuchtung dem Text Tiefe verleihen:
+Dieses Beispiel wendet eine ähnliche 3D‑Formatierung auf den Text über [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/) an. Kleinere Abschrägungen formen die Buchstabenränder, während Extrusion und Beleuchtung dem Text Tiefe verleihen:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -488,34 +490,34 @@ threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrast
 
 Der resultierende Text:
 
-![Der 3D‑Texteffekt](text_3D_effect.png)
+![Der 3D‑Effekt des Textes](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Die Anwendung von 3D‑Effekten auf Text oder deren Formen – und die Wechselwirkung zwischen diesen Effekten – wird durch spezifische Regeln gesteuert. Betrachten Sie eine Szene, die sowohl Text als auch die enthaltende Form umfasst. Ein 3D‑Effekt beinhaltet die 3D‑Darstellung des Objekts und die Szene, in der es platziert ist.
+Die Anwendung von 3D‑Effekten auf Text oder deren Formen – und die Interaktion zwischen diesen Effekten – wird durch bestimmte Regeln bestimmt. Betrachten Sie eine Szene, die sowohl den Text als auch die enthaltene Form umfasst. Ein 3D‑Effekt beinhaltet die 3D‑Darstellung des Objekts und die Szene, in der es sich befindet.
 
-- Ist für sowohl die Form als auch den Text eine Szene festgelegt, hat die Szene der Form Vorrang und die Szene des Textes wird ignoriert.
-- Fehlt der Form eine eigene Szene, aber sie besitzt eine 3D‑Darstellung, wird die Szene des Textes verwendet.
-- Hat die Form überhaupt keinen 3D‑Effekt, wird sie als flach behandelt und der 3D‑Effekt ausschließlich auf den Text angewendet.
+- Wenn für sowohl die Form als auch den Text eine Szene festgelegt ist, hat die Szene der Form Vorrang und die Szene des Textes wird ignoriert.
+- Wenn die Form keine eigene Szene hat, aber eine 3D‑Darstellung besitzt, wird die Szene des Textes verwendet.
+- Wenn die Form überhaupt keinen 3D‑Effekt hat, wird sie als flach behandelt und der 3D‑Effekt wird nur auf den Text angewendet.
 
-Diese Verhaltensweisen beziehen sich auf die Methoden [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/de/cpp/aspose.slides/ithreedformat/get_lightrig/) und [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/de/cpp/aspose.slides/ithreedformat/get_camera/).
+Diese Verhaltensweisen beziehen sich auf die Methoden [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) und [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Um Text flach und lesbar zu halten und gleichzeitig die 3D‑Formatierung der Form beizubehalten, siehe [Keep Text Flat on a 3D Shape](/slides/de/cpp/3d-presentation/) für einen Vergleich beider Einstellungen und ein vollständiges C++‑Beispiel.
+Um Text flach und lesbar zu halten und gleichzeitig die 3D‑Formatierung der Form beizubehalten, siehe [Text auf einer 3D‑Form flach halten](/slides/de/cpp/3d-presentation/) für einen Vergleich beider Einstellungen und ein vollständiges C++‑Beispiel.
 
 ## **FAQ**
 
-**Kann ich WordArt‑Effekte mit verschiedenen Schriften oder Skripten (z. B. Arabisch, Chinesisch) verwenden?**
+**Kann ich WordArt‑Effekte mit unterschiedlichen Schriftarten oder Schriftsystemen (z. B. Arabisch, Chinesisch) verwenden?**
 
-Ja, Aspose.Slides für C++ unterstützt Unicode und funktioniert mit allen gängigen Schriften und Skripten. WordArt‑Effekte wie Schatten, Füllung und Kontur können unabhängig von der Sprache angewendet werden, wobei die Verfügbarkeit von Schriftarten und das Rendern vom System abhängen können.
+Ja, Aspose.Slides für C++ unterstützt Unicode und funktioniert mit allen gängigen Schriftarten und Schriftsystemen. WordArt‑Effekte wie Schatten, Füllungen und Konturen können unabhängig von der Sprache angewendet werden, wobei die Verfügbarkeit und Darstellung von Schriftarten von den Systemschriftarten abhängen kann.
 
 **Kann ich WordArt‑Effekte auf Elemente des Folienmasters anwenden?**
 
-Ja, Sie können WordArt‑Effekte auf Formen in Master‑Folien anwenden, einschließlich Titel‑Platzhaltern, Fußzeilen oder Hintergrundtext. Änderungen am Master‑Layout werden auf alle zugehörigen Folien übertragen.
+Ja, Sie können WordArt‑Effekte auf Formen in Masterfolien anwenden, einschließlich Titel‑Platzhaltern, Fußzeilen oder Hintergrundtext. Änderungen am Master‑Layout werden auf alle zugehörigen Folien übertragen.
 
 **Beeinflussen WordArt‑Effekte die Dateigröße der Präsentation?**
 
-Leicht. WordArt‑Effekte wie Schatten, Leuchten und Farbverläufe können die Dateigröße geringfügig erhöhen, da zusätzliche Formatierungs‑Metadaten hinzugefügt werden, der Unterschied ist jedoch in der Regel vernachlässigbar.
+Leicht. WordArt‑Effekte wie Schatten, Leuchten und Farbverlauf‑Füllungen können die Dateigröße durch zusätzliche Formatierungs‑Metadaten geringfügig erhöhen, doch der Unterschied ist in der Regel vernachlässigbar.
 
-**Kann ich das Ergebnis von WordArt‑Effekten anzeigen, ohne die Präsentation zu speichern?**
+**Kann ich das Ergebnis von WordArt‑Effekten ansehen, ohne die Präsentation zu speichern?**
 
-Ja, Sie können Folien, die WordArt enthalten, in Bilder (z. B. PNG, JPEG) rendern mit [ISlide::GetImage](https://reference.aspose.com/slides/de/cpp/aspose.slides/islide/getimage/), oder einzelne Formen mit [IShape::GetImage](https://reference.aspose.com/slides/de/cpp/aspose.slides/ishape/getimage/). So können Sie das Ergebnis im Speicher oder auf dem Bildschirm prüfen, bevor Sie die gesamte Präsentation speichern oder exportieren.
+Ja, Sie können Folien mit WordArt in Bilder (z. B. PNG, JPEG) rendern über [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), oder einzelne Formen über [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). So können Sie das Ergebnis im Speicher oder auf dem Bildschirm anzeigen, bevor Sie die gesamte Präsentation speichern oder exportieren.

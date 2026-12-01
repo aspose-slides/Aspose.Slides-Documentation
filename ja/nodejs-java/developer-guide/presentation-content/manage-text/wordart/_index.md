@@ -11,25 +11,26 @@ keywords:
 - WordArt エフェクト
 - 影エフェクト
 - 反射エフェクト
-- グローエフェクト
+- 光彩エフェクト
 - WordArt 変形
 - 3D エフェクト
-- 外側影エフェクト
-- 内側影エフェクト
+- 外側の影エフェクト
+- 内側の影エフェクト
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Aspose.Slides for Node.js via Java で WordArt エフェクトを作成およびカスタマイズします。このステップバイステップ ガイドは、開発者が Node.js でプロフェッショナルなテキストを使用してプレゼンテーションを強化するのに役立ちます。"
+description: "Aspose.Slides for Node.js via Java で WordArt エフェクトを作成およびカスタマイズします。このステップバイステップガイドは、開発者が Node.js でプロフェッショナルなテキストを使用してプレゼンテーションを強化するのに役立ちます。"
 ---
 ## **概要**
 
-WordArt エフェクトを使用すると、塗りつぶし、アウトライン、影、反射、グロー、変形、3D 書式設定でテキストを装飾できます。本記事では、Microsoft Office をインストールせずに、Aspose.Slides for Node.js via Java を使用して PowerPoint プレゼンテーションでこれらのエフェクトを作成およびカスタマイズする方法を説明します。
+WordArt エフェクトを使用すると、塗りつぶし、アウトライン、影、反射、光彩、変形、3D 書式設定でテキストを装飾できます。本記事では、Microsoft Office をインストールせずに、Aspose.Slides for Node.js via Java を使用して PowerPoint プレゼンテーションでこれらのエフェクトを作成およびカスタマイズする方法を説明します。
 
 ## **シンプルな WordArt テンプレートを作成し、テキストに適用する**
 
-以下の例では、テキスト、フォント、パターン塗りつぶし、アウトラインを設定してシンプルな WordArt スタイルを構築します。
+以下の例では、テキスト、フォント、パターン塗りつぶし、アウトラインを設定してシンプルな WordArt スタイルを作成します。
 
-各例は新しいプレゼンテーションを作成し、最初のスライドに長方形を追加します。入力ファイルは必要ありません。最初の例ではテキストを "Aspose.Slides" に設定します。シェイプの位置とサイズはポイント単位で測定されます:
+各例は新しいプレゼンテーションを作成し、最初のスライドに矩形を追加します。入力ファイルは必要ありません。最初の例ではテキストを「Aspose.Slides」に設定します。シェイプの位置とサイズはポイント単位で測定されます：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 
@@ -47,7 +48,8 @@ try {
 }
 ```
 
-フォーマットを目立たせるために、フォントを Arial Black の 36 ポイントに設定します:
+フォーマットをより目立たせるために、フォントを Arial Black の 36 ポイントに設定します：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 
@@ -67,7 +69,8 @@ try {
 }
 ```
 
-[SmallGrid](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/patternstyle/#SmallGrid) パターンを、暗橙色の前景と白い背景で適用し、幅 1 ポイントの黒いテキストアウトラインを追加します:
+ダークオレンジの前景色と白い背景色の[SmallGrid](https://reference.aspose.com/slides/nodejs-java/aspose.slides/patternstyle/#SmallGrid)パターンを適用し、幅 1 ポイントの黒いテキストアウトラインを追加します：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -98,18 +101,20 @@ try {
 }
 ```
 
-結果のテキスト:
-![The simple WordArt template](WordArt_template.png)
+結果のテキスト：
 
-## **その他の WordArt エフェクトを適用する**
+![シンプルな WordArt テンプレート](WordArt_template.png)
 
-以下の例では、テキストに影、反射、グロー、変形、3D エフェクトを適用する方法を示します。
+## **他の WordArt エフェクトを適用する**
+
+以下の例では、影、反射、光彩、変形、3D エフェクトをテキストに適用する方法を示します。
 
 ### **外側の影エフェクトを適用する**
 
-外側の影は、テキストの背後に影を配置して奥行きを追加します。その色、方向、距離、ぼかし半径、スケール、歪みをカスタマイズできます。
+外側の影はテキストの背後に影を配置して奥行きを加えます。その色、方向、距離、ぼかし半径、スケール、スキューをカスタマイズできます。
 
-この例では [enableOuterShadowEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) を呼び出し、ぼかし半径 4 ポイント、方向 230 度、距離 30 ポイントの黒い影を設定します。スケール値 100 は影のサイズを維持し、水平歪みで 20 度傾けます。アルファ変換で不透明度を 32% に設定します:
+この例では[enableOuterShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect)を呼び出し、ぼかし半径 4 ポイント、方向 230 度、距離 30 ポイントの黒い影を設定します。スケール 100 は影のサイズを保持し、水平スキューで 20 度傾けます。アルファ変換で不透明度を 32 % に設定します：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -141,19 +146,21 @@ try {
 }
 ```
 
-結果のテキスト:
-![The Outer Shadow effect](outer_shadow_effect.png)
+結果のテキスト：
+
+![外側の影エフェクト](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
 - 外側の影とプリセットの影を同時に使用すると、外側の影のみが適用されます。
-- 外側の影と内側の影を同時に使用した場合、効果は PowerPoint のバージョンに依存します。たとえば、PowerPoint 2013 では効果が2倍になり、PowerPoint 2007 では外側の影のみが適用されます。
+- 外側の影と内部の影を同時に使用した場合、効果は PowerPoint のバージョンに依存します。例として、PowerPoint 2013 では効果が二重になり、PowerPoint 2007 では外側の影のみが適用されます。
 {{% /alert %}}
 
 ### **反射エフェクトを適用する**
 
-反射はテキストの鏡像コピーを作成します。位置、スケール、ぼかし、透明度を調整して見た目を制御します。
+反射はテキストの鏡像コピーを作成します。位置、スケール、ぼかし、不透明度を調整して外観を制御できます。
 
-この例では [enableReflectionEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) を呼び出し、スケール -100% で反射を垂直に反転させます。ぼかし半径 0.5 ポイント、距離 4.72 ポイントを使用します。透明度は、反射の位置 0% から 60% の間で 60% から 0.9% へと減少します:
+この例では[enableReflectionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect)を呼び出し、スケール -100 % で反射を垂直反転させます。ぼかし半径 0.5 ポイント、距離 4.72 ポイントを使用します。不透明度は反射の位置 0 % から 60 % の間で 60 % から 0.9 % に減少します：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -186,14 +193,18 @@ try {
 }
 ```
 
-結果のテキスト:
-![The Reflection effect](reflection_effect.png)
+結果のテキスト：
 
-### **グローエフェクトを適用する**
+![反射エフェクト](reflection_effect.png)
 
-グローはテキストの周囲に柔らかい色のアウトラインを付加します。色、透明度、半径を調整して効果を制御します。
+グラデーション位置、透明度値、フェード角度の視覚的比較については、[反射フェードの制御](/slides/ja/nodejs-java/shape-effect/#control-the-reflection-fade)をご覧ください。
 
-この例では [enableGlowEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) を呼び出し、透明度 54%、半径 7 ポイントの赤いグローを適用します:
+### **光彩エフェクトを適用する**
+
+光彩はテキストの周囲に柔らかい色付きアウトラインを追加します。その色、透明度、半径を調整して効果を制御できます。
+
+この例では[enableGlowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableGlowEffect)を呼び出し、透明度 54 % の赤い光彩を半径 7 ポイントで適用します：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -219,14 +230,16 @@ try {
 }
 ```
 
-結果のテキスト:
-![The Glow effect](glow_effect.png)
+結果のテキスト：
+
+![光彩エフェクト](glow_effect.png)
 
 ### **WordArt 変形を適用する**
 
-WordArt の変形は、テキストブロックを曲げ、伸ばし、またはゆがめます。
+WordArt 変形はテキストブロックを曲げたり、伸ばしたり、歪めたりします。
 
-[setTransform](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/textframeformat/#setTransform) を [ArchUpPour](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) に設定して、テキストフレーム全体を上向きに曲げます:
+[setTransform](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTransform)を[ArchUpPour](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/#ArchUpPour)に設定して、テキストフレーム全体を上方向にカーブさせます：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -245,18 +258,20 @@ try {
 }
 ```
 
-結果のテキスト:
-![The WordArt transformation](transform_effect.png)
+結果のテキスト：
+
+![WordArt 変形](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Node.js via Java は、事前定義された [transformation types](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/textshapetype/) のセットを提供します。
+Aspose.Slides for Node.js via Java は、事前定義された[変形タイプ](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/)のセットを提供します。
 {{% /alert %}}
 
 ### **シェイプとテキストに 3D エフェクトを適用する**
 
-シェイプまたはそのテキストに 3D エフェクトを適用できます。ベベル、押し出し、照明、カメラ設定が最終的な外観を制御します。
+シェイプまたはテキストに 3D エフェクトを適用できます。ベベル、押し出し、ライティング、カメラ設定が最終的な外観を制御します。
 
-以下の例では [ThreeDFormat](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/threedformat/) を使用して、長方形に円形ベベル、オレンジ色の押し出し、暗赤色の輪郭を追加します。ベベルの寸法、押し出し高さ、輪郭幅、奥行きはポイント単位で測定されます。プラスチック素材、Z 軸周りに 40 度回転したバランスの取れた照明、透視カメラが外観を定義します:
+以下の例では[ThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/)を使用して、矩形に円形ベベル、オレンジの押し出し、濃い赤の輪郭を追加します。ベベル寸法、押し出し高さ、輪郭幅、奥行きはポイントで測定されます。プラスチック素材、Z 軸周りに 40 度回転したバランスの取れたライティング、そして遠近カメラが外観を定義します：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -298,10 +313,12 @@ try {
 }
 ```
 
-結果のシェイプ:
-![The shape 3D effect](shape_3D_effect.png)
+結果のシェイプ：
 
-この例では [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) を使用してテキストにも同様の 3D 書式設定を適用します。小さなベベルが文字のエッジを形作り、押し出しと照明がテキストに奥行きを与えます:
+![シェイプの 3D エフェクト](shape_3D_effect.png)
+
+この例は[TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat)を使ってテキストにも同様の 3D 書式設定を適用します。小さなベベルが文字のエッジを形作り、押し出しとライティングがテキストに奥行きを与えます：
+
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
 const java = require("java");
@@ -344,35 +361,36 @@ try {
 }
 ```
 
-結果のテキスト:
-![The text 3D effect](text_3D_effect.png)
+結果のテキスト：
+
+![テキストの 3D エフェクト](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-テキストまたはシェイプへの 3D エフェクトの適用と、これらのエフェクト間の相互作用は、特定のルールによって管理されます。テキストとそれを含むシェイプの両方が関与するシーンを考えてみましょう。3D エフェクトはオブジェクトの 3D 表現と、配置されるシーンを含みます。
+テキストまたはそのシェイプへの 3D エフェクトの適用と、これらのエフェクト間の相互作用は特定の規則に従います。テキストとそれを含むシェイプの両方がシーンに関与する場合を考えてください。3D エフェクトはオブジェクトの 3D 表現と配置されるシーンを含みます。
 
 - シェイプとテキストの両方にシーンが設定されている場合、シェイプのシーンが優先され、テキストのシーンは無視されます。
-- シェイプに独自のシーンがなく、3D 表現だけがある場合、テキストのシーンが使用されます。
-- シェイプに 3D エフェクトが全くない場合、フラットとして扱われ、3D エフェクトはテキストにのみ適用されます。
+- シェイプに独自のシーンがなく 3D 表現がある場合、テキストのシーンが使用されます。
+- シェイプに 3D エフェクトが全くない場合、フラットとして扱われ、3D エフェクトはテキストのみに適用されます。
 
-これらの動作は [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/threedformat/#getLightRig) および [ThreeDFormat.getCamera](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/threedformat/#getCamera) メソッドに関連しています。
+これらの動作は[ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getLightRig)および[ThreeDFormat.getCamera](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getCamera)メソッドに関連しています。
 {{% /alert %}}
 
-テキストをフラットかつ読みやすく保ちつつ、シェイプの 3D 書式設定を維持するには、[Keep Text Flat on a 3D Shape](/slides/ja/nodejs-java/3d-presentation/) を参照して、両方の設定の比較と完全な JavaScript サンプルをご覧ください。
+テキストをフラットで読みやすく保ちつつシェイプの 3D 書式設定を保持する方法については、[3D シェイプ上でテキストをフラットに保つ](/slides/ja/nodejs-java/3d-presentation/)を参照し、両方の設定の比較と完全な JavaScript サンプルをご確認ください。
 
 ## **FAQ**
 
-**異なるフォントやスクリプト（例：アラビア語、中国語）で WordArt エフェクトを使用できますか？**
+**WordArt エフェクトを異なるフォントやスクリプト（例：アラビア語、中国語）で使用できますか？**
 
-はい、Aspose.Slides for Node.js via Java は Unicode をサポートしており、すべての主要なフォントとスクリプトで動作します。影、塗りつぶし、アウトラインなどの WordArt エフェクトは言語に関係なく適用できますが、フォントの可用性やレンダリングはシステムフォントに依存する場合があります。
+はい、Aspose.Slides for Node.js via Java は Unicode をサポートしており、主要なフォントとスクリプトすべてで動作します。影、塗りつぶし、アウトラインなどの WordArt エフェクトは言語に関係なく適用できますが、フォントの可用性とレンダリングはシステムにインストールされているフォントに依存する場合があります。
 
-**スライドマスターの要素に WordArt エフェクトを適用できますか？**
+**スライドマスター要素に WordArt エフェクトを適用できますか？**
 
-はい、マスタースライド上のシェイプ（タイトルプレースホルダー、フッター、背景テキストなど）に WordArt エフェクトを適用できます。マスターのレイアウトを変更すると、関連付けられたすべてのスライドに反映されます。
+はい、マスタースライド上のシェイプ（タイトルプレースホルダー、フッター、背景テキストなど）に WordArt エフェクトを適用できます。マスターのレイアウトを変更すると、関連付けられたすべてのスライドに自動的に反映されます。
 
 **WordArt エフェクトはプレゼンテーションのファイルサイズに影響しますか？**
 
-やや影響します。影、グロー、グラデーション塗りつぶしなどの WordArt エフェクトは、追加の書式設定メタデータを伴うためファイルサイズが若干増加することがありますが、差は通常は無視できる程度です。
+わずかに影響します。影、光彩、グラデーション塗りつぶしなどのエフェクトは、追加の書式メタデータを伴うためファイルサイズが若干増加することがありますが、差は通常は無視できる程度です。
 
 **プレゼンテーションを保存せずに WordArt エフェクトの結果をプレビューできますか？**
 
-はい、[Slide.getImage](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/slide/#getImage) を使用して WordArt を含むスライドを画像（例：PNG、JPEG）としてレンダリングしたり、[Shape.getImage](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/shape/#getImage) で個々のシェイプを画像としてレンダリングしたりできます。これにより、プレゼンテーション全体を保存またはエクスポートする前に、メモリ上または画面上で結果をプレビューできます。
+はい、[Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage) を使用して WordArt を含むスライドを画像（PNG、JPEG など）にレンダリングしたり、[Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) を使用して個々のシェイプを画像としてレンダリングしたりできます。これにより、プレゼンテーションを保存またはエクスポートする前に、メモリ内または画面上で結果をプレビューできます。

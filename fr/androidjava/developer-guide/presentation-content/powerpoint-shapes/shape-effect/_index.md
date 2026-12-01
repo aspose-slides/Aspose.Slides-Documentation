@@ -1,5 +1,5 @@
 ---
-title: Appliquer des effets de forme dans les présentations sur Android
+title: Appliquer des effets de forme aux présentations sur Android
 linktitle: Effet de forme
 type: docs
 weight: 30
@@ -16,29 +16,29 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Transformez vos fichiers PPT et PPTX avec des effets de forme avancés en utilisant Aspose.Slides pour Android via Java - créez des diapositives percutantes et professionnelles en quelques secondes."
+description: "Transformez vos fichiers PPT et PPTX avec des effets de forme avancés grâce à Aspose.Slides pour Android via Java — créez des diapositives percutantes et professionnelles en quelques secondes."
 ---
 ## **Introduction**
 
-Alors que les effets dans PowerPoint peuvent être utilisés pour faire ressortir une forme, ils diffèrent des [remplissages](/slides/fr/androidjava/shape-formatting/#gradient-fill) ou des contours. En utilisant les effets PowerPoint, vous pouvez créer des reflets convaincants sur une forme, diffuser la lueur d’une forme, etc.
+Alors que les effets dans PowerPoint peuvent être utilisés pour faire ressortir une forme, ils diffèrent des [remplissages](/slides/fr/androidjava/shape-formatting/#gradient-fill) ou des contours. En utilisant les effets PowerPoint, vous pouvez créer des reflets convaincants sur une forme, diffuser la lueur d'une forme, etc.
 
 ![Effet de forme](shape-effect.png)
 
 PowerPoint propose six effets qui peuvent être appliqués aux formes. Vous pouvez appliquer un ou plusieurs effets à une forme.
 
-Certaines combinaisons d’effets sont plus esthétiques que d’autres. Pour cette raison, PowerPoint propose des options sous **Preset**. Les options Preset sont des combinaisons de deux effets ou plus connues pour être réussies. Ainsi, en sélectionnant un preset, vous n’aurez pas à perdre du temps à tester ou à combiner différents effets pour trouver une bonne combinaison.
+Certaines combinaisons d'effets sont plus esthétiques que d'autres. Pour cette raison, PowerPoint propose des options sous **Préétabli**. Les options Préétabli sont des combinaisons de deux effets ou plus qui sont connues pour être réussies. Ainsi, en sélectionnant un préétabli, vous n'aurez pas a perdre du temps a tester ou a combiner différents effets pour trouver une bonne combinaison.
 
-Aspose.Slides fournit des propriétés et des méthodes dans la classe [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) qui vous permettent d’appliquer les mêmes effets aux formes dans les présentations PowerPoint.
+Aspose.Slides fournit des propriétés et des méthodes dans la classe [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) qui vous permettent d'appliquer les mêmes effets aux formes dans les présentations PowerPoint.
 
-## **Appliquer un effet d’ombre**
+## **Appliquer un effet d'ombre**
 
-Aspose.Slides pour Android via Java prend en charge les ombres extérieures et intérieures pour les formes. Vous pouvez personnaliser leur couleur, direction, distance et rayon de flou pour correspondre au design de votre présentation.
+Aspose.Slides pour Android via Java prend en charge les ombres externes et internes pour les formes. Vous pouvez personnaliser leur couleur, direction, distance et rayon de flou pour correspondre au design de votre présentation.
 
-### **Appliquer une ombre extérieure**
+### **Appliquer une ombre externe**
 
-Utilisez une ombre extérieure pour faire ressortir une carte ou un panneau par rapport à l’arrière‑plan de la diapositive. L’ombre dépasse les bords de la forme, créant l’impression que la forme est surélevée au-dessus de la diapositive. Ajustez sa couleur, sa direction, sa distance et son rayon de flou pour correspondre à l’éclairage et au style de votre modèle.
+Utilisez une ombre externe pour faire ressortir une carte ou un panneau par rapport a l'arrière-plan de la diapositive. L'ombre s'etend au-dela des bords de la forme, cree l'impression que la forme est surélevée au dessus de la diapositive. Ajustez sa couleur, direction, distance et rayon de flou pour correspondre a l'eclairage et au style de votre modele.
 
-Ce code Java montre comment appliquer l’[effet d’ombre extérieure](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) à un rectangle :
+Ce code Java montre comment appliquer l'[effet d'ombre externe](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) a un rectangle:
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -59,13 +59,13 @@ try {
 }
 ```
 
-![Effet d’ombre](shadow_effect.png)
+![Effet d'ombre](shadow_effect.png)
 
-#### **Contrôler la direction de l’ombre lorsqu’une forme tourne**
+#### **Controler la direction de l'ombre lorsqu'une forme tourne**
 
-Par défaut, l’ombre extérieure tourne avec la forme. Pour que des formes avec des rotations différentes apparaissent éclairées de la même direction, appelez [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) avec `false` et utilisez [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) pour donner à leurs ombres la même direction.
+Par défaut, l'ombre externe tourne avec la forme. Pour que des formes avec des rotations différentes semblent eclairees depuis la meme direction, appelez [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) avec `false` et utilisez [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) pour donner a leurs ombres la meme direction.
 
-L’exemple crée deux flèches bleues avec des ombres grises décalées de 42 points vers la droite (0°). Il duplique ensuite la diapositive et fait pivoter les deux flèches de 90° dans le sens des aiguilles d’une montre.
+L'exemple cree deux fleches bleues avec des ombres grises decalées de 42 points vers la droite (0°). Il duplique ensuite la diapositive et fait pivoter les deux fleches de 90° dans le sens des aiguilles d'une montre.
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -102,17 +102,17 @@ try {
 }
 ```
 
-Sur la deuxième diapositive, la flèche de gauche projette son ombre vers le bas, tandis que la flèche de droite projette toujours son ombre vers la droite. La direction configurée reste à 0° pour les deux ombres.
+Sur la deuxieme diapositive, la fleche de gauche projette son ombre vers le bas, tandis que la fleche de droite projette toujours son ombre vers la droite. La direction configuree reste a 0° pour les deux ombres.
 
-![Rendu PowerPoint avant et après une rotation de 90°. Les deux ombres commencent à droite. Après rotation, l’ombre se déplace sous la flèche de gauche et reste à droite de la flèche de droite.](arrow-shadow-rotation.png)
+![Rendu PowerPoint avant et apres une rotation de 90°. Les deux ombres commencent a droite. Apres rotation, l'ombre se deplace sous la fleche gauche et reste a droite de la fleche droite.](arrow-shadow-rotation.png)
 
-### **Appliquer une ombre intérieure**
+### **Appliquer une ombre interne**
 
-Lors de la reproduction du style visuel d’un modèle, utilisez une ombre intérieure pour donner à une carte ou un panneau un aspect encastré. Une ombre extérieure s’étend à l’extérieur de la forme et la fait paraître surélevée, tandis qu’une ombre intérieure ombre l’intérieur de ses bords.
+Lors de la reproduction du style visuel d'un modele, utilisez une ombre interne pour donner a une carte ou un panneau un aspect en retrait. Une ombre externe s'etend a l'exterieur de la forme et la fait paraitre surélevée, tandis qu'une ombre interne ombre l'interieur de ses bords.
 
-Appelez [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) , puis configurez l’ombre retournée par [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--). Des valeurs de rayon de flou plus grandes produisent des bords plus doux.
+Appelez [enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) puis configurez l'ombre retournee par [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--). Des valeurs de rayon de flou plus grandes produisent des bords plus doux.
 
-Cet exemple Java crée une carte bleu clair avec une ombre intérieure gris foncé et l’enregistre au format PPTX. La direction de l’ombre est de 225 degrés, sa distance est de 7 points et son rayon de flou est de 6 points :
+Cet exemple Java cree une carte bleu clair avec une ombre interne gris fonce et l'enregistre sous forme de fichier PPTX. La direction de l'ombre est de 225 degres, sa distance est de 7 points, et son rayon de flou est de 6 points:
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -139,15 +139,15 @@ try {
 }
 ```
 
-![Rectangle bleu clair avec une ombre intérieure](inner_shadow_effect.png)
+![Rectangle bleu clair avec une ombre interne](inner_shadow_effect.png)
 
-Pour supprimer l’ombre intérieure, appelez [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) sur le format d’effet de la forme.
+Pour supprimer l'ombre interne, appelez [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) sur le format d'effet de la forme.
 
-### **Appliquer, modifier et supprimer une ombre prédéfinie**
+### **Appliquer, modifier et supprimer une ombre preetablie**
 
-Appelez [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) et utilisez [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) pour sélectionner un [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/). Pour changer de style, modifiez le preset sur la même forme. Appelez [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) pour supprimer l’ombre tout en conservant le remplissage et le contour.
+Appelez [enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) et utilisez [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) pour selectionner un [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/). Pour changer de style, modifiez le preetabli sur la meme forme. Appelez [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) pour supprimer l'ombre tout en conservant le remplissage et le contour.
 
-Cet exemple montre quatre étapes côte à côte sur une diapositive. Les deux ombres sont décalées de 10 points. Une direction de 225° place la première ombre au-dessus et à gauche du rectangle, et 45° place la deuxième en dessous et à droite.
+Cet exemple montre quatre etapes cote a cote sur une diapositive. Les deux ombres sont decalées de 10 points. Une direction de 225° place la première ombre au dessus et a gauche du rectangle, et 45° place la seconde en dessous et a droite.
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -191,15 +191,15 @@ try {
 }
 ```
 
-| Originale | Premier preset | Deuxième preset | Après suppression |
+| Original | Premier preetabli | Second preetabli | Apres suppression |
 | :---: | :---: | :---: | :---: |
-| ![Pas d’ombre](preset_shadow_original.png) | ![Ombre en haut à gauche](preset_shadow_top_left.png) | ![Ombre en bas à droite](preset_shadow_bottom_right.png) | ![Pas d’ombre après suppression](preset_shadow_removed.png) |
+| ![Pas d'ombre](preset_shadow_original.png) | ![OmbreDebutHautGauche](preset_shadow_top_left.png) | ![OmbreBasDroite](preset_shadow_bottom_right.png) | ![Pas d'ombre apres suppression](preset_shadow_removed.png) |
 
-## **Appliquer un effet de réflexion**
+## **Appliquer un effet de reflexion**
 
-Pour appliquer un effet de réflexion dans Aspose.Slides pour Android via Java, vous pouvez ajouter une réflexion semblable à un miroir aux formes, en ajustant des paramètres tels que la distance, la transparence et la taille. Cet effet améliore l’esthétique de vos présentations en donnant aux formes un aspect plus raffiné et sophistiqué. Il est facile à mettre en œuvre avec un code simple, permettant une application rapide sur plusieurs éléments pour un design cohérent.
+Pour appliquer un effet de reflexion dans Aspose.Slides pour Android via Java, vous pouvez ajouter une reflexion semblable a un miroir aux formes, en ajustant des parametres tels que la distance, la transparence et la taille. Cet effet ameliorera l'esthetique de vos presentations en donnant aux formes un aspect plus poli et sophistiqué. Il est facile a mettre en oeuvre avec un code simple, permettant une application rapide sur plusieurs elements pour un design coherent.
 
-Ce code Java montre comment appliquer l’[effet de réflexion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) à une forme :
+Ce code Java montre comment appliquer l'[effet de reflexion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) a une forme:
 ```java
 import com.aspose.slides.*;
 
@@ -220,13 +220,69 @@ try {
 }
 ```
 
-![Effet de réflexion](reflection_effect.png)
+![Effet de reflexion](reflection_effect.png)
+
+### **Controler le fondu de la reflexion**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setStartPosAlpha-float-) et [setEndPosAlpha](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setEndPosAlpha-float-) specifierent **ou** le fondu commence et se termine, en pourcentage de la distance le long du degrade. [setStartReflectionOpacity](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) et [setEndReflectionOpacity](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) specifierent **a quel point** la reflexion est opaque a ces positions. Par exemple, avec des positions de 0% et 50% et des opacites de 80% et 0%, la reflexion commence a 80% d'opacite et devient totalement transparente a mi-gradient.
+
+[setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setDirection-float-) definit l'angle auquel la reflexion est decalée de la forme. [setFadeDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setFadeDirection-float-) definit l'angle le long duquel l'opacite varie. L'exemple place les cinq reflexions sous leurs rectangles et conserve identiques leur echelle, distance et flou.
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // Position de début (%), position de fin (%), opacité de début (%), opacité de fin (%), angle de fondu (degrés).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Cinq rectangles etiquetes sur une rangee. Les quatre premieres reflexions s'estompent vers le bas et la derniere s'estompe vers la droite.](reflection_fade.png)
+
+- **Reference.** L'opacite diminue de 80% a 0% sur toute la hauteur de la reflexion.
+- **Debut tardif.** La moitie superieure reste a 80% d'opacite. Le fondu commence a mi-hauteur.
+- **Fin precoce.** La reflexion atteint 0% d'opacite a mi-hauteur, laissant la moitie inferieure transparente.
+- **Opacites differentes.** Le fondu couvre toute la hauteur, commençant a 50% d'opacite et se terminant a 25%, de sorte que le bord inferieur reste visible.
+- **Fondu horizontal.** Comparez le dernier rectangle avec la reference a gauche. Les deux reflexions sont decalées vers le bas a 90°. Changer l'angle de fondu de 90% a 0% oriente le degrade vers la droite.
 
 ## **Appliquer un effet de lueur**
 
-Pour appliquer un effet de lueur à une forme dans Aspose.Slides pour Android via Java, vous pouvez ajouter une aura douce et lumineuse autour des formes, en ajustant des propriétés telles que la couleur et la taille. Cet effet aide les formes à se démarquer et ajoute un élément visuel attractif et accrocheur à votre présentation. Il est facile à mettre en œuvre avec peu de code, améliorant l’aspect général de vos diapositives.
+Pour appliquer un effet de lueur a une forme dans Aspose.Slides pour Android via Java, vous pouvez ajouter une aura douce et luminueuse autour des formes, en ajustant des proprietes telles que la couleur et la taille. Cet effet aide les formes a se demarquer et ajoute un element visuel attractif et accrocheur a votre presentation. Il est facile a mettre en oeuvre avec peu de code, ameliorant l'aspect general de vos diapositives.
 
-Ce code Java montre comment appliquer l’[effet de lueur](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) à une forme :
+Ce code Java montre comment appliquer l'[effet de lueur](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) a une forme:
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -250,9 +306,9 @@ try {
 
 ## **Appliquer un effet de bords doux**
 
-Pour appliquer un effet de bords doux dans Aspose.Slides pour Android via Java, vous pouvez créer une transition lisse et floue autour des bords d’une forme. Cet effet ajoute un aspect plus subtil et raffiné, parfait pour les conceptions nécessitant une apparence douce et délicate. Vous pouvez facilement ajuster des paramètres tels que le rayon pour obtenir l’effet souhaité sur différentes formes de votre présentation.
+Pour appliquer un effet de bords doux dans Aspose.Slides pour Android via Java, vous pouvez creer une transition lisse et floue autour des bords d'une forme. Cet effet ajoute un aspect plus subtil et raffine, parfait pour les conceptions nécessitant une apparence douce et delicat. Vous pouvez facilement ajuster des parametres tels que le rayon pour obtenir l'effet souhaite sur diverses formes de votre presentation.
 
-Ce code Java montre comment appliquer l’[effet de bords doux](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) à une forme :
+Ce code Java montre comment appliquer l'[effet de bords doux](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) a une forme:
 ```java
 import com.aspose.slides.*;
 
@@ -274,15 +330,15 @@ try {
 
 ## **Appliquer un effet de flou**
 
-Utilisez le flou de forme pour adoucir le remplissage et le contour d’une forme tout en conservant la forme modifiable. Appelez [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) sur le format d’effet de la forme. Le rayon est mesuré en points (1/72 pouce) : utilisez une valeur non négative, des valeurs plus grandes produisant un flou plus prononcé. Un rayon de zéro laisse l’apparence inchangée.
+Utilisez le flou de forme pour adoucir le remplissage et le contour d'une forme tout en la maintenant editable. Appelez [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) sur le format d'effet de la forme. Le rayon se mesure en points (1/72 pouce): utilisez une valeur non negative, des valeurs plus grandes produisant un flou plus fort. Un rayon de zero laisse l'apparence inchangée.
 
-Le paramètre [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) contrôle les limites visibles de l’effet. Avec `false`, le flou est limité aux limites originales peintes, y compris le contour. Avec `true`, le flou peut s’étendre au‑delà de ces limites. Aucun des deux paramètres ne modifie la position ou les dimensions de la forme.
+Le parametre [getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) controle les limites visibles de l'effet. Avec `false`, le flou est limite aux limites peinte d'origine, y compris le contour. Avec `true`, le flou peut s'etendre au-dela de ces limites. Aucun des reglage ne modifie la position ou les dimensions de la forme.
 
-La comparaison ci‑dessus utilise le même remplissage, le même contour et les mêmes dimensions de forme tout au long. La ligne supérieure utilise `grow = false` ; la ligne inférieure utilise `grow = true`.
+La comparaison ci-dessous utilise le meme remplissage, le meme contour et les memes dimensions de forme partout. La ligne superieure utilise `grow = false`; la ligne inferieure utilise `grow = true`.
 
-![Rectangle original comparé avec des rayons de flou de 5 et 15 points, avec grow désactivé et activé](shape_blur_comparison.png)
+![Rectangle original compare avec des rayons de flou de 5 et 15 points, avec grow desactive et active](shape_blur_comparison.png)
 
-Cet exemple Java crée un rectangle orange avec un contour bleu foncé, applique un flou de 5 points, puis le met à jour avec un flou de 15 points en appelant de nouveau [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Il enregistre les deux états floutés, puis appelle [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) et enregistre la forme sans flou.
+Cet exemple Java cree un rectangle orange avec un contour bleu fonce, applique un flou de 5 points, puis le met a jour a un flou de 15 points en rappelant [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) de nouveau. Il enregistre les deux etats flous, puis appelle [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) et enregistre la forme sans flou.
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -311,13 +367,13 @@ try {
 }
 ```
 
-Le flou de forme affecte le remplissage et le contour ensemble. Un effet de bords doux estompe les bords de la forme, tandis que le flou d’ombre adoucit uniquement l’ombre. Les effets de transformation d’image opèrent sur le contenu de l’image ; cet exemple applique le flou directement au format d’effet de la forme sans convertir la forme en image.
+Le flou de forme affecte le remplissage et le contour ensemble. Un effet de bords doux estompe les bords de la forme, tandis que le flou d'ombre adoucit uniquement l'ombre. Les effets de transformation d'image agissent sur le contenu de l'image; cet exemple applique le flou directement au format d'effet de la forme sans convertir la forme en image.
 
 ## **Appliquer une superposition de remplissage**
 
-La méthode [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) d’une forme renvoie ses paramètres de remplissage de base. Appelez [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) pour ajouter un second remplissage. Utilisez [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) sur la superposition renvoyée par [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) pour définir la couleur de la superposition. Sa méthode [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) accepte une valeur [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) qui contrôle la façon dont les deux remplissages se combinent.
+La methode [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) d'une forme renvoie ses parametres de remplissage de base. Appelez [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) pour ajouter un deuxieme remplissage. Utilisez [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) sur la superposition retourne par [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) pour definir la couleur de la superposition. Sa methode [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) prend une valeur [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) qui controle la facon dont les deux remplissages se combinent.
 
-L’exemple conserve le rectangle bleu original pour la comparaison. Il applique une superposition corail pleine à une copie, puis ne change que le mode de fusion sur la copie suivante. Sur la dernière copie, [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) supprime la superposition pour révéler le remplissage de base.
+L'exemple conserve le rectangle bleu original pour la comparaison. Il applique une superposition corail solide a une copie, puis change uniquement le mode de fusion sur la copie suivante. Sur la derniere copie, [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) supprime la superposition pour reveler le remplissage de base.
 ```java
 import com.aspose.slides.*;
 import android.graphics.Color;
@@ -353,20 +409,20 @@ try {
 }
 ```
 
-Dans PowerPoint, `Multiply` assombrit le rectangle bleu et `Screen` l’éclaircit. Après la suppression de la superposition, le dernier rectangle correspond à l’original.
+Dans PowerPoint, `Multiply` assombrit le rectangle bleu et `Screen` l'eclaircit. Apres la suppression de la superposition, le dernier rectangle correspond a l'original.
 
-![Quatre rectangles dans PowerPoint, de gauche à droite : bleu original, assombri avec Multiply, éclairci avec Screen, et bleu de nouveau après suppression de la superposition](fill_overlay_comparison.png)
+![Quatre rectangles dans PowerPoint, de gauche a droite: bleu original, assombri avec Multiply, eclairci avec Screen, et bleu de nouveau apres la suppression de la superposition](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**Puis-je appliquer plusieurs effets à la même forme ?**
+**Puis-je appliquer plusieurs effets a la meme forme?**
 
-Oui, vous pouvez combiner différents effets, comme l’ombre, la réflexion et la lueur, sur une même forme pour créer une apparence plus dynamique.
+Oui, vous pouvez combiner differents effets, tels que l'ombre, la reflexion et la lueur, sur une seule forme pour creer un aspect plus dynamique.
 
-**À quelles formes puis-je appliquer des effets ?**
+**A quelles formes puis-je appliquer des effets?**
 
-Vous pouvez appliquer des effets à diverses formes, y compris les formes automatiques, les graphiques, les tableaux, les images, les objets SmartArt, les objets OLE, etc.
+Vous pouvez appliquer des effets a diverses formes, notamment les formes automatic, les graphiques, les tableaux, les images, les objets SmartArt, les objets OLE, etc.
 
-**Puis-je appliquer des effets aux formes groupées ?**
+**Puis-je appliquer des effets aux formes groupees?**
 
-Oui, vous pouvez appliquer des effets aux formes groupées. L’effet sera appliqué à l’ensemble du groupe.
+Oui, vous pouvez appliquer des effets aux formes groupees. L'effet s'appliquera a l'ensemble du groupe.

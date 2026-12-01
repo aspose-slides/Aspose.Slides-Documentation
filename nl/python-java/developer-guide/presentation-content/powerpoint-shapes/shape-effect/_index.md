@@ -1,5 +1,5 @@
 ---
-title: Pas vormeffecten toe in presentaties met Python via Java
+title: Toepassen van vormeffecten in presentaties met Python via Java
 linktitle: Vormeffect
 type: docs
 weight: 30
@@ -9,36 +9,36 @@ keywords:
 - schaduweffect
 - reflectie-effect
 - gloeieffect
-- zacht-rand-effect
+- zachte randen effect
 - effectformaat
 - PowerPoint
 - presentatie
 - Python
 - Java
 - Aspose.Slides
-description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten met behulp van Aspose.Slides voor Python via Java—maak binnen enkele seconden opvallende, professionele dia's."
+description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten met Aspose.Slides voor Python via Java - creëer in enkele seconden opvallende, professionele dia's."
 ---
 ## **Introductie**
 
-Hoewel effecten in PowerPoint kunnen worden gebruikt om een vorm te laten opvallen, verschillen ze van [vullingen](/slides/nl/python-java/shape-formatting/#gradient-fill) of contouren. Met PowerPoint‑effecten kun je overtuigende reflecties op een vorm maken, de gloed van een vorm verspreiden, enz.
+Hoewel effecten in PowerPoint gebruikt kunnen worden om een vorm te laten opvallen, verschillen ze van [vullingen](/slides/nl/python-java/shape-formatting/#gradient-fill) of omtreklijnen. Met PowerPoint-effecten kun je overtuigende reflecties op een vorm creëren, de gloed van een vorm verspreiden, enz.
 
-![Vormeffect](shape-effect.png)
+![Vorm effect](shape-effect.png)
 
 PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. Je kunt één of meerdere effecten op een vorm toepassen.
 
-Sommige combinaties van effecten zien er beter uit dan andere. Om deze reden biedt PowerPoint opties onder **Preset**. De Preset‑opties zijn combinaties van twee of meer effecten die bekendstaan om er goed uit te zien. Op deze manier hoef je bij het selecteren van een preset geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
+Sommige combinaties van effecten zien er beter uit dan andere. Om deze reden biedt PowerPoint opties onder **Preset**. De Preset‑opties zijn combinaties van twee of meer effecten waarvan bekend is dat ze er goed uitzien. Op deze manier hoef je bij het selecteren van een preset geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
 
-Aspose.Slides biedt eigenschappen en methoden onder de [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/)‑klasse die je in staat stellen dezelfde effecten op vormen in PowerPoint‑presentaties toe te passen.
+Aspose.Slides biedt eigenschappen en methoden onder de klasse [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) die je in staat stellen dezelfde effecten toe te passen op vormen in PowerPoint‑presentaties.
 
-## **Schaduweffect toepassen**
+## **Schaduw Effect Toepassen**
 
-Aspose.Slides voor Python via Java ondersteunt buitenste en binnenste schaduwen voor vormen. Je kunt hun kleur, richting, afstand en vervagingsstraal aanpassen om overeen te komen met het ontwerp van je presentatie.
+Aspose.Slides for Python via Java ondersteunt buitenste en binnenste schaduwen voor vormen. Je kunt hun kleur, richting, afstand en vervagingsstraal aanpassen om overeen te komen met het ontwerp van je presentatie.
 
-### **Een buitenste schaduw toepassen**
+### **Een Buitenste Schaduw Toepassen**
 
-Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de achtergrond van de dia. De schaduw reikt buiten de randen van de vorm, waardoor de indruk ontstaat dat de vorm zich boven de dia bevindt. Pas de kleur, richting, afstand en vervagingsstraal aan om overeen te komen met de belichting en styling van je sjabloon.
+Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de dia‑achtergrond. De schaduw reikt buiten de randen van de vorm, waardoor de indruk ontstaat dat de vorm verhoogd is ten opzichte van de dia. Pas de kleur, richting, afstand en vervagingsstraal aan om overeen te komen met de belichting en stijl van je sjabloon.
 
-Deze Python‑code toont hoe je het [buitenste schaduweffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) op een rechthoek toepast:
+Deze Python‑code laat zien hoe je het [outer shadow effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) op een rechthoek toepast:
 
 ```python
 import jpype
@@ -65,13 +65,13 @@ finally:
     presentation.dispose()
 ```
 
-![Schaduweffect](shadow_effect.png)
+![Schaduw effect](shadow_effect.png)
 
-#### **De schaduwrichting controleren wanneer een vorm roteert**
+#### **Bestuur de Schaduwrichting Wanneer een Vorm Roteert**
 
 Standaard roteert de buitenste schaduw mee met de vorm. Om vormen met verschillende rotaties vanuit dezelfde richting verlicht te laten lijken, roep je [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) aan met `False` en gebruik je [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) om hun schaduwen dezelfde richting te geven.
 
-Het voorbeeld creëert twee blauwe pijlen met grijze schaduwen die 42 punten naar rechts zijn verschoven (0°). Vervolgens dupliceert het de dia en roteert beide pijlen 90° met de klok mee.
+Het voorbeeld maakt twee blauwe pijlen met grijze schaduwen die 42 punten naar rechts (0°) zijn verschoven. Vervolgens dupliceert het de dia en roteert beide pijlen 90° met de klok mee.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-Op de tweede dia werpt de linker pijl zijn schaduw naar beneden, terwijl de rechter pijl nog steeds zijn schaduw naar rechts werpt. De ingestelde richting blijft 0° voor beide schaduwen.
+Op de tweede dia werpt de linker pijl zijn schaduw naar beneden, terwijl de rechter pijl zijn schaduw nog steeds naar rechts werpt. De geconfigureerde richting blijft 0° voor beide schaduwen.
 
-![PowerPoint‑weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen rechts. Na rotatie beweegt de schaduw onder de linker pijl en blijft rechts van de rechter pijl.](arrow-shadow-rotation.png)
+![PowerPoint‑weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen aan de rechterkant. Na rotatie beweegt de schaduw onder de linkerpijl en blijft aan de rechterkant van de rechtermijlpijl.](arrow-shadow-rotation.png)
 
-### **Een binnenste schaduw toepassen**
+### **Een Binnenste Schaduw Toepassen**
 
-Wanneer je de visuele stijl van een sjabloon reproduceert, gebruik dan een binnenste schaduw om een kaart of paneel een verzonken uiterlijk te geven. Een buitenste schaduw strekt zich buiten de vorm uit en laat deze lijken te stijgen, terwijl een binnenste schaduw de binnenkant van de randen verduistert.
+Wanneer je de visuele stijl van een sjabloon reproduceert, gebruik je een binnenste schaduw om een kaart of paneel een verzonken uitstraling te geven. Een buitenste schaduw strekt zich buiten de vorm uit en laat deze verhoogd lijken, terwijl een binnenste schaduw de binnenkant van de randen verduistert.
 
-Roep [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) aan en configureer vervolgens de schaduw die wordt geretourneerd door [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Grotere waarden voor de vervagingsstraal produceren zachtere randen.
+Roep [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) aan en configureer vervolgens de schaduw die wordt geretourneerd door [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Hogere waarden voor de vervagingsstraal geven zachtere randen.
 
-Deze Python‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenste schaduw en slaat deze op als een PPTX‑bestand. De schaduwrichting is 225 graden, de afstand is 7 punten, en de vervagingsstraal is 6 punten:
+Dit Python‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenste schaduw en slaat deze op als een PPTX‑bestand. De schaduwrichting is 225 graden, de afstand is 7 punten en de vervagingsstraal is 6 punten:
 
 ```python
 import jpype
@@ -156,15 +156,15 @@ finally:
     presentation.dispose()
 ```
 
-![Lichtblauwe rechthoek met een binnenste schaduw](inner_shadow_effect.png)
+![Lichtblauw rechthoek met een binnenste schaduw](inner_shadow_effect.png)
 
 Om de binnenste schaduw te verwijderen, roep je [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) aan op het effectformaat van de vorm.
 
-### **Een preset‑schaduw toepassen, wijzigen en verwijderen**
+### **Een Voorafgestelde Schaduw Toepassen, Wijzigen en Verwijderen**
 
-Roep [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) aan en gebruik vervolgens [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) om een [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) te selecteren. Om de stijl te wijzigen, verander je de preset op dezelfde vorm. Roep [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) aan om de schaduw te verwijderen terwijl de vulling en contour behouden blijven.
+Roep [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) aan en gebruik vervolgens [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) om een [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) te selecteren. Om van stijl te wisselen, wijzig je de preset op dezelfde vorm. Roep [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) aan om de schaduw te verwijderen terwijl de vulling en omtrek behouden blijven.
 
-Het voorbeeld kloont de rechthoek in elke fase zodat je alle vier de toestanden naast elkaar kunt vergelijken op één dia. Beide schaduwen zijn 10 punten versprongen. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek. Een richting van 45° plaatst de tweede schaduw onder en rechts.
+Het voorbeeld kloont de rechthoek in elke fase zodat je alle vier de toestanden naast elkaar op één dia kunt vergelijken. Beide schaduwen zijn 10 punten verschoven. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek. Een richting van 45° plaatst de tweede schaduw onder en rechts.
 
 ```python
 import jpype
@@ -218,13 +218,13 @@ finally:
 
 | Origineel | Eerste preset | Tweede preset | Na verwijdering |
 | :---: | :---: | :---: | :---: |
-| ![Geen schaduw](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
+| ![Geen schaduw](preset_shadow_original.png) | ![Bovenlinks vallende schaduw](preset_shadow_top_left.png) | ![Rechtsbeneden vallende schaduw](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
 
-## **Reflectie‑effect toepassen**
+## **Een Reflectie Effect Toepassen**
 
-Om een reflectie‑effect toe te passen in Aspose.Slides voor Python via Java, kun je een spiegelachtige reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van je presentaties door vormen een meer gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met simpele code, waardoor je het snel kunt toepassen op meerdere elementen voor een consistent ontwerp.
+Om een reflectie‑effect toe te passen in Aspose.Slides for Python via Java, kun je een spiegelende reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van je presentaties door vormen een meer gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met eenvoudige code, waardoor je snel een consistente vormgeving over meerdere elementen kunt toepassen.
 
-Deze Python‑code toont hoe je het [reflectie‑effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) op een vorm toepast:
+Deze Python‑code laat zien hoe je het [reflection effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) op een vorm toepast:
 
 ```python
 import jpype
@@ -251,13 +251,74 @@ finally:
     presentation.dispose()
 ```
 
-![Reflectie‑effect](reflection_effect.png)
+![Reflectie effect](reflection_effect.png)
 
-## **Gloeieffect toepassen**
+### **De Reflectie‑vervaging Besturen**
 
-Om een gloeieffect op een vorm toe te passen in Aspose.Slides voor Python via Java, kun je een zachte, lichtgevende aura rond vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen op te laten vallen en voegt een aantrekkelijk, opvallend visueel element toe aan je presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het algehele voorkomen van je dia’s verbetert.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) en [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) geven **waar** de vervaging start en eindigt, als percentages van de afstand langs de gradiënt. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) en [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) bepalen **hoe ondoorzichtig** de reflectie is op die posities. Bijvoorbeeld, met posities van 0 % en 50 % en opaciteiten van 80 % en 0 % start de reflectie met 80 % opaciteit en wordt halverwege volledig transparant.
 
-Deze Python‑code toont hoe je het [gloeieffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) op een vorm toepast:
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) stelt de hoek in waarmee de reflectie van de vorm wordt versprongen. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) bepaalt de hoek langs welke de opaciteit verandert. Het voorbeeld plaatst alle vijf reflecties onder hun rechthoeken en behoudt hun schaal, afstand en vervaging identiek.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # Startpositie (%), eindpositie (%), startopaciteit (%), eindopaciteit (%), vervagingshoek (graden).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Vijf gelabelde rechthoeken in één rij. De eerste vier reflecties vervagen omlaag en de laatste vervaagt naar rechts.](reflection_fade.png)
+
+De illustratie toont van links naar rechts de vijf instellingen.
+
+- **Basislijn.** Opaciteit neemt af van 80 % naar 0 % over de volledige hoogte van de reflectie.
+- **Later starten.** De bovenste helft blijft op 80 % opaciteit. De vervaging begint halverwege.
+- **Eerder eindigen.** De reflectie bereikt 0 % opaciteit halverwege, waardoor de onderste helft transparant wordt.
+- **Verschillende opaciteiten.** De vervaging beslaat de volledige hoogte, startend op 50 % opaciteit en eindigend op 25 %, zodat de onderrand zichtbaar blijft.
+- **Horizontale vervaging.** Vergelijk het laatste rechthoek met de basislijn helemaal links. Beide reflecties zijn 90 ° naar beneden verschoven. Door de vervagingshoek van 90 ° naar 0 ° te wijzigen, draait de gradiënt naar rechts.
+
+## **Een Gloed Effect Toepassen**
+
+Om een gloed‑effect op een vorm toe te passen in Aspose.Slides for Python via Java, kun je een zachte, lumineuze aura rond vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen op te laten vallen en voegt een aantrekkelijk, opvallend visueel element toe aan je presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het er al snel beter uitziet.
+
+Deze Python‑code laat zien hoe je het [glow effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) op een vorm toepast:
 
 ```python
 import jpype
@@ -283,16 +344,16 @@ finally:
     presentation.dispose()
 ```
 
-![Gloeieffect](glow_effect.png)
+![Gloed effect](glow_effect.png)
 
-## **Zacht‑rand‑effect toepassen**
+## **Een Zachte Randen Effect Toepassen**
 
-Om een zacht‑rand‑effect toe te passen in Aspose.Slides voor Python via Java, kun je een vloeiende, vervaagde overgang rond de randen van een vorm creëren. Dit effect geeft een subtielere en verfijndere uitstraling, perfect voor ontwerpen die een zachte, zachtere look nodig hebben. Je kunt eenvoudig parameters zoals radius aanpassen om het gewenste effect te bereiken op verschillende vormen in je presentatie.
+Om een zachte‑randen‑effect toe te passen in Aspose.Slides for Python via Java, kun je een soepele, vage overgang rond de randen van een vorm creëren. Dit effect voegt een subtielere en verfijndere uitstraling toe, ideaal voor ontwerpen die een zachte, minder harde uitstraling nodig hebben. Je kunt eenvoudig parameters zoals de radius aanpassen om het gewenste effect te bereiken op verschillende vormen in je presentatie.
 
-Deze Python‑code toont hoe je het [zacht‑rand‑effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) op een vorm toepast:
+Deze Python‑code laat zien hoe je het [soft edges effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) op een vorm toepast:
 
 ```python
-import jpype
+import jpime
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -313,19 +374,19 @@ finally:
     presentation.dispose()
 ```
 
-![Zacht‑rand‑effect](soft_edges_effect.png)
+![Zachte randen effect](soft_edges_effect.png)
 
-## **Vervaag‑effect toepassen**
+## **Een Vervaging Effect Toepassen**
 
-Gebruik vormvervaging om de vulling en contour van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) aan op het effectformaat van de vorm. De radius wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging opleveren. Een radius van nul laat het uiterlijk onveranderd.
+Gebruik vorm‑vervaging om de vulling en omtrek van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) aan op het effectformaat van de vorm. De radius wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde; grotere waarden geven sterkere vervaging. Een radius van nul laat het uiterlijk onveranderd.
 
-De [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow)‑instelling regelt de zichtbare grenzen van het effect. Met `False` wordt de vervaging afgesneden tot de oorspronkelijk getekende grenzen, inclusief de contour. Met `True` kan de vervaging buiten die grenzen uitbreiden. Geen van beide instellingen wijzigt de positie of afmetingen van de vorm.
+De instelling [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) bepaalt de zichtbare grenzen van het effect. Met `False` wordt de vervaging bijgesneden tot de oorspronkelijk geschilderde grenzen, inclusief de omtrek. Met `True` kan de vervaging zich buiten die grenzen uitbreiden. Geen van beide instellingen wijzigt de positie of afmetingen van de vorm.
 
-De vergelijking hieronder gebruikt dezelfde vulling, contour en vormafmetingen doorheen. De bovenste rij gebruikt `grow = False`; de onderste rij gebruikt `grow = True`.
+De vergelijking hieronder gebruikt dezelfde vulling, omtrek en vormafmetingen overal. De bovenste rij gebruikt `grow = False`; de onderste rij gebruikt `grow = True`.
 
-![Originele rechthoek vergeleken met vervagingsradii van 5 en 15 punten, met grow uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
+![Origineel rechthoek vergeleken met vervagingsradius van 5 en 15 punten, met grow uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
 
-Dit Python‑voorbeeld maakt een oranje rechthoek met een donkerblauwe contour, past een 5‑punt vervaging toe, en werkt vervolgens bij naar een 15‑punt vervaging door opnieuw [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) aan te roepen. Het slaat beide vervaagde toestanden op, roep vervolgens [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) aan en slaat de vorm zonder vervaging op.
+Dit Python‑voorbeeld maakt een oranje rechthoek met een donkerblauwe omtrek, past een vervaging van 5 punten toe en werkt deze later bij naar 15 punten door opnieuw [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) aan te roepen. Het slaat beide vervaagde toestanden op, roept vervolgens [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) aan en slaat de vorm zonder vervaging op.
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-Vormvervaging beïnvloedt zowel de vulling als de contour. Een zacht‑rand‑effect vervaagt de randen van de vorm, terwijl schaduw‑vervaging alleen de schaduw verzacht. Beeld‑transformatieteffecten werken op de inhoud van een afbeelding; dit voorbeeld past vervaging direct toe op het effectformaat van de vorm zonder de vorm naar een afbeelding te converteren.
+Vorm‑vervaging beïnvloedt zowel de vulling als de omtrek. Een zachte‑randen‑effect vervaagt de randen van de vorm, terwijl schaduw‑vervaging alleen de schaduw verzacht. Beeldtransformatie‑effecten werken op afbeeldingsinhoud; dit voorbeeld past vervaging direct toe op het effectformaat van de vorm zonder de vorm om te zetten naar een afbeelding.
 
-## **Vulling‑overlay toepassen**
+## **Een Vulling Overlay Toepassen**
 
-De [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat)‑methode van een vorm retourneert zijn basis‑vullinginstellingen. Roep [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) aan om een tweede vulling toe te voegen. Gebruik [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) op de overlay die wordt geretourneerd door [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) om de overlay‑kleur in te stellen. De [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend)‑methode accepteert een [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/)‑waarde die aangeeft hoe de twee vullingen worden gecombineerd.
+De methode [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) van een vorm geeft de basis‑vulinstellingen terug. Roep [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) aan om een tweede vulling toe te voegen. Gebruik [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) op de overlay die wordt geretourneerd door [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) om de overlay‑kleur in te stellen. De methode [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) neemt een [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/)‑waarde die bepaalt hoe de twee vullingen worden gecombineerd.
 
-Het voorbeeld behoudt de oorspronkelijke blauwe rechthoek voor vergelijking. Het past een solide koraal‑overlay toe op een kopie, wijzigt vervolgens alleen de blend‑mode op de volgende kopie. In de laatste kopie verwijdert [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) de overlay om de basisvulling weer te geven.
+Het voorbeeld behoudt de originele blauwe rechthoek voor vergelijking. Het past een doorzichtige koraal‑overlay toe op een kopie, wijzigt vervolgens alleen de blend‑modus op de volgende kopie. Op de laatste kopie verwijdert [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) de overlay om de basis‑vulling te onthullen.
 
 ```python
 import jpype
@@ -408,20 +469,20 @@ finally:
     presentation.dispose()
 ```
 
-In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en maakt `Screen` deze lichter. Na het verwijderen van de overlay komt de laatste rechthoek overeen met de oorspronkelijke.
+In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en `Screen` lichter. Na het verwijderen van de overlay komt de laatste rechthoek overeen met de oorspronkelijke.
 
-![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, verduisterd met Multiply, opgelicht met Screen, en opnieuw blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
+![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, verduisterd met Multiply, verlicht met Screen, en weer blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
 
 ## **FAQ**
 
 **Kan ik meerdere effecten op dezelfde vorm toepassen?**
 
-Ja, je kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een meer dynamisch uiterlijk te creëren.
+Ja, je kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een dynamischere uitstraling te creëren.
 
 **Op welke vormen kan ik effecten toepassen?**
 
-Je kunt effecten toepassen op diverse vormen, waaronder autoshapes, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
+Je kunt effecten toepassen op diverse vormen, waaronder auto‑shapes, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
 
 **Kan ik effecten toepassen op gegroepeerde vormen?**
 
-Ja, je kunt effecten toepassen op gegroepeerde vormen. Het effect wordt toegepast op de hele groep.
+Ja, je kunt effecten toepassen op gegroepeerde vormen. Het effect wordt dan op de gehele groep toegepast.

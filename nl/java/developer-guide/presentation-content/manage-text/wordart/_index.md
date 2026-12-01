@@ -1,5 +1,5 @@
 ---
-title: WordArt‑effecten maken en toepassen in Java
+title: Maak en pas WordArt‑effecten toe in Java
 linktitle: WordArt
 type: docs
 weight: 110
@@ -9,26 +9,26 @@ keywords:
 - WordArt maken
 - WordArt‑sjabloon
 - WordArt‑effect
-- schaduweffect
+- schaduw‑effect
 - reflectie‑effect
-- gloeieffect
+- gloed‑effect
 - WordArt‑transformatie
 - 3D‑effect
-- buitenste schaduweffect
-- inner schaduweffect
+- buitenste schaduw‑effect
+- innerlijke schaduw‑effect
 - Java
 - Aspose.Slides
-description: "Maak en pas WordArt‑effecten aan in Aspose.Slides for Java. Deze stapsgewijze gids helpt ontwikkelaars presentaties te verbeteren met professionele tekst in Java."
+description: "Maak en personaliseer WordArt‑effecten in Aspose.Slides voor Java. Deze stapsgewijze gids helpt ontwikkelaars om presentaties te verbeteren met professionele tekst in Java."
 ---
 ## **Overzicht**
 
-WordArt-effecten laten u tekst opmaken met vullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D‑opmaak. Dit artikel legt uit hoe u deze effecten kunt maken en aanpassen in PowerPoint‑presentaties met behulp van Aspose.Slides for Java, zonder dat Microsoft Office geïnstalleerd is.
+Met WordArt‑effecten kun je tekst opmaken met opvullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D‑opmaak. Dit artikel legt uit hoe je deze effecten kunt maken en aanpassen in PowerPoint‑presentaties met Aspose.Slides voor Java, zonder dat Microsoft Office geïnstalleerd is.
 
 ## **Maak een eenvoudige WordArt‑sjabloon en pas het toe op tekst**
 
-De volgende voorbeelden maken een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonvulling en de contour in te stellen.
+De volgende voorbeelden bouwen een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonvulling en de contour in te stellen.
 
-Elk voorbeeld maakt een nieuwe presentatie en voegt een rechthoek toe aan de eerste dia; er is geen invoerbestand vereist. Het eerste voorbeeld zet de tekst op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
+Elk voorbeeld maakt een nieuwe presentatie aan en voegt een rechthoek toe aan de eerste dia; er is geen invoerbestand vereist. Het eerste voorbeeld stelt de tekst in op “Aspose.Slides”. De positie en afmetingen van de vorm worden gemeten in points:
 
 ```java
 import com.aspose.slides.*;
@@ -47,7 +47,7 @@ try {
 }
 ```
 
-Stel het lettertype in op Arial Black met 36 punten om de opmaak duidelijker te maken:
+Stel het lettertype in op Arial Black met 36 points om de opmaak duidelijker te maken:
 
 ```java
 import com.aspose.slides.*;
@@ -68,7 +68,7 @@ try {
 }
 ```
 
-Pas een [SmallGrid](https://reference.aspose.com/slides/nl/java/com.aspose.slides/patternstyle/#SmallGrid)-patroon toe met een donkeroranje voorgrond en een witte achtergrond, en voeg vervolgens een zwarte tekstcontour toe met een breedte van 1 punt:
+Pas een [SmallGrid](https://reference.aspose.com/slides/java/com.aspose.slides/patternstyle/#SmallGrid)‑patroon toe met een donkeroranje voorgrond en een witte achtergrond, en voeg vervolgens een zwarte tekstcontour toe met een breedte van 1 punt:
 
 ```java
 import com.aspose.slides.*;
@@ -102,17 +102,17 @@ try {
 
 De resulterende tekst:
 
-![Het eenvoudige WordArt‑sjabloon](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
 ## **Pas andere WordArt‑effecten toe**
 
-De volgende voorbeelden tonen hoe u schaduwen, reflecties, gloed, transformaties en 3D‑effecten kunt toepassen op tekst.
+De volgende voorbeelden laten zien hoe je schaduwen, reflecties, gloed, transformaties en 3D‑effecten op tekst kunt toepassen.
 
 ### **Pas buitenste schaduweffecten toe**
 
-Een buitenste schaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. U kunt de kleur, richting, afstand, onscherpte‑straal, schaal en scheefstand aanpassen.
+Een buitenste schaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. Je kunt de kleur, richting, afstand, vervagingsradius, schaal en helling aanpassen.
 
-Dit voorbeeld roept [enableOuterShadowEffect](https://reference.aspose.com/slides/nl/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) aan en stelt een zwarte schaduw in met een onscherpte‑straal van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl horizontale scheefstand deze 20 graden kantelt. De alfa‑transformatie zet de dekking op 32 %:
+Dit voorbeeld roept [enableOuterShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableOuterShadowEffect--) aan en stelt een zwarte schaduw in met een vervagingsradius van 4 points, een richting van 230 grad en een afstand van 30 points. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl een horizontale helling deze 20 grad kantelt. De alfa‑transformatie zet de doorzichtigheid op 32 %:
 
 ```java
 import com.aspose.slides.*;
@@ -147,18 +147,18 @@ try {
 
 De resulterende tekst:
 
-![Het buitenste schaduweffect](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
 - Wanneer buitenste en vooraf ingestelde schaduwen samen worden gebruikt, wordt alleen de buitenste schaduw toegepast.
-- Als buitenste en innerlijke schaduwen gelijktijdig worden gebruikt, hangt het resulterende effect af van de PowerPoint‑versie. Bijvoorbeeld, in PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenste schaduw wordt toegepast.
+- Als buitenste en binnenste schaduwen gelijktijdig worden gebruikt, hangt het resultaat af van de PowerPoint‑versie. In PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenste schaduw wordt toegepast.
 {{% /alert %}}
 
 ### **Pas reflectie‑effecten toe**
 
-Een reflectie maakt een gespiegeld duplicaat van de tekst. Pas de positie, schaal, onscherpte en dekking aan om het uiterlijk te regelen.
+Een reflectie maakt een gespiegeld kopie van de tekst. Pas de positie, schaal, vervaging en doorzichtigheid aan om het uiterlijk te regelen.
 
-Dit voorbeeld roept [enableReflectionEffect](https://reference.aspose.com/slides/nl/java/com.aspose.slides/effectformat/#enableReflectionEffect--) aan en draait de reflectie verticaal met een schaal van -100 %. Het gebruikt een onscherpte‑straal van 0,5 punt en een afstand van 4,72 punt. De dekking neemt af van 60 % naar 0,9 % tussen posities 0 % en 60 % langs de reflectie:
+Dit voorbeeld roept [enableReflectionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableReflectionEffect--) aan en spiegelt de reflectie verticaal met een schaal van -100 %. Het gebruikt een vervagingsradius van 0,5 points en een afstand van 4,72 points. De doorzichtigheid neemt af van 60 % naar 0,9 % tussen posities 0 % en 60 % langs de reflectie:
 
 ```java
 import com.aspose.slides.*;
@@ -193,13 +193,15 @@ try {
 
 De resulterende tekst:
 
-![Het reflectie‑effect](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
+
+Voor een visueel overzicht van gradientposities, doorzichtigheidswaarden en vervagingshoeken, zie [Regel de vervaging van de reflectie](/slides/nl/java/shape-effect/#control-the-reflection-fade).
 
 ### **Pas gloed‑effecten toe**
 
-Een gloed voegt een zachte gekleurde omtrek rond de tekst toe. Pas de kleur, dekking en straal aan om het effect te regelen.
+Een gloed voegt een zachte gekleurde omranding rond de tekst toe. Pas de kleur, doorzichtigheid en radius aan om het effect te regelen.
 
-Dit voorbeeld roept [enableGlowEffect](https://reference.aspose.com/slides/nl/java/com.aspose.slides/effectformat/#enableGlowEffect--) aan en past een rode gloed toe met 54 % dekking en een straal van 7 punten:
+Dit voorbeeld roept [enableGlowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableGlowEffect--) aan en past een rode gloed toe met 54 % doorzichtigheid en een radius van 7 points:
 
 ```java
 import com.aspose.slides.*;
@@ -228,13 +230,13 @@ try {
 
 De resulterende tekst:
 
-![Het gloed‑effect](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
 ### **Pas WordArt‑transformaties toe**
 
 WordArt‑transformaties buigen, rekken of vervormen een blok tekst.
 
-Stel [setTransform](https://reference.aspose.com/slides/nl/java/com.aspose.slides/textframeformat/#setTransform-int-) in op [ArchUpPour](https://reference.aspose.com/slides/nl/java/com.aspose.slides/textshapetype/#ArchUpPour) om het gehele tekstkader naar boven te buigen:
+Stel [setTransform](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#setTransform-byte-) in op [ArchUpPour](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/#ArchUpPour) om het gehele tekstframe naar boven te krommen:
 
 ```java
 import com.aspose.slides.*;
@@ -255,17 +257,17 @@ try {
 
 De resulterende tekst:
 
-![De WordArt‑transformatie](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Java biedt een reeks vooraf gedefinieerde [transformatie‑types](https://reference.aspose.com/slides/nl/java/com.aspose.slides/textshapetype/).
+Aspose.Slides for Java biedt een reeks vooraf gedefinieerde [transformation types](https://reference.aspose.com/slides/java/com.aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **Pas 3D‑effecten toe op vormen en tekst**
 
-U kunt 3D‑effecten toepassen op een vorm of op de bijbehorende tekst. Afschuiningen, extrusie, verlichting en camerainstellingen bepalen het uiteindelijke uiterlijk.
+Je kunt 3D‑effecten op een vorm of op de tekst ervan toepassen. Afschuiningen, extrusie, verlichting en camera‑instellingen bepalen het uiteindelijke uiterlijk.
 
-Het volgende voorbeeld gebruikt [ThreeDFormat](https://reference.aspose.com/slides/nl/java/com.aspose.slides/threedformat/) om cirkelvormige afschuiningen, oranje extrusie en een donkerrode omtrek aan de rechthoek toe te voegen. De afschuiningafmetingen, extrusiehoogte, omtrekbreedte en diepte worden gemeten in punten. Een plastic materiaal, evenwichtige verlichting die 40 graden rond de Z‑as draait, en een perspectiefcamera bepalen het uiterlijk:
+Het volgende voorbeeld gebruikt [ThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/) om cirkelvormige afschuiningen, oranje extrusie en een donkerrode contour aan de rechthoek toe te voegen. Afmetingen van de afschuiningen, extrusiehoogte, contourbreedte en diepte worden gemeten in points. Een kunststof materiaal, uitgebalanceerde verlichting gedraaid 40 grad rond de Z‑as, en een perspectiefcamera bepalen het uiterlijk:
 
 ```java
 import com.aspose.slides.*;
@@ -310,9 +312,9 @@ try {
 
 De resulterende vorm:
 
-![Het vorm‑3D‑effect](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Dit voorbeeld past een vergelijkbare 3D‑opmaak toe op de tekst via [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nl/java/com.aspose.slides/textframeformat/#getThreeDFormat--). Kleinere afschuiningen vormen de letterranden, terwijl extrusie en verlichting de tekst diepte geven:
+Dit voorbeeld past soortgelijke 3D‑opmaak toe op de tekst via [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/java/com.aspose.slides/textframeformat/#getThreeDFormat--). Kleiner afgeschuinde randen vormen de letterranden, terwijl extrusie en verlichting de tekst diepte geven:
 
 ```java
 import com.aspose.slides.*;
@@ -358,34 +360,34 @@ try {
 
 De resulterende tekst:
 
-![Het tekst‑3D‑effect](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Het toepassen van 3D‑effecten op tekst of hun vormen — en de interactie tussen deze effecten — wordt beheerst door specifieke regels. Beschouw een scène waarin zowel tekst als de vorm die de tekst bevat aanwezig zijn. Een 3D‑effect omvat de 3D‑representatie van het object en de scène waarin het geplaatst is.
+Het toepassen van 3D‑effecten op tekst of op hun vormen — en de interactie tussen deze effecten — wordt beheerst door specifieke regels. Beschouw een scène met zowel tekst als de vorm die de tekst bevat. Een 3D‑effect omvat de 3D‑representatie van het object en de scène waarin het geplaatst is.
 
-- Als er voor zowel de vorm als de tekst een scène is ingesteld, krijgt de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
+- Als een scène is ingesteld voor zowel de vorm als de tekst, heeft de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
 - Als de vorm geen eigen scène heeft maar wel een 3D‑representatie, wordt de scène van de tekst gebruikt.
-- Als de vorm helemaal geen 3D‑effect heeft, wordt deze als plat beschouwd en wordt het 3D‑effect alleen op de tekst toegepast.
+- Als de vorm helemaal geen 3D‑effect heeft, wordt deze als vlak beschouwd en wordt het 3D‑effect alleen op de tekst toegepast.
 
-Deze gedragingen hebben betrekking op de methoden [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nl/java/com.aspose.slides/threedformat/#getLightRig--) en [ThreeDFormat.getCamera](https://reference.aspose.com/slides/nl/java/com.aspose.slides/threedformat/#getCamera--) .
+Deze gedragingen hebben betrekking op de methoden [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getLightRig--) en [ThreeDFormat.getCamera](https://reference.aspose.com/slides/java/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-Om tekst vlak en leesbaar te houden terwijl de 3D‑opmaak van de vorm behouden blijft, zie [Keep Text Flat on a 3D Shape](/slides/nl/java/3d-presentation/) voor een vergelijking van beide instellingen en een volledig Java‑voorbeeld.
+Om tekst vlak en leesbaar te houden terwijl de 3D‑opmaak van de vorm behouden blijft, zie [Houd tekst plat op een 3D‑vorm](/slides/nl/java/3d-presentation/) voor een vergelijking van beide instellingen en een compleet Java‑voorbeeld.
 
 ## **FAQ**
 
-**Kan ik WordArt‑effecten gebruiken met verschillende lettertypen of scripts (bijv. Arabisch, Chinees)?**
+**Kan ik WordArt‑effecten gebruiken met verschillende lettertypen of schriftsystemen (bijv. Arabisch, Chinees)?**
 
-Ja, Aspose.Slides for Java ondersteunt Unicode en werkt met alle gangbare lettertypen en scripts. WordArt‑effecten zoals schaduw, vulling en contour kunnen worden toegepast ongeacht de taal, hoewel de beschikbaarheid van lettertypen en weergave kunnen afhangen van de systeemlettertypen.
+Ja, Aspose.Slides for Java ondersteunt Unicode en werkt met alle gangbare lettertypen en schriftsystemen. WordArt‑effecten zoals schaduw, vulling en contour kunnen worden toegepast ongeacht de taal, hoewel de beschikbaarheid van lettertypen en de weergave kunnen afhangen van de systeemlettertypen.
 
-**Kan ik WordArt‑effecten toepassen op master‑dia‑elementen?**
+**Kan ik WordArt‑effecten toepassen op elementen van de dia‑master?**
 
-Ja, u kunt WordArt‑effecten toepassen op vormen op de master‑dia’s, inclusief titel‑placeholder, voetteksten of achtergrondtekst. Wijzigingen in de master‑lay-out worden doorgevoerd naar alle bijbehorende dia’s.
+Ja, je kunt WordArt‑effecten toepassen op vormen op master‑dia’s, inclusief titel‑placeholders, voetteksten of achtergrond‑tekst. Wijzigingen in de master‑lay-out worden doorgevoerd naar alle bijbehorende dia’s.
 
-**Beïnvloeden WordArt‑effecten de bestandsgrootte van de presentatie?**
+**Hebben WordArt‑effecten invloed op de bestandsgrootte van de presentatie?**
 
-Een beetje. WordArt‑effecten zoals schaduwen, gloed en gradientvullingen kunnen de bestandsgrootte iets verhogen door extra opmaakmetadata, maar het verschil is doorgaans verwaarloosbaar.
+Een beetje. WordArt‑effecten zoals schaduwen, gloed en gradientvullingen kunnen de bestandsgrootte iets vergroten door extra opmaakmetadata, maar het verschil is meestal verwaarloosbaar.
 
 **Kan ik het resultaat van WordArt‑effecten bekijken zonder de presentatie op te slaan?**
 
-Ja, u kunt dia’s met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) met behulp van [ISlide.getImage](https://reference.aspose.com/slides/nl/java/com.aspose.slides/islide/#getImage--), of afzonderlijke vormen renderen met [IShape.getImage](https://reference.aspose.com/slides/nl/java/com.aspose.slides/ishape/#getImage--). Hiermee kunt u het resultaat in het geheugen of op het scherm bekijken voordat u de volledige presentatie opslaat of exporteert.
+Ja, je kunt dia’s met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) via [ISlide.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/islide/#getImage--), of individuele vormen renderen via [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--). Hiermee kun je het resultaat in het geheugen of op het scherm bekijken voordat je de volledige presentatie opslaat of exporteert.

@@ -19,17 +19,17 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides لنظام Android عبر Java. يوضح هذا الدليل خطوة بخطوة كيف يمكن للمطورين تحسين العروض التقديمية بنص محترف على Android."
+description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides لنظام Android عبر Java. يساعد هذا الدليل خطوة بخطوة المطورين على تحسين العروض التقديمية بنص احترافي على Android."
 ---
 ## **نظرة عامة**
 
-تتيح تأثيرات WordArt تنسيق النص باستخدام التعبئات، الخطوط الخارجية، الظلال، الانعكاسات، التوهج، التحولات، وتنسيق ثلاثي الأبعاد. يشرح هذا المقال كيفية إنشاء وتخصيص هذه التأثيرات في عروض PowerPoint باستخدام Aspose.Slides for Android via Java، دون الحاجة إلى تثبيت Microsoft Office.
+تتيح تأثيرات WordArt تنسيق النص باستخدام التعبئات، والحدود، والظلال، والانعكاسات، والوهج، والتحويلات، وتنسيق ثلاثي الأبعاد. يشرح هذا المقال كيفية إنشاء وتخصيص هذه التأثيرات في عروض PowerPoint التقديمية باستخدام Aspose.Slides for Android via Java، دون الحاجة إلى تثبيت Microsoft Office.
 
 ## **إنشاء قالب WordArt بسيط وتطبيقه على النص**
 
-تبني الأمثلة التالية نمط WordArt بسيط عن طريق ضبط النص، الخط، تعبئة النمط، والحد الخارجي.
+تبني الأمثلة التالية نمط WordArt بسيط عن طريق تعيين النص، الخط، تعبئة النمط، والحد.
 
-كل مثال ينشئ عرضًا تقديميًا جديدًا ويضيف مستطيلًا إلى الشريحة الأولى؛ لا يلزم ملف إدخال. يضبط المثال الأول النص إلى "Aspose.Slides". يتم قياس موضع الشكل وأبعاده بالنقاط:
+كل مثال ينشئ عرضًا تقديميًا جديدًا ويضيف مستطيلًا إلى شريحته الأولى؛ لا يلزم ملف إدخال. يحدد المثال الأول النص إلى "Aspose.Slides". تُقاس موضع الشكل وأبعاده بالنقاط:
 
 ```java
 import com.aspose.slides.*;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-اضبط الخط إلى Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
+عيّن الخط إلى Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
 
 ```java
 import com.aspose.slides.*;
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-طبّق نمط [SmallGrid](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/patternstyle/#SmallGrid) بلون برتقالي داكن في المقدمة وخلفية بيضاء، ثم أضف حدًا خارجيًا نصيًا أسود بعرض نقطة واحدة:
+طبّق نمط [SmallGrid](https://reference.aspose.com/slides/androidjava/com.aspose.slides/patternstyle/#SmallGrid) بخلفية منذيبة برتقالية داكنة وبيضاء، ثم أضف حدًا نصيًا أسود بعرض نقطة واحدة:
 
 ```java
 import com.aspose.slides.*;
@@ -105,15 +105,15 @@ try {
 
 ![قالب WordArt البسيط](WordArt_template.png)
 
-## **تطبيق تأثيرات WordArt الأخرى**
+## **تطبيق تأثيرات WordArt أخرى**
 
-توضح الأمثلة التالية كيفية تطبيق الظلال، الانعكاسات، التوهج، التحولات، وتأثيرات الثلاثي الأبعاد على النص.
+تظهر الأمثلة التالية كيفية تطبيق الظلال، والانعكاسات، والوهج، والتحويلات، وتأثيرات ثلاثية الأبعاد على النص.
 
 ### **تطبيق تأثيرات الظل الخارجي**
 
-يضيف الظل الخارجي عمقًا بوضع ظل خلف النص. يمكنك تخصيص لونه، اتجاهه، مسافته، نصف قطر التشويش، المقياس، والانحراف.
+يضيف الظل الخارجي عمقًا بوضع ظل خلف النص. يمكنك تخصيص لونه، واتجاهه، والمسافة، ونصف قطر الضبابية، والقياس، والانحناء.
 
-هذا المثال يستدعي [enableOuterShadowEffect](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) ويحدد ظلًا أسود بنصف قطر تشويش 4 نقاط، اتجاه 230 درجة، ومسافة 30 نقطة. قيم المقياس 100 تحافظ على حجم الظل، بينما يميل الانحراف الأفقي الظل بزاوية 20 درجة. يحدد التحويل الألفا شفافيته إلى 32%:
+يستدعي هذا المثال [enableOuterShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) ويضبط ظلًا أسودً بنصف قطر ضبابية 4 نقاط، واتجاه 230 درجة، ومسافة 30 نقطة. قيم القياس 100 تحافظ على حجم الظل، بينما يميل الانحناء الأفقي الظل بزاوية 20 درجة. يحدد تحويل ألفا شفافيته إلى 32٪:
 
 ```java
 import com.aspose.slides.*;
@@ -150,16 +150,16 @@ try {
 
 ![تأثير الظل الخارجي](outer_shadow_effect.png)
 
-{{% alert color="info" title="Note" %}}
-- عند استخدام الظلال الخارجية والمسبقة معًا، يتم تطبيق الظل الخارجي فقط.
-- إذا تم استخدام الظلال الخارجية والداخلية في آنٍ واحد، يعتمد التأثير الناتج على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013 يتضاعف التأثير، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
+{{% alert color="info" title="ملاحظة" %}}
+- عند استخدام الظلال الخارجية والظلال المحددة مسبقًا معًا، يُطبق الظل الخارجي فقط.
+- إذا تم استخدام الظلال الخارجية والداخلية في نفس الوقت، يعتمد التأثير الناتج على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013، يُضاعف التأثير، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
 {{% /alert %}}
 
 ### **تطبيق تأثيرات الانعكاس**
 
-ينشئ الانعكاس نسخةً مرآةً من النص. عدّل موقعه، مقياسه، تشويشه، وشفافيته للتحكم في مظهره.
+ينشئ الانعكاس نسخةً معكوسة من النص. اضبط موضعه، ومقاييسه، والضبابية، والشفافية للتحكم في مظهره.
 
-هذا المثال يستدعي [enableReflectionEffect](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) ويقلب الانعكاس عموديًا بمقياس -100٪. يستخدم نصف قطر تشويش 0.5 نقطة ومسافة 4.72 نقطة. تنخفض الشفافية من 60٪ إلى 0.9٪ بين الموضعين 0٪ و60٪ على طول الانعكاس:
+يستدعي هذا المثال [enableReflectionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) ويقلب الانعكاس عموديًا بمقياس -100٪. يستخدم نصف قطر ضبابية 0.5 نقطة ومسافة 4.72 نقطة. تنخفض الشفافية من 60٪ إلى 0.9٪ بين الموضعين 0٪ و60٪ على طول الانعكاس:
 
 ```java
 import com.aspose.slides.*;
@@ -196,11 +196,13 @@ try {
 
 ![تأثير الانعكاس](reflection_effect.png)
 
+للمقارنة البصرية بين مواضع التدرج، وقيم الشفافية، وزوايا التلاشي، راجع [التحكم في تلاشي الانعكاس](/slides/ar/androidjava/shape-effect/#control-the-reflection-fade).
+
 ### **تطبيق تأثيرات التوهج**
 
-يضيف التوهج حدًا خارجيًا ملونًا ناعمًا حول النص. عدّل لونه، شفافيته، ونصف قطره للتحكم في التأثير.
+يضيف التوهج حدًا ملونًا ناعمًا حول النص. اضبط لونه، وشفافيته، ونصف قطره للتحكم في التأثير.
 
-هذا المثال يستدعي [enableGlowEffect](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) ويطبق توهجًا أحمر بشفافية 54٪ ونصف قطر 7 نقاط:
+يستدعي هذا المثال [enableGlowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) ويطبق توهجًا أحمر بشفافية 54٪ ونصف قطر 7 نقاط:
 
 ```java
 import com.aspose.slides.*;
@@ -233,9 +235,9 @@ try {
 
 ### **تطبيق تحويلات WordArt**
 
-تحويلات WordArt تنحني أو تمتد أو تشوه كتلة النص.
+تحويلات WordArt تقوم بانحناء أو تمديد أو تشويه كتلة النص.
 
-اضبط [setTransform](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) إلى [ArchUpPour](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) لتقويس إطار النص بالكامل إلى الأعلى:
+عيّن [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) إلى [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour) لإنحناء إطار النص بأكمله إلى الأعلى:
 
 ```java
 import com.aspose.slides.*;
@@ -258,15 +260,15 @@ try {
 
 ![تحويل WordArt](transform_effect.png)
 
-{{% alert color="info" title="Note" %}}
-توفر Aspose.Slides for Android via Java مجموعة من [أنواع التحويل المسبقة التعريف](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/textshapetype/).
+{{% alert color="info" title="ملاحظة" %}}
+Aspose.Slides for Android via Java يوفر مجموعة من [أنواع التحويل](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/) المحددة مسبقًا.
 {{% /alert %}}
 
 ### **تطبيق تأثيرات ثلاثية الأبعاد على الأشكال والنص**
 
-يمكنك تطبيق تأثيرات ثلاثية الأبعاد على الشكل أو على نصه. تتحكم الحواف، البثق، الإضاءة، وإعدادات الكاميرا في المظهر النهائي.
+يمكنك تطبيق تأثيرات ثلاثية الأبعاد على شكل أو على نصه. تتحكم الحواف المائلة (Bevels)، والبثق، والإضاءة، وإعدادات الكاميرا في المظهر الناتج.
 
-يستخدم المثال التالي [ThreeDFormat](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/threedformat/) لإضافة حواف دائرية، بثق برتقالي، وتحديد داكن أحمر للمستطيل. تُقاس أبعاد الحافة، ارتفاع البثق، عرض التحديد، والعمق بالنقاط. يحدد مادة بلاستيكية، إضاءة متوازنة تدور 40 درجة حول المحور Z، وكاميرا منظور مظهره:
+يستخدم المثال التالي [ThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/) لإضافة حواف دائرية، وبثق برتقالي، وتحديد أحمر غامق إلى المستطيل. تُقاس أبعاد الحواف، ارتفاع البثق، عرض التحديد، والعمق بالنقاط. يحدد مادة بلاستيكية، وإضاءة متوازنة تدور بزاوية 40 درجة حول محور Z، وكاميرا منظور مظهره:
 
 ```java
 import com.aspose.slides.*;
@@ -309,11 +311,11 @@ try {
 }
 ```
 
-الشكل الناتج:
+النص الناتج:
 
-![تأثير الشكل الثلاثي الأبعاد](shape_3D_effect.png)
+![تأثير 3D للشكل](shape_3D_effect.png)
 
-يطبق هذا المثال تنسيقًا ثلاثيًا أبعادًا مشابهًا على النص عبر [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). تشكّل الحافات الصغيرة حواف الأحرف، بينما يمنح البثق والإضاءة النص عمقًا:
+يطبق هذا المثال تنسيقًا ثلاثي الأبعاد مماثلًا على النص عبر [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). تُشكل الحواف الصغيرة حواف الحروف، بينما يعطي البثق والإضاءة النص عمقًا:
 
 ```java
 import com.aspose.slides.*;
@@ -359,34 +361,32 @@ try {
 
 النص الناتج:
 
-![تأثير النص الثلاثي الأبعاد](text_3D_effect.png)
+![تأثير 3D للنص](text_3D_effect.png)
 
-{{% alert color="info" title="Note" %}}
-يخضع تطبيق تأثيرات الثلاثي الأبعاد على النص أو أشكاله — وتفاعل هذه التأثيرات — لقواعد محددة. خذ في الاعتبار مشهدًا يحتوي على النص والشكل الذي يحتويه. يتضمن تأثير الثلاثي الأبعاد تمثيلًا ثلاثيًا للمجسم والمشهد الذي يُوضَع فيه.
-
-- إذا تم تعيين مشهد لكل من الشكل والنص، تُعطى أولوية لمشهد الشكل وتُهمل مشهد النص.
-- إذا كان الشكل لا يمتلك مشهداً خاصًا لكنه يحتوي على تمثيل ثلاثي الأبعاد، يُستخدم مشهد النص.
-- إذا لم يكن للشكل أي تأثير ثلاثي الأبعاد، يُعامل كمسطح، ويُطبق التأثير الثلاثي الأبعاد على النص فقط.
-
-تُرتبط هذه السلوكيات بالطرق [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/threedformat/#getLightRig--) و[ThreeDFormat.getCamera](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/threedformat/#getCamera--).
+{{% alert color="info" title="ملاحظة" %}}
+تطبيق تأثيرات ثلاثية الأبعاد على النص أو أشكاله — والتفاعل بين هذه التأثيرات — يخضع لقواعد محددة. تخيل مشهدًا يضم كلاً من النص والشكل الذي يحتويه. يتضمن تأثير ثلاثي الأبعاد تمثيلًا ثلاثيًا للأشياء والمشهد الذي يُوضع فيه.
+- إذا تم تعيين مشهد لكل من الشكل والنص، فإن مشهد الشكل يُعطى الأولوية ويتم تجاهل مشهد النص.
+- إذا كان الشكل لا يحتوي على مشهد خاص به ولكنه يملك تمثيلًا ثلاثيًا، يُستخدم مشهد النص.
+- إذا لم يكن لدى الشكل أي تأثير ثلاثي الأبعاد، يُعامل كشكل مسطح، ويُطبق التأثير الثلاثي الأبعاد فقط على النص.
+هذه السلوكيات تتعلق بطرق [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getLightRig--) و[ThreeDFormat.getCamera](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-للحفاظ على النص مسطحًا وقابلًا للقراءة مع الاحتفاظ بتنسيق الشكل الثلاثي الأبعاد، راجع [Keep Text Flat on a 3D Shape](/slides/ar/androidjava/3d-presentation/) للمقارنة بين الإعدادين ومثال Java كامل.
+للحفاظ على النص مسطحًا وقابلًا للقراءة مع الاحتفاظ بتنسيق ثلاثي الأبعاد للشكل، راجع [الحفاظ على النص مسطحًا على شكل ثلاثي الأبعاد](/slides/ar/androidjava/3d-presentation/) للمقارنة بين الإعدادين ومثال Java كامل.
 
-## **الأسئلة المتداولة**
+## **الأسئلة الشائعة**
 
 **هل يمكنني استخدام تأثيرات WordArt مع خطوط أو نصوص مختلفة (مثل العربية، الصينية)؟**
 
-نعم، يدعم Aspose.Slides for Android via Java Unicode ويعمل مع جميع الخطوط والنصوص الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، التعبئة، والحد الخارجي بغض النظر عن اللغة، رغم أن توفر الخطوط وعرضها قد يعتمد على خطوط النظام.
+نعم، يدعم Aspose.Slides for Android via Java Unicode ويعمل مع جميع الخطوط والنصوص الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، والتعبئة، والحد بغض النظر عن اللغة، رغم أن توفر الخطوط وعرضها قد يعتمد على خطوط النظام.
 
-**هل يمكنني تطبيق تأثيرات WordArt على عناصر شريحة القالب (master)؟**
+**هل يمكنني تطبيق تأثيرات WordArt على عناصر شريحة القالب؟**
 
-نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح القالب، بما في ذلك عناصر العنواوين النائبة، التذييل، أو النص الخلفي. ستنعكس التغييرات التي تجريها على تخطيط القالب على جميع الشرائح المرتبطة.
+نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح القالب، بما في ذلك نوافير العناوين، التذييلات، أو النص الخلفي. سيتم انعكاس التغييرات التي تُجريها على تخطيط القالب على جميع الشرائح المرتبطة.
 
 **هل تؤثر تأثيرات WordArt على حجم ملف العرض التقديمي؟**
 
-تؤثر قليلًا. قد تزيد تأثيرات WordArt مثل الظلال، التوهج، وتعبئات التدرج من حجم الملف قليلًا بسبب إضافة بيانات تنسيق، لكن الفارق عادة ما يكون ضئيلًا.
+قليلاً. قد تزيد تأثيرات WordArt مثل الظلال، والتوهج، وتعبئات التدرج حجم الملف قليلًا بسبب إضافة بيانات تنسيق، لكن الفرق عادةً ما يكون ضئيلًا.
 
 **هل يمكنني معاينة نتيجة تأثيرات WordArt دون حفظ العرض التقديمي؟**
 
-نعم، يمكنك تصيير الشرائح التي تحتوي على WordArt إلى صور (مثل PNG، JPEG) باستخدام [ISlide.getImage](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/islide/#getImage--)، أو تصيير الأشكال الفردية باستخدام [IShape.getImage](https://reference.aspose.com/slides/ar/androidjava/com.aspose.slides/ishape/#getImage--). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض الكامل.
+نعم، يمكنك تصيير الشرائح التي تحتوي على WordArt إلى صور (مثل PNG أو JPEG) باستخدام [ISlide.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/#getImage--)، أو تصيير الأشكال الفردية باستخدام [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض التقديمي كاملًا.

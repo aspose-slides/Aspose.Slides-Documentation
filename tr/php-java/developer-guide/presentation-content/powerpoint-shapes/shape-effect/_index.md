@@ -1,5 +1,5 @@
 ---
-title: PHP Kullanarak Sunumlarda Şekil Efektleri Uygulama
+title: PHP Kullanarak Sunumlarda Şekil Efektlerini Uygulama
 linktitle: Şekil Efekti
 type: docs
 weight: 30
@@ -8,7 +8,7 @@ keywords:
 - şekil efekti
 - gölge efekti
 - yansıma efekti
-- parlama efekti
+- parıltı efekti
 - yumuşak kenarlar efekti
 - efekt formatı
 - PowerPoint
@@ -19,23 +19,23 @@ description: "Aspose.Slides for PHP via Java kullanarak gelişmiş şekil efektl
 ---
 ## **Giriş**
 
-PowerPoint'teki efektler bir şekli öne çıkarmak için kullanılabilirken, [dolgu](/slides/tr/php-java/shape-formatting/#gradient-fill) veya anahatlardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin üzerinde ikna edici yansımalar oluşturabilir, şeklin parlaklığını yayabilirsiniz, vb.
+PowerPoint'teki efektler bir şekli öne çıkarmak için kullanılabilirken, [dolgu](/slides/tr/php-java/shape-formatting/#gradient-fill) veya kenarlıklardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin üzerine ikna edici yansımalar ekleyebilir, şeklin parlaklığını yayabilirsiniz vb.
 
 ![Şekil efekti](shape-effect.png)
 
 PowerPoint, şekillere uygulanabilen altı efekt sunar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
 
-Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle, PowerPoint **Preset** altında seçenekler sunar. Preset seçenekleri, iyi görülen iki veya daha fazla efektin kombinasyonudur. Böylece bir ön ayarı seçerek, güzel bir kombinasyon bulmak için farklı efektleri deneme veya birleştirme zamanını harcamazsınız.
+Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle PowerPoint, **Preset** altında seçenekler sunar. Ön tanımlı (Preset) seçenekler, iyi görünmesi bilinen iki veya daha fazla efektin kombinasyonlarıdır. Böylece bir ön tanımlıyı seçerek, güzel bir kombinasyon bulmak için farklı efektleri deneme veya birleştirme süresi harcamazsınız.
 
-Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanıza olanak tanıyan [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) sınıfı altında özellikler ve metodlar sağlar.
+Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanıza olanak tanıyan [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) sınıfı altında özellikler ve yöntemler sağlar.
 
 ## **Gölge Efekti Uygulama**
 
-Aspose.Slides for PHP via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklaştırma yarıçapını sunum tasarımınıza uygun şekilde özelleştirebilirsiniz.
+Aspose.Slides for PHP via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunumunuzun tasarımına uyacak şekilde özelleştirebilirsiniz.
 
 ### **Dış Gölge Uygulama**
 
-Dış gölgeyi, bir kartı veya paneli slayt arka planına karşı öne çıkarmak için kullanın. Gölge, şeklin kenarlarının ötesine uzanarak şeklin slayt üzerinde yükselmiş izlenimini verir. Renk, yön, mesafe ve bulanıklaştırma yarıçapını şablonunuzun aydınlatması ve stiline uyacak şekilde ayarlayın.
+Dış gölgeyi, bir kartın veya panelin slayt arka planına karşı öne çıkmasını sağlamak için kullanın. Gölge, şeklin kenarlarının ötesine uzanır ve şeklin slayt üzerinde yükselmiş gibi görünmesini sağlar. Şablonunuzun ışıklandırması ve stiline uyması için rengini, yönünü, mesafesini ve bulanıklık yarıçapını ayarlayın.
 
 Bu PHP kodu, bir dikdörtgene [dış gölge efekti](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) uygulamayı gösterir:
 
@@ -63,11 +63,11 @@ try {
 
 ![Gölge efekti](shadow_effect.png)
 
-#### **Şekil Döndürüldüğünde Gölge Yönünü Kontrol Et**
+#### **Şekil Döndürüldüğünde Gölge Yönünü Kontrol Etme**
 
-Varsayılan olarak, dış gölge şekille birlikte döner. Farklı döndürmelere sahip şekillerin aynı yönden aydınlatılmış gibi görünmesini sağlamak için [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) metodunu `false` ile çağırın ve gölgelerine aynı yönü vermek için [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) metodunu kullanın.
+Varsayılan olarak, dış gölge şekille birlikte döner. Farklı dönüşlere sahip şekillerin aynı yönden aydınlatılmış gibi görünmesini sağlamak için `false` ile [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) çağırın ve gölgelerine aynı yönü vermek için [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) kullanın.
 
-Örnek, 42 puan sağa (0°) kaydırılmış gri gölgelere sahip iki mavi ok oluşturur. Ardından slaytı kopyalar ve her iki oku 90° saat yönünde döndürür.
+Örnek, sağa 42 puan (0°) kaydırılmış gri gölgeli iki mavi ok oluşturur. Ardından slaytı çoğaltır ve her iki oku da saat yönünde 90° döndürür.
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-İkinci slaytta, sol ok gölgesini aşağı düşürürken, sağ ok hâlâ gölgesini sağa bırakır. Ayarlanan yön her iki gölge için de 0° olarak kalır.
+İkinci slaytta, sol ok gölgesini aşağı yönlendirmişken, sağ ok gölgesini hâlâ sağa yönlendirmiştir. Ayarlanan yön her iki gölge için 0° olarak kalır.
 
-![90° döndürmeden önce ve sonra PowerPoint renderi. Her iki gölge de başlangıçta sağda. Döndürmeden sonra gölge sol okun altına kayar ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
+![90° rotasyondan önce ve sonra PowerPoint gösterimi. Her iki gölge de sağdan başlar. Rotasyondan sonra gölge sol okun altına geçer ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
 
 ### **İç Gölge Uygulama**
 
-Bir şablonun görsel stilini yeniden oluştururken, kart veya panele gömülmüş bir görünüm vermek için iç gölge kullanın. Dış gölge şeklin dışına uzanarak yükselmiş görünürken, iç gölge kenarların içini gölgeler.
+Bir şablonun görsel stilini yeniden üretirken, bir kartın veya panelin gömülmüş görünüm kazanması için iç gölge kullanın. Dış gölge şeklin dışına uzanır ve yükselmiş gibi görünmesini sağlarken, iç gölge kenarların içinde gölgelendirme yapar.
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) metodunu çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanıklaştırma yarıçapı değerleri daha yumuşak kenarlar üretir.
+[enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanıklık yarıçapı değerleri daha yumuşak kenarlar üretir.
 
-Bu PHP örneği, koyu gri iç gölgeye sahip açık mavi bir kart oluşturur ve PPTX dosyası olarak kaydeder. Gölge yönü 225 derece, mesafesi 7 puan ve bulanıklaştırma yarıçapı 6 puandır:
+Bu PHP örneği, koyu gri iç gölgeli açık mavi bir kart oluşturur ve bunu PPTX dosyası olarak kaydeder. Gölge yönü 225 derecedir, mesafesi 7 puan, bulanıklık yarıçapı 6 puandır:
 
 ```php
 use aspose\slides\FillType;
@@ -152,13 +152,13 @@ try {
 
 ![İç gölgelikli açık mavi dikdörtgen](inner_shadow_effect.png)
 
-İç gölgeyi kaldırmak için şeklin effect formatı üzerinde [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) metodunu çağırın.
+İç gölgeyi kaldırmak için şeklin efekt formatı üzerindeki [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) çağırın.
 
-### **Ön Ayarlı Gölgeyi Uygulama, Değiştirme ve Kaldırma**
+### **Ön Tanımlı Gölgeyi Uygulama, Değiştirme ve Kaldırma**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) metodunu çağırarak bir ön ayarlı gölge etkinleştirin. Aynı şekil üzerinde bir [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) seçmek veya başka bir stile geçmek için [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) metodunu kullanın. Doldurma ve anahattı koruyarak gölgeyi kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) metodunu çağırın.
+Bir ön tanımlı gölgeyi etkinleştirmek için [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) çağırın. Aynı şekil üzerinde başka bir stile geçmek için [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) ile bir [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) seçin. Gölgeyi doldurma ve kenarlık korunarak kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) çağırın.
 
-Bu PHP örneği, ilk üç aşamadan sonra dikdörtgeni klonlayarak dört aşamayı tek bir slaytta yan yana karşılaştırmanızı sağlar. Her iki gölge de 10 puan kaydırılmıştır. 225° yönü ilk gölgeyi dikdörtgenin üstüne ve soluna, 45° yönü ikinci gölgeyi altına ve sağına yerleştirir.
+Bu PHP örneği, ilk üç aşamadan sonra dikdörtgeni çoğaltır; böylece tek bir slaytta dört aşamayı yan yana karşılaştırabilirsiniz. Her iki gölge de 10 puan kaydırılmıştır. 225° yön, ilk gölgeyi dikdörtgenin üst soluna, 45° yön ise ikinci gölgeyi alt sağa yerleştirir.
 
 ```php
 use aspose\slides\FillType;
@@ -212,13 +212,13 @@ try {
 }
 ```
 
-| Orijinal | İlk ön ayar | İkinci ön ayar | Kaldırma sonrası |
+| Orijinal | İlk ön tanımlı | İkinci ön tanımlı | Kaldırma sonrası |
 | :---: | :---: | :---: | :---: |
-| ![Gölge yok](preset_shadow_original.png) | ![ÜstSolDüşükGölge](preset_shadow_top_left.png) | ![AltSağDüşükGölge](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
+| ![Gölge yok](preset_shadow_original.png) | ![SolÜst Düşen Gölge](preset_shadow_top_left.png) | ![SağAlt Düşen Gölge](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
 
 ## **Yansıma Efekti Uygulama**
 
-Aspose.Slides for PHP via Java'da bir yansıma efekti uygulamak için, şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumlarınızın estetiğini artırır. Basit kodla kolayca uygulanabilir ve birden fazla öğeye tutarlı bir tasarım için hızlıca uygulanmasını sağlar.
+Aspose.Slides for PHP via Java’da yansıma efekti uygulamak için şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumlarınızın estetiğini artırır. Basit kodla kolayca uygulanabilir ve tutarlı bir tasarım için birden fazla öğeye hızlıca uygulanabilir.
 
 Bu PHP kodu, bir şekle [yansıma efekti](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) uygulamayı gösterir:
 
@@ -247,11 +247,73 @@ try {
 
 ![Yansıma efekti](reflection_effect.png)
 
-## **Parlama Efekti Uygulama**
+### **Yansıma Solmasını Kontrol Etme**
 
-Aspose.Slides for PHP via Java'da bir şekle parlama efekti uygulamak için, şekillerin etrafına yumuşak, ışıklı bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici, göz alıcı bir görsel öğe ekler. Az kodla kolayca uygulanabilir ve slaytlarınızın genel görünümünü iyileştirir.
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) ve [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha), solmanın nereden başlayıp nerede bittiğini, gradyan boyunca yüzde olarak belirler. [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) ve [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity), bu konumlardaki yansımanın ne kadar opak olduğunu belirler. Örneğin, konumlar %0 ve %50, opaklıklar %80 ve %0 olduğunda, yansıma %80 opaklıkta başlar ve gradyanın yarısında tamamen şeffaf olur.
 
-Bu PHP kodu, bir şekle [parlama efekti](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) uygulamayı gösterir:
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection), yansımanın şekilden ne açıyla kaydırıldığını ayarlar. [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection), opaklık değişiminin hangi açıyla gerçekleşeceğini belirler. Örnek, beş yansımayı da dikdörtgenlerinin altına yerleştirir ve ölçek, mesafe ve bulanıklığı aynı tutar.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // Başlangıç konumu (%), bitiş konumu (%), başlangıç opaklığı (%), bitiş opaklığı (%), solma açısı (derece).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![Bir satırda beş etiketli dikdörtgen. İlk dört yansıma aşağı doğru solarken sonuncusu sağa soluyor.](reflection_fade.png)
+
+İllüstrasyon, soldan sağa doğru beş ayarı gösterir.
+
+- **Temel.** Opaklık, yansımanın tam yüksekliği boyunca %80'den %0'a düşer.
+- **Daha Geç Başlangıç.** Üst yarı %80 opaklıkta kalır. Solma yarı yarıya aşağıda başlar.
+- **Erken Bitiş.** Yansıma yarı yolda %0 opaklığa ulaşır, alt yarıyı şeffaf bırakır.
+- **Farklı Opaklıklar.** Solma tam yüksekliği kapsar, %50'den %25'e kadar, böylece alt kenar görünür kalır.
+- **Yatay Solma.** En soldaki temel ile son dikdörtgeni karşılaştırın. Her iki yansıma da 90° aşağı kaydırılmıştır. Solma açısını 90°'den 0°'ye değiştirmek, gradyanı sağa çevirir.
+
+## **Parıltı Efekti Uygulama**
+
+Aspose.Slides for PHP via Java’da bir şekle parıltı efekti uygulamak için, şeklin etrafına yumuşak, ışıldayan bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici, göz alıcı bir görsel öğe ekler. Minimum kodla kolayca uygulanabilir ve slaytlarınızın genel görünümünü iyileştirir.
+
+Bu PHP kodu, bir şekle [parıltı efekti](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) uygulamayı gösterir:
 
 ```php
 use aspose\slides\Presentation;
@@ -273,11 +335,11 @@ try {
 }
 ```
 
-![Parlama efekti](glow_effect.png)
+![Parıltı efekti](glow_effect.png)
 
 ## **Yumuşak Kenarlar Efekti Uygulama**
 
-Aspose.Slides for PHP via Java'da yumuşak kenarlar efekti uygulamak için, bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha ince ve rafine bir görünüm ekler; hafif ve daha yumuşak bir görünüme ihtiyaç duyan tasarımlar için mükemmeldir. Sunumunuzdaki çeşitli şekillerde istenen etkiyi elde etmek için yarıçap gibi parametreleri kolayca ayarlayabilirsiniz.
+Aspose.Slides for PHP via Java’da yumuşak kenarlar efekti uygulamak için, bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha ince ve rafine bir görünüm kazandırarak, nazik ve daha yumuşak bir görünüm gerektiren tasarımlar için mükemmeldir. Sunumunuzdaki çeşitli şekillerde istenen etkiyi elde etmek için yarıçap gibi parametreleri kolayca ayarlayabilirsiniz.
 
 Bu PHP kodu, bir şekle [yumuşak kenarlar efekti](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) uygulamayı gösterir:
 
@@ -300,19 +362,19 @@ try {
 }
 ```
 
-![Yumuşak kenarlar efekti](soft_edges_effect.png)
+![Yumuşak kenar efekti](soft_edges_effect.png)
 
-## **Bulanıklaştırma Efekti Uygulama**
+## **Bulanıklık Efekti Uygulama**
 
-Şekil bulanıklaştırmayı, şeklin doldurulmasını ve anahattını düzenlenebilir tutarken yumuşatmak için kullanın. Şeklin effect formatında [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) metodunu çağırın. Yarıçap, puan cinsinden ölçülür (1/72 inç): sıfır olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır olduğunda görünüm değişmez.
+Şekil bulanıklığını, şeklin dolgusunu ve kenarlığını yumuşatmak için kullanın; şekil düzenlenebilir kalır. Şeklin efekt formatı üzerinde [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) çağırın. Yarıçap, puan cinsinden ölçülür (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Sıfır yarıçap görünümü değiştirmez.
 
-[getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) ayarı, etkinin görünür sınırlarını kontrol eder. `false` ile bulanıklık orijinal çizili sınırlarla, anahat dahil, kırpılır. `true` ile bulanıklık bu sınırların ötesine uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
+[getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) ayarı, etkinin görünen sınırlarını kontrol eder. `false` ile bulanıklık, orijinal boyalı sınırlarla (kenarlık dahil) kırpılır. `true` ile bulanıklık bu sınırların ötesine uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
 
-Aşağıdaki karşılaştırma, aynı doldurma, anahat ve şekil boyutlarını her zaman kullanır. Üst satır `grow = false`; alt satır `grow = true` kullanır.
+Aşağıdaki karşılaştırma, aynı dolgu, kenarlık ve şekil boyutlarını tüm boyunca kullanır. Üst satır `grow = false`; alt satır `grow = true` kullanır.
 
-![Büyütme devre dışı ve etkin olduğunda 5 ve 15 puan bulanıklaştırma yarıçaplarıyla karşılaştırılan orijinal dikdörtgen](shape_blur_comparison.png)
+![Büyütme devre dışı ve etkin olduğunda 5 ve 15 puan bulanıklık yarıçaplarıyla karşılaştırılan orijinal dikdörtgen](shape_blur_comparison.png)
 
-Bu PHP örneği, koyu mavi anahattı olan turuncu bir dikdörtgen oluşturur, 5 puanlık bir bulanıklık uygular ve ardından [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) metodunu tekrar çağırarak 15 puana yükseltir. Her iki bulanıklaştırılmış durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) metodunu çağırarak bulanıklaştırma olmadan şekli kaydeder.
+Bu PHP örneği, turuncu bir dikdörtgeni koyu mavi kenarlıkla oluşturur, 5 puan bulanıklık uygular ve ardından [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) tekrar çağırarak 15 puana yükseltir. Her iki bulanık durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) çağırıp gölgesiz şekli kaydeder.
 
 ```php
 use aspose\slides\FillType;
@@ -346,18 +408,66 @@ try {
 }
 ```
 
-Şekil bulanıklaştırma doldurmayı ve anahattı birlikte etkiler. Yumuşak kenarlar efekti şeklin kenarlarını soluklaştırırken, gölge bulanıklaştırma sadece gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriği üzerinde çalışır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin effect formatına bulanıklık uygular.
+Şekil bulanıklığı, dolgu ve kenarlığı birlikte etkiler. Yumuşak kenarlar efekti, şeklin kenarlarını solarken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri, görüntü içeriği üzerinde çalışır; bu örnek şekli bir görüntüye dönüştürmeden doğrudan şeklin efekt formatına bulanıklık uygular.
+
+## **Dolgu Üst Katmanı Uygulama**
+
+Bir şeklin [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) yöntemi, temel dolgu ayarlarını döndürür. İkinci bir dolgu eklemek için [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) çağırın. [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) ile döndürülen üst katmanda [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) kullanarak üst katman rengini ayarlayın. [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) yöntemi, iki dolgunun nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) değeri alır.
+
+Örnek, karşılaştırma için orijinal mavi dikdörtgeni korur. Kopyaya katı bir mercan üst katmanı uygular, ardından sonraki kopyada yalnızca karışım modunu değiştirir. Son kopyada, [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) üst katmanı kaldırarak temel dolgu ortaya çıkar.
+
+```php
+use aspose\slides\FillBlendMode;
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $original = $shapes->addAutoShape(ShapeType::Rectangle, 10, 15, 140, 90);
+    $original->getFillFormat()->setFillType(FillType::Solid);
+    $original->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 80, 140, 200));
+    $original->getLineFormat()->getFillFormat()->setFillType(FillType::NoFill);
+
+    $multiply = $shapes->addClone($original);
+    $multiply->setX(170);
+    $multiply->getEffectFormat()->enableFillOverlayEffect();
+    $overlay = $multiply->getEffectFormat()->getFillOverlayEffect();
+    $overlay->getFillFormat()->setFillType(FillType::Solid);
+    $overlay->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 200, 100, 80));
+    $overlay->setBlend(FillBlendMode::Multiply);
+
+    $screen = $shapes->addClone($multiply);
+    $screen->setX(330);
+    $screen->getEffectFormat()->getFillOverlayEffect()->setBlend(FillBlendMode::Screen);
+
+    $removed = $shapes->addClone($multiply);
+    $removed->setX(490);
+    $removed->getEffectFormat()->disableFillOverlayEffect();
+
+    $presentation->save("fill_overlay.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+PowerPoint'ta `Multiply` mavi dikdörtgene karartma, `Screen` ise aydınlatma uygular. Üst katman kaldırıldıktan sonra son dikdörtgen orijinaliyle eşleşir.
+
+![PowerPoint'ta soldan sağa dört dikdörtgen: orijinal mavi, Multiply ile karartılmış, Screen ile aydınlatılmış ve üst katman kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
 
 ## **SSS**
 
 **Aynı şekle birden fazla efekt uygulayabilir miyim?**
 
-Evet, gölge, yansıma ve parlama gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm oluşturabilirsiniz.
+Evet, gölge, yansıma ve parıltı gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm elde edebilirsiniz.
 
 **Hangi şekillere efekt uygulayabilirim?**
 
 Otomatik şekiller, grafikler, tablolar, resimler, SmartArt nesneleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
 
-**Gruplandırılmış şekillere efekt uygulayabilir miyim?**
+**Gruplanmış şekillere efekt uygulayabilir miyim?**
 
-Evet, gruplandırılmış şekillere efekt uygulayabilirsiniz. Efekt tüm gruba uygulanır.
+Evet, gruplanmış şekillere efekt uygulayabilirsiniz. Etki, tüm grup üzerinde uygulanır.

@@ -8,36 +8,36 @@ keywords:
 - vormeffect
 - schaduweffect
 - reflectie-effect
-- gloei-effect
-- zachte randen-effect
+- gloeieffect
+- zachte randen effect
 - effectformaat
 - PowerPoint
 - presentatie
 - C++
 - Aspose.Slides
-description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten via Aspose.Slides voor C++ — maak verbluffende, professionele dia's in enkele seconden."
+description: "Transformeer uw PPT- en PPTX-bestanden met geavanceerde vormeffecten met Aspose.Slides voor C++ — maak in enkele seconden opvallende, professionele dia's."
 ---
-## **Inleiding**
+## **Introduction**
 
-Hoewel effecten in PowerPoint kunnen worden gebruikt om een vorm te accentueren, verschillen ze van [vullingen](/slides/nl/cpp/shape-formatting/#gradient-fill) of randen. Met PowerPoint-effecten kun je overtuigende reflecties op een vorm maken, de gloed van een vorm verspreiden, enz.
+Hoewel effecten in PowerPoint kunnen worden gebruikt om een vorm te laten opvallen, verschillen ze van [vullingen](/slides/nl/cpp/shape-formatting/#gradient-fill) of contouren. Met PowerPoint‑effecten kun je overtuigende reflecties op een vorm creëren, de gloed van een vorm verspreiden, enz.
 
-![Vormeffect](shape-effect.png)
+![Shape effect](shape-effect.png)
 
-PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. Je kunt één of meer effecten op een vorm toepassen.
+PowerPoint biedt zes effecten die op vormen kunnen worden toegepast. Je kunt een of meerdere effecten op een vorm toepassen.
 
-Sommige combinaties van effecten zien er beter uit dan andere. Om die reden heeft PowerPoint opties onder **Preset**. De Preset‑opties vormen in feite een combinatie van twee of meer effecten die bekend staan om goed samen te passen. Op deze manier hoef je bij het selecteren van een preset geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
+Sommige combinaties van effecten zien er beter uit dan andere. Om die reden heeft PowerPoint opties onder **Preset**. De Preset‑opties zijn in feite een combinatie van twee of meer effecten die samen goed passen. Op die manier hoef je bij het kiezen van een preset geen tijd te verspillen aan het testen of combineren van verschillende effecten om een mooie combinatie te vinden.
 
-Aspose.Slides biedt eigenschappen en methoden onder de [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/)‑klasse die het mogelijk maken dezelfde effecten op vormen in PowerPoint‑presentaties toe te passen.
+Aspose.Slides biedt eigenschappen en methoden onder de [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) klasse die je in staat stellen dezelfde effecten toe te passen op vormen in PowerPoint‑presentaties.
 
-## **Schaduweffect toepassen**
+## **Een schaduweffect toepassen**
 
-Aspose.Slides voor C++ ondersteunt buiten‑ en binnenschaduwen voor vormen. Je kunt hun kleur, richting, afstand en vervagingsstraal aanpassen aan het ontwerp van je presentatie.
+Aspose.Slides for C++ ondersteunt buiten- en binnenschaduwen voor vormen. Je kunt hun kleur, richting, afstand en vervagingsradius aanpassen om overeen te komen met het ontwerp van je presentatie.
 
-### **Buitenste schaduw toepassen**
+### **Een buitenste schaduw toepassen**
 
-Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de achtergrond van de dia. De schaduw strekt zich uit voorbij de randen van de vorm, waardoor de indruk ontstaat dat de vorm verhoogd is boven de dia. Pas de kleur, richting, afstand en vervagingsstraal aan om te passen bij de verlichting en de stijl van je sjabloon.
+Gebruik een buitenste schaduw om een kaart of paneel te laten opvallen tegen de dia‑achtergrond. De schaduw strekt zich uit buiten de randen van de vorm, waardoor de indruk ontstaat dat de vorm boven de dia zweeft. Pas de kleur, richting, afstand en vervagingsradius aan om overeen te komen met de verlichting en stijl van je sjabloon.
 
-Deze C++‑code laat zien hoe je het [buitenste schaduweffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) op een rechthoek toepast:
+Deze C++‑code laat zien hoe je het [buitenste schaduweffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) toepast op een rechthoek:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -69,13 +69,13 @@ outerShadowEffect->set_Direction(45.0f);
 presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Schaduweffect](shadow_effect.png)
+![Shadow effect](shadow_effect.png)
 
-#### **Schaduwrichting regelen wanneer een vorm roteert**
+#### **De schaduwrichting regelen wanneer een vorm roteert**
 
-Standaard roteert een buitenste schaduw mee met zijn vorm. Om vormen met verschillende rotaties hetzelfde licht van dezelfde richting te laten ontvangen, roep je [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) aan met `false` en gebruik je [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) om hun schaduwen dezelfde hoek te geven.
+Standaard roteert een buitenste schaduw mee met de vorm. Om vormen met verschillende rotaties verlicht te laten lijken vanuit dezelfde richting, roep je [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) aan met `false` en gebruik je [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) om hun schaduwen dezelfde hoek te geven.
 
-Het voorbeeld maakt twee pijlen met grijze schaduwen die naar rechts zijn verschoven (0°). Vervolgens wordt de dia gekopieerd en worden beide pijlen 90° met de klok mee geroteerd.
+Het voorbeeld maakt twee pijlen met grijze schaduwen die naar rechts zijn verschoven (0°). Vervolgens dupliceert het de dia en roteert beide pijlen 90° met de klok mee.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-Op de tweede dia werpt de linkerpijl zijn schaduw naar beneden, terwijl de rechterpijl nog steeds zijn schaduw naar rechts werpt. De geconfigureerde richting blijft 0° voor beide schaduwen.
+Op de tweede dia werpt de linkerpijltje zijn schaduw naar beneden, terwijl de rechterpijltje nog steeds zijn schaduw naar rechts werpt. De ingestelde richting blijft 0° voor beide schaduwen.
 
-![PowerPoint‑weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen rechts. Na rotatie beweegt de schaduw onder de linkerpijlt en blijft rechts van de rechterpijlt.](arrow-shadow-rotation.png)
+![PowerPoint-weergave vóór en na een rotatie van 90°. Beide schaduwen beginnen rechts. Na de rotatie beweegt de schaduw onder de linkerpijl en blijft rechts van de rechterpijl.](arrow-shadow-rotation.png)
 
-### **Binnenschaduw toepassen**
+### **Een binnenste schaduw toepassen**
 
-Wanneer je de visuele stijl van een sjabloon reproduceert, gebruik je een binnenschaduw om een kaart of paneel een verzonken uiterlijk te geven. Een buitenste schaduw strekt zich buiten de vorm uit en laat deze verhoogd lijken, terwijl een binnenschaduw de binnenkant van de randen verkleurt.
+Bij het reproduceren van de visuele stijl van een sjabloon, gebruik je een binnenste schaduw om een kaart of paneel een verzonken uitstraling te geven. Een buitenste schaduw strekt zich buiten de vorm uit en laat deze verhoogd lijken, terwijl een binnenste schaduw de binnenkant van de randen verduistert.
 
-Roep [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) aan en configureer vervolgens [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Grotere waarden voor de vervagingsstraal geven zachtere randen.
+Roep [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/) aan, en configureer vervolgens [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Grotere vervagingsradiuswaarden leveren zachtere randen op.
 
-Deze C++‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenschaduw en slaat deze op als een PPTX‑bestand:
+Dit C++‑voorbeeld maakt een lichtblauwe kaart met een donkergrijze binnenste schaduw en slaat deze op als een PPTX‑bestand:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -175,15 +175,15 @@ shadow->set_BlurRadius(6);
 presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Lichtblauw rechthoek met een binnenschaduw](inner_shadow_effect.png)
+![Lichtblauwe rechthoek met een binnenste schaduw](inner_shadow_effect.png)
 
-Om de binnenschaduw te verwijderen, roep je [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) aan op het effectformaat van de vorm.
+Om de binnenste schaduw te verwijderen, roep je [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) aan op het effectformaat van de vorm.
 
-### **Presetschaduw toepassen, wijzigen en verwijderen**
+### **Een preset‑schaduw toepassen, wijzigen en verwijderen**
 
-Roep [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) aan en gebruik [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) om een [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) te selecteren. Om stijlen te wisselen, wijzig je de preset op dezelfde vorm. Roep [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) aan om de schaduw te verwijderen terwijl de vulling en rand behouden blijven.
+Roep [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) aan en gebruik [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) om een [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/) te selecteren. Om stijlen te wisselen, wijzig je het preset op dezelfde vorm. Roep [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) aan om de schaduw te verwijderen terwijl de vulling en de contour behouden blijven.
 
-Dit voorbeeld houdt een kopie van de rechthoek bij elke fase bij. Beide schaduwen zijn 10 punten verschoven. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek, en 45° plaatst de tweede onder en rechts.
+Dit voorbeeld behoudt een kopie van de rechthoek in elke fase. Beide schaduwen zijn met 10 punten verschoven. Een richting van 225° plaatst de eerste schaduw boven en links van de rechthoek, en 45° plaatst de tweede onder en rechts.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -252,11 +252,11 @@ presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 
 | Origineel | Eerste preset | Tweede preset | Na verwijdering |
 | :---: | :---: | :---: | :---: |
-| ![Geen schaduw](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
+| ![Geen schaduw](preset_shadow_original.png) | ![DropShadow linksboven](preset_shadow_top_left.png) | ![DropShadow rechtsonder](preset_shadow_bottom_right.png) | ![Geen schaduw na verwijdering](preset_shadow_removed.png) |
 
-## **Reflectie‑effect toepassen**
+## **Een reflectie‑effect toepassen**
 
-Om een reflectie‑effect toe te passen in Aspose.Slides voor C++, kun je een spiegelachtige reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van je presentaties door vormen een meer gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met simpele code, waardoor je het snel kunt toepassen op meerdere elementen voor een consistent ontwerp.
+Om een reflectie‑effect toe te passen in Aspose.Slides for C++, kun je een spiegelachtige reflectie aan vormen toevoegen en parameters zoals afstand, transparantie en grootte aanpassen. Dit effect verbetert de esthetiek van je presentaties door vormen een meer gepolijste en verfijnde uitstraling te geven. Het is eenvoudig te implementeren met simpele code, waardoor snelle toepassing over meerdere elementen voor een consistent ontwerp mogelijk is.
 
 Deze C++‑code laat zien hoe je het [reflectie‑effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) op een vorm toepast:
 
@@ -291,11 +291,88 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![Reflectie‑effect](reflection_effect.png)
 
-## **Gloei‑effect toepassen**
+### **De vervaging van de reflectie regelen**
 
-Om een gloei‑effect toe te passen op een vorm in Aspose.Slides voor C++, kun je een zachte, lumineuze aura rond vormen toevoegen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen op te laten vallen en voegt een aantrekkelijk, opvallend visueel element toe aan je presentatie. Het is eenvoudig te implementeren met minimale code, waardoor de algehele uitstraling van je dia's wordt verbeterd.
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) en [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) geven aan **waar** de vervaging begint en eindigt, als percentages van de afstand langs de verloop. [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) en [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) geven aan **hoe ondoorzichtig** de reflectie is op die posities. Bijvoorbeeld, met posities van 0 % en 50 % en opaciteiten van 80 % en 0 % begint de reflectie met 80 % opaciteit en wordt halverwege volledig transparant.
 
-Deze C++‑code laat zien hoe je het [gloei‑effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) op een vorm toepast:
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) bepaalt de hoek waarmee de reflectie ten opzichte van de vorm wordt verschoven. [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) bepaalt de hoek waarlangs de opaciteit verandert. Het voorbeeld plaatst alle vijf reflecties onder hun rechthoeken en behoudt hun schaal, afstand en vervaging identiek.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Vijf gelabelde rechthoeken in één rij. De eerste vier reflecties vervagen naar beneden en de laatste vervaagt naar rechts.](reflection_fade.png)
+
+De illustratie toont de vijf instellingen van links naar rechts.
+
+- **Basislijn.** De opaciteit neemt af van 80 % naar 0 % over de volledige hoogte van de reflectie.
+- **Later begin.** De bovenste helft blijft op 80 % opaciteit. De vervaging begint halverwege.
+- **Vroeger einde.** De reflectie bereikt 0 % opaciteit halverwege, waardoor de onderste helft transparant is.
+- **Verschillende opaciteiten.** De vervaging bestrijkt de volledige hoogte, begint bij 50 % opaciteit en eindigt bij 25 %, zodat de onderkant zichtbaar blijft.
+- **Horizontale vervaging.** Vergelijk de laatste rechthoek met de basislijn helemaal links. Beide reflecties zijn naar beneden verschoven met 90°. Het veranderen van de vervagingshoek van 90° naar 0° draait het verloop naar rechts.
+
+## **Een gloed‑effect toepassen**
+
+Om een gloed‑effect toe te voegen aan een vorm in Aspose.Slides for C++, kun je een zachte, lichtgevende aura rond vormen plaatsen en eigenschappen zoals kleur en grootte aanpassen. Dit effect helpt vormen op te laten vallen en voegt een aantrekkelijk, opvallend visueel element toe aan je presentatie. Het is eenvoudig te implementeren met minimale code, waardoor het algehele uiterlijk van je dia's wordt verbeterd.
+
+Deze C++‑code laat zien hoe je het [gloed‑effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) op een vorm toepast:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -326,11 +403,11 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Gloei‑effect](glow_effect.png)
+![Gloed‑effect](glow_effect.png)
 
-## **Zachte randen‑effect toepassen**
+## **Een zacht rand‑effect toepassen**
 
-Om een zachte randen‑effect toe te passen in Aspose.Slides voor C++, kun je een vloeiende, vervaagde overgang rond de randen van een vorm creëren. Dit effect geeft een subtielere en verfijndere uitstraling, perfect voor ontwerpen die een zachte, meer ingetogen look vereisen. Je kunt eenvoudig parameters zoals de straal aanpassen om het gewenste effect te bereiken over diverse vormen in je presentatie.
+Om een zacht‑rand‑effect toe te passen in Aspose.Slides for C++, kun je een soepele, vervaagde overgang rond de randen van een vorm creëren. Dit effect geeft een subtieler en verfijnder uiterlijk, perfect voor ontwerpen die een zachte, subtiele uitstraling nodig hebben. Je kunt eenvoudig parameters zoals radius aanpassen om het gewenste effect te bereiken voor verschillende vormen in je presentatie.
 
 Deze C++‑code laat zien hoe je de [zachte randen](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) op een vorm toepast:
 
@@ -359,19 +436,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Zachte randen‑effect](soft_edges_effect.png)
+![Zacht‑rand‑effect](soft_edges_effect.png)
 
-## **Vervagings‑effect toepassen**
+## **Een vervagings‑effect toepassen**
 
-Gebruik vervaging van een vorm om de vulling en rand van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) aan op het effectformaat van de vorm. De straal wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging geven. Een straal van nul laat het uiterlijk ongewijzigd.
+Gebruik vorm‑vervaging om de vulling en contour van een vorm te verzachten terwijl de vorm bewerkbaar blijft. Roep [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) aan op het effectformaat van de vorm. De radius wordt gemeten in punten (1/72 inch): gebruik een niet‑negatieve waarde, waarbij grotere waarden een sterkere vervaging opleveren. Een radius van nul laat het uiterlijk ongewijzigd.
 
-De [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/)‑instelling regelt de zichtbare grenzen van het effect. Met `false` wordt de vervaging begrensd tot de oorspronkelijk getekende grenzen, inclusief de rand. Met `true` kan de vervaging buiten die grenzen doorgaan. Geen van beide instellingen verandert de positie of afmetingen van de vorm.
+De [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) instelling bepaalt de zichtbare grenzen van het effect. Met `false` wordt de vervaging begrensd tot de oorspronkelijk geschilderde grenzen, inclusief de contour. Met `true` kan de vervaging zich buiten die grenzen uitbreiden. Geen van beide instellingen wijzigt de positie of afmetingen van de vorm.
 
-De vergelijking hieronder gebruikt dezelfde vulling, rand en vormafmetingen overal. De bovenste rij gebruikt `grow = false`; de onderste rij gebruikt `grow = true`.
+De vergelijking hieronder gebruikt doorlopend dezelfde vulling, contour en vormafmetingen. De bovenste rij gebruikt `grow = false`; de onderste rij gebruikt `grow = true`.
 
-![Originele rechthoek vergeleken met vervagingsstraal van 5 en 15 punten, met groei uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
+![Originele rechthoek vergeleken met vervagingsradii van 5 en 15 punten, met grow uitgeschakeld en ingeschakeld](shape_blur_comparison.png)
 
-Dit C++‑voorbeeld maakt een oranje rechthoek met een donkerblauwe rand, past een vervaging van 5 punten toe, en werkt vervolgens bij naar een vervaging van 15 punten door opnieuw [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) aan te roepen. Het slaat beide vervaagde toestanden op, roept daarna [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) aan en slaat de vorm zonder vervaging op.
+Dit C++‑voorbeeld maakt een oranje rechthoek met een donkerblauwe contour, past een vervaging van 5 punten toe, en werkt vervolgens bij naar een vervaging van 15 punten door opnieuw [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) aan te roepen. Het slaat beide vervaagde toestanden op, roept daarna [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) aan en slaat de vorm zonder vervaging op.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Vervaging van een vorm beïnvloedt zowel de vulling als de rand samen. Een zachte randen‑effect laat de randen van de vorm vervagen, terwijl schaduw‑vervaging alleen de schaduw verzacht. Beeldtransformatie‑effecten werken op de beeldinhoud; dit voorbeeld past vervaging direct toe op het effectformaat van de vorm zonder de vorm naar een afbeelding om te zetten.
+Vorm‑vervaging beïnvloedt de vulling en contour tegelijk. Een zacht‑rand‑effect vervaagt de randen van de vorm, terwijl schaduw‑vervaging alleen de schaduw verzacht. Bildtransformatie‑effecten werken op de afbeeldingsinhoud; dit voorbeeld past vervaging rechtstreeks toe op het effectformaat van de vorm zonder de vorm naar een afbeelding te converteren.
 
-## **Vulling overlay toepassen**
+## **Een vulling‑overlay toepassen**
 
-Een vorm’s [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/)‑methode retourneert het basis‑vulformaat. Roep [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) aan om een tweede vulling toe te voegen. Gebruik [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) op de overlay die wordt geretourneerd door [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) om de overlay‑kleur in te stellen. Geef een [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/)‑waarde door aan [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) om te bepalen hoe de twee vullingen worden gecombineerd.
+De [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/)‑methode van een vorm geeft het basisvullingsformaat terug. Roep [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) aan om een tweede vulling toe te voegen. Gebruik [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) op de overlay die wordt geretourneerd door [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) om de overlay‑kleur in te stellen. Geef een [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/)‑waarde door aan [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) om te bepalen hoe de twee vullingen worden gecombineerd.
 
-Het voorbeeld behoudt de oorspronkelijke blauwe rechthoek voor vergelijking. Het past een egale koraal‑overlay toe op een kopie, wijzigt vervolgens alleen de blend‑modus op de volgende kopie. Op de laatste kopie verwijdert [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) de overlay om de basis‑vulling zichtbaar te maken.
+Het voorbeeld behoudt de oorspronkelijke blauwe rechthoek voor vergelijking. Het past een effen koraal‑overlay toe op een kopie, wijzigt vervolgens alleen de blend‑modus op de volgende kopie. Op de laatste kopie verwijdert [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) de overlay om de basisvulling te onthullen.
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -466,20 +543,20 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en `Screen` lichter. Nadat de overlay is verwijderd, komt de laatste rechthoek overeen met het origineel.
+In PowerPoint maakt `Multiply` de blauwe rechthoek donkerder en `Screen` maakt hem lichter. Nadat de overlay is verwijderd, komt de laatste rechthoek overeen met de oorspronkelijke.
 
-![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, verduisterd met Multiply, opgehelderd met Screen, en opnieuw blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
+![Vier rechthoeken in PowerPoint, van links naar rechts: origineel blauw, verduisterd met Multiply, verlicht met Screen, en opnieuw blauw na het verwijderen van de overlay](fill_overlay_comparison.png)
 
-## **Veelgestelde vragen**
+## **FAQ**
 
 **Kan ik meerdere effecten toepassen op dezelfde vorm?**
 
-Ja, je kunt verschillende effecten, zoals schaduw, reflectie en gloei, combineren op één vorm om een dynamischere uitstraling te creëren.
+Ja, je kunt verschillende effecten, zoals schaduw, reflectie en gloed, combineren op één vorm om een dynamischer uiterlijk te creëren.
 
 **Op welke vormen kan ik effecten toepassen?**
 
-Je kunt effecten toepassen op diverse vormen, waaronder autoshapes, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
+Je kunt effecten toepassen op diverse vormen, waaronder automatisch vormen, grafieken, tabellen, afbeeldingen, SmartArt‑objecten, OLE‑objecten en meer.
 
 **Kan ik effecten toepassen op gegroepeerde vormen?**
 
-Ja, je kunt effecten toepassen op gegroepeerde vormen. Het effect wordt dan op de hele groep toegepast.
+Ja, je kunt effecten toepassen op gegroepeerde vormen. Het effect wordt toegepast op de gehele groep.

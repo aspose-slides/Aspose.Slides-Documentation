@@ -1,5 +1,5 @@
 ---
-title: Skapa och tillämpa WordArt‑effekter i .NET
+title: Skapa och tillämpa WordArt-effekter i .NET
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,29 +7,29 @@ url: /sv/net/wordart/
 keywords:
 - WordArt
 - skapa WordArt
-- WordArt‑mall
-- WordArt‑effekt
+- WordArt-mall
+- WordArt-effekt
 - skuggeffekt
 - reflektionseffekt
 - glödeffekt
-- WordArt‑transformation
-- 3D‑effekt
+- WordArt-transformation
+- 3D-effekt
 - yttre skuggeffekt
 - inre skuggeffekt
 - .NET
 - C#
 - Aspose.Slides
-description: "Skapa och anpassa WordArt‑effekter i Aspose.Slides för .NET. Denna steg‑för‑steg‑guide hjälper utvecklare att förbättra presentationer med professionell text i C#."
+description: "Skapa och anpassa WordArt-effekter i Aspose.Slides för .NET. Denna steg-för-steg-guide hjälper utvecklare att förbättra presentationer med professionell text i C#."
 ---
 ## **Översikt**
 
-WordArt‑effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Den här artikeln förklarar hur du skapar och anpassar dessa effekter i PowerPoint‑presentationer med Aspose.Slides för .NET, utan att Microsoft Office är installerat.
+WordArt‑effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Denna artikel förklarar hur du skapar och anpassar dessa effekter i PowerPoint‑presentationer med Aspose.Slides för .NET, utan att Microsoft Office är installerat.
 
 ## **Skapa en enkel WordArt‑mall och tillämpa den på text**
 
 Följande exempel bygger en enkel WordArt‑stil genom att ange text, teckensnitt, mönsterfyllning och kontur.
 
-Varje exempel skapar en ny presentation och lägger till en rektangel på den första bilden; ingen indatafil krävs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
+Varje exempel skapar en ny presentation och lägger till en rektangel på dess första bildruta; ingen indatafil krävs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
 
 ```cs
 using Aspose.Slides;
@@ -44,7 +44,7 @@ var portion = textFrame.Paragraphs[0].Portions[0];
 portion.Text = "Aspose.Slides";
 ```
 
-Ställ in teckensnittet till Arial Black med 36 punkter för att göra formateringen mer tydlig:
+Ställ in teckensnittet till Arial Black i 36 punkter för att göra formateringen mer märkbar:
 
 ```cs
 using Aspose.Slides;
@@ -60,7 +60,7 @@ portion.PortionFormat.LatinFont = new FontData("Arial Black");
 portion.PortionFormat.FontHeight = 36;
 ```
 
-Applicera ett [SmallGrid](https://reference.aspose.com/slides/sv/net/aspose.slides/patternstyle/)‑mönster med en mörkorange förgrund och en vit bakgrund, lägg sedan till en svart textkontur med en bredd på 1 punkt:
+Applicera ett [SmallGrid](https://reference.aspose.com/slides/net/aspose.slides/patternstyle/)‑mönster med en mörkorange förgrund och en vit bakgrund, lägg sedan till en svart textkontur med en bredd på 1 punkt:
 
 ```cs
 using System.Drawing;
@@ -88,17 +88,17 @@ portion.PortionFormat.LineFormat.FillFormat.SolidFillColor.Color = Color.Black;
 
 Den resulterande texten:
 
-![Den enkla WordArt‑mallen](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Applicera andra WordArt‑effekter**
+## **Tillämpa andra WordArt‑effekter**
 
-Följande exempel demonstrerar hur man applicerar skuggor, reflektioner, glöd, transformationer och 3D‑effekter på text.
+Följande exempel demonstrerar hur du tillämpar skuggor, reflektioner, glöd, transformationer och 3D‑effekter på text.
 
-### **Applicera yttre skuggeffekter**
+### **Tillämpa yttre skuggeffekter**
 
-En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpediameter, skala och skevning.
+En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpa, skala och skevhet.
 
-Detta exempel anropar [EnableOuterShadowEffect](https://reference.aspose.com/slides/sv/net/aspose.slides/effectformat/enableoutershadoweffect/) och ställer in en svart skugga med en oskärpediameter på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skalavärden på 100 bevarar skuggans storlek, medan horisontell skevning lutar den 20 grader. Alfa‑transformen sätter dess opacitet till 32 %:
+Detta exempel anropar [EnableOuterShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableoutershadoweffect/) och sätter en svart skugga med en oskärpa på 4 punkt, en riktning på 230 grader och ett avstånd på 30 punkt. Skala‑värden på 100 bevarar skuggans storlek, medan horisontell skevhet lutar den 20 grader. Alpha‑transformen sätter dess opacitet till 32 %:
 
 ```cs
 using System.Drawing;
@@ -128,18 +128,18 @@ portion.PortionFormat.EffectFormat.OuterShadowEffect.ShadowColor.ColorTransform.
 
 Den resulterande texten:
 
-![Yttre skuggeffekten](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
 - När yttre och förinställda skuggor används tillsammans appliceras endast den yttre skuggan.
-- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 dubbleras effekten, medan i PowerPoint 2007 appliceras endast den yttre skuggan.
+- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 dubblas effekten, medan i PowerPoint 2007 appliceras bara den yttre skuggan.
 {{% /alert %}}
 
-### **Applicera reflektionseffekter**
+### **Tillämpa reflektionseffekter**
 
-En reflektion skapar en spegelvänd kopia av texten. Justera dess position, skala, oskärpa och opacitet för att kontrollera dess utseende.
+En reflektion skapar en spegelkopiering av texten. Justera dess position, skala, oskärpa och opacitet för att styra dess utseende.
 
-Detta exempel anropar [EnableReflectionEffect](https://reference.aspose.com/slides/sv/net/aspose.slides/effectformat/enablereflectioneffect/) och vänder reflektionen vertikalt med en skala på -100 %. Det använder en oskärpediameter på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60 % till 0,9 % mellan positionerna 0 % och 60 % längs reflektionen:
+Detta exempel anropar [EnableReflectionEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablereflectioneffect/) och vänder reflektionen vertikalt med en skala på -100 %. Det använder en oskärpa på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60 % till 0,9 % mellan positionerna 0 % och 60 % längs reflektionen:
 
 ```cs
 using Aspose.Slides;
@@ -169,13 +169,15 @@ portion.PortionFormat.EffectFormat.ReflectionEffect.RectangleAlign = RectangleAl
 
 Den resulterande texten:
 
-![Reflektionseffekten](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
 
-### **Applicera glödeffekter**
+För en visuell jämförelse av gradientpositioner, opacitetsvärden och toningsvinklar, se [Control the Reflection Fade](/slides/sv/net/shape-effect/#control-the-reflection-fade).
 
-En glöd lägger till en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att kontrollera effekten.
+### **Tillämpa glödeffekter**
 
-Detta exempel anropar [EnableGlowEffect](https://reference.aspose.com/slides/sv/net/aspose.slides/effectformat/enablegloweffect/) och applicerar en röd glöd med 54 % opacitet och en radie på 7 punkter:
+Ett glöd lägger till en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att styra effekten.
+
+Detta exempel anropar [EnableGlowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablegloweffect/) och applicerar ett rött glöd med 54 % opacitet och en radie på 7 punkter:
 
 ```cs
 using Aspose.Slides;
@@ -198,13 +200,13 @@ portion.PortionFormat.EffectFormat.GlowEffect.Radius = 7;
 
 Den resulterande texten:
 
-![Glödeffekten](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
-### **Applicera WordArt‑transformationer**
+### **Tillämpa WordArt‑transformationer**
 
-WordArt‑transformationer böjer, sträcker eller förvränger ett textblock.
+WordArt‑transformationer böjer, sträcker eller deformerar ett textblock.
 
-Ställ in [Transform](https://reference.aspose.com/slides/sv/net/aspose.slides/textframeformat/transform/) till [ArchUpPour](https://reference.aspose.com/slides/sv/net/aspose.slides/textshapetype/) för att böja hela textramen uppåt:
+Ställ in [Transform](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/transform/) till [ArchUpPour](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) för att kurva hela textramen uppåt:
 
 ```cs
 using Aspose.Slides;
@@ -221,17 +223,17 @@ textFrame.TextFrameFormat.Transform = TextShapeType.ArchUpPour;
 
 Den resulterande texten:
 
-![WordArt‑transformationen](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides för .NET tillhandahåller ett antal fördefinierade [transformationstyper](https://reference.aspose.com/slides/sv/net/aspose.slides/textshapetype/).
+Aspose.Slides för .NET tillhandahåller ett antal fördefinierade [transformation types](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Applicera 3D‑effekter på former och text**
+### **Tillämpa 3D‑effekter på former och text**
 
-Du kan applicera 3D‑effekter på en form eller på dess text. Avfasningar, extrudering, belysning och kamerainställningar styr det resulterande utseendet.
+Du kan applicera 3D‑effekter på en form eller på dess text. Avfasningar, extrusion, belysning och kamerainställningar styr det resulterande utseendet.
 
-Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/sv/net/aspose.slides/threedformat/) för att lägga till cirkulära avfasningar, orange extrudering och en mörkröd kontur på rektangeln. Avfasningsdimensioner, extruderingshöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader runt Z‑axeln och en perspektivkamera definierar dess utseende:
+Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/threedformat/) för att lägga till cirkulära avfasningar, orange extrusion och en mörkröd kontur på rektangeln. Avfasningsdimensioner, extrusionshöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader runt Z‑axeln och en perspektivkamera definierar dess utseende:
 
 ```cs
 using System.Drawing;
@@ -270,9 +272,9 @@ autoShape.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrasti
 
 Den resulterande formen:
 
-![Formens 3D‑effekt](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Detta exempel tillämpar liknande 3D‑formatering på texten via [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/sv/net/aspose.slides/textframeformat/threedformat/). Mindre avfasningar formar bokstavskanten, medan extrudering och belysning ger texten djup:
+Detta exempel applicerar liknande 3D‑formatering på texten via [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/threedformat/). Mindre avfasningar formar bokstavskanterna, medan extrusion och belysning ger texten djup:
 
 ```cs
 using System.Drawing;
@@ -312,34 +314,34 @@ textFrame.TextFrameFormat.ThreeDFormat.Camera.CameraType = CameraPresetType.Pers
 
 Den resulterande texten:
 
-![Textens 3D‑effekt](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Tillämpning av 3D‑effekter på text eller deras former — och interaktionen mellan dessa effekter — styrs av specifika regler. Tänk på en scen som involverar både text och den form som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och scenen den placeras i.
+Appliceringen av 3D‑effekter på text eller deras former – och interaktionen mellan dessa effekter – styrs av specifika regler. Tänk på en scen som involverar både text och den form som innehåller den. En 3D‑effekt omfattar objektets 3D‑representation och scenen där det placeras.
 
-- Om en scen är inställd för både formen och texten får formens scen prioritet och textens scen ignoreras.
+- Om en scen är angiven för både formen och texten har formens scen prioritet och textens scen ignoreras.
 - Om formen saknar egen scen men har en 3D‑representation används textens scen.
-- Om formen inte har någon 3D‑effekt överhuvudtaget behandlas den som platt, och 3D‑effekten tillämpas endast på texten.
+- Om formen inte har någon 3D‑effekt alls behandlas den som platt, och 3D‑effekten appliceras endast på texten.
 
-Dessa beteenden relaterar till egenskaperna [ThreeDFormat.LightRig](https://reference.aspose.com/slides/sv/net/aspose.slides/threedformat/lightrig/) och [ThreeDFormat.Camera](https://reference.aspose.com/slides/sv/net/aspose.slides/threedformat/camera/).
+Dessa beteenden relaterar till egenskaperna [ThreeDFormat.LightRig](https://reference.aspose.com/slides/net/aspose.slides/threedformat/lightrig/) och [ThreeDFormat.Camera](https://reference.aspose.com/slides/net/aspose.slides/threedformat/camera/).
 {{% /alert %}}
 
-För att hålla texten platt och läsbar samtidigt som du behåller formens 3D‑formatering, se [Behåll text platt på en 3D‑form](/slides/sv/net/3d-presentation/) för en jämförelse av båda inställningarna och ett komplett C#‑exempel.
+För att hålla texten platt och läsbar samtidigt som du behåller formens 3D‑formatering, se [Keep Text Flat on a 3D Shape](/slides/sv/net/3d-presentation/) för en jämförelse av båda inställningarna och ett komplett C#‑exempel.
 
-## **Vanliga frågor**
+## **FAQ**
 
-**Kan jag använda WordArt‑effekter med olika typsnitt eller skript (t.ex. arabiska, kinesiska)?**
+**Kan jag använda WordArt‑effekter med olika teckensnitt eller skript (t.ex. arabiska, kinesiska)?**
 
-Ja, Aspose.Slides för .NET stödjer Unicode och fungerar med alla vanliga typsnitt och skript. WordArt‑effekter som skugga, fyllning och kontur kan appliceras oavsett språk, även om typsnitts‑tillgänglighet och rendering kan bero på systemets typsnitt.
+Ja, Aspose.Slides för .NET stöder Unicode och fungerar med alla större teckensnitt och skript. WordArt‑effekter som skugga, fyllning och kontur kan appliceras oavsett språk, även om teckensnittstillgänglighet och rendering kan bero på systemteckensnitten.
 
-**Kan jag applicera WordArt‑effekter på bildmaster‑element?**
+**Kan jag applicera WordArt‑effekter på master‑slide‑element?**
 
-Ja, du kan applicera WordArt‑effekter på former i bildmaster, inklusive titel‑platshållare, sidfötter eller bakgrundstext. Ändringar som görs i masterlayouten kommer att återspeglas i alla associerade bilder.
+Ja, du kan applicera WordArt‑effekter på former på master‑slides, inklusive titel‑platshållare, sidfot eller bakgrundstext. Ändringar gjorda i master‑layouten kommer att återspeglas i alla associerade bilder.
 
-**Påverkar WordArt‑effekter filstorleken på presentationen?**
+**Påverkar WordArt‑effekter presentationens filstorlek?**
 
 Lite grann. WordArt‑effekter som skuggor, glöd och gradientfyllningar kan något öka filstorleken på grund av extra formateringsmetadata, men skillnaden är vanligtvis försumbar.
 
 **Kan jag förhandsgranska resultatet av WordArt‑effekter utan att spara presentationen?**
 
-Ja, du kan rendera bilder som innehåller WordArt till bildformat (t.ex. PNG, JPEG) med hjälp av [ISlide.GetImage](https://reference.aspose.com/slides/sv/net/aspose.slides/islide/getimage/), eller rendera enskilda former med [IShape.GetImage](https://reference.aspose.com/slides/sv/net/aspose.slides/ishape/getimage/). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.
+Ja, du kan rendera bilder som innehåller WordArt till bildfiler (t.ex. PNG, JPEG) med [ISlide.GetImage](https://reference.aspose.com/slides/net/aspose.slides/islide/getimage/), eller rendera enskilda former med [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.

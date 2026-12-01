@@ -1,6 +1,6 @@
 ---
-title: Maak en pas WordArt-effecten toe in C++
-linktitle: WordArt
+title: "WordArt-effecten maken en toepassen in C++"
+linktitle: "WordArt"
 type: docs
 weight: 110
 url: /nl/cpp/wordart/
@@ -14,21 +14,21 @@ keywords:
 - gloed-effect
 - WordArt-transformatie
 - 3D-effect
-- buitenschaduw-effect
-- binnenschaduw-effect
+- buitenste schaduw-effect
+- innerlijke schaduw-effect
 - C++
 - Aspose.Slides
 description: "Maak en pas WordArt-effecten aan in Aspose.Slides voor C++. Deze stapsgewijze handleiding helpt ontwikkelaars presentaties te verbeteren met professionele tekst in C++."
 ---
 ## **Overzicht**
 
-WordArt-effecten stellen je in staat om tekst te stijlen met opvullingen, omtrekken, schaduwen, reflecties, gloed, transformaties en 3D-opmaak. Dit artikel legt uit hoe je deze effecten maakt en aanpast in PowerPoint‑presentaties met Aspose.Slides for C++, zonder Microsoft Office geïnstalleerd.
+WordArt-effecten laten u tekst opmaken met vullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D-opmaak. Dit artikel legt uit hoe u deze effecten kunt maken en aanpassen in PowerPoint‑presentaties met Aspose.Slides voor C++, zonder Microsoft Office geïnstalleerd.
 
-## **Maak een eenvoudige WordArt‑sjabloon en pas het toe op tekst**
+## **Maak een eenvoudige WordArt-sjabloon en pas deze toe op tekst**
 
-De volgende voorbeelden creëren een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonvulling en de omlijning in te stellen.
+De volgende voorbeelden bouwen een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonvulling en de contour in te stellen.
 
-Elk voorbeeld maakt een nieuwe presentatie aan en voegt een rechthoek toe aan de eerste dia; er is geen invoerbestand vereist. Het eerste voorbeeld zet de tekst op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
+Elke voorbeeld maakt een nieuwe presentatie en voegt een rechthoek toe aan de eerste dia; er is geen invoerbestand nodig. Het eerste voorbeeld stelt de tekst in op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Stel het lettertype in op Arial Black met 36 punten om de opmaak duidelijker te maken:
+Stel het lettertype in op Arial Black met 36 punten om de opmaak beter zichtbaar te maken:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Pas een [SmallGrid](https://reference.aspose.com/slides/nl/cpp/aspose.slides/patternstyle/) patroon toe met een donkeroranje voorgrond en een witte achtergrond, en voeg vervolgens een zwarte tekstomlijnning toe met een breedte van 1 punt:
+Pas een [KleineRaster](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) patroon met een donkeroranje voorgrond en een witte achtergrond toe, voeg vervolgens een zwarte tekstcontour toe met een breedte van 1 punt:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -140,17 +140,17 @@ lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 
 De resulterende tekst:
 
-![Het eenvoudige WordArt‑sjabloon](WordArt_template.png)
+![De eenvoudige WordArt-sjabloon](WordArt_template.png)
 
-## **Pas andere WordArt‑effecten toe**
+## **Andere WordArt-effecten toepassen**
 
-De volgende voorbeelden laten zien hoe je schaduwen, reflecties, gloed, transformaties en 3D‑effecten op tekst toepast.
+De volgende voorbeelden laten zien hoe u schaduwen, reflecties, gloed, transformaties en 3D-effecten op tekst kunt toepassen.
 
-### **Pas buitenschaduw‑effecten toe**
+### **Buitenste schaduweffecten toepassen**
 
-Een buitenschaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. Je kunt de kleur, richting, afstand, onscherpte‑straal, schaal en scheefstand aanpassen.
+Een buitenste schaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. U kunt de kleur, richting, afstand, vervagingsstraal, schaal en schuine stand aanpassen.
 
-Dit voorbeeld roept [EnableOuterShadowEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) aan en stelt een zwarte schaduw in met een onscherpte‑straal van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl horizontale scheefstand deze 20 graden kantelt. De alfa‑transformatie zet de dekking op 32%:
+Dit voorbeeld roept [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) aan en stelt een zwarte schaduw in met een vervagingsstraal van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl horizontale schuine stand deze 20 graden kantelt. De alfa‑transformatie stelt de doorzichtigheid in op 32 %:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -205,18 +205,18 @@ outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOp
 
 De resulterende tekst:
 
-![Het buitenschaduw‑effect](outer_shadow_effect.png)
+![Het buitenste schaduweffect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Wanneer buitenschaduwen en voorgedefinieerde schaduwen samen worden gebruikt, wordt alleen de buitenschaduw toegepast.
-- Als buitenschaduwen en binnenschaduwen gelijktijdig worden gebruikt, hangt het resulterende effect af van de PowerPoint‑versie. Bijvoorbeeld, in PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenschaduw wordt toegepast.
+- Wanneer buitenste en voorgedefinieerde schaduwen samen worden gebruikt, wordt alleen de buitenste schaduw toegepast.
+- Als buitenste en binnenste schaduwen gelijktijdig worden gebruikt, hangt het resulterende effect af van de PowerPoint‑versie. Bijvoorbeeld, in PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenste schaduw wordt toegepast.
 {{% /alert %}}
 
-### **Pas reflectie‑effecten toe**
+### **Reflectie‑effecten toepassen**
 
-Een reflectie maakt een gespiegeld kopie van de tekst. Pas positie, schaal, onscherpte en dekking aan om het uiterlijk te regelen.
+Een reflectie creëert een gespiegeld duplicaat van de tekst. Pas de positie, schaal, vervaging en doorzichtigheid aan om het uiterlijk te regelen.
 
-Dit voorbeeld roept [EnableReflectionEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) aan en draait de reflectie verticaal met een schaal van -100%. Het gebruikt een onscherpte‑straal van 0.5 punt en een afstand van 4.72 punt. De dekking neemt af van 60% tot 0.9% tussen posities 0% en 60% langs de reflectie:
+Dit voorbeeld roept [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) aan en draait de reflectie verticaal met een schaal van -100 %. Het gebruikt een vervagingsstraal van 0,5 punt en een afstand van 4,72 punt. De doorzichtigheid neemt af van 60 % naar 0,9 % tussen posities 0 % en 60 % langs de reflectie:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -270,11 +270,13 @@ De resulterende tekst:
 
 ![Het reflectie‑effect](reflection_effect.png)
 
-### **Pas gloed‑effecten toe**
+Voor een visuele vergelijking van gradientposities, doorzichtigheidswaarden en vervagingshoeken, zie [De reflectie‑vervaging regelen](/slides/nl/cpp/shape-effect/#control-the-reflection-fade).
 
-Een gloed voegt een zachte gekleurde omlijning rond de tekst toe. Pas kleur, dekking en straal aan om het effect te regelen.
+### **Gloed‑effecten toepassen**
 
-Dit voorbeeld roept [EnableGlowEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ieffectformat/enablegloweffect/) aan en past een rode gloed toe met 54% dekking en een straal van 7 punten:
+Een gloed voegt een zachte gekleurde omtrek rond de tekst toe. Pas de kleur, doorzichtigheid en straal aan om het effect te regelen.
+
+Dit voorbeeld roept [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) aan en past een rode gloed toe met 54 % doorzichtigheid en een straal van 7 punten:
 
 ```cpp
 #include <drawing/color.h>
@@ -325,11 +327,11 @@ De resulterende tekst:
 
 ![Het gloed‑effect](glow_effect.png)
 
-### **Pas WordArt‑transformaties toe**
+### **WordArt‑transformaties toepassen**
 
-WordArt‑transformaties buigen, rekken of vervormen een tekstblok.
+WordArt-transformaties buigen, rekken of vervormen een blok tekst.
 
-Stel [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/nl/cpp/aspose.slides/itextframeformat/set_transform/) in op [ArchUpPour](https://reference.aspose.com/slides/nl/cpp/aspose.slides/textshapetype/) om het hele tekstframe omhoog te buigen:
+Stel [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) in op [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) om het gehele tekstframe omhoog te buigen:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -355,17 +357,17 @@ textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 
 De resulterende tekst:
 
-![De WordArt‑transformatie](transform_effect.png)
+![De WordArt-transformatie](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for C++ biedt een reeks vooraf gedefinieerde [transformatietypen](https://reference.aspose.com/slides/nl/cpp/aspose.slides/textshapetype/).
+Aspose.Slides voor C++ biedt een reeks vooraf gedefinieerde [transformatietypen](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Pas 3D‑effecten toe op vormen en tekst**
+### **3D-effecten toepassen op vormen en tekst**
 
-Je kunt 3D‑effecten toepassen op een vorm of op de tekst ervan. Afschaling, extrusie, verlichting en camera‑instellingen bepalen het uiteindelijke uiterlijk.
+U kunt 3D-effecten toepassen op een vorm of op de tekst ervan. Afscherpingen, extrusie, belichting en camera‑instellingen bepalen het uiteindelijke uiterlijk.
 
-Het volgende voorbeeld gebruikt [IThreeDFormat](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ithreedformat/) om ronde afschalingen, oranje extrusie en een donkerrode contour toe te voegen aan de rechthoek. De afmetingen van de afschaling, extrusiehoogte, contourbreedte en diepte worden gemeten in punten. Een plastisch materiaal, gebalanceerde verlichting gedraaid 40 graden rond de Z‑as, en een perspectiefcamera bepalen het uiterlijk:
+Het volgende voorbeeld gebruikt [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) om cirkelvormige afrondingen, oranje extrusie en een donkerrode contour toe te voegen aan de rechthoek. Afmetingen van de afrondingen, extrusiehoogte, contourbreedte en diepte worden gemeten in punten. Een kunststof materiaal, evenwichtige belichting die 40 graden draait rond de Z‑as, en een perspectiefcamera bepalen het uiterlijk:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -424,9 +426,9 @@ threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrast
 
 De resulterende vorm:
 
-![Het 3D‑vormeffect](shape_3D_effect.png)
+![Het vorm‑3D‑effect](shape_3D_effect.png)
 
-Dit voorbeeld past een vergelijkbare 3D‑opmaak toe op de tekst via [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/nl/cpp/aspose.slides/itextframeformat/get_threedformat/). Kleinere afschalingen vormen de letterranden, terwijl extrusie en verlichting de tekst diepte geven:
+Dit voorbeeld past vergelijkbare 3D-opmaak toe op de tekst via [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Kleinere afrondingen vormen de letterranden, terwijl extrusie en belichting de tekst diepte geven:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -491,31 +493,31 @@ De resulterende tekst:
 ![Het tekst‑3D‑effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Het toepassen van 3D‑effecten op tekst of hun vormen — en de interactie tussen deze effecten — wordt geregeld door specifieke regels. Beschouw een scène met zowel tekst als de vorm die de tekst bevat. Een 3D‑effect omvat de 3D‑representatie van het object en de scène waarin het wordt geplaatst.
+De toepassing van 3D-effecten op tekst of hun vormen—en de interactie tussen deze effecten—wordt geregeld door specifieke regels. Denk aan een scène die zowel tekst als de vorm die het bevat omvat. Een 3D-effect omvat de 3D‑representatie van het object en de scène waarin het zich bevindt.
 
-- Als een scène is ingesteld voor zowel de vorm als de tekst, heeft de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
+- Als een scène zowel voor de vorm als voor de tekst is ingesteld, heeft de scène van de vorm prioriteit en wordt de scène van de tekst genegeerd.
 - Als de vorm geen eigen scène heeft maar wel een 3D‑representatie, wordt de scène van de tekst gebruikt.
 - Als de vorm helemaal geen 3D‑effect heeft, wordt deze als plat beschouwd en wordt het 3D‑effect alleen op de tekst toegepast.
 
-Deze gedragingen hebben betrekking op de methoden [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ithreedformat/get_lightrig/) en [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ithreedformat/get_camera/).
+Deze gedragingen hebben betrekking op de [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) en [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/) methoden.
 {{% /alert %}}
 
-Zie [Tekst plat houden op een 3D‑vorm](/slides/nl/cpp/3d-presentation/) voor een vergelijking van beide instellingen en een volledig C++‑voorbeeld.
+Om tekst plat en leesbaar te houden terwijl de 3D‑opmaak van de vorm behouden blijft, zie [Tekst plat houden op een 3D‑vorm](/slides/nl/cpp/3d-presentation/) voor een vergelijking van beide instellingen en een volledig C++‑voorbeeld.
 
-## **FAQ**
+## **Veelgestelde vragen**
 
-**Kan ik WordArt‑effecten gebruiken met verschillende lettertypen of schriften (bijv. Arabisch, Chinees)?**
+**Kan ik WordArt-effecten gebruiken met verschillende lettertypen of scripts (bijv. Arabisch, Chinees)?**
 
-Ja, Aspose.Slides for C++ ondersteunt Unicode en werkt met alle gangbare lettertypen en schriften. WordArt‑effecten zoals schaduw, vulling en omlijning kunnen worden toegepast ongeacht de taal, hoewel de beschikbaarheid van lettertypen en de weergave kunnen afhangen van de systeemlettertypen.
+Ja, Aspose.Slides voor C++ ondersteunt Unicode en werkt met alle belangrijke lettertypen en scripts. WordArt-effecten zoals schaduw, vulling en contour kunnen worden toegepast, ongeacht de taal, hoewel de beschikbaarheid van lettertypen en weergave kunnen afhangen van de systeemlettertypen.
 
-**Kan ik WordArt‑effecten toepassen op elementen van de slide‑master?**
+**Kan ik WordArt-effecten toepassen op elementen van de slide‑master?**
 
-Ja, je kunt WordArt‑effecten toepassen op vormen op master‑dia’s, inclusief titel‑plaatsaanduidingen, voetteksten of achtergrondtekst. Wijzigingen die je aanbrengt in de master‑lay-out worden doorgevoerd in alle bijbehorende dia’s.
+Ja, u kunt WordArt-effecten toepassen op vormen op de master‑dia’s, inclusief titel‑plaatsaanduidingen, voetteksten of achtergrondtekst. Wijzigingen die in de master‑indeling worden aangebracht, worden doorgevoerd op alle bijbehorende dia’s.
 
-**Beïnvloeden WordArt‑effecten de bestandsgrootte van de presentatie?**
+**Hebben WordArt-effecten invloed op de bestandsgrootte van de presentatie?**
 
-Een beetje. WordArt‑effecten zoals schaduwen, gloed en gradientvullingen kunnen de bestandsgrootte licht verhogen vanwege extra opmaakmetadata, maar het verschil is meestal verwaarloosbaar.
+Een beetje. WordArt-effecten zoals schaduwen, gloed en verloopvullingen kunnen de bestandsgrootte iets verhogen door extra opmaak‑metadata, maar het verschil is meestal verwaarloosbaar.
 
-**Kan ik het resultaat van WordArt‑effecten bekijken zonder de presentatie op te slaan?**
+**Kan ik het resultaat van WordArt-effecten bekijken zonder de presentatie op te slaan?**
 
-Ja, je kunt dia’s die WordArt bevatten renderen naar afbeeldingen (bijv. PNG, JPEG) met [ISlide::GetImage](https://reference.aspose.com/slides/nl/cpp/aspose.slides/islide/getimage/), of individuele vormen renderen met [IShape::GetImage](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ishape/getimage/). Hiermee kun je het resultaat in het geheugen of op het scherm bekijken voordat je de volledige presentatie opslaat of exporteert.
+Ja, u kunt dia’s met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) met behulp van [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), of individuele vormen renderen met [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). Hiermee kunt u het resultaat in het geheugen of op het scherm bekijken voordat u de volledige presentatie opslaat of exporteert.

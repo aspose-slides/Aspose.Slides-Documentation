@@ -1,12 +1,12 @@
 ---
-title: Áp dụng hiệu ứng hình dạng trong bản trình chiếu bằng Python qua Java
-linktitle: Hiệu ứng hình dạng
+title: Áp dụng Hiệu ứng Hình dạng trong Bản trình chiếu bằng Python qua Java
+linktitle: Hiệu ứng Hình dạng
 type: docs
 weight: 30
 url: /vi/python-java/shape-effect/
 keywords:
 - hiệu ứng hình dạng
-- hiệu ứng bóng
+- hiệu ứng bóng đổ
 - hiệu ứng phản chiếu
 - hiệu ứng hào quang
 - hiệu ứng cạnh mềm
@@ -16,29 +16,29 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Chuyển đổi các tệp PPT và PPTX của bạn với các hiệu ứng hình dạng nâng cao bằng Aspose.Slides cho Python qua Java — tạo các slide ấn tượng, chuyên nghiệp trong vài giây."
+description: "Biến đổi các tệp PPT và PPTX của bạn với các hiệu ứng hình dạng nâng cao bằng Aspose.Slides cho Python qua Java—tạo các slide ấn tượng, chuyên nghiệp trong tích tắc."
 ---
 ## **Giới thiệu**
 
-Mặc dù các hiệu ứng trong PowerPoint có thể được sử dụng để làm nổi bật một hình dạng, chúng khác với [đổ màu](/slides/vi/python-java/shape-formatting/#gradient-fill) hoặc viền. Bằng cách sử dụng các hiệu ứng PowerPoint, bạn có thể tạo ra các phản chiếu thuyết phục trên một hình dạng, lan tỏa ánh hào quang của hình dạng, v.v.
+Trong PowerPoint, hiệu ứng có thể được sử dụng để làm cho một hình dạng nổi bật, nhưng chúng khác với [đổ màu](/slides/vi/python-java/shape-formatting/#gradient-fill) hoặc đường viền. Bằng cách sử dụng các hiệu ứng PowerPoint, bạn có thể tạo các phản chiếu thuyết phục trên một hình dạng, lan tỏa ánh hào quang của hình dạng, v.v.
 
-![Shape effect](shape-effect.png)
+![Hiệu ứng hình dạng](shape-effect.png)
 
 PowerPoint cung cấp sáu hiệu ứng có thể áp dụng cho các hình dạng. Bạn có thể áp dụng một hoặc nhiều hiệu ứng cho một hình dạng.
 
-Một số tổ hợp hiệu ứng trông tốt hơn các tổ hợp khác. Vì lý do này, PowerPoint cung cấp các tùy chọn dưới **Preset**. Các tùy chọn Preset là các kết hợp của hai hoặc nhiều hiệu ứng được biết là trông đẹp. Nhờ vậy, bằng cách chọn một preset, bạn không cần phải tốn thời gian thử nghiệm hoặc kết hợp các hiệu ứng khác nhau để tìm một sự kết hợp tốt.
+Một số kết hợp hiệu ứng trông tốt hơn những kết hợp khác. Vì lý do này, PowerPoint cung cấp các tùy chọn dưới **Preset**. Các tùy chọn Preset là các kết hợp của hai hoặc nhiều hiệu ứng đã được biết là trông đẹp. Bằng cách này, khi chọn một preset, bạn sẽ không phải tốn thời gian thử nghiệm hoặc kết hợp các hiệu ứng khác nhau để tìm một kết hợp ưng ý.
 
-Aspose.Slides cung cấp các thuộc tính và phương thức trong lớp [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) cho phép bạn áp dụng cùng các hiệu ứng cho các hình dạng trong bản trình bày PowerPoint.
+Aspose.Slides cung cấp các thuộc tính và phương thức dưới lớp [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) cho phép bạn áp dụng cùng các hiệu ứng cho các hình dạng trong bản trình chiếu PowerPoint.
 
-## **Áp dụng hiệu ứng bóng**
+## **Áp dụng Hiệu ứng Bóng Đổ**
 
-Aspose.Slides cho Python qua Java hỗ trợ bóng ngoài và bóng trong cho các hình dạng. Bạn có thể tùy chỉnh màu, hướng, khoảng cách và bán kính làm mờ của chúng để phù hợp với thiết kế bản trình bày của mình.
+Aspose.Slides for Python via Java hỗ trợ bóng đổ ngoài và bên trong cho các hình dạng. Bạn có thể tùy chỉnh màu sắc, hướng, khoảng cách và bán kính làm mờ để phù hợp với thiết kế bản trình chiếu của mình.
 
-### **Áp dụng bóng ngoài**
+### **Áp dụng Bóng Đổ Ngoài**
 
-Sử dụng bóng ngoài để làm cho một thẻ hoặc bảng điều khiển nổi bật hơn so với nền slide. Bóng mở rộng ra ngoài các cạnh của hình dạng, tạo ấn tượng rằng hình dạng được nâng lên trên slide. Điều chỉnh màu, hướng, khoảng cách và bán kính làm mờ để phù hợp với ánh sáng và phong cách của mẫu.
+Sử dụng bóng đổ ngoài để làm cho một thẻ hoặc bảng nổi bật so với nền slide. Bóng đổ mở rộng ra ngoài các cạnh của hình dạng, tạo ấn tượng rằng hình dạng được nâng lên trên slide. Điều chỉnh màu, hướng, khoảng cách và bán kính làm mờ để phù hợp với ánh sáng và phong cách của mẫu.
 
-Đoạn mã Python sau đây hiển thị cách áp dụng [hiệu ứng bóng ngoài](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) cho một hình chữ nhật:
+Đoạn mã Python sau đây cho thấy cách áp dụng [hiệu ứng bóng đổ ngoài](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) cho một hình chữ nhật:
 
 ```python
 import jpype
@@ -65,13 +65,13 @@ finally:
     presentation.dispose()
 ```
 
-![Shadow effect](shadow_effect.png)
+![Hiệu ứng bóng đổ](shadow_effect.png)
 
-#### **Kiểm soát hướng bóng khi hình dạng quay**
+#### **Kiểm soát Hướng Bóng Khi Hình Dạng Xoay**
 
-Mặc định, bóng ngoài sẽ quay cùng với hình dạng. Để các hình dạng có góc quay khác nhau trông như được chiếu sáng từ cùng một hướng, gọi [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) với `False` và sử dụng [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) để đặt hướng chung cho các bóng.
+Mặc định, bóng đổ ngoài sẽ xoay cùng hình dạng. Để làm cho các hình dạng có các góc quay khác nhau trông được chiếu sáng từ cùng một hướng, gọi [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) với `False` và sử dụng [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) để đưa bóng của chúng về cùng một hướng.
 
-Ví dụ tạo hai mũi tên màu xanh lam với bóng màu xám lệch 42 điểm sang phải (0°). Sau đó sao chép slide và quay cả hai mũi tên 90° theo chiều kim đồng hồ.
+Ví dụ tạo hai mũi tên màu xanh dương với bóng màu xám dịch 42 điểm sang phải (0°). Sau đó sao chép slide và xoay cả hai mũi tên 90° theo chiều kim đồng hồ.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-Trên slide thứ hai, mũi tên bên trái đổ bóng xuống dưới, trong khi mũi tên bên phải vẫn đổ bóng sang phải. Hướng được cấu hình vẫn là 0° cho cả hai bóng.
+Trên slide thứ hai, mũi tên trái đổ bóng xuống dưới, trong khi mũi tên phải vẫn đổ bóng sang phải. Hướng đã cấu hình vẫn là 0° cho cả hai bóng.
 
-![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
+![Kết quả PowerPoint trước và sau khi xoay 90°. Cả hai bóng đều bắt đầu ở bên phải. Sau khi xoay, bóng di chuyển xuống dưới mũi tên trái và vẫn ở bên phải mũi tên phải.](arrow-shadow-rotation.png)
 
-### **Áp dụng bóng trong**
+### **Áp dụng Bóng Đổ Bên Trong**
 
-Khi tái hiện phong cách trực quan của một mẫu, sử dụng bóng trong để tạo cảm giác recessed cho thẻ hoặc bảng điều khiển. Bóng ngoài mở rộng ra ngoài hình dạng và làm cho nó trông nổi lên, trong khi bóng trong làm tối phần bên trong các cạnh của nó.
+Khi tái tạo phong cách trực quan của một mẫu, sử dụng bóng đổ bên trong để tạo cảm giác lõm cho thẻ hoặc bảng. Bóng đổ ngoài mở rộng ra bên ngoài hình dạng và làm cho nó trông nổi lên, trong khi bóng đổ bên trong làm tối các cạnh bên trong của nó.
 
-Gọi [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), sau đó cấu hình bóng trả về bởi [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Giá trị bán kính làm mờ lớn hơn sẽ tạo ra các cạnh mềm mại hơn.
+Gọi [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), sau đó cấu hình bóng trả về bởi [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Giá trị bán kính làm mờ lớn hơn tạo ra các cạnh mềm hơn.
 
-Đoạn mã Python này tạo một thẻ màu xanh nhạt với bóng trong màu xám đậm và lưu nó dưới dạng tệp PPTX. Hướng bóng là 225 độ, khoảng cách là 7 điểm, và bán kính làm mờ là 6 điểm:
+Ví dụ Python này tạo một thẻ màu xanh nhạt với bóng đổ bên trong màu xám đậm và lưu nó dưới dạng tệp PPTX. Hướng bóng là 225 độ, khoảng cách là 7 điểm, và bán kính làm mờ là 6 điểm:
 
 ```python
 import jpype
@@ -156,15 +156,15 @@ finally:
     presentation.dispose()
 ```
 
-![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
+![Hình chữ nhật màu xanh nhạt với bóng đổ bên trong](inner_shadow_effect.png)
 
-Để xóa bỏ bóng trong, gọi [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) trên định dạng hiệu ứng của hình dạng.
+Để loại bỏ bóng đổ bên trong, gọi [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) trên định dạng hiệu ứng của hình dạng.
 
-### **Áp dụng, thay đổi và xóa một Preset Shadow**
+### **Áp dụng, Thay Đổi và Xóa Bóng Đổ Preset**
 
-Gọi [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), sau đó sử dụng [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) để chọn một [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Để chuyển đổi kiểu, thay đổi preset trên cùng một hình dạng. Gọi [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) để loại bỏ bóng trong khi vẫn giữ nguyên màu đổ và viền.
+Gọi [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), sau đó sử dụng [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) để chọn một [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Để chuyển đổi kiểu, thay đổi preset trên cùng một hình dạng. Gọi [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) để xóa bóng trong khi giữ nguyên đổ màu và đường viền.
 
-Ví dụ sao chép hình chữ nhật ở mỗi giai đoạn để bạn có thể so sánh bốn trạng thái cạnh nhau trên một slide. Cả hai bóng đều lệch 10 điểm. Hướng 225° đặt bóng đầu tiên ở phía trên và bên trái của hình chữ nhật. Hướng 45° đặt bóng thứ hai ở phía dưới và bên phải.
+Ví dụ sao chép hình chữ nhật ở mỗi giai đoạn để bạn có thể so sánh bốn trạng thái cạnh nhau trên một slide. Cả hai bóng đều dịch 10 điểm. Hướng 225° đặt bóng đầu tiên ở phía trên và bên trái của hình chữ nhật. Hướng 45° đặt bóng thứ hai ở phía dưới và bên phải.
 
 ```python
 import jpype
@@ -216,15 +216,15 @@ finally:
     presentation.dispose()
 ```
 
-| Original | First preset | Second preset | After removal |
+| Gốc | Preset đầu tiên | Preset thứ hai | Sau khi xóa |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Không có bóng](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Không có bóng sau khi xóa](preset_shadow_removed.png) |
 
-## **Áp dụng hiệu ứng phản chiếu**
+## **Áp dụng Hiệu ứng Phản Chiếu**
 
-Để áp dụng một hiệu ứng phản chiếu trong Aspose.Slides cho Python qua Java, bạn có thể thêm một phản chiếu gương cho các hình dạng, điều chỉnh các tham số như khoảng cách, độ trong suốt và kích thước. Hiệu ứng này nâng cao thẩm mỹ của bản trình bày bằng cách tạo cho các hình dạng một vẻ ngoài mượt mà và sang trọng hơn. Nó rất dễ thực hiện bằng mã đơn giản, cho phép áp dụng nhanh chóng trên nhiều yếu tố để có thiết kế nhất quán.
+Để áp dụng hiệu ứng phản chiếu trong Aspose.Slides for Python via Java, bạn có thể thêm một phản chiếu gương cho các hình dạng, điều chỉnh các tham số như khoảng cách, độ trong suốt và kích thước. Hiệu ứng này nâng cao tính thẩm mỹ của bản trình chiếu bằng cách mang lại cho các hình dạng một diện mạo tinh tế và chuyên nghiệp hơn. Nó dễ thực hiện với một đoạn mã đơn giản, cho phép áp dụng nhanh trên nhiều phần tử để có thiết kế đồng nhất.
 
-Đoạn mã Python này hiển thị cách áp dụng [hiệu ứng phản chiếu](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) cho một hình dạng:
+Đoạn mã Python sau đây cho thấy cách áp dụng [hiệu ứng phản chiếu](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) cho một hình dạng:
 
 ```python
 import jpype
@@ -251,13 +251,74 @@ finally:
     presentation.dispose()
 ```
 
-![Reflection effect](reflection_effect.png)
+![Hiệu ứng phản chiếu](reflection_effect.png)
 
-## **Áp dụng hiệu ứng hào quang**
+### **Kiểm soát Độ Mờ Phản Chiếu**
 
-Để áp dụng một hiệu ứng hào quang cho một hình dạng trong Aspose.Slides cho Python qua Java, bạn có thể thêm một hào quang mềm mại, phát sáng xung quanh các hình dạng, điều chỉnh các thuộc tính như màu và kích thước. Hiệu ứng này giúp các hình dạng nổi bật và thêm một yếu tố thị giác thu hút, bắt mắt vào bản trình bày của bạn. Nó rất dễ thực hiện với ít mã, nâng cao tổng thể giao diện các slide.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) và [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) chỉ định **vị trí** bắt đầu và kết thúc độ mờ, dưới dạng phần trăm khoảng cách dọc theo gradient. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) và [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) chỉ định **độ đậm** của phản chiếu tại các vị trí đó. Ví dụ, với vị trí 0% và 50% và độ đậm 80% và 0%, phản chiếu bắt đầu ở độ đậm 80% và trở nên hoàn toàn trong suốt ở nửa đường gradient.
 
-Đoạn mã Python này hiển thị cách áp dụng [hiệu ứng hào quang](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) cho một hình dạng:
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) đặt góc mà phản chiếu lệch so với hình dạng. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) đặt góc mà độ trong suốt thay đổi. Ví dụ đặt tất cả năm phản chiếu dưới các hình chữ nhật và giữ tỷ lệ, khoảng cách và độ mờ giống nhau.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # Vị trí bắt đầu (%), vị trí kết thúc (%), độ trong suốt bắt đầu (%), độ trong suốt kết thúc (%), góc mờ (độ).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Năm hình chữ nhật được dán nhãn trong một hàng. Bốn phản chiếu đầu tiên mờ dần xuống dưới và cái cuối cùng mờ sang phải.](reflection_fade.png)
+
+Bức minh họa hiển thị năm cài đặt từ trái sang phải.
+
+- **Đường cơ bản.** Độ trong suốt giảm từ 80% xuống 0% trên toàn chiều cao của phản chiếu.
+- **Bắt đầu muộn hơn.** Nửa trên giữ độ trong suốt 80%. Độ mờ bắt đầu ở nửa dưới.
+- **Kết thúc sớm hơn.** Phản chiếu đạt 0% độ trong suốt ở nửa dưới, để lại nửa dưới trong suốt.
+- **Độ trong suốt khác nhau.** Độ mờ trải toàn bộ chiều cao, bắt đầu ở 50% và kết thúc ở 25%, vì vậy mép dưới vẫn nhìn thấy.
+- **Mờ ngang.** So sánh hình chữ nhật cuối cùng với đường cơ bản ở phía bên trái. Cả hai phản chiếu đều lệch xuống dưới 90°. Thay đổi góc mờ từ 90° sang 0° sẽ làm gradient sang phải.
+
+## **Áp dụng Hiệu ứng Hào Quang**
+
+Để áp dụng hiệu ứng hào quang cho một hình dạng trong Aspose.Slides for Python via Java, bạn có thể thêm một hào quang mềm mại, phát sáng quanh các hình dạng, điều chỉnh các thuộc tính như màu sắc và kích thước. Hiệu ứng này giúp các hình dạng nổi bật và thêm một yếu tố hình ảnh hấp dẫn cho bản trình chiếu của bạn. Nó dễ triển khai với mã tối thiểu, nâng cao tổng thể giao diện các slide.
+
+Đoạn mã Python sau đây cho thấy cách áp dụng [hiệu ứng hào quang](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) cho một hình dạng:
 
 ```python
 import jpype
@@ -283,13 +344,13 @@ finally:
     presentation.dispose()
 ```
 
-![Glow effect](glow_effect.png)
+![Hiệu ứng hào quang](glow_effect.png)
 
-## **Áp dụng hiệu ứng cạnh mềm**
+## **Áp dụng Hiệu ứng Độ Mềm Viền**
 
-Để áp dụng một hiệu ứng cạnh mềm trong Aspose.Slides cho Python qua Java, bạn có thể tạo một chuyển tiếp mờ dần, mượt mà quanh các cạnh của một hình dạng. Hiệu ứng này mang lại vẻ ngoài tinh tế và nhẹ nhàng hơn, phù hợp cho các thiết kế cần một diện mạo nhẹ nhàng, mềm mại. Bạn có thể dễ dàng điều chỉnh các tham số như bán kính để đạt được hiệu quả mong muốn trên nhiều hình dạng trong bản trình bày.
+Để áp dụng hiệu ứng độ mềm viền trong Aspose.Slides for Python via Java, bạn có thể tạo một chuyển đổi mờ nhẹ, mượt mà quanh các cạnh của một hình dạng. Hiệu ứng này thêm một vẻ ngoài tinh tế và tinh vi hơn, hoàn hảo cho các thiết kế cần một diện mạo nhẹ nhàng hơn. Bạn có thể dễ dàng điều chỉnh các tham số như bán kính để đạt được hiệu ứng mong muốn trên nhiều hình dạng trong bản trình chiếu.
 
-Đoạn mã Python này hiển thị cách áp dụng [hiệu ứng cạnh mềm](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) cho một hình dạng:
+Đoạn mã Python sau đây cho thấy cách áp dụng [hiệu ứng độ mềm viền](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) cho một hình dạng:
 
 ```python
 import jpype
@@ -313,19 +374,19 @@ finally:
     presentation.dispose()
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![Hiệu ứng độ mềm viền](soft_edges_effect.png)
 
-## **Áp dụng hiệu ứng làm mờ**
+## **Áp dụng Hiệu ứng Làm Mờ**
 
-Sử dụng làm mờ hình dạng để làm mềm màu nền và viền của hình dạng đồng thời vẫn giữ cho hình dạng có thể chỉnh sửa được. Gọi [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) trên định dạng hiệu ứng của hình dạng. Bán kính được đo bằng điểm (1/72 inch): sử dụng giá trị không âm, giá trị lớn hơn tạo ra mức độ làm mờ mạnh hơn. Bán kính bằng không giữ nguyên hình ảnh ban đầu.
+Sử dụng làm mờ hình dạng để làm mềm màu đổ và đường viền của hình dạng trong khi vẫn giữ hình dạng có thể chỉnh sửa. Gọi [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) trên định dạng hiệu ứng của hình dạng. Bán kính được tính bằng điểm (1/72 inch): sử dụng giá trị không âm, với giá trị lớn hơn tạo độ mờ mạnh hơn. Bán kính bằng không sẽ không làm thay đổi giao diện.
 
-Cài đặt [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) kiểm soát giới hạn hiển thị của hiệu ứng. Khi `False`, hiệu ứng làm mờ bị cắt trong giới hạn vẽ gốc, bao gồm cả viền. Khi `True`, hiệu ứng làm mờ có thể mở rộng ra ngoài các giới hạn đó. Cả hai cài đặt đều không thay đổi vị trí hoặc kích thước của hình dạng.
+Cài đặt [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) kiểm soát giới hạn hiển thị của hiệu ứng. Khi `False`, hiệu ứng mờ bị cắt theo giới hạn đã vẽ ban đầu, bao gồm cả đường viền. Khi `True`, hiệu ứng mờ có thể mở rộng ra ngoài các giới hạn đó. Cả hai cài đặt không thay đổi vị trí hay kích thước của hình dạng.
 
-So sánh dưới đây sử dụng cùng một màu nền, viền và kích thước hình dạng trong toàn bộ ví dụ. Hàng trên sử dụng `grow = False`; hàng dưới sử dụng `grow = True`.
+So sánh dưới đây sử dụng cùng màu đổ, đường viền và kích thước hình dạng trong toàn bộ ví dụ. Hàng trên dùng `grow = False`; hàng dưới dùng `grow = True`.
 
-![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
+![Hình chữ nhật gốc so sánh với bán kính mờ 5 và 15 điểm, với grow tắt và bật](shape_blur_comparison.png)
 
-Ví dụ Python này tạo một hình chữ nhật màu cam với viền màu xanh đậm, áp dụng làm mờ 5 điểm, sau đó cập nhật lên làm mờ 15 điểm bằng cách gọi lại [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect). Nó lưu cả hai trạng thái đã làm mờ, rồi gọi [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) và lưu hình dạng không có làm mờ.
+Ví dụ Python này tạo một hình chữ nhật màu cam với đường viền màu xanh đậm, áp dụng mờ 5 điểm, sau đó cập nhật lên mờ 15 điểm bằng cách gọi lại [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect). Nó lưu cả hai trạng thái đã mờ, sau đó gọi [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) và lưu hình dạng không có mờ.
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-Làm mờ hình dạng ảnh hưởng đến cả màu nền và viền cùng lúc. Hiệu ứng cạnh mềm làm mờ các cạnh của hình dạng, trong khi làm mờ bóng chỉ làm mềm bóng. Các hiệu ứng biến đổi hình ảnh hoạt động trên nội dung hình ảnh; ví dụ này áp dụng làm mờ trực tiếp lên định dạng hiệu ứng của hình dạng mà không chuyển hình dạng sang ảnh.
+Làm mờ hình dạng ảnh hưởng đến cả màu đổ và đường viền. Hiệu ứng độ mềm viền làm mờ các cạnh của hình dạng, trong khi làm mờ bóng chỉ làm mềm bóng. Các hiệu ứng biến đổi hình ảnh hoạt động trên nội dung ảnh; ví dụ này áp dụng làm mờ trực tiếp lên định dạng hiệu ứng của hình dạng mà không chuyển đổi hình dạng thành ảnh.
 
-## **Áp dụng lớp phủ màu**
+## **Áp dụng Lớp Đè Đổ Màu**
 
-Phương thức [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) của một hình dạng trả về các cài đặt màu nền cơ bản. Gọi [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) để thêm một màu nền thứ hai. Sử dụng [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) trên lớp phủ trả về bởi [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) để đặt màu lớp phủ. Phương thức [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) của nó nhận một giá trị [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) điều khiển cách hai màu nền kết hợp với nhau.
+Phương thức [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) của một hình dạng trả về cài đặt đổ màu cơ bản. Gọi [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) để thêm một lớp đổ màu thứ hai. Sử dụng [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) trên lớp đổ màu trả về bởi [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) để đặt màu lớp đè. Phương thức [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) của nó nhận một giá trị [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) điều khiển cách hai lớp đổ màu kết hợp.
 
-Ví dụ giữ nguyên hình chữ nhật xanh gốc để so sánh. Nó áp dụng lớp phủ đặc màu san hô lên một bản sao, sau đó chỉ thay đổi chế độ trộn trên bản sao tiếp theo. Ở bản sao cuối cùng, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) loại bỏ lớp phủ để hiển thị lại màu nền gốc.
+Ví dụ giữ lại hình chữ nhật xanh gốc để so sánh. Nó áp dụng lớp đổ màu rắn màu san hô lên một bản sao, sau đó chỉ thay đổi chế độ hòa trộn trên bản sao tiếp theo. Ở bản sao cuối cùng, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) loại bỏ lớp đè để hiển thị lại màu đổ gốc.
 
 ```python
 import jpype
@@ -408,19 +469,19 @@ finally:
     presentation.dispose()
 ```
 
-Trong PowerPoint, `Multiply` làm tối hình chữ nhật xanh và `Screen` làm sáng nó. Sau khi lớp phủ bị xóa, hình chữ nhật cuối cùng giống với hình gốc.
+Trong PowerPoint, `Multiply` làm tối hình chữ nhật xanh và `Screen` làm sáng nó. Sau khi lớp đè bị loại bỏ, hình chữ nhật cuối cùng khớp với hình gốc.
 
-![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
+![Bốn hình chữ nhật trong PowerPoint, từ trái qua phải: xanh gốc, tối bằng Multiply, sáng bằng Screen, và xanh lại sau khi xóa lớp đè](fill_overlay_comparison.png)
 
 ## **Câu hỏi thường gặp**
 
 **Tôi có thể áp dụng nhiều hiệu ứng cho cùng một hình dạng không?**
 
-Có, bạn có thể kết hợp các hiệu ứng khác nhau, chẳng hạn như bóng, phản chiếu và hào quang, trên một hình dạng duy nhất để tạo ra giao diện động hơn.
+Có, bạn có thể kết hợp các hiệu ứng khác nhau, chẳng hạn như bóng, phản chiếu và hào quang, trên một hình dạng duy nhất để tạo ra một diện mạo động hơn.
 
 **Tôi có thể áp dụng hiệu ứng cho những hình dạng nào?**
 
-Bạn có thể áp dụng hiệu ứng cho nhiều loại hình dạng, bao gồm các hình tự động, biểu đồ, bảng, ảnh, đối tượng SmartArt, đối tượng OLE và hơn nữa.
+Bạn có thể áp dụng hiệu ứng cho nhiều loại hình dạng, bao gồm autoshapes, biểu đồ, bảng, hình ảnh, đối tượng SmartArt, đối tượng OLE và hơn nữa.
 
 **Tôi có thể áp dụng hiệu ứng cho các nhóm hình dạng không?**
 

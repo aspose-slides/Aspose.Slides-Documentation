@@ -1,5 +1,5 @@
 ---
-title: Vytvoření a použití WordArt efektů v PHP
+title: Vytvoření a aplikace WordArt efektů v PHP
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,28 +7,28 @@ url: /cs/php-java/wordart/
 keywords:
 - WordArt
 - vytvořit WordArt
-- šablona WordArt
-- efekt WordArt
+- WordArt šablona
+- WordArt efekt
 - efekt stínu
 - efekt odrazu
 - efekt záře
-- transformace WordArt
+- WordArt transformace
 - 3D efekt
 - efekt vnějšího stínu
 - efekt vnitřního stínu
 - PHP
 - Aspose.Slides
-description: "Vytvořte a přizpůsobte WordArt efekty v Aspose.Slides for PHP via Java. Tento podrobný průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v PHP."
+description: "Vytvořte a přizpůsobte WordArt efekty v Aspose.Slides for PHP via Java. Tento krok‑za‑krokem průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v PHP."
 ---
 ## **Přehled**
 
-Efekty WordArt vám umožňují stylizovat text pomocí výplní, ohraničení, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvářet a přizpůsobovat tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides for PHP via Java, bez nainstalovaného Microsoft Office.
+WordArt efekty vám umožňují stylizovat text pomocí výplní, obrysů, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvořit a přizpůsobit tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides for PHP via Java, aniž by byl nainstalován Microsoft Office.
 
 ## **Vytvořte jednoduchou šablonu WordArt a použijte ji na text**
 
-Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, fontu, výplně vzorem a ohraničení.
+Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, výplně vzorem a obrysu.
 
-Každý příklad vytvoří novou prezentaci a přidá obdélník na její první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na „Aspose.Slides“. Pozice a rozměry tvaru jsou měřeny v bodech:
+Každý příklad vytvoří novou prezentaci a přidá obdélník na její první snímek; žádný vstupní soubor není vyžadován. První příklad nastaví text na „Aspose.Slides“. Pozice a rozměry tvaru jsou měřeny v bodech:
 
 ```php
 use aspose\slides\Presentation;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Nastavte font na Arial Black s velikostí 36 bodů, aby bylo formátování viditelnější:
+Nastavte písmo na Arial Black o velikosti 36 bodů, aby bylo formátování lépe viditelné:
 
 ```php
 use aspose\slides\FontData;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Použijte vzor [SmallGrid](https://reference.aspose.com/slides/cs/php-java/aspose.slides/patternstyle/#SmallGrid) s tmavě oranžovým popředím a bílým pozadím, poté přidejte černé ohraničení textu o šířce 1 bod:
+Použijte vzor [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) s tmavě oranžovým popředím a bílým pozadím a poté přidejte černý obrys textu o šířce 1 bod:
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 
 Výsledný text:
 
-![Jednoduchá šablona WordArt](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Použijte další efekty WordArt**
+## **Použít další efekty WordArt**
 
 Následující příklady ukazují, jak na text použít stíny, odrazy, záři, transformace a 3D efekty.
 
-### **Použijte vnější stínové efekty**
+### **Použít efekty vnějšího stínu**
 
 Vnější stín přidává hloubku umístěním stínu za text. Můžete přizpůsobit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a zkosení.
 
-Tento příklad volá [enableOuterShadowEffect](https://reference.aspose.com/slides/cs/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230° a vzdáleností 30 bodů. Hodnota měřítka 100 zachovává velikost stínu, zatímco horizontální zkosení ji nakloní o 20 stupňů. Alfa transformace nastaví neprůhlednost na 32 %:
+Tento příklad volá [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) a nastaví černý stín s rozostřením 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovávají velikost stínu, zatímco vodorovné zkosení ho naklání o 20 stupňů. Alpha transformace nastavuje jeho neprůhlednost na 32 %:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -155,18 +155,18 @@ try {
 
 Výsledný text:
 
-![Efekt vnějšího stínu](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
-{{% alert color="info" title="Poznámka" %}}
-- Když jsou použity současně vnější a předdefinované stíny, použije se pouze vnější stín.
-- Pokud jsou současně použity vnější a vnitřní stíny, výsledek závisí na verzi PowerPointu. Například ve verzi PowerPoint 2013 je efekt zdvojený, zatímco ve verzi PowerPoint 2007 se použije pouze vnější stín.
+{{% alert color="info" title="Note" %}}
+- Pokud jsou použity současně vnější a předdefinované stíny, použije se pouze vnější stín.
+- Pokud jsou současně použity vnější a vnitřní stíny, výsledek závisí na verzi PowerPointu. Například ve PowerPointu 2013 je efekt zdvojený, zatímco ve PowerPointu 2007 se aplikuje pouze vnější stín.
 {{% /alert %}}
 
-### **Použijte odrazové efekty**
+### **Použít efekty odrazu**
 
-Odraz vytvoří zrcadlovou kopii textu. Nastavte jeho pozici, měřítko, rozostření a neprůhlednost, abyste ovládali jeho vzhled.
+Odraz vytvoří zrcadlovou kopii textu. Nastavte jeho pozici, měřítko, rozostření a neprůhlednost pro řízení vzhledu.
 
-Tento příklad volá [enableReflectionEffect](https://reference.aspose.com/slides/cs/php-java/aspose.slides/effectformat/#enableReflectionEffect--) a otočí odraz vertikálně se měřítkem -100 %. Používá poloměr rozostření 0,5 bodu a vzdálenost 4,72 bodu. Neprůhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
+Tento příklad volá [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) a překlopí odraz vertikálně se škálou -100 %. Používá rozostření 0,5 bodu a vzdálenost 4,72 bodu. Neprůhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
 
 ```php
 use aspose\slides\FontData;
@@ -204,13 +204,15 @@ try {
 
 Výsledný text:
 
-![Efekt odrazu](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
 
-### **Použijte efekty záře**
+Pro vizuální srovnání pozic gradientu, hodnot neprůhlednosti a úhlů zeslabení viz [Ovládání zeslabení odrazu](/slides/cs/php-java/shape-effect/#control-the-reflection-fade).
 
-Záře přidává kolem textu měkké barevné ohraničení. Nastavte její barvu, neprůhlednost a poloměr, abyste ovlivnili efekt.
+### **Použít efekty záře**
 
-Tento příklad volá [enableGlowEffect](https://reference.aspose.com/slides/cs/php-java/aspose.slides/effectformat/#enableGlowEffect--) a použije červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
+Záře přidává kolem textu měkký barevný obrys. Nastavte její barvu, neprůhlednost a poloměr pro řízení efektu.
+
+Tento příklad volá [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) a aplikuje červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -241,13 +243,13 @@ try {
 
 Výsledný text:
 
-![Efekt záře](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
-### **Použijte transformace WordArt**
+### **Použít transformace WordArt**
 
-Transformace WordArt ohýbají, natahují nebo deformují blok textu.
+Transformace WordArt ohýbají, roztahují nebo deformují blok textu.
 
-Nastavte [setTransform](https://reference.aspose.com/slides/cs/php-java/aspose.slides/textframeformat/#setTransform-int-) na [ArchUpPour](https://reference.aspose.com/slides/cs/php-java/aspose.slides/textshapetype/#ArchUpPour), aby se celý textový rámec zakřivil směrem nahoru:
+Nastavte [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) na [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour), aby se celý textový rámec zakřivil směrem vzhůru:
 
 ```php
 use aspose\slides\Presentation;
@@ -270,17 +272,17 @@ try {
 
 Výsledný text:
 
-![Transformace WordArt](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
-{{% alert color="info" title="Poznámka" %}}
-Aspose.Slides for PHP via Java poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/cs/php-java/aspose.slides/textshapetype/).
+{{% alert color="info" title="Note" %}}
+Aspose.Slides for PHP via Java poskytuje sadu předdefinovaných [typy transformací](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Použijte 3D efekty na tvary a text**
+### **Použít 3D efekty na tvary a text**
 
-Můžete použít 3D efekty na tvar nebo na jeho text. Šikmosti, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
+Můžete aplikovat 3D efekty na tvar nebo na jeho text. Šikmosti, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
 
-Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/cs/php-java/aspose.slides/threedformat/) k přidání kulatých šikmostí, oranžové extruze a tmavě červeného konturu k obdélníku. Rozměry šikmosti, výška extruze, šířka konturu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
+Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) k přidání kruhových šikmostí, oranžové extruze a tmavě červeného obrysu k obdélníku. Rozměry šikmostí, výška extruze, šířka obrysu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -330,9 +332,9 @@ try {
 
 Výsledný tvar:
 
-![3D efekt tvaru](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Tento příklad použije podobné 3D formátování na text pomocí [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/cs/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Menší šikmosti tvarují hrany písmen, zatímco extruze a osvětlení dodávají textu hloubku:
+Tento příklad aplikuje podobné 3D formátování na text pomocí [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Menší šikmosti formují okraje písmen, zatímco extruze a osvětlení dodávají textu hloubku:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -383,34 +385,34 @@ try {
 
 Výsledný text:
 
-![3D efekt textu](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
-{{% alert color="info" title="Poznámka" %}}
-Používání 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízeno specifickými pravidly. Zvažte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
+{{% alert color="info" title="Note" %}}
+Aplikace 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízena specifickými pravidly. Zvažte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
 
-- Pokud je scéna nastavena pro jak tvar, tak text, má prioritu scéna tvaru a scéna textu je ignorována.
+- Pokud je scéna nastavena jak pro tvar, tak pro text, má přednost scéna tvaru a scéna textu je ignorována.
 - Pokud tvar nemá vlastní scénu, ale má 3D reprezentaci, použije se scéna textu.
-- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se aplikuje pouze na text.
+- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se použije pouze na text.
 
-Tyto chování se vztahují k metodám [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/cs/php-java/aspose.slides/threedformat/#getLightRig--) a [ThreeDFormat::getCamera](https://reference.aspose.com/slides/cs/php-java/aspose.slides/threedformat/#getCamera--).
+Tyto chování se vztahují k metodám [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) a [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
 Pro více příkladů 3D formátování viz [Vytvoření 3D efektů v prezentacích pomocí PHP](/slides/cs/php-java/3d-presentation/).
 
 ## **Často kladené otázky**
 
-**Mohu používat WordArt efekty s různými fonty nebo skripty (např. arabština, čínština)?**
+**Mohu používat efekty WordArt s různými písmy nebo skripty (např. arabština, čínština)?**
 
-Ano, Aspose.Slides for PHP via Java podporuje Unicode a funguje se všemi hlavními fonty a skripty. Efekty WordArt, jako stín, výplň a ohraničení, lze použít bez ohledu na jazyk, i když dostupnost fontů a jejich vykreslování může záviset na systémových fontech.
+Ano, Aspose.Slides for PHP via Java podporuje Unicode a funguje se všemi hlavními písmy a skripty. Efekty WordArt, jako jsou stín, výplň a obrys, lze použít bez ohledu na jazyk, i když dostupnost písem a jejich vykreslování může záviset na systémových fontech.
 
-**Mohu použít WordArt efekty na prvky master snímků?**
+**Mohu aplikovat efekty WordArt na prvky master slide?**
 
-Ano, můžete použít WordArt efekty na tvary na master snímcích, včetně zástupců titulků, patiček nebo textu na pozadí. Změny provedené v rozložení masteru se projeví ve všech přidružených snímcích.
+Ano, můžete aplikovat efekty WordArt na tvary v master slide, včetně zástupných symbolů titulků, zápatí nebo textu na pozadí. Změny provedené v master rozvržení se projeví ve všech přidružených slidech.
 
-**Ovlivňují WordArt efekty velikost souboru prezentace?**
+**Ovlivňují efekty WordArt velikost souboru prezentace?**
 
-Mírně. Efekty WordArt, jako stíny, záře a gradientové výplně, mohou mírně zvětšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
+Lehce. Efekty WordArt, jako jsou stíny, záře a gradientové výplně, mohou mírně zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle nepatrný.
 
-**Mohu si prohlédnout výsledek WordArt efektů bez uložení prezentace?**
+**Mohu si prohlédnout výsledek efektů WordArt bez uložení prezentace?**
 
-Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [Slide::getImage](https://reference.aspose.com/slides/cs/php-java/aspose.slides/slide/#getImage--), nebo vykreslit jednotlivé tvary pomocí [Shape::getImage](https://reference.aspose.com/slides/cs/php-java/aspose.slides/shape/#getImage--). To vám umožní prohlédnout výsledek v paměti nebo na obrazovce před uložením či exportem celé prezentace.
+Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage) nebo vykreslit jednotlivé tvary pomocí [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). To vám umožní náhled výsledku v paměti nebo na obrazovce před uložením či exportem celé prezentace.

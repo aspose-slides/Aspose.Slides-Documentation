@@ -1,5 +1,5 @@
 ---
-title: Vytvoření a aplikace efektů WordArt v Pythonu
+title: Vytvoření a použití WordArt efektů v Pythonu
 linktitle: WordArt
 type: docs
 weight: 110
@@ -18,17 +18,17 @@ keywords:
 - efekt vnitřního stínu
 - Python
 - Aspose.Slides
-description: "Vytvořte a přizpůsobte efekty WordArt v Aspose.Slides pro Python via .NET. Tento krok za krokem průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v Pythonu."
+description: "Vytvořte a přizpůsobte WordArt efekty v Aspose.Slides pro Python přes .NET. Tento krok-za-krokem průvodce pomáhá vývojářům vylepšit prezentace profesionálním textem v Pythonu."
 ---
 ## **Přehled**
 
-Efekty WordArt vám umožňují stylizovat text pomocí výplní, obrysů, stínů, odrazů, záře, transformací a 3D formátování. Tento článek vysvětluje, jak vytvořit a přizpůsobit tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides for Python via .NET, aniž by byl nainstalován Microsoft Office.
+WordArt efekty vám umožňují stylovat text výplněmi, obrysy, stíny, odrazy, záři, transformacemi a 3D formátováním. Tento článek vysvětluje, jak vytvářet a přizpůsobovat tyto efekty v prezentacích PowerPoint pomocí Aspose.Slides pro Python přes .NET, bez nainstalovaného Microsoft Office.
 
-## **Vytvoření jednoduché šablony WordArt a její aplikace na text**
+## **Vytvořte jednoduchou šablonu WordArt a použijte ji na text**
 
-Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, vzorové výplně a obrysu.
+Následující příklady vytvoří jednoduchý styl WordArt nastavením textu, písma, výplně vzoru a obrysu.
 
-Každý příklad vytvoří novou prezentaci a přidá obdélník na její první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na "Aspose.Slides". Pozice a rozměry tvaru jsou měřeny v bodech:
+Každý příklad vytvoří novou prezentaci a přidá obdélník na první snímek; není vyžadován žádný vstupní soubor. První příklad nastaví text na „Aspose.Slides“. Pozice a rozměry tvaru jsou měřeny v bodech:
 
 ```python
 import aspose.slides as slides
@@ -43,7 +43,7 @@ with slides.Presentation() as presentation:
     portion.text = "Aspose.Slides"
 ```
 
-Nastavte písmo na Arial Black o velikosti 36 bodů, aby bylo formátování výraznější:
+Nastavte písmo na Arial Black s velikostí 36 bodů, aby bylo formátování výraznější:
 
 ```python
 import aspose.slides as slides
@@ -59,7 +59,7 @@ with slides.Presentation() as presentation:
     portion.portion_format.font_height = 36
 ```
 
-Použijte vzor [SMALL_GRID](https://reference.aspose.com/slides/cs/python-net/aspose.slides/patternstyle/) s tmavě oranžovým popředím a bílým pozadím a poté přidejte černý obrys textu o šířce 1 bod:
+Použijte vzor [SMALL_GRID](https://reference.aspose.com/slides/python-net/aspose.slides/patternstyle/) s tmavě oranžovým popředím a bílým pozadím, poté přidejte černý obrys textu šířky 1 bod:
 
 ```python
 import aspose.slides as slides
@@ -85,17 +85,19 @@ with slides.Presentation() as presentation:
     portion.portion_format.line_format.fill_format.solid_fill_color.color = draw.Color.black
 ```
 
+Výsledný text:
+
 ![Jednoduchá šablona WordArt](WordArt_template.png)
 
-## **Použití dalších efektů WordArt**
+## **Použijte další WordArt efekty**
 
-Následující příklady ukazují, jak na text aplikovat stíny, odrazy, záři, transformace a 3D efekty.
+Následující příklady ukazují, jak aplikovat stíny, odrazy, záři, transformace a 3D efekty na text.
 
-### **Aplikace vnějšího stínu**
+### **Použijte vnější stínové efekty**
 
-Vnější stín přidává hloubku umístěním stínu za text. Můžete upravit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a zkosení.
+Vnější stín přidává hloubku umístěním stínu za text. Můžete přizpůsobit jeho barvu, směr, vzdálenost, poloměr rozostření, měřítko a sklon.
 
-Tento příklad volá [enable_outer_shadow_effect](https://reference.aspose.com/slides/cs/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnota měřítka 100 zachovává velikost stínu, zatímco vodorovné zkosení ho nakloní o 20 stupňů. Alfa transformace nastaví jeho neprůhlednost na 32 %:
+Tento příklad volá [enable_outer_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) a nastaví černý stín s poloměrem rozostření 4 body, směrem 230 stupňů a vzdáleností 30 bodů. Hodnoty měřítka 100 zachovají velikost stínu, zatímco horizontální sklon ho nakloní o 20 stupňů. Alfa transformace nastaví jeho neprůhlednost na 32 %:
 
 ```python
 import aspose.slides as slides
@@ -123,18 +125,20 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.outer_shadow_effect.shadow_color.color_transform.add(slides.ColorTransformOperation.SET_ALPHA, 0.32)
 ```
 
+Výsledný text:
+
 ![Efekt vnějšího stínu](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Když jsou použity současně vnější a předdefinované stíny, použije se pouze vnější stín.
-- Pokud jsou použity současně vnější a vnitřní stíny, výsledný efekt závisí na verzi PowerPointu. Například v PowerPointu 2013 je efekt zdvojený, zatímco v PowerPointu 2007 se použije pouze vnější stín.
+- Když jsou použity současně vnější a přednastavené stíny, použije se pouze vnější stín.
+- Pokud jsou použity současně vnější a vnitřní stíny, výsledný efekt závisí na verzi PowerPointu. Například ve PowerPoint 2013 se efekt zdvojnásobí, zatímco ve PowerPoint 2007 se použije pouze vnější stín.
 {{% /alert %}}
 
-### **Aplikace odrazu**
+### **Použijte odrazové efekty**
 
-Odraz vytváří zrcadlovou kopii textu. Nastavením jeho polohy, měřítka, rozostření a neprůhlednosti můžete ovlivnit jeho vzhled.
+Odraz vytváří zrcadlovou kopii textu. Nastavte jeho pozici, měřítko, rozostření a neprůhlednost, abyste ovládali vzhled.
 
-Tento příklad volá [enable_reflection_effect](https://reference.aspose.com/slides/cs/python-net/aspose.slides/effectformat/enable_reflection_effect/) a převrátí odraz vertikálně se skalou -100 %. Používá poloměr rozostření 0,5 bodu a vzdálenost 4,72 bodu. Neprůhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
+Tento příklad volá [enable_reflection_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_reflection_effect/) a převrací odraz vertikálně se měřítkem -100 %. Používá poloměr rozostření 0,5 bodu a vzdálenost 4,72 bodu. Neprůhlednost klesá z 60 % na 0,9 % mezi pozicemi 0 % a 60 % podél odrazu:
 
 ```python
 import aspose.slides as slides
@@ -162,13 +166,17 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.reflection_effect.rectangle_align = slides.RectangleAlignment.BOTTOM_LEFT
 ```
 
+Výsledný text:
+
 ![Efekt odrazu](reflection_effect.png)
 
-### **Aplikace záře**
+Pro vizuální porovnání pozic gradientu, hodnot neprůhlednosti a úhlů přechodu viz [Řízení přechodu odrazu](/slides/cs/python-net/shape-effect/#control-the-reflection-fade).
 
-Záře přidává jemný barevný obrys kolem textu. Nastavením barvy, neprůhlednosti a poloměru můžete efekt ovládat.
+### **Použijte efekty záře**
 
-Tento příklad volá [enable_glow_effect](https://reference.aspose.com/slides/cs/python-net/aspose.slides/effectformat/enable_glow_effect/) a používá červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
+Záře přidává jemný barevný obrys kolem textu. Nastavte její barvu, neprůhlednost a poloměr, abyste ovládali efekt.
+
+Tento příklad volá [enable_glow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_glow_effect/) a aplikuje červenou záři s neprůhledností 54 % a poloměrem 7 bodů:
 
 ```python
 import aspose.slides as slides
@@ -190,13 +198,15 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.glow_effect.radius = 7
 ```
 
+Výsledný text:
+
 ![Efekt záře](glow_effect.png)
 
-### **Aplikace transformací WordArt**
+### **Použijte transformace WordArt**
 
-Transformace WordArt ohýbají, roztačují nebo deformují blok textu.
+Transformace WordArt ohýbají, roztahují nebo deformují blok textu.
 
-Nastavte [transform](https://reference.aspose.com/slides/cs/python-net/aspose.slides/textframeformat/transform/) na [ARCH_UP_POUR](https://reference.aspose.com/slides/cs/python-net/aspose.slides/textshapetype/), aby se celý textový rámec zakřivil směrem vzhůru:
+Nastavte [transform](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/transform/) na [ARCH_UP_POUR](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) k zakřivení celého textového rámce nahoru:
 
 ```python
 import aspose.slides as slides
@@ -211,17 +221,19 @@ with slides.Presentation() as presentation:
     text_frame.text_frame_format.transform = slides.TextShapeType.ARCH_UP_POUR
 ```
 
+Výsledný text:
+
 ![Transformace WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Python via .NET poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/cs/python-net/aspose.slides/textshapetype/).
+Aspose.Slides pro Python přes .NET poskytuje sadu předdefinovaných [typů transformací](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Aplikace 3D efektů na tvary a text**
+### **Použijte 3D efekty na tvary a text**
 
-Můžete aplikovat 3D efekty na tvar nebo na jeho text. Lisy, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
+Můžete aplikovat 3D efekty na tvar nebo na jeho text. Šikmosti, extruze, osvětlení a nastavení kamery řídí výsledný vzhled.
 
-Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/cs/python-net/aspose.slides/threedformat/) k přidání kulatých listů, oranžové extruze a tmavě červeného konturu k obdélníku. Rozměry listu, výška extruze, šířka konturu a hloubka jsou měřeny v bodech. Plastový materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
+Následující příklad používá [ThreeDFormat](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/) k přidání kruhových šikmostí, oranžové extruze a tmavě červeného konturu k obdélníku. Rozměry šikmostí, výška extruze, šířka konturu a hloubka jsou měřeny v bodech. Plastický materiál, vyvážené osvětlení otočené o 40 stupňů kolem osy Z a perspektivní kamera definují jeho vzhled:
 
 ```python
 import aspose.slides as slides
@@ -258,9 +270,11 @@ with slides.Presentation() as presentation:
     auto_shape.three_d_format.camera.camera_type = slides.CameraPresetType.PERSPECTIVE_CONTRASTING_RIGHT_FACING
 ```
 
+Výsledný tvar:
+
 ![3D efekt tvaru](shape_3D_effect.png)
 
-Tento příklad aplikuje podobné 3D formátování na text pomocí [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/cs/python-net/aspose.slides/textframeformat/three_d_format/). Menší listy tvarují hrany písmen, zatímco extruze a osvětlení dávají textu hloubku:
+Tento příklad aplikuje podobné 3D formátování na text pomocí [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/three_d_format/). Menší šikmosti tvarují hrany písmen, zatímco extruze a osvětlení dávají textu hloubku:
 
 ```python
 import aspose.slides as slides
@@ -298,34 +312,36 @@ with slides.Presentation() as presentation:
     text_frame.text_frame_format.three_d_format.camera.camera_type = slides.CameraPresetType.PERSPECTIVE_CONTRASTING_RIGHT_FACING
 ```
 
+Výsledný text:
+
 ![3D efekt textu](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aplikace 3D efektů na text nebo jejich tvary — a interakce mezi těmito efekty — je řízena specifickými pravidly. Zvažte scénu zahrnující jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
+Aplikace 3D efektů na text nebo na jejich tvary – a interakce mezi těmito efekty – je řízena specifickými pravidly. Uvažujte scénu, která zahrnuje jak text, tak tvar, který jej obsahuje. 3D efekt zahrnuje 3D reprezentaci objektu a scénu, ve které je umístěn.
 
-- Pokud je scéna nastavena pro jak tvar, tak text, scéna tvaru má přednost a scéna textu je ignorována.
+- Pokud je scéna nastavena jak pro tvar, tak pro text, má přednost scéna tvaru a scéna textu je ignorována.
 - Pokud tvar nemá vlastní scénu, ale má 3D reprezentaci, použije se scéna textu.
-- Pokud tvar nemá žádný 3D efekt, je považován za plochý a 3D efekt se aplikuje pouze na text.
+- Pokud tvar nemá vůbec žádný 3D efekt, je považován za plochý a 3D efekt se aplikuje pouze na text.
 
-Tyto chování se vztahují k vlastnostem [ThreeDFormat.light_rig](https://reference.aspose.com/slides/cs/python-net/aspose.slides/threedformat/light_rig/) a [ThreeDFormat.camera](https://reference.aspose.com/slides/cs/python-net/aspose.slides/threedformat/camera/).
+Toto chování souvisí s vlastnostmi [ThreeDFormat.light_rig](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/light_rig/) a [ThreeDFormat.camera](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/camera/).
 {{% /alert %}}
 
-Chcete-li zachovat text plochý a čitelný při zachování 3D formátování tvaru, podívejte se na [Keep Text Flat on a 3D Shape](/slides/cs/python-net/3d-presentation/) pro srovnání obou nastavení a kompletní Python příklad.
+Aby text zůstal plochý a čitelný při zachování 3D formátování tvaru, viz [Udržet text plochý na 3D tvaru](/slides/cs/python-net/3d-presentation/) pro porovnání obou nastavení a kompletní příklad v Pythonu.
 
 ## **Často kladené otázky**
 
-**Mohu používat efekty WordArt s různými fonty nebo písmy (např. arabské, čínské)?**
+**Mohu použít WordArt efekty s různými písmy nebo skripty (např. arabština, čínština)?**
 
-Ano, Aspose.Slides for Python via .NET podporuje Unicode a funguje se všemi hlavními fonty a písmy. Efekty WordArt, jako jsou stín, výplň a obrys, lze použít bez ohledu na jazyk, i když dostupnost fontů a vykreslování mohou záviset na systémových fontech.
+**Ano**, Aspose.Slides pro Python přes .NET podporuje Unicode a funguje se všemi hlavními písmy a skripty. WordArt efekty jako stín, výplň a obrys lze aplikovat bez ohledu na jazyk, i když dostupnost písma a vykreslování mohou záviset na systémových fontech.
 
-**Mohu aplikovat efekty WordArt na prvky master snímku?**
+**Mohu aplikovat WordArt efekty na prvky hlavního snímku (slide master)?**
 
-Ano, můžete aplikovat efekty WordArt na tvary v master snímcích, včetně zástupců titulů, zápatí nebo textu na pozadí. Změny provedené v master rozložení se projeví ve všech přidružených snímcích.
+**Ano**, můžete aplikovat WordArt efekty na tvary v hlavních snímcích, včetně zástupců titulku, zápatí nebo textu na pozadí. Změny provedené v hlavním rozložení se projeví ve všech přidružených snímcích.
 
-**Ovlivňují efekty WordArt velikost souboru prezentace?**
+**Ovlivňují WordArt efekty velikost souboru prezentace?**
 
-Mírně. Efekty WordArt, jako jsou stíny, záře a gradientní výplně, mohou mírně zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
+**Mírně**. WordArt efekty jako stíny, záře a výplně gradientu mohou mírně zvýšit velikost souboru kvůli přidaným metadatům formátování, ale rozdíl je obvykle zanedbatelný.
 
-**Mohu si prohlédnout výsledek efektů WordArt bez uložení prezentace?**
+**Mohu zobrazit náhled výsledku WordArt efektů bez uložení prezentace?**
 
-Ano, můžete vykreslit snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [Slide.get_image](https://reference.aspose.com/slides/cs/python-net/aspose.slides/slide/get_image/), nebo vykreslit jednotlivé tvary pomocí [Shape.get_image](https://reference.aspose.com/slides/cs/python-net/aspose.slides/shape/get_image/). To vám umožní prohlédnout výsledek v paměti nebo na obrazovce před uložením nebo exportem celé prezentace.
+**Ano**, můžete vykreslovat snímky obsahující WordArt do obrázků (např. PNG, JPEG) pomocí [Slide.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/slide/get_image/), nebo vykreslovat jednotlivé tvary pomocí [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/). To vám umožní náhled výsledku v paměti nebo na obrazovce před uložením nebo exportem celé prezentace.

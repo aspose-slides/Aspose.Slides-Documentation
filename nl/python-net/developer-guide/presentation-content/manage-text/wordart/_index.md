@@ -1,5 +1,5 @@
 ---
-title: Maak en pas WordArt-effecten toe in Python
+title: WordArt-effecten maken en toepassen in Python
 linktitle: WordArt
 type: docs
 weight: 110
@@ -11,25 +11,24 @@ keywords:
 - WordArt-effect
 - schaduweffect
 - reflectie-effect
-- gloeieffect
+- gloed-effect
 - WordArt-transformatie
 - 3D-effect
-- buitenschaduweffect
-- inner schaduweffect
+- buitenste schaduweffect
+- interne schaduweffect
 - Python
 - Aspose.Slides
-description: "Maak en pas WordArt-effecten aan in Aspose.Slides for Python via .NET. Deze stap-voor-stap gids helpt ontwikkelaars om presentaties te verbeteren met professionele tekst in Python."
+description: "Maak en pas WordArt-effecten aan in Aspose.Slides voor Python via .NET. Deze stapsgewijze gids helpt ontwikkelaars presentaties te verbeteren met professionele tekst in Python."
 ---
 ## **Overzicht**
 
-WordArt-effecten stellen u in staat om tekst op te maken met vullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D-opmaak. Dit artikel legt uit hoe u deze effecten kunt maken en aanpassen in PowerPoint-presentaties met Aspose.Slides for Python via .NET, zonder dat Microsoft Office geïnstalleerd is.
+WordArt-effecten stellen je in staat om tekst te stylen met opvullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D-opmaak. Dit artikel legt uit hoe je deze effecten maakt en aanpast in PowerPoint‑presentaties met Aspose.Slides for Python via .NET, zonder dat Microsoft Office geïnstalleerd is.
 
-## **Maak een eenvoudige WordArt-sjabloon en pas deze toe op tekst**
+## **Maak een eenvoudige WordArt‑sjabloon en pas het toe op tekst**
 
-De volgende voorbeelden maken een eenvoudige WordArt-stijl door de tekst, het lettertype, de patroonvulling en de contour in te stellen.
+De volgende voorbeelden bouwen een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonopvulling en de contour in te stellen.
 
-Elke voorbeeld maakt een nieuwe presentatie aan en voegt een rechthoek toe aan de eerste dia; een invoerbestand is niet vereist. Het eerste voorbeeld stelt de tekst in op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
-
+Elk voorbeeld maakt een nieuwe presentatie aan en voegt een rechthoek toe aan de eerste dia; een invoerbestand is niet vereist. Het eerste voorbeeld stelt de tekst in op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
 ```python
 import aspose.slides as slides
 
@@ -43,8 +42,7 @@ with slides.Presentation() as presentation:
     portion.text = "Aspose.Slides"
 ```
 
-Stel het lettertype in op Arial Black op 36 punten om de opmaak beter zichtbaar te maken:
-
+Stel het lettertype in op Arial Black met 36 punten om de opmaak beter zichtbaar te maken:
 ```python
 import aspose.slides as slides
 
@@ -59,8 +57,7 @@ with slides.Presentation() as presentation:
     portion.portion_format.font_height = 36
 ```
 
-Pas een [SMALL_GRID](https://reference.aspose.com/slides/nl/python-net/aspose.slides/patternstyle/) patroon toe met een donkeroranje voorgrond en een witte achtergrond, en voeg vervolgens een zwarte tekstcontour toe met een breedte van 1 punt:
-
+Pas een [SMALL_GRID](https://reference.aspose.com/slides/python-net/aspose.slides/patternstyle/) patroon toe met een donkeroranje voorgrond en een witte achtergrond, en voeg vervolgens een zwarte tekstopvolging toe met een breedte van 1 punt:
 ```python
 import aspose.slides as slides
 import aspose.pydrawing as draw
@@ -86,19 +83,17 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende tekst:
+![Het eenvoudige WordArt‑sjabloon](WordArt_template.png)
 
-![De eenvoudige WordArt-sjabloon](WordArt_template.png)
+## **Andere WordArt‑effecten toepassen**
 
-## **Pas andere WordArt-effecten toe**
+De volgende voorbeelden laten zien hoe je schaduwen, reflecties, gloed, transformaties en 3D‑effecten op tekst toepast.
 
-De volgende voorbeelden laten zien hoe u schaduwen, reflecties, gloed, transformaties en 3D-effecten op tekst kunt toepassen.
+### **Buitenste schaduweffecten toepassen**
 
-### **Pas buitenschaduw-effecten toe**
+Een buitenste schaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. Je kunt de kleur, richting, afstand, onscherpte‑straal, schaal en scheefstand aanpassen.
 
-Een buitenschaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. U kunt de kleur, richting, afstand, vervagingsstraal, schaal en scheefstand aanpassen.
-
-Dit voorbeeld roept [enable_outer_shadow_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) aan en stelt een zwarte schaduw in met een vervagingsstraal van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl een horizontale scheefstand deze 20 graden kantelt. De alfa-transformatie stelt de dekking in op 32%:
-
+Dit voorbeeld roept [enable_outer_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) aan en stelt een zwarte schaduw in met een onscherpte‑straal van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl een horizontale scheefstand deze 20 graden kantelt. De alpha‑transformatie zet de dekking op 32%:
 ```python
 import aspose.slides as slides
 import aspose.pydrawing as draw
@@ -126,20 +121,18 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende tekst:
-
-![Het buitenschaduw-effect](outer_shadow_effect.png)
+![Het buitenste schaduweffect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Wanneer buitenschaduwen en voorinstelde schaduwen samen worden gebruikt, wordt alleen de buitenschaduw toegepast.
-- Als buitenschaduwen en binnenste schaduwen tegelijk worden gebruikt, hangt het resulterende effect af van de PowerPoint-versie. Bijvoorbeeld, in PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenschaduw wordt toegepast.
+- Wanneer buitenste en vooringestelde schaduwen samen worden gebruikt, wordt alleen de buitenste schaduw toegepast.
+- Als buitenste en binnenste schaduwen gelijktijdig worden gebruikt, hangt het resulterende effect af van de PowerPoint‑versie. Bijvoorbeeld, in PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenste schaduw wordt toegepast.
 {{% /alert %}}
 
-### **Pas reflectie-effecten toe**
+### **Reflectie‑effecten toepassen**
 
-Een reflectie creëert een spiegelbeeld van de tekst. Pas de positie, schaal, vervaging en dekking aan om het uiterlijk te regelen.
+Een reflectie creëert een gespiegeld exemplaar van de tekst. Pas de positie, schaal, onscherpte en dekking aan om het uiterlijk te beheersen.
 
-Dit voorbeeld roept [enable_reflection_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides/effectformat/enable_reflection_effect/) aan en draait de reflectie verticaal met een schaal van -100%. Het gebruikt een vervagingsstraal van 0.5 punt en een afstand van 4.72 punt. De dekking daalt van 60% naar 0.9% tussen posities 0% en 60% langs de reflectie:
-
+Dit voorbeeld roept [enable_reflection_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_reflection_effect/) aan en spiegelt de reflectie verticaal met een schaal van -100%. Het gebruikt een onscherpte‑straal van 0,5 punt en een afstand van 4,72 punt. De dekking neemt af van 60% naar 0,9% tussen de posities 0% en 60% langs de reflectie:
 ```python
 import aspose.slides as slides
 
@@ -167,15 +160,15 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende tekst:
+![Het reflectie‑effect](reflection_effect.png)
 
-![Het reflectie-effect](reflection_effect.png)
+Zie [Regel de reflectie‑vervaging](/slides/nl/python-net/shape-effect/#control-the-reflection-fade).
 
-### **Pas gloed-effecten toe**
+### **Gloed‑effecten toepassen**
 
-Een gloed voegt een zachte gekleurde omtrek rond de tekst toe. Pas de kleur, dekking en straal aan om het effect te regelen.
+Een gloed voegt een zachte gekleurde omtrek toe rond de tekst. Pas de kleur, dekking en radius aan om het effect te beheersen.
 
-Dit voorbeeld roept [enable_glow_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides/effectformat/enable_glow_effect/) aan en past een rode gloed toe met 54% dekking en een straal van 7 punten:
-
+Dit voorbeeld roept [enable_glow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_glow_effect/) aan en past een rode gloed toe met 54% dekking en een radius van 7 punten:
 ```python
 import aspose.slides as slides
 import aspose.pydrawing as draw
@@ -197,15 +190,13 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende tekst:
+![Het gloed‑effect](glow_effect.png)
 
-![Het gloed-effect](glow_effect.png)
+### **WordArt‑transformaties toepassen**
 
-### **Pas WordArt-transformaties toe**
+WordArt‑transformaties buigen, rekken of vervormen een blok tekst.
 
-WordArt-transformaties buigen, rekken of vervormen een blok tekst.
-
-Stel [transform](https://reference.aspose.com/slides/nl/python-net/aspose.slides/textframeformat/transform/) in op [ARCH_UP_POUR](https://reference.aspose.com/slides/nl/python-net/aspose.slides/textshapetype/) om het volledige tekstframe naar boven te buigen:
-
+Stel [transform](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/transform/) in op [ARCH_UP_POUR](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) om het hele tekstkader omhoog te buigen:
 ```python
 import aspose.slides as slides
 
@@ -220,19 +211,17 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende tekst:
-
-![De WordArt-transformatie](transform_effect.png)
+![De WordArt‑transformatie](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Python via .NET biedt een reeks vooraf gedefinieerde [transformation types](https://reference.aspose.com/slides/nl/python-net/aspose.slides/textshapetype/).
+Aspose.Slides for Python via .NET biedt een reeks vooraf gedefinieerde [transformatietypen](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Pas 3D-effecten toe op vormen en tekst**
+### **3D‑effecten toepassen op vormen en tekst**
 
-U kunt 3D-effecten toepassen op een vorm of op de tekst ervan. Afscherpingen, extrusie, verlichting en camera-instellingen bepalen het uiteindelijke uiterlijk.
+Je kunt 3D‑effecten toepassen op een vorm of op de bijbehorende tekst. Hoeken, extrusie, verlichting en camera‑instellingen bepalen het uiteindelijke uiterlijk.
 
-Het volgende voorbeeld gebruikt [ThreeDFormat](https://reference.aspose.com/slides/nl/python-net/aspose.slides/threedformat/) om ronde afscherpingen, oranje extrusie en een donkerrode omtrek toe te voegen aan de rechthoek. Afmetingen van de afscherpingen, extrusiehoogte, omtrekbreedte en diepte worden gemeten in punten. Een plastic materiaal, evenwichtige verlichting gedraaid met 40 graden rond de Z-as, en een perspectiefcamera bepalen het uiterlijk:
-
+Het volgende voorbeeld gebruikt [ThreeDFormat](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/) om cirkelvormige hoeken, oranje extrusie en een donkerrode contour toe te voegen aan de rechthoek. Hoekafmetingen, extrusie‑hoogte, contourbreedte en diepte worden gemeten in punten. Een plastic materiaal, uitgebalanceerde verlichting die 40 graden rond de Z‑as draait, en een perspectiefcamera bepalen het uiterlijk:
 ```python
 import aspose.slides as slides
 import aspose.pydrawing as draw
@@ -269,11 +258,9 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende vorm:
+![Het vorm‑3D‑effect](shape_3D_effect.png)
 
-![Het vorm-3D-effect](shape_3D_effect.png)
-
-Dit voorbeeld past een vergelijkbare 3D-opmaak toe op de tekst via [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/nl/python-net/aspose.slides/textframeformat/three_d_format/). Kleinere afscherpingen vormen de letterranden, terwijl extrusie en verlichting de tekst diepte geven:
-
+Dit voorbeeld past een gelijkaardige 3D‑opmaak toe op de tekst via [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/three_d_format/). Kleinere hoeken vormen de rand van de letters, terwijl extrusie en verlichting de tekst diepte geven:
 ```python
 import aspose.slides as slides
 import aspose.pydrawing as draw
@@ -311,35 +298,34 @@ with slides.Presentation() as presentation:
 ```
 
 De resulterende tekst:
-
-![Het tekst-3D-effect](text_3D_effect.png)
+![Het tekst‑3D‑effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-De toepassing van 3D-effecten op tekst of hun vormen—en de interactie tussen deze effecten—wordt beheerst door specifieke regels. Beschouw een scène waarin zowel tekst als de vorm die de tekst bevat aanwezig is. Een 3D-effect omvat de 3D-representatie van het object en de scène waarin het geplaatst is.
+Het toepassen van 3D‑effecten op tekst of hun vormen — en de interactie tussen deze effecten — wordt beheerst door specifieke regels. Beschouw een scène die zowel tekst als de vorm die de tekst bevat omvat. Een 3D‑effect omvat zowel de 3D‑representatie van het object als de scène waarin het geplaatst is.
 
-- Als er voor zowel de vorm als de tekst een scène is ingesteld, heeft de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
-- Als de vorm geen eigen scène heeft maar wel een 3D-representatie, wordt de scène van de tekst gebruikt.
-- Als de vorm helemaal geen 3D-effect heeft, wordt deze als plat beschouwd en wordt het 3D-effect alleen op de tekst toegepast.
+- Als er een scène is ingesteld voor zowel de vorm als de tekst, heeft de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
+- Als de vorm geen eigen scène heeft maar wel een 3D‑representatie, wordt de scène van de tekst gebruikt.
+- Als de vorm helemaal geen 3D‑effect heeft, wordt deze beschouwd als vlak, en wordt het 3D‑effect alleen op de tekst toegepast.
 
-Deze gedragingen hebben betrekking op de eigenschappen [ThreeDFormat.light_rig](https://reference.aspose.com/slides/nl/python-net/aspose.slides/threedformat/light_rig/) en [ThreeDFormat.camera](https://reference.aspose.com/slides/nl/python-net/aspose.slides/threedformat/camera/).
+Deze gedragingen hebben betrekking op de [ThreeDFormat.light_rig](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/light_rig/) en [ThreeDFormat.camera](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/camera/) eigenschappen.
 {{% /alert %}}
 
-Om de tekst vlak en leesbaar te houden terwijl de 3D-opmaak van de vorm behouden blijft, zie [Keep Text Flat on a 3D Shape](/slides/nl/python-net/3d-presentation/) voor een vergelijking van beide instellingen en een volledig Python-voorbeeld.
+Om tekst vlak en leesbaar te houden terwijl de 3D‑opmaak van de vorm behouden blijft, zie [Tekst vlak houden op een 3D‑vorm](/slides/nl/python-net/3d-presentation/) voor een vergelijking van beide instellingen en een volledig Python‑voorbeeld.
 
 ## **FAQ**
 
-**Kan ik WordArt-effecten gebruiken met verschillende lettertypen of scripts (bijv. Arabisch, Chinees)?**
+**Kan ik WordArt‑effecten gebruiken met verschillende lettertypen of schriftsoorten (bijv. Arabisch, Chinees)?**
 
-Ja, Aspose.Slides for Python via .NET ondersteunt Unicode en werkt met alle belangrijke lettertypen en scripts. WordArt-effecten zoals schaduw, vulling en contour kunnen worden toegepast, ongeacht de taal, hoewel de beschikbaarheid van lettertypen en weergave kunnen afhangen van de systeemlettertypen.
+Ja, Aspose.Slides for Python via .NET ondersteunt Unicode en werkt met alle belangrijke lettertypen en schriftsoorten. WordArt‑effecten zoals schaduw, vulling en omtrek kunnen worden toegepast, ongeacht de taal, hoewel de beschikbaarheid van lettertypen en de weergave kunnen afhangen van de systeemlettertypen.
 
-**Kan ik WordArt-effecten toepassen op elementen van de slide-master?**
+**Kan ik WordArt‑effecten toepassen op elementen van de master‑dia?**
 
-Ja, u kunt WordArt-effecten toepassen op vormen in de master-dia’s, inclusief titel-placeholder-objecten, voetteksten of achtergrondtekst. Wijzigingen in de master-lay-out worden doorgevoerd naar alle bijbehorende dia’s.
+Ja, je kunt WordArt‑effecten toepassen op vormen op master‑dia’s, inclusief titel‑placeholder‑objecten, voetteksten of achtergrondtekst. Wijzigingen in de master‑indeling worden doorgevoerd naar alle bijbehorende dia’s.
 
-**Beïnvloeden WordArt-effecten de bestandsgrootte van de presentatie?**
+**Beïnvloeden WordArt‑effecten de bestandsgrootte van de presentatie?**
 
-Licht. WordArt-effecten zoals schaduwen, gloed en verloopvullingen kunnen de bestandsgrootte een beetje doen toenemen door extra opmaakmetadata, maar het verschil is meestal verwaarloosbaar.
+Een beetje. WordArt‑effecten zoals schaduwen, gloed en gradientvullingen kunnen de bestandsgrootte iets doen toenemen door extra opmaak‑metadata, maar het verschil is meestal verwaarloosbaar.
 
-**Kan ik het resultaat van WordArt-effecten bekijken zonder de presentatie op te slaan?**
+**Kan ik het resultaat van WordArt‑effecten bekijken zonder de presentatie op te slaan?**
 
-Ja, u kunt dia’s met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) met behulp van [Slide.get_image](https://reference.aspose.com/slides/nl/python-net/aspose.slides/slide/get_image/), of individuele vormen renderen met [Shape.get_image](https://reference.aspose.com/slides/nl/python-net/aspose.slides/shape/get_image/). Hiermee kunt u het resultaat in het geheugen of op het scherm bekijken voordat u de volledige presentatie opslaat of exporteert.
+Ja, je kunt dia’s met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) met behulp van [Slide.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/slide/get_image/), of individuele vormen renderen met [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/). Hiermee kun je het resultaat in het geheugen of op het scherm bekijken voordat je de volledige presentatie opslaat of exporteert.

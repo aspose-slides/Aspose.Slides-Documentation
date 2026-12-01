@@ -12,23 +12,23 @@ keywords:
 - árnyékhatás
 - tükrözés hatás
 - ragyogás hatás
-- WordArt átalakítás
+- WordArt transzformáció
 - 3D hatás
 - külső árnyék hatás
 - belső árnyék hatás
 - C++
 - Aspose.Slides
-description: "WordArt hatások létrehozása és testreszabása az Aspose.Slides for C++-ban. Ez a lépésről lépésre útmutató segít a fejlesztőknek a prezentációk professzionális szövegekkel való gazdagításában C++-ban."
+description: "WordArt hatásokat hozhat létre és testreszabhat az Aspose.Slides for C++-ban. Ez a lépésről-lépésre útmutató segít a fejlesztőknek a prezentációk professzionális szöveggel való gazdagításában C++-ban."
 ---
 ## **Áttekintés**
 
-A WordArt hatások lehetővé teszik a szöveg formázását kitöltésekkel, körvonalakkal, árnyékokkal, tükrözésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for C++ használatával, anélkül, hogy a Microsoft Office telepítve lenne.
+A WordArt hatások lehetővé teszik a szöveg formázását kitöltésekkel, körvonalakkal, árnyékokkal, tükröződésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for C++ segítségével, Microsoft Office telepítése nélkül.
 
 ## **Egyszerű WordArt sablon létrehozása és alkalmazása szövegre**
 
-Az alábbi példák egy egyszerű WordArt stílust építenek fel a szöveg, a betűtípus, a minta kitöltés és a körvonal beállításával.
+Az alábbi példák egyszerű WordArt stílust építenek fel a szöveg, a betűtípus, a mintás kitöltés és a körvonal beállításával.
 
-Minden példa új prezentációt hoz létre, és egy téglalapot ad hozzá az első diához; bemeneti fájl nem szükséges. Az első példában a szöveget "Aspose.Slides"-re állítja. Az alakzat pozíciója és méretei pontban vannak megadva:
+Minden példa új prezentációt hoz létre, és egy téglalapot ad az első diára; bemeneti fájl nem szükséges. Az első példa a szöveget „Aspose.Slides”‑re állítja. A forma pozíciója és méretei pontban vannak megadva:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Állítsa a betűtípust Arial Black-ra 36 pontra, hogy a formázás jobban látható legyen:
+A betűtípust Arial Black‑re 36 pontban állítsuk, hogy a formázás feltűnőbb legyen:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/hu/cpp/aspose.slides/patternstyle/) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy 1 pont széles fekete szövegkörvonalat:
+Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy 1 pont széles fekete szöveg körvonalat:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -142,15 +142,15 @@ Az eredményül kapott szöveg:
 
 ![Az egyszerű WordArt sablon](WordArt_template.png)
 
-## **Más WordArt hatások alkalmazása**
+## **Egyéb WordArt hatások alkalmazása**
 
-Az alábbi példák bemutatják, hogyan alkalmazhatók árnyékok, tükrözések, ragyogás, átalakítások és 3D hatások a szövegre.
+Az alábbi példák bemutatják, hogyan alkalmazhatók árnyékok, tükröződések, ragyogás, átalakítások és 3D hatások a szövegre.
 
-### **Külső árnyékhatások alkalmazása**
+### **Külső árnyék hatások alkalmazása**
 
-A külső árnyék mélységet ad a szöveg mögé helyezett árnyékkal. A színét, irányát, távolságát, elmosódási sugarát, méretezését és ferdeségét testreszabhatja.
+A külső árnyék mélységet ad a szöveg mögé helyezett árnyékkal. Színét, irányát, távolságát, elmosódási sugarát, méretarányát és döntését testreszabhatja.
 
-Ez a példa meghívja a [EnableOuterShadowEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) metódust, és egy fekete árnyékot állít be 4 pontos elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100-as méretezési értékek megőrzik az árnyék méretét, míg a vízszintes ferde eltolás 20 fokkal dönti el. Az alfa transzformáció 32 %-ra állítja az átlátszatlanságot:
+Ez a példa meghívja a [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) metódust, és fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100 értékű skálák megőrzik az árnyék méretét, míg a vízszintes döntés 20 fokkal forgatja. Az alfa transzformáció 32 % átlátszatlanságot állít be:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -208,15 +208,15 @@ Az eredményül kapott szöveg:
 ![A külső árnyék hatás](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Ha a külső és az előre definiált árnyékok együtt vannak használva, csak a külső árnyék lesz alkalmazva.
-- Ha a külső és a belső árnyékok egyszerre vannak használva, a kapott hatás a PowerPoint verziójától függ. Például a PowerPoint 2013-ban a hatás duplázódik, míg a PowerPoint 2007-ben csak a külső árnyék kerül alkalmazásra.
+- Ha külső és előre definiált árnyékot használ egyszerre, csak a külső árnyék lesz alkalmazva.
+- Ha külső és belső árnyékot alkalmaz egyszerre, az eredmény a PowerPoint verziójától függ. Például PowerPoint 2013‑ban a hatás duplázódik, míg PowerPoint 2007‑ben csak a külső árnyék jelenik meg.
 {{% /alert %}}
 
-### **Tükrözés hatások alkalmazása**
+### **Tükröződés hatások alkalmazása**
 
-A tükrözés a szöveg tükörképét hozza létre. Állítsa be a pozícióját, méretezését, elmosódását és átlátszatlanságát a megjelenés szabályozásához.
+A tükröződés a szöveg tükörképét hozza létre. Pozícióját, méretarányát, elmosódását és átlátszatlanságát állíthatja a megjelenés szabályozásához.
 
-Ez a példa meghívja a [EnableReflectionEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) metódust, és függőlegesen tükrözi a visszatükröződést -100 %-os méretezéssel. 0,5 pontos elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között a tükrözés során:
+Ez a példa meghívja a [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) metódust, és függőlegesen tükrözi a tükröződést -100 % méretarányban. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -268,13 +268,15 @@ reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 
 Az eredményül kapott szöveg:
 
-![A tükrözés hatás](reflection_effect.png)
+![A tükröződés hatás](reflection_effect.png)
+
+A gradient pozíciók, átlátszatlansági értékek és halványodási szögek vizuális összehasonlításáért tekintse meg a [Control the Reflection Fade](/slides/hu/cpp/shape-effect/#control-the-reflection-fade) oldalt.
 
 ### **Ragyogás hatások alkalmazása**
 
-A ragyogás lágy színes körvonalat ad a szöveg köré. Állítsa be a színét, átlátszatlanságát és sugarát a hatás szabályozásához.
+A ragyogás lágy színes körvonalat ad a szöveg köré. Színét, átlátszatlanságát és sugarát állíthatja a hatás szabályozásához.
 
-Ez a példa meghívja a [EnableGlowEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ieffectformat/enablegloweffect/) metódust, és egy 54 %-os átlátszatlanságú, 7 pont sugarú piros ragyogást alkalmaz:
+Ez a példa meghívja a [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) metódust, és piros ragyogást alkalmaz 54 % átlátszatlansággal és 7 pont sugarú körrel:
 
 ```cpp
 #include <drawing/color.h>
@@ -327,9 +329,9 @@ Az eredményül kapott szöveg:
 
 ### **WordArt átalakítások alkalmazása**
 
-A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegtömböt.
+A WordArt átalakítások hajlítják, nyújtják vagy görbítik a szövegblokkot.
 
-Állítsa be a [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/hu/cpp/aspose.slides/itextframeformat/set_transform/) elemet a [ArchUpPour](https://reference.aspose.com/slides/hu/cpp/aspose.slides/textshapetype/) értékre, hogy az egész szövegdoboz felfelé íveljen:
+Állítsa a [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) értékét [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/)‑ra, hogy a teljes szövegkeretet felfelé ívvel jelenítse meg:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -358,14 +360,14 @@ Az eredményül kapott szöveg:
 ![A WordArt átalakítás](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for C++ előre definiált [átalakítási típusok](https://reference.aspose.com/slides/hu/cpp/aspose.slides/textshapetype/) készletet biztosít.
+Az Aspose.Slides for C++ előre definiált [transformation types](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) halmazt biztosít.
 {{% /alert %}}
 
 ### **3D hatások alkalmazása alakzatokra és szövegre**
 
-Alkalmazhat 3D hatásokat egy alakzatra vagy annak szövegére. A lekerekítések, kihúzás, megvilágítás és kamerabeállítások szabályozzák az eredményes megjelenést.
+3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A csiszolás, kihúzás, világítás és kamera beállítások határozzák meg a végeredményt.
 
-Az alábbi példa a [IThreeDFormat](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ithreedformat/) használatával körkörös lekerekítéseket, narancssárga kihúzást és sötétvörös körvonalat ad a téglalaphoz. A lekerekítések, kihúzás magassága, körvonal szélessége és mélysége pontban van megadva. Egy műanyag anyag, 40 fokkal a Z tengely körül elforgatott kiegyensúlyozott megvilágítás és egy perspektív kamera határozza meg a megjelenést:
+Az alábbi példa a [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) segítségével körkörös csiszolásokat, narancssárga kihúzást és sötétvörös kontúrt ad a téglalapnak. A csiszolás méretei, a kihúzás magassága, a kontúr szélessége és a mélység pontban van megadva. Egy műanyag anyag, 40 fokkal Z‑tengely körül elforgatott kiegyensúlyozott világítás és perspektív kamera határozza meg a megjelenést:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -422,9 +424,11 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
+Az eredményül kapott alakzat:
+
 ![Az alakzat 3D hatása](shape_3D_effect.png)
 
-Ez a példa hasonló 3D formázást alkalmaz a szövegre a [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/hu/cpp/aspose.slides/itextframeformat/get_threedformat/) segítségével. A kisebb lekerekítések a betűk széleit formálják, míg a kihúzás és a megvilágítás mélységet ad a szövegnek:
+Ez a példa hasonló 3D formázást alkalmaz a szövegre a [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/) metódussal. A kisebb csiszolások az egyes betűk szélét alakítják, míg a kihúzás és a világítás mélységet ad a szövegnek:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -484,34 +488,59 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
+Az eredményül kapott szöveg:
+
 ![A szöveg 3D hatása](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-A 3D hatások szövegre vagy azok alakzataira való alkalmazását – és ezeknek a hatásoknak az interakcióját – meghatározott szabályok irányítják. Vegyük figyelembe a jelenetet, amely magában foglalja a szöveget és azt az alakzatot, amely tartalmazza. Egy 3D hatás magában foglalja az objektum 3D ábrázolását és azt a jelenetet, amelyben elhelyezkedik.
+A 3D hatások alkalmazása szövegre vagy azok alakzataira – és ezek hatásainak kölcsönhatása – specifikus szabályok szerint történik. Tekintsen egy olyan jelenetre, amelyben a szöveg és a tartalmazó alakzat is szerepel. Egy 3D hatás magában foglalja az objektum 3D reprezentációját és a benne elhelyezett jelenetet.
 
-- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete elsőbbséget élvez, és a szöveg jelenete figyelmen kívül marad.
-- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, a szöveg jelenete kerül használatra.
-- Ha az alakzat egyáltalán nem rendelkezik 3D hatással, laposnak tekintik, és a 3D hatás csak a szövegre kerül alkalmazásra.
+- Ha egy jelenet mind a alakzatra, mind a szövegre be van állítva, az alakzat jelenete előnyt élvez és a szöveg jelenete figyelmen kívül marad.
+- Ha az alakzatnak nincs saját jelenete, de van 3D reprezentációja, a szöveg jelenete lesz használva.
+- Ha az alakzatnak egyáltalán nincs 3D hatása, laposként kezelődik, és a 3D hatás csak a szövegre vonatkozik.
 
-Ezek a viselkedések a [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ithreedformat/get_lightrig/) és a [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ithreedformat/get_camera/) metódusokra vonatkoznak.
+Ezek a viselkedések az [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) és az [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/) metódusoknál érvényesek.
 {{% /alert %}}
 
-Ahhoz, hogy a szöveg lapos és olvasható maradjon, miközben megtartja az alakzat 3D formázását, lásd a [Keep Text Flat on a 3D Shape](/slides/hu/cpp/3d-presentation/) oldalt a két beállítás összehasonlításáért és egy teljes C++ példáért.
+A szöveg lapos és olvasható maradásához, miközben megtartja az alakzat 3D formázását, tekintse meg a [Keep Text Flat on a 3D Shape](/slides/hu/cpp/3d-presentation/) oldalt a két beállítás összehasonlításáért és egy teljes C++ példáért.
 
 ## **GYIK**
 
 **Használhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
 
-Igen, az Aspose.Slides for C++ támogatja az Unicode‑ot, és működik minden főbb betűtípussal és írásrendszerrel. A WordArt hatások, mint az árnyék, a kitöltés és a körvonal, a nyelvtől függetlenül alkalmazhatók, bár a betűtípus elérhetősége és a renderelés a rendszerbetűtípusoktól függhet.
+Igen, az Aspose.Slides for C++ támogatja a Unicode‑ot és működik minden főbb betűtípussal és írásrendszerrel. A WordArt hatások, például árnyék, kitöltés és körvonal minden nyelvnél alkalmazhatók, bár a betűtípus elérhetősége és megjelenítése a rendszer betűtípusaitól függhet.
 
 **Alkalmazhatok WordArt hatásokat a dia mester elemeire?**
 
-Igen, a WordArt hatásokat alkalmazhatja a mesterdiák alakzataira, beleértve a címhelyettesítőket, láblécet vagy háttérszöveget. A mester elrendezésén végzett módosítások az összes kapcsolódó diára kihatnak.
+Igen, WordArt hatásokat alkalmazhat a mesterdiák alakzataira, beleértve a címhelyőrzőket, lábléceket vagy háttérszöveget. A mesterelrendezésben végzett módosítások minden kapcsolódó dián megjelennek.
 
 **A WordArt hatások befolyásolják a prezentáció fájlméretét?**
 
-Igen, de csak enyhén. Az olyan WordArt hatások, mint az árnyékok, a ragyogás és a színátmenetes kitöltések, a formázási metaadatok hozzáadása miatt kissé növelhetik a fájlméretet, de a különbség általában elhanyagolható.
+Enyhén. A WordArt hatások, például árnyékok, ragyogások és színátmenetes kitöltések kissé növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
 
-**Megtekinthetem a WordArt hatások eredményét a prezentáció mentése nélkül?**
+**Előnézhetem a WordArt hatások eredményét mentés nélkül?**
 
-Igen, a WordArt‑ot tartalmazó diákat képekbe (pl. PNG, JPEG) renderelheti a [ISlide::GetImage](https://reference.aspose.com/slides/hu/cpp/aspose.slides/islide/getimage/) metódussal, vagy az egyes alakzatokat a [IShape::GetImage](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ishape/getimage/) segítségével. Ez lehetővé teszi az eredmény megtekintését memóriában vagy a képernyőn a teljes prezentáció mentése vagy exportálása előtt.
+Igen, a [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/) vagy az [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/) használatával renderelhet diákot WordArt‑tal képként (például PNG, JPEG). Így a memóriában vagy a képernyőn előnézheti az eredményt a teljes prezentáció mentése vagy exportálása előtt.
+
+---
+title: WordArt hatások létrehozása és alkalmazása C++-ban
+linktitle: WordArt
+type: docs
+weight: 110
+url: /hu/cpp/wordart/
+keywords:
+- WordArt
+- WordArt létrehozása
+- WordArt sablon
+- WordArt hatás
+- árnyékhatás
+- tükrözés hatás
+- ragyogás hatás
+- WordArt transzformáció
+- 3D hatás
+- külső árnyék hatás
+- belső árnyék hatás
+- C++
+- Aspose.Slides
+description: "WordArt hatásokat hozhat létre és testreszabhat az Aspose.Slides for C++-ban. Ez a lépésről-lépésre útmutató segít a fejlesztőknek a prezentációk professzionális szöveggel való gazdagításában C++-ban."
+---

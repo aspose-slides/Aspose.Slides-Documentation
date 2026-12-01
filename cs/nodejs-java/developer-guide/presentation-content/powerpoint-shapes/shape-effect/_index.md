@@ -16,29 +16,29 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Přeměňte své soubory PPT a PPTX pomocí pokročilých efektů tvarů v JavaScriptu a Aspose.Slides pro Node.js - vytvořte úchvatné, profesionální snímky během několika sekund."
+description: "Transformujte své soubory PPT a PPTX pomocí pokročilých efektů tvarů v JavaScriptu a Aspose.Slides pro Node.js—vytvořte působivé, profesionální snímky během několika vteřin."
 ---
 ## **Úvod**
 
-Zatímco efekty v PowerPointu lze použít k zvýraznění tvaru, liší se od [vyplnění](/slides/cs/nodejs-java/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů PowerPointu můžete vytvořit přesvědčivé odrazy na tvaru, rozšířit záři tvaru atd.
+Zatímco efekty v PowerPointu lze použít k zvýraznění objektu, liší se od [výplní](/slides/cs/nodejs-java/shape-formatting/#gradient-fill) nebo obrysů. Pomocí efektů v PowerPointu můžete vytvořit přesvědčivé odrazy na objektu, rozšířit jeho záři atd.
 
-![Efekt tvaru](shape-effect.png)
+![Efekt objektu](shape-effect.png)
 
-PowerPoint poskytuje šest efektů, které lze použít na tvary. Na tvar můžete použít jeden nebo více efektů.
+PowerPoint poskytuje šest efektů, které lze použít na objekty. Můžete aplikovat jeden nebo více efektů na objekt.
 
-Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu PowerPoint poskytuje možnosti pod **Preset**. Volby Preset jsou kombinace dvou nebo více efektů, o nichž je známo, že vypadají dobře. Tímto způsobem, když vyberete předvolbu, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů pro nalezení hezké kombinace.
+Některé kombinace efektů vypadají lépe než jiné. Z tohoto důvodu PowerPoint nabízí možnosti pod **Preset**. Předvolby jsou kombinace dvou nebo více efektů, o nichž je známo, že vypadají dobře. Tímto způsobem, výběrem předvolby, nebudete muset ztrácet čas testováním nebo kombinováním různých efektů, abyste našli vhodnou kombinaci.
 
-Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/), které vám umožní použít stejné efekty na tvary v prezentacích PowerPoint.
+Aspose.Slides poskytuje vlastnosti a metody ve třídě [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/), které umožňují použít stejné efekty na objekty v prezentacích PowerPoint.
 
 ## **Použití efektu stínu**
 
-Aspose.Slides pro Node.js prostřednictvím Java podporuje vnější a vnitřní stíny pro tvary. Můžete přizpůsobit jejich barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly designu vaší prezentace.
+Aspose.Slides for Node.js via Java podporuje vnější a vnitřní stíny pro objekty. Můžete přizpůsobit jejich barvu, směr, vzdálenost a poloměr rozostření, aby odpovídaly designu vaší prezentace.
 
 ### **Použití vnějšího stínu**
 
-Použijte vnější stín, aby karta nebo panel vynikli proti pozadí snímku. Stín přesahuje okraje tvaru, čímž vytváří dojem, že je tvar nad snímkem. Upravte jeho barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly osvětlení a stylu vaší šablony.
+Použijte vnější stín, aby karta nebo panel vynikly na pozadí snímku. Stín přesahuje okraje objektu a vytváří dojem, že je objekt zvednut nad snímek. Nastavte barvu, směr, vzdálenost a poloměr rozostření tak, aby odpovídaly osvětlení a stylu vaší šablony.
 
-Tento JavaScriptový kód ukazuje, jak použít [efekt vnějšího stínu](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) na obdélník:
+Tento JavaScriptový kód ukazuje, jak aplikovat [vnější efekt stínu](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) na obdélník:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -63,11 +63,11 @@ try {
 
 ![Efekt stínu](shadow_effect.png)
 
-#### **Ovládání směru stínu při otáčení tvaru**
+#### **Řízení směru stínu při otáčení objektu**
 
-Ve výchozím nastavení se vnější stín otáčí spolu s tvarem. Aby se tvary s různým natočením jevily osvětlené ze stejného směru, zavolejte [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) s hodnotou `false` a použijte [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) k nastavení stejného směru jejich stínů.
+Ve výchozím nastavení se vnější stín otáčí spolu s objektem. Chcete‑li, aby objekty s různými natočeními osvětlené ze stejného směru, zavolejte [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) s `false` a použijte [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection) k nastavení stejného směru stínů.
 
-Příklad vytvoří dvě modré šipky se šedými stíny posunutými o 42 bodů doprava (0°). Pak duplikuje snímek a otočí obě šipky o 90° po směru hodinových ručiček.
+Příklad vytvoří dvě modré šipky s šedými stíny posunutými o 42 bodů doprava (0°). Potom duplikuje snímek a otočí obě šipky o 90° po směru hodinových ručiček.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -110,13 +110,13 @@ try {
 
 Na druhém snímku vrhá levá šipka svůj stín dolů, zatímco pravá šipka stále vrhá stín doprava. Nastavený směr zůstává 0° pro oba stíny.
 
-![Vykreslení PowerPointu před a po otočení o 90°. Oba stíny začínají vpravo. Po otočení se stín přesune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
+![Vykreslení PowerPointu před a po otočení o 90°. Oba stíny začínají vpravo. Po otočení se stín posune pod levou šipku a zůstane vpravo od pravé šipky.](arrow-shadow-rotation.png)
 
 ### **Použití vnitřního stínu**
 
-Při reprodukci vizuálního stylu šablony použijte vnitřní stín, který kartě nebo panelu dodá zapuštěný vzhled. Vnější stín přesahuje mimo tvar a dává mu vzhled vyvýšeného, zatímco vnitřní stín stíní vnitřek jeho okrajů.
+Při reprodukci vizuálního stylu šablony použijte vnitřní stín, aby karta nebo panel měly zapuštěný vzhled. Vnější stín se rozprostírá mimo objekt a způsobuje, že vypadá povýšeně, zatímco vnitřní stín stínuje vnitřek jeho okrajů.
 
-Zavolejte [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), poté nastavte stín vrácený metodou [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Větší hodnoty poloměru rozostření produkují měkčí okraje.
+Zavolejte [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), poté nakonfigurujte stín vrácený metodou [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Větší hodnoty poloměru rozostření produkují měkčí hrany.
 
 Tento JavaScriptový příklad vytvoří světle modrou kartu s tmavě šedým vnitřním stínem a uloží ji jako soubor PPTX. Směr stínu je 225 stupňů, vzdálenost 7 bodů a poloměr rozostření 6 bodů:
 
@@ -150,13 +150,13 @@ try {
 
 ![Světle modrý obdélník s vnitřním stínem](inner_shadow_effect.png)
 
-Pro odebrání vnitřního stínu zavolejte [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formát efektu tvaru.
+Pro odstranění vnitřního stínu zavolejte [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formátu efektu objektu.
 
 ### **Použití, změna a odebrání přednastaveného stínu**
 
-Zavolejte [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect), a použijte [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset), abyste vybrali [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). Pro změnu stylu změňte předvolbu na stejném tvaru. Zavolejte [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect), abyste odebrali stín a zároveň zachovali výplň a obrys.
+Zavolejte [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) a použijte [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset) k výběru [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). Pro změnu stylu změňte předvolbu na stejném objektu. Zavolejte [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect) pro odebrání stínu při zachování výplně a obrysu.
 
-Tento příklad zobrazuje čtyři fáze vedle sebe na jednom snímku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umístí první stín nad a vlevo od obdélníku a 45° umístí druhý pod a vpravo.
+Tento příklad ukazuje čtyři fáze vedle sebe na jednom snímku. Oba stíny jsou posunuty o 10 bodů. Směr 225° umisťuje první stín nad a vlevo od obdélníku, a 45° umisťuje druhý pod a vpravo.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -203,15 +203,15 @@ try {
 }
 ```
 
-| Původní | První předvolba | Druhá předvolba | Po odebrání |
+| Původní | První předvolba | Druhá předvolba | Po odstranění |
 | :---: | :---: | :---: | :---: |
-| ![Bez stínu](preset_shadow_original.png) | ![Stín v levém horním rohu](preset_shadow_top_left.png) | ![Stín v pravém dolním rohu](preset_shadow_bottom_right.png) | ![Žádný stín po odebrání](preset_shadow_removed.png) |
+| ![Bez stínu](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Bez stínu po odstranění](preset_shadow_removed.png) |
 
 ## **Použití efektu odrazu**
 
-Pro použití efektu odrazu v Aspose.Slides pro Node.js prostřednictvím Java můžete přidat zrcadlový odraz k tvarům a upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že tvarům dodává uhlazenější a sofistikovanější vzhled. Je snadno implementovatelný pomocí jednoduchého kódu, což umožňuje rychlé použití napříč více prvky pro konzistentní design.
+Chcete‑li aplikovat efekt odrazu v Aspose.Slides for Node.js via Java, můžete přidat zrcadlový odraz k objektům a upravit parametry jako vzdálenost, průhlednost a velikost. Tento efekt zvyšuje estetiku vašich prezentací tím, že objektům dodává uhlazený a sofistikovaný vzhled. Je snadno implementovatelný pomocí jednoduchého kódu, což umožňuje rychlé použití napříč více elementy pro jednotný design.
 
-Tento JavaScriptový kód ukazuje, jak použít [efekt odrazu](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) na tvar:
+Tento JavaScriptový kód ukazuje, jak aplikovat [efekt odrazu](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) na objekt:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -236,11 +236,71 @@ try {
 
 ![Efekt odrazu](reflection_effect.png)
 
+### **Řízení útlumu odrazu**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setStartPosAlpha) a [setEndPosAlpha](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setEndPosAlpha) určují **kde** útlum začíná a končí, jako procenta vzdálenosti podél gradientu. [setStartReflectionOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setStartReflectionOpacity) a [setEndReflectionOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setEndReflectionOpacity) určují **jak neprůhledný** odraz je na těchto pozicích. Například při pozicích 0 % a 50 % a neprůhlednostech 80 % a 0 % odraz začne s 80 % neprůhledností a v polovině gradientu se stane plně průhledným.
+
+[setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setDirection) nastavuje úhel, pod kterým je odraz posunut od objektu. [setFadeDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setFadeDirection) nastavuje úhel, podél kterého se mění neprůhlednost. Příklad umísťuje všech pět odrazů pod jejich obdélníky a zachovává stejnou měřítko, vzdálenost a rozostření.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, aspose.slides.SlideSizeScaleType.DoNotScale);
+    const slide = presentation.getSlides().get_Item(0);
+
+    // Počáteční pozice (%), koncová pozice (%), počáteční neprůhlednost (%), koncová neprůhlednost (%), úhel útlumu (stupně).
+    const settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    for (let i = 0; i < settings.length; i++) {
+        const fade = settings[i];
+        const x = 16 + 144 * i;
+
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        const reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(java.newByte(aspose.slides.RectangleAlignment.Bottom));
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Pět označených obdélníků v řadě. První čtyři odrazy slábnou dolů a poslední slábne doprava.](reflection_fade.png)
+
+Ilustrace ukazuje pět nastavení zleva doprava.
+
+- **Základní.** Neprůhlednost klesá z 80 % na 0 % po celou výšku odrazu.
+- **Pozdější začátek.** Horní polovina zůstává na 80 % neprůhlednosti. Útlum začíná v polovině.
+- **Bržší konec.** Odraz dosáhne 0 % neprůhlednosti v polovině výšky, zbytek je průhledný.
+- **Různé neprůhlednosti.** Útlum pokrývá plnou výšku, začíná na 50 % neprůhlednosti a končí na 25 %, takže spodní okraj zůstává viditelný.
+- **Horizontální útlum.** Porovnejte poslední obdélník se základním vlevo. Oba odrazy jsou posunuty dolů pod úhlem 90 °. Změna úhlu útlumu z 90 ° na 0 ° otočí gradient doprava.
+
 ## **Použití efektu záře**
 
-Pro použití efektu záře na tvar v Aspose.Slides pro Node.js prostřednictvím Java můžete přidat měkkou, zářivou auru kolem tvarů a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá tvarům vyniknout a přidává atraktivní, poutavý vizuální prvek vaší prezentaci. Je snadno implementovatelný s minimálním kódem, což vylepšuje celkový vzhled vašich snímků.
+Chcete‑li aplikovat efekt záře na objekt v Aspose.Slides for Node.js via Java, můžete přidat měkkou, zářivou aureolu kolem objektů a upravit vlastnosti jako barvu a velikost. Tento efekt pomáhá objektům vyniknout a přidává atraktivní, poutavý vizuální prvek do vaší prezentace. Je snadno implementovatelný s minimálním kódem, což zlepšuje celkový vzhled vašich snímků.
 
-Tento JavaScriptový kód ukazuje, jak použít [efekt záře](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) na tvar:
+Tento JavaScriptový kód ukazuje, jak aplikovat [efekt záře](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) na objekt:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -266,9 +326,9 @@ try {
 
 ## **Použití efektu měkkých okrajů**
 
-Pro použití efektu měkkých okrajů v Aspose.Slides pro Node.js prostřednictvím Java můžete vytvořit hladký, rozmazaný přechod kolem okrajů tvaru. Tento efekt přidává jemnější a preciznější vzhled, ideální pro návrhy, které potřebují jemný, měkčí vzhled. Parametery jako poloměr můžete snadno upravit k dosažení požadovaného efektu na různých tvarech ve vaší prezentaci.
+Chcete‑li aplikovat efekt měkkých okrajů v Aspose.Slides for Node.js via Java, můžete vytvořit hladký, rozostřený přechod kolem okrajů objektu. Tento efekt přidává jemnější a rafinovanější vzhled, ideální pro návrhy, které vyžadují jemný, měkčí vzhled. Parametry jako poloměr lze snadno upravit pro dosažení požadovaného efektu na různých objektech vaší prezentace.
 
-Tento JavaScriptový kód ukazuje, jak použít [efekt měkkých okrajů](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) na tvar:
+Tento JavaScriptový kód ukazuje, jak aplikovat [efekt měkkých okrajů](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) na objekt:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -291,15 +351,15 @@ try {
 
 ## **Použití efektu rozostření**
 
-Použijte rozostření tvaru k změkčení výplně a obrysu tvaru při zachování možnosti úprav. Zavolejte [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) na formát efektu tvaru. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž větší hodnoty způsobí silnější rozostření. Poloměr nula zachová vzhled beze změny.
+Použijte rozostření objektu k změkčení výplně a obrysu objektu při zachování možnosti editace objektu. Zavolejte [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) na formátu efektu objektu. Poloměr se měří v bodech (1/72 palce): použijte nezápornou hodnotu, přičemž vyšší hodnoty produkují silnější rozostření. Poloměr nula ponechává vzhled beze změny.
 
-Nastavení [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) řídí viditelné hranice efektu. S `false` je rozostření oříznuto na původní namalované hranice, včetně obrysu. S `true` může rozostření přesáhnout tyto hranice. Žádné nastavení nemění polohu ani rozměry tvaru.
+Nastavení [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) řídí viditelné hranice efektu. S `false` je rozostření oříznuto na původní namalované hranice, včetně obrysu. S `true` může rozostření přesáhnout tyto hranice. Žádné nastavení nemění pozici ani rozměry objektu.
 
-Níže uvedené srovnání používá po celou dobu stejnou výplň, obrys a rozměry tvaru. Horní řada používá `grow = false`; spodní řada používá `grow = true`.
+Níže uvedené srovnání používá stejnou výplň, obrys a rozměry objektu ve všech příkladech. Horní řada používá `grow = false`; dolní řada používá `grow = true`.
 
-![Původní obdélník porovnán s poloměry rozostření 5 a 15 bodů, s vypnutým a zapnutým růstem](shape_blur_comparison.png)
+![Původní obdélník porovnán s rozostřením 5 a 15 bodů, s vypnutým a zapnutým růstem](shape_blur_comparison.png)
 
-Tento JavaScriptový příklad vytvoří oranžový obdélník s tmavě modrým obrysem, použije 5bodové rozostření a následně jej aktualizuje na 15bodové rozostření voláním [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) znovu. Uloží oba rozostřené stavy, pak zavolá [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) a uloží tvar bez rozostření.
+Tento JavaScriptový příklad vytvoří oranžový obdélník s tmavě modrým obrysem, aplikuje rozostření 5 bodů a poté jej aktualizuje na rozostření 15 bodů voláním [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) znovu. Uloží oba rozostřené stavy, poté zavolá [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) a uloží objekt bez rozostření.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,13 +391,13 @@ try {
 }
 ```
 
-Rozostření tvaru ovlivňuje výplň a obrys společně. Efekt měkkých okrajů zeslabuje hrany tvaru, zatímco rozostření stínu změkčuje jen stín. Efekty transformace obrazu působí na obsah obrazu; tento příklad aplikuje rozostření přímo na formát efektu tvaru bez převodu tvaru na obrázek.
+Rozostření objektu ovlivňuje výplň i obrys společně. Efekt měkkých okrajů mění hrany objektu, zatímco rozostření stínu mění pouze stín. Efekty transformace obrázku působí na obsah obrázku; tento příklad aplikuje rozostření přímo na formát efektu objektu bez převodu objektu na obrázek.
 
-## **Použití překryvu výplní**
+## **Použití překrytí výplní**
 
-Metoda [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) tvaru vrací jeho základní nastavení výplně. Zavolejte [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) pro přidání druhé výplně. Použijte [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) na překryvu vrácený metodou [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) pro nastavení barvy překryvu. Jeho metoda [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) přijímá hodnotu [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/) která určuje, jak se dvě výplně kombinují.
+Metoda [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) objektu vrací jeho základní nastavení výplně. Zavolejte [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect) pro přidání druhé výplně. Použijte [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) na překrytí vrácené metodou [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect) pro nastavení barvy překrytí. Jeho metoda [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) přijímá hodnotu [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/), která určuje, jak se dvě výplně kombinují.
 
-Příklad zachovává původní modrý obdélník pro srovnání. Na kopii aplikuje pevný korálový překrytí, pak na další kopii změní pouze režim míchání. Na poslední kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) odstraňuje překrytí a odhaluje základní výplň.
+Příklad zachovává původní modrý obdélník pro srovnání. Na kopii aplikuje pevné překrytí korálovou barvou, poté na další kopii změní pouze režim prolnutí. Na poslední kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) odstraní překrytí a odhalí základní výplň.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -376,20 +436,20 @@ try {
 }
 ```
 
-V PowerPointu `Multiply` ztmaví modrý obdélník a `Screen` jej zesvětlí. Po odstranění překrytí poslední obdélník odpovídá původnímu.
+V PowerPointu `Multiply` ztmaví modrý obdélník a `Screen` jej zesvětluje. Po odstranění překrytí poslední obdélník odpovídá původnímu.
 
 ![Čtyři obdélníky v PowerPointu, zleva doprava: původní modrý, ztmavený pomocí Multiply, zesvětlený pomocí Screen a opět modrý po odstranění překrytí](fill_overlay_comparison.png)
 
 ## **Často kladené otázky**
 
-**Mohu použít více efektů na stejný tvar?**
+**Mohu aplikovat více efektů na stejný objekt?**
 
-Ano, můžete kombinovat různé efekty, jako jsou stín, odraz a záře, na jednom tvaru a vytvořit tak dynamičtější vzhled.
+Ano, můžete kombinovat různé efekty, jako jsou stín, odraz a záře, na jednom objektu a vytvořit tak dynamičtější vzhled.
 
-**Na jaké tvary mohu aplikovat efekty?**
+**Na jaké objekty mohu aplikovat efekty?**
 
-Efekty můžete použít na různé tvary, včetně automatických tvarů, grafů, tabulek, obrázků, objektů SmartArt, OLE objektů a dalších.
+Efekty můžete použít na různé objekty, včetně automatických tvarů, grafů, tabulek, obrázků, objektů SmartArt, OLE objektů a dalších.
 
-**Mohu použít efekty na seskupené tvary?**
+**Mohu aplikovat efekty na seskupené objekty?**
 
-Ano, můžete použít efekty na seskupené tvary. Efekt bude aplikován na celou skupinu.
+Ano, můžete aplikovat efekty na seskupené objekty. Efekt bude aplikován na celou skupinu.

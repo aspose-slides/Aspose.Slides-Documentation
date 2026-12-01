@@ -1,5 +1,5 @@
 ---
-title: PowerPoint Sunumlarında .NET ile Şekil Efektleri Uygulama
+title: .NET'te Sunumlarda Şekil Efektleri Uygula
 linktitle: Şekil Efekti
 type: docs
 weight: 30
@@ -8,7 +8,7 @@ keywords:
 - şekil efekti
 - gölge efekti
 - yansıtma efekti
-- parlama efekti
+- parıltı efekti
 - yumuşak kenarlar efekti
 - efekt formatı
 - PowerPoint
@@ -16,29 +16,29 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET kullanarak gelişmiş şekil efektleriyle PPT ve PPTX dosyalarınızı dönüştürün—saniyeler içinde çarpıcı, profesyonel slaytlar oluşturun."
+description: "Aspose.Slides for .NET kullanarak gelişmiş şekil efektleri ile PPT ve PPTX dosyalarınızı dönüştürün—saniyeler içinde çarpıcı, profesyonel slaytlar oluşturun."
 ---
 ## **Giriş**
 
-PowerPoint'teki efektler bir şeklin öne çıkmasını sağlamak için kullanılabilir, ancak [doldurmalar](/slides/tr/net/shape-formatting/#gradient-fill) veya kenarlıklardan farklıdır. PowerPoint efektlerini kullanarak bir şekil üzerinde ikna edici yansımalar oluşturabilir, şeklin parlaklığını yayabilirsiniz, vb.
+PowerPoint'teki efektler bir şekli öne çıkarmak için kullanılabilir, ancak bunlar [doldurulmalar](/slides/tr/net/shape-formatting/#gradient-fill) veya kenarlıklardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin üzerinde ikna edici yansımalar oluşturabilir, bir şeklin parıltısını yayabilir vb. işlemleri yapabilirsiniz.
 
 ![Şekil efekti](shape-effect.png)
 
-PowerPoint, şekillere uygulanabilecek altı efekt sağlar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
+PowerPoint, şekillere uygulanabilen altı efekt sağlar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
 
-Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle, PowerPoint **Preset** altında seçenekler sunar. Preset seçenekleri, temelde iki veya daha fazla etkinin iyi görünen bilinen bir kombinasyonudur. Böylece, bir preset seçerek, güzel bir kombinasyon bulmak için farklı efektleri deneme veya birleştirme sürecine zaman harcamazsınız.
+Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle PowerPoint, **Preset** altında seçenekler sunar. Preset seçenekleri, iki veya daha fazla efektin bilinen güzel bir kombinasyonudur. Böylece bir preset seçerek farklı efektleri deneme veya birleştirme zahmetine girmeden güzel bir kombinasyon elde edersiniz.
 
-Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanızı sağlayan [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) sınıfı altında özellikler ve yöntemler sunar.
+Aspose.Slides, [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) sınıfı altında bulunan özellik ve yöntemlerle PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanıza olanak tanır.
 
-## **Gölge Efekti Uygulama**
+## **Bir Gölge Efekti Uygula**
 
-Aspose.Slides for .NET, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunumunuzun tasarımıyla eşleşecek şekilde özelleştirebilirsiniz.
+Aspose.Slides for .NET, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunumunuzun tasarımına göre özelleştirebilirsiniz.
 
-### **Dış Gölge Uygulama**
+### **Dış Gölge Uygula**
 
-Bir kartı veya paneli slayt arka planına karşı öne çıkarmak için dış gölge kullanın. Gölge, şeklin kenarlarının ötesine uzanarak şeklin slayt üzerinde yükselmiş gibi görünmesini sağlar. Renk, yön, mesafe ve bulanıklık yarıçapını şablonunuzun aydınlatması ve stiline uygun şekilde ayarlayın.
+Dış gölgeyi, bir kartın veya panelin slayt arka planına karşı öne çıkmasını sağlamak için kullanın. Gölge, şeklin kenarlarının ötesine uzanır ve şeklin slayt üzerinde yükselmiş izlenimini oluşturur. Renk, yön, mesafe ve bulanıklık yarıçapını şablonunuzun aydınlatma ve stiline uygun şekilde ayarlayın.
 
-Bu C# kodu, bir dikdörtgene [dış gölge efekti](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) uygulamanın nasıl yapılacağını gösterir:
+Bu C# kodu, bir dikdörtgene [dış gölge efektini](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) uygulamayı gösterir:
 
 ```c#
 using System.Drawing;
@@ -59,11 +59,11 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Gölge efekti](shadow_effect.png)
 
-#### **Şekil Döndürüldüğünde Gölge Yönünü Kontrol Et**
+#### **Bir Şekil Dönerken Gölge Yönünü Kontrol Et**
 
-Varsayılan olarak, [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true` değerindedir, bu nedenle gölge şekil ile birlikte döner. Farklı dönüşlere sahip şekillerin aynı yönden aydınlatılmış görünmesi için bu özelliği `false` olarak ayarlayın ve gölgelerine aynı [Yön](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) değerini verin.
+Varsayılan olarak, [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true` olur, bu yüzden gölge şekil ile birlikte döner. Farklı döndürmelere sahip şekillerin aynı yönden aydınlatılmış görünmesini sağlamak için bu özelliği `false` olarak ayarlayın ve gölgelerine aynı [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/) değerini verin.
 
-Örnek, sağa kaydırılmış gri gölgeli iki ok oluşturur (`Yön = 0`). Ardından slaytı çoğaltır ve her iki oku saat yönünde 90° döndürür.
+Örnek, sağa kaydırılmış gri gölgeli iki ok oluşturur (`Direction = 0`). Ardından slaytı çoğaltır ve her iki oku da saat yönünde 90° döndürür.
 
 ```csharp
 using System.Drawing;
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-İkinci slaytta, sol ok gölgesini aşağıya doğru atarken, sağ ok hâlâ gölgesini sağa atar. Ayarlanan yön her iki gölge için de 0° olarak kalır.
+İkinci slaytta, sol ok gölgesini aşağıya, sağ ok gölgesini ise hâlâ sağa atar. Ayarlanmış yön her iki gölge için de 0° olarak kalır.
 
-![PowerPoint renderi 90° dönmeden önce ve sonra. Her iki gölge de sağda başlar. Dönüşten sonra gölge sol okun altına taşar ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
+![90° döndürmeden önce ve sonrasında PowerPoint renderı. Her iki gölge de sağda başlar. Döndürmeden sonra, gölge sol okun altına ve sağ okun sağına kalır.](arrow-shadow-rotation.png)
 
-### **İç Gölge Uygulama**
+### **İç Gölge Uygula**
 
-Bir şablonun görsel stilini yeniden üretirken, kart veya panele gömülü bir görünüm kazandırmak için iç gölge kullanın. Dış gölge şeklin dışına uzanarak yükselmiş görünürken, iç gölge kenarlarının içini gölgeler.
+Bir şablonun görsel stilini yeniden üretirken, bir kartın veya panelin gömülü bir görünüm kazanmasını sağlamak için iç gölgeyi kullanın. Dış gölge şeklin dışına uzanır ve yükselmiş görünürken, iç gölge kenarların içini gölgeler.
 
-[EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/)’i çağırın, ardından [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/)’i yapılandırın. Daha büyük değerler daha yumuşak kenarlar üretir.
+[EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/) çağırın, ardından [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/) ayarlayın. Daha büyük değerler daha yumuşak kenarlar üretir.
 
-Bu C# örneği, açık mavi bir kart oluşturur, koyu gri bir iç gölge ekler ve PPTX dosyası olarak kaydeder:
+Bu C# örneği, açık mavi bir kart oluşturur, koyu gri bir iç gölge ekler ve bir PPTX dosyası olarak kaydeder:
 
 ```csharp
 using System.Drawing;
@@ -132,15 +132,15 @@ shadow.BlurRadius = 6;
 presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![İç gölgelikli açık mavi dikdörtgen](inner_shadow_effect.png)
+![İç gölgeli açık mavi dikdörtgen](inner_shadow_effect.png)
 
-İç gölgeyi kaldırmak için, şeklin effect formatı üzerinde [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/)’i çağırın.
+İç gölgeyi kaldırmak için, şeklin effect formatı üzerinde [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) çağırın.
 
-### **Preset Gölge Uygulama, Değiştirme ve Kaldırma**
+### **Bir Preset Gölgeyi Uygula, Değiştir ve Kaldır**
 
-[EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/)’i çağırın ve [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) değerini adlandırılmış bir [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) olarak ayarlayın. Stilleri değiştirmek için aynı şekilde preset'i değiştirin. Gölgeyi doldurma ve kenarlığı koruyarak kaldırmak için [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/)’i çağırın.
+[EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) çağırın ve [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) değerini adlandırılmış bir [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) olarak ayarlayın. Stilleri değiştirmek için aynı şekil üzerinde preset'i değiştirin. Gölgeyi kaldırmak, doldurma ve kenarlığı koruyarak [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) çağırın.
 
-Bu örnek, her aşamada dikdörtgenin bir kopyasını tutar. Her iki gölge de 10 puan kaydırılmıştır. 225° yönü, ilk gölgeyi dikdörtgenin üstüne ve soluna yerleştirir, 45° yönü ise ikincisini aşağıya ve sağa yerleştirir.
+Bu örnek, her aşamada dikdörtgenin bir kopyasını tutar. İki gölge de 10 puan kaydırılmıştır. 225° yönü ilk gölgeyi dikdörtgenin sol üstüne, 45° yönü ise ikinci gölgeyi sağ alta yerleştirir.
 
 ```csharp
 using System.Drawing;
@@ -184,13 +184,13 @@ presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 
 | Orijinal | İlk preset | İkinci preset | Kaldırma sonrası |
 | :---: | :---: | :---: | :---: |
-| ![Gölge yok](preset_shadow_original.png) | ![Üst Sol Düşen Gölge](preset_shadow_top_left.png) | ![Alt Sağ Düşen Gölge](preset_shadow_bottom_right.png) | ![Gölge kaldırıldıktan sonra](preset_shadow_removed.png) |
+| ![Gölge yok](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
 
-## **Yansıtma Efekti Uygulama**
+## **Bir Yansıtma Efekti Uygula**
 
-Aspose.Slides for .NET'te bir yansıtma efekti uygulamak için, şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumlarınızın estetiğini artırır. Basit bir kodla kolayca uygulanabilir, böylece tutarlı bir tasarım için birden çok öğeye hızlıca uygulanabilir.
+Aspose.Slides for .NET'te bir yansıtma efekti uygulamak için şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumlarınızın estetiğini artırır. Basit kodla kolayca uygulanabilir ve birden çok öğeye tutarlı bir tasarım sağlamak için hızlı uygulama imkanı verir.
 
-Bu C# kodu, bir şekle [yansıtma efekti](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) uygulamanın nasıl yapılacağını gösterir:
+Bu C# kodu, bir şekle [yansıtma efektini](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) uygulamayı gösterir:
 
 ```c#
 using Aspose.Slides;
@@ -211,11 +211,68 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![Yansıtma efekti](reflection_effect.png)
 
-## **Parlama Efekti Uygulama**
+### **Yansıtma Solmasını Kontrol Et**
 
-Aspose.Slides for .NET'te bir şekle parlama efekti uygulamak için, şekillerin etrafına yumuşak, ışıklı bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici, göz alıcı bir görsel öğe ekler. Minimal kodla uygulanması kolaydır ve tutarlı bir tasarım için birden çok öğeye hızlıca uygulanabilir.
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) ve [EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) solmanın nerede başlayıp bittiğini, gradyan üzerindeki mesafenin yüzdesi olarak belirler. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) ve [EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) bu konumlardaki yansıtmanın ne kadar opak olduğunu tanımlar. Örneğin, konumlar %0 ve %50, opaklıklar %80 ve %0 olduğunda, yansıma %80 opaklıkta başlar ve gradyanın yarısında tamamen şeffaf olur.
 
-Bu C# kodu, bir şekle [parlama efekti](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) uygulamanın nasıl yapılacağını gösterir:
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) yansımanın şekilden ne açıyla offset edildiğini ayarlar. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) ise opaklığın hangi açıyla değişeceğini belirler. Örnek, beş yansımayı dikdörtgenlerin altında konumlandırır ve ölçek, mesafe ve bulanıklığı aynı tutar.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![Bir satırda beş etiketli dikdörtgen. İlk dört yansıma aşağı doğru solarken sonuncusu sağa doğru soluyor.](reflection_fade.png)
+
+İllüstrasyon beş ayarı soldan sağa gösterir.
+
+- **Temel.** Opaklık, yansımanın tam yüksekliği boyunca %80'den %0'a düşer.
+- **Daha sonraki başlangıç.** Üst yarı %80 opaklıkta kalır. Solma yarıdan aşağıda başlar.
+- **Erken bitiş.** Yansıma yarıdan aşağıda %0 opaklığa ulaşır, alt yarıyı şeffaf bırakır.
+- **Farklı opaklıklar.** Solma tam yüksekliği kapsar, %50 opaklıkta başlar ve %25'te biter, böylece alt kenar görünür kalır.
+- **Yatay solma.** En soldaki temel dikdörtgenle sonuncuyu karşılaştırın. Her iki yansıma da 90° aşağı offset edilmiştir. Solma açısını 90°'den 0°'ye değiştirmek, gradyanı sağa döndürür.
+
+## **Bir Parıltı Efekti Uygula**
+
+Aspose.Slides for .NET'te bir şekle parıltı efekti uygulamak için şekillerin etrafına yumuşak, ışıldayan bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici, göz alıcı bir görsel öğe ekler. Minimal kodla kolayca uygulanabilir ve slaytlarınızın genel görünümünü iyileştirir.
+
+Bu C# kodu, bir şekle [parıltı efektini](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) uygulamayı gösterir:
 
 ```c#
 using System.Drawing;
@@ -233,13 +290,13 @@ shape.EffectFormat.GlowEffect.Radius = 15;
 presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Parlama efekti](glow_effect.png)
+![Parıltı efekti](glow_effect.png)
 
-## **Yumuşak Kenarlar Efekti Uygulama**
+## **Yumuşak Kenarlar Efekti Uygula**
 
-Aspose.Slides for .NET'te yumuşak kenarlar efekti uygulamak için, bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha ince ve rafine bir görünüm ekler; nazik, yumuşak bir görünüm gerektiren tasarımlar için mükemmeldir. Sunumunuzdaki çeşitli şekillerde istenen efekti elde etmek için yarıçap gibi parametreleri kolayca ayarlayabilirsiniz.
+Aspose.Slides for .NET'te yumuşak kenarlar efekti uygulayarak bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha nazik ve rafine bir görünüm kazandırır; özellikle yumuşak, daha hafif bir görünüm gerektiren tasarımlar için idealdir. Yarıçap gibi parametreleri kolayca ayarlayarak istediğiniz etkiyi çeşitli şekillerde elde edebilirsiniz.
 
-Bu C# kodu, bir şekle [yumuşak kenarlar](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) uygulamanın nasıl yapılacağını gösterir:
+Bu C# kodu, bir şekle [yumuşak kenarları](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) uygulamayı gösterir:
 
 ```c#
 using Aspose.Slides;
@@ -257,17 +314,17 @@ presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 
 ![Yumuşak kenarlar efekti](soft_edges_effect.png)
 
-## **Bulanıklaştırma Efekti Uygulama**
+## **Bulanıklık Efekti Uygula**
 
-Şekil bulanıklığını, şeklin doldurmasını ve kenarlığını yumuşatarak, şekli düzenlenebilir tutmak için kullanın. Şeklin effect formatı üzerinde [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/)’i çağırın. Yarıçap puan cinsindendir (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır ise görünüm değişmez.
+Şekil bulanıklığını kullanarak bir şeklin doldurma ve kenarlığını yumuşatabilir, şekli düzenlenebilir tutabilirsiniz. Şeklin effect formatı üzerinde [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) çağırın. Yarıçap, point cinsindendir (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır ise görünüm değişmez.
 
-[Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) ayarı, etkinin görünür sınırlarını kontrol eder. `false` olduğunda, bulanıklık orijinal çizim sınırlarına, kenarlığa dahil, kırpılır. `true` olduğunda, bulanıklık bu sınırların ötesine uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
+[Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) ayarı, efektin görünür sınırlarını kontrol eder. `false` olduğunda bulanıklık orijinal boyanmış sınırlarla, kenarlık dahil, kırpılır. `true` olduğunda bulanıklık bu sınırların ötesine uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
 
-Aşağıdaki karşılaştırma, tüm boyunca aynı doldurma, kenarlık ve şekil boyutlarını kullanır. Üst satır `grow = false`; alt satır `grow = true` kullanır.
+Aşağıdaki karşılaştırma, aynı doldurma, kenarlık ve şekil boyutlarını tüm satırlarda kullanır. Üst satır `grow = false`; alt satır `grow = true` olur.
 
-![Orijinal dikdörtgen, 5 ve 15 puan bulanıklaştırma yarıçaplarıyla, grow devre dışı ve etkin olarak karşılaştırma](shape_blur_comparison.png)
+![Orijinal dikdörtgen, 5 ve 15 point bulanıklık yarıçaplarıyla, grow kapalı ve açık şekilde karşılaştırması](shape_blur_comparison.png)
 
-Bu C# örneği, turuncu bir dikdörtgen oluşturur, koyu mavi bir kenarlık ekler, 5 puanlık bir bulanıklık uygular ve ardından [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/)’i tekrar çağırarak 15 puanlık bir bulanıklığa günceller. Her iki bulanıklaştırılmış durumu kaydeder, ardından [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/)’i çağırır ve şekli bulanıklık olmadan kaydeder.
+Bu C# örneği, turuncu bir dikdörtgen oluşturur, koyu mavi bir kenarlık ekler, 5 point bulanıklık uygular ve ardından aynı şekle tekrar [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) çağırarak 15 point bulanıklığa yükseltir. Her iki bulanık durumu kaydeder, ardından [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) çağırarak bulanık olmadan şekli kaydeder.
 
 ```csharp
 using System.Drawing;
@@ -294,18 +351,60 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-Şekil bulanıklığı doldurma ve kenarlığı birlikte etkiler. Yumuşak kenarlar efekti, şeklin kenarlarını soluklaştırırken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriği üzerinde çalışır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin effect formatına bulanıklık uygular.
+Şekil bulanıklığı doldurma ve kenarlığı birlikte etkiler. Yumuşak kenarlar efekti şeklin kenarlarını solarken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriği üzerinde çalışır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin effect formatına bulanıklık uygular.
+
+## **Dolgu Üst Katmanı Uygula**
+
+Bir şeklin [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) temel doldurmasını tanımlar. İkinci bir doldurma eklemek için [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) çağırın. [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) içindeki [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) ile üst katman rengini ayarlayın. Bunun [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) özelliği, iki dolgunun nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) değerini alır.
+
+Örnek, karşılaştırma için orijinal mavi dikdörtgeni korur. Bir kopyasına katı mercan bir üst katman uygular, ardından bir sonraki kopyada yalnızca karışım modunu değiştirir. Son kopyada, [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) üst katmanı kaldırarak temel doldurmayı ortaya çıkarır.
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var original = shapes.AddAutoShape(ShapeType.Rectangle, 10, 15, 140, 90);
+original.FillFormat.FillType = FillType.Solid;
+original.FillFormat.SolidFillColor.Color = Color.FromArgb(80, 140, 200);
+original.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+var multiply = shapes.AddClone(original);
+multiply.X = 170;
+multiply.EffectFormat.EnableFillOverlayEffect();
+var overlay = multiply.EffectFormat.FillOverlayEffect;
+overlay.FillFormat.FillType = FillType.Solid;
+overlay.FillFormat.SolidFillColor.Color = Color.FromArgb(200, 100, 80);
+overlay.Blend = FillBlendMode.Multiply;
+
+var screen = shapes.AddClone(multiply);
+screen.X = 330;
+screen.EffectFormat.FillOverlayEffect.Blend = FillBlendMode.Screen;
+
+var removed = shapes.AddClone(multiply);
+removed.X = 490;
+removed.EffectFormat.DisableFillOverlayEffect();
+
+presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
+```
+
+PowerPoint'te `Multiply` mavi dikdörtgeni karartır ve `Screen` aydınlatır. Üst katman kaldırıldıktan sonra son dikdörtgen orijinaliyle eşleşir.
+
+![PowerPoint'te soldan sağa dört dikdörtgen: orijinal mavi, Multiply ile karartılmış, Screen ile aydınlatılmış ve üst katman kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
 
 ## **SSS**
 
-**Aynı şekle birden çok efekt uygulayabilir miyim?**
+**Aynı şekle birden fazla efekt uygulayabilir miyim?**
 
-Evet, gölge, yansıtma ve parlama gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm oluşturabilirsiniz.
+Evet, gölge, yansıtma ve parıltı gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm elde edebilirsiniz.
 
 **Hangi şekillere efekt uygulayabilirim?**
 
-Autoshape'ler, grafikler, tablolar, resimler, SmartArt nesneleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
+Otomatik şekiller, grafikler, tablolar, resimler, SmartArt nesneleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
 
 **Gruplandırılmış şekillere efekt uygulayabilir miyim?**
 
-Evet, gruplandırılmış şekillere efekt uygulayabilirsiniz. Efekt tüm gruba uygulanır.
+Evet, gruplandırılmış şekillere efekt uygulayabilirsiniz. Efekt, tüm gruba uygulanır.

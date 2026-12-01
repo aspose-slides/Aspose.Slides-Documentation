@@ -1,13 +1,13 @@
 ---
-title: Εφαρμογή Εφέ Σχημάτων σε Παρουσιάσεις Χρησιμοποιώντας Python μέσω Java
-linktitle: Εφέ Σχήματος
+title: Εφαρμογή εφέ σχήματος σε παρουσιάσεις χρησιμοποιώντας Python μέσω Java
+linktitle: Εφέ σχήματος
 type: docs
 weight: 30
 url: /el/python-java/shape-effect/
 keywords:
 - εφέ σχήματος
 - εφέ σκιάς
-- εφέ αντανάκλασης
+- εφέ ανάκλασης
 - εφέ λάμψης
 - εφέ μαλακών άκρων
 - μορφή εφέ
@@ -16,27 +16,27 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Μετασχηματίστε τα αρχεία PPT και PPTX σας με προχωρημένα εφέ σχήματος χρησιμοποιώντας Aspose.Slides για Python μέσω Java—δημιουργήστε εντυπωσιακές, επαγγελματικές διαφάνειες σε δευτερόλεπτα."
+description: "Μετατρέψτε τα αρχεία PPT και PPTX σας με προηγμένα εφέ σχήματος χρησιμοποιώντας το Aspose.Slides για Python μέσω Java—δημιουργήστε εντυπωσιακές, επαγγελματικές διαφάνειες σε δευτερόλεπτα."
 ---
 ## **Εισαγωγή**
 
-Ενώ τα εφέ στο PowerPoint μπορούν να χρησιμοποιηθούν για να ξεχωρίσει ένα σχήμα, διαφέρουν από τα [γέµισματα](/slides/el/python-java/shape-formatting/#gradient-fill) ή τα περίγραμμα. Με τα εφέ του PowerPoint, μπορείτε να δημιουργήσετε πειστικές αντανακλάσεις σε ένα σχήμα, να διαστέλλετε τη λάμψη ενός σχήματος κ.λπ.
+Ενώ τα εφέ στο PowerPoint μπορούν να χρησιμοποιηθούν για να κάνουν ένα σχήμα να ξεχωρίζει, διαφέρουν από τα [γέμισμα](/slides/el/python-java/shape-formatting/#gradient-fill) ή τα περιγράμματα. Χρησιμοποιώντας εφέ του PowerPoint, μπορείτε να δημιουργήσετε πειστικές αντανακλάσεις σε ένα σχήμα, να προσθέσετε λάμψη σε ένα σχήμα κ.λπ.
 
-![Shape effect](shape-effect.png)
+![Εφέ σχήματος](shape-effect.png)
 
 Το PowerPoint παρέχει έξι εφέ που μπορούν να εφαρμοστούν σε σχήματα. Μπορείτε να εφαρμόσετε ένα ή περισσότερα εφέ σε ένα σχήμα.
 
-Ορισμένοι συνδυασμοί εφέ φαίνονται καλύτεροι από άλλους. Για αυτόν τον λόγο, το PowerPoint παρέχει επιλογές στην **Preset**. Οι επιλογές Preset είναι συνδυασμοί δύο ή περισσότερων εφέ που θεωρούνται καλές. Με αυτόν τον τρόπο, επιλέγοντας ένα preset, δεν θα χρειαστεί να χάνετε χρόνο δοκιμάζοντας ή συνδυάζοντας διαφορετικά εφέ για να βρείτε έναν ωραίο συνδυασμό.
+Ορισμένοι συνδυασμοί εφέ φαίνονται καλύτεροι από άλλους. Για αυτόν τον λόγο, το PowerPoint παρέχει επιλογές υπό **Preset**. Οι επιλογές Preset είναι συνδυασμοί δύο ή περισσότερων εφέ που είναι γνωστό ότι φαίνονται καλές. Με αυτόν τον τρόπο, επιλέγοντας ένα preset, δεν χρειάζεται να σπαταλάτε χρόνο δοκιμάζοντας ή συνδυάζοντας διαφορετικά εφέ για να βρείτε έναν καλό συνδυασμό.
 
-Το Aspose.Slides παρέχει ιδιότητες και μεθόδους στην κλάση [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) που σας επιτρέπουν να εφαρμόζετε τα ίδια εφέ σε σχήματα σε παρουσιάσεις PowerPoint.
+Η Aspose.Slides παρέχει ιδιότητες και μεθόδους στην κλάση [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) που επιτρέπουν την εφαρμογή των ίδιων εφέ σε σχήματα σε παρουσιάσεις PowerPoint.
 
-## **Εφαρμογή Σκιάς**
+## **Εφαρμογή εφέ σκιάς**
 
-Το Aspose.Slides for Python via Java υποστηρίζει εξωτερικές και εσωτερικές σκιές για σχήματα. Μπορείτε να προσαρμόζετε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θολώματος ώστε να ταιριάζουν με το σχέδιο της παρουσίασής σας.
+Η Aspose.Slides for Python via Java υποστηρίζει εξωτερικές και εσωτερικές σκιές για σχήματα. Μπορείτε να προσαρμόσετε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θολώματος ώστε να ταιριάζουν με το σχεδιασμό της παρουσίασής σας.
 
-### **Εφαρμογή Εξωτερικής Σκιάς**
+### **Εφαρμογή εξωτερικής σκιάς**
 
-Χρησιμοποιήστε μια εξωτερική σκιά για να κάνετε μια κάρτα ή πίνακα να ξεχωρίζει από το φόντο της διαφάνειας. Η σκιά εκτείνεται πέρα από τις άκρες του σχήματος, δημιουργώντας την εντύπωση ότι το σχήμα είναι ανυψωμένο πάνω από τη διαφάνεια. Προσαρμόστε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θολώματος ώστε να ταιριάζει με το φωτισμό και το στυλ του προτύπου σας.
+Χρησιμοποιήστε μια εξωτερική σκιά για να κάνετε μια κάρτα ή ένα πάνελ να ξεχωρίζει από το φόντο της διαφάνειας. Η σκιά εκτείνεται πέρα από τις άκρες του σχήματος, δημιουργώντας την εντύπωση ότι το σχήμα είναι ανυψωμένο πάνω από τη διαφάνεια. Ρυθμίστε το χρώμα, την κατεύθυνση, την απόσταση και την ακτίνα θολώματος ώστε να ταιριάζουν με το φωτισμό και το στυλ του προτύπου σας.
 
 Αυτός ο κώδικας Python δείχνει πώς να εφαρμόσετε το [εφέ εξωτερικής σκιάς](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) σε ένα ορθογώνιο:
 
@@ -67,11 +67,11 @@ finally:
 
 ![Εφέ σκιάς](shadow_effect.png)
 
-#### **Έλεγχος της Κατεύθυνσης της Σκιάς Όταν ένα Σχήμα Περιστρέφεται**
+#### **Έλεγχος κατεύθυνσης σκιάς όταν ένα σχήμα περιστρέφεται**
 
-Από προεπιλογή, η εξωτερική σκιά περιστρέφεται μαζί με το σχήμα. Για να φαίνεται ότι σχήματα με διαφορετικές περιστροφές φωτίζονται από την ίδια κατεύθυνση, καλέστε το [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) με `False` και χρησιμοποιήστε το [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) για να δώσετε στις σκιές τους την ίδια κατεύθυνση.
+Από προεπιλογή, η εξωτερική σκιά περιστρέφεται μαζί με το σχήμα. Για να φαίνονται σχήματα με διαφορετικές περιστροφές να φωτίζονται από την ίδια κατεύθυνση, καλέστε [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) με `False` και χρησιμοποιήστε [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) για να δώσετε στις σκιές την ίδια κατεύθυνση.
 
-Το παράδειγμα δημιουργεί δύο μπλε βέλη με γκρι σκιές που μετατοπίζονται 42 σημεία προς τα δεξιά (0°). Στη συνέχεια αντιγράφει τη διαφάνεια και περιστρέφει και τα δύο βέλη κατά 90° δεξιόστροφα.
+Το παράδειγμα δημιουργεί δύο μπλε βέλη με γκρι σκιές μετατοπισμένες 42 σημεία προς τα δεξιά (0°). Στη συνέχεια διπλασιάζει τη διαφάνεια και περιστρέφει και τα δύο βέλη κατά 90° δεξιόστροφα.
 
 ```python
 import jpype
@@ -113,24 +113,24 @@ finally:
     presentation.dispose()
 ```
 
-Στη δεύτερη διαφάνεια, το αριστερό βέλος ρίχνει τη σκιά του προς τα κάτω, ενώ το δεξιό βέλος εξακολουθεί να τη ρίχνει προς τα δεξιά. Η ρυθμισμένη κατεύθυνση παραμένει 0° και για τις δύο σκιές.
+Στη δεύτερη διαφάνεια, το αριστερό βέλος ρίχνει τη σκιά του προς τα κάτω, ενώ το δεξί βέλος συνεχίζει να ρίχνει τη σκιά προς τα δεξιά. Η ρυθμισμένη κατεύθυνση παραμένει 0° και για τις δύο σκιές.
 
-![Απόδοση PowerPoint πριν και μετά από περιστροφή 90°. Και οι δύο σκιές ξεκινούν στα δεξιά. Μετά τη στροφή, η σκιά μετακινείται κάτω από το αριστερό βέλος και παραμένει στα δεξιά του δεξιού βέλους.](arrow-shadow-rotation.png)
+![Απεικόνιση PowerPoint πριν και μετά από περιστροφή 90°. Και οι δύο σκιές ξεκινούν δεξιά. Μετά την περιστροφή, η σκιά μετακινείται κάτω από το αριστερό βέλος και παραμένει δεξιά από το δεξί βέλος.](arrow-shadow-rotation.png)
 
-### **Εφαρμογή Εσωτερικής Σκιάς**
+### **Εφαρμογή εσωτερικής σκιάς**
 
-Κατά την αναπαραγωγή του οπτικού στυλ ενός προτύπου, χρησιμοποιήστε μια εσωτερική σκιά για να δώσετε σε μια κάρτα ή πίνακα μια εσοχή. Μια εξωτερική σκιά εκτείνεται έξω από το σχήμα και το κάνει να φαίνεται ανυψωμένο, ενώ μια εσωτερική σκιά σκιάζει το εσωτερικό των άκρων του.
+Κατά την επαλήθευση του οπτικού στυλ ενός προτύπου, χρησιμοποιήστε μια εσωτερική σκιά για να δώσετε σε μια κάρτα ή ένα πάνελ μια εσοχή. Μια εξωτερική σκιά εκτείνεται έξω από το σχήμα και το κάνει να φαίνεται ανυψωμένο, ενώ μια εσωτερική σκιά σκιαδεύει το εσωτερικό των άκρων του.
 
-Καλέστε το [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), στη συνέχεια διαμορφώστε τη σκιά που επιστρέφει το [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Μεγαλύτερες τιμές ακτίνας θολώματος παράγουν πιο απαλές άκρες.
+Καλέστε [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), στη συνέχεια ρυθμίστε τη σκιά που επιστρέφεται από το [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Μεγαλύτερες τιμές ακτίνας θολώματος παράγουν πιο απαλές άκρες.
 
-Αυτό το παράδειγμα Python δημιουργεί μια ανοιχτό μπλε κάρτα με σκοτεινό γκρι εσωτερική σκιά και την αποθηκεύει ως αρχείο PPTX. Η κατεύθυνση της σκιάς είναι 225 μοίρες, η απόσταση 7 σημεία και η ακτίνα θολώματος 6 σημεία:
+Αυτό το παράδειγμα Python δημιουργεί μια ανοιχτόμπλε κάρτα με εσωτερική σκιά σκούρου γκρι και την αποθηκεύει ως αρχείο PPTX. Η κατεύθυνση της σκιάς είναι 225 μοίρες, η απόσταση 7 σημεία και η ακτίνα θολώματος 6 σημεία:
 
 ```python
-import jpype
+import jpime
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+if not jpime.isJVMStarted():
+    jpime.startJVM()
 
 from asposeslides.api import FillType, Presentation, SaveFormat, ShapeType
 from java.awt import Color
@@ -156,15 +156,15 @@ finally:
     presentation.dispose()
 ```
 
-![Ανοιχτό μπλε ορθογώνιο με εσωτερική σκιά](inner_shadow_effect.png)
+![Ανοιχτόμπλο ορθογώνιο με εσωτερική σκιά](inner_shadow_effect.png)
 
-Για να αφαιρέσετε την εσωτερική σκιά, καλέστε το [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) στη μορφή εφέ του σχήματος.
+Για να καταργήσετε την εσωτερική σκιά, καλέστε [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) στη μορφή εφέ του σχήματος.
 
-### **Εφαρμογή, Αλλαγή και Αφαίρεση Προκαθορισμένης Σκιάς**
+### **Εφαρμογή, τροποποίηση και κατάργηση προεπιλεγμένης σκιάς**
 
-Καλέστε το [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), στη συνέχεια χρησιμοποιήστε το [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) για να επιλέξετε έναν [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Για να αλλάξετε στυλ, τροποποιήστε το preset στο ίδιο σχήμα. Καλέστε το [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) για να αφαιρέσετε τη σκιά διατηρώντας το γέµισμα και το περίγραμμα.
+Καλέστε [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), στη συνέχεια χρησιμοποιήστε [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) για να επιλέξετε έναν [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Για να αλλάξετε στυλ, τροποποιήστε το preset στο ίδιο σχήμα. Καλέστε [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) για να αφαιρέσετε τη σκιά διατηρώντας το γέμισμα και το περίγραμμα.
 
-Το παράδειγμα κλωνοποιεί το ορθογώνιο σε κάθε στάδιο ώστε να μπορείτε να συγκρίνετε και τις τέσσερις καταστάσεις πλάι-πλάι σε μία διαφάνειας. Και οι δύο σκιές μετατοπίζονται κατά 10 σημεία. Μία κατεύθυνση 225° τοποθετεί την πρώτη σκιά πάνω και αριστερά του ορθογωνίου. Μία κατεύθυνση 45° τοποθετεί τη δεύτερη κάτω και δεξιά.
+Το παράδειγμα κλωνοποιεί το ορθογώνιο σε κάθε στάδιο ώστε να μπορείτε να συγκρίνετε και τις τέσσερις καταστάσεις δίπλα-δίπλα σε μία διαφάνειας. Και οι δύο σκιές έχουν μετατόπιση 10 σημείων. Κατεύθυνση 225° τοποθετεί την πρώτη σκιά πάνω και αριστερά του ορθογωνίου. Κατεύθυνση 45° τοποθετεί τη δεύτερη κάτω και δεξιά.
 
 ```python
 import jpype
@@ -216,15 +216,15 @@ finally:
     presentation.dispose()
 ```
 
-| Αρχικό | Πρώτο preset | Δεύτερο preset | Μετά την αφαίρεση |
+| Αρχικό | Πρώτο προεπιλεγμένο | Δεύτερο προεπιλεγμένο | Μετά την αφαίρεση |
 | :---: | :---: | :---: | :---: |
-| ![Χωρίς σκιά](preset_shadow_original.png) | ![Σκιά Πάνω-Αριστερά](preset_shadow_top_left.png) | ![Σκιά Κάτω-Δεξιά](preset_shadow_bottom_right.png) | ![Χωρίς σκιά μετά την αφαίρεση](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **Εφαρμογή Εφέ Αντανάκλασης**
+## **Εφαρμογή εφέ ανάκλασης**
 
-Για να εφαρμόσετε ένα εφέ αντανάκλασης στο Aspose.Slides for Python via Java, μπορείτε να προσθέσετε μια καθρεπτική αντανάκλαση σε σχήματα, ρυθμίζοντας παραμέτρους όπως η απόσταση, η διαφάνεια και το μέγεθος. Αυτό το εφέ βελτιώνει την αισθητική των παρουσιάσεών σας δίνοντας στα σχήματα μια πιο λεία και εκλεπτυσμένη εμφάνιση. Είναι εύκολο να υλοποιηθεί με απλό κώδικα, επιτρέποντας γρήγορη εφαρμογή σε πολλαπλά στοιχεία για συνεπές σχέδιο.
+Για να εφαρμόσετε ένα εφέ ανάκλασης στην Aspose.Slides for Python via Java, μπορείτε να προσθέσετε μια καθρέφτη-όπως ανάκλαση σε σχήματα, ρυθμίζοντας παραμέτρους όπως απόσταση, διαφάνεια και μέγεθος. Αυτό το εφέ βελτιώνει την αισθητική των παρουσιάσεών σας δίνοντας στα σχήματα μια πιο επεξεργασμένη και πολυτελή εμφάνιση. Είναι εύκολο στην υλοποίηση με απλό κώδικα, επιτρέποντας γρήγορη εφαρμογή σε πολλά στοιχεία για ένα ενιαίο σχέδιο.
 
-Αυτός ο κώδικας Python δείχνει πώς να εφαρμόσετε το [εφέ αντανάκλασης](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) σε ένα σχήμα:
+Αυτός ο κώδικας Python δείχνει πώς να εφαρμόσετε το [εφέ ανάκλασης](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) σε ένα σχήμα:
 
 ```python
 import jpype
@@ -251,11 +251,72 @@ finally:
     presentation.dispose()
 ```
 
-![Εφέ αντανάκλασης](reflection_effect.png)
+![Εφέ ανάκλασης](reflection_effect.png)
 
-## **Εφαρμογή Εφέ Λάμψης**
+### **Έλεγχος εξασθένισης ανάκλασης**
 
-Για να εφαρμόσετε ένα εφέ λάμψης σε ένα σχήμα στο Aspose.Slides for Python via Java, μπορείτε να προσθέσετε μια απαλή, φωτεινή αύρα γύρω από τα σχήματα, ρυθμίζοντας ιδιότητες όπως το χρώμα και το μέγεθος. Αυτό το εφέ βοηθά τα σχήματα να ξεχωρίζουν και προσθέτει ένα ελκυστικό, εντυπωσιακό οπτικό στοιχείο στην παρουσίασή σας. Είναι εύκολο να υλοποιηθεί με ελάχιστο κώδικα, βελτιώνοντας τη συνολική εμφάνιση των διαφανειών σας.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) και [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) καθορίζουν **πού** ξεκινά και τελειώνει η εξασθένιση, ως ποσοστά της απόστασης κατά μήκος του διαβάθμισης. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) και [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) καθορίζουν **πόσο αδιαφανής** είναι η ανάκλαση σε αυτές τις θέσεις. Για παράδειγμα, με θέσεις 0% και 50% και αδιαφάνειες 80% και 0%, η ανάκλαση ξεκινά με 80% αδιαφάνεια και γίνεται πλήρως διαφανής στο μέσο της διαβάθμισης.
+
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) ορίζει τη γωνία στην οποία η ανάκλαση μετατοπίζεται από το σχήμα. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) ορίζει τη γωνία κατά την οποία η αδιαφάνεια αλλάζει. Το παράδειγμα τοποθετεί όλες τις πέντε αντανακλάσεις κάτω από τα ορθογώνια τους και διατηρεί την κλίμακα, την απόσταση και το θόλωμα παρόμοια.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # Θέση έναρξης (%), θέση λήξης (%), διαφάνεια έναρξης (%), διαφάνεια λήξης (%), γωνία εξασθένισης (μοίρες).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Πέντε επισημασμένα ορθογώνια σε μία σειρά. Οι πρώτες τέσσερις αντανακλάσεις εξασθένουν προς τα κάτω και η τελευταία εξασθένει προς τα δεξιά.](reflection_fade.png)
+
+Η παραστάση δείχνει τις πέντε ρυθμίσεις από αριστερά προς δεξιά.
+
+- **Baseline.** Η αδιαφάνεια μειώνεται από 80% σε 0% κατά όλο το ύψος της ανάκλασης.
+- **Later start.** Το άνω μισό παραμένει σε 80% αδιαφάνεια. Η εξασθένιση αρχίζει στη μέση.
+- **Earlier end.** Η ανάκλαση φθάνει στο 0% αδιαφάνεια στη μέση, αφήνοντας το κάτω μισό διαφανές.
+- **Different opacities.** Η εξασθένιση καλύπτει όλο το ύψος, ξεκινώντας από 50% αδιαφάνεια και τελειώνοντας στο 25%, ώστε το κάτω άκρο να παραμένει ορατό.
+- **Horizontal fade.** Συγκρίνετε το τελευταίο ορθογώνιο με το baseline αριστερά. Και οι δύο αντανακλάσεις είναι μετατοπισμένες προς τα κάτω κατά 90°. Αλλάζοντας τη γωνία εξασθένισης από 90° σε 0° στρέφει τη διαβάθμιση προς τα δεξιά.
+
+## **Εφαρμογή εφέ λάμψης**
+
+Για να εφαρμόσετε ένα εφέ λάμψης σε ένα σχήμα στην Aspose.Slides for Python via Java, μπορείτε να προσθέσετε μια ήπια, φωτεινή αύρα γύρω από σχήματα, ρυθμίζοντας ιδιότητες όπως χρώμα και μέγεθος. Αυτό το εφέ βοηθά τα σχήματα να ξεχωρίζουν και προσθέτει ένα ελκυστικό, εντυπωσιακό οπτικό στοιχείο στην παρουσίασή σας. Είναι εύκολο στην υλοποίηση με ελάχιστο κώδικα, βελτιώνοντας τη συνολική εμφάνιση των διαφανειών σας.
 
 Αυτός ο κώδικας Python δείχνει πώς να εφαρμόσετε το [εφέ λάμψης](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) σε ένα σχήμα:
 
@@ -285,9 +346,9 @@ finally:
 
 ![Εφέ λάμψης](glow_effect.png)
 
-## **Εφαρμογή Εφέ Μαλακών Άκρων**
+## **Εφαρμογή εφέ μαλακών άκρων**
 
-Για να εφαρμόσετε ένα εφέ μαλακών άκρων στο Aspose.Slides for Python via Java, μπορείτε να δημιουργήσετε μια ομαλή, θολή μετάβαση γύρω από τις άκρες ενός σχήματος. Αυτό το εφέ προσθέτει μια πιο διακριτική και εκλεπτυσμένη εμφάνιση, ιδανική για σχέδια που χρειάζονται ήπια, πιο απαλό ύφος. Μπορείτε εύκολα να ρυθμίσετε παραμέτρους όπως η ακτίνα για να πετύχετε το επιθυμητό αποτέλεσμα σε διάφορα σχήματα της παρουσίασής σας.
+Για να εφαρμόσετε ένα εφέ μαλακών άκρων στην Aspose.Slides for Python via Java, μπορείτε να δημιουργήσετε μια ομαλή, θολή μετάβαση γύρω από τις άκρες ενός σχήματος. Αυτό το εφέ προσθέτει μια πιο λεπτή και εκλεπτυσμένη εμφάνιση, ιδανική για σχέδια που απαιτούν ήπια, μαλακότερη όψη. Μπορείτε εύκολα να ρυθμίσετε παραμέτρους όπως η ακτίνα για να επιτύχετε το επιθυμητό αποτέλεσμα σε διάφορα σχήματα της παρουσίασής σας.
 
 Αυτός ο κώδικας Python δείχνει πώς να εφαρμόσετε το [εφέ μαλακών άκρων](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) σε ένα σχήμα:
 
@@ -315,17 +376,17 @@ finally:
 
 ![Εφέ μαλακών άκρων](soft_edges_effect.png)
 
-## **Εφαρμογή Εφέ Θολώματος**
+## **Εφαρμογή εφέ θολώματος**
 
-Χρησιμοποιήστε το θόλωση σχήματος για να μαλακώσετε το γέµισμα και το περίγραμμα ενός σχήματος ενώ το διατηρείτε επεξεργάσιμο. Καλέστε το [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) στη μορφή εφέ του σχήματος. Η ακτίνα μετριέται σε σημεία (1/72 ίντσα): χρησιμοποιήστε μη αρνητική τιμή, με μεγαλύτερες τιμές να παράγουν πιο έντονο θόλωμα. Μια ακτίνα μηδέν αφήνει την εμφάνιση αμετάβλητη.
+Χρησιμοποιήστε θόλωμα σχήματος για να μαλακώσετε το γέμισμα και το περίγραμμα ενός σχήματος ενώ το σχήμα παραμένει επεξεργάσιμο. Καλέστε [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) στη μορφή εφέ του σχήματος. Η ακτίνα μετράται σε σημεία (1/72 ίντσα): χρησιμοποιήστε μια μη αρνητική τιμή, με μεγαλύτερες τιμές να παράγουν πιο έντονο θόλωμα. Μια ακτίνα μηδέν αφήνει την εμφάνιση αμετάβλητη.
 
-Η ρύθμιση [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) ελέγχει τα ορατά όρια του εφέ. Με `False`, το θόλωμα περικόπτεται στα αρχικά χρωματισμένα όρια, συμπεριλαμβανομένου του περιγράμματος. Με `True`, το θόλωμα μπορεί να εκτείνεται πέρα από αυτά τα όρια. Καμία ρύθμιση δεν αλλάζει τη θέση ή τις διαστάσεις του σχήματος.
+Η ρύθμιση [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) ελέγχει τα ορατά όρια του εφέ. Με `False`, το θόλωμα περιορίζεται στα αρχικά σχεδιασμένα όρια, περιλαμβανομένου και του περιγράμματος. Με `True`, το θόλωμα μπορεί να εκταθεί πέρα από αυτά τα όρια. Καμία από τις ρυθμίσεις δεν αλλάζει τη θέση ή τις διαστάσεις του σχήματος.
 
-Η σύγκριση παρακάτω χρησιμοποιεί το ίδιο γέµισμα, περίγραμμα και διαστάσεις σχήματος σε όλη τη διάρκεια. Η πάνω σειρά χρησιμοποιεί `grow = False`; η κάτω σειρά χρησιμοποιεί `grow = True`.
+Η σύγκριση παρακάτω χρησιμοποιεί το ίδιο γέμισμα, περίγραμμα και διαστάσεις σχήματος σε όλες τις περιπτώσεις. Η επάνω γραμμή χρησιμοποιεί `grow = False`; η κάτω γραμμή χρησιμοποιεί `grow = True`.
 
-![Αρχικό ορθογώνιο σύγκριση με ακτίνες θολώματος 5 και 15 σημείων, με το grow ανενεργό και ενεργό](shape_blur_comparison.png)
+![Αρχικό ορθογώνιο συγκρινόμενο με ακτίνες θολώματος 5 και 15 σημείων, με grow ανενεργό και ενεργό](shape_blur_comparison.png)
 
-Αυτό το παράδειγμα Python δημιουργεί ένα πορτοκαλί ορθογώνιο με σκοτεινό μπλε περίγραμμα, εφαρμόζει ένα θόλωμα 5 σημείων και στη συνέχεια το ενημερώνει σε θόλωμα 15 σημείων καλώντας ξανά το [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect). Αποθηκεύει και τις δύο θολωμένες καταστάσεις, στη συνέχεια καλεί το [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) και αποθηκεύει το σχήμα χωρίς θόλωμα.
+Αυτό το παράδειγμα Python δημιουργεί ένα πορτοκαλί ορθογώνιο με σκούρο μπλε περίγραμμα, εφαρμόζει θόλωμα 5 σημείων, και στη συνέχεια το ενημερώνει σε θόλωμα 15 σημείων καλώντας ξανά το [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect). Αποθηκεύει και τις δύο θολές καταστάσεις, μετά καλεί το [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) και αποθηκεύει το σχήμα χωρίς θόλωμα.
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-Το θόλωμα σχήματος επηρεάζει το γέµισμα και το περίγραμμα μαζί. Ένα εφέ μαλακών άκρων εξασθενίζει τις άκρες του σχήματος, ενώ το θόλωμα σκιάς μαλακώνει μόνο τη σκιά. Τα εφέ μετασχηματισμού εικόνας λειτουργούν στο περιεχόμενο της εικόνας· αυτό το παράδειγμα εφαρμόζει θόλωση απευθείας στη μορφή εφέ του σχήματος χωρίς να μετατρέπει το σχήμα σε εικόνα.
+Το θόλωμα σχήματος επηρεάζει το γέμισμα και το περίγραμμα μαζί. Ένα εφέ μαλακών άκρων εξασθενίζει τις άκρες του σχήματος, ενώ το θόλωμα σκιάς μαλακώνει μόνο τη σκιά. Τα εφέ μετασχηματισμού εικόνας λειτουργούν στο περιεχόμενο της εικόνας· αυτό το παράδειγμα εφαρμόζει θόλωμα άμεσα στη μορφή εφέ του σχήματος χωρίς να μετατρέπει το σχήμα σε εικόνα.
 
-## **Εφαρμογή Επικάλυψης Γέµισματος**
+## **Εφαρμογή επικάλυψης γεμίσματος**
 
-Η μέθοδος [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) ενός σχήματος επιστρέφει τις βασικές ρυθμίσεις γέµισμα. Καλέστε το [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) για να προσθέσετε ένα δεύτερο γέµισμα. Χρησιμοποιήστε το [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) στην επικάλυψη που επιστρέφει το [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) για να ορίσετε το χρώμα της επικάλυψης. Η μέθοδός του [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) δέχεται μια τιμή [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) που ελέγχει πώς συνδυάζονται τα δύο γέµισμα.
+Η μέθοδος [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) ενός σχήματος επιστρέφει τις βασικές ρυθμίσεις γέμισης του. Καλέστε [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) για να προσθέσετε μια δεύτερη γέμιση. Χρησιμοποιήστε [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) στην επικάλυψη που επιστρέφεται από το [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) για να ορίσετε το χρώμα της επικάλυψης. Η μέθοδος [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) δέχεται μια τιμή [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) που ελέγχει πώς συνδυάζονται οι δύο γεμίσεις.
 
-Το παράδειγμα διατηρεί το αρχικό μπλε ορθογώνιο για σύγκριση. Εφαρμόζει μια στερεά κοραλλίδα επικάλυψη σε ένα αντίγραφο, στη συνέχεια αλλάζει μόνο τη λειτουργία ανάμμιξης στο επόμενο αντίγραφο. Στο τελευταίο αντίγραφο, το [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) αφαιρεί την επικάλυψη για να αποκαλύψει το βασικό γέµισμα.
+Το παράδειγμα διατηρεί το αρχικό μπλε ορθογώνιο για σύγκριση. Εφαρμόζει μια συμπαγή κοραλλιώδη επικάλυψη σε ένα αντίγραφο, στη συνέχεια αλλάζει μόνο τη λειτουργία ανάμειξης στο επόμενο αντίγραφο. Στο τελευταίο αντίγραφο, το [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) αφαιρεί την επικάλυψη για να εμφανίσει τη βασική γέμιση.
 
 ```python
 import jpype
@@ -408,19 +469,19 @@ finally:
     presentation.dispose()
 ```
 
-Στο PowerPoint, το `Multiply` σκοτεινώνει το μπλε ορθογώνιο και το `Screen` το φωτίζει. Μετά την αφαίρεση της επικάλυψης, το τελευταίο ορθογώνιο ταιριάζει με το αρχικό.
+Στο PowerPoint, το `Multiply` σκουραίνει το μπλε ορθογώνιο και το `Screen` το φωτίζει. Μετά την αφαίρεση της επικάλυψης, το τελευταίο ορθογώνιο ταιριάζει με το αρχικό.
 
-![Τέσσερα ορθογώνια στο PowerPoint, από αριστερά προς δεξιά: αρχικό μπλε, σκοτεινωμένο με Multiply, φωτισμένο με Screen, και ξανά μπλε μετά την αφαίρεση της επικάλυψης](fill_overlay_comparison.png)
+![Τέσσερα ορθογώνια στο PowerPoint, από αριστερά προς δεξιά: αρχικό μπλε, σκουρωμένο με Multiply, φωτισμένο με Screen, και ξανά μπλε μετά την αφαίρεση της επικάλυψης](fill_overlay_comparison.png)
 
-## **Συχνές Ερωτήσεις**
+## **Συχνές ερωτήσεις**
 
 **Μπορώ να εφαρμόσω πολλαπλά εφέ στο ίδιο σχήμα;**
 
-Ναι, μπορείτε να συνδυάσετε διαφορετικά εφέ, όπως σκιά, αντανάκλαση και λάμψη, σε ένα μόνο σχήμα για να δημιουργήσετε μια πιο δυναμική εμφάνιση.
+Ναι, μπορείτε να συνδυάσετε διαφορετικά εφέ, όπως σκιά, ανάκλαση και λάμψη, σε ένα σχήμα για να δημιουργήσετε μια πιο δυναμική εμφάνιση.
 
-**Ποια σχήματα μπορώ να εφαρμόσω εφέ;**
+**Σε ποια σχήματα μπορώ να εφαρμόσω εφέ;**
 
-Μπορείτε να εφαρμόσετε εφέ σε διάφορα σχήματα, συμπεριλαμβανομένων αυτόματων σχημάτων, διαγραμμάτων, πινάκων, εικόνων, αντικειμένων SmartArt, αντικειμένων OLE και άλλων.
+Μπορείτε να εφαρμόσετε εφέ σε διάφορα σχήματα, όπως αυτόματα σχήματα, διαγράμματα, πίνακες, εικόνες, αντικείμενα SmartArt, αντικείμενα OLE κ.ά.
 
 **Μπορώ να εφαρμόσω εφέ σε ομαδοποιημένα σχήματα;**
 

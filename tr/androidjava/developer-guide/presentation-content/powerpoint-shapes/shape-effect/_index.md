@@ -1,5 +1,5 @@
 ---
-title: Android'de Sunumlarda Şekil Efektleri Uygulama
+title: Android'de Sunumlarda Şekil Efektlerini Uygulama
 linktitle: Şekil Efekti
 type: docs
 weight: 30
@@ -8,9 +8,9 @@ keywords:
 - şekil efekti
 - gölge efekti
 - yansıma efekti
-- parlama efekti
+- parıltı efekti
 - yumuşak kenarlar efekti
-- efekt formatı
+- efekt biçimi
 - PowerPoint
 - sunum
 - Android
@@ -20,25 +20,25 @@ description: "Aspose.Slides for Android via Java kullanarak gelişmiş şekil ef
 ---
 ## **Giriş**
 
-PowerPoint’teki efektler bir şekli öne çıkarmak için kullanılabilir, ancak [doldurular](/slides/tr/androidjava/shape-formatting/#gradient-fill) veya konturlardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin yansımasını, parıltısını vb. ikna edici bir şekilde oluşturabilirsiniz.
+PowerPoint'taki efektler bir şeklin öne çıkmasını sağlarken [dolgu](/slides/tr/androidjava/shape-formatting/#gradient-fill) veya kenarlıklardan farklıdır. PowerPoint efektlerini kullanarak bir şekle ikna edici yansımalar, şeklin parıltısını yayma vb. oluşturabilirsiniz.
 
 ![Şekil efekti](shape-effect.png)
 
-PowerPoint, şekillere uygulanabilen altı efekt sunar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
+PowerPoint, şekillere uygulanabilen altı efekt sağlar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
 
-Bazı efekt kombinasyonları diğerlerinden daha iyidir. Bu nedenle PowerPoint, **Preset** altında seçenekler sunar. Ön ayar seçenekleri, iyi göründüğü bilinen iki veya daha fazla efektten oluşan kombinasyonlardır. Böylece bir ön ayarı seçerek farklı efektleri deneme veya birleştirme zahmetine girmezsiniz.
+Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu yüzden PowerPoint, **Preset** altında seçenekler sunar. Preset seçenekleri, iyi görünmesi bilinen iki veya daha fazla efektin kombinasyonlarıdır. Böylece bir preset seçerek farklı efektleri denemek veya birleştirmek için zaman kaybetmezsiniz.
 
-Aspose.Slides, [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) sınıfı altında bulunan özellik ve yöntemlerle PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanıza olanak tanır.
+Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanızı sağlayan [EffectFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/) sınıfı altında özellikler ve metodlar sunar.
 
 ## **Gölge Efekti Uygulama**
 
-Aspose.Slides for Android via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunumunuzun tasarımına uygun şekilde özelleştirebilirsiniz.
+Aspose.Slides for Android via Java, şekiller için dış ve iç gölgeleri destekler. Renklerini, yönlerini, mesafesini ve bulanıklık yarıçapını sunum tasarımınıza uygun şekilde özelleştirebilirsiniz.
 
 ### **Dış Gölge Uygulama**
 
-Bir kartın veya panelin slayt arka planına karşı öne çıkması için dış gölge kullanın. Gölge, şeklin kenarlarının ötesine uzanarak şeklin slayt üzerindeki yükselmiş izlenimini verir. Renk, yön, mesafe ve bulanıklık yarıçapını şablonunuzun aydınlatma ve stiline uyacak şekilde ayarlayın.
+Bir kartı veya paneli slayt arka planına karşı öne çıkarmak için dış gölge kullanın. Gölge, şeklin kenarlarının ötesine uzanır ve şeklin slayt üzerinde yükselmiş gibi görünmesini sağlar. Rengini, yönünü, mesafesini ve bulanıklık yarıçapını şablonunuzun aydınlatması ve stiline uygun şekilde ayarlayın.
 
-Bu Java kodu, bir dikdörtgene [dış gölge efektini](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) uygulamayı göstermektedir:
+Bu Java kodu, bir dikdörtgene [dış gölge efekti](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getOuterShadowEffect--) uygulamayı gösterir:
 
 ```java
 import com.aspose.slides.*;
@@ -62,11 +62,11 @@ try {
 
 ![Gölge efekti](shadow_effect.png)
 
-#### **Şekil Döndürüldüğünde Gölge Yönünü Kontrol Etme**
+#### **Bir Şekil Dönerken Gölge Yönünü Kontrol Et**
 
-Varsayılan olarak dış gölge, şekil ile birlikte döner. Farklı dönüşlere sahip şekillerin aynı yönden aydınlatılmış görünmesini sağlamak için `false` ile [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) çağırın ve gölgelerinin aynı yön alması için [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) kullanın.
+Varsayılan olarak dış gölge şekil ile birlikte döner. Farklı döndürmelere sahip şekillerin aynı yönden aydınlatılmış görünmesi için [setRotateShadowWithShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) metodunu `false` ile çağırın ve gölgelerine aynı yönü vermek için [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioutershadow/#setDirection-float-) metodunu kullanın.
 
-Örnek, 42 puan sağa (0°) kaydırılmış gri gölgeli iki mavi ok oluşturur. Ardından slaytı kopyalar ve her iki oku da 90° saat yönünde döndürür.
+Örnek, sağa 42 puan (0°) kaydırılmış gri gölgeli iki mavi ok oluşturur. Ardından slaytı çoğaltır ve her iki oku saat yönünde 90° döndürür.
 
 ```java
 import com.aspose.slides.*;
@@ -104,17 +104,17 @@ try {
 }
 ```
 
-İkinci slaytta, sol ok gölgesini aşağı doğru verirken, sağ ok gölgesi hâlâ sağa doğru kalır. Ayarlanan yön her iki gölge için de 0° olarak kalır.
+İkinci slaytta, sol ok gölgesini aşağı doğru verirken, sağ ok gölgesini hâlâ sağa verir. Ayarlanan yön her iki gölge için de 0° olarak kalır.
 
-![90° döndürmeden önce ve sonraki PowerPoint görüntüsü. Her iki gölge de sağda başlar. Döndürmeden sonra gölge sol okun altında ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
+![90° döndürmeden önce ve sonra PowerPoint renderı. Her iki gölge de sağda başlar. Döndürmeden sonra gölge sol okun altında yer alır ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
 
 ### **İç Gölge Uygulama**
 
-Bir şablonun görsel stilini yeniden oluştururken, bir kart veya panelin içe çekilmiş görünüm kazanması için iç gölge kullanın. Dış gölge şeklin dışına uzanarak yükselmiş görünürken, iç gölge kenarlarının iç kısmını gölgeler.
+Bir şablonun görsel stilini yeniden oluştururken, kart veya panele gömülü bir görünüm vermek için iç gölge kullanın. Dış gölge şeklin dışına uzanarak yükselmiş gibi gösterirken, iç gölge kenarların içini gölgeler.
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) ile döndürülen gölgeyi yapılandırın. Daha büyük bulanıklık yarıçapı değerleri daha yumuşak kenarlar üretir.
+[enableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableInnerShadowEffect--) metodunu çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getInnerShadowEffect--) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanıklık yarıçapı değerleri daha yumuşak kenarlar üretir.
 
-Bu Java örneği, koyu gri bir iç gölgeye sahip açık mavi bir kart oluşturur ve PPTX dosyası olarak kaydeder. Gölge yönü 225 derece, mesafesi 7 puan ve bulanıklık yarıçapı 6 puandır:
+Bu Java örneği, iç gölgesi koyu gri olan açık mavi bir kart oluşturur ve bir PPTX dosyası olarak kaydeder. Gölge yönü 225°, mesafesi 7 puan, bulanıklık yarıçapı 6 puandır:
 
 ```java
 import com.aspose.slides.*;
@@ -142,15 +142,15 @@ try {
 }
 ```
 
-![İç gölgeli açık mavi dikdörtgen](inner_shadow_effect.png)
+![İç gölgelikli açık mavi dikdörtgen](inner_shadow_effect.png)
 
-İç gölgeyi kaldırmak için şeklin efekt formatı üzerinde [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) çağırın.
+İç gölgeyi kaldırmak için şeklin efekt biçiminde [disableInnerShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#disableInnerShadowEffect--) metodunu çağırın.
 
-### **Ön Ayarlı Gölgeyi Uygulama, Değiştirme ve Kaldırma**
+### **Preset Gölge Uygulama, Değiştirme ve Kaldırma**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) çağırın ve bir [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) seçmek için [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) kullanın. Stilleri değiştirmek için aynı şekil üzerindeki ön ayarı değiştirin. Gölgeyi, doldurmayı ve konturu koruyarak kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) çağırın.
+[enablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) metodunu çağırın ve bir [PresetShadowType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presetshadowtype/) seçmek için [setPreset](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipresetshadow/#setPreset-int-) metodunu kullanın. Stil değiştirmek için aynı şekil üzerindeki preset’i değiştirin. Doldurmayı ve kenarlığı koruyarak gölgeyi kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) metodunu çağırın.
 
-Bu örnek, tek bir slaytta yan yana dört aşamayı gösterir. Her iki gölge de 10 puan kaydırılmıştır. 225° yön, ilk gölgeyi dikdörtgenin sol üstüne, 45° yön ise ikincisini sağ alta yerleştirir.
+Bu örnek, bir slaytta yan yana dört aşamayı gösterir. Her iki gölge de 10 puan kaydırılmıştır. 225° yönü ilk gölgeyi dikdörtgenin üstüne ve soluna, 45° yönü ise ikinci gölgeyi altına ve sağına yerleştirir.
 
 ```java
 import com.aspose.slides.*;
@@ -195,15 +195,15 @@ try {
 }
 ```
 
-| Orijinal | İlk ön ayar | İkinci ön ayar | Kaldırma sonrası |
+| Orijinal | İlk preset | İkinci preset | Kaldırma sonrası |
 | :---: | :---: | :---: | :---: |
-| ![Gölge yok](preset_shadow_original.png) | ![ÜstSolDüşenGölge](preset_shadow_top_left.png) | ![AltSağDüşenGölge](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
+| ![Gölge yok](preset_shadow_original.png) | ![Üst Sol Düşen Gölge](preset_shadow_top_left.png) | ![Alt Sağ Düşen Gölge](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
 
 ## **Yansıma Efekti Uygulama**
 
-Aspose.Slides for Android via Java’da yansıma efekti uygulamak için şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumların estetiğini artırır. Basit kodla hızlıca uygulanabilir ve birden fazla öğe için tutarlı bir tasarım sağlar.
+Aspose.Slides for Android via Java’da yansıma efekti uygulamak için şekillere ayna gibi bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumunuzun estetiğini artırır. Basit kodla uygulanması kolaydır ve tutarlı bir tasarım için birden çok öğeye hızlıca uygulanabilir.
 
-Bu Java kodu, bir şekle [yansıma efektini](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) uygulamayı göstermektedir:
+Bu Java kodu, bir şekle [yansıma efekti](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getReflectionEffect--) uygulamayı gösterir:
 
 ```java
 import com.aspose.slides.*;
@@ -227,11 +227,70 @@ try {
 
 ![Yansıma efekti](reflection_effect.png)
 
-## **Parlama Efekti Uygulama**
+### **Yansıma Solmasını Kontrol Et**
 
-Aspose.Slides for Android via Java’da bir şekle parlama efekti eklemek için şekillerin etrafına yumuşak ve ışıklı bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici bir görsel unsur katar. Az bir kodla uygulanabilir ve slaytların genel görünümünü iyileştirir.
+[setStartPosAlpha](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setStartPosAlpha-float-) ve [setEndPosAlpha](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setEndPosAlpha-float-) metodları, solmanın başladığı ve bittiği konumu, gradyan üzerindeki yüzde olarak belirler. [setStartReflectionOpacity](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) ve [setEndReflectionOpacity](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) metodları, bu konumlardaki yansımanın ne kadar opak olduğunu belirler. Örneğin, konumları %0 ve %50, opasiteleri %80 ve %0 olduğunda yansıma %80 opaklıkla başlar ve gradyanın yarısında tamamen şeffaf olur.
 
-Bu Java kodu, bir şekle [parlama efektini](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) uygulamayı göstermektedir:
+[setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setDirection-float-) metodu, yansımanın şekilden ne kadar açıyla uzaklaştığını ayarlar. [setFadeDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ireflection/#setFadeDirection-float-) metodu, opasitenin hangi açıyla değiştiğini belirler. Örnek, beş yansımayı dikdörtgenlerinin altında konumlandırır ve ölçek, mesafe ve bulanıklığı aynı tutar.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // Başlangıç konumu (%), bitiş konumu (%), başlangıç opaklığı (%), bitiş opaklığı (%), solma açısı (derece).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Bir satırda beş etiketli dikdörtgen. İlk dört yansıma aşağı doğru soluklaşır ve sonuncu sağa doğru soluklaşır.](reflection_fade.png)
+
+İllüstrasyon, soldan sağa doğru beş ayarı gösterir.
+
+- **Temel.** Opasite, yansımanın tam yüksekliği boyunca %80'den %0'a düşer.  
+- **Daha Geç Başlangıç.** Üst yarı %80 opaklıkta kalır. Solma yarıya indiğinde başlar.  
+- **Erken Bitiş.** Yansıma yarıya indiğinde %0 opaklığa ulaşır, alt yarı şeffaf kalır.  
+- **Farklı Opasiteler.** Solma tam yüksekliği kapsar, %50 opaklıkla başlar ve %25'te biter, böylece alt kenar görünür kalır.  
+- **Yatay Solma.** En soldaki temel dikdörtmenin yansımasıyla karşılaştırın. Her iki yansıma da 90° aşağı kaydırılmıştır. Solma açısını 90°'den 0°'ye değiştirmek gradyanı sağa çevirir.
+
+## **Parıltı Efekti Uygulama**
+
+Aspose.Slides for Android via Java’da bir şekle parıltı efekti uygulamak için şekillerin etrafına yumuşak, ışıklı bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici, göz alıcı bir görsel öğe katar. Minimum kodla uygulanması kolaydır ve slaytlarınızın genel görünümünü iyileştirir.
+
+Bu Java kodu, bir şekle [parıltı efekti](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getGlowEffect--) uygulamayı gösterir:
 
 ```java
 import com.aspose.slides.*;
@@ -252,13 +311,13 @@ try {
 }
 ```
 
-![Parlama efekti](glow_effect.png)
+![Parıltı efekti](glow_effect.png)
 
 ## **Yumuşak Kenarlar Efekti Uygulama**
 
-Aspose.Slides for Android via Java’da yumuşak kenarlar efekti uygulamak için bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha ince ve zarif bir görünüm ekler; düşük ışıklı bir tasarım için idealdir. Yarıçap gibi parametreleri kolayca ayarlayarak istediğiniz etkiyi farklı şekillerde elde edebilirsiniz.
+Aspose.Slides for Android via Java’da yumuşak kenarlar efekti uygulamak, bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturmanızı sağlar. Bu efekt, daha nüanslı ve rafine bir görünüm ekler; hafif, daha yumuşak bir görünüm gerektiren tasarımlar için idealdir. Şekillerinizde istediğiniz etkiyi elde etmek için yarıçap gibi parametreleri kolayca ayarlayabilirsiniz.
 
-Bu Java kodu, bir şekle [yumuşak kenarlar efektini](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) uygulamayı göstermektedir:
+Bu Java kodu, bir şekle [yumuşak kenarlar efekti](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#getSoftEdgeEffect--) uygulamayı gösterir:
 
 ```java
 import com.aspose.slides.*;
@@ -279,17 +338,17 @@ try {
 
 ![Yumuşak kenarlar efekti](soft_edges_effect.png)
 
-## **Bulanıklaştırma Efekti Uygulama**
+## **Bulanıklık Efekti Uygulama**
 
-Şekil bulanıklığı, şeklin doldurmasını ve konturunu yumuşatırken şekli düzenlenebilir tutar. Şeklin efekt formatı üzerinde [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) çağırın. Yarıçap, puan cinsindendir (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bir bulanıklık verir. Yarıçap sıfır ise görünüm değişmez.
+Şekil bulanıklığı, şeklin doldurulmasını ve kenarlığını yumuşatarak şekli düzenlenebilir tutar. Şeklin efekt biçiminde [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) metodunu çağırın. Yarıçap, nokta (1/72 inç) cinsinden ölçülür: negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Sıfır yarıçap görünümü değiştirmez.
 
-[getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) ayarı, etkinin görünür sınırlarını kontrol eder. `false` olduğunda bulanıklık, kontur dahil olmak üzere orijinal boyalı sınırlara kırpılır. `true` olduğunda bulanıklık bu sınırların dışına uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
+[getGrow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iblur/#getGrow--) ayarı, etkinin görünür sınırlarını kontrol eder. `false` olduğunda bulanıklık, ana boyanmış sınırlara (kenarlık dahil) kırpılır. `true` olduğunda bulanıklık bu sınırların dışına uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
 
-Aşağıdaki karşılaştırma, aynı doldurma, kontur ve şekil boyutlarını tüm boyunca kullanır. Üst satır `grow = false`; alt satır `grow = true`.
+Aşağıdaki karşılaştırma, aynı doldurmayı, kenarlığı ve şekil boyutlarını tüm sürecin boyunca kullanır. Üst satır `grow = false`; alt satır `grow = true` kullanır.
 
-![Orijinal dikdörtgen, 5 ve 15 puan bulanıklık yarıçaplarıyla, grow devre dışı ve etkin olarak karşılaştırma](shape_blur_comparison.png)
+![Orijinal dikdörtgen, 5 ve 15 nokta bulanıklık yarıçaplarıyla, grow devre dışı ve etkin olarak karşılaştırılır](shape_blur_comparison.png)
 
-Bu Java örneği, turuncu bir dikdörtgen oluşturur, koyu mavi kontur ekler, 5 puanlık bir bulanıklık uygular ve ardından [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) tekrar çağırarak 15 puana yükseltir. Her iki bulanıklaştırılmış durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) çağırarak bulanıklığı kaldırıp şekli kaydeder.
+Bu Java örneği, turuncu bir dikdörtgeni koyu mavi kenarlık ile oluşturur, 5 nokta bulanıklık uygular, ardından aynı şekle tekrar [setBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) çağırarak 15 nokta bulanıklık verir. Her iki bulanık durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableBlurEffect--) çağırarak bulanıklıksız şekli kaydeder.
 
 ```java
 import com.aspose.slides.*;
@@ -319,13 +378,13 @@ try {
 }
 ```
 
-Şekil bulanıklığı, doldurma ve konturu birlikte etkiler. Yumuşak kenarlar efekti şeklin kenarlarını soldururken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm etkileri görüntü içeriği üzerinde çalışır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin efekt formatına bulanıklık uygular.
+Şekil bulanıklığı doldurmayı ve kenarlığı birlikte etkiler. Yumuşak kenarlar efekti, şeklin kenarlarını soluklaştırırken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri, görüntü içeriği üzerinde çalışır; bu örnek şekli bir görüntüye dönüştürmeden doğrudan şeklin efekt biçimine bulanıklık uygular.
 
-## **Doldurma Üst Kaplaması Uygulama**
+## **Dolgu Bindirme Efekti Uygulama**
 
-Bir şeklin [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) yöntemi, temel doldurma ayarlarını döndürür. İkinci bir doldurma eklemek için [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) çağırın. Üst kaplama üzerinden dönen [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) ile elde edilen üst kaplamada [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) kullanarak üst kaplama rengini ayarlayın. [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) yöntemi, iki doldurmanın nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) değeri alır.
+Bir şeklin [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getFillFormat--) metodu, temel dolgu ayarlarını döndürür. İkinci bir dolgu eklemek için [enableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) metodunu çağırın. [getFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) tarafından döndürülen bindirme üzerinde [getFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#getFillFormat--) metodunu kullanarak bindirme rengini ayarlayın. [setBlend](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifilloverlay/#setBlend-int-) metodu, iki dolgunun nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillblendmode/) değerini alır.
 
-Örnek, karşılaştırma için orijinal mavi dikdörtgene sahip kalır. Bir kopyasına katı mercan bir üst kaplama uygular, sonraki kopyada yalnızca harmanlama modunu değiştirir. Son kopyada ise [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) ile üst kaplama kaldırılarak temel doldurma ortaya çıkar.
+Örnek, karşılaştırma için orijinal mavi dikdörtgeni korur. Kopyasına katı mercan bir bindirme uygular, sonraki kopyada yalnızca blend modunu değiştirir. Son kopyada, [disableFillOverlayEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) yöntemi bindirmeyi kaldırarak temel doldurmayı ortaya çıkarır.
 
 ```java
 import com.aspose.slides.*;
@@ -362,20 +421,20 @@ try {
 }
 ```
 
-PowerPoint’te `Multiply` mavi dikdörtgeni karartır, `Screen` ise ışıklandırır. Üst kaplama kaldırıldıktan sonra son dikdörtgen orijinaliyle aynı olur.
+PowerPoint’te `Multiply` mavi dikdörtgeni karartır ve `Screen` aydınlatır. Bindirme kaldırıldıktan sonra son dikdörtgen orijinaliyle aynı olur.
 
-![PowerPoint’te soldan sağa dört dikdörtgen: orijinal mavi, Multiply ile kararmış, Screen ile aydınlatılmış ve üst kaplama kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
+![PowerPoint’te dört dikdörtgen, soldan sağa: orijinal mavi, Multiply ile karartılmış, Screen ile aydınlatılmış ve bindirme kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
 
 ## **SSS**
 
 **Aynı şekle birden fazla efekt uygulayabilir miyim?**
 
-Evet, gölge, yansıma ve parlama gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm elde edebilirsiniz.
+Evet, gölge, yansıma ve parıltı gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm oluşturabilirsiniz.
 
 **Hangi şekillere efekt uygulayabilirim?**
 
-Autoshape’ler, grafikler, tablolar, resimler, SmartArt nesneleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
+Şekiller, otomatik şekiller, grafikler, tablolar, resimler, SmartArt öğeleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
 
-**Gruplandırılmış şekillere efekt uygulayabilir miyim?**
+**Gruplanmış şekillere efekt uygulayabilir miyim?**
 
-Evet, gruplandırılmış şekillere efekt uygulayabilirsiniz. Efekt tüm grup üzerinde uygulanır.
+Evet, grup halindeki şekillere efekt uygulayabilirsiniz. Efekt, tüm grup üzerine uygulanır.

@@ -7,7 +7,7 @@ url: /es/net/shape-effect/
 keywords:
 - efecto de forma
 - efecto de sombra
-- efecto de reflexión
+- efecto de reflejo
 - efecto de resplandor
 - efecto de bordes suaves
 - formato de efecto
@@ -20,15 +20,15 @@ description: "Transforma tus archivos PPT y PPTX con efectos de forma avanzados 
 ---
 ## **Introducción**
 
-Mientras los efectos en PowerPoint pueden usarse para que una forma destaque, difieren de los [rellenos](/slides/es/net/shape-formatting/#gradient-fill) o los contornos. Usando los efectos de PowerPoint, puedes crear reflejos convincentes en una forma, difundir el resplandor de una forma, etc.
+Mientras que los efectos en PowerPoint pueden usarse para que una forma destaque, difieren de los [rellenos](/slides/es/net/shape-formatting/#gradient-fill) o contornos. Con los efectos de PowerPoint, puedes crear reflejos convincentes en una forma, difundir el resplandor de una forma, etc.
 
-![Shape effect](shape-effect.png)
+![Efecto de forma](shape-effect.png)
 
-PowerPoint ofrece seis efectos que pueden aplicarse a las formas. Puedes aplicar uno o varios efectos a una forma.
+PowerPoint ofrece seis efectos que pueden aplicarse a formas. Puedes aplicar uno o varios efectos a una forma.
 
-Algunas combinaciones de efectos lucen mejor que otras. Por este motivo, PowerPoint incluye opciones bajo **Preset**. Las opciones de Preset son esencialmente una combinación conocida de dos o más efectos con buen aspecto. Así, al seleccionar un preset, no tendrás que perder tiempo probando o combinando diferentes efectos para encontrar una buena combinación.
+Algunas combinaciones de efectos lucen mejor que otras. Por esta razón, PowerPoint tiene opciones bajo **Preset**. Las opciones **Preset** son esencialmente una combinación conocida de dos o más efectos con buen aspecto. Así, al seleccionar un predefinido, no tendrás que perder tiempo probando o combinando diferentes efectos para encontrar una buena combinación.
 
-Aspose.Slides proporciona propiedades y métodos bajo la clase [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) que permiten aplicar los mismos efectos a las formas en presentaciones de PowerPoint.
+Aspose.Slides ofrece propiedades y métodos bajo la clase [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) que permiten aplicar los mismos efectos a formas en presentaciones de PowerPoint.
 
 ## **Aplicar un efecto de sombra**
 
@@ -36,7 +36,7 @@ Aspose.Slides para .NET admite sombras externas e internas para las formas. Pued
 
 ### **Aplicar una sombra externa**
 
-Usa una sombra externa para que una tarjeta o panel destaque sobre el fondo de la diapositiva. La sombra se extiende más allá de los bordes de la forma, creando la impresión de que la forma está elevada sobre la diapositiva. Ajusta su color, dirección, distancia y radio de desenfoque para que coincidan con la iluminación y el estilo de tu plantilla.
+Utiliza una sombra externa para que una tarjeta o panel destaque sobre el fondo de la diapositiva. La sombra se extiende más allá de los bordes de la forma, creando la impresión de que la forma está elevada sobre la diapositiva. Ajusta su color, dirección, distancia y radio de desenfoque para que coincidan con la iluminación y el estilo de tu plantilla.
 
 Este código C# muestra cómo aplicar el [efecto de sombra externa](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) a un rectángulo:
 
@@ -57,7 +57,7 @@ shape.EffectFormat.OuterShadowEffect.Direction = 45;
 presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Shadow effect](shadow_effect.png)
+![Efecto de sombra](shadow_effect.png)
 
 #### **Controlar la dirección de la sombra cuando una forma gira**
 
@@ -97,15 +97,15 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-En la segunda diapositiva, la flecha izquierda proyecta su sombra hacia abajo, mientras que la derecha sigue proyectando su sombra hacia la derecha. La dirección configurada permanece en 0° para ambas sombras.
+En la segunda diapositiva, la flecha izquierda proyecta su sombra hacia abajo, mientras que la flecha derecha aún proyecta su sombra hacia la derecha. La dirección configurada permanece en 0° para ambas sombras.
 
-![Representación de PowerPoint antes y después de una rotación de 90°. Ambas sombras comienzan a la derecha. Después de la rotación, la sombra se desplaza debajo de la flecha izquierda y se mantiene a la derecha de la flecha derecha.](arrow-shadow-rotation.png)
+![Representación en PowerPoint antes y después de una rotación de 90°. Ambas sombras comienzan a la derecha. Después de la rotación, la sombra se desplaza debajo de la flecha izquierda y permanece a la derecha de la flecha derecha.](arrow-shadow-rotation.png)
 
 ### **Aplicar una sombra interna**
 
-Al reproducir el estilo visual de una plantilla, usa una sombra interna para dar a una tarjeta o panel una apariencia hundida. Una sombra externa se extiende fuera de la forma y la hace parecer elevada, mientras que una sombra interna sombrea el interior de sus bordes.
+Al reproducir el estilo visual de una plantilla, utiliza una sombra interna para dar a una tarjeta o panel una apariencia hundida. Una sombra externa se extiende fuera de la forma y hace que parezca elevada, mientras que una sombra interna sombrea el interior de sus bordes.
 
-Llama a [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/), luego configura [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Valores más altos generan bordes más suaves.
+Llama a [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/), luego configura [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Los valores mayores producen bordes más suaves.
 
 Este ejemplo C# crea una tarjeta azul claro con una sombra interna gris oscuro y la guarda como archivo PPTX:
 
@@ -134,13 +134,13 @@ presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Rectángulo azul claro con una sombra interna](inner_shadow_effect.png)
 
-Para eliminar la sombra interna, llama a [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) sobre el formato de efectos de la forma.
+Para eliminar la sombra interna, llama a [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) en el formato de efectos de la forma.
 
 ### **Aplicar, cambiar y eliminar una sombra predefinida**
 
-Llama a [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) y establece [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) a un [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) con nombre. Para cambiar de estilo, modifica el preset en la misma forma. Llama a [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) para eliminar la sombra conservando el relleno y el contorno.
+Llama a [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) y establece [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) a un [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) con nombre. Para cambiar de estilo, modifica el predefinido en la misma forma. Llama a [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) para eliminar la sombra mientras preservas el relleno y el contorno.
 
-Este ejemplo mantiene una copia del rectángulo en cada etapa. Ambas sombras están desplazadas 10 puntos. Una dirección de 225° coloca la primera sombra arriba y a la izquierda del rectángulo, y 45° coloca la segunda debajo y a la derecha.
+Este ejemplo mantiene una copia del rectángulo en cada etapa. Ambas sombras se desplazan 10 puntos. Una dirección de 225° coloca la primera sombra por encima y a la izquierda del rectángulo, y 45° coloca la segunda por debajo y a la derecha.
 
 ```csharp
 using System.Drawing;
@@ -182,15 +182,15 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| Original | Primer preset | Segundo preset | Después de eliminar |
+| Original | Primer predefinido | Segundo predefinido | Después de eliminar |
 | :---: | :---: | :---: | :---: |
-| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
+| ![Sin sombra](preset_shadow_original.png) | ![SombraCaídaSuperiorIzquierda](preset_shadow_top_left.png) | ![SombraCaídaInferiorDerecha](preset_shadow_bottom_right.png) | ![Sin sombra después de eliminar](preset_shadow_removed.png) |
 
-## **Aplicar un efecto de reflexión**
+## **Aplicar un efecto de reflejo**
 
-Para aplicar un efecto de reflexión en Aspose.Slides para .NET, puedes añadir una reflexión similar a un espejo a las formas, ajustando parámetros como distancia, transparencia y tamaño. Este efecto mejora la estética de tus presentaciones al dar a las formas un aspecto más pulido y sofisticado. Es fácil de implementar con código sencillo, lo que permite una aplicación rápida en varios elementos para un diseño coherente.
+Para aplicar un efecto de reflejo en Aspose.Slides para .NET, puedes añadir un reflejo similar a un espejo a las formas, ajustando parámetros como distancia, transparencia y tamaño. Este efecto realza la estética de tus presentaciones al dar a las formas un aspecto más pulido y sofisticado. Es fácil de implementar con código sencillo, lo que permite una aplicación rápida en varios elementos para un diseño coherente.
 
-Este código C# muestra cómo aplicar el [efecto de reflexión](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) a una forma:
+Este código C# muestra cómo aplicar el [efecto de reflejo](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) a una forma:
 
 ```c#
 using Aspose.Slides;
@@ -209,11 +209,68 @@ shape.EffectFormat.ReflectionEffect.BlurRadius = 2;
 presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Reflection effect](reflection_effect.png)
+![Efecto de reflejo](reflection_effect.png)
+
+### **Controlar el desvanecimiento del reflejo**
+
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) y [EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) especifican **dónde** comienza y termina el desvanecimiento, como porcentajes de la distancia a lo largo del degradado. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) y [EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) especifican **qué tan opaco** es el reflejo en esas posiciones. Por ejemplo, con posiciones del 0 % y 50 % y opacidades del 80 % y 0 %, el reflejo comienza con una opacidad del 80 % y se vuelve totalmente transparente a mitad del degradado.
+
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) establece el ángulo en el que el reflejo se desplaza respecto a la forma. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) define el ángulo a lo largo del cual cambia la opacidad. El ejemplo coloca los cinco reflejos bajo sus rectángulos y mantiene idénticos su escala, distancia y desenfoque.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![Cinco rectángulos etiquetados en una fila. Los primeros cuatro reflejos se desvanecen hacia abajo y el último se desvanece hacia la derecha.](reflection_fade.png)
+
+La ilustración muestra los cinco ajustes de izquierda a derecha.
+
+- **Base.** La opacidad disminuye del 80 % al 0 % a lo largo de toda la altura del reflejo.
+- **Inicio tardío.** La mitad superior permanece al 80 % de opacidad. El desvanecimiento comienza a mitad de altura.
+- **Fin temprano.** El reflejo alcanza el 0 % de opacidad a mitad de altura, dejando la mitad inferior transparente.
+- **Opacidades diferentes.** El desvanecimiento cubre toda la altura, comenzando al 50 % de opacidad y terminando al 25 %, por lo que el borde inferior sigue visible.
+- **Desvanecimiento horizontal.** Compara el último rectángulo con la base a la izquierda. Ambos reflejos están desplazados hacia abajo a 90 °. Cambiar el ángulo de desvanecimiento de 90 ° a 0 ° gira el degradado hacia la derecha.
 
 ## **Aplicar un efecto de resplandor**
 
-Para aplicar un efecto de resplandor a una forma en Aspose.Slides para .NET, puedes añadir un aura suave y luminosa alrededor de las formas, ajustando propiedades como color y tamaño. Este efecto ayuda a que las formas destaquen y añade un elemento visual atractivo a tu presentación. Es fácil de implementar con código mínimo, mejorando el aspecto general de tus diapositivas.
+Para aplicar un efecto de resplandor a una forma en Aspose.Slides para .NET, puedes añadir un aura suave y luminosa alrededor de las formas, ajustando propiedades como el color y el tamaño. Este efecto ayuda a que las formas destaquen y añade un elemento visual atractivo y llamativo a tu presentación. Es fácil de implementar con código mínimo, mejorando el aspecto general de tus diapositivas.
 
 Este código C# muestra cómo aplicar el [efecto de resplandor](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) a una forma:
 
@@ -233,11 +290,11 @@ shape.EffectFormat.GlowEffect.Radius = 15;
 presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Glow effect](glow_effect.png)
+![Efecto de resplandor](glow_effect.png)
 
 ## **Aplicar un efecto de bordes suaves**
 
-Para aplicar un efecto de bordes suaves en Aspose.Slides para .NET, puedes crear una transición difusa y suave alrededor de los bordes de una forma. Este efecto aporta un aspecto más sutil y refinado, perfecto para diseños que requieren una apariencia delicada. Puedes ajustar fácilmente parámetros como el radio para conseguir el efecto deseado en diversas formas de tu presentación.
+Para aplicar un efecto de bordes suaves en Aspose.Slides para .NET, puedes crear una transición lisa y difuminada alrededor de los bordes de una forma. Este efecto aporta un aspecto más sutil y refinado, perfecto para diseños que requieren una apariencia delicada y suave. Puedes ajustar fácilmente parámetros como el radio para conseguir el efecto deseado en distintas formas de tu presentación.
 
 Este código C# muestra cómo aplicar los [bordes suaves](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) a una forma:
 
@@ -255,19 +312,19 @@ shape.EffectFormat.SoftEdgeEffect.Radius = 8;
 presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 ```
 
-![Soft edges effect](soft_edges_effect.png)
+![Efecto de bordes suaves](soft_edges_effect.png)
 
 ## **Aplicar un efecto de desenfoque**
 
-Utiliza el desenfoque de forma para suavizar el relleno y el contorno de una forma manteniéndola editable. Llama a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) sobre el formato de efectos de la forma. El radio se mide en puntos (1/72 de pulgada): usa un valor no negativo, y valores mayores producen un desenfoque más intenso. Un radio de cero deja la apariencia sin cambios.
+Utiliza desenfoque de forma para suavizar el relleno y el contorno de una forma manteniéndola editable. Llama a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) en el formato de efectos de la forma. El radio se mide en puntos (1/72 de pulgada): usa un valor no negativo, y los valores mayores producen un desenfoque más intenso. Un radio de cero deja la apariencia sin cambios.
 
-La configuración [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) controla los límites visibles del efecto. Con `false`, el desenfoque se recorta a los límites originales pintados, incluido el contorno. Con `true`, el desenfoque puede extenderse más allá de esos límites. Ninguna de las dos opciones modifica la posición o dimensiones de la forma.
+La configuración [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) controla los límites visibles del efecto. Con `false`, el desenfoque se recorta a los límites pintados originales, incluido el contorno. Con `true`, el desenfoque puede extenderse más allá de esos límites. Ninguna configuración altera la posición o dimensiones de la forma.
 
 La comparación a continuación utiliza el mismo relleno, contorno y dimensiones de forma en todo momento. La fila superior usa `grow = false`; la fila inferior usa `grow = true`.
 
 ![Rectángulo original comparado con radios de desenfoque de 5 y 15 puntos, con grow desactivado y activado](shape_blur_comparison.png)
 
-Este ejemplo C# crea un rectángulo naranja con contorno azul oscuro, aplica un desenfoque de 5 puntos y luego lo actualiza a un desenfoque de 15 puntos llamando nuevamente a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/). Guarda ambos estados desenfocados, luego llama a [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) y guarda la forma sin desenfoque.
+Este ejemplo C# crea un rectángulo naranja con un contorno azul oscuro, aplica un desenfoque de 5 puntos y luego lo actualiza a un desenfoque de 15 puntos llamando nuevamente a [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/). Guarda ambos estados desenfocados, luego llama a [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) y guarda la forma sin desenfoque.
 
 ```csharp
 using System.Drawing;
@@ -294,13 +351,13 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-El desenfoque de forma afecta tanto al relleno como al contorno. Un efecto de bordes suaves desvanece los bordes de la forma, mientras que el desenfoque de sombra suaviza solo la sombra. Los efectos de transformación de imagen actúan sobre el contenido de la imagen; este ejemplo aplica el desenfoque directamente al formato de efectos de la forma sin convertirla en una imagen.
+El desenfoque de forma afecta tanto al relleno como al contorno. Un efecto de bordes suaves difumina los bordes de la forma, mientras que el desenfoque de sombra suaviza solo la sombra. Los efectos de transformación de imagen operan sobre el contenido de la imagen; este ejemplo aplica el desenfoque directamente al formato de efectos de la forma sin convertirla en una imagen.
 
 ## **Aplicar una superposición de relleno**
 
-El [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) de una forma define su relleno base. Llama a [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) para añadir un segundo relleno. Usa el [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) del [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) para establecer el color de la superposición. Su propiedad [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) acepta un valor de [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) que controla cómo se combinan los dos rellenos.
+El [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) de una forma define su relleno base. Llama a [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) para añadir un segundo relleno. Utiliza el [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) del [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) para establecer el color de la superposición. Su propiedad [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) recibe un valor [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) que controla cómo se combinan los dos rellenos.
 
-El ejemplo conserva el rectángulo azul original para la comparación. Aplica una superposición coral sólida a una copia, luego cambia solo el modo de fusión en la siguiente copia. En la última copia, [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) elimina la superposición para revelar el relleno base.
+El ejemplo conserva el rectángulo azul original para la comparación. Aplica una superposición de coral sólido a una copia, luego cambia solo el modo de fusión en la siguiente copia. En la última copia, [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) elimina la superposición para revelar el relleno base.
 
 ```csharp
 using System.Drawing;
@@ -334,15 +391,15 @@ removed.EffectFormat.DisableFillOverlayEffect();
 presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
 ```
 
-En PowerPoint, `Multiply` oscurece el rectángulo azul y `Screen` lo aclara. Después de quitar la superposición, el último rectángulo coincide con el original.
+En PowerPoint, `Multiply` oscurece el rectángulo azul y `Screen` lo aclara. Después de eliminar la superposición, el último rectángulo coincide con el original.
 
-![Cuatro rectángulos en PowerPoint, de izquierda a derecha: azul original, oscurecido con Multiply, aclarado con Screen y azul de nuevo tras eliminar la superposición](fill_overlay_comparison.png)
+![Cuatro rectángulos en PowerPoint, de izquierda a derecha: azul original, oscurecido con Multiply, aclarado con Screen y azul nuevamente después de eliminar la superposición](fill_overlay_comparison.png)
 
 ## **Preguntas frecuentes**
 
 **¿Puedo aplicar varios efectos a la misma forma?**
 
-Sí, puedes combinar diferentes efectos, como sombra, reflexión y resplandor, en una única forma para crear una apariencia más dinámica.
+Sí, puedes combinar diferentes efectos, como sombra, reflejo y resplandor, en una sola forma para crear una apariencia más dinámica.
 
 **¿A qué formas puedo aplicar efectos?**
 

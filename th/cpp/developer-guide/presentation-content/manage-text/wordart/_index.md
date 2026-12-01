@@ -7,28 +7,28 @@ url: /th/cpp/wordart/
 keywords:
 - WordArt
 - สร้าง WordArt
-- แม่แบบ WordArt
+- เทมเพลต WordArt
 - เอฟเฟกต์ WordArt
 - เอฟเฟกต์เงา
 - เอฟเฟกต์การสะท้อน
-- เอฟเฟกต์แสงเรืองแสง
-- การแปลง WordArt
-- เอฟเฟกต์ 3 มิติ
+- เอฟเฟกต์เรืองแสง
+- การแปลงรูป WordArt
+- เอฟเฟกต์ 3D
 - เอฟเฟกต์เงานอก
 - เอฟเฟกต์เงาภายใน
 - C++
 - Aspose.Slides
-description: "สร้างและปรับแต่งเอฟเฟกต์ WordArt ใน Aspose.Slides สำหรับ C++. คู่มือขั้นตอนนี้ช่วยให้นักพัฒนาปรับปรุงงานนำเสนอด้วยข้อความระดับมืออาชีพใน C++."
+description: "สร้างและปรับแต่งเอฟเฟกต์ WordArt ใน Aspose.Slides for C++. คู่มือขั้นตอนนี้ช่วยให้นักพัฒนาปรับปรุงการนำเสนอด้วยข้อความระดับมืออาชีพใน C++."
 ---
 ## **ภาพรวม**
 
-WordArt effects ช่วยให้คุณจัดรูปแบบข้อความด้วยการเติมสี, เส้นขอบ, เงา, การสะท้อน, แสงเรืองแสง, การแปลงรูปแบบ, และการจัดรูปแบบ 3 มิติ บทความนี้อธิบายวิธีสร้างและปรับแต่งเอฟเฟกต์เหล่านี้ในงานนำเสนอ PowerPoint ด้วย Aspose.Slides for C++ โดยไม่ต้องติดตั้ง Microsoft Office
+เอฟเฟกต์ WordArt ช่วยให้คุณจัดรูปแบบข้อความด้วยการเติมสี, ขอบ, เงา, การสะท้อน, การเรืองแสง, การแปลงรูป และการจัดรูปแบบ 3D บทความนี้อธิบายวิธีสร้างและปรับแต่งเอฟเฟกต์เหล่านี้ในงานนำเสนอ PowerPoint โดยใช้ Aspose.Slides for C++ โดยไม่จำเป็นต้องติดตั้ง Microsoft Office.
 
-## **สร้างแม่แบบ WordArt อย่างง่ายและนำไปใช้กับข้อความ**
+## **สร้างเทมเพลต WordArt อย่างง่ายและนำไปใช้กับข้อความ**
 
-ตัวอย่างต่อไปนี้สร้างสไตล์ WordArt อย่างง่ายโดยกำหนดข้อความ, แบบอักษร, การเติมลวดลาย, และเส้นขอบ
+ตัวอย่างต่อไปนี้สร้างสไตล์ WordArt อย่างง่ายโดยกำหนดข้อความ, แบบอักษร, การเติมลวดลาย, และขอบ.
 
-แต่ละตัวอย่างสร้างการนำเสนอใหม่และเพิ่มสี่เหลี่ยมผืนผ้าลงในสไลด์แรก; ไม่ต้องใช้ไฟล์อินพุต ตัวอย่างแรกกำหนดข้อความเป็น "Aspose.Slides" ตำแหน่งและขนาดของรูปร่างจะวัดเป็นหน่วยจุด:
+แต่ละตัวอย่างจะสร้างงานนำเสนอใหม่และเพิ่มสี่เหลี่ยมผืนผ้าไปยังสไลด์แรก; ไม่จำเป็นต้องใช้ไฟล์อินพุต. ตัวอย่างแรกตั้งข้อความเป็น "Aspose.Slides". รูปแบบหัวข้อและมิติของรูปร่างวัดเป็นจุด:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-ตั้งแบบอักษรเป็น Arial Black ขนาด 36 จุดเพื่อให้รูปแบบเด่นชัดขึ้น:
+ตั้งค่าแบบอักษรเป็น Arial Black ขนาด 36 จุดเพื่อทำให้การจัดรูปแบบเด่นชัดยิ่งขึ้น:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-ใช้ลายแบบ [SmallGrid](https://reference.aspose.com/slides/th/cpp/aspose.slides/patternstyle/) ที่มีสีพื้นหน้าเป็นสีส้มเข้มและพื้นหลังสีขาว จากนั้นเพิ่มเส้นขอบข้อความสีดำที่ความกว้าง 1 จุด:
+ใช้ลวดลาย [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) พร้อมสีหน้าสีส้มเข้มและพื้นหลังสีขาว, จากนั้นเพิ่มขอบข้อความสีดำที่ความกว้าง 1 จุด:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -140,17 +140,17 @@ lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 
 ข้อความที่ได้:
 
-![The simple WordArt template](WordArt_template.png)
+![เทมเพลต WordArt อย่างง่าย](WordArt_template.png)
 
-## **ใช้เอฟเฟกต์ WordArt อื่นๆ**
+## **ใช้เอฟเฟกต์ WordArt อื่น ๆ**
 
-ตัวอย่างต่อไปนี้แสดงวิธีนำเอาเงา, การสะท้อน, แสงเรืองแสง, การแปลงรูปแบบ, และเอฟเฟกต์ 3 มิติ ไปใช้กับข้อความ
+ตัวอย่างต่อไปนี้สาธิตวิธีการใช้เงา, การสะท้อน, การเรืองแสง, การแปลงรูป, และเอฟเฟกต์ 3D กับข้อความ.
 
 ### **ใช้เอฟเฟกต์เงานอก**
 
-เงานอกเพิ่มความลึกโดยวางเงาที่ด้านหลังข้อความ คุณสามารถปรับแต่งสี, ทิศทาง, ระยะทาง, รัศมีเบลอ, สเกล, และการเอียงของเงาได้
+เงานอกเพิ่มความลึกโดยวางเงาไว้ด้านหลังข้อความ คุณสามารถปรับแต่งสี, ทิศทาง, ระยะ, รัศมีเบลอ, สเกล, และการเอียงของเงาได้.
 
-ตัวอย่างนี้เรียกใช้ [EnableOuterShadowEffect](https://reference.aspose.com/slides/th/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) และตั้งค่าเงาสีดำที่มีรัศมีเบลอ 4 จุด, ทิศทาง 230 องศา, ระยะ 30 จุด ค่าสเกล 100 จะรักษาขนาดเงาไว้, ขณะที่การเอียงแนวนอนทำให้เงาเอียง 20 องศา การแปลงอัลฟ่า ตั้งค่าความทึบที่ 32%:
+ตัวอย่างนี้เรียกใช้ [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) และตั้งค่าเงาสีดำที่มีรัศมีเบลอ 4 จุด, ทิศทาง 230 องศา, และระยะ 30 จุด ค่า Scale ที่ 100 จะคงขนาดเงาไว้, ส่วนการเอียงแนวนอนทำให้เงาเอียง 20 องศา การแปลงอัลฟ่า ตั้งค่าโปร่งใสเป็น 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -203,20 +203,18 @@ outerShadowEffect->set_SkewVertical(0);
 outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOperation::SetAlpha, 0.32f);
 ```
 
-ข้อความที่ได้:
-
-![The Outer Shadow effect](outer_shadow_effect.png)
+![เอฟเฟกต์เงานอก](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- เมื่อใช้เงานอกและเงาตั้งล่วงหน้าร่วมกัน จะใช้เฉพาะเงานอกเท่านั้น
-- หากใช้เงานอกและเงาภายในพร้อมกัน ผลลัพธ์จะขึ้นกับเวอร์ชันของ PowerPoint ตัวอย่างเช่น ใน PowerPoint 2013 เอฟเฟกต์จะถูกเพิ่มเป็นสองเท่า ในขณะที่ใน PowerPoint 2007 จะใช้เฉพาะเงานอกเท่านั้น
+- เมื่อมีการใช้เงานอกและเงาตั้งล่วงหน้าพร้อมกัน, เงานอกเท่านั้นจะถูกนำมาใช้.
+- หากใช้เงานอกและเงาภายในพร้อมกัน, ผลลัพธ์จะขึ้นอยู่กับเวอร์ชันของ PowerPoint. ตัวอย่างเช่น, ใน PowerPoint 2013, เอฟเฟกต์จะถูกบวกสองเท่า, ในขณะที่ PowerPoint 2007, เงานอกเท่านั้นจะถูกนำมาใช้.
 {{% /alert %}}
 
 ### **ใช้เอฟเฟกต์การสะท้อน**
 
-การสะท้อนสร้างสำเนาแบบประทับของข้อความ ปรับตำแหน่ง, สเกล, เบลอ, และความทึบเพื่อควบคุมลักษณะการแสดงผล
+การสะท้อนสร้างสำเนาแบบกระจกของข้อความ ปรับตำแหน่ง, สเกล, เบลอ, และความโปร่งใสเพื่อควบคุมลักษณะของมัน.
 
-ตัวอย่างนี้เรียกใช้ [EnableReflectionEffect](https://reference.aspose.com/slides/th/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) และพลิกการสะท้อนในแนวตั้งโดยสเกล -100% ใช้รัศมีเบลอ 0.5 จุดและระยะ 4.72 จุด ความทึบลดลงจาก 60% ถึง 0.9% ระหว่างตำแหน่ง 0% ถึง 60% ของการสะท้อน:
+ตัวอย่างนี้เรียกใช้ [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) และพลิกการสะท้อนในแนวตั้งโดยสเกล -100% ใช้รัศมีเบลอ 0.5 จุดและระยะ 4.72 จุด ความโปร่งใสลดจาก 60% เหลือ 0.9% ระหว่างตำแหน่ง 0% ถึง 60% ตลอดการสะท้อน:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -266,15 +264,15 @@ reflectionEffect->set_EndReflectionOpacity(0.9f);
 reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 ```
 
-ข้อความที่ได้:
+![เอฟเฟกต์การสะท้อน](reflection_effect.png)
 
-![The Reflection effect](reflection_effect.png)
+สำหรับการเปรียบเทียบภาพของตำแหน่งไล่สี, ค่าความโปร่งใส, และมุมการไล่สี, ดูที่ [ควบคุมการจางของการสะท้อน](/slides/th/cpp/shape-effect/#control-the-reflection-fade).
 
-### **ใช้เอฟเฟกต์แสงเรืองแสง**
+### **ใช้เอฟเฟกต์การเรืองแสง**
 
-แสงเรืองแสงเพิ่มเส้นขอบสีอ่อนรอบข้อความ ปรับสี, ความทึบ, และรัศมีเพื่อควบคุมเอฟเฟกต์
+การเรืองแสงเพิ่มขอบสีอ่อนรอบข้อความ ปรับสี, ความโปร่งใส, และรัศมีเพื่อควบคุมเอฟเฟกต์.
 
-ตัวอย่างนี้เรียกใช้ [EnableGlowEffect](https://reference.aspose.com/slides/th/cpp/aspose.slides/ieffectformat/enablegloweffect/) และใช้แสงเรืองแสงสีแดงที่ความทึบ 54% และรัศมี 7 จุด:
+ตัวอย่างนี้เรียกใช้ [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) และใช้การเรืองแสงสีแดงที่ความโปร่งใส 54% และรัศมี 7 จุด:
 
 ```cpp
 #include <drawing/color.h>
@@ -290,7 +288,7 @@ reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 #include <DOM/IPortion.h>
 #include <DOM/IPortionCollection.h>
 #include <DOM/IPortionFormat.h>
-#include <DOM/IShapeCollection.h>
+<DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ITextFrame.h>
 #include <DOM/Presentation.h>
@@ -321,15 +319,13 @@ glowEffect->get_Color()->get_ColorTransform()->Add(ColorTransformOperation::SetA
 glowEffect->set_Radius(7);
 ```
 
-ข้อความที่ได้:
+![เอฟเฟกต์การเรืองแสง](glow_effect.png)
 
-![The Glow effect](glow_effect.png)
+### **ใช้การแปลงรูป WordArt**
 
-### **ใช้การแปลง WordArt**
+การแปลงรูป WordArt ทำให้บล็อกข้อความบิด, ยืด, หรือบิดเบี้ยว.
 
-การแปลง WordArt จะดัด, ยืด, หรือบิดบล็อกข้อความ
-
-ตั้งค่า [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/th/cpp/aspose.slides/itextframeformat/set_transform/) เป็น [ArchUpPour](https://reference.aspose.com/slides/th/cpp/aspose.slides/textshapetype/) เพื่อโค้งกรอบข้อความทั้งหมดขึ้นด้านบน:
+ตั้งค่า [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) เป็น [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) เพื่อบิดกรอบข้อความทั้งหมดให้โค้งขึ้นด้านบน:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -353,19 +349,17 @@ textFrame->set_Text(u"Aspose.Slides");
 textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 ```
 
-ข้อความที่ได้:
-
-![The WordArt transformation](transform_effect.png)
+![การแปลงรูป WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for C++ มีชุดของ [ประเภทการแปลง](https://reference.aspose.com/slides/th/cpp/aspose.slides/textshapetype/) ที่กำหนดล่วงหน้า
+Aspose.Slides for C++ มีชุดของ [ประเภทการแปลง](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **ใช้เอฟเฟกต์ 3 มิติกับรูปร่างและข้อความ**
+### **ใช้เอฟเฟกต์ 3D กับรูปร่างและข้อความ**
 
-คุณสามารถนำเอฟเฟกต์ 3 มิติไปใช้กับรูปร่างหรือข้อความของมันได้ การทำบีเวิล, การดันออก, แสงสว่าง, และการตั้งค่ากล้องจะควบคุมลักษณะที่ได้
+คุณสามารถใช้เอฟเฟกต์ 3D กับรูปร่างหรือกับข้อความของมันได้ การตัดมุม, การดันออก, การจัดแสง, และการตั้งค่ากล้องจะควบคุมลักษณะที่ได้.
 
-ตัวอย่างต่อไปนี้ใช้ [IThreeDFormat](https://reference.aspose.com/slides/th/cpp/aspose.slides/ithreedformat/) เพื่อเพิ่มบีเวลแบบวงกลม, การดันออกสีส้ม, และเส้นขอบสีแดงเข้มให้กับสี่เหลี่ยมมิติ การวัดขนาดบีเวล, ความสูงการดันออก, ความกว้างเส้นขอบ, และความลึกทั้งหมดเป็นหน่วยจุด วัสดุพลาสติก, แสงสมดุลที่หมุน 40 องศารอบแกน Z, และกล้องแบบมุมมองทำให้รูปร่างมีลักษณะดังกล่าว:
+ตัวอย่างต่อไปนี้ใช้ [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) เพื่อเพิ่มการตัดมุมเป็นวงกลม, การดันออกสีส้ม, และขอบสีแดงเข้มให้กับสี่เหลี่ยม มิติของการตัดมุม, ความสูงของการดันออก, ความกว้างของขอบ, และความลึกวัดเป็นจุด วัสดุพลาสติก, การจัดแสงสมดุลที่หมุน 40 องศารอบแกน Z, และกล้องมุมมองกำหนดลักษณะของมัน:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -422,11 +416,9 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-รูปร่างที่ได้:
+![เอฟเฟกต์ 3D ของรูปร่าง](shape_3D_effect.png)
 
-![The shape 3D effect](shape_3D_effect.png)
-
-ตัวอย่างนี้ใช้การจัดรูปแบบ 3 มิติที่คล้ายกันกับข้อความผ่าน [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/th/cpp/aspose.slides/itextframeformat/get_threedformat/). บีเวลขนาดเล็กทำให้ขอบตัวอักษรมีรูปร่าง, ส่วนการดันออกและแสงสว่างให้ข้อความมีความลึก:
+ตัวอย่างนี้ใช้การจัดรูปแบบ 3D ที่คล้ายกันกับข้อความผ่าน [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). การตัดมุมขนาดเล็กทำให้ขอบตัวอักษรคม, ขณะเดียวกันการดันออกและการจัดแสงให้ความลึกกับข้อความ:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -486,36 +478,34 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-ข้อความที่ได้:
-
-![The text 3D effect](text_3D_effect.png)
+![เอฟเฟกต์ 3D ของข้อความ](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-การใช้เอฟเฟกต์ 3 มิติกับข้อความหรือรูปร่างของมัน—และการโต้ตอบระหว่างเอฟเฟกต์เหล่านี้—ถูกกำหนดโดยกฎเฉพาะ พิจารณาฉากที่เกี่ยวข้องกับข้อความและรูปร่างที่บรรจุข้อความนั้น เอฟเฟกต์ 3 มิติรวมถึงการแสดงผล 3 มิติของวัตถุและฉากที่วัตถุตั้งอยู่
+การใช้เอฟเฟกต์ 3D กับข้อความหรือรูปร่างของมัน—และการโต้ตอบระหว่างเอฟเฟกต์เหล่านี้—ถูกกำหนดโดยกฎเฉพาะ พิจารณาฉากที่เกี่ยวข้องกับทั้งข้อความและรูปร่างที่บรรจุข้อความนั้น เอฟเฟกต์ 3D ประกอบด้วยการแสดงผล 3D ของวัตถุและฉากที่ตั้งไว้
 
-- หากมีการกำหนดฉากทั้งสำหรับรูปร่างและข้อความ ฉากของรูปร่างจะมีลำดับความสำคัญก่อนและฉากของข้อความจะถูกละเลย
-- หากรูปร่างไม่มีฉากของตนเองแต่มีการแสดงผล 3 มิติ จะใช้ฉากของข้อความ
-- หากรูปร่างไม่มีเอฟเฟกต์ 3 มิติเลย จะถือว่าเป็นแบนและเอฟเฟกต์ 3 มิติจะใช้กับข้อความเท่านั้น
+- หากตั้งฉากสำหรับทั้งรูปร่างและข้อความ, ฉากของรูปร่างจะมีลำดับความสำคัญและฉากของข้อความจะถูกละเลย.
+- หากรูปร่างไม่มีฉากของตนเองแต่มีการแสดงผล 3D, จะใช้ฉากของข้อความ.
+- หากรูปร่างไม่มีเอฟเฟกต์ 3D เลย, จะถือว่าเป็นแบนและเอฟเฟกต์ 3D จะใช้เฉพาะกับข้อความ.
 
-พฤติกรรมเหล่านี้สัมพันธ์กับเมธอด [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/th/cpp/aspose.slides/ithreedformat/get_lightrig/) และ [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/th/cpp/aspose.slides/ithreedformat/get_camera/) 
+พฤติกรรมเหล่านี้เกี่ยวข้องกับเมธอด [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) และ [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-เพื่อให้ข้อความคงอยู่ในลักษณะแบนและอ่านง่ายพร้อมกับคงการจัดรูปแบบ 3 มิติของรูปร่าง ดูที่ [Keep Text Flat on a 3D Shape](/slides/th/cpp/3d-presentation/) เพื่อเปรียบเทียบการตั้งค่าทั้งสองและตัวอย่าง C++ ครบถ้วน
+เพื่อให้ข้อความแบนและอ่านง่ายขณะยังคงรักษาการจัดรูปแบบ 3D ของรูปร่าง, ดูที่ [ทำให้ข้อความแบนบนรูปแบบ 3D](/slides/th/cpp/3d-presentation/) เพื่อเปรียบเทียบการตั้งค่าทั้งสองและตัวอย่าง C++ ฉบับเต็ม.
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถใช้เอฟเฟกต์ WordArt กับฟอนต์หรือสคริปต์ที่ต่างกัน (เช่น อาหรับ, จีน) ได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์ WordArt กับฟอนต์หรือสคริปต์ต่าง ๆ (เช่น อาหรับ, จีน) ได้หรือไม่?**
 
-ใช่, Aspose.Slides for C++ รองรับ Unicode และทำงานกับฟอนต์และสคริปต์หลักทั้งหมด เอฟเฟกต์ WordArt เช่น เงา, เติมสี, และเส้นขอบสามารถใช้ได้โดยไม่คำนึงถึงภาษา แม้ว่าการมีฟอนต์และการเรนเดอร์อาจพึ่งพาฟอนต์ระบบ
+ใช่, Aspose.Slides for C++ รองรับ Unicode และทำงานร่วมกับฟอนต์และสคริปต์หลักทั้งหมด เอฟเฟกต์ WordArt เช่น เงา, การเติมสี, และขอบสามารถใช้ได้โดยไม่คำนึงถึงภาษา แม้ว่าความพร้อมใช้งานของฟอนต์และการเรนเดอร์อาจขึ้นอยู่กับฟอนต์ในระบบ.
 
-**ฉันสามารถใช้เอฟเฟกต์ WordArt กับองค์ประกอบในมาสเตอร์สไลด์ได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์ WordArt กับองค์ประกอบของสไลด์มาสเตอร์ได้หรือไม่?**
 
-ได้, คุณสามารถใช้เอฟเฟกต์ WordArt กับรูปร่างในมาสเตอร์สไลด์ รวมถึงตัวยาวหัวข้อ, พื้นล่าง, หรือข้อความพื้นหลัง การเปลี่ยนแปลงที่ทำในเค้าโครงมาสเตอร์จะสะท้อนไปยังสไลด์ที่เกี่ยวข้องทั้งหมด
+ได้, คุณสามารถใช้เอฟเฟกต์ WordArt กับรูปร่างบนสไลด์มาสเตอร์ได้ รวมถึงตัวเก็บตำแหน่งหัวเรื่อง, เทมเพลตส่วนท้าย, หรือข้อความพื้นหลัง การเปลี่ยนแปลงในเค้าโครงมาสเตอร์จะสะท้อนไปยังสไลด์ทั้งหมดที่เกี่ยวข้อง.
 
-**เอฟเฟกต์ WordArt มีผลต่อขนาดไฟล์งานนำเสนอหรือไม่?**
+**เอฟเฟกต์ WordArt มีผลต่อขนาดไฟล์ของงานนำเสนอหรือไม่?**
 
-มีเล็กน้อย. เอฟเฟกต์ WordArt เช่น เงา, แสงเรืองแสง, และการเติมแบบไล่สีอาจทำให้ขนาดไฟล์เพิ่มขึ้นเล็กน้อยเนื่องจากเมตาดาต้าการจัดรูปแบบที่เพิ่มเข้ามา แต่ความแตกต่างมักไม่มีนัยสำคัญ
+มีผลเล็กน้อย. เอฟเฟกต์ WordArt เช่น เงา, การเรืองแสง, และการเติมสีไล่ระดับอาจเพิ่มขนาดไฟล์เล็กน้อยเนื่องจากเมตาดาต้าเพิ่มขึ้น แต่ส่วนต่างมักไม่มีนัยสำคัญ.
 
-**ฉันสามารถดูตัวอย่างผลของเอฟเฟกต์ WordArt ได้โดยไม่ต้องบันทึกงานนำเสนอหรือไม่?**
+**ฉันสามารถดูตัวอย่างผลของเอฟเฟกต์ WordArt โดยไม่บันทึกงานนำเสนอได้หรือไม่?**
 
-ได้, คุณสามารถเรนเดอร์สไลด์ที่มี WordArt เป็นภาพ (เช่น PNG, JPEG) โดยใช้ [ISlide::GetImage](https://reference.aspose.com/slides/th/cpp/aspose.slides/islide/getimage/), หรือเรนเดอร์รูปร่างเดี่ยวโดยใช้ [IShape::GetImage](https://reference.aspose.com/slides/th/cpp/aspose.slides/ishape/getimage/). วิธีนี้ทำให้คุณดูตัวอย่างผลในหน่วยความจำหรือบนหน้าจอก่อนบันทึกหรือส่งออกงานนำเสนอเต็มรูปแบบ
+ได้, คุณสามารถเรนเดอร์สไลด์ที่มี WordArt เป็นภาพ (เช่น PNG, JPEG) ด้วย [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), หรือเรนเดอร์รูปร่างแต่ละชิ้นด้วย [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). วิธีนี้ทำให้คุณดูตัวอย่างผลลัพธ์ในหน่วยความจำหรือบนหน้าจอก่อนบันทึกหรือส่งออกงานนำเสนอเต็มรูปแบบ.

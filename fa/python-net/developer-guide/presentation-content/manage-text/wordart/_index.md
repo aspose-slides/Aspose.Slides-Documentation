@@ -10,25 +10,25 @@ keywords:
 - قالب WordArt
 - افکت WordArt
 - افکت سایه
-- افکت بازتاب
-- افکت درخشندگی
+- افکت انعکاس
+- افکت تابش
 - تبدیل WordArt
-- افکت 3بعدی
+- افکت 3D
 - افکت سایه خارجی
 - افکت سایه داخلی
-- Python
+- پایتون
 - Aspose.Slides
 description: "ایجاد و سفارشی‌سازی افکت‌های WordArt در Aspose.Slides برای پایتون از طریق .NET. این راهنمای گام‌به‌گام به توسعه‌دهندگان کمک می‌کند تا ارائه‌ها را با متن حرفه‌ای در پایتون ارتقا دهند."
 ---
-## **بررسی کلی**
+## **نمای کلی**
 
-افکت‌های WordArt به شما امکان می‌دهند متن را با پر کردن‌ها، خطوط حاشیه، سایه‌ها، بازتاب‌ها، درخشندگی، تبدیل‌ها و فرمت‌بندی‌های 3بعدی سبک‌دهی کنید. این مقاله نحوه ایجاد و سفارشی‌سازی این افکت‌ها را در ارائه‌های PowerPoint با استفاده از Aspose.Slides برای Python از طریق .NET، بدون نصب Microsoft Office، توضیح می‌دهد.
+افکت‌های WordArt به شما امکان می‌دهند متن را با پرکننده‌ها، خطوط دور، سایه‌ها، انعکاس‌ها، تابش، تبدیل‌ها و قالب‌بندی 3D سبک‌بندی کنید. این مقاله توضیح می‌دهد چگونه این افکت‌ها را در ارائه‌های PowerPoint با استفاده از Aspose.Slides برای Python via .NET ایجاد و سفارشی‌سازی کنید، بدون نیاز به نصب Microsoft Office.
 
-## **ایجاد یک قالب ساده WordArt و اعمال آن بر متن**
+## **ایجاد یک قالب WordArt ساده و اعمال آن بر متن**
 
-مثال‌های زیر یک سبک ساده WordArt را با تنظیم متن، قلم، پر کردن الگو و حاشیه ایجاد می‌کنند.
+مثال‌های زیر یک سبک WordArt ساده را با تنظیم متن، قلم، پرکننده الگو و خطوط دور می‌سازند.
 
-هر مثال یک ارائه جدید ایجاد می‌کند و یک مستطیل را به اسلاید اول آن اضافه می‌کند؛ نیازی به فایل ورودی نیست. مثال اول متن را به "Aspose.Slides" تنظیم می‌کند. موقعیت و ابعاد شکل بر حسب نقطه اندازه‌گیری می‌شوند:
+هر مثال یک ارائهٔ جدید ایجاد می‌کند و یک مستطیل به اسلاید اول آن اضافه می‌کند؛ نیازی به فایل ورودی نیست. مثال اول متن را به «Aspose.Slides» تنظیم می‌کند. موقعیت و ابعاد شکل به پوینت اندازه‌گیری می‌شود:
 
 ```python
 import aspose.slides as slides
@@ -43,7 +43,7 @@ with slides.Presentation() as presentation:
     portion.text = "Aspose.Slides"
 ```
 
-قلم را به Arial Black با اندازه 36 نقطه تنظیم کنید تا فرمت‌بندی برجسته‌تر باشد:
+قلم را به Arial Black با اندازهٔ 36 پوینت تنظیم کنید تا قالب‌بندی واضح‌تر شود:
 
 ```python
 import aspose.slides as slides
@@ -59,7 +59,7 @@ with slides.Presentation() as presentation:
     portion.portion_format.font_height = 36
 ```
 
-یک الگوی [SMALL_GRID](https://reference.aspose.com/slides/fa/python-net/aspose.slides/patternstyle/) با پیش‌زمینه نارنجی تیره و پس‌زمینه سفید اعمال کنید، سپس یک حاشیه متن سیاه با عرض 1 نقطه اضافه کنید:
+یک الگوی [SMALL_GRID](https://reference.aspose.com/slides/python-net/aspose.slides/patternstyle/) با پیش‌زمینه نارنجی تیره و پس‌زمینه سفید اعمال کنید، سپس یک خطوط دور متن سیاه با عرض 1 پوینت اضافه کنید:
 
 ```python
 import aspose.slides as slides
@@ -87,17 +87,17 @@ with slides.Presentation() as presentation:
 
 متن حاصل:
 
-![The simple WordArt template](WordArt_template.png)
+![قالب ساده WordArt](WordArt_template.png)
 
 ## **اعمال سایر افکت‌های WordArt**
 
-مثال‌های زیر نشان می‌دهند چگونه سایه‌ها، بازتاب‌ها، درخشندگی، تبدیل‌ها و افکت‌های 3بعدی را بر متن اعمال کنید.
+مثال‌های زیر نشان می‌دهند چگونه سایه‌ها، انعکاس‌ها، تابش، تبدیل‌ها و افکت‌های 3D را بر متن اعمال کنیم.
 
-### **اعمال افکت‌های سایه خارجی**
+### **اعلام افکت‌های سایه خارجی**
 
-سایه خارجی عمق می‌افزاید با قرار دادن سایه‌ای پشت متن. می‌توانید رنگ، جهت، فاصله، شعاع محو شدن، مقیاس و کج‌شدگی آن را سفارشی کنید.
+سایهٔ خارجی عمق می‌افزاید با قرار دادن سایه‌ای پشت متن. می‌توانید رنگ، جهت، فاصله، شعاع محو، مقیاس و کج‌نمایی آن را سفارشی کنید.
 
-این مثال متد [enable_outer_shadow_effect](https://reference.aspose.com/slides/fa/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) را فراخوانی می‌کند و سایه‌ای سیاه با شعاع محو 4 نقطه، جهت 230 درجه و فاصله 30 نقطه تنظیم می‌کند. مقادیر مقیاس 100 اندازه سایه را حفظ می‌کند، در حالی که کج‌شدگی افقی آن را 20 درجه می‌چرخاند. تبدیل آلفا شفافیت آن را به 32% تنظیم می‌کند:
+این مثال [enable_outer_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) را فراخوانی می‌کند و یک سایهٔ سیاه با شعاع محو 4 پوینت، جهت 230 درجه و فاصلهٔ 30 پوینت تنظیم می‌کند. مقادیر مقیاس 100 اندازهٔ سایه را حفظ می‌کند، در حالی که کج‌نمایی افقی آن را 20 درجه می‌چرخاند. تحول آلفا شفافیت آن را به 32% تنظیم می‌کند:
 
 ```python
 import aspose.slides as slides
@@ -127,18 +127,18 @@ with slides.Presentation() as presentation:
 
 متن حاصل:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![اثر سایه خارجی](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- وقتی سایه‌های خارجی و پیش‌تنظیم‌شده همزمان استفاده شوند، فقط سایهٔ خارجی اعمال می‌شود.
-- اگر سایهٔ خارجی و داخلی همزمان استفاده شوند، افکت نهایی بستگی به نسخهٔ PowerPoint دارد. به عنوان مثال، در PowerPoint 2013 افکت دو برابر می‌شود، در حالی که در PowerPoint 2007 فقط سایهٔ خارجی اعمال می‌شود.
+- وقتی سایهٔ خارجی و پیش‌تنظیم‌شده همزمان استفاده شوند، فقط سایهٔ خارجی اعمال می‌شود.
+- اگر سایهٔ خارجی و داخلی به‌طور همزمان استفاده شوند، اثر نهایی به نسخهٔ PowerPoint وابسته است. برای مثال، در PowerPoint 2013 اثر دو برابر می‌شود، در حالی که در PowerPoint 2007 فقط سایهٔ خارجی اعمال می‌شود.
 {{% /alert %}}
 
-### **اعمال افکت‌های بازتاب**
+### **اعمال افکت‌های انعکاس**
 
-یک بازتاب یک نسخهٔ آینه‌ای از متن ایجاد می‌کند. می‌توانید موقعیت، مقیاس، محو شدن و شفافیت آن را تنظیم کنید تا ظاهر دلخواهتان حاصل شود.
+انعکاس یک نسخهٔ آینه‌ای از متن ایجاد می‌کند. موقعیت، مقیاس، محو و شفافیت آن را تنظیم کنید تا ظاهر مورد نظر حاصل شود.
 
-این مثال متد [enable_reflection_effect](https://reference.aspose.com/slides/fa/python-net/aspose.slides/effectformat/enable_reflection_effect/) را فراخوانی می‌کند و بازتاب را به طور عمودی با مقیاس -100% برعکس می‌کند. از شعاع محو 0.5 نقطه و فاصله 4.72 نقطه استفاده می‌کند. شفافیت از 60% به 0.9% بین موقعیت‌های 0% و 60% در طول بازتاب کاهش می‌یابد:
+این مثال [enable_reflection_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_reflection_effect/) را فراخوانی می‌کند و انعکاس را به صورت عمودی با مقیاس -100% برعکس می‌کند. از شعاع محو 0.5 پوینت و فاصلهٔ 4.72 پوینت استفاده می‌کند. شفافیت از 60% به 0.9% بین موقعیت‌های 0% و 60% در طول انعکاس کاهش می‌یابد:
 
 ```python
 import aspose.slides as slides
@@ -168,13 +168,15 @@ with slides.Presentation() as presentation:
 
 متن حاصل:
 
-![The Reflection effect](reflection_effect.png)
+![اثر انعکاس](reflection_effect.png)
 
-### **اعمال افکت‌های درخشندگی**
+برای مقایسهٔ بصری موقعیت‌های گرادیانت، مقدارهای شفافیت و زوایای محو، به [کنترل محو انعکاس](/slides/fa/python-net/shape-effect/#control-the-reflection-fade) مراجعه کنید.
 
-درخشندگی یک حاشیهٔ رنگی نرم autour متن اضافه می‌کند. می‌توانید رنگ، شفافیت و شعاع آن را برای کنترل افکت تنظیم کنید.
+### **اعمال افکت‌های تابش**
 
-این مثال متد [enable_glow_effect](https://reference.aspose.com/slides/fa/python-net/aspose.slides/effectformat/enable_glow_effect/) را فراخوانی می‌کند و درخشانی قرمز با شفافیت 54% و شعاع 7 نقطه اعمال می‌کند:
+تابش یک خط دور نرم و رنگی اطراف متن اضافه می‌کند. رنگ، شفافیت و شعاع آن را تنظیم کنید تا اثر دلخواه را داشته باشید.
+
+این مثال [enable_glow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_glow_effect/) را فراخوانی می‌کند و یک تابش قرمز با شفافیت 54% و شعاع 7 پوینت اعمال می‌کند:
 
 ```python
 import aspose.slides as slides
@@ -198,13 +200,13 @@ with slides.Presentation() as presentation:
 
 متن حاصل:
 
-![The Glow effect](glow_effect.png)
+![اثر تابش](glow_effect.png)
 
-### **اعمال تبدیلات WordArt**
+### **اعمال تبدیل‌های WordArt**
 
-تبدیلات WordArt بلوک متنی را خم، کشیده یا پیچیده می‌کنند.
+تبدیل‌های WordArt متن را خم، کشیده یا تاب می‌دهند.
 
-[transform](https://reference.aspose.com/slides/fa/python-net/aspose.slides/textframeformat/transform/) را به [ARCH_UP_POUR](https://reference.aspose.com/slides/fa/python-net/aspose.slides/textshapetype/) تنظیم کنید تا کل قاب متن به سمت بالا منحنی شود:
+مقدار [transform](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/transform/) را به [ARCH_UP_POUR](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) تنظیم کنید تا کل قاب متن به سمت بالا منحنی شود:
 
 ```python
 import aspose.slides as slides
@@ -221,17 +223,17 @@ with slides.Presentation() as presentation:
 
 متن حاصل:
 
-![The WordArt transformation](transform_effect.png)
+![تبدیل WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides برای Python از طریق .NET مجموعه‌ای از [transformation types](https://reference.aspose.com/slides/fa/python-net/aspose.slides/textshapetype/) از پیش تعریف‌شده را فراهم می‌کند.
+Aspose.Slides for Python via .NET مجموعه‌ای از [نوع‌های تبدیل](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) پیش‌تعریف‌شده ارائه می‌دهد.
 {{% /alert %}}
 
-### **اعمال افکت‌های 3بعدی بر اشکال و متن**
+### **اعمال افکت‌های 3D بر اشکال و متن**
 
-می‌توانید افکت‌های 3بعدی را بر یک شکل یا متن آن اعمال کنید. bevelها، برون‌زنی، نوردهی و تنظیمات دوربین ظاهر نهایی را کنترل می‌کنند.
+می‌توانید افکت‌های 3D را بر یک شکل یا متن آن اعمال کنید. برجستگی‌ها، استخراج، نورپردازی و تنظیمات دوربین ظاهر نهایی را کنترل می‌کنند.
 
-مثال زیر از [ThreeDFormat](https://reference.aspose.com/slides/fa/python-net/aspose.slides/threedformat/) برای افزودن bevelهای دایره‌ای، برون‌زنی نارنجی و حاشیهٔ قرمز تیره به مستطیل استفاده می‌کند. ابعاد bevel، ارتفاع برون‌زنی، عرض حاشیه و عمق بر حسب نقطه محاسبه می‌شوند. یک مادهٔ پلاستیکی، نوردهی متعادل که 40 درجه حول محور Z چرخیده و دوربین پرسپکتیو ظاهر آن را تعریف می‌کند:
+مثال زیر از [ThreeDFormat](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/) برای افزودن برجستگی‌های دایره‌ای، استخراج نارنجی و خطوط دور قرمز تیره به مستطیل استفاده می‌کند. ابعاد برجستگی، ارتفاع استخراج، عرض خطوط دور و عمق به پوینت اندازه‌گیری می‌شود. یک مادهٔ پلاستیکی، نورپردازی متعادل که 40 درجه حول محور Z چرخیده و دوربین پرسپکتیو ظاهر آن را تعریف می‌کنند:
 
 ```python
 import aspose.slides as slides
@@ -270,9 +272,9 @@ with slides.Presentation() as presentation:
 
 شکل حاصل:
 
-![The shape 3D effect](shape_3D_effect.png)
+![افکت 3D شکل](shape_3D_effect.png)
 
-این مثال فرمت‌بندی 3بعدی مشابهی را بر متن از طریق [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/fa/python-net/aspose.slides/textframeformat/three_d_format/) اعمال می‌کند. bevelهای کوچکتر لبه‌های حروف را شکل می‌دهند، در حالی که برون‌زنی و نوردهی عمق به متن می‌بخشند:
+این مثال قالب‌بندی 3D مشابهی را بر متن از طریق [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/three_d_format/) اعمال می‌کند. برجستگی‌های کوچکتر لبه‌های حروف را شکل می‌دهند، در حالی که استخراج و نورپردازی به متن عمق می‌بخشند:
 
 ```python
 import aspose.slides as slides
@@ -312,34 +314,34 @@ with slides.Presentation() as presentation:
 
 متن حاصل:
 
-![The text 3D effect](text_3D_effect.png)
+![اثر 3D متن](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-اعمال افکت‌های 3بعدی بر متن یا شکل‌های آن—و تعامل بین این افکت‌ها—به قواعد خاصی بستگی دارد. صحنه‌ای را در نظر بگیرید که هم متن و هم شکل حاوی آن حضور دارند. یک افکت 3بعدی شامل نمایش 3بعدی شیء و صحنه‌ای است که در آن قرار دارد.
+اعمال افکت‌های 3D بر متن یا شکل‌های آن—و تعامل بین این افکت‌ها—بر اساس قوانین خاصی انجام می‌شود. صحنه‌ای که شامل هر دو متن و شکل حاوی آن باشد را در نظر بگیرید. یک افکت 3D شامل نمایش 3D شیء و صحنه‌ای است که در آن قرار گرفته است.
 
-- اگر صحنه‌ای برای هر دو، شکل و متن تنظیم شده باشد، صحنهٔ شکل اولویت دارد و صحنهٔ متن نادیده گرفته می‌شود.
-- اگر شکل صحنه‌ای نداشته باشد اما نمای 3بعدی داشته باشد، صحنهٔ متن استفاده می‌شود.
-- اگر شکل هیچ افکت 3بعدی نداشته باشد، به‌صورت مسطح در نظر گرفته می‌شود و افکت 3بعدی فقط بر متن اعمال می‌شود.
+- اگر صحنه‌ای برای هر دو شکل و متن تنظیم شده باشد، صحنهٔ شکل اولویت دارد و صحنهٔ متن نادیده گرفته می‌شود.
+- اگر شکل صحنهٔ خود را نداشته باشد اما نمایش 3D داشته باشد، صحنهٔ متن استفاده می‌شود.
+- اگر شکل هیچ افکت 3D نداشته باشد، به‌عنوان صاف در نظر گرفته می‌شود و افکت 3D فقط بر متن اعمال می‌شود.
 
-این رفتارها به خواص [ThreeDFormat.light_rig](https://reference.aspose.com/slides/fa/python-net/aspose.slides/threedformat/light_rig/) و [ThreeDFormat.camera](https://reference.aspose.com/slides/fa/python-net/aspose.slides/threedformat/camera/) مربوط می‌شوند.
+این رفتارها به ویژگی‌های [ThreeDFormat.light_rig](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/light_rig/) و [ThreeDFormat.camera](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/camera/) مرتبط هستند.
 {{% /alert %}}
 
-برای نگه داشتن متن به‌صورت مسطح و قابل خواندن در حالی که فرمت‌بندی 3بعدی شکل حفظ می‌شود، به [Keep Text Flat on a 3D Shape](/slides/fa/python-net/3d-presentation/) برای مقایسهٔ هر دو تنظیم و مثال کامل Python مراجعه کنید.
+برای نگه داشتن متن صاف و قابل خواندن در حالی که قالب‌بندی 3D شکل حفظ می‌شود، به [متن را روی شکل 3D صاف نگه دارید](/slides/fa/python-net/3d-presentation/) برای مقایسهٔ هر دو تنظیم و مثال کامل Python مراجعه کنید.
 
-## **FAQ**
+## **پرسش‌های متداول**
 
-**آیا می‌توانم افکت‌های WordArt را با فونت‌ها یا اسکریپت‌های مختلف (مثلاً عربی، چینی) استفاده کنم؟**
+**آیا می‌توانم از افکت‌های WordArt با فونت‌ها یا اسکریپت‌های مختلف (مثلاً عربی، چینی) استفاده کنم؟**
 
-بله، Aspose.Slides برای Python از طریق .NET پشتیبانی Unicode دارد و با تمام فونت‌ها و اسکریپت‌های اصلی کار می‌کند. افکت‌های WordArt مانند سایه، پر کردن و حاشیه می‌توانند صرف‌نظر از زبان اعمال شوند، اگرچه دسترسی به فونت و رندرینگ ممکن است به فونت‌های سیستم وابسته باشد.
+بله، Aspose.Slides for Python via .NET از یونیکد پشتیبانی می‌کند و با تمام فونت‌ها و اسکریپت‌های اصلی کار می‌کند. افکت‌های WordArt مانند سایه، پرکننده و خطوط دور صرف‌نظر از زبان قابل اعمال هستند، هرچند در دسترس بودن فونت و رندرینگ ممکن است به فونت‌های سیستم وابسته باشد.
 
 **آیا می‌توانم افکت‌های WordArt را بر عناصر مستر اسلاید اعمال کنم؟**
 
-بله، می‌توانید افکت‌های WordArt را بر اشکال موجود در اسلایدهای مستر، از جمله نگهدارنده‌های عنوان، فوترها یا متن پس‌زمینه اعمال کنید. تغییرات اعمال‌شده به طرح مستر در تمام اسلایدهای مرتبط منعکس می‌شود.
+بله، می‌توانید افکت‌های WordArt را بر اشکال موجود در اسلایدهای مستر، از جمله نگهدارنده‌های عنوان، فوترها یا متن پس‌زمینه اعمال کنید. تغییرات اعمال‌شده بر طرح مستر در تمام اسلایدهای مرتبط منعکس می‌شود.
 
-**آیا افکت‌های WordArt بر اندازهٔ فایل ارائه تأثیر می‌گذارد؟**
+**آیا افکت‌های WordArt بر اندازهٔ فایل ارائه تأثیر می‌گذارند؟**
 
-به‌خوبی. افکت‌های WordArt مانند سایه‌ها، درخشندگی‌ها و پر کردن‌های گرادیان ممکن است کمی اندازهٔ فایل را به دلیل افزودن متادیتای فرمت‌بندی افزایش دهند، اما اختلاف معمولاً ناچیز است.
+به‌طور خفیف. افکت‌های WordArt مانند سایه‌ها، تابش‌ها و پرکننده‌های گرادیان ممکن است اندازهٔ فایل را اندکی افزایش دهند به دلیل افزودن متادیتای قالب‌بندی، اما معمولاً این تغییر ناچیز است.
 
-**آیا می‌توانم پیش‌نمایش نتیجه افکت‌های WordArt را بدون ذخیرهٔ ارائه دریافت کنم؟**
+**آیا می‌توانم نتیجهٔ افکت‌های WordArt را بدون ذخیرهٔ ارائه پیش‌نمایش کنم؟**
 
-بله، می‌توانید اسلایدهای حاوی WordArt را به تصاویر (مثلاً PNG، JPEG) با استفاده از [Slide.get_image](https://reference.aspose.com/slides/fa/python-net/aspose.slides/slide/get_image/) رندر کنید، یا اشکال فردی را با استفاده از [Shape.get_image](https://reference.aspose.com/slides/fa/python-net/aspose.slides/shape/get_image/) رندر کنید. این امکان پیش‌نمایش نتیجه را در حافظه یا روی صفحه نمایش قبل از ذخیره یا استخراج کل ارائه فراهم می‌کند.
+بله، می‌توانید اسلایدهای حاوی WordArt را به تصاویر (مثلاً PNG، JPEG) با استفاده از [Slide.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/slide/get_image/) رندر کنید، یا اشکال منفرد را با [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) رندر کنید. این امکان به شما اجازه می‌دهد نتیجه را در حافظه یا روی صفحه نمایش پیش‌نمایش کنید قبل از ذخیره یا خروجی گرفتن از ارائه کامل.

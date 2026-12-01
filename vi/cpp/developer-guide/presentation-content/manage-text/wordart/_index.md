@@ -9,26 +9,26 @@ keywords:
 - tạo WordArt
 - mẫu WordArt
 - hiệu ứng WordArt
-- hiệu ứng bóng
+- hiệu ứng bóng đổ
 - hiệu ứng phản chiếu
 - hiệu ứng hào quang
 - biến đổi WordArt
 - hiệu ứng 3D
-- hiệu ứng bóng ngoài
-- hiệu ứng bóng bên trong
+- hiệu ứng bóng đổ ngoài
+- hiệu ứng bóng đổ trong
 - C++
 - Aspose.Slides
-description: "Tạo và tùy chỉnh các hiệu ứng WordArt trong Aspose.Slides cho C++. Hướng dẫn từng bước này giúp các nhà phát triển nâng cao bản trình chiếu với văn bản chuyên nghiệp trong C++."
+description: "Tạo và tùy chỉnh hiệu ứng WordArt trong Aspose.Slides cho C++. Hướng dẫn từng bước này giúp các nhà phát triển nâng cao bản trình bày với văn bản chuyên nghiệp trong C++."
 ---
 ## **Tổng quan**
 
-Hiệu ứng WordArt cho phép bạn tạo kiểu cho văn bản với màu nền, viền, bóng, phản chiếu, ánh hào quang, biến đổi và định dạng 3D. Bài viết này giải thích cách tạo và tùy chỉnh các hiệu ứng này trong bản trình chiếu PowerPoint bằng Aspose.Slides cho C++, mà không cần cài đặt Microsoft Office.
+Các hiệu ứng WordArt cho phép bạn tạo kiểu cho văn bản với các lớp nền, viền, bóng đổ, phản chiếu, hào quang, biến dạng và định dạng 3D. Bài viết này giải thích cách tạo và tùy chỉnh các hiệu ứng này trong bản trình bày PowerPoint bằng Aspose.Slides cho C++, mà không cần cài đặt Microsoft Office.
 
-## **Tạo mẫu WordArt đơn giản và áp dụng nó vào văn bản**
+## **Tạo mẫu WordArt đơn giản và áp dụng nó cho văn bản**
 
-Các ví dụ dưới đây xây dựng một kiểu WordArt đơn giản bằng cách đặt văn bản, phông chữ, mẫu nền và viền.
+Các ví dụ sau xây dựng một kiểu WordArt đơn giản bằng cách thiết lập văn bản, phông chữ, mẫu nền và viền.
 
-Mỗi ví dụ tạo một bản trình chiếu mới và thêm một hình chữ nhật vào slide đầu tiên; không cần tệp đầu vào. Ví dụ đầu tiên đặt văn bản thành “Aspose.Slides”. Vị trí và kích thước của hình được đo bằng điểm:
+Mỗi ví dụ tạo một bản trình bày mới và thêm một hình chữ nhật vào slide đầu tiên; không cần tệp đầu vào. Ví dụ đầu tiên đặt văn bản thành "Aspose.Slides". Vị trí và kích thước của hình được đo bằng điểm:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Đặt phông chữ thành Arial Black với kích thước 36 điểm để làm nổi bật định dạng:
+Đặt phông chữ thành Arial Black kích thước 36 điểm để làm cho định dạng nổi bật hơn:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Áp dụng mẫu [SmallGrid](https://reference.aspose.com/slides/vi/cpp/aspose.slides/patternstyle/) với màu nền trước cam đậm và nền trắng, sau đó thêm viền văn bản đen với độ rộng 1 điểm:
+Áp dụng mẫu [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) với màu nền trước màu cam đậm và nền trắng, sau đó thêm viền văn bản màu đen với độ rộng 1 điểm:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -144,13 +144,13 @@ Văn bản kết quả:
 
 ## **Áp dụng các hiệu ứng WordArt khác**
 
-Các ví dụ dưới đây minh họa cách áp dụng bóng, phản chiếu, hào quang, biến đổi và hiệu ứng 3D cho văn bản.
+Các ví dụ sau minh họa cách áp dụng bóng đổ, phản chiếu, hào quang, biến dạng và hiệu ứng 3D cho văn bản.
 
-### **Áp dụng hiệu ứng bóng ngoài**
+### **Áp dụng hiệu ứng bóng đổ ngoài**
 
-Bóng ngoài tạo độ sâu bằng cách đặt bóng phía sau văn bản. Bạn có thể tùy chỉnh màu, hướng, khoảng cách, bán kính làm mờ, tỉ lệ và độ nghiêng.
+Hiệu ứng bóng đổ ngoài tạo độ sâu bằng cách đặt bóng phía sau văn bản. Bạn có thể tùy chỉnh màu, hướng, khoảng cách, bán kính làm mờ, tỷ lệ và góc nghiêng của nó.
 
-Ví dụ này gọi [EnableOuterShadowEffect](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) và đặt bóng đen với bán kính làm mờ 4 điểm, hướng 230 độ và khoảng cách 30 điểm. Giá trị tỉ lệ 100 giữ kích thước bóng, trong khi độ nghiêng ngang nghiêng bóng 20 độ. Biến đổi alpha đặt độ trong suốt là 32%:
+Ví dụ này gọi [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) và đặt bóng đen với bán kính làm mờ 4 điểm, hướng 230 độ và khoảng cách 30 điểm. Giá trị tỷ lệ 100 giữ kích thước bóng, trong khi nghiêng ngang làm bóng nghiêng 20 độ. Biến đổi alpha đặt độ mờ của nó ở mức 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -205,18 +205,18 @@ outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOp
 
 Văn bản kết quả:
 
-![Hiệu ứng bóng ngoài](outer_shadow_effect.png)
+![Hiệu ứng bóng đổ ngoài](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Khi bóng ngoài và bóng được thiết lập trước cùng được sử dụng, chỉ bóng ngoài được áp dụng.
-- Nếu bóng ngoài và bóng bên trong được sử dụng đồng thời, hiệu ứng phụ thuộc vào phiên bản PowerPoint. Ví dụ, trong PowerPoint 2013, hiệu ứng sẽ gấp đôi, trong khi trong PowerPoint 2007 chỉ bóng ngoài được áp dụng.
+- Khi bóng đổ ngoài và bóng đổ định sẵn được sử dụng cùng nhau, chỉ bóng đổ ngoài sẽ được áp dụng.
+- Nếu bóng đổ ngoài và bóng đổ trong được sử dụng đồng thời, hiệu ứng cuối cùng phụ thuộc vào phiên bản PowerPoint. Ví dụ, trong PowerPoint 2013, hiệu ứng được nhân đôi, trong khi trong PowerPoint 2007, chỉ bóng đổ ngoài được áp dụng.
 {{% /alert %}}
 
 ### **Áp dụng hiệu ứng phản chiếu**
 
-Phản chiếu tạo một bản sao phản chiếu của văn bản. Điều chỉnh vị trí, tỉ lệ, độ mờ và độ trong suốt để kiểm soát giao diện.
+Phản chiếu tạo ra một bản sao phản chiếu của văn bản. Điều chỉnh vị trí, tỷ lệ, độ mờ và độ trong suốt để kiểm soát hình dạng của nó.
 
-Ví dụ này gọi [EnableReflectionEffect](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) và lật phản chiếu theo chiều dọc với tỉ lệ -100%. Nó sử dụng bán kính làm mờ 0.5 điểm và khoảng cách 4.72 điểm. Độ trong suốt giảm từ 60% xuống 0.9% giữa các vị trí 0% và 60% dọc theo phản chiếu:
+Ví dụ này gọi [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) và lật phản chiếu theo chiều dọc với tỷ lệ -100%. Nó sử dụng bán kính làm mờ 0.5 điểm và khoảng cách 4.72 điểm. Độ trong suốt giảm từ 60% xuống 0.9% giữa vị trí 0% và 60% dọc theo phản chiếu:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -266,15 +266,15 @@ reflectionEffect->set_EndReflectionOpacity(0.9f);
 reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 ```
 
-Văn bản kết quả:
-
 ![Hiệu ứng phản chiếu](reflection_effect.png)
+
+Để so sánh trực quan vị trí gradient, giá trị độ trong suốt và góc làm mờ, xem [Kiểm soát độ mờ phản chiếu](/slides/vi/cpp/shape-effect/#control-the-reflection-fade).
 
 ### **Áp dụng hiệu ứng hào quang**
 
-Hào quang thêm một viền màu mềm quanh văn bản. Điều chỉnh màu, độ trong suốt và bán kính để kiểm soát hiệu ứng.
+Hào quang tạo một viền màu mềm xung quanh văn bản. Điều chỉnh màu, độ trong suốt và bán kính để kiểm soát hiệu ứng.
 
-Ví dụ này gọi [EnableGlowEffect](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ieffectformat/enablegloweffect/) và áp dụng hào quang đỏ với độ trong suốt 54% và bán kính 7 điểm:
+Ví dụ này gọi [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) và áp dụng hào quang màu đỏ với độ trong suốt 54% và bán kính 7 điểm:
 
 ```cpp
 #include <drawing/color.h>
@@ -321,15 +321,13 @@ glowEffect->get_Color()->get_ColorTransform()->Add(ColorTransformOperation::SetA
 glowEffect->set_Radius(7);
 ```
 
-Văn bản kết quả:
-
 ![Hiệu ứng hào quang](glow_effect.png)
 
 ### **Áp dụng biến đổi WordArt**
 
-Biến đổi WordArt uốn, kéo dài hoặc làm méo một khối văn bản.
+Biến đổi WordArt uốn, kéo dài hoặc biến dạng một khối văn bản.
 
-Đặt [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/vi/cpp/aspose.slides/itextframeformat/set_transform/) thành [ArchUpPour](https://reference.aspose.com/slides/vi/cpp/aspose.slides/textshapetype/) để cong toàn bộ khung văn bản lên phía trên:
+Đặt [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) thành [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) để uốn toàn bộ khung văn bản lên trên:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -353,19 +351,17 @@ textFrame->set_Text(u"Aspose.Slides");
 textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 ```
 
-Văn bản kết quả:
-
 ![Biến đổi WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides cho C++ cung cấp một tập hợp các [transformation types](https://reference.aspose.com/slides/vi/cpp/aspose.slides/textshapetype/) được định sẵn.
+Aspose.Slides cho C++ cung cấp một tập hợp các [loại biến đổi](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) được định trước.
 {{% /alert %}}
 
 ### **Áp dụng hiệu ứng 3D cho hình dạng và văn bản**
 
-Bạn có thể áp dụng hiệu ứng 3D cho một hình dạng hoặc cho văn bản của nó. Các cạnh xiên (bevels), đùn (extrusion), ánh sáng và cài đặt camera điều khiển giao diện cuối cùng.
+Bạn có thể áp dụng hiệu ứng 3D cho một hình dạng hoặc cho văn bản của nó. Các góc cạnh, đùn, ánh sáng và cài đặt camera kiểm soát diện mạo cuối cùng.
 
-Ví dụ sau sử dụng [IThreeDFormat](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ithreedformat/) để thêm các cạnh xiên tròn, đùn màu cam và viền đỏ đậm cho hình chữ nhật. Định mức các cạnh, chiều cao đùn, độ rộng viền và độ sâu được đo bằng điểm. Vật liệu nhựa, ánh sáng cân bằng xoay 40 độ quanh trục Z và camera phối cảnh xác định giao diện:
+Ví dụ sau sử dụng [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) để thêm các góc cạnh tròn, đùn màu cam và viền màu đỏ đậm cho hình chữ nhật. Kích thước góc cạnh, chiều cao đùn, độ rộng viền và độ sâu được đo bằng điểm. Vật liệu nhựa, ánh sáng cân bằng xoay 40 độ quanh trục Z, và camera phối cảnh xác định diện mạo của nó:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -422,11 +418,9 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-Hiệu ứng hình dạng:
-
 ![Hiệu ứng 3D cho hình dạng](shape_3D_effect.png)
 
-Ví dụ này áp dụng định dạng 3D tương tự cho văn bản thông qua [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/vi/cpp/aspose.slides/itextframeformat/get_threedformat/). Các cạnh xiên nhỏ hơn tạo hình góc cho các ký tự, trong khi đùn và ánh sáng mang lại độ sâu cho văn bản:
+Ví dụ này áp dụng định dạng 3D tương tự cho văn bản thông qua [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Các góc cạnh nhỏ hơn tạo hình các cạnh chữ, trong khi đùn và ánh sáng tạo độ sâu cho văn bản:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -486,36 +480,34 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-Hiệu ứng văn bản:
-
 ![Hiệu ứng 3D cho văn bản](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Việc áp dụng hiệu ứng 3D cho văn bản hoặc hình dạng của chúng—và sự tương tác giữa các hiệu ứng này—được điều khiển bởi các quy tắc cụ thể. Xét một cảnh bao gồm cả văn bản và hình dạng chứa nó. Một hiệu ứng 3D bao gồm đại diện 3D của đối tượng và cảnh mà nó được đặt trong đó.
+Việc áp dụng hiệu ứng 3D cho văn bản hoặc các hình dạng của chúng — và sự tương tác giữa các hiệu ứng này — được điều chỉnh bởi các quy tắc cụ thể. Xem xét một cảnh bao gồm cả văn bản và hình dạng chứa nó. Một hiệu ứng 3D bao gồm biểu diễn 3D của đối tượng và cảnh mà nó được đặt trong.
 
-- Nếu một cảnh được đặt cho cả hình dạng và văn bản, cảnh của hình dạng được ưu tiên và cảnh của văn bản bị bỏ qua.
-- Nếu hình dạng không có cảnh riêng nhưng có đại diện 3D, cảnh của văn bản sẽ được sử dụng.
-- Nếu hình dạng không có hiệu ứng 3D nào, nó được coi là phẳng và hiệu ứng 3D chỉ được áp dụng cho văn bản.
+- Nếu một cảnh được đặt cho cả hình dạng và văn bản, cảnh của hình dạng sẽ ưu tiên và cảnh của văn bản sẽ bị bỏ qua.
+- Nếu hình dạng không có cảnh riêng nhưng có biểu diễn 3D, sẽ sử dụng cảnh của văn bản.
+- Nếu hình dạng không có bất kỳ hiệu ứng 3D nào, nó được coi là phẳng và hiệu ứng 3D chỉ được áp dụng cho văn bản.
 
-Các hành vi này liên quan tới các phương thức [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ithreedformat/get_lightrig/) và [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ithreedformat/get_camera/).
+Các hành vi này liên quan đến các phương thức [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) và [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Để giữ văn bản phẳng và dễ đọc đồng thời giữ định dạng 3D của hình dạng, xem [Keep Text Flat on a 3D Shape](/slides/vi/cpp/3d-presentation/) để so sánh cả hai cài đặt và một ví dụ C++ đầy đủ.
+Để giữ văn bản phẳng và dễ đọc trong khi vẫn giữ định dạng 3D của hình dạng, xem [Giữ Văn bản Phẳng trên Hình dạng 3D](/slides/vi/cpp/3d-presentation/) để so sánh cả hai cài đặt và một ví dụ C++ đầy đủ.
 
 ## **Câu hỏi thường gặp**
 
-**Tôi có thể sử dụng hiệu ứng WordArt với các phông chữ hoặc ký tự khác nhau (ví dụ: Ả Rập, Trung Quốc) không?**
+**Can I use WordArt effects with different fonts or scripts (e.g., Arabic, Chinese)?**
 
-Có, Aspose.Slides cho C++ hỗ trợ Unicode và hoạt động với mọi phông chữ và ký tự chính. Các hiệu ứng WordArt như bóng, nền và viền có thể được áp dụng bất kể ngôn ngữ, dù việc sẵn có của phông chữ và việc hiển thị có thể phụ thuộc vào phông chữ hệ thống.
+Vâng, Aspose.Slides cho C++ hỗ trợ Unicode và hoạt động với tất cả các phông chữ và bộ ký tự chính. Các hiệu ứng WordArt như bóng đổ, nền và viền có thể được áp dụng bất kể ngôn ngữ, mặc dù việc có sẵn phông chữ và việc hiển thị có thể phụ thuộc vào phông chữ hệ thống.
 
-**Tôi có thể áp dụng hiệu ứng WordArt cho các thành phần của slide master không?**
+**Can I apply WordArt effects to slide master elements?**
 
-Có, bạn có thể áp dụng hiệu ứng WordArt cho các hình dạng trên slide master, bao gồm các trình giữ chỗ tiêu đề, chân trang hoặc văn bản nền. Các thay đổi trên bố cục master sẽ được phản ánh trên tất cả các slide liên quan.
+Vâng, bạn có thể áp dụng hiệu ứng WordArt cho các hình dạng trên slide master, bao gồm các trình giữ chỗ tiêu đề, chân trang hoặc văn bản nền. Các thay đổi được thực hiện trên bố cục master sẽ được phản ánh trên tất cả các slide liên quan.
 
-**Hiệu ứng WordArt có ảnh hưởng đến kích thước tệp của bản trình chiếu không?**
+**Do WordArt effects affect presentation file size?**
 
-Hơi có. Các hiệu ứng WordArt như bóng, hào quang và nền gradient có thể làm tăng nhẹ kích thước tệp do thêm siêu dữ liệu định dạng, nhưng sự tăng này thường không đáng kể.
+Hơi một chút. Các hiệu ứng WordArt như bóng đổ, hào quang và nền gradient có thể làm tăng nhẹ kích thước tệp do thêm siêu dữ liệu định dạng, nhưng sự khác biệt thường không đáng kể.
 
-**Tôi có thể xem trước kết quả của các hiệu ứng WordArt mà không lưu bản trình chiếu không?**
+**Can I preview the result of WordArt effects without saving the presentation?**
 
-Có, bạn có thể render các slide chứa WordArt thành hình ảnh (ví dụ: PNG, JPEG) bằng [ISlide::GetImage](https://reference.aspose.com/slides/vi/cpp/aspose.slides/islide/getimage/), hoặc render các hình dạng riêng lẻ bằng [IShape::GetImage](https://reference.aspose.com/slides/vi/cpp/aspose.slides/ishape/getimage/). Điều này cho phép bạn xem trước kết quả trong bộ nhớ hoặc trên màn hình trước khi lưu hoặc xuất bản trình chiếu đầy đủ.
+Vâng, bạn có thể render các slide chứa WordArt thành hình ảnh (ví dụ: PNG, JPEG) bằng cách sử dụng [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), hoặc render các hình dạng riêng lẻ bằng [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). Điều này cho phép bạn xem trước kết quả trong bộ nhớ hoặc trên màn hình trước khi lưu hoặc xuất bản trình bày đầy đủ.

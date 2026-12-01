@@ -1,5 +1,5 @@
 ---
-title: تطبيق تأثيرات الشكل في العروض التقديمية على .NET
+title: تطبيق تأثيرات الشكل في العروض التقديمية باستخدام .NET
 linktitle: تأثير الشكل
 type: docs
 weight: 30
@@ -16,29 +16,29 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "حوّل ملفات PPT و PPTX الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر Aspose.Slides for .NET—أنشئ شرائح مُبهرة واحترافية في ثوانٍ."
+description: "حوّل ملفات PPT و PPTX الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر Aspose.Slides for .NET—أنشئ شرائح جذابة واحترافية في ثوانٍ."
 ---
 ## **المقدمة**
 
-في حين يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فإنها تختلف عن [الملء](/slides/ar/net/shape-formatting/#gradient-fill) أو المخططات. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، ونشر توهج الشكل، إلخ.
+في حين يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فإنها تختلف عن [التعبئات](/slides/ar/net/shape-formatting/#gradient-fill) أو الخطوط الخارجية. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، أو نشر توهج الشكل، إلخ.
 
 ![تأثير الشكل](shape-effect.png)
 
-يوفر PowerPoint ستة تأثيرات يمكن تطبيقها على الأشكال. يمكنك تطبيق تأثير واحد أو أكثر على الشكل.
+يقدم PowerPoint ستة تأثيرات يمكن تطبيقها على الأشكال. يمكنك تطبيق تأثير واحد أو أكثر على الشكل.
 
-تبدو بعض تركيبات التأثيرات أفضل من غيرها. لهذا السبب، يحتوي PowerPoint على خيارات تحت **Preset**. خيارات Preset هي في الأساس تركيبة معروفة ذات مظهر جيد من تأثيرين أو أكثر. بهذه الطريقة، باختيار إعداد مسبق، لن تضطر إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة جيدة.
+بعض التركيبات من التأثيرات تبدو أفضل من غيرها. لهذا السبب، يحتوي PowerPoint على خيارات ضمن **Preset**. خيارات Preset هي أساسًا تركيبة معروفة ذات مظهر جيد من تأثيرين أو أكثر. بهذه الطريقة، باختيار إعداد مسبق، لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة مناسبة.
 
-توفر Aspose.Slides خصائص وأساليب تحت فئة [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) التي تسمح لك بتطبيق نفس التأثيرات على الأشكال في عروض PowerPoint.
+توفر Aspose.Slides خصائص وأساليب ضمن فئة [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) التي تسمح لك بتطبيق نفس التأثيرات على الأشكال في عروض PowerPoint.
 
 ## **تطبيق تأثير الظل**
 
-يدعم Aspose.Slides for .NET الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص لونها، اتجاهها، مسافتها، ونصف قطر الضبابية لتتناسب مع تصميم عرضك.
+يدعم Aspose.Slides for .NET الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص لونها، واتجاهها، والمسافة، ونصف قطر الضباب لتتناسب مع تصميم عرضك.
 
 ### **تطبيق ظل خارجي**
 
-استخدم ظلًا خارجيًا لجعل بطاقة أو لوحة تبرز ضد خلفية الشريحة. يمتد الظل خارج حواف الشكل، مما يعطي الانطباع بأن الشكل مرتفع فوق الشريحة. اضبط لونه، اتجاهه، مسافته، ونصف قطر الضبابية لتتناسب مع إضاءة ونمط القالب الخاص بك.
+استخدم الظل الخارجي لجعل بطاقة أو لوحة تبرز ضد خلفية الشريحة. يمتد الظل خارج حدود الشكل، مما يخلق انطباعًا بأن الشكل مرتفع فوق الشريحة. عدل لونه، واتجاهه، ومسافته، ونصف قطر الضباب ليتناسب مع الإضاءة ونمط القالب الخاص بك.
 
-هذا الكود C# يوضح كيفية تطبيق [تأثير الظل الخارجي](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) على مستطيل:
+يُظهر هذا الكود C# كيفية تطبيق [تأثير الظل الخارجي](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) على مستطيل:
 
 ```c#
 using System.Drawing;
@@ -59,11 +59,11 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 ![تأثير الظل](shadow_effect.png)
 
-#### **التحكم في اتجاه الظل عند تدوير الشكل**
+#### **التحكم في اتجاه الظل عندما يدور الشكل**
 
-بشكلٍ افتراضي، تكون الخاصية [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`، لذا يدور الظل مع الشكل. لجعل الأشكال ذات التدويرات المختلفة تبدو مضاءة من نفس الاتجاه، اضبط هذه الخاصية إلى `false` ومنح ظلالها نفس [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
+بشكل افتراضي، تكون القيمة [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`، لذا يدور الظل مع الشكل. لجعل الأشكال ذات التدويرات المختلفة تبدو مضاءة من نفس الاتجاه، اضبط هذه الخاصية إلى `false` وأعطِ ظلالها نفس قيمة [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
-ينشئ المثال سهمين بظلال رمادية متزاحة إلى اليمين (`Direction = 0`). ثم يكرّر الشريحة ويدور كلا السهمين 90° مع عقارب الساعة.
+يقوم المثال بإنشاء سهمين بظلال رمادية مُزاحة إلى اليمين (`Direction = 0`). ثم يكرر الشريحة ويُدوّر كلا السهمين 90° في اتجاه عقارب الساعة.
 
 ```csharp
 using System.Drawing;
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-في الشريحة الثانية، يلقي السهم الأيسر ظله إلى الأسفل، بينما يظل السهم الأيمن يلقي ظله إلى اليمين. يبقى الاتجاه المحدد 0° لكلا الظلين.
+في الشريحة الثانية، يلقي السهم الأيسر ظله للأسفل، بينما ما يزال السهم الأيمن يلقي ظله إلى اليمين. يبقى الاتجاه المحدد 0° لكلا الظلين.
 
-![عرض PowerPoint قبل وبعد تدوير 90°. يبدأ كل من الظلّين على اليمين. بعد التدوير، يتحرك الظل أسفل السهم الأيسر ويبقى على يمين السهم الأيمن.](arrow-shadow-rotation.png)
+![عرض PowerPoint قبل وبعد دوران 90°. كلا الظلين يبدأان على اليمين. بعد الدوران، يتحرك الظل أسفل السهم الأيسر ويبقى على يمين السهم الأيمن.](arrow-shadow-rotation.png)
 
 ### **تطبيق ظل داخلي**
 
-عند إعادة إنتاج نمط بصري للقالب، استخدم ظلًا داخليًا لإعطاء بطاقة أو لوحة مظهرًا مغمورًا. الظل الخارجي يمتد خارج الشكل ويجعله يبدو مرتفعًا، بينما الظل الداخلي يظلل داخل حواف الشكل.
+عند إعادة إنتاج النمط البصري للقالب، استخدم ظلًا داخليًا لإضفاء مظهر غائر على البطاقة أو اللوحة. يمتد الظل الخارجي خارج الشكل ويجعله يبدو مرتفعًا، بينما يظلل الظل الداخلي داخل حوافه.
 
-استدعِ [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/)، ثم اضبط [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). القيم الأكبر تنتج حوافًا أطرق.
+استدعِ [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/)، ثم اضبط [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). القيم الأكبر تنتج حوافًا أكثر نعومة.
 
-هذا المثال C# ينشئ بطاقة زرقاء فاتحة بظل داخلي رمادي غامق ويحفظها كملف PPTX:
+هذا المثال C# ينشئ بطاقة زرقاء فاتحة مع ظل داخلي رمادي داكن ويحفظها كملف PPTX:
 
 ```csharp
 using System.Drawing;
@@ -132,15 +132,15 @@ shadow.BlurRadius = 6;
 presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 ```
 
-![مستطيل أزرق فاتح بظل داخلي](inner_shadow_effect.png)
+![مستطيل أزرق فاتح مع ظل داخلي](inner_shadow_effect.png)
 
 لإزالة الظل الداخلي، استدعِ [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) على تنسيق تأثير الشكل.
 
-### **تطبيق وتغيير وإزالة ظل مُعد مسبقًا**
+### **تطبيق، تغيير، وإزالة ظل مُعد مسبقًا**
 
-استدعِ [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) واضبط [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) إلى نوع [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) مسمى. لتبديل الأنماط، غيّر الإعداد المسبق على نفس الشكل. استدعِ [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) لإزالة الظل مع الحفاظ على التعبئة والمخطط.
+استدعِ [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) واضبط [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) إلى نوع [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/) مسمى. لتغيير الأنماط، غيّر الإعداد المسبق على نفس الشكل. استدعِ [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) لإزالة الظل مع الحفاظ على التعبئة والحد الخارجي.
 
-هذا المثال يحتفظ بنسخة من المستطيل في كل مرحلة. كلا الظلين متقابلان بمقدار 10 نقاط. اتجاه 225° يضع الظل الأول أعلى ويسار المستطيل، و45° يضع الظل الثاني أسفل ويمين المستطيل.
+يحافظ هذا المثال على نسخة من المستطيل في كل مرحلة. كلا الظلين مُزاحان بمقدار 10 نقاط. الاتجاه 225° يضع الظل الأول أعلى ويسار المستطيل، و45° يضع الظل الثاني أسفل ويسار المستطيل.
 
 ```csharp
 using System.Drawing;
@@ -182,15 +182,15 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| الأصل | الظل المسبق الأول | الظل المسبق الثاني | بعد الإزالة |
+| الأصل | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
 | :---: | :---: | :---: | :---: |
-| ![بدون ظل](preset_shadow_original.png) | ![ظل أسقط أعلى اليسار](preset_shadow_top_left.png) | ![ظل أسقط أسفل اليمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
+| ![بدون ظل](preset_shadow_original.png) | ![ظل إسقاط أعلى اليسار](preset_shadow_top_left.png) | ![ظل إسقاط أسفل اليمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
 
 ## **تطبيق تأثير الانعكاس**
 
-لتطبيق تأثير انعكاس في Aspose.Slides for .NET، يمكنك إضافة انعكاس شبيه بالمرآة إلى الأشكال، مع ضبط المعلمات مثل المسافة والشفافية والحجم. هذا التأثير يعزز جمالية عروضك من خلال إعطاء الأشكال مظهرًا أكثر صقلًا وتطورًا. من السهل تنفيذه باستخدام شفرة بسيطة، مما يتيح تطبيقًا سريعًا عبر عدة عناصر لتصميم متسق.
+لتطبيق تأثير الانعكاس في Aspose.Slides for .NET، يمكنك إضافة انعكاس شبيه بالمرآة إلى الأشكال، مع ضبط المعاملات مثل المسافة، والشفافية، والحجم. يعزز هذا التأثير جمالية عروضك من خلال إعطاء الأشكال مظهرًا أكثر صقلًا وتطورًا. من السهل تنفيذه باستخدام كود بسيط، مما يتيح تطبيقًا سريعًا عبر عناصر متعددة لتصميم متسق.
 
-هذا الكود C# يوضح كيفية تطبيق [تأثير الانعكاس](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) على شكل:
+يُظهر هذا الكود C# كيفية تطبيق [تأثير الانعكاس](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) على شكل:
 
 ```c#
 using Aspose.Slides;
@@ -211,11 +211,68 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![تأثير الانعكاس](reflection_effect.png)
 
+### **التحكم في تلاشي الانعكاس**
+
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) و[EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) يحددان **أين** يبدأ التلاشي وينتهي، كنسب مئوية من المسافة على طول التدرج. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) و[EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) يحددان **مدى عتمة** الانعكاس في تلك المواقع. على سبيل المثال، مع مواضع 0% و50% وعتمات 80% و0%، يبدأ الانعكاس بعتمة 80% ويصبح شفافًا تمامًا في منتصف التدرج.
+
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) يحدد الزاوية التي يُزاح فيها الانعكاس عن الشكل. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) يحدد الزاوية التي يتغير فيها العتمة. يضع المثال كل الانعكاسات الخمسة أسفل مستطيلاتها ويحافظ على مقياسها، مسافتها، وضبابها متطابقة.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![خمسة مستطيلات معنونة في صف واحد. الانعكاسات الأربعة الأولى تتلاشى إلى الأسفل والأخيرة تتلاشى إلى اليمين.](reflection_fade.png)
+
+تظهر الرسمة الإعدادات الخمسة من اليسار إلى اليمين.
+
+- **الخط الأساسي.** العتمة تنخفض من 80% إلى 0% على طول ارتفاع الانعكاس بالكامل.
+- **بدء متأخر.** النصف العلوي يبقى بعتمة 80%. يبدأ التلاشي في منتصف الارتفاع.
+- **نهاية مبكرة.** يصل الانعكاس إلى عتمة 0% في منتصف الارتفاع، مما يترك النصف السفلي شفافًا.
+- **عتمات مختلفة.** يمتد التلاشي على كامل الارتفاع، يبدأ بعتمة 50% وينتهي بـ 25%، لذا يبقى الحافة السفلية مرئية.
+- **تلاشي أفقي.** قارن المستطيل الأخير بالخط الأساسي على أقصى اليسار. كلا الانعكاسين مُزاحان إلى الأسفل بزاوية 90°. تغيير زاوية التلاشي من 90° إلى 0° يحوّل التدرج إلى اليمين.
+
 ## **تطبيق تأثير التوهج**
 
-لتطبيق تأثير توهج على شكل في Aspose.Slides for .NET، يمكنك إضافة هالة ناعمة ومشرقة حول الأشكال، مع ضبط خصائص مثل اللون والحجم. يساعد هذا التأثير على إبراز الأشكال وإضافة عنصر بصري جذاب إلى عرضك. من السهل تنفيذه بشفرة قليلة، مما يعزز المظهر العام للشرائح.
+لتطبيق تأثير التوهج على شكل في Aspose.Slides for .NET، يمكنك إضافة هالة ناعمة ومضيئة حول الأشكال، مع ضبط خصائص مثل اللون والحجم. يساعد هذا التأثير على إبراز الأشكال ويضيف عنصرًا بصريًا جذابًا وملفتًا للانتباه إلى عرضك. من السهل تنفيذه بقليل من الكود، مما يعزز المظهر العام للشرائح.
 
-هذا الكود C# يوضح كيفية تطبيق [تأثير التوهج](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) على شكل:
+يُظهر هذا الكود C# كيفية تطبيق [تأثير التوهج](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) على شكل:
 
 ```c#
 using System.Drawing;
@@ -237,9 +294,9 @@ presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 
 ## **تطبيق تأثير الحواف الناعمة**
 
-لتطبيق تأثير الحواف الناعمة في Aspose.Slides for .NET، يمكنك إنشاء انتقال سلس ومموه حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة ودقة، مثاليًا للتصاميم التي تحتاج إلى مظهر ناعم. يمكنك ضبط معلمات مثل نصف القطر بسهولة لتحقيق التأثير المطلوب عبر الأشكال المتنوعة في عرضك.
+لتطبيق تأثير الحواف الناعمة في Aspose.Slides for .NET، يمكنك إنشاء انتقال ناعم ومُطمّس حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة وتفصيلًا، وهو مثالي للتصاميم التي تحتاج إلى مظهر هادئ وألطف. يمكنك بسهولة ضبط المتغيّرات مثل نصف القطر لتحقيق التأثير المطلوب عبر أشكال مختلفة في عرضك.
 
-هذا الكود C# يوضح كيفية تطبيق [الحواف الناعمة](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) على شكل:
+يُظهر هذا الكود C# كيفية تطبيق [الحواف الناعمة](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) على شكل:
 
 ```c#
 using Aspose.Slides;
@@ -257,17 +314,17 @@ presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 
 ![تأثير الحواف الناعمة](soft_edges_effect.png)
 
-## **تطبيق تأثير الضبابية**
+## **تطبيق تأثير الضباب**
 
-استخدم ضبابية الشكل لتنعيم تعبئة الشكل ومخططه مع إبقاء الشكل قابلًا للتحرير. استدعِ [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) على تنسيق تأثير الشكل. يُقاس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، حيث تنتج القيم الأكبر ضبابية أقوى. نصف القطر صفر يترك المظهر دون تغيير.
+استخدم ضباب الشكل لتنعيم تعبئة الشكل وحدوده مع الحفاظ على إمكانية تحرير الشكل. استدعِ [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) على تنسيق تأثير الشكل. يتم قياس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، حيث القيم الأكبر تنتج ضبابًا أقوى. نصف القطر صفر يترك المظهر دون تغيير.
 
-الإعداد [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) يتحكم في حدود التأثير المرئية. مع `false`، تُقَص الضبابية إلى الحدود المرسومة الأصلية، بما في ذلك المخطط. مع `true`، يمكن للضبابية أن تمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موضع أو أبعاد الشكل.
+إعداد [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) يتحكم في الحدود المرئية للتأثير. عند `false`، يُقص الضباب إلى الحدود المرسومة الأصلية، بما في ذلك الخط الخارجي. عند `true`، يمكن للضباب أن يمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موضع الشكل أو أبعاده.
 
-المقارنة أدناه تستخدم نفس التعبئة، المخطط، وأبعاد الشكل طوال الوقت. الصف العلوي يستخدم `grow = false`؛ والصف السفلي يستخدم `grow = true`.
+المقارنة أدناه تستخدم نفس التعبئة، والحد الخارجي، وأبعاد الشكل في كل الحالات. الصف العلوي يستخدم `grow = false`؛ الصف السفلي يستخدم `grow = true`.
 
-![المستطيل الأصلي مقارنةً بنقاطع الضبابية 5 و15 نقطة، مع تعطيل وتمكين خيار النمو](shape_blur_comparison.png)
+![مستطيل أصلي مقارنةً مع أنصاف قطر الضباب 5 و15 نقطة، مع تعطيل وتمكين النمو](shape_blur_comparison.png)
 
-هذا المثال C# ينشئ مستطيلًا برتقاليًا بمخطط أزرق غامق، يطبق ضبابية 5 نقاط، ثم يُحدّثها إلى 15 نقطة باستدعاء [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) مرةً أخرى. يحفظ كلا الحالتين الضبابيتين، ثم يستدعي [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) ويحفظ الشكل بدون ضبابية.
+هذا المثال C# ينشئ مستطيلًا برتقاليًا مع حد أزرق داكن، يطبق ضبابًا بخمس نقاط، ثم يحدّثه إلى ضباب بخمس عشرة نقطة عن طريق استدعاء [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) مرة أخرى. يحفظ الحالتين الضبابيتين، ثم يستدعي [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) ويحفظ الشكل دون ضباب.
 
 ```csharp
 using System.Drawing;
@@ -294,13 +351,13 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-تؤثر ضبابية الشكل على التعبئة والمخطط معًا. يخفّف تأثير الحواف الناعمة حواف الشكل، بينما يخفّف ضبابية الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ هذا المثال يطبق الضبابية مباشرةً على تنسيق تأثير الشكل دون تحويل الشكل إلى صورة.
+يؤثر ضباب الشكل على التعبئة والحد الخارجي معًا. يخفّف تأثير الحواف الناعمة حواف الشكل، بينما ينعّم ضباب الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ هذا المثال يطبق الضباب مباشرةً على تنسيق تأثير الشكل دون تحويل الشكل إلى صورة.
 
 ## **تطبيق تغطية تعبئة**
 
-تعرف فئة [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) تعبئة الشكل الأساسية. استدعِ [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) لإضافة تعبئة ثانية. استخدم [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) لـ [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) لتعيين لون التغطية. تأخذ خاصية [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) قيمة من نوع [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) تتحكم في كيفية دمج التعبئتين.
+يحدد [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) للشكل تعبئته الأساسية. استدعِ [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) لإضافة تعبئة ثانية. استخدم [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) الخاص بـ [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) لتعيين لون التغطية. خاصية [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) تستقبل قيمة [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/) التي تتحكم في كيفية دمج التعبئتين.
 
-يحتفظ المثال بالمستطيل الأزرق الأصلي للمقارنة. يضيف تغطية صلبة من اللون المرجاني إلى نسخة، ثم يغيّر وضع المزج فقط في النسخة التالية. في النسخة الأخيرة، يستدعي [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) لإزالة التغطية وإظهار التعبئة الأساسية.
+يحافظ المثال على المستطيل الأزرق الأصلي للمقارنة. يطبق تغطية كورال صلبة على نسخة، ثم يغيّر وضع الدمج فقط على النسخة التالية. في النسخة الأخيرة، يزيل [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) التغطية ليكشف عن التعبئة الأساسية.
 
 ```csharp
 using System.Drawing;
@@ -334,20 +391,20 @@ removed.EffectFormat.DisableFillOverlayEffect();
 presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
 ```
 
-في PowerPoint، يقوم `Multiply` بتغميق المستطيل الأزرق و`Screen` بتفتيحها. بعد إزالة التغطية، يتطابق المستطيل الأخير مع الأصلي.
+في PowerPoint، `Multiply` يُغمق المستطيل الأزرق و`Screen` يُفسحه. بعد إزالة التغطية، يطابق المستطيل الأخير الأصلي.
 
-![أربعة مستطيلات في PowerPoint من اليسار إلى اليمين: أزرق أصلي، مظلم باستخدام Multiply، فاتح باستخدام Screen، وأزرق مرة أخرى بعد إزالة التغطية](fill_overlay_comparison.png)
+![أربعة مستطيلات في PowerPoint، من اليسار إلى اليمين: الأزرق الأصلي، مظلم باستخدام Multiply، مفتّح باستخدام Screen، وأزرق مرة أخرى بعد إزالة التغطية](fill_overlay_comparison.png)
 
-## **الأسئلة الشائعة**
+## **الأسئلة المتداولة**
 
 **هل يمكنني تطبيق تأثيرات متعددة على نفس الشكل؟**
 
-نعم، يمكنك دمج تأثيرات مختلفة مثل الظل والانعكاس والتوهج على شكل واحد لإنشاء مظهر أكثر ديناميكية.
+نعم، يمكنك دمج تأثيرات مختلفة، مثل الظل، والانعكاس، والتوهج، على شكل واحد لإنشاء مظهر أكثر ديناميكية.
 
 **ما الأشكال التي يمكنني تطبيق التأثيرات عليها؟**
 
-يمكنك تطبيق التأثيرات على أشكال متنوعة، بما في ذلك الأشكال التلقائية، المخططات، الجداول، الصور، كائنات SmartArt، كائنات OLE، والمزيد.
+يمكنك تطبيق التأثيرات على أشكال مختلفة، بما في ذلك الأشكال التلقائية، المخططات، الجداول، الصور، كائنات SmartArt، كائنات OLE، وغيرها.
 
-**هل يمكنني تطبيق التأثيرات على الأشكال المجمعة؟**
+**هل يمكنني تطبيق التأثيرات على أشكال مُجمّعة؟**
 
-نعم، يمكنك تطبيق التأثيرات على الأشكال المجمعة. سيُطبق التأثير على المجموعة بأكملها.
+نعم، يمكنك تطبيق التأثيرات على الأشكال المجمّعة. سيُطبق التأثير على المجموعة بأكملها.

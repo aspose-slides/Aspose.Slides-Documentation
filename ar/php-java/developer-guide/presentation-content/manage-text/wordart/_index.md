@@ -11,25 +11,24 @@ keywords:
 - تأثير WordArt
 - تأثير الظل
 - تأثير الانعكاس
-- تأثير التوهّج
+- تأثير التوهج
 - تحويل WordArt
 - تأثير ثلاثي الأبعاد
 - تأثير الظل الخارجي
 - تأثير الظل الداخلي
 - PHP
 - Aspose.Slides
-description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides لـ PHP عبر Java. هذا الدليل التفصيلي يساعد المطورين على تحسين العروض التقديمية بنص احترافي في PHP."
+description: "إنشاء وتخصيص تأثيرات WordArt في Aspose.Slides لـ PHP عبر Java. يساعد هذا الدليل خطوة بخطوة المطورين على تحسين العروض التقديمية بنص احترافي في PHP."
 ---
 ## **نظرة عامة**
 
-تتيح تأثيرات WordArt تنسيق النص بملء، حدود، ظلال، انعكاسات، توهّج، تحويلات، وتنسيق ثلاثي الأبعاد. يشرح هذا المقال كيفية إنشاء هذه التأثيرات وتخصيصها في عروض PowerPoint باستخدام Aspose.Slides for PHP via Java، دون الحاجة لتثبيت Microsoft Office.
+تسمح تأثيرات WordArt لك بتنسيق النص باستخدام التعبئة، والحدود، والظلال، والانعكاسات، والتوهج، والتحولات، وتنسيق ثلاثي الأبعاد. يشرح هذا المقال كيفية إنشاء هذه التأثيرات وتخصيصها في عروض PowerPoint باستخدام Aspose.Slides for PHP عبر Java، دون الحاجة إلى تثبيت Microsoft Office.
 
 ## **إنشاء قالب WordArt بسيط وتطبيقه على النص**
 
-تبني الأمثلة التالية نمط WordArt بسيط عن طريق ضبط النص، الخط، ملء النمط، والحدود.
+توفر الأمثلة التالية نمط WordArt بسيط عن طريق ضبط النص، الخط، تعبئة النمط، والحد.
 
-كل مثال ينشئ عرضًا جديدًا ويضيف مستطيلًا إلى الشريحة الأولى؛ لا يلزم ملف إدخال. المثال الأول يضبط النص إلى "Aspose.Slides". يتم قياس موضع الشكل وأبعاده بالنقاط:
-
+كل مثال ينشئ عرضًا تقديميًا جديدًا ويضيف مستطيلًا إلى شريحته الأولى؛ لا يلزم ملف إدخال. يضبط المثال الأول النص إلى "Aspose.Slides". يتم قياس موضع الشكل وأبعاده بالنقاط:
 ```php
 use aspose\slides\Presentation;
 use aspose\slides\ShapeType;
@@ -48,8 +47,7 @@ try {
 }
 ```
 
-اضبط الخط إلى Arial Black بحجم 36 نقطة لتكون الصياغة أكثر وضوحًا:
-
+اضبط الخط إلى Arial Black بحجم 36 نقطة لجعل التنسيق أكثر وضوحًا:
 ```php
 use aspose\slides\FontData;
 use aspose\slides\Presentation;
@@ -71,8 +69,7 @@ try {
 }
 ```
 
-طبق نمط [SmallGrid](https://reference.aspose.com/slides/ar/php-java/aspose.slides/patternstyle/#SmallGrid) بتدرج برتقالي غامق في المقدمة وخلفية بيضاء، ثم أضف حدًا نصيًا أسود بعرض نقطة واحدة:
-
+طبق نمط [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) بخلفية أمامية برتقالية داكنة وخلفية بيضاء، ثم أضف حدًا نصيًا أسود بعرض نقطة واحدة:
 ```php
 use aspose\slides\FillType;
 use aspose\slides\FontData;
@@ -107,19 +104,17 @@ try {
 ```
 
 النص الناتج:
-
 ![قالب WordArt البسيط](WordArt_template.png)
 
-## **تطبيق تأثيرات WordArt أخرى**
+## **تطبيق تأثيرات WordArt الأخرى**
 
-توضح الأمثلة التالية كيفية تطبيق الظلال، الانعكاسات، التوهّج، التحويلات، وتأثيرات ثلاثية الأبعاد على النص.
+توضح الأمثلة التالية كيفية تطبيق الظلال، الانعكاسات، التوهج، التحولات، وتأثيرات ثلاثية الأبعاد على النص.
 
 ### **تطبيق تأثيرات الظل الخارجي**
 
-يضيف الظل الخارجي عمقًا بوضع ظل خلف النص. يمكنك تخصيص اللون، الاتجاه، المسافة، نصف قطر الضباب، المقياس، والإنحراف.
+يضيف الظل الخارجي عمقًا بوضع ظل خلف النص. يمكنك تخصيص لونه، واتجاهه، ومسافته، ونصف قطر التشويش، والقياس، والإنحراف.
 
-هذا المثال يستدعي [enableOuterShadowEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) ويضبط ظلًا أسود بنصف قطر ضباب 4 نقاط، اتجاه 230 درجة، ومسافة 30 نقطة. قيم المقياس 100 تحافظ على حجم الظل، بينما يميل الإنحراف الأفقي الزاوية 20 درجة. يُحدد تحويل ألفا الشفافية إلى 32٪:
-
+هذا المثال يستدعي [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) ويضبط ظلًا أسود بنصف قطر تشويش 4 نقاط، واتجاه 230 درجة، ومسافة 30 نقطة. قيم القياس 100 تحافظ على حجم الظل، بينما إنحراف أفقي يميل الظل 20 درجة. تحول ألفا يحدد شفافيته إلى 32%:
 ```php
 use aspose\slides\ColorTransformOperation;
 use aspose\slides\FontData;
@@ -154,20 +149,18 @@ try {
 ```
 
 النص الناتج:
-
 ![تأثير الظل الخارجي](outer_shadow_effect.png)
 
-{{% alert color="info" title="ملاحظة" %}}
-- عند استخدام الظلال الخارجية والمسبقة معًا، يتم تطبيق الظل الخارجي فقط.
-- إذا استُخدم الظلان الخارجي والداخلي في آنٍ واحد، فإن النتيجة تعتمد على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013 يتضاعف التأثير، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
+{{% alert color="info" title="Note" %}}
+- عندما تُستخدم الظلال الخارجية والمُعدة مسبقًا معًا، يتم تطبيق الظل الخارجي فقط.
+- إذا تم استخدام الظلال الخارجية والداخلية في آن واحد، يعتمد التأثير الناتج على إصدار PowerPoint. على سبيل المثال، في PowerPoint 2013، يتضاعف التأثير، بينما في PowerPoint 2007 يُطبق الظل الخارجي فقط.
 {{% /alert %}}
 
 ### **تطبيق تأثيرات الانعكاس**
 
-ينشئ الانعكاس نسخةً مرآةً من النص. اضبط موضعه، مقياسه، الضباب، والشفافية للتحكم في مظهره.
+يُنشئ الانعكاس نسخةً مرآة من النص. اضبط موضعه، وحجمه، وتشويهه، وشفافيته للتحكم في مظهره.
 
-هذا المثال يستدعي [enableReflectionEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effectformat/#enableReflectionEffect--) ويقلب الانعكاس عموديًا بمقياس -100٪. يستخدم نصف قطر ضباب 0.5 نقطة ومسافة 4.72 نقطة. تنخفض الشفافية من 60٪ إلى 0.9٪ بين الموضعين 0٪ و60٪ على طول الانعكاس:
-
+هذا المثال يستدعي [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) ويقلب الانعكاس عموديًا مع قياس -100٪. يستخدم نصف قطر تشويش 0.5 نقطة ومسافة 4.72 نقطة. الشفافية تتناقص من 60٪ إلى 0.9٪ بين الموضعين 0٪ و60٪ على طول الانعكاس:
 ```php
 use aspose\slides\FontData;
 use aspose\slides\Presentation;
@@ -203,15 +196,15 @@ try {
 ```
 
 النص الناتج:
-
 ![تأثير الانعكاس](reflection_effect.png)
 
-### **تطبيق تأثيرات التوهّج**
+لإجراء مقارنة بصرية لمواقع التدرج، قيم الشفافية، وزوايا التلاشي، راجع [التحكم في تلاشي الانعكاس](/slides/ar/php-java/shape-effect/#control-the-reflection-fade).
 
-يضيف التوهّج حدًا ملونًا ناعمًا حول النص. اضبط اللون، الشفافية، ونصف القطر للتحكم في التأثير.
+### **تطبيق تأثيرات التوهج**
 
-هذا المثال يستدعي [enableGlowEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effectformat/#enableGlowEffect--) ويطبق توهّجًا أحمر بشفافية 54٪ ونصف قطر 7 نقاط:
+التوهج يضيف حدًا ناعمًا ملونًا حول النص. اضبط لونه، وشفافيته، ونصف قطره للتحكم في التأثير.
 
+هذا المثال يستدعي [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) ويطبق توهجًا أحمر بشفافية 54٪ ونصف قطر 7 نقاط:
 ```php
 use aspose\slides\ColorTransformOperation;
 use aspose\slides\FontData;
@@ -240,15 +233,13 @@ try {
 ```
 
 النص الناتج:
+![تأثير التوهج](glow_effect.png)
 
-![تأثير التوهّج](glow_effect.png)
+### **تطبيق تحولات WordArt**
 
-### **تطبيق تحويلات WordArt**
+تحولات WordArt تقوم بثني أو تمطيط أو تشويه كتلة من النص.
 
-تحول WordArt يثني أو يمدد أو يشوه مجموعة من النصوص.
-
-اضبط [setTransform](https://reference.aspose.com/slides/ar/php-java/aspose.slides/textframeformat/#setTransform-int-) إلى [ArchUpPour](https://reference.aspose.com/slides/ar/php-java/aspose.slides/textshapetype/#ArchUpPour) لتقويس إطار النص بأكمله إلى الأعلى:
-
+Set [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) to [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) لتقويس إطار النص بالكامل إلى الأعلى:
 ```php
 use aspose\slides\Presentation;
 use aspose\slides\ShapeType;
@@ -269,19 +260,17 @@ try {
 ```
 
 النص الناتج:
+![تحول WordArt](transform_effect.png)
 
-![تحويل WordArt](transform_effect.png)
-
-{{% alert color="info" title="ملاحظة" %}}
-Aspose.Slides for PHP via Java يوفر مجموعة من [أنواع التحويلات المحددة سلفًا](https://reference.aspose.com/slides/ar/php-java/aspose.slides/textshapetype/).
+{{% alert color="info" title="Note" %}}
+توفر Aspose.Slides for PHP عبر Java مجموعة من [أنواع التحولات](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **تطبيق تأثيرات ثلاثية الأبعاد على الأشكال والنص**
 
-يمكنك تطبيق تأثيرات ثلاثية الأبعاد على الشكل أو على نصه. تتحكم الحواف، البثق، الإضاءة، وإعدادات الكاميرا في المظهر النهائي.
+يمكنك تطبيق تأثيرات ثلاثية الأبعاد على شكل أو على نصه. تتحكم الحواف المائلة (Bevels)، والبُعد (extrusion)، والإضاءة، وإعدادات الكاميرا في المظهر الناتج.
 
-المثال التالي يستخدم [ThreeDFormat](https://reference.aspose.com/slides/ar/php-java/aspose.slides/threedformat/) لإضافة حواف دائرية، بثق برتقالي، وحدود حمراء داكنة إلى المستطيل. تُقاس أبعاد الحواف، ارتفاع البثق، عرض الحد، والعمق بالنقاط. مادة بلاستيكية، إضاءة متوازنة تدور 40 درجة حول محور Z، وكاميرا منظور تحدد المظهر:
-
+الم example التالي يستخدم [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) لإضافة حواف دائرية، بُعد برتقالي، وتحديد أحمر غامق إلى المستطيل. أبعاد الحواف، ارتفاع البُعد، عرض التحديد، والعمق تُقاس بالنقاط. مادة بلاستيكية، إضاءة متوازنة تدور 40 درجة حول المحور Z، وكاميرا منظور تحدد مظهره:
 ```php
 use aspose\slides\BevelPresetType;
 use aspose\slides\CameraPresetType;
@@ -329,11 +318,9 @@ try {
 ```
 
 الشكل الناتج:
-
 ![تأثير الشكل ثلاثي الأبعاد](shape_3D_effect.png)
 
-يطبق هذا المثال تنسيقًا ثلاثيًا أبعادًا مشابهًا على النص عبر [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/ar/php-java/aspose.slides/textframeformat/#getThreeDFormat--). تصغر الحواف حواف الأحرف، بينما يمنح البثق والإضاءة النص عمقًا:
-
+هذا المثال يطبق تنسيقًا ثلاثي الأبعاد مشابهًا على النص عبر [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). حواف أصغر تُشكل حواف الحروف، بينما البُعد والإضاءة تمنح النص عمقًا:
 ```php
 use aspose\slides\BevelPresetType;
 use aspose\slides\CameraPresetType;
@@ -382,35 +369,34 @@ try {
 ```
 
 النص الناتج:
-
 ![تأثير النص ثلاثي الأبعاد](text_3D_effect.png)
 
-{{% alert color="info" title="ملاحظة" %}}
-تُحكم قواعد محددة تطبيق تأثيرات ثلاثية الأبعاد على النص أو أشكاله—والتفاعل بين هذه التأثيرات. تخيّل مشهدًا يضم النص والشكل الذي يحتويه. يتضمن تأثير ثلاثي الأبعاد تمثيلًا ثلاثيًا كائنًا والمشهد الذي يُوضع فيه.
+{{% alert color="info" title="Note" %}}
+تطبيق تأثيرات ثلاثية الأبعاد على النص أو أشكاله—والتفاعل بين هذه التأثيرات—يحكمه قواعد محددة. اعتبر مشهدًا يشمل كلًا من النص والشكل الحاوي له. يتضمن التأثير الثلاثي الأبعاد تمثيلًا ثلاثيًا للجسم والمشهد الذي يُوضع فيه.
 
-- إذا تم تعيين مشهد لكل من الشكل والنص، يُعطى أولوية لمشهد الشكل ويُتجاهل مشهد النص.
-- إذا كان الشكل لا يمتلك مشهدًا خاصًا لكنه يحتوي تمثيلًا ثلاثيًا، يُستخدم مشهد النص.
-- إذا لم يكن لدى الشكل أي تأثير ثلاثي أبعاد، يُعامل كمستوى مسطح، ويُطبق التأثير ثلاثي الأبعاد فقط على النص.
+- إذا تم ضبط مشهد لكل من الشكل والنص، فإن مشهد الشكل يَأخذ الأولوية ويُتجاهل مشهد النص.
+- إذا كان الشكل يفتقر إلى مشهد خاص به ولكن لديه تمثيل ثلاثي الأبعاد، يُستخدم مشهد النص.
+- إذا لم يكن للشكل أي تأثير ثلاثي الأبعاد على الإطلاق، يُعامل كشكل مسطح، ويُطبق التأثير الثلاثي الأبعاد فقط على النص.
 
-تتعلق هذه السلوكيات بطريقتي [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/ar/php-java/aspose.slides/threedformat/#getLightRig--) و[ThreeDFormat::getCamera](https://reference.aspose.com/slides/ar/php-java/aspose.slides/threedformat/#getCamera--).
+هذه السلوكيات مرتبطة بطريقة [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) و[ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-لمزيد من أمثلة التنسيق الثلاثي الأبعاد، راجع [إنشاء تأثيرات ثلاثية الأبعاد في العروض باستخدام PHP](/slides/ar/php-java/3d-presentation/).
+لمزيد من الأمثلة على تنسيق ثلاثي الأبعاد، راجع [إنشاء تأثيرات ثلاثية الأبعاد في العروض باستخدام PHP](/slides/ar/php-java/3d-presentation/).
 
-## **الأسئلة المتكررة**
+## **الأسئلة الشائعة**
 
-**هل يمكنني استخدام تأثيرات WordArt مع خطوط أو نصوص مختلفة (مثل العربية أو الصينية)؟**
+**هل يمكنني استخدام تأثيرات WordArt مع خطوط أو نصوص مختلفة (مثل العربية، الصينية)؟**
 
-نعم، يدعم Aspose.Slides for PHP via Java Unicode ويعمل مع جميع الخطوط والنصوص الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، الملء، والحدود بغض النظر عن اللغة، رغم أن توفر الخط وعرضه قد يعتمدان على خطوط النظام.
+نعم، يدعم Aspose.Slides for PHP عبر Java Unicode ويعمل مع جميع الخطوط والنصوص الرئيسية. يمكن تطبيق تأثيرات WordArt مثل الظل، التعبئة، والحد بغض النظر عن اللغة، رغم أن توفر الخطوط وعرضها قد يعتمد على خطوط النظام.
 
-**هل يمكنني تطبيق تأثيرات WordArt على عناصر ماستر الشريحة؟**
+**هل يمكنني تطبيق تأثيرات WordArt على عناصر شريحة الرئيس (master)؟**
 
-نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في شرائح الماستر، بما في ذلك العناصر النائبة للعنوان، التذييل، أو النص الخلفي. سيتنعكس أي تعديل على تخطيط الماستر على جميع الشرائح المرتبطة.
+نعم، يمكنك تطبيق تأثيرات WordArt على الأشكال في الشرائح الرئيسة، بما في ذلك العناصر النائبة للعناوين، التذييلات، أو النص الخلفي. ستنعكس التغييرات التي تُجرى على تخطيط الرئيس على جميع الشرائح المرتبطة به.
 
 **هل تؤثر تأثيرات WordArt على حجم ملف العرض؟**
 
-تأثيرًا طفيفًا. قد تزيد تأثيرات WordArt مثل الظلال، التوهّج، وملء التدرجات حجم الملف قليلًا بسبب إضافة بيانات تنسيق، لكن الفرق عادةً يكون ضئيلًا.
+تؤثر قليلاً. قد تزيد تأثيرات WordArt مثل الظلال، التوهجات، وتعبئات التدرج من حجم الملف بسبب إضافة بيانات تنسيق إضافية، لكن الفرق عادةً ما يكون ضئيلًا.
 
 **هل يمكنني معاينة نتيجة تأثيرات WordArt دون حفظ العرض؟**
 
-نعم، يمكنك تحويل الشرائح التي تحتوي على WordArt إلى صور (مثل PNG أو JPEG) باستخدام [Slide::getImage](https://reference.aspose.com/slides/ar/php-java/aspose.slides/slide/#getImage--)، أو تحويل الأشكال الفردية باستخدام [Shape::getImage](https://reference.aspose.com/slides/ar/php-java/aspose.slides/shape/#getImage--). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض بالكامل.
+نعم، يمكنك تصيير الشرائح التي تحتوي على WordArt إلى صور (مثل PNG أو JPEG) باستخدام [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage)، أو تصيير الأشكال الفردية باستخدام [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). يتيح لك ذلك معاينة النتيجة في الذاكرة أو على الشاشة قبل حفظ أو تصدير العرض بالكامل.

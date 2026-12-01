@@ -9,33 +9,33 @@ keywords:
 - تأثير الظل
 - تأثير الانعكاس
 - تأثير التوهج
-- تأثير الحواف الناعشة
+- تأثير الحواف الناعمة
 - تنسيق التأثير
 - PowerPoint
 - عرض تقديمي
 - PHP
 - Aspose.Slides
-description: "حوّل ملفات PPT و PPTX الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر Aspose.Slides للـ PHP عبر Java—أنشئ شرائح جذابة ومحترفة في ثوانٍ."
+description: "حوّل ملفات PPT و PPTX الخاصة بك باستخدام تأثيرات الشكل المتقدمة عبر Aspose.Slides for PHP عبر Java—أنشئ شرائح جذابة ومهنية في ثوانٍ."
 ---
-## **المقدمة**
+## **مقدمة**
 
-بينما يمكن استخدام التأثيرات في PowerPoint لجعل الشكل يبرز، فإنها تختلف عن [التعبئات](/slides/ar/php-java/shape-formatting/#gradient-fill) أو الحدود. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، ونشر توهج الشكل، إلخ.
+في حين يمكن استخدام التأثيرات في PowerPoint لجعل الشكل بارزًا، فإنها تختلف عن [الملء](/slides/ar/php-java/shape-formatting/#gradient-fill) أو الحدود. باستخدام تأثيرات PowerPoint، يمكنك إنشاء انعكاسات مقنعة على الشكل، ونشر توهج الشكل، وما إلى ذلك.
 
 ![تأثير الشكل](shape-effect.png)
 
 يوفر PowerPoint ستة تأثيرات يمكن تطبيقها على الأشكال. يمكنك تطبيق تأثير واحد أو أكثر على الشكل.
 
-بعض تركيبات التأثيرات تبدو أفضل من غيرها. لهذا السبب، يقدم PowerPoint خيارات تحت **الإعداد المسبق**. خيارات الإعداد المسبق هي تركيبات من تأثيرين أو أكثر معروفة بأنها تبدو جيدة. بهذه الطريقة، عند اختيار إعداد مسبق، لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة مناسبة.
+بعض تركيبات التأثيرات تبدو أفضل من غيرها. لهذا السبب، يوفر PowerPoint خيارات تحت **الإعداد المسبق**. خيارات الإعداد المسبق هي تركيبات من تأثيرين أو أكثر معروفة بأنها تبدو جيدة. بهذه الطريقة، عند اختيار إعداد مسبق، لن تحتاج إلى إضاعة الوقت في اختبار أو دمج تأثيرات مختلفة للعثور على تركيبة مناسبة.
 
-توفر Aspose.Slides الخصائص والطرق ضمن الفئة [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) التي تتيح لك تطبيق نفس التأثيرات على الأشكال في عروض PowerPoint التقديمية.
+توفر Aspose.Slides خصائص وأساليب ضمن الفئة [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) التي تتيح لك تطبيق نفس التأثيرات على الأشكال في عروض PowerPoint التقديمية.
 
 ## **تطبيق تأثير الظل**
 
-يدعم Aspose.Slides للـ PHP عبر Java الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص لونها واتجاهها والمسافة ونقطة الضبابية لتتناسب مع تصميم عرضك.
+يدعم Aspose.Slides for PHP عبر Java الظلال الخارجية والداخلية للأشكال. يمكنك تخصيص لونها، اتجاهها، مسافتها، ونصف قطر الضباب لتتناسب مع تصميم عرضك التقديمي.
 
 ### **تطبيق ظل خارجي**
 
-استخدم الظل الخارجي لجعل بطاقة أو لوحة تبرز ضد خلفية الشريحة. يمتد الظل خارج حدود الشكل، مما يخلق الانطباع بأن الشكل مرتفع فوق الشريحة. اضبط لونه واتجاهه ومسافته ونقطة الضبابية لتتناسب مع الإضاءة وتنسيق القالب الخاص بك.
+استخدم الظل الخارجي لجعل بطاقة أو لوحة تبرز ضد خلفية الشريحة. يمتد الظل خارج حدود الشكل، مما يخلق انطباعًا بأن الشكل مرتفع فوق الشريحة. اضبط لونه، واتجاهه، ومسافته، ونصف قطر الضباب ليتماشى مع الإضاءة وتنسيق القالب الخاص بك.
 
 يعرض هذا الكود PHP كيفية تطبيق [تأثير الظل الخارجي](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) على مستطيل:
 
@@ -63,11 +63,11 @@ try {
 
 ![تأثير الظل](shadow_effect.png)
 
-#### **التحكم في اتجاه الظل عند دوران الشكل**
+#### **التحكم في اتجاه الظل عندما يدور الشكل**
 
-بشكل افتراضي، يدور الظل الخارجي مع الشكل. لجعل الأشكال ذات الدورات المختلفة تبدو مضاءة من نفس الاتجاه، استدعِ [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) مع `false` واستخدم [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) لإعطاء ظلالها نفس الاتجاه.
+افتراضيًا، يدور الظل الخارجي مع الشكل. لجعل الأشكال ذات الأدوار المختلفة تبدو مضاءة من نفس الاتجاه، استدعِ [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) مع `false` واستخدم [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) لإعطاء ظلالها نفس الاتجاه.
 
-إن المثال ينشئ سهمين أزرقين بظلال رمادية مُزاحة 42 نقطة إلى اليمين (0°). ثم ينسخ الشريحة ويدور كلا السهمين 90° باتجاه عقارب الساعة.
+ينشئ المثال سهمين أزرقين مع ظلال رمادية مُزاحة 42 نقطة إلى اليمين (0°). ثم يكرر الشريحة ويدور السهمين 90° في اتجاه عقرب الساعة.
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-في الشريحة الثانية، يلقي السهم الأيسر ظله إلى الأسفل، بينما لا يزال السهم الأيمن يلقي ظله إلى اليمين. يظل الاتجاه المُعد 0° لكلا الظلال.
+في الشريحة الثانية، يلقي السهم الأيسر ظله إلى الأسفل، بينما لا يزال السهم الأيمن يلقي ظله إلى اليمين. يبقى الاتجاه المُعد 0° لكلا الظلين.
 
-![عرض PowerPoint قبل وبعد تدوير 90°. كلا الظلال يبدأ على اليمين. بعد التدوير، ينتقل الظل أسفل السهم الأيسر ويبقى إلى يمين السهم الأيمن.](arrow-shadow-rotation.png)
+![عرض PowerPoint قبل وبعد دوران 90°. الظلان يبدأان على اليمين. بعد الدوران، يتحرك الظل أسفل السهم الأيسر ويبقى إلى يمين السهم الأيمن.](arrow-shadow-rotation.png)
 
 ### **تطبيق ظل داخلي**
 
-عند تكرار نمط القالب البصري، استخدم ظلًا داخليًا لإعطاء بطاقة أو لوحة مظهرًا منخفضًا. الظل الخارجي يمتد خارج الشكل ويجعله يبدو مرتفعًا، بينما الظل الداخلي يظلل داخل حواف الشكل.
+عند إعادة إنتاج التصميم البصري للقالب، استخدم ظلًا داخليًا لإعطاء بطاقة أو لوحة مظهرًا مغمورًا. يمتد الظل الخارجي خارج الشكل ويجعله يبدو مرتفعًا، بينما يظل الظل الداخلي يظلل داخل حواف الشكل.
 
-استدعِ [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect)، ثم اضبط الظل الذي تُعيده [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). القيم الأكبر لنقطة الضبابية تنتج حوافًا أكثر نعومة.
+استدعِ [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect)، ثم اضبط الظل الذي تُعيده [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). قيم نصف قطر الضباب الأكبر تُنتج حوافًا أكثر نعومة.
 
-مثال PHP هذا ينشئ بطاقة زرقاء فاتحة بظل داخلي رمادي داكن ويحفظها كملف PPTX. اتجاه الظل هو 225 درجة، مسافته 7 نقاط، ونقطة الضبابية 6 نقاط:
+ينشئ هذا المثال PHP بطاقة زرقاء فاتحة مع ظل داخلي رمادي غامق ويحفظها كملف PPTX. اتجاه الظل هو 225 درجة، مسافته 7 نقاط، ونصف قطر الضباب 6 نقاط:
 
 ```php
 use aspose\slides\FillType;
@@ -150,15 +150,15 @@ try {
 }
 ```
 
-![مستطيل أزرق فاتح بظل داخلي](inner_shadow_effect.png)
+![مستطيل أزرق فاتح مع ظل داخلي](inner_shadow_effect.png)
 
 لإزالة الظل الداخلي، استدعِ [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) على تنسيق تأثير الشكل.
 
-### **تطبيق وتغيير وإزالة ظل مُعداد مسبقًا**
+### **تطبيق وتغيير وإزالة ظل مسبق**
 
-استدعِ [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) لتمكين ظلال مُعدة مسبقًا. استخدم [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) لتحديد [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) أو التبديل إلى نمط آخر على نفس الشكل. استدعِ [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) لإزالة الظل مع الحفاظ على التعبئة والحد.
+استدعِ [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) لتمكين ظل مسبق. استخدم [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) لاختيار [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) أو للتبديل إلى نمط آخر على نفس الشكل. استدعِ [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) لإزالة الظل مع الحفاظ على الملء والحد.
 
-مثال PHP هذا ينسخ المستطيل بعد كلٍ من المراحل الثلاث الأولى حتى يمكنك مقارنة جميع المراحل الأربع جنبًا إلى جنب على شريحة واحدة. كلا الظلين مُزاحان 10 نقاط. اتجاه 225° يضع الظل الأول فوق ويسار المستطيل، و45° يضع الظل الثاني أسفل ويمين المستطيل.
+يستنسخ هذا المثال PHP المستطيل بعد كل من المراحل الثلاث الأولى حتى يمكنك مقارنة جميع المراحل الأربعة جنبًا إلى جنب في شريحة واحدة. كلا الظلين مُزاحان بمقدار 10 نقاط. اتجاه 225° يضع الظل الأول فوق ويسار المستطيل، و45° يضع الظل الثاني أسفل ويمين المستطيل.
 
 ```php
 use aspose\slides\FillType;
@@ -212,13 +212,13 @@ try {
 }
 ```
 
-| الأصلي | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
+| الأصل | الإعداد المسبق الأول | الإعداد المسبق الثاني | بعد الإزالة |
 | :---: | :---: | :---: | :---: |
-| ![بدون ظل](preset_shadow_original.png) | ![ظل إسقاط أعلى اليسار](preset_shadow_top_left.png) | ![ظل إسقاط أسفل اليمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
+| ![بدون ظل](preset_shadow_original.png) | ![ظل إسقط أعلى يسار](preset_shadow_top_left.png) | ![ظل إسقط أسفل يمين](preset_shadow_bottom_right.png) | ![بدون ظل بعد الإزالة](preset_shadow_removed.png) |
 
 ## **تطبيق تأثير الانعكاس**
 
-لتطبيق تأثير الانعكاس في Aspose.Slides للـ PHP عبر Java، يمكنك إضافة انعكاس شبيه بالمرآة إلى الأشكال، مع ضبط معلمات مثل المسافة، الشفافية، والحجم. يعمل هذا التأثير على تحسين جمالية عروضك من خلال إعطاء الأشكال مظهرًا أكثر صقلًا وتطورًا. إنه سهل التنفيذ باستخدام كود بسيط، مما يتيح تطبيقًا سريعًا عبر عناصر متعددة لتصميم متسق.
+لتطبيق تأثير الانعكاس في Aspose.Slides for PHP عبر Java، يمكنك إضافة انعكاس يشبه المرآة إلى الأشكال، وضبط معلمات مثل المسافة، الشفافية، والحجم. يحسن هذا التأثير جمالية عروضك التقديمية من خلال إعطاء الأشكال مظهرًا أكثر صقلًا وتطورًا. من السهل تنفيذه باستخدام كود بسيط، مما يتيح تطبيقًا سريعًا عبر عدة عناصر لتصميم موحد.
 
 يعرض هذا الكود PHP كيفية تطبيق [تأثير الانعكاس](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) على شكل:
 
@@ -247,9 +247,71 @@ try {
 
 ![تأثير الانعكاس](reflection_effect.png)
 
+### **التحكم في تلاشي الانعكاس**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) و [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha) يحددان **المكان** الذي يبدأ فيه التلاشي وينتهي، كنسبة مئوية من المسافة على طول التدرج. [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) و [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity) يحددان **مدى تعتيم** الانعكاس في تلك المواقع. على سبيل المثال، مع مواضع 0% و 50% وتعتيمات 80% و 0%، يبدأ الانعكاس بعتامة 80% ويصبح شفافًا بالكامل في منتصف التدرج.
+
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection) يحدد الزاوية التي يُقَلّب فيها الانعكاس عن الشكل. [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection) يحدد الزاوية التي يتغير فيها التعتم. يضع المثال جميع الانعكاسات الخمسة أسفل مستطيلاتها ويحتفظ بمقياسها، مسافتها، والضباب متطابقين.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // موضع البداية (%), موضع النهاية (%), تعتيم البداية (%), تعتيم النهاية (%), زاوية التلاشي (درجات).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![خمسة مستطيلات معنونة في صف واحد. الانعكاسات الأربعة الأولى تتلاشى إلى الأسفل والأخيرة تتلاشى إلى اليمين.](reflection_fade.png)
+
+توضح الرسمة الإعدادات الخمسة من اليسار إلى اليمين.
+
+- **الخط الأساسي.** يقل التعتم من 80% إلى 0% على طول ارتفاع الانعكاس بالكامل.
+- **بدء لاحق.** النصف العلوي يبقى عند 80% تعتم. يبدأ التلاشي في النصف الأسفل.
+- **نهاية مبكرة.** يصل الانعكاس إلى 0% تعتم في نصف الارتفاع، مما يجعل النصف السفلي شفافًا.
+- **تعتيمات مختلفة.** يمتد التلاشي على كامل الارتفاع، يبدأ بـ 50% تعتم وينتهي بـ 25%، لذا يظل الحافة السفلية مرئية.
+- **تلاشي أفقي.** قارِن المستطيل الأخير مع الخط الأساسي في أقصى اليسار. كلا الانعكاسين مُزاحان إلى الأسفل بزاوية 90°. تغيير زاوية التلاشي من 90° إلى 0° يحول التدرج إلى اليمين.
+
 ## **تطبيق تأثير التوهج**
 
-لتطبيق تأثير التوهج على شكل في Aspose.Slides للـ PHP عبر Java، يمكنك إضافة هالة ناعمة ومضيئة حول الأشكال، مع ضبط خصائص مثل اللون والحجم. يساعد هذا التأثير على إبراز الأشكال ويضيف عنصرًا بصريًا جذابًا ولافتًا للانتباه إلى عرضك. إنه سهل التنفيذ بقليل من الكود، مما يعزز المظهر العام لشرائحك.
+لتطبيق تأثير التوهج على شكل في Aspose.Slides for PHP عبر Java، يمكنك إضافة هالة ناعمة ومضيئة حول الأشكال، وضبط خصائص مثل اللون والحجم. يساعد هذا التأثير في إبراز الأشكال ويضيف عنصرًا بصريًا جذابًا ولافتًا للانتباه إلى عرضك التقديمي. من السهل تنفيذه بقلل من الكود، مما يحسن المظهر العام لشرائحك.
 
 يعرض هذا الكود PHP كيفية تطبيق [تأثير التوهج](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) على شكل:
 
@@ -277,7 +339,7 @@ try {
 
 ## **تطبيق تأثير الحواف الناعمة**
 
-لتطبيق تأثير الحواف الناعمة في Aspose.Slides للـ PHP عبر Java، يمكنك إنشاء انتقال ناعم ومموه حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة وتفصيلًا، وهو مثالي للتصاميم التي تحتاج إلى مظهر رقيق ولطيف. يمكنك بسهولة ضبط معلمات مثل نصف القطر لتحقيق التأثير المطلوب عبر أشكال متعددة في عرضك.
+لتطبيق تأثير الحواف الناعمة في Aspose.Slides for PHP عبر Java، يمكنك إنشاء انتقال ناعم ومُطمس حول حواف الشكل. يضيف هذا التأثير مظهرًا أكثر رقة وتفصيلًا، مثاليًا للتصاميم التي تحتاج إلى مظهر رقيق ولطيف. يمكنك بسهولة ضبط معلمات مثل نصف القطر لتحقيق التأثير المطلوب عبر أشكال متعددة في عرضك.
 
 يعرض هذا الكود PHP كيفية تطبيق [تأثير الحواف الناعمة](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) على شكل:
 
@@ -302,17 +364,17 @@ try {
 
 ![تأثير الحواف الناعمة](soft_edges_effect.png)
 
-## **تطبيق تأثير الضبابية**
+## **تطبيق تأثير الضباب**
 
-استخدم ضبابية الشكل لتنعيم تعبئة الشكل وحدوده مع الحفاظ على قابلية تعديل الشكل. استدعِ [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) على تنسيق تأثير الشكل. يُقاس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، حيث القيم الأكبر تنتج ضبابية أقوى. نصف القطر صفر يترك المظهر دون تغيير.
+استخدم ضباب الشكل لتنعيم ملء الشكل وحدوده مع الحفاظ على قابلية تعديل الشكل. استدعِ [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) على تنسيق تأثير الشكل. يُقاس نصف القطر بالنقاط (1/72 بوصة): استخدم قيمة غير سالبة، فالقيم الأكبر تنتج ضبابًا أقوى. نصف القطر صفر يترك المظهر دون تغيير.
 
-إعداد [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) يتحكم في حدود التأثير المرئية. عند `false`، تُقَص الضبابية إلى الحدود المرسومة الأصلية، بما في ذلك الحد. عند `true`، يمكن للضبابية أن تمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موضع الشكل أو أبعاده.
+إعداد [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) يتحكم في حدود التأثير المرئية. عند `false`، يُقَص الضباب إلى الحدود المرسومة الأصلية، بما في ذلك الحد. عند `true`، يمكن للضباب أن يمتد خارج تلك الحدود. لا يغيّر أي من الإعدادين موضع الشكل أو أبعاده.
 
-المقارنة أدناه تستخدم نفس التعبئة، الحد، وأبعاد الشكل طوال الوقت. الصف العلوي يستخدم `grow = false`؛ الصف السفلي يستخدم `grow = true`.
+المقارنة أدناه تستخدم نفس الملء، الحد، أبعاد الشكل طوال الوقت. الصف العلوي يستخدم `grow = false`؛ الصف السفلي يستخدم `grow = true`.
 
-![مقارنة المستطيل الأصلي مع نصف قطر ضبابية 5 و15 نقطة، مع تمكين وتعطيل خاصية النمو](shape_blur_comparison.png)
+![مستطيل أصلي مقارنةً بنصوص ضباب نصف قطرها 5 و 15 نقطة، مع تعطيل وتمكين نمو الضباب](shape_blur_comparison.png)
 
-مثال PHP هذا ينشئ مستطيلًا برتقاليًا بحد أزرق داكن، يطبق ضبابية بخمس نقاط، ثم يحدّثها إلى ضبابية بخمس عشرة نقطة عبر استدعاء [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) مرة أخرى. يحفظ كلا الحالتين الضبابيتين، ثم يستدعي [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) ويحفظ الشكل بدون ضبابية.
+ينشئ هذا المثال PHP مستطيلًا برتقاليًا بحدود زرقاء داكنة، يطبق ضبابًا بنصف قطر 5 نقاط، ثم يحدّثه إلى ضباب بنصف قطر 15 نقطة باستدعاء [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) مرة أخرى. يحفظ الحالتين الضبابيتين، ثم يستدعي [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) ويحفظ الشكل بدون ضباب.
 
 ```php
 use aspose\slides\FillType;
@@ -346,13 +408,13 @@ try {
 }
 ```
 
-تؤثر ضبابية الشكل على التعبئة والحد معًا. يخفّف تأثير الحواف الناعمة حواف الشكل، بينما تُنعم ضبابية الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ يطبق هذا المثال الضبابية مباشرةً على تنسيق تأثير الشكل دون تحويل الشكل إلى صورة.
+يؤثر ضباب الشكل على الملء والحد معًا. يضعف تأثير الحواف الناعمة حواف الشكل، بينما ينعّم ضباب الظل الظل فقط. تعمل تأثيرات تحويل الصورة على محتوى الصورة؛ يطبق هذا المثال الضباب مباشرةً على تنسيق تأثير الشكل دون تحويل الشكل إلى صورة.
 
-## **تطبيق تراكب تعبئة**
+## **تطبيق تغطية ملء**
 
-تُرجِع طريقة [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) الخاصة بالشكل إعدادات التعبئة الأساسية. استدعِ [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) لإضافة تعبئة ثانية. استخدم [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) على التراكب الذي تُعيده [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) لتعيين لون التراكب. تأخذ طريقة [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) قيمة [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) التي تتحكم في كيفية دمج التعبئتين.
+ترجع طريقة [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) للشكل إعدادات الملء الأساسية. استدعِ [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) لإضافة ملء ثانٍ. استخدم [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) على التغطية التي تعيدها [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) لتعيين لون التغطية. تأخذ طريقة [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) قيمة من نوع [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) التي تتحكم في كيفية دمج الملئين.
 
-يبقي المثال المستطيل الأزرق الأصلي للمقارنة. يطبق تراكبًا صلبًا من اللون المرجاني على نسخة، ثم يغيّر وضع الدمج فقط على النسخة التالية. في النسخة الأخيرة، يزيل [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) التراكب ليُظهر التعبئة الأساسية.
+يحافظ المثال على المستطيل الأزرق الأصلي للمقارنة. يطبق تغطية صلبة بلون المرجان على نسخة، ثم يغيّر وضع الدمج فقط على النسخة التالية. في النسخة الأخيرة، يقوم [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) بإزالة التغطية لإظهار الملء الأساسي.
 
 ```php
 use aspose\slides\FillBlendMode;
@@ -392,19 +454,19 @@ try {
 }
 ```
 
-في PowerPoint، `Multiply` يُغَمِّق المستطيل الأزرق و `Screen` يُفتيحها. بعد إزالة التراكب، يتطابق المستطيل الأخير مع الأصلي.
+في PowerPoint، `Multiply` يغمق المستطيل الأزرق و`Screen` يضيئه. بعد إزالة التغطية، يطابق المستطيل الأخير الأصلي.
 
-![أربعة مستطيلات في PowerPoint من اليسار إلى اليمين: الأزرق الأصلي، مُغَمَّق باستخدام Multiply، مُفَتَّح باستخدام Screen، وأزرق مرة أخرى بعد إزالة التراكب](fill_overlay_comparison.png)
+![أربعة مستطيلات في PowerPoint، من اليسار إلى اليمين: الأزرق الأصلي، مظلم بـ Multiply، مضاء بـ Screen، وأزرق مرة أخرى بعد إزالة التغطية](fill_overlay_comparison.png)
 
 ## **الأسئلة المتكررة**
 
 **هل يمكنني تطبيق تأثيرات متعددة على نفس الشكل؟**
 
-نعم، يمكنك دمج تأثيرات مختلفة، مثل الظل، والانعكاس، والتوهج، على شكل واحد لإنشاء مظهر أكثر ديناميكية.
+نعم، يمكنك دمج تأثيرات مختلفة مثل الظل، الانعكاس، والتوهج على شكل واحد لإنشاء مظهر أكثر ديناميكية.
 
-**ما هي الأشكال التي يمكنني تطبيق التأثيرات عليها؟**
+**ما الأشكال التي يمكنني تطبيق التأثيرات عليها؟**
 
-يمكنك تطبيق التأثيرات على أشكال مختلفة، بما في ذلك الأشكال التلقائية، والرسوم البيانية، والجداول، والصور، وكائنات SmartArt، وكائنات OLE، وغيرها.
+يمكنك تطبيق التأثيرات على أشكال متعددة، بما في ذلك الأشكال التلقائية، المخططات، الجداول، الصور، كائنات SmartArt، كائنات OLE، وغيرها.
 
 **هل يمكنني تطبيق التأثيرات على الأشكال المجمعة؟**
 

@@ -1,34 +1,34 @@
 ---
-title: Membuat dan Menerapkan Efek WordArt dalam C++
+title: Buat dan Terapkan Efek WordArt dalam C++
 linktitle: WordArt
 type: docs
 weight: 110
 url: /id/cpp/wordart/
 keywords:
 - WordArt
-- membuat WordArt
+- buat WordArt
 - template WordArt
 - efek WordArt
 - efek bayangan
 - efek refleksi
-- efek cahaya bersinar
+- efek cahaya mengelilingi
 - transformasi WordArt
 - efek 3D
 - efek bayangan luar
 - efek bayangan dalam
 - C++
 - Aspose.Slides
-description: "Buat dan sesuaikan efek WordArt dalam Aspose.Slides untuk C++. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional dalam C++."
+description: "Buat dan sesuaikan efek WordArt di Aspose.Slides untuk C++. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional dalam C++."
 ---
 ## **Gambaran Umum**
 
-Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isian, garis luar, bayangan, refleksi, cahaya bersinar, transformasi, dan format 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides untuk C++, tanpa perlu menginstal Microsoft Office.
+Efek WordArt memungkinkan Anda menata teks dengan isian, garis tepi, bayangan, refleksi, cahaya mengelilingi, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek ini dalam presentasi PowerPoint menggunakan Aspose.Slides untuk C++, tanpa perlu menginstal Microsoft Office.
 
-## **Buat Template WordArt Sederhana dan Terapkan ke Teks**
+## **Buat Template WordArt Sederhana dan Terapkan pada Teks**
 
-Contoh-contoh berikut membuat gaya WordArt sederhana dengan mengatur teks, font, isian pola, dan garis luar.
+Contoh-contoh berikut membangun gaya WordArt sederhana dengan mengatur teks, font, pola isian, dan garis tepi.
 
-Setiap contoh membuat presentasi baru dan menambahkan sebuah persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi shape diukur dalam poin:
+Setiap contoh membuat presentasi baru dan menambahkan sebuah persegi panjang ke slide pertama; tidak diperlukan file masukan. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi shape diukur dalam poin:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -54,7 +54,7 @@ auto portion = textFrame->get_Paragraphs()->idx_get(0)->get_Portions()->idx_get(
 portion->set_Text(u"Aspose.Slides");
 ```
 
-Atur font menjadi Arial Black dengan ukuran 36 poin agar formatnya lebih terlihat:
+Atur font menjadi Arial Black dengan ukuran 36 poin agar pemformatan lebih terlihat:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Terapkan pola [SmallGrid](https://reference.aspose.com/slides/id/cpp/aspose.slides/patternstyle/) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis luar teks berwarna hitam dengan lebar 1 poin:
+Terapkan pola [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) dengan latar depan oranye gelap dan latar belakang putih, lalu tambahkan garis tepi teks hitam dengan lebar 1 poin:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -144,13 +144,13 @@ Teks yang dihasilkan:
 
 ## **Terapkan Efek WordArt Lainnya**
 
-Contoh-contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya bersinar, transformasi, dan efek 3D ke teks.
+Contoh-contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya mengelilingi, transformasi, dan efek 3D pada teks.
 
 ### **Terapkan Efek Bayangan Luar**
 
 Bayangan luar menambah kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringan bayangan.
 
-Contoh ini memanggil [EnableOuterShadowEffect](https://reference.aspose.com/slides/id/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara skew horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitas menjadi 32%:
+Contoh ini memanggil [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya sebesar 20 derajat. Transformasi alpha mengatur opasitasnya menjadi 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -208,15 +208,15 @@ Teks yang dihasilkan:
 ![Efek Bayangan Luar](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Ketika bayangan luar dan bayangan preset digunakan bersamaan, hanya bayangan luar yang diterapkan.
-- Jika bayangan luar dan dalam digunakan secara bersamaan, efek yang dihasilkan bergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013, efeknya menjadi dua kali lipat, sementara di PowerPoint 2007, hanya bayangan luar yang diterapkan.
+- Ketika bayangan luar dan bayangan preset digunakan bersama, hanya bayangan luar yang diterapkan.
+- Jika bayangan luar dan dalam digunakan secara bersamaan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013, efeknya menjadi dua kali lipat, sementara di PowerPoint 2007, hanya bayangan luar yang diterapkan.
 {{% /alert %}}
 
 ### **Terapkan Efek Refleksi**
 
-Refleksi membuat salinan teks yang terbayang. Sesuaikan posisinya, skala, blur, dan opasitas untuk mengontrol tampilannya.
+Refleksi membuat salinan teks yang dipantulkan. Sesuaikan posisinya, skala, blur, dan opasitas untuk mengontrol tampilannya.
 
-Contoh ini memanggil [EnableReflectionEffect](https://reference.aspose.com/slides/id/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) dan membalik refleksi secara vertikal dengan skala -100%. Menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opasitas menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
+Contoh ini memanggil [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) dan membalikkan refleksi secara vertikal dengan skala -100%. Ini menggunakan radius blur 0.5-point dan jarak 4.72-point. Opasitas menurun dari 60% menjadi 0.9% antara posisi 0% dan 60% sepanjang refleksi:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -270,11 +270,13 @@ Teks yang dihasilkan:
 
 ![Efek Refleksi](reflection_effect.png)
 
-### **Terapkan Efek Cahaya Bersinar**
+Untuk perbandingan visual posisi gradien, nilai opasitas, dan sudut fade, lihat [Kontrol Fade Refleksi](/slides/id/cpp/shape-effect/#control-the-reflection-fade).
 
-Cahaya bersinar menambahkan garis luar berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radius untuk mengontrol efeknya.
+### **Terapkan Efek Cahaya Mengelilingi**
 
-Contoh ini memanggil [EnableGlowEffect](https://reference.aspose.com/slides/id/cpp/aspose.slides/ieffectformat/enablegloweffect/) dan menerapkan cahaya bersinar merah dengan opasitas 54% dan radius 7 poin:
+Cahaya mengelilingi menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warnanya, opasitas, dan radius untuk mengontrol efek.
+
+Contoh ini memanggil [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) dan menerapkan cahaya mengelilingi merah dengan opasitas 54% dan radius 7 poin:
 
 ```cpp
 #include <drawing/color.h>
@@ -323,13 +325,13 @@ glowEffect->set_Radius(7);
 
 Teks yang dihasilkan:
 
-![Efek Cahaya Bersinar](glow_effect.png)
+![Efek Cahaya Mengelilingi](glow_effect.png)
 
 ### **Terapkan Transformasi WordArt**
 
-Transformasi WordArt membengkokkan, meregangkan, atau melengkungkan blok teks.
+Transformasi WordArt membengkokkan, meregangkan, atau melengkungkan sekumpulan teks.
 
-Atur [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/id/cpp/aspose.slides/itextframeformat/set_transform/) ke [ArchUpPour](https://reference.aspose.com/slides/id/cpp/aspose.slides/textshapetype/) untuk melengkungkan seluruh frame teks ke atas:
+Atur [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) ke [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) untuk melengkungkan seluruh frame teks ke atas:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -358,14 +360,14 @@ Teks yang dihasilkan:
 ![Transformasi WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides untuk C++ menyediakan sekumpulan [transformation types](https://reference.aspose.com/slides/id/cpp/aspose.slides/textshapetype/) yang telah ditentukan sebelumnya.
+Aspose.Slides for C++ menyediakan satu set [tipe transformasi](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/) yang telah ditentukan.
 {{% /alert %}}
 
-### **Terapkan Efek 3D ke Bentuk dan Teks**
+### **Terapkan Efek 3D pada Bentuk dan Teks**
 
-Anda dapat menerapkan efek 3D ke bentuk atau ke teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan yang dihasilkan.
+Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol penampilan yang dihasilkan.
 
-Contoh berikut menggunakan [IThreeDFormat](https://reference.aspose.com/slides/id/cpp/aspose.slides/ithreedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua ke persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Bahan plastik, pencahayaan seimbang yang diputar 40 derajat sekitar sumbu Z, serta kamera perspektif menentukan tampilannya:
+Contoh berikut menggunakan [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang yang diputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan tampilannya:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -426,7 +428,7 @@ Bentuk yang dihasilkan:
 
 ![Efek 3D Bentuk](shape_3D_effect.png)
 
-Contoh ini menerapkan pemformatan 3D serupa ke teks melalui [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/id/cpp/aspose.slides/itextframeformat/get_threedformat/). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
+Contoh ini menerapkan pemformatan 3D yang serupa pada teks melalui [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberikan kedalaman pada teks:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -491,31 +493,31 @@ Teks yang dihasilkan:
 ![Efek 3D Teks](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Penerapan efek 3D pada teks atau bentuknya—dan interaksi antara efek-efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempat objek tersebut ditempatkan.
+Penerapan efek 3D pada teks atau bentuknya—dan interaksi antara efek-efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan baik teks maupun bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempatnya ditempatkan.
 
-- Jika adegan diatur untuk bentuk dan teks, adegan bentuk mengambil prioritas dan adegan teks diabaikan.
+- Jika adegan diatur untuk both bentuk dan teks, adegan bentuk menjadi prioritas dan adegan teks diabaikan.
 - Jika bentuk tidak memiliki adegan sendiri tetapi memiliki representasi 3D, adegan teks yang digunakan.
-- Jika bentuk tidak memiliki efek 3D sama sekali, bentuk tersebut diperlakukan datar, dan efek 3D diterapkan hanya pada teks.
+- Jika bentuk tidak memiliki efek 3D sama sekali, ia dianggap datar, dan efek 3D hanya diterapkan pada teks.
 
-Perilaku ini terkait dengan metode [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/id/cpp/aspose.slides/ithreedformat/get_lightrig/) dan [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/id/cpp/aspose.slides/ithreedformat/get_camera/).
+Perilaku ini terkait dengan metode [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) dan [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Keep Text Flat on a 3D Shape](/slides/id/cpp/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh lengkap C++.
+Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Jaga Teks Tetap Datar pada Bentuk 3D](/slides/id/cpp/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh C++ lengkap.
 
-## **FAQ**
+## **Tanya Jawab**
 
-**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip berbeda (misalnya Arab, Mandarin)?**
+**Bisakah saya menggunakan efek WordArt dengan font atau skrip yang berbeda (misalnya Arab, Cina)?**
 
-Ya, Aspose.Slides untuk C++ mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis luar dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
+Ya, Aspose.Slides untuk C++ mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis tepi dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
 
-**Apakah saya dapat menerapkan efek WordArt pada elemen master slide?**
+**Bisakah saya menerapkan efek WordArt pada elemen master slide?**
 
-Ya, Anda dapat menerapkan efek WordArt pada shape di master slide, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide terkait.
+Ya, Anda dapat menerapkan efek WordArt pada shape di master slide, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan yang dibuat pada tata letak master akan tercermin pada semua slide yang terkait.
 
 **Apakah efek WordArt memengaruhi ukuran file presentasi?**
 
-Sedikit. Efek WordArt seperti bayangan, cahaya bersinar, dan isian gradasi dapat sedikit menambah ukuran file karena metadata format tambahan, tetapi perbedaannya biasanya tidak signifikan.
+Sedikit. Efek WordArt seperti bayangan, cahaya mengelilingi, dan isian gradien dapat sedikit meningkatkan ukuran file karena tambahan metadata pemformatan, tetapi perbedaannya biasanya tidak signifikan.
 
-**Apakah saya dapat melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
+**Bisakah saya melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
 
-Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (misalnya PNG, JPEG) menggunakan [ISlide::GetImage](https://reference.aspose.com/slides/id/cpp/aspose.slides/islide/getimage/), atau merender shape individual menggunakan [IShape::GetImage](https://reference.aspose.com/slides/id/cpp/aspose.slides/ishape/getimage/). Ini memungkinkan Anda melihat pratinjau hasil di memori atau layar sebelum menyimpan atau mengekspor presentasi secara lengkap.
+Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (misalnya PNG, JPEG) menggunakan [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), atau merender shape individu menggunakan [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). Ini memungkinkan Anda melihat pratinjau hasil di memori atau di layar sebelum menyimpan atau mengekspor seluruh presentasi.

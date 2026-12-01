@@ -19,17 +19,17 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Tworzenie i dostosowywanie efektów WordArt w Aspose.Slides for Android via Java. Ten przewodnik krok po kroku pomaga programistom ulepszyć prezentacje przy użyciu profesjonalnego tekstu na Androidzie."
+description: "Tworzenie i dostosowywanie efektów WordArt w Aspose.Slides for Android via Java. Ten przewodnik krok po kroku pomaga programistom ulepszyć prezentacje o profesjonalny tekst na Androidzie."
 ---
 ## **Przegląd**
 
-Efekty WordArt pozwalają stylizować tekst przy użyciu wypełnień, obrysów, cieni, odbić, poświaty, przekształceń oraz formatowania 3D. Ten artykuł wyjaśnia, jak tworzyć i dostosowywać te efekty w prezentacjach PowerPoint przy użyciu Aspose.Slides for Android via Java, bez instalacji Microsoft Office.
+Efekty WordArt umożliwiają stylizowanie tekstu przy użyciu wypełnień, konturów, cieni, odbić, poświaty, przekształceń i formatowania 3D. Ten artykuł wyjaśnia, jak tworzyć i dostosowywać te efekty w prezentacjach PowerPoint przy użyciu Aspose.Slides for Android via Java, bez zainstalowanego Microsoft Office.
 
 ## **Utwórz prosty szablon WordArt i zastosuj go do tekstu**
 
-Poniższe przykłady tworzą prosty styl WordArt, ustawiając tekst, czcionkę, wypełnienie wzorem i obrys.
+Poniższe przykłady tworzą prosty styl WordArt poprzez ustawienie tekstu, czcionki, wypełnienia wzorem i konturu.
 
-Każdy przykład tworzy nową prezentację i dodaje prostokąt do jej pierwszego slajdu; nie jest wymagany żaden plik wejściowy. Pierwszy przykład ustawia tekst na „Aspose.Slides”. Pozycja i wymiary kształtu są mierzone w punktach:
+Każdy przykład tworzy nową prezentację i dodaje prostokąt do pierwszego slajdu; nie jest wymagany plik wejściowy. Pierwszy przykład ustawia tekst na „Aspose.Slides”. Pozycja i wymiary kształtu są mierzone w punktach:
 
 ```java
 import com.aspose.slides.*;
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Zastosuj wzór [SmallGrid](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/patternstyle/#SmallGrid) z ciemnopomarańczowym kolorem pierwszego planu i białym tłem, a następnie dodaj czarny obrys tekstu o szerokości 1 punktu:
+Zastosuj wzór [SmallGrid](https://reference.aspose.com/slides/androidjava/com.aspose.slides/patternstyle/#SmallGrid) z ciemnopomarańczowym pierwszym planem i białym tłem, a następnie dodaj czarny kontur tekstu o szerokości 1 punktu:
 
 ```java
 import com.aspose.slides.*;
@@ -101,7 +101,7 @@ try {
 }
 ```
 
-Powstały tekst:
+Wynikowy tekst:
 
 ![Prosty szablon WordArt](WordArt_template.png)
 
@@ -109,11 +109,11 @@ Powstały tekst:
 
 Poniższe przykłady pokazują, jak zastosować cienie, odbicia, poświatę, przekształcenia i efekty 3D do tekstu.
 
-### **Zastosuj efekty cienia zewnętrznego**
+### **Zastosuj efekty zewnętrznego cienia**
 
-Cień zewnętrzny dodaje głębi, umieszczając cień za tekstem. Możesz dostosować jego kolor, kierunek, odległość, promień rozmycia, skalę i pochylenie.
+Zewnętrzny cień dodaje głębię, umieszczając cień za tekstem. Możesz dostosować jego kolor, kierunek, odległość, promień rozmycia, skalę i pochylenie.
 
-Ten przykład wywołuje [enableOuterShadowEffect](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) i ustawia czarny cień o promieniu rozmycia 4 punkty, kierunku 230 stopni i odległości 30 punktów. Wartość skali 100 zachowuje rozmiar cienia, natomiast poziome pochylenie przechyla go o 20 stopni. Transformacja alfa ustawia jego krycie na 32 %:
+Ten przykład wywołuje [enableOuterShadowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableOuterShadowEffect--) i ustawia czarny cień z promieniem rozmycia 4 punkty, kierunkiem 230 stopni i odległością 30 punktów. Wartości skali 100 zachowują rozmiar cienia, natomiast pochylenie poziome przechyla go o 20 stopni. Transformacja alfa ustawia jego nieprzezroczystość na 32%:
 
 ```java
 import com.aspose.slides.*;
@@ -146,20 +146,20 @@ try {
 }
 ```
 
-Powstały tekst:
+Wynikowy tekst:
 
-![Efekt cienia zewnętrznego](outer_shadow_effect.png)
+![Efekt zewnętrznego cienia](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Gdy jednocześnie używane są cienie zewnętrzne i wstępnie ustawione, stosowany jest tylko cień zewnętrzny.
-- Jeśli jednocześnie używane są cienie zewnętrzne i wewnętrzne, wynikowy efekt zależy od wersji PowerPointa. Na przykład w PowerPoint 2013 efekt podwaja się, natomiast w PowerPoint 2007 stosowany jest tylko cień zewnętrzny.
+- Kiedy jednocześnie używane są cienie zewnętrzne i wstępnie ustawione, stosowany jest tylko cień zewnętrzny.
+- Jeśli jednocześnie używane są cienie zewnętrzne i wewnętrzne, wynikowy efekt zależy od wersji PowerPointa. Na przykład w PowerPoint 2013 efekt jest podwojony, natomiast w PowerPoint 2007 stosowany jest tylko cień zewnętrzny.
 {{% /alert %}}
 
 ### **Zastosuj efekty odbicia**
 
-Odbicie tworzy lustrzane odbicie tekstu. Dostosuj jego pozycję, skalę, rozmycie i krycie, aby kontrolować wygląd.
+Odbicie tworzy lustrzaną kopię tekstu. Dostosuj jego pozycję, skalę, rozmycie i nieprzezroczystość, aby kontrolować wygląd.
 
-Ten przykład wywołuje [enableReflectionEffect](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) i odbija odbicie pionowo ze skalą –100 %. Używa promienia rozmycia 0,5 punkta i odległości 4,72 punktu. Krycie zmniejsza się z 60 % do 0,9 % między pozycjami 0 % a 60 % wzdłuż odbicia:
+Ten przykład wywołuje [enableReflectionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableReflectionEffect--) i odwraca odbicie pionowo przy skali -100%. Używa promienia rozmycia 0,5 punktu i odległości 4,72 punktu. Nieprzezroczystość zmniejsza się z 60% do 0,9% pomiędzy pozycjami 0% i 60% wzdłuż odbicia:
 
 ```java
 import com.aspose.slides.*;
@@ -192,15 +192,17 @@ try {
 }
 ```
 
-Powstały tekst:
+Wynikowy tekst:
 
 ![Efekt odbicia](reflection_effect.png)
 
+Aby uzyskać wizualne porównanie pozycji gradientu, wartości nieprzezroczystości i kątów zaniku, zobacz [Kontroluj zanikanie odbicia](/slides/pl/androidjava/shape-effect/#control-the-reflection-fade).
+
 ### **Zastosuj efekty poświaty**
 
-Poświata dodaje miękki, kolorowy obrys wokół tekstu. Dostosuj jej kolor, krycie i promień, aby kontrolować efekt.
+Poświata dodaje miękki, kolorowy obrys wokół tekstu. Dostosuj jej kolor, nieprzezroczystość i promień, aby kontrolować efekt.
 
-Ten przykład wywołuje [enableGlowEffect](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) i stosuje czerwoną poświatę o kryciu 54 % i promieniu 7 punktów:
+Ten przykład wywołuje [enableGlowEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/effectformat/#enableGlowEffect--) i stosuje czerwoną poświatę z nieprzezroczystością 54% oraz promieniem 7 punktów:
 
 ```java
 import com.aspose.slides.*;
@@ -227,7 +229,7 @@ try {
 }
 ```
 
-Powstały tekst:
+Wynikowy tekst:
 
 ![Efekt poświaty](glow_effect.png)
 
@@ -235,7 +237,7 @@ Powstały tekst:
 
 Przekształcenia WordArt wyginają, rozciągają lub deformują blok tekstu.
 
-Ustaw [setTransform](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/textframeformat/#setTransform-int-) na [ArchUpPour](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/textshapetype/#ArchUpPour), aby zakrzywić cały tekst w górę:
+Ustaw [setTransform](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#setTransform-byte-) na [ArchUpPour](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/#ArchUpPour), aby zakrzywić cały ramkę tekstową w górę:
 
 ```java
 import com.aspose.slides.*;
@@ -254,19 +256,19 @@ try {
 }
 ```
 
-Powstały tekst:
+Wynikowy tekst:
 
 ![Przekształcenie WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Android via Java udostępnia zestaw predefiniowanych [typów przekształceń](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/textshapetype/).
+Aspose.Slides for Android via Java udostępnia zestaw predefiniowanych [typy przekształceń](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textshapetype/).
 {{% /alert %}}
 
 ### **Zastosuj efekty 3D do kształtów i tekstu**
 
-Można zastosować efekty 3D do kształtu lub jego tekstu. Krawędzie (bevels), ekstruzja, oświetlenie i ustawienia kamery kontrolują ostateczny wygląd.
+Możesz zastosować efekty 3D do kształtu lub do jego tekstu. Krawędzie, ekstruzja, oświetlenie i ustawienia kamery kontrolują ostateczny wygląd.
 
-Poniższy przykład używa [ThreeDFormat](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/threedformat/) do dodania okrągłych krawędzi, pomarańczowej ekstruzji i ciemnoczerwonego konturu prostokąta. Wymiary krawędzi, wysokość ekstruzji, szerokość konturu i głębokość mierzone są w punktach. Materiał plastikowy, zrównoważone oświetlenie obrócone o 40 stopni wokół osi Z oraz perspektywiczna kamera definiują jego wygląd:
+Poniższy przykład używa [ThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/) aby dodać okrągłe krawędzie, pomarańczową ekstruzję i ciemnoczerwony kontur do prostokąta. Wymiary krawędzi, wysokość ekstruzji, szerokość konturu i głębokość są mierzone w punktach. Materiał plastikowy, zrównoważone oświetlenie obrócone o 40 stopni wokół osi Z oraz kamera perspektywiczna definiują jego wygląd:
 
 ```java
 import com.aspose.slides.*;
@@ -309,11 +311,11 @@ try {
 }
 ```
 
-Powstały kształt:
+Wynikowy kształt:
 
 ![Efekt 3D kształtu](shape_3D_effect.png)
 
-Ten przykład stosuje podobne formatowanie 3D do tekstu poprzez [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). Mniejsze krawędzie kształtują krawędzie liter, a ekstruzja i oświetlenie nadają tekstowi głębię:
+Ten przykład stosuje podobne formatowanie 3D do tekstu za pomocą [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/textframeformat/#getThreeDFormat--). Mniejsze krawędzie kształtują krawędzie liter, podczas gdy ekstruzja i oświetlenie nadają tekstowi głębię:
 
 ```java
 import com.aspose.slides.*;
@@ -357,36 +359,36 @@ try {
 }
 ```
 
-Powstały tekst:
+Wynikowy tekst:
 
 ![Efekt 3D tekstu](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Stosowanie efektów 3D do tekstu lub jego kształtów — oraz interakcja między tymi efektami — podlega określonym regułom. Rozważ scenę obejmującą zarówno tekst, jak i zawierający go kształt. Efekt 3D obejmuje trójwymiarową reprezentację obiektu oraz scenę, w której jest umieszczony.
+Zastosowanie efektów 3D do tekstu lub ich kształtów — oraz interakcja między tymi efektami — jest regulowane przez określone zasady. Rozważ scenę obejmującą zarówno tekst, jak i kształt go zawierający. Efekt 3D obejmuje trójwymiarową reprezentację obiektu oraz scenę, w której jest umieszczony.
 
-- Jeśli scena jest ustawiona zarówno dla kształtu, jak i dla tekstu, scenę kształtu ma pierwszeństwo, a scena tekstu jest ignorowana.
-- Jeśli kształt nie ma własnej sceny, ale posiada trójwymiarową reprezentację, używana jest scena tekstu.
-- Jeśli kształt nie ma w ogóle efektu 3D, jest traktowany jako płaski, a efekt 3D jest stosowany wyłącznie do tekstu.
+- Jeśli scena jest ustawiona zarówno dla kształtu, jak i tekstu, scenę kształtu ma pierwszeństwo i scena tekstu jest ignorowana.
+- Jeśli kształt nie ma własnej sceny, ale posiada reprezentację 3D, używana jest scena tekstu.
+- Jeśli kształt nie ma w ogóle efektu 3D, jest traktowany jako płaski, a efekt 3D stosowany jest wyłącznie do tekstu.
 
-Zachowania te odnoszą się do metod [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/threedformat/#getLightRig--) i [ThreeDFormat.getCamera](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/threedformat/#getCamera--).
+Te zachowania odnoszą się do metod [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getLightRig--) i [ThreeDFormat.getCamera](https://reference.aspose.com/slides/androidjava/com.aspose.slides/threedformat/#getCamera--).
 {{% /alert %}}
 
-Aby zachować tekst płaski i czytelny, jednocześnie zachowując formatowanie 3D kształtu, zobacz [Keep Text Flat on a 3D Shape](/slides/pl/androidjava/3d-presentation/) po porównanie obu ustawień i kompletny przykład w Javie.
+Aby utrzymać tekst płaski i czytelny, zachowując jednocześnie formatowanie 3D kształtu, zobacz [Utrzymaj tekst płaskim na kształcie 3D](/slides/pl/androidjava/3d-presentation/) dla porównania obu ustawień oraz pełnego przykładu w Javie.
 
 ## **FAQ**
 
 **Czy mogę używać efektów WordArt z różnymi czcionkami lub skryptami (np. arabski, chiński)?**
 
-Tak, Aspose.Slides for Android via Java obsługuje Unicode i współpracuje ze wszystkimi głównymi czcionkami i skryptami. Efekty WordArt, takie jak cień, wypełnienie i obrys, mogą być stosowane bez względu na język, choć dostępność czcionek i renderowanie mogą zależeć od czcionek systemowych.
+Tak, Aspose.Slides for Android via Java obsługuje Unicode i działa ze wszystkimi głównymi czcionkami i skryptami. Efekty WordArt, takie jak cień, wypełnienie i kontur, mogą być stosowane niezależnie od języka, choć dostępność czcionek i renderowanie mogą zależeć od czcionek systemowych.
 
-**Czy mogę zastosować efekty WordArt do elementów mastera slajdu?**
+**Czy mogę zastosować efekty WordArt do elementów mastera slajdów?**
 
-Tak, możesz stosować efekty WordArt do kształtów na slajdach master, w tym do pól tytułu, stopek lub tekstu tła. Zmiany w układzie mastera zostaną odzwierciedlone we wszystkich powiązanych slajdach.
+Tak, możesz stosować efekty WordArt do kształtów na slajdach master, w tym do pól zastępczych tytułu, stopek lub tekstu w tle. Zmiany wprowadzone w układzie mastera będą odzwierciedlone we wszystkich powiązanych slajdach.
 
 **Czy efekty WordArt wpływają na rozmiar pliku prezentacji?**
 
-Nieznacznie. Efekty WordArt, takie jak cienie, poświaty i gradientowe wypełnienia, mogą nieco zwiększyć rozmiar pliku ze względu na dodatkowe metadane formatowania, ale różnica zazwyczaj jest pomijalna.
+Tak, trochę. Efekty WordArt, takie jak cienie, poświaty i wypełnienia gradientowe, mogą nieznacznie zwiększyć rozmiar pliku ze względu na dodatkowe metadane formatowania, ale różnica jest zazwyczaj pomijalna.
 
 **Czy mogę podglądać wynik efektów WordArt bez zapisywania prezentacji?**
 
-Tak, możesz renderować slajdy zawierające WordArt do obrazów (np. PNG, JPEG) używając [ISlide.getImage](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/islide/#getImage--), lub renderować poszczególne kształty przy pomocy [IShape.getImage](https://reference.aspose.com/slides/pl/androidjava/com.aspose.slides/ishape/#getImage--). Pozwala to podglądnąć wynik w pamięci lub na ekranie przed zapisem lub eksportem pełnej prezentacji.
+Tak, możesz renderować slajdy zawierające WordArt do obrazów (np. PNG, JPEG) używając [ISlide.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/#getImage--), lub renderować pojedyncze kształty za pomocą [IShape.getImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getImage--). Pozwala to podglądać wynik w pamięci lub na ekranie przed zapisaniem lub eksportowaniem pełnej prezentacji.

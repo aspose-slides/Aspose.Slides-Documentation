@@ -1,5 +1,5 @@
 ---
-title: Maak en pas WordArt-effecten toe in PHP
+title: WordArt‑effecten maken en toepassen in PHP
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,28 +7,28 @@ url: /nl/php-java/wordart/
 keywords:
 - WordArt
 - WordArt maken
-- WordArt-sjabloon
-- WordArt-effect
+- WordArt‑sjabloon
+- WordArt‑effect
 - schaduweffect
-- reflectie-effect
-- gloed-effect
-- WordArt-transformatie
-- 3D-effect
+- reflectie‑effect
+- gloeieffect
+- WordArt‑transformatie
+- 3D‑effect
 - buitenste schaduweffect
-- binnenste schaduweffect
+- interne schaduweffect
 - PHP
 - Aspose.Slides
-description: "Maak en pas WordArt-effecten aan in Aspose.Slides voor PHP via Java. Deze stapsgewijze handleiding helpt ontwikkelaars presentaties te verbeteren met professionele tekst in PHP."
+description: "Maak en pas WordArt‑effecten aan in Aspose.Slides for PHP via Java. Deze stapsgewijze handleiding helpt ontwikkelaars om presentaties te verbeteren met professionele tekst in PHP."
 ---
 ## **Overzicht**
 
-Met WordArt-effecten kunt u tekst opmaken met vullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D-opmaak. Dit artikel legt uit hoe u deze effecten kunt maken en aanpassen in PowerPoint‑presentaties met Aspose.Slides voor PHP via Java, zonder dat Microsoft Office geïnstalleerd is.
+WordArt-effecten laten u tekst opmaken met vullingen, contouren, schaduwen, reflecties, gloed, transformaties en 3D‑opmaak. Dit artikel legt uit hoe u deze effecten kunt maken en aanpassen in PowerPoint‑presentaties met Aspose.Slides for PHP via Java, zonder dat Microsoft Office geïnstalleerd is.
 
-## **Een eenvoudige WordArt-sjabloon maken en toepassen op tekst**
+## **Maak een eenvoudige WordArt‑sjabloon en pas het toe op tekst**
 
-De volgende voorbeelden bouwen een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonvulling en de contour in te stellen.
+De volgende voorbeelden maken een eenvoudige WordArt‑stijl door de tekst, het lettertype, de patroonvulling en de contour in te stellen.
 
-Elk voorbeeld maakt een nieuwe presentatie en voegt een rechthoek toe aan de eerste dia; er is geen invoerbestand vereist. Het eerste voorbeeld stelt de tekst in op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
+Elk voorbeeld maakt een nieuwe presentatie aan en voegt een rechthoek toe aan de eerste dia; er is geen invoerbestand nodig. Het eerste voorbeeld zet de tekst op "Aspose.Slides". De positie en afmetingen van de vorm worden gemeten in punten:
 
 ```php
 use aspose\slides\Presentation;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Pas een [SmallGrid](https://reference.aspose.com/slides/nl/php-java/aspose.slides/patternstyle/#SmallGrid)-patroon toe met een donkeroranje voorgrond en een witte achtergrond, en voeg vervolgens een zwarte tekstcontour toe met een breedte van 1 punt:
+Pas een [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) patroon toe met een donkeroranje voorgrond en een witte achtergrond, voeg vervolgens een zwarte tekstcontour toe met een breedte van 1 punt:
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 
 De resulterende tekst:
 
-![De eenvoudige WordArt-sjabloon](WordArt_template.png)
+![Het eenvoudige WordArt‑sjabloon](WordArt_template.png)
 
-## **Andere WordArt-effecten**
+## **Andere WordArt‑effecten toepassen**
 
-De volgende voorbeelden laten zien hoe u schaduwen, reflecties, gloed, transformaties en 3D-effecten op tekst kunt toepassen.
+De volgende voorbeelden laten zien hoe u schaduwen, reflecties, glans, transformaties en 3D‑effecten op tekst kunt toepassen.
 
 ### **Buitenste schaduweffecten toepassen**
 
-Een buitenste schaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. U kunt de kleur, richting, afstand, vervagingsstraal, schaal en scheefstand aanpassen.
+Een buitenste schaduw voegt diepte toe door een schaduw achter de tekst te plaatsen. U kunt de kleur, richting, afstand, vervagingsradius, schaal en scheefstand aanpassen.
 
-Dit voorbeeld roept [enableOuterShadowEffect](https://reference.aspose.com/slides/nl/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) aan en stelt een zwarte schaduw in met een vervagingsstraal van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de schaduwgrootte, terwijl een horizontale scheefstand deze 20 graden kantelt. De alfabewerking zet de dekking op 32%:
+Dit voorbeeld roept [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) aan en stelt een zwarte schaduw in met een vervagingsradius van 4 punten, een richting van 230 graden en een afstand van 30 punten. Schaalwaarden van 100 behouden de grootte van de schaduw, terwijl horizontale scheefstand deze 20 graden kantelt. De alfade transformatie stelt de doorzichtigheid in op 32%:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -158,15 +158,15 @@ De resulterende tekst:
 ![Het buitenste schaduweffect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Wanneer buitenste en vooraf ingestelde schaduwen samen worden gebruikt, wordt alleen de buitenste schaduw toegepast.
+- Wanneer buitenste en voorgedefinieerde schaduwen samen worden gebruikt, wordt alleen de buitenste schaduw toegepast.
 - Als buitenste en binnenste schaduwen gelijktijdig worden gebruikt, hangt het resulterende effect af van de PowerPoint‑versie. Bijvoorbeeld, in PowerPoint 2013 wordt het effect verdubbeld, terwijl in PowerPoint 2007 alleen de buitenste schaduw wordt toegepast.
 {{% /alert %}}
 
-### **Reflectie-effecten toepassen**
+### **Reflectie‑effecten toepassen**
 
-Een reflectie maakt een gespiegeld exemplaar van de tekst. Pas de positie, schaal, vervaging en dekking aan om het uiterlijk te regelen.
+Een reflectie maakt een spiegelaangepaste kopie van de tekst. Pas positie, schaal, vervaging en doorzichtigheid aan om het uiterlijk te regelen.
 
-Dit voorbeeld roept [enableReflectionEffect](https://reference.aspose.com/slides/nl/php-java/aspose.slides/effectformat/#enableReflectionEffect--) aan en draait de reflectie verticaal met een schaal van -100%. Het gebruikt een vervagingsstraal van 0.5 punt en een afstand van 4.72 punt. De dekking neemt af van 60% tot 0.9% tussen posities 0% en 60% langs de reflectie:
+Dit voorbeeld roept [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) aan en draait de reflectie verticaal met een schaal van -100%. Het gebruikt een vervagingsradius van 0,5 punt en een afstand van 4,72 punt. De doorzichtigheid daalt van 60% naar 0,9% tussen posities 0% en 60% langs de reflectie:
 
 ```php
 use aspose\slides\FontData;
@@ -204,13 +204,15 @@ try {
 
 De resulterende tekst:
 
-![Het reflectie-effect](reflection_effect.png)
+![Het reflectie‑effect](reflection_effect.png)
 
-### **Gloed-effecten toepassen**
+Voor een visueel vergelijk van gradiëntposities, doorzichtigheidswaarden en vervagingshoeken, zie [Control the Reflection Fade](/slides/nl/php-java/shape-effect/#control-the-reflection-fade).
 
-Een gloed voegt een zachte gekleurde omtrek rond de tekst toe. Pas de kleur, dekking en straal aan om het effect te regelen.
+### **Glo‑effecten toepassen**
 
-Dit voorbeeld roept [enableGlowEffect](https://reference.aspose.com/slides/nl/php-java/aspose.slides/effectformat/#enableGlowEffect--) aan en past een rode gloed toe met 54% dekking en een straal van 7 punten:
+Een gloed voegt een zachte gekleurde rand rond de tekst toe. Pas de kleur, doorzichtigheid en straal aan om het effect te regelen.
+
+Dit voorbeeld roept [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) aan en past een rode gloed toe met 54% doorzichtigheid en een straal van 7 punten:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -241,13 +243,13 @@ try {
 
 De resulterende tekst:
 
-![Het gloed-effect](glow_effect.png)
+![Het gloei‑effect](glow_effect.png)
 
-### **WordArt-transformaties toepassen**
+### **WordArt‑transformaties toepassen**
 
-WordArt-transformaties buigen, strekken of vervormen een tekstblok.
+WordArt-transformaties buigen, rekken of vervormen een tekstblok.
 
-Stel [setTransform](https://reference.aspose.com/slides/nl/php-java/aspose.slides/textframeformat/#setTransform-int-) in op [ArchUpPour](https://reference.aspose.com/slides/nl/php-java/aspose.slides/textshapetype/#ArchUpPour) om het volledige tekstkader omhoog te buigen:
+Stel [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) in op [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) om het hele tekstkader omhoog te buigen:
 
 ```php
 use aspose\slides\Presentation;
@@ -270,17 +272,17 @@ try {
 
 De resulterende tekst:
 
-![De WordArt-transformatie](transform_effect.png)
+![De WordArt‑transformatie](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides voor PHP via Java biedt een reeks vooraf gedefinieerde [transformatietypen](https://reference.aspose.com/slides/nl/php-java/aspose.slides/textshapetype/).
+Aspose.Slides for PHP via Java biedt een set vooraf gedefinieerde [transformatietypen](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **3D-effecten toepassen op vormen en tekst**
+### **3D‑effecten op vormen en tekst toepassen**
 
-U kunt 3D-effecten toepassen op een vorm of op de tekst ervan. Afschuiningen, extrusie, verlichting en camera‑instellingen bepalen het uiteindelijke uiterlijk.
+U kunt 3D‑effecten toepassen op een vorm of op de bijbehorende tekst. Afschuiningen, extrusie, belichting en camera‑instellingen bepalen het uiteindelijke uiterlijk.
 
-Het volgende voorbeeld gebruikt [ThreeDFormat](https://reference.aspose.com/slides/nl/php-java/aspose.slides/threedformat/) om cirkelvormige afschuiningen, oranje extrusie en een donkerrode omtrek aan de rechthoek toe te voegen. De afmetingen van de afschuining, extrusiehoogte, omtrekbreedte en diepte worden gemeten in punten. Een plastic materiaal, gebalanceerde verlichting die 40 graden rond de Z‑as draait, en een perspectiefcamera bepalen het uiterlijk:
+Het volgende voorbeeld gebruikt [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) om ronde afschuiningen, oranje extrusie en een donkerrode omtrek toe te voegen aan de rechthoek. Afmetingen van de afschuining, extrusiehoogte, omtrekbreedte en diepte worden gemeten in punten. Een plastic materiaal, gebalanceerde belichting gedraaid 40 graden rond de Z‑as, en een perspectiefcamera bepalen het uiterlijk:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -330,9 +332,9 @@ try {
 
 De resulterende vorm:
 
-![Het 3D-effect van de vorm](shape_3D_effect.png)
+![Het vorm‑3D‑effect](shape_3D_effect.png)
 
-Dit voorbeeld past vergelijkbare 3D-opmaak toe op de tekst via [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/nl/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Kleinere afschuiningen vormen de rand van de letters, terwijl extrusie en verlichting de tekst diepte geven:
+Dit voorbeeld past een vergelijkbare 3D‑opmaak toe op de tekst via [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Kleinere afschuiningen vormen de letterranden, terwijl extrusie en belichting de tekst diepte geven:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -383,34 +385,34 @@ try {
 
 De resulterende tekst:
 
-![Het 3D-effect van de tekst](text_3D_effect.png)
+![Het tekst‑3D‑effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Het toepassen van 3D-effecten op tekst of hun vormen — en de interactie tussen deze effecten — wordt geregeld door specifieke regels. Beschouw een scène waarin zowel tekst als de vorm die de tekst bevat aanwezig zijn. Een 3D-effect omvat de 3D‑representatie van het object en de scène waarin het geplaatst is.
+Het toepassen van 3D‑effecten op tekst of hun vormen — en de interactie tussen deze effecten — wordt beheerst door specifieke regels. Overweeg een scène die zowel tekst als de vorm die de tekst bevat omvat. Een 3D‑effect omvat de 3D‑representatie van het object en de scène waarin het geplaatst is.
 
-- Als voor zowel de vorm als de tekst een scène is ingesteld, krijgt de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
+- Als er voor zowel de vorm als de tekst een scène is ingesteld, heeft de scène van de vorm voorrang en wordt de scène van de tekst genegeerd.
 - Als de vorm geen eigen scène heeft maar wel een 3D‑representatie, wordt de scène van de tekst gebruikt.
-- Als de vorm helemaal geen 3D‑effect heeft, wordt deze als plat beschouwd en wordt het 3D‑effect alleen op de tekst toegepast.
+- Als de vorm helemaal geen 3D‑effect heeft, wordt deze als plat behandeld en wordt het 3D‑effect alleen op de tekst toegepast.
 
-Deze gedragingen hebben betrekking op de methoden [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/nl/php-java/aspose.slides/threedformat/#getLightRig--) en [ThreeDFormat::getCamera](https://reference.aspose.com/slides/nl/php-java/aspose.slides/threedformat/#getCamera--).
+Deze gedragingen hebben betrekking op de [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) en [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera) methoden.
 {{% /alert %}}
 
-Voor meer voorbeelden van 3D-opmaak, zie [Create 3D Effects in Presentations Using PHP](/slides/nl/php-java/3d-presentation/).
+Voor meer voorbeelden van 3D‑opmaak, zie [Maak 3D‑effecten in presentaties met PHP](/slides/nl/php-java/3d-presentation/).
 
-## **FAQ**
+## **Veelgestelde vragen**
 
-**Kan ik WordArt-effecten gebruiken met verschillende lettertypen of scripts (bijv. Arabisch, Chinees)?**
+**Kan ik WordArt‑effecten gebruiken met verschillende lettertypen of scripts (bijv. Arabisch, Chinees)?**
 
-Ja, Aspose.Slides voor PHP via Java ondersteunt Unicode en werkt met alle gangbare lettertypen en scripts. WordArt-effecten zoals schaduw, vulling en contour kunnen worden toegepast ongeacht de taal, hoewel de beschikbaarheid van lettertypen en weergave kunnen afhangen van de systeemlettertypen.
+Ja, Aspose.Slides for PHP via Java ondersteunt Unicode en werkt met alle gangbare lettertypen en scripts. WordArt‑effecten zoals schaduw, vulling en contour kunnen worden toegepast ongeacht de taal, hoewel de beschikbaarheid van lettertypen en weergave kunnen afhangen van de systeem‑lettertypen.
 
-**Kan ik WordArt-effecten toepassen op elementen van de masterdia?**
+**Kan ik WordArt‑effecten toepassen op elementen van de masterdia?**
 
-Ja, u kunt WordArt-effecten toepassen op vormen op masterdia's, inclusief titel‑plaatsaanduidingen, voetteksten of achtergrondtekst. Wijzigingen in de master‑lay-out worden doorgevoerd naar alle bijbehorende dia’s.
+Ja, u kunt WordArt‑effecten toepassen op vormen op de masterdia's, inclusief titel‑plaatsaanduidingen, voetteksten of achtergrondtekst. Wijzigingen in de master‑lay-out worden doorgevoerd in alle gekoppelde dia's.
 
-**Beïnvloeden WordArt-effecten de bestandsgrootte van de presentatie?**
+**Beïnvloeden WordArt‑effecten de bestandsgrootte van de presentatie?**
 
-Enigszins. WordArt-effecten zoals schaduwen, gloed en graduele vullingen kunnen de bestandsgrootte iets vergroten door toegevoegde opmaakmetadata, maar het verschil is meestal verwaarloosbaar.
+Een beetje. WordArt‑effecten zoals schaduwen, gloed en gradiëntvullingen kunnen de bestandsgrootte iets doen toenemen door extra opmaakmetadata, maar het verschil is meestal verwaarloosbaar.
 
-**Kan ik het resultaat van WordArt-effecten bekijken zonder de presentatie op te slaan?**
+**Kan ik het resultaat van WordArt‑effecten bekijken zonder de presentatie op te slaan?**
 
-Ja, u kunt dia's met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) met behulp van [Slide::getImage](https://reference.aspose.com/slides/nl/php-java/aspose.slides/slide/#getImage--), of individuele vormen renderen met [Shape::getImage](https://reference.aspose.com/slides/nl/php-java/aspose.slides/shape/#getImage--). Hiermee kunt u het resultaat in het geheugen of op het scherm bekijken voordat u de volledige presentatie opslaat of exporteert.
+Ja, u kunt dia's met WordArt renderen naar afbeeldingen (bijv. PNG, JPEG) met [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage), of individuele vormen renderen met [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). Hiermee kunt u het resultaat in het geheugen of op het scherm bekijken voordat u de volledige presentatie opslaat of exporteert.

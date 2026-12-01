@@ -1,6 +1,6 @@
 ---
-title: Applicera formeffekter i presentationer i .NET
-linktitle: Formseffekt
+title: Tillämpa formeffekter i presentationer i .NET
+linktitle: Formeffekt
 type: docs
 weight: 30
 url: /sv/net/shape-effect/
@@ -9,36 +9,36 @@ keywords:
 - skuggeffekt
 - reflektionseffekt
 - glödeffekt
-- mjuk kantseffekt
+- mjuka kanter‑effekt
 - effektformat
 - PowerPoint
 - presentation
 - .NET
 - C#
 - Aspose.Slides
-description: "Omvandla dina PPT- och PPTX-filer med avancerade formeffekter med Aspose.Slides för .NET—skapa slående, professionella bilder på sekunder."
+description: "Omvandla dina PPT‑ och PPTX‑filer med avancerade formeffekter med Aspose.Slides för .NET—skapa iögonfallande, professionella bilder på några sekunder."
 ---
 ## **Introduktion**
 
-Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/net/shape-formatting/#gradient-fill) eller konturer. Med PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en formens glöd, osv.
+Medan effekter i PowerPoint kan användas för att få en form att sticka ut, skiljer de sig från [fyllningar](/slides/sv/net/shape-formatting/#gradient-fill) eller konturer. Genom att använda PowerPoint‑effekter kan du skapa övertygande reflektioner på en form, sprida en forms glöd osv.
 
-![Formseffekt](shape-effect.png)
+![Formeffekt](shape-effect.png)
 
 PowerPoint erbjuder sex effekter som kan tillämpas på former. Du kan applicera en eller flera effekter på en form.
 
-Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen har PowerPoint alternativ under **Preset**. Preset‑alternativen är i princip en välkänd, snygg kombination av två eller fler effekter. På så sätt, genom att välja ett förinställt alternativ, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en bra kombination.
+Vissa kombinationer av effekter ser bättre ut än andra. Av den anledningen har PowerPoint alternativ under **Preset**. Preset‑alternativen är i princip en känd välutseende kombination av två eller flera effekter. På så sätt, genom att välja en förinställning, behöver du inte slösa tid på att testa eller kombinera olika effekter för att hitta en fin kombination.
 
 Aspose.Slides tillhandahåller egenskaper och metoder under klassen [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/) som låter dig tillämpa samma effekter på former i PowerPoint‑presentationer.
 
 ## **Tillämpa en skuggeffekt**
 
-Aspose.Slides för .NET stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärpedjup för att matcha din presentations design.
+Aspose.Slides för .NET stöder yttre och inre skuggor för former. Du kan anpassa deras färg, riktning, avstånd och oskärpa‑radie för att matcha din presentations design.
 
 ### **Tillämpa en yttre skugga**
 
-Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildens bakgrund. Skuggan sträcker sig bortom formens kanter och ger intrycket att formen är lyft över bilden. Justera dess färg, riktning, avstånd och oskärpedjup för att matcha belysning och stil i din mall.
+Använd en yttre skugga för att få ett kort eller en panel att sticka ut mot bildbakgrunden. Skuggan sträcker sig bortom formens kanter och ger intrycket att formen är upphöjd över bilden. Justera dess färg, riktning, avstånd och oskärpa‑radie för att matcha belysningen och stilen i din mall.
 
-Denna C#‑kod visar hur du applicerar [outer shadow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) på en rektangel:
+Denna C#‑kod visar hur du applicerar den [yttre skuggeffekten](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) på en rektangel:
 
 ```c#
 using System.Drawing;
@@ -61,7 +61,7 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 #### **Styr skuggans riktning när en form roteras**
 
-Som standard är [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, så skuggan roterar med formen. För att få former med olika rotationer att verka lysas från samma håll, sätt denna egenskap till `false` och ge deras skuggor samma [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
+Som standard är [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) `true`, så skuggan roterar med formen. För att få former med olika rotationer att verka belysta från samma håll, sätt denna egenskap till `false` och ge deras skuggor samma [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
 Exemplet skapar två pilar med grå skuggor förskjutna åt höger (`Direction = 0`). Det duplicerar sedan bilden och roterar båda pilarna 90° medurs.
 
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-På den andra bilden kastar vänsterpilens skugga nedåt, medan högerpilens skugga fortfarande kastas åt höger. Den konfigurerade riktningen förblir 0° för båda skuggorna.
+På den andra bilden kastar den vänstra pilen sin skugga nedåt, medan den högra pilen fortfarande kastar sin skugga åt höger. Den konfigurerade riktningen förblir 0° för båda skuggorna.
 
-![PowerPoint‑rendering före och efter en 90°‑rotation. Båda skuggorna startade på höger sida. Efter rotationen flyttas skuggan under vänsterpil och stannar till höger om högerpil.](arrow-shadow-rotation.png)
+![PowerPoint‑rendering före och efter en 90°‑rotation. Båda skuggorna startar till höger. Efter rotationen flyttas skuggan under den vänstra pilen och stannar till höger om den högra pilen.](arrow-shadow-rotation.png)
 
 ### **Tillämpa en inre skugga**
 
-När du återger en mallens visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedsänkt utseende. En yttre skugga sträcker sig utanför formen och får den att verka upphöjd, medan en inre skugga skuggar insidan av dess kanter.
+När du återger en mallens visuella stil, använd en inre skugga för att ge ett kort eller en panel ett nedtryckt utseende. En yttre skugga sträcker sig utanför formen och får den att se upphöjd ut, medan en inre skugga tonar insidan av dess kanter.
 
-Anropa [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/), och konfigurera sedan [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Större värden ger mjukare kanter.
+Anropa [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/), konfigurera sedan [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Större värden ger mjukare kanter.
 
-Detta C#‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil:
+Denna C#‑exempel skapar ett ljusblått kort med en mörkgrå inre skugga och sparar det som en PPTX‑fil:
 
 ```csharp
 using System.Drawing;
@@ -188,9 +188,9 @@ presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 
 ## **Tillämpa en reflektionseffekt**
 
-För att tillämpa en reflektionseffekt i Aspose.Slides för .NET kan du lägga till en spegel‑liknande reflektion på former och justera parametrar som avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Det är enkelt att implementera med enkel kod, vilket möjliggör snabb tillämpning över flera element för enhetlig design.
+För att applicera en reflektionseffekt i Aspose.Slides för .NET kan du lägga till en spegel‑liknande reflektion på former och justera parametrar såsom avstånd, transparens och storlek. Denna effekt förbättrar estetiken i dina presentationer genom att ge former ett mer polerat och sofistikerat utseende. Det är enkelt att implementera med kod, vilket möjliggör snabb tillämpning på flera element för enhetlig design.
 
-Denna C#‑kod visar hur du applicerar [reflection effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) på en form:
+Denna C#‑kod visar hur du applicerar [reflektionseffekten](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) på en form:
 
 ```c#
 using Aspose.Slides;
@@ -211,11 +211,68 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![Reflektionseffekt](reflection_effect.png)
 
+### **Styr reflektionens övertoning**
+
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) och [EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) anger **var** övertoningen börjar och slutar, som procentandelar av avståndet längs gradienten. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) och [EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) anger **hur** opak reflektionen är på dessa positioner. Till exempel, med positioner 0 % och 50 % samt opaciteter 80 % och 0 %, börjar reflektionen med 80 % opacitet och blir helt genomskinlig halvvägs längs gradienten.
+
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) bestämmer vinkeln då reflektionen är förskjuten från formen. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) bestämmer vinkeln längs vilken opaciteten förändras. Exemplet placerar alla fem reflektioner under sina rektanglar och behåller deras skala, avstånd och oskärpa identiska.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![Fem märkta rektanglar i en rad. De första fyra reflektionerna tonar nedåt och den sista tonar åt höger.](reflection_fade.png)
+
+Illustrationen visar de fem inställningarna från vänster till höger.
+
+- **Grundlinje.** Opaciteten minskar från 80 % till 0 % över reflektionens hela höjd.
+- **Senare start.** Den övre halvan förblir på 80 % opacitet. Övertoningen börjar halvvägs ner.
+- **Tidigare slut.** Reflektionen når 0 % opacitet halvvägs ner, vilket gör den nedre halvan genomskinlig.
+- **Olika opaciteter.** Övertoningen sträcker sig över hela höjden, med start vid 50 % opacitet och slut vid 25 %, så den nedre kanten förblir synlig.
+- **Horisontell övertoning.** Jämför den sista rektangeln med grundlinjen längst till vänster. Båda reflektionerna är förskjutna nedåt med 90 °. När övertoningsvinkeln ändras från 90 ° till 0 ° roteras gradienten åt höger.
+
 ## **Tillämpa en glödeffekt**
 
-För att tillämpa en glödeffekt på en form i Aspose.Slides för .NET kan du lägga till en mjuk, lysande aura kring former och justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och tillför ett attraktivt, iögonfallande visuellt element till din presentation. Det är enkelt att implementera med minimal kod, vilket förbättrar det övergripande utseendet på dina bilder.
+För att applicera en glödeffekt på en form i Aspose.Slides för .NET kan du lägga till en mjuk, lysande aura runt former och justera egenskaper som färg och storlek. Denna effekt hjälper former att sticka ut och ger ett attraktivt, iögonfallande visuellt element i din presentation. Den är enkel att implementera med minimal kod och förbättrar det övergripande utseendet på dina bilder.
 
-Denna C#‑kod visar hur du applicerar [glow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) på en form:
+Denna C#‑kod visar hur du applicerar [glödeffekten](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) på en form:
 
 ```c#
 using System.Drawing;
@@ -237,7 +294,7 @@ presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 
 ## **Tillämpa en mjuk kant‑effekt**
 
-För att tillämpa en mjuk kant‑effekt i Aspose.Slides för .NET kan du skapa en slät, suddig övergång runt en formens kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som kräver ett mjukt, mjukare intryck. Du kan enkelt justera parametrar som radie för att uppnå önskad effekt på olika former i din presentation.
+För att applicera en mjuk kant‑effekt i Aspose.Slides för .NET kan du skapa en jämn, suddig övergång runt en forms kanter. Denna effekt ger ett mer subtilt och raffinerat utseende, perfekt för designer som kräver en mjukare framtoning. Du kan enkelt justera parametrar såsom radie för att uppnå önskad effekt på olika former i din presentation.
 
 Denna C#‑kod visar hur du applicerar [soft edges](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) på en form:
 
@@ -257,17 +314,17 @@ presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 
 ![Mjuk kant‑effekt](soft_edges_effect.png)
 
-## **Tillämpa en oskärpeeffekt**
+## **Tillämpa en oskärpa‑effekt**
 
-Använd formoskärpa för att mjuka upp en formes fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
+Använd formoskärpa för att mjuka upp en forms fyllning och kontur samtidigt som formen förblir redigerbar. Anropa [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) på formens effektformat. Radien mäts i punkter (1/72 tum): använd ett icke‑negativt värde, där större värden ger starkare oskärpa. En radie på noll lämnar utseendet oförändrat.
 
-Inställningen [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) styr de synliga gränserna för effekten. Med `false` klipps oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna ändrar formens position eller dimensioner.
+[Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/)‑inställningen styr de synliga gränserna för effekten. Med `false` klipps oskärpan till de ursprungliga målade gränserna, inklusive konturen. Med `true` kan oskärpan sträcka sig utanför dessa gränser. Ingen av inställningarna förändrar formens position eller dimensioner.
 
-Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genomgående. Översta raden använder `grow = false`; nedersta raden använder `grow = true`.
+Jämförelsen nedan använder samma fyllning, kontur och formdimensioner genomgående. Översta raden använder `grow = false`; nedre raden använder `grow = true`.
 
-![Original rektangel jämfört med oskärperadier på 5 och 15 punkter, med grow inaktiverat och aktiverat](shape_blur_comparison.png)
+![Original rektangel jämfört med oskärpa‑radier på 5 och 15 punkter, med grow inaktiverad och aktiverad](shape_blur_comparison.png)
 
-Detta C#‑exempel skapar en orange rektangel med en mörkblå kontur, applicerar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) igen. Det sparar båda oskarpa tillstånden, anropar sedan [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) och sparar formen utan oskärpa.
+Detta C#‑exempel skapar en orange rektangel med en mörkblå kontur, applicerar en 5‑punkts oskärpa och uppdaterar sedan till en 15‑punkts oskärpa genom att anropa [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) igen. Det sparar båda de oskarpa tillstånden, anropar sedan [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) och sparar formen utan oskärpa.
 
 ```csharp
 using System.Drawing;
@@ -294,13 +351,13 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-Formoskärpa påverkar fyllning och kontur tillsammans. En mjuk kant‑effekt tonar formens kanter, medan skuggoskärpa mjukar bara skuggan. Bildtransformeringseffekter arbetar på bildinnehåll; detta exempel applicerar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
+Formoskärpa påverkar fyllning och kontur tillsammans. En mjuk kant‑effekt tonar formens kanter, medan skuggoskärpa bara mjukar upp skuggan. Bildtransformeringseffekter verkar på bildinnehållet; detta exempel applicerar oskärpa direkt på formens effektformat utan att konvertera formen till en bild.
 
-## **Tillämpa ett fyllnings‑överlägg**
+## **Tillämpa ett fyllnings‑overlay**
 
-En formes [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) definierar dess grundfyllning. Anropa [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) för att lägga till en andra fyllning. Använd [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) på [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) för att sätta överläggsfärgen. Dess [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/)‑egenskap tar ett [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/)‑värde som styr hur de två fyllningarna kombineras.
+En forms [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) definierar dess basfyllning. Anropa [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/) för att lägga till en andra fyllning. Använd [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) för [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/) för att ange overlay‑färgen. Dess [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/)‑egenskap tar ett [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/)‑värde som styr hur de två fyllningarna kombineras.
 
-Exemplet behåller den ursprungliga blå rektangeln för jämförelse. Det applicerar ett solitt korall‑överlägg på en kopia, ändrar sedan bara blandningsläget på nästa kopia. På den sista kopian tar [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) bort överlägget för att avslöja grundfyllningen.
+Exemplet behåller den ursprungliga blå rektangeln för jämförelse. Det applicerar ett solidt korall‑overlay på en kopia, ändrar sedan bara blandningsläget på nästa kopia. På den sista kopian tar [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) bort overlay‑en för att avslöja basfyllningen.
 
 ```csharp
 using System.Drawing;
@@ -334,20 +391,20 @@ removed.EffectFormat.DisableFillOverlayEffect();
 presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
 ```
 
-I PowerPoint mörknar `Multiply` den blå rektangeln och `Screen` ljusar upp den. Efter att överlägget har tagits bort matchar den sista rektangeln den ursprungliga.
+I PowerPoint mörkar `Multiply` den blå rektangeln och `Screen` ljusar upp den. Efter att overlay‑en har tagits bort matchar den sista rektangeln den ursprungliga.
 
-![Fyra rektanglar i PowerPoint, från vänster till höger: original blå, mörkad med Multiply, ljusad med Screen, och blå igen efter att överlägget tagits bort](fill_overlay_comparison.png)
+![Fyra rektanglar i PowerPoint, från vänster till höger: original blå, mörkare med Multiply, ljusare med Screen, och blå igen efter borttagning av overlay](fill_overlay_comparison.png)
 
 ## **FAQ**
 
-**Kan jag applicera flera effekter på samma form?**
+**Kan jag tillämpa flera effekter på samma form?**
 
 Ja, du kan kombinera olika effekter, såsom skugga, reflektion och glöd, på en enda form för att skapa ett mer dynamiskt utseende.
 
 **Vilka former kan jag applicera effekter på?**
 
-Du kan applicera effekter på olika former, inklusive autogestaltade former, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
+Du kan applicera effekter på olika former, inklusive autoshapes, diagram, tabeller, bilder, SmartArt‑objekt, OLE‑objekt och mer.
 
 **Kan jag applicera effekter på grupperade former?**
 
-Ja, du kan applicera effekter på grupperade former. Effekten kommer att appliceras på hela gruppen.
+Ja, du kan applicera effekter på grupperade former. Effekten gäller hela gruppen.

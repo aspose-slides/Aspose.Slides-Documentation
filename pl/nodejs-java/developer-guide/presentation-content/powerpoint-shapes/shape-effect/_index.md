@@ -1,5 +1,5 @@
 ---
-title: Zastosuj efekty kształtów w prezentacjach przy użyciu JavaScript
+title: Zastosowanie efektów kształtów w prezentacjach przy użyciu JavaScript
 linktitle: Efekt kształtu
 type: docs
 weight: 30
@@ -16,29 +16,29 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Przekształć swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu JavaScript i Aspose.Slides dla Node.js — twórz efektowne, profesjonalne slajdy w kilka sekund."
+description: "Przekształć swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu JavaScript i Aspose.Slides dla Node.js - twórz efektowne, profesjonalne slajdy w kilka sekund."
 ---
 ## **Wprowadzenie**
 
-Podczas gdy efekty w programie PowerPoint mogą być używane do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/nodejs-java/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozpraszać poświatę kształtu itp.
+Podczas gdy efekty w PowerPoint można używać, aby podkreślić kształt, różnią się od [wypełnień](/slides/pl/nodejs-java/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozprzestrzeniać poświatę kształtu itp.
 
 ![Efekt kształtu](shape-effect.png)
 
-PowerPoint udostępnia sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub wiele efektów do kształtu.
+PowerPoint udostępnia sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
 
-Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint udostępnia opcje w sekcji **Preset**. Opcje Preset to kombinacje dwóch lub więcej efektów, które wiadomo, że wyglądają dobrze. Dzięki temu, wybierając preset, nie musisz tracić czasu na testowanie lub łączenie różnych efektów w celu znalezienia ładnej kombinacji.
+Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint udostępnia opcje pod **Preset**. Opcje **Preset** są kombinacjami dwóch lub więcej efektów, które wiadomo, że wyglądają dobrze. Dzięki temu, wybierając zestaw wstępny, nie musisz tracić czasu na testowanie lub łączenie różnych efektów w poszukiwaniu dobrej kombinacji.
 
-Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/) które pozwalają zastosować te same efekty do kształtów w prezentacjach PowerPoint.
+Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/), które pozwalają zastosować te same efekty do kształtów w prezentacjach PowerPoint.
 
-## **Zastosuj efekt cienia**
+## **Zastosowanie efektu cienia**
 
-Aspose.Slides for Node.js via Java obsługuje cienie zewnętrzne i wewnętrzne dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby pasowały do projektu twojej prezentacji.
+Aspose.Slides for Node.js via Java obsługuje cienie zewnętrzne i wewnętrzne dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby pasowały do projektu Twojej prezentacji.
 
-### **Zastosuj cień zewnętrzny**
+### **Zastosowanie zewnętrznego cienia**
 
-Użyj cienia zewnętrznego, aby karta lub panel wyróżniały się na tle slajdu. Cień rozciąga się poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony ponad slajd. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
+Użyj zewnętrznego cienia, aby wyróżnić kartę lub panel na tle slajdu. Cień rozciąga się poza krawędzie kształtu, tworząc wrażenie podniesienia kształtu nad slajd. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu Twojego szablonu.
 
-Ten kod JavaScript pokazuje, jak zastosować [zewnętrzny efekt cienia](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) do prostokąta:
+Ten kod JavaScript pokazuje, jak zastosować [efekt zewnętrznego cienia](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getOuterShadowEffect) do prostokąta:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -65,7 +65,7 @@ try {
 
 #### **Kontrola kierunku cienia przy obrocie kształtu**
 
-Domyślnie cień zewnętrzny obraca się razem z kształtem. Aby kształty o różnych obrotach wyglądały, jakby były oświetlone z tego samego kierunku, wywołaj [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) z wartością `false` i użyj [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection), aby nadać ich cieniom ten sam kierunek.
+Domyślnie zewnętrzny cień obraca się wraz z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tego samego kierunku, wywołaj [setRotateShadowWithShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setRotateShadowWithShape) z wartością `false` i użyj [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/outershadow/#setDirection), aby nadać ich cieniom ten sam kierunek.
 
 Przykład tworzy dwie niebieskie strzałki z szarymi cieniami przesuniętymi o 42 punkty w prawo (0°). Następnie duplikuje slajd i obraca obie strzałki o 90° zgodnie z ruchem wskazówek zegara.
 
@@ -110,15 +110,15 @@ try {
 
 Na drugim slajdzie lewa strzałka rzuca cień w dół, podczas gdy prawy cień nadal jest skierowany w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
 
-![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie początkowo po prawej. Po obrocie cień przesuwa się pod lewą strzałkę i pozostaje po prawej od prawej strzałki.](arrow-shadow-rotation.png)
+![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej stronie. Po obrocie cień przemieszcza się pod lewą strzałkę i pozostaje po prawej stronie prawej strzałki.](arrow-shadow-rotation.png)
 
-### **Zastosuj cień wewnętrzny**
+### **Zastosowanie wewnętrznego cienia**
 
-Podczas odtwarzania wizualnego stylu szablonu użyj cienia wewnętrznego, aby nadać karcie lub panelowi efekt wgłębienia. Cień zewnętrzny rozciąga się poza kształt i sprawia, że wygląda on na podniesiony, natomiast cień wewnętrzny przyciemnia wnętrze jego krawędzi.
+Podczas odtwarzania stylu wizualnego szablonu użyj wewnętrznego cienia, aby nadać karcie lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wydaje się podniesiony, natomiast wewnętrzny cień zaciemnia wnętrze jego krawędzi.
 
 Wywołaj [enableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableInnerShadowEffect), a następnie skonfiguruj cień zwrócony przez [getInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getInnerShadowEffect). Większe wartości promienia rozmycia dają łagodniejsze krawędzie.
 
-Ten przykład JavaScript tworzy jasnoniebieską kartę z ciemnoszarym cieniem wewnętrznym i zapisuje ją jako plik PPTX. Kierunek cienia wynosi 225 stopni, odległość 7 punktów, a promień rozmycia 6 punktów:
+Ten przykład JavaScript tworzy jasno niebieską kartę z ciemnoszarym wewnętrznym cieniem i zapisuje ją jako plik PPTX. Kierunek cienia wynosi 225 stopni, odległość 7 punktów, a promień rozmycia 6 punktów:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -148,15 +148,15 @@ try {
 }
 ```
 
-![Jasnoniebieski prostokąt z cieniem wewnętrznym](inner_shadow_effect.png)
+![Jasnoniebieski prostokąt z wewnętrznym cieniem](inner_shadow_effect.png)
 
-Aby usunąć cień wewnętrzny, wywołaj [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formacie efektu kształtu.
+Aby usunąć wewnętrzny cień, wywołaj [disableInnerShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableInnerShadowEffect) na formacie efektów kształtu.
 
-### **Zastosuj, zmień i usuń preset cienia**
+### **Zastosowanie, zmiana i usunięcie cienia z zestawu wstępnego**
 
-Wywołaj [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) i użyj [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset), aby wybrać [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect), aby usunąć cień, zachowując wypełnienie i obrys.
+Wywołaj [enablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enablePresetShadowEffect) i użyj [setPreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadow/#setPreset), aby wybrać [PresetShadowType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presetshadowtype/). Aby zmienić styl, zmień zestaw wstępny na tym samym kształcie. Wywołaj [disablePresetShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disablePresetShadowEffect), aby usunąć cień, zachowując wypełnienie i kontur.
 
-Ten przykład pokazuje cztery etapy obok siebie na jednym slajdzie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° drugi cień poniżej i po prawej.
+Ten przykład pokazuje cztery etapy obok siebie na jednym slajdzie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° umieszcza drugi poniżej i po prawej stronie.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -203,13 +203,13 @@ try {
 }
 ```
 
-| Oryginał | Pierwszy preset | Drugi preset | Po usunięciu |
+| Oryginalny | Pierwszy zestaw | Drugi zestaw | Po usunięciu |
 | :---: | :---: | :---: | :---: |
-| ![Brak cienia](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
+| ![Brak cienia](preset_shadow_original.png) | ![CieńGórnyLewy](preset_shadow_top_left.png) | ![CieńDolnyPrawy](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
 
-## **Zastosuj efekt odbicia**
+## **Zastosowanie efektu odbicia**
 
-Aby zastosować efekt odbicia w Aspose.Slides for Node.js via Java, możesz dodać lustrzane odbicie do kształtów, regulując takie parametry jak odległość, przezroczystość i rozmiar. Ten efekt podnosi estetykę prezentacji, nadając kształtom bardziej wyrafinowany wygląd. Łatwo go wdrożyć prostym kodem, umożliwiając szybkie zastosowanie na wielu elementach dla spójnego projektu.
+Aby zastosować efekt odbicia w Aspose.Slides for Node.js via Java, możesz dodać lustrzane odbicie do kształtów, regulując parametry takie jak odległość, przezroczystość i rozmiar. Ten efekt podnosi estetykę Twoich prezentacji, nadając kształtom bardziej dopracowany i elegancki wygląd. Jego implementacja jest prosta dzięki krótkim fragmentom kodu, co umożliwia szybkie zastosowanie go w wielu elementach w celu uzyskania spójnego projektu.
 
 Ten kod JavaScript pokazuje, jak zastosować [efekt odbicia](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getReflectionEffect) do kształtu:
 
@@ -236,9 +236,69 @@ try {
 
 ![Efekt odbicia](reflection_effect.png)
 
-## **Zastosuj efekt poświaty**
+### **Kontrola zaniku odbicia**
 
-Aby zastosować efekt poświaty do kształtu w Aspose.Slides for Node.js via Java, możesz dodać miękką, świetlistą aurę wokół kształtów, regulując właściwości takie jak kolor i rozmiar. Efekt ten pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający wzrok element wizualny do twojej prezentacji. Łatwo go zaimplementować przy minimalnym kodzie, podnosząc ogólny wygląd slajdów.
+[setStartPosAlpha](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setStartPosAlpha) i [setEndPosAlpha](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setEndPosAlpha) określają **gdzie** zaczyna się i kończy zanikanie, jako procent odległości wzdłuż gradientu. [setStartReflectionOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setStartReflectionOpacity) i [setEndReflectionOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setEndReflectionOpacity) określają **jak nieprzezroczyste** jest odbicie w tych pozycjach. Na przykład przy pozycjach 0 % i 50 % oraz nieprzezroczystościach 80 % i 0 %, odbicie zaczyna się z 80 % nieprzezroczystości i staje się całkowicie przezroczyste w połowie gradientu.
+
+[setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setDirection) ustawia kąt, pod którym odbicie jest przesunięte względem kształtu. [setFadeDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/reflection/#setFadeDirection) ustawia kąt, wzdłuż którego zmienia się nieprzezroczystość. Przykład umieszcza wszystkie pięć odbić pod ich prostokątami i zachowuje tę samą skalę, odległość i rozmycie.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, aspose.slides.SlideSizeScaleType.DoNotScale);
+    const slide = presentation.getSlides().get_Item(0);
+
+    // Pozycja początkowa (%), pozycja końcowa (%), początkowa nieprzezroczystość (%), końcowa nieprzezroczystość (%), kąt zaniku (stopnie).
+    const settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    for (let i = 0; i < settings.length; i++) {
+        const fade = settings[i];
+        const x = 16 + 144 * i;
+
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        const reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(java.newByte(aspose.slides.RectangleAlignment.Bottom));
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Pięć oznaczonych prostokątów w jednym rzędzie. Cztery pierwsze odbicia stopniowo zanika w dół, a ostatnie w prawo.](reflection_fade.png)
+
+Ilustracja pokazuje pięć ustawień od lewej do prawej.
+
+- **Podstawowy.** Nieprzezroczystość maleje z 80 % do 0 % na całej wysokości odbicia.  
+- **Późniejszy początek.** Górna połowa pozostaje przy 80 % nieprzezroczystości. Zanikanie zaczyna się w połowie wysokości.  
+- **Wczesny koniec.** Odbicie osiąga 0 % nieprzezroczystości w połowie wysokości, pozostawiając dolną połowę przezroczystą.  
+- **Różne nieprzezroczystości.** Zanikanie obejmuje całą wysokość, zaczynając od 50 % nieprzezroczystości i kończąc na 25 %, więc dolna krawędź pozostaje widoczna.  
+- **Poziome zanikanie.** Porównaj ostatni prostokąt z podstawowym po lewej. Oba odbicia są przesunięte w dół pod kątem 90°. Zmiana kąta zanikania z 90° na 0° powoduje, że gradient skierowany jest w prawo.
+
+## **Zastosowanie efektu poświaty**
+
+Aby zastosować efekt poświaty do kształtu w Aspose.Slides for Node.js via Java, możesz dodać miękką, świetlistą aurę wokół kształtów, modyfikując właściwości takie jak kolor i rozmiar. Efekt ten pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający uwagę element wizualny do Twojej prezentacji. Implementacja jest prosta i wymaga minimalnego kodu, podnosząc ogólną estetykę Twoich slajdów.
 
 Ten kod JavaScript pokazuje, jak zastosować [efekt poświaty](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getGlowEffect) do kształtu:
 
@@ -264,9 +324,9 @@ try {
 
 ![Efekt poświaty](glow_effect.png)
 
-## **Zastosuj efekt miękkich krawędzi**
+## **Zastosowanie efektu miękkich krawędzi**
 
-Aby zastosować efekt miękkich krawędzi w Aspose.Slides for Node.js via Java, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Efekt ten dodaje subtelny i wyrafinowany wygląd, idealny dla projektów wymagających łagodniejszego wyglądu. Łatwo możesz dostosować parametry, takie jak promień, aby uzyskać pożądany efekt na różnych kształtach w prezentacji.
+Aby zastosować efekt miękkich krawędzi w Aspose.Slides for Node.js via Java, możesz stworzyć płynne, rozmyte przejście wokół brzegów kształtu. Efekt ten nadaje subtelniejszy i bardziej wyrafinowany wygląd, idealny do projektów wymagających delikatnego, łagodniejszego wyglądu. Parametry takie jak promień można łatwo dostosować, aby uzyskać pożądany efekt w różnych kształtach w prezentacji.
 
 Ten kod JavaScript pokazuje, jak zastosować [efekt miękkich krawędzi](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getSoftEdgeEffect) do kształtu:
 
@@ -289,17 +349,17 @@ try {
 
 ![Efekt miękkich krawędzi](soft_edges_effect.png)
 
-## **Zastosuj efekt rozmycia**
+## **Zastosowanie efektu rozmycia**
 
-Użyj rozmycia kształtu, aby złagodzić wypełnienie i obrys kształtu, zachowując możliwość edycji. Wywołaj [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) na formacie efektu kształtu. Promień jest mierzony w punktach (1/72 cala): użyj nieujemnej wartości, przy czym większe wartości dają silniejsze rozmycie. Promień równy zero pozostawia wygląd niezmieniony.
+Użyj rozmycia kształtu, aby złagodzić wypełnienie i kontur kształtu, zachowując jednocześnie możliwość edycji samego kształtu. Wywołaj [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect) na formacie efektów kształtu. Promień mierzony jest w punktach (1/72 cala): użyj wartości nieujemnej, przy czym większe wartości dają silniejsze rozmycie. Promień równy zero pozostawia wygląd niezmieniony.
 
-Ustawienie [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) kontroluje widoczne granice efektu. Przy `false` rozmycie jest przycięte do oryginalnych granic malowanych, w tym obrysu. Przy `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
+Ustawienie [getGrow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/blur/#getGrow) kontroluje widoczne granice efektu. Z wartością `false` rozmycie jest przycięte do oryginalnych farbowanych granic, włącznie z konturem. Z wartością `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
 
-Poniższe porównanie używa tych samych wypełnień, obrysów i wymiarów kształtu w całym przykładzie. Górny wiersz używa `grow = false`; dolny wiersz używa `grow = true`.
+Poniższe porównanie używa tego samego wypełnienia, konturu i wymiarów kształtu we wszystkich przypadkach. Górny wiersz używa `grow = false`; dolny wiersz używa `grow = true`.
 
-![Porównanie pierwotnego prostokąta z promieniami rozmycia 5 i 15 punktów, przy wyłączonym i włączonym grow](shape_blur_comparison.png)
+![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, przy wyłączonym i włączonym grow](shape_blur_comparison.png)
 
-Ten przykład JavaScript tworzy pomarańczowy prostokąt z ciemnoniebieskim obrysem, stosuje rozmycie o promieniu 5 punktów, a następnie aktualizuje je do 15 punktów, wywołując ponownie [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect). Zapisuje oba rozmyte stany, po czym wywołuje [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) i zapisuje kształt bez rozmycia.
+Ten przykład JavaScript tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie 5 punktów, a następnie aktualizuje je do 15 punktów, ponownie wywołując [setBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#setBlurEffect). Zapisuje oba rozmyte stany, a potem wywołuje [disableBlurEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableBlurEffect) i zapisuje kształt bez rozmycia.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -331,13 +391,13 @@ try {
 }
 ```
 
-Rozmycie kształtu wpływa jednocześnie na wypełnienie i obrys. Efekt miękkich krawędzi wygasza krawędzie kształtu, podczas gdy rozmycie cienia rozmywa tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektu kształtu, bez konwertowania kształtu na obraz.
+Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi stopniowo wygładza krawędzie kształtu, podczas gdy rozmycie cienia złagodzi wyłącznie cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektów kształtu, bez konwertowania go na obraz.
 
-## **Zastosuj nakładkę wypełnienia**
+## **Zastosowanie nakładki wypełnienia**
 
-Metoda [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) kształtu zwraca podstawowe ustawienia wypełnienia. Wywołaj [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect), aby dodać drugie wypełnienie. Użyj [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) na nakładce zwróconej przez [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect), aby ustawić kolor nakładki. Jej metoda [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/), która kontroluje sposób łączenia dwóch wypełnień.
+Metoda [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) kształtu zwraca jego podstawowe ustawienia wypełnienia. Wywołaj [enableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableFillOverlayEffect), aby dodać drugie wypełnienie. Użyj [getFillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#getFillFormat) na nakładce zwróconej przez [getFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#getFillOverlayEffect), aby ustawić kolor nakładki. Jej metoda [setBlend](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filloverlay/#setBlend) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillblendmode/), która kontroluje sposób łączenia dwóch wypełnień.
 
-Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada na kopię jednolitą nakładkę koralową, potem zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
+Przykład zachowuje oryginalny niebieski prostokąt dla porównania. Nakłada stałą, koralową nakładkę na kopię, a następnie zmienia tylko tryb mieszania w kolejnej kopii. W ostatniej kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#disableFillOverlayEffect) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -376,9 +436,9 @@ try {
 }
 ```
 
-W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` rozjaśnia go. Po usunięciu nakładki ostatni prostokąt jest identyczny z oryginałem.
+W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` rozjaśnia go. Po usunięciu nakładki ostatni prostokąt jest identyczny jak oryginalny.
 
-![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony metodą Multiply, rozjaśniony metodą Screen oraz ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
+![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony przez Multiply, rozjaśniony przez Screen oraz ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
 
 ## **FAQ**
 
@@ -386,10 +446,10 @@ W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` rozjaśnia 
 
 Tak, możesz łączyć różne efekty, takie jak cień, odbicie i poświata, na jednym kształcie, aby uzyskać bardziej dynamiczny wygląd.
 
-**Do jakich kształtów mogę stosować efekty?**
+**Jakie kształty mogę poddać efektom?**
 
-Możesz stosować efekty do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
+Możesz stosować efekty do różnych kształtów, w tym kształtów automatycznych, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i wielu innych.
 
-**Czy mogę stosować efekty do grupowanych kształtów?**
+**Czy mogę zastosować efekty do grupowanych kształtów?**
 
 Tak, możesz stosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.

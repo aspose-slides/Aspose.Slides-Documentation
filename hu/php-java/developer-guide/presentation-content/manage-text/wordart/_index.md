@@ -1,5 +1,5 @@
 ---
-title: WordArt effektusok létrehozása és alkalmazása PHP-ben
+title: WordArt hatások létrehozása és alkalmazása PHP-ban
 linktitle: WordArt
 type: docs
 weight: 110
@@ -8,27 +8,27 @@ keywords:
 - WordArt
 - WordArt létrehozása
 - WordArt sablon
-- WordArt effektus
-- árnyék effektus
-- tükröződés effektus
-- ragyogás effektus
+- WordArt hatás
+- árnyék hatás
+- tükrözés hatás
+- ragyogás hatás
 - WordArt átalakítás
-- 3D effektus
-- külső árnyék effektus
-- belső árnyék effektus
+- 3D hatás
+- külső árnyék hatás
+- belső árnyék hatás
 - PHP
 - Aspose.Slides
-description: "Hozzon létre és testreszabjon WordArt effektusokat az Aspose.Slides for PHP via Java-ban. Ez a lépésről lépésre útmutató segít a fejlesztőknek professzionális szöveggel gazdagítani a prezentációkat PHP-ben."
+description: "WordArt hatások létrehozása és testreszabása az Aspose.Slides for PHP via Java-ban. Ez a lépésről‑lépésre útmutató segít a fejlesztőknek professzionális szöveggel bővíteni a prezentációkat PHP‑ban."
 ---
 ## **Áttekintés**
 
-A WordArt effektusok lehetővé teszik a szöveg stílusozását kitöltésekkel, körvonalakkal, árnyékokkal, tükröződésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk bemutatja, hogyan hozhatja létre és testre szabhatja ezeket az effektusokat PowerPoint‑prezentációkban az Aspose.Slides for PHP via Java segítségével, Microsoft Office telepítése nélkül.
+A WordArt hatások lehetővé teszik a szöveg formázását kitöltésekkel, körvonalakkal, árnyékokkal, tükrözésekkel, ragyogással, átalakításokkal és 3D formázással. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for PHP via Java használatával, anélkül, hogy a Microsoft Office telepítve lenne.
 
-## **Egyszerű WordArt sablon létrehozása és szövegre alkalmazása**
+## **Egyszerű WordArt sablon létrehozása és alkalmazása szövegre**
 
-A következő példák egy egyszerű WordArt stílust építenek fel a szöveg, a betűtípus, a mintás kitöltés és a körvonal beállításával.
+Az alábbi példák egy egyszerű WordArt stílust hoznak létre a szöveg, a betűtípus, a minta kitöltés és a körvonal beállításával.
 
-Minden példa egy új prezentációt hoz létre, és egy téglalapot ad az első diahoz; bemeneti fájlra nincs szükség. Az első példa a szöveget "Aspose.Slides"-re állítja. Az alakzat pozíciója és méretei pontban vannak megadva:
+Minden példa új prezentációt hoz létre, és egy téglalapot ad az első diájához; bemeneti fájl nem szükséges. Az első példa a szöveget "Aspose.Slides"-re állítja. Az alakzat pozíciója és méretei pontban vannak megadva:
 
 ```php
 use aspose\slides\Presentation;
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Állítsa a betűtípust Arial Black-re, 36 pont méretben, hogy a formázás jobban kiemelkedjen:
+Állítsa be a betűtípust Arial Black-ra 36 pontban, hogy a formázás észrevehetőbb legyen:
 
 ```php
 use aspose\slides\FontData;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Alkalmazzon egy SmallGrid mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy 1 pont széles fekete szöveg körvonalat:
+Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy fekete szöveg körvonalat 1 pont szélességgel:
 
 ```php
 use aspose\slides\FillType;
@@ -106,19 +106,17 @@ try {
 }
 ```
 
-Az eredményül kapott szöveg:
+![Az egyszerű WordArt sablon](WordArt_template.png)
 
-![The simple WordArt template](WordArt_template.png)
+## **Egyéb WordArt hatások alkalmazása**
 
-## **Más WordArt effektusok alkalmazása**
+Az alábbi példák bemutatják, hogyan alkalmazhatók árnyékok, tükrözések, ragyogás, átalakítások és 3D hatások a szövegre.
 
-A következő példák bemutatják, hogyan alkalmazhat árnyékokat, tükröződéseket, ragyogást, átalakításokat és 3D effektusokat a szövegre.
+### **Külső árnyék hatások alkalmazása**
 
-### **Külső árnyék effektusok alkalmazása**
+Az külső árnyék mélységet ad a szöveg mögé helyezett árnyékkal. Testreszabhatja a színét, irányát, távolságát, elmosódási sugárát, méretét és ferdeségét.
 
-A külső árnyék mélységet ad, ha a szöveg mögé helyezi az árnyékot. Testreszabhatja a színét, irányát, távolságát, elmosódási sugarát, méretarányát és ferdeségét.
-
-Ez a példa meghívja az enableOuterShadowEffect metódust, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100-as méretarány megőrzi az árnyék méretét, míg a vízszintes ferdeség 20 fokkal dönti el. Az alfa transzformáció 32 %-os átlátszatlanságot állít be:
+Ez a példa meghívja a [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) metódust, és beállít egy fekete árnyékot 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100‑as méretértékek megőrzik az árnyék méretét, míg a vízszintes ferdeség 20 fokkal dönt. Az alfa transzformáció 32 % átlátszatlanságot állít be:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -153,20 +151,18 @@ try {
 }
 ```
 
-Az eredményül kapott szöveg:
-
-![The Outer Shadow effect](outer_shadow_effect.png)
+![A külső árnyék hatás](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Ha a külső és előre beállított árnyékok együttesen vannak használva, csak a külső árnyék kerül alkalmazásra.
-- Ha a külső és belső árnyékok egyszerre vannak használva, az eredményül kapott effektus a PowerPoint verziójától függ. Például a PowerPoint 2013-ban az effektus duplázódik, míg a PowerPoint 2007-ben csak a külső árnyék kerül alkalmazásra.
+- Ha a külső és a beépített árnyékok együtt vannak használva, csak a külső árnyék lesz alkalmazva.
+- Ha a külső és a belső árnyékok egyszerre vannak alkalmazva, a visszakerülő hatás a PowerPoint verziójától függ. Például a PowerPoint 2013-ban a hatás duplázódik, míg a PowerPoint 2007-ben csak a külső árnyék kerül alkalmazásra.
 {{% /alert %}}
 
-### **Tükröződés effektusok alkalmazása**
+### **Tükrözési hatások alkalmazása**
 
-A tükröződés egy tükrözött másolatot hoz létre a szövegről. Állítsa be a pozícióját, méretarányát, elmosódását és átlátszatlanságát a megjelenés szabályozásához.
+A tükrözés egy tükrözött másolatot hoz létre a szövegről. Állítsa be a pozícióját, méretét, elmosódását és átlátszatlanságát a megjelenés szabályozásához.
 
-Ez a példa meghívja az enableReflectionEffect metódust, és függőlegesen tükrözi a tükröződést -100 % méretarányban. 0,5 pont elmosódási sugarat és 4,72 pont távolságot használ. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a tükröződés 0 % és 60 % közötti pozíciói között:
+Ez a példa meghívja a [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) metódust, és függőlegesen tükrözi a reflektiót -100 % mérettel. 0,5 pont elmosódási sugár és 4,72 pont távolság van beállítva. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között a tükrözésen:
 
 ```php
 use aspose\slides\FontData;
@@ -202,15 +198,15 @@ try {
 }
 ```
 
-Az eredményül kapott szöveg:
+![A tükrözés hatás](reflection_effect.png)
 
-![The Reflection effect](reflection_effect.png)
+A gradient pozíciók, átlátszatlanság értékek és elhalás szögek vizuális összehasonlításáért tekintse meg a [A tükrözés elhalásának vezérlése](/slides/hu/php-java/shape-effect/#control-the-reflection-fade) oldalt.
 
-### **Ragyogás effektusok alkalmazása**
+### **Ragyogási hatások alkalmazása**
 
-A ragyogás egy lágy színes körvonallal veszi körül a szöveget. Állítsa a színét, átlátszatlanságát és sugarát az effektus szabályozásához.
+A ragyogás egy puha színes körvonalat ad a szöveg köré. Állítsa be a színét, átlátszatlanságát és sugarát a hatás szabályozásához.
 
-Ez a példa meghívja az enableGlowEffect metódust, és egy vörös ragyogást alkalmaz 54 % átlátszatlansággal és 7 pont sugarral:
+Ez a példa meghívja a [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) metódust, és egy piros ragyogást alkalmaz 54 % átlátszatlansággal és 7 pont sugarú mérettel:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -239,15 +235,13 @@ try {
 }
 ```
 
-Az eredményül kapott szöveg:
-
-![The Glow effect](glow_effect.png)
+![A ragyogás hatás](glow_effect.png)
 
 ### **WordArt átalakítások alkalmazása**
 
-A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegréteget.
+A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegrészt.
 
-Állítsa a setTransform‑t ArchUpPour‑ra, hogy a teljes szövegdobozt felfelé ívvel hajtja:
+Állítsa a [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) értékét [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) értékre, hogy a teljes szövegkeretet felfelé ívvel hajlítsa:
 
 ```php
 use aspose\slides\Presentation;
@@ -268,19 +262,17 @@ try {
 }
 ```
 
-Az eredményül kapott szöveg:
-
-![The WordArt transformation](transform_effect.png)
+![A WordArt átalakítás](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Az Aspose.Slides for PHP via Java előre definiált átalakítási típusok egy készletét biztosítja.
+Az Aspose.Slides for PHP via Java egy előre definiált [átalakítás típusok](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/) halmazt biztosít.
 {{% /alert %}}
 
-### **3D effektusok alkalmazása alakzatokra és szövegre**
+### **3D hatások alkalmazása alakzatokra és szövegre**
 
-Alkalmazhat 3D effektusokat egy alakzatra vagy annak szövegére. A csonkítások, extrudálás, világítás és kamera beállítások szabályozzák a megjelenést.
+Alkalmazhat 3D hatásokat egy alakzatra vagy annak szövegére. A rézkarc, kidomborítás, megvilágítás és kamera beállítások szabályozzák a megjelenést.
 
-A következő példa a ThreeDFormat‑ot használja kör alakú csonkítások, narancssárga extrudálás és sötétvörös kontúr hozzáadásához a téglalaphoz. A csonkítás méretei, az extrudálás magassága, a kontúr szélessége és mélysége pontban van megadva. Egy műanyag anyag, 40 fokkal Z‑tengely körül elfordított kiegyensúlyozott világítás és egy perspektíva kamera határozza meg a megjelenést:
+Az alábbi példa a [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) használatával körkörös rézkarcokat, narancs színű kidomborítást és sötétvörös körvonalat ad a téglalaphoz. A rézkarc méretei, a kidomborítás magassága, a körvonal szélessége és a mélység pontban van megadva. Egy műanyag anyag, 40 fokkal a Z tengely körül elforgatott kiegyensúlyozott megvilágítás és egy perspektív kamera határozza meg a megjelenést:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -328,11 +320,9 @@ try {
 }
 ```
 
-Az eredményül kapott alakzat:
+![Az alakzat 3D hatás](shape_3D_effect.png)
 
-![The shape 3D effect](shape_3D_effect.png)
-
-Ez a példa hasonló 3D formázást alkalmaz a szövegre a TextFrameFormat::getThreeDFormat segítségével. A kisebb csonkítások alakítják a betűk szélét, míg az extrudálás és a világítás mélységet ad a szövegnek:
+Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat) segítségével. Kisebb rézkarcok formálják a betűk széleit, míg a kidomborítás és a megvilágítás mélységet ad a szövegnek:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -381,36 +371,34 @@ try {
 }
 ```
 
-Az eredményül kapott szöveg:
-
-![The text 3D effect](text_3D_effect.png)
+![A szöveg 3D hatás](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-A 3D effektusok szövegre vagy azok alakzataira való alkalmazását – valamint az ezek közötti kölcsönhatást – meghatározott szabályok szabályozzák. Tekintsen meg egy jelenetet, amely mind a szöveget, mind a tartalmazó alakzatot magában foglalja. Egy 3D effektus magában foglalja az objektum 3D ábrázolását és a benne elhelyezkedő jelenetet.
+Az 3D hatások szövegre vagy azok alakzatra való alkalmazására – és a hatások közötti interakcióra – specifikus szabályok vonatkoznak. Tekintsen egy jelenetre, amely magában foglalja a szöveget és a tartalmazó alakzatot. Egy 3D hatás magában foglalja az objektum 3D ábrázolását és azt a jelenetet, amelyben elhelyezkedik.
 
-- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete lesz elsődleges, a szöveg jelenete figyelmen kívül marad.
-- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, akkor a szöveg jelenete kerül felhasználásra.
-- Ha az alakzatnak egyáltalán nincs 3D effektusa, laposként kezelik, és a 3D effektus csak a szövegre lesz alkalmazva.
+- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete prioritást élvez, és a szöveg jelenete figyelmen kívül marad.
+- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, a szöveg jelenete kerül használatra.
+- Ha az alakzatnak egyáltalán nincs 3D hatása, akkor laposnak tekintik, és a 3D hatás csak a szövegre kerül alkalmazásra.
 
-Ezek a viselkedések a ThreeDFormat::getLightRig és a ThreeDFormat::getCamera metódusokra vonatkoznak.
+A fenti viselkedések a [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) és a [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera) metódusokra vonatkoznak.
 {{% /alert %}}
 
-További 3D formázási példákért lásd a PHP használatával készült prezentációk 3D effektusainak létrehozását.
+3D formázási példákért tekintse meg a [PHP használatával 3D hatások létrehozása a prezentációkban](/slides/hu/php-java/3d-presentation/) oldalt.
 
 ## **GYIK**
 
-**Használhatok WordArt effektusokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
+**Használhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
 
-Igen, az Aspose.Slides for PHP via Java támogatja az Unicode‑ot, és működik minden főbb betűtípussal és írásrendszerrel. A WordArt effektusok, például az árnyék, a kitöltés és a körvonal, a nyelvtől függetlenül alkalmazhatók, bár a betűtípusok elérhetősége és megjelenítése a rendszer betűtípusaitól függhet.
+Igen, az Aspose.Slides for PHP via Java támogatja az Unicode-ot, és működik minden főbb betűtípussal és írásrendszerrel. A WordArt hatások, például az árnyék, a kitöltés és a körvonal, nyelvtől függetlenül alkalmazhatók, bár a betűtípusok elérhetősége és a megjelenítés a rendszer betűtípusaitól függhet.
 
-**Alkalmazhatok WordArt effektusokat a diamester elemeire?**
+**Alkalmazhatok WordArt hatásokat a diamester elemekre?**
 
-Igen, alkalmazhat WordArt effektusokat a master diák alakzataira, beleértve a címhelyőrzőket, lábléceket vagy háttérszöveget. A master elrendezésben végzett módosítások minden kapcsolódó diára kihatnak.
+Igen, a WordArt hatásokat alkalmazhatja a master diák alakzataira, beleértve a címhelyettesítőket, lábléceket vagy háttérszöveget. A master elrendezésen végzett módosítások minden kapcsolódó dián megjelennek.
 
-**A WordArt effektusok befolyásolják a prezentáció fájlméretét?**
+**A WordArt hatások befolyásolják a prezentáció fájlméretét?**
 
-Enyhén. A WordArt effektusok, mint például az árnyékok, ragyogások és a színátmenetes kitöltések, kismértékben megnövelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
+Igen, de csak kissé. A WordArt hatások, mint az árnyékok, ragyogások és a fokozatos kitöltések némileg növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
 
-**Előnézhetem a WordArt effektusok eredményét a prezentáció mentése nélkül?**
+**Előnézhetem a WordArt hatások eredményét a prezentáció mentése nélkül?**
 
-Igen, a WordArt‑ot tartalmazó diák képekké (pl. PNG, JPEG) renderelhetők a Slide::getImage segítségével, vagy az egyes alakzatok a Shape::getImage‑vel. Ez lehetővé teszi az eredmény előnézetét a memóriában vagy a képernyőn a teljes prezentáció mentése vagy exportálása előtt.
+Igen, a WordArt tartalmú diák képekké (pl. PNG, JPEG) renderelhetők a [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage) metódus használatával, vagy az egyes alakzatok a [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) metódussal. Ez lehetővé teszi az eredmény előnézetét memóriában vagy a képernyőn a teljes prezentáció mentése vagy exportálása előtt.

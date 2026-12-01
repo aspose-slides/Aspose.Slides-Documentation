@@ -1,5 +1,5 @@
 ---
-title: WordArt hatások létrehozása és alkalmazása .NET-ben
+title: WordArt hatásokat létrehozása és alkalmazása .NET-ben
 linktitle: WordArt
 type: docs
 weight: 110
@@ -9,27 +9,27 @@ keywords:
 - WordArt létrehozása
 - WordArt sablon
 - WordArt effektus
-- árnyékhatás
-- tükrözési hatás
-- ragyogás hatás
-- WordArt transzformáció
-- 3D hatás
-- külső árnyékhatás
-- belső árnyékhatás
+- árnyék effektus
+- tükrözési effektus
+- ragyogás effektus
+- WordArt átalakítás
+- 3D effektus
+- külső árnyék effektus
+- belső árnyék effektus
 - .NET
 - C#
 - Aspose.Slides
-description: "WordArt hatások létrehozása és testreszabása az Aspose.Slides for .NET-ben. Ez a lépésről-lépésre útmutató segít a fejlesztőknek professzionális szöveggel kibővíteni a prezentációkat C#-ban."
+description: "WordArt hatásokat hozhat létre és testreszabhat az Aspose.Slides for .NET-ben. Ez a lépésről-lépésre útmutató segít a fejlesztőknek a prezentációk professzionális szöveggel való gazdagításában C#-ban."
 ---
 ## **Áttekintés**
 
-WordArt hatások lehetővé teszik, hogy szöveget töltséggel, körvonallal, árnyékkal, tükrözéssel, ragyogással, transzformációkkal és 3D formázással stilizálj. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint prezentációkban az Aspose.Slides for .NET használatával, Microsoft Office telepítése nélkül.
+A WordArt hatások lehetővé teszik, hogy kitöltésekkel, körvonalakkal, árnyékokkal, tükrözésekkel, ragyogással, átalakításokkal és 3D formázással formázza a szöveget. Ez a cikk bemutatja, hogyan hozhatók létre és testreszabhatók ezek a hatások PowerPoint‑prezentációkban az Aspose.Slides for .NET használatával, a Microsoft Office telepítése nélkül.
 
 ## **Egyszerű WordArt sablon létrehozása és alkalmazása szövegre**
 
-Következő példák egyszerű WordArt stílust építenek a szöveg, betűtípus, minta kitöltés és körvonal beállításával.
+Az alábbi példák egyszerű WordArt stílust hoznak létre a szöveg, a betűtípus, a mintás kitöltés és a körvonal beállításával.
 
-Minden példa egy új prezentációt hoz létre, és egy téglalapot ad hozzá az első diájához; bemeneti fájl nem szükséges. Az első példa a szöveget "Aspose.Slides"-re állítja. A alakzat pozícióját és méreteit pontban mérik:
+Minden példa új prezentációt hoz létre, és egy téglalapot ad az első diahoz; bemeneti fájl nem szükséges. Az első példa a szöveget "Aspose.Slides"-re állítja. Az alakzat pozíciója és méretei pontban vannak megadva:
 
 ```cs
 using Aspose.Slides;
@@ -44,7 +44,7 @@ var portion = textFrame.Paragraphs[0].Portions[0];
 portion.Text = "Aspose.Slides";
 ```
 
-Állítsa a betűtípust Arial Black-ra 36 pontban, hogy a formázás jobban észrevehető legyen:
+Állítsa a betűtípust Arial Black-ra 36 pont méretben, hogy a formázás jobban látható legyen:
 
 ```cs
 using Aspose.Slides;
@@ -60,7 +60,7 @@ portion.PortionFormat.LatinFont = new FontData("Arial Black");
 portion.PortionFormat.FontHeight = 36;
 ```
 
-Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/hu/net/aspose.slides/patternstyle/) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy 1 pont széles fekete szöveg körvonalat:
+Alkalmazzon egy [SmallGrid](https://reference.aspose.com/slides/net/aspose.slides/patternstyle/) mintát sötét narancssárga előtérrel és fehér háttérrel, majd adjon hozzá egy fekete szövegkörvonalat, 1 pont szélességgel:
 
 ```cs
 using System.Drawing;
@@ -86,19 +86,19 @@ portion.PortionFormat.LineFormat.FillFormat.FillType = FillType.Solid;
 portion.PortionFormat.LineFormat.FillFormat.SolidFillColor.Color = Color.Black;
 ```
 
-Az eredményes szöveg:
+Az eredményül kapott szöveg:
 
 ![Az egyszerű WordArt sablon](WordArt_template.png)
 
-## **Egyéb WordArt hatások alkalmazása**
+## **Más WordArt hatások alkalmazása**
 
-Következő példák bemutatják, hogyan alkalmazhatók árnyékok, tükrözések, ragyogás, transzformációk és 3D hatások a szövegre.
+Az alábbi példák bemutatják, hogyan alkalmazhatók árnyékok, tükrözések, ragyogás, átalakítások és 3D hatások a szövegre.
 
 ### **Külső árnyék hatások alkalmazása**
 
-Az külső árnyék mélységet ad a szöveg mögé helyezett árnyékkal. A szín, irány, távolság, elmosódási sugár, méretezés és torzítás testreszabható.
+Egy külső árnyék mélységet ad azáltal, hogy a szöveg mögé helyez egy árnyékot. Színét, irányát, távolságát, homályos sugárát, méretezését és ferdítését testreszabhatja.
 
-Ez a példa meghívja a [EnableOuterShadowEffect](https://reference.aspose.com/slides/hu/net/aspose.slides/effectformat/enableoutershadoweffect/) metódust, és egy fekete árnyékot állít be 4 pont elmosódási sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100-as méretezési érték megtartja az árnyék méretét, míg a 20 fokos vízszintes torzítás megbillenti azt. Az alfa transzformáció 32%-os áttetszőséget állít be:
+Ez a példa meghívja a [EnableOuterShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableoutershadoweffect/) metódust, és egy fekete árnyékot állít be 4 pont homályos sugárral, 230 fokos iránnyal és 30 pont távolsággal. A 100‑as méretezés megőrzi az árnyék méretét, míg a vízszintes ferdítés 20 fokkal dönt. Az alfa transzformáció 32 % átlátszatlanságot állít be:
 
 ```cs
 using System.Drawing;
@@ -126,20 +126,20 @@ portion.PortionFormat.EffectFormat.OuterShadowEffect.SkewVertical = 0;
 portion.PortionFormat.EffectFormat.OuterShadowEffect.ShadowColor.ColorTransform.Add(ColorTransformOperation.SetAlpha, 0.32f);
 ```
 
-Az eredményes szöveg:
+Az eredményül kapott szöveg:
 
 ![A külső árnyék hatás](outer_shadow_effect.png)
 
-{{% alert color="info" title="Megjegyzés" %}}
-- Ha a külső és előre beállított árnyékok együtt vannak használva, csak a külső árnyék kerül alkalmazásra.
-- Ha a külső és belső árnyékok egyszerre vannak használva, az eredmény hatása a PowerPoint verziójától függ. Például a PowerPoint 2013-ban a hatás duplázódik, míg a PowerPoint 2007-ben csak a külső árnyék kerül alkalmazásra.
+{{% alert color="info" title="Note" %}}
+- Ha a külső és az előre beállított árnyékot egyszerre használják, csak a külső árnyék érvényesül.
+- Ha a külső és a belső árnyékot egyszerre használják, az eredmény a PowerPoint verziójától függ. Például PowerPoint 2013‑ban a hatás duplázódik, míg PowerPoint 2007‑ben csak a külső árnyék jelenik meg.
 {{% /alert %}}
 
-### **Tükrözés hatások alkalmazása**
+### **Tükrözési hatások alkalmazása**
 
-Egy tükrözés tükrözött másolatot hoz létre a szövegből. Állítsa be a pozíciót, méretezést, elmosódást és áttetszőséget a megjelenés szabályozásához.
+A tükrözés egy tükörképet hoz létre a szövegről. Pozíciójának, méretezésének, homályosításának és átlátszatlanságának módosításával szabályozhatja a megjelenést.
 
-Ez a példa meghívja a [EnableReflectionEffect](https://reference.aspose.com/slides/hu/net/aspose.slides/effectformat/enablereflectioneffect/) metódust, és függőlegesen tükrözi a reflexiót -100%-os méretezéssel. 0,5 pont elmosódási sugárral és 4,72 pont távolsággal dolgozik. Az áttetszőség 60%-ról 0,9%-ra csökken a 0% és 60% közötti pozíciók között a reflexión:
+Ez a példa meghívja a [EnableReflectionEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablereflectioneffect/) metódust, és függőlegesen tükrözi a tükrözést –100 % méretezéssel. 0,5 pont homályos sugárral és 4,72 pont távolsággal dolgozik. Az átlátszatlanság 60 %-ról 0,9 %-ra csökken a 0 % és 60 % közötti pozíciók között:
 
 ```cs
 using Aspose.Slides;
@@ -167,15 +167,17 @@ portion.PortionFormat.EffectFormat.ReflectionEffect.EndReflectionOpacity = 0.9f;
 portion.PortionFormat.EffectFormat.ReflectionEffect.RectangleAlign = RectangleAlignment.BottomLeft;
 ```
 
-Az eredményes szöveg:
+Az eredményül kapott szöveg:
 
-![A tükrözés hatás](reflection_effect.png)
+![A tükrözési hatás](reflection_effect.png)
 
-### **Ragyogás hatások alkalmazása**
+A gradient pozíciók, átlátszatlansági értékek és elhalványulási szögek vizuális összehasonlításához lásd a [Control the Reflection Fade](/slides/hu/net/shape-effect/#control-the-reflection-fade) oldalt.
 
-A ragyogás lágy színes körvonalat ad a szöveg köré. Állítsa be a színét, áttetszőségét és sugárát a hatás szabályozásához.
+### **Ragyogási hatások alkalmazása**
 
-Ez a példa meghívja a [EnableGlowEffect](https://reference.aspose.com/slides/hu/net/aspose.slides/effectformat/enablegloweffect/) metódust, és piros ragyogást alkalmaz 54%-os áttetszőséggel és 7 pont sugárral:
+A ragyogás egy lágy színes keretet ad a szöveg köré. Színét, átlátszatlanságát és sugárát módosíthatja a hatás szabályozásához.
+
+Ez a példa meghívja a [EnableGlowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablegloweffect/) metódust, és egy piros ragyogást alkalmaz 54 % átlátszatlansággal és 7 pont sugárral:
 
 ```cs
 using Aspose.Slides;
@@ -196,15 +198,15 @@ portion.PortionFormat.EffectFormat.GlowEffect.Color.ColorTransform.Add(ColorTran
 portion.PortionFormat.EffectFormat.GlowEffect.Radius = 7;
 ```
 
-Az eredményes szöveg:
+Az eredményül kapott szöveg:
 
-![A ragyogás hatás](glow_effect.png)
+![A ragyogási hatás](glow_effect.png)
 
-### **WordArt transzformációk alkalmazása**
+### **WordArt átalakítások alkalmazása**
 
-WordArt transzformációk hajlítják, nyújtják vagy torzítják a szövegtömböt.
+A WordArt átalakítások hajlítják, nyújtják vagy torzítják a szövegtömböt.
 
-A [Transform](https://reference.aspose.com/slides/hu/net/aspose.slides/textframeformat/transform/) beállítása [ArchUpPour](https://reference.aspose.com/slides/hu/net/aspose.slides/textshapetype/) értékre azt eredményezi, hogy az egész szövegkeret felfelé ível:
+Állítsa a [Transform](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/transform/) elemet [ArchUpPour](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) értékre, hogy a teljes szövegkeretet felfelé ívben jelenítse meg:
 
 ```cs
 using Aspose.Slides;
@@ -219,19 +221,19 @@ textFrame.Text = "Aspose.Slides";
 textFrame.TextFrameFormat.Transform = TextShapeType.ArchUpPour;
 ```
 
-Az eredményes szöveg:
+Az eredményül kapott szöveg:
 
-![A WordArt transzformáció](transform_effect.png)
+![A WordArt átalakítás](transform_effect.png)
 
-{{% alert color="info" title="Megjegyzés" %}}
-Az Aspose.Slides for .NET előre definiált [transzformáció típusok](https://reference.aspose.com/slides/hu/net/aspose.slides/textshapetype/) készletet biztosít.
+{{% alert color="info" title="Note" %}}
+Az Aspose.Slides for .NET előre definiált [transformation types](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) készletet biztosít.
 {{% /alert %}}
 
 ### **3D hatások alkalmazása alakzatokra és szövegre**
 
-3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A lekerekítések, kitüremkedés, világítás és kamera beállítások határozzák meg a végeredményt.
+3D hatásokat alkalmazhat egy alakzatra vagy annak szövegére. A horonyok, extrudálás, megvilágítás és a kamera beállításai szabályozzák a végső megjelenést.
 
-A következő példa a [ThreeDFormat](https://reference.aspose.com/slides/hu/net/aspose.slides/threedformat/) használatával körkörös lekerekítéseket, narancssárga kitüremkedést és sötétvörös körvonalat ad a téglalaphoz. A lekerekítések méretei, a kitüremkedés magassága, a körvonal szélessége és mélysége pontban mérve. Egy műanyag anyag, 40 fokban Z tengely körül elforgatott kiegyensúlyozott világítás és perspektív kamera határozza meg a megjelenést:
+Az alábbi példa a [ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/threedformat/) segítségével körkörös horonyokat, narancssárga extrudálást és sötétvörös körvonalat ad a téglalaphoz. A horonyok méretei, az extrudálás magassága, a körvonal szélessége és a mélység pontban van megadva. Egy műanyag anyag, 40 fokkal Z‑tengely körül elforgatott kiegyensúlyozott megvilágítás és perspektíva kamera határozza meg a megjelenést:
 
 ```cs
 using System.Drawing;
@@ -268,11 +270,11 @@ autoShape.ThreeDFormat.LightRig.SetRotation(0, 0, 40);
 autoShape.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrastingRightFacing;
 ```
 
-Az alakzat 3D hatása:
+Az eredményül kapott alakzat:
 
-![Az alakzat 3D hatása](shape_3D_effect.png)
+![A forma 3D hatása](shape_3D_effect.png)
 
-Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/hu/net/aspose.slides/textframeformat/threedformat/) segítségével. A kisebb lekerekítések az betűk széleit formálják, míg a kitüremkedés és a világítás mélységet adnak a szövegnek:
+Ez a példa hasonló 3D formázást alkalmaz a szövegre a [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/threedformat/) segítségével. A kisebb horonyok a betűk széleit formázzák, míg az extrudálás és a megvilágítás mélységet ad a szövegnek:
 
 ```cs
 using System.Drawing;
@@ -310,34 +312,36 @@ textFrame.TextFrameFormat.ThreeDFormat.LightRig.SetRotation(0, 0, 40);
 textFrame.TextFrameFormat.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrastingRightFacing;
 ```
 
-A szöveg 3D hatása:
+Az eredményül kapott szöveg:
 
 ![A szöveg 3D hatása](text_3D_effect.png)
 
-{{% alert color="info" title="Megjegyzés" %}}
-A 3D hatások szövegre vagy azok alakzataira való alkalmazását – valamint a hatások közötti kölcsönhatást – specifikus szabályok irányítják. Tekintsünk egy jelenetet, amely magában foglalja a szöveget és a azt tartalmazó alakzatot. Egy 3D hatás magában foglalja az objektum 3D ábrázolását és a benne elhelyezkedő jelenetet.
-- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete kap elsőbbséget, a szöveg jelenete figyelmen kívül marad.
-- Ha az alakzatnak nincs saját jelenete, de van 3D ábrázolása, a szöveg jelenete kerül felhasználásra.
-- Ha az alakzatnak egyáltalán nincs 3D hatása, laposként kezelik, és a 3D hatás csak a szövegre kerül alkalmazásra.
-Ezek a viselkedések a [ThreeDFormat.LightRig](https://reference.aspose.com/slides/hu/net/aspose.slides/threedformat/lightrig/) és a [ThreeDFormat.Camera](https://reference.aspose.com/slides/hu/net/aspose.slides/threedformat/camera/) tulajdonságokra vonatkoznak.
+{{% alert color="info" title="Note" %}}
+A 3D hatások szövegre vagy alakzatra való alkalmazásának és ezek kölcsönhatásának szabályait meghatározott szabályok irányítják. Tekintsen egy olyan jelenetre, amely magában foglalja a szöveget és a szöveget tartalmazó alakzatot. A 3D hatás tartalmazza az objektum 3D reprezentációját és a benne elhelyezett jelenetet.
+
+- Ha a jelenet mind az alakzatra, mind a szövegre be van állítva, az alakzat jelenete előnyben részesül, a szöveg jelenetét pedig figyelmen kívül hagyják.
+- Ha az alakzatnak nincs saját jelenete, de van 3D reprezentációja, a szöveg jelenete kerül felhasználásra.
+- Ha az alakzat egyáltalán nincs 3D hatással, laposnak tekinthető, és a 3D hatás csak a szövegre kerül alkalmazásra.
+
+Ezek a viselkedések a [ThreeDFormat.LightRig](https://reference.aspose.com/slides/net/aspose.slides/threedformat/lightrig/) és a [ThreeDFormat.Camera](https://reference.aspose.com/slides/net/aspose.slides/threedformat/camera/) tulajdonságokra vonatkoznak.
 {{% /alert %}}
 
-A szöveg lapos és olvasható állapotának megtartása, miközben az alakzat 3D formázása megmarad, lásd a [Keep Text Flat on a 3D Shape](/slides/hu/net/3d-presentation/) oldalon, ahol összehasonlítást láthat a két beállításról és egy teljes C# példát.
+A szöveg lapos és olvasható maradása, miközben az alakzat 3D formázása megmarad, megtalálható a [Keep Text Flat on a 3D Shape](/slides/hu/net/3d-presentation/) oldalon, ahol összehasonlítja a beállításokat és egy teljes C# példát is láthat.
 
 ## **GYIK**
 
-**Használhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (pl. arab, kínai)?**
+**Használhatok WordArt hatásokat különböző betűtípusokkal vagy írásrendszerekkel (például arab, kínai)?**
 
-Igen, az Aspose.Slides for .NET támogatja az Unicode-ot, és működik minden főbb betűtípussal és írásrendszerrel. A WordArt hatásokat, mint az árnyék, kitöltés és körvonal, a nyelvtől függetlenül alkalmazhatók, bár a betűtípusok elérhetősége és megjelenítése a rendszer betűtípusaitól függhet.
+Igen, az Aspose.Slides for .NET támogatja az Unicode‑ot, és minden főbb betűtípussal és írásrendszerrel működik. A WordArt hatások, például az árnyék, a kitöltés és a körvonal, nyelvtől függetlenül alkalmazhatók, bár a betűtípus elérhetősége és a renderelés a rendszer betűkészletétől függhet.
 
 **Alkalmazhatok WordArt hatásokat a dia mester elemeire?**
 
-Igen, WordArt hatásokat alkalmazhat a mester diák alakzataira, beleértve a címhelyettesítőket, láblécet vagy háttérszöveget. A mester elrendezésén végzett módosítások minden kapcsolódó diába átkerülnek.
+Igen, a WordArt hatásokat alkalmazhatja a mester diák alakzataira, beleértve a címsor‑helyőrzőket, lábléceket vagy háttér‑szöveget. A mester elrendezésében végzett módosítások minden kapcsolódó diára kihatnak.
 
-**Növelik a WordArt hatások a prezentáció fájlméretét?**
+**A WordArt hatások befolyásolják a prezentáció fájlméretét?**
 
-Enyhén. A WordArt hatások, mint az árnyékok, ragyogás és színátmenetes kitöltések, kismértékben növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
+Enyhén. Az árnyékok, ragyogások és színátmenetes kitöltések kissé növelhetik a fájlméretet a hozzáadott formázási metaadatok miatt, de a különbség általában elhanyagolható.
 
-**Megnézhetem a WordArt hatások eredményét mentés nélkül?**
+**Előnézhetem a WordArt hatások eredményét anélkül, hogy elmenteném a prezentációt?**
 
-Igen, a WordArt-ot tartalmazó diák képekké (pl. PNG, JPEG) renderelhetők a [ISlide.GetImage](https://reference.aspose.com/slides/hu/net/aspose.slides/islide/getimage/) segítségével, vagy különálló alakzatok renderelhetők a [IShape.GetImage](https://reference.aspose.com/slides/hu/net/aspose.slides/ishape/getimage/) metódussal. Ez lehetővé teszi az eredmény előnézetét memóriában vagy a képernyőn, mielőtt mentené vagy exportálná a teljes prezentációt.
+Igen, a WordArt‑ot tartalmazó diák renderelhetők képeként (például PNG vagy JPEG) a [ISlide.GetImage](https://reference.aspose.com/slides/net/aspose.slides/islide/getimage/) vagy az egyes alakzatok a [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) segítségével. Ez lehetővé teszi az eredmény előnézetét memóriában vagy képernyőn a teljes prezentáció mentése vagy exportálása előtt.

@@ -1,5 +1,5 @@
 ---
-title: Skapa och tillämpa WordArt‑effekter i PHP
+title: Skapa och tillämpa WordArt-effekter i PHP
 linktitle: WordArt
 type: docs
 weight: 110
@@ -7,28 +7,28 @@ url: /sv/php-java/wordart/
 keywords:
 - WordArt
 - skapa WordArt
-- WordArt‑mall
-- WordArt‑effekt
+- WordArt-mall
+- WordArt-effekt
 - skuggeffekt
 - reflektionseffekt
 - glödeffekt
-- WordArt‑transformation
-- 3D‑effekt
+- WordArt-transformation
+- 3D-effekt
 - yttre skuggeffekt
 - inre skuggeffekt
 - PHP
 - Aspose.Slides
-description: "Skapa och anpassa WordArt‑effekter i Aspose.Slides för PHP via Java. Denna steg‑för‑steg‑guide hjälper utvecklare att förbättra presentationer med professionell text i PHP."
+description: "Skapa och anpassa WordArt-effekter i Aspose.Slides för PHP via Java. Denna steg-för-steg-guide hjälper utvecklare att förbättra presentationer med professionell text i PHP."
 ---
 ## **Översikt**
 
-WordArt-effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Denna artikel förklarar hur du skapar och anpassar dessa effekter i PowerPoint-presentationer med Aspose.Slides för PHP via Java, utan att Microsoft Office är installerat.
+WordArt‑effekter låter dig formatera text med fyllningar, konturer, skuggor, reflektioner, glöd, transformationer och 3D‑formatering. Den här artikeln förklarar hur du skapar och anpassar dessa effekter i PowerPoint‑presentationer med Aspose.Slides för PHP via Java, utan att Microsoft Office är installerat.
 
 ## **Skapa en enkel WordArt‑mall och tillämpa den på text**
 
 Följande exempel bygger en enkel WordArt‑stil genom att ange text, teckensnitt, mönsterfyllning och kontur.
 
-Varje exempel skapar en ny presentation och lägger till en rektangel på dess första bild; ingen indatafil behövs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och mått mäts i punkter:
+Varje exempel skapar en ny presentation och lägger till en rektangel på den första bilden; ingen inmatningsfil krävs. Det första exemplet sätter texten till "Aspose.Slides". Formens position och dimensioner mäts i punkter:
 
 ```php
 use aspose\slides\Presentation;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Applicera ett [SmallGrid](https://reference.aspose.com/slides/sv/php-java/aspose.slides/patternstyle/#SmallGrid)-mönster med en mörkorange förgrund och en vit bakgrund, lägg sedan till en svart textkontur med en bredd på 1 punkt:
+Applicera ett [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid)-mönster med en mörkorange förgrund och en vit bakgrund, och lägg sedan till en svart textkontur med en bredd på 1 punkt:
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 
 Den resulterande texten:
 
-![The simple WordArt template](WordArt_template.png)
+![Den enkla WordArt‑mallen](WordArt_template.png)
 
-## **Tillämpa andra WordArt‑effekter**
+## **Applicera andra WordArt‑effekter**
 
-Följande exempel demonstrerar hur man tillämpar skuggor, reflektioner, glöd, transformationer och 3D‑effekter på text.
+Följande exempel visar hur du applicerar skuggor, reflektioner, glöd, transformationer och 3D‑effekter på text.
 
-### **Tillämpa yttre skuggeffekter**
+### **Applicera yttre skuggeffekter**
 
-En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpa, skala och skevhet.
+En yttre skugga ger djup genom att placera en skugga bakom texten. Du kan anpassa dess färg, riktning, avstånd, oskärpedjup, skala och skevning.
 
-Detta exempel anropar [enableOuterShadowEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) och sätter en svart skugga med en oskärpa på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skala på 100 bevarar skuggans storlek, medan horisontell skevhet lutar den 20 grader. Alfa‑transformen sätter dess opacitet till 32%:
+Det här exemplet anropar [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) och anger en svart skugga med en oskärpedjup på 4 punkter, en riktning på 230 grader och ett avstånd på 30 punkter. Skala‑värden på 100 bevarar skuggans storlek, medan horisontell skevning lutar den 20 grader. Alfa‑transformen sätter dess opacitet till 32%:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -155,18 +155,18 @@ try {
 
 Den resulterande texten:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![Yttre skuggeffekten](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- När yttre och förinställda skuggor används tillsammans, tillämpas endast den yttre skuggan.
-- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 fördubblas effekten, medan i PowerPoint 2007 tillämpas endast den yttre skuggan.
+- När yttre och förinställda skuggor används tillsammans, appliceras endast den yttre skuggan.
+- Om yttre och inre skuggor används samtidigt beror den resulterande effekten på PowerPoint‑versionen. Till exempel, i PowerPoint 2013 dubbleras effekten, medan i PowerPoint 2007 appliceras bara den yttre skuggan.
 {{% /alert %}}
 
-### **Tillämpa reflektionseffekter**
+### **Applicera reflektionseffekter**
 
-En reflektion skapar en spegelvänd kopia av texten. Justera dess position, skala, oskärpa och opacitet för att styra dess utseende.
+En reflektion skapar en speglad kopia av texten. Justera dess position, skala, oskärpa och opacitet för att kontrollera dess utseende.
 
-Detta exempel anropar [enableReflectionEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effectformat/#enableReflectionEffect--) och vänder reflektionen vertikalt med en skala på -100%. Det använder en oskärpa på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60% till 0,9% mellan positionerna 0% och 60% längs reflektionen:
+Det här exemplet anropar [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) och vänder reflektionen vertikalt med en skala på -100 %. Det använder en oskärpedjup på 0,5 punkt och ett avstånd på 4,72 punkt. Opaciteten minskar från 60 % till 0,9 % mellan positionerna 0 % och 60 % längs reflektionen:
 
 ```php
 use aspose\slides\FontData;
@@ -204,13 +204,15 @@ try {
 
 Den resulterande texten:
 
-![The Reflection effect](reflection_effect.png)
+![Reflektionseffekten](reflection_effect.png)
 
-### **Tillämpa glödeffekter**
+För en visuell jämförelse av gradientpositioner, opacitetsvärden och toningsvinklar, se [Kontrollera reflektionens toning](/slides/sv/php-java/shape-effect/#control-the-reflection-fade).
 
-Ett glöd lägger till en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att kontrollera effekten.
+### **Applicera glödeffekter**
 
-Detta exempel anropar [enableGlowEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effectformat/#enableGlowEffect--) och applicerar ett rött glöd med 54% opacitet och en radie på 7 punkter:
+Ett glöd ger en mjuk färgad kontur runt texten. Justera dess färg, opacitet och radie för att kontrollera effekten.
+
+Det här exemplet anropar [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) och applicerar ett rött glöd med 54 % opacitet och en radie på 7 punkter:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -241,13 +243,13 @@ try {
 
 Den resulterande texten:
 
-![The Glow effect](glow_effect.png)
+![Glödeffekten](glow_effect.png)
 
-### **Tillämpa WordArt‑transformationer**
+### **Applicera WordArt‑transformationer**
 
-WordArt‑transformationer böjer, sträcker eller deformerar ett textblock.
+WordArt‑transformationer böjer, sträcker eller förvränger ett textblock.
 
-Använd [setTransform](https://reference.aspose.com/slides/sv/php-java/aspose.slides/textframeformat/#setTransform-int-) till [ArchUpPour](https://reference.aspose.com/slides/sv/php-java/aspose.slides/textshapetype/#ArchUpPour) för att böja hela textramen uppåt:
+Ange [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) till [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) för att böja hela textramen uppåt:
 
 ```php
 use aspose\slides\Presentation;
@@ -270,17 +272,17 @@ try {
 
 Den resulterande texten:
 
-![The WordArt transformation](transform_effect.png)
+![WordArt‑transformationen](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides för PHP via Java tillhandahåller ett antal fördefinierade [transformationstyper](https://reference.aspose.com/slides/sv/php-java/aspose.slides/textshapetype/).
+Aspose.Slides för PHP via Java tillhandahåller en uppsättning fördefinierade [transformationstyper](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Tillämpa 3D‑effekter på former och text**
+### **Applicera 3D‑effekter på former och text**
 
-Du kan tillämpa 3D‑effekter på en form eller på dess text. Fasader, extrusion, belysning och kameraparametrar styr det resulterande utseendet.
+Du kan applicera 3D‑effekter på en form eller på dess text. Fasaderingar, extrudering, belysning och kamerainställningar styr det resulterande utseendet.
 
-Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/sv/php-java/aspose.slides/threedformat/) för att lägga till cirkulära fasader, orange extrusion och en mörkröd kontur på rektangeln. Fasaddimensioner, extrusionens höjd, konturens bredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader kring Z‑axeln, och en perspektivkamera definierar dess utseende:
+Följande exempel använder [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) för att lägga till cirkulära fasaderingar, orange extrudering och en mörkröd kontur på rektangeln. Fasaderingsmått, extruderingshöjd, konturbredd och djup mäts i punkter. Ett plastmaterial, balanserad belysning roterad 40 grader kring Z‑axeln, och en perspektivkamera definierar dess utseende:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -330,9 +332,9 @@ try {
 
 Den resulterande formen:
 
-![The shape 3D effect](shape_3D_effect.png)
+![Formens 3D‑effekt](shape_3D_effect.png)
 
-Detta exempel tillämpar liknande 3D‑formatering på texten via [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/sv/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Mindre fasader formar bokstavskanten, medan extrusion och belysning ger texten djup:
+Det här exemplet applicerar liknande 3D‑formatering på texten via [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Småare fasaderingar ger bokstäverna kanter, medan extrudering och belysning ger texten djup:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -383,34 +385,34 @@ try {
 
 Den resulterande texten:
 
-![The text 3D effect](text_3D_effect.png)
+![Textens 3D‑effekt](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Tillämpningen av 3D‑effekter på text eller deras former – och interaktionen mellan dessa effekter – styrs av specifika regler. Tänk på en scen som involverar både text och den form som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och scenen i vilken den placeras.
+Appliceringen av 3D‑effekter på text eller deras former — och interaktionen mellan dessa effekter — styrs av specifika regler. Tänk på en scen som involverar både text och den form som innehåller den. En 3D‑effekt inkluderar objektets 3D‑representation och scenen i vilken den placeras.
 
 - Om en scen är angiven för både formen och texten, har formens scen prioritet och textens scen ignoreras.
 - Om formen saknar egen scen men har en 3D‑representation, används textens scen.
-- Om formen inte har någon 3D‑effekt alls behandlas den som platt, och 3D‑effekten tillämpas endast på texten.
+- Om formen inte har någon 3D‑effekt alls behandlas den som platt, och 3D‑effekten appliceras endast på texten.
 
-Beteendena relaterar till metoderna [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/sv/php-java/aspose.slides/threedformat/#getLightRig--) och [ThreeDFormat::getCamera](https://reference.aspose.com/slides/sv/php-java/aspose.slides/threedformat/#getCamera--).
+Detta beteende relaterar till metoderna [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) och [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-För fler exempel på 3D‑formatering, se [Create 3D Effects in Presentations Using PHP](/slides/sv/php-java/3d-presentation/).
+För fler exempel på 3D‑formatering, se [Skapa 3D‑effekter i presentationer med PHP](/slides/sv/php-java/3d-presentation/).
 
-## **FAQ**
+## **Vanliga frågor**
 
-**Kan jag använda WordArt‑effekter med olika teckensnitt eller skript (t.ex. Arabiska, kinesiska)?**
+**Kan jag använda WordArt‑effekter med olika typsnitt eller skript (t.ex. arabiska, kinesiska)?**
 
-Ja, Aspose.Slides för PHP via Java stödjer Unicode och fungerar med alla större teckensnitt och skript. WordArt‑effekter såsom skugga, fyllning och kontur kan tillämpas oavsett språk, även om teckensnittens tillgänglighet och återgivning kan bero på systemets teckensnitt.
+Ja, Aspose.Slides för PHP via Java stöder Unicode och fungerar med alla vanliga typsnitt och skript. WordArt‑effekter som skugga, fyllning och kontur kan appliceras oavsett språk, även om typsnittstillgänglighet och återgivning kan bero på systemets typsnitt.
 
-**Kan jag tillämpa WordArt‑effekter på master‑bilder?**
+**Kan jag applicera WordArt‑effekter på element i master‑slides?**
 
-Ja, du kan tillämpa WordArt‑effekter på former i master‑bilder, inklusive titelplatshållare, sidfötter eller bakgrundstext. Ändringar i master‑layouten kommer att återspeglas i alla associerade bilder.
+Ja, du kan applicera WordArt‑effekter på former i master‑slides, inklusive titel‑platshållare, sidfot eller bakgrundstext. Ändringar som görs i master‑layouten kommer att återspeglas i alla associerade bilder.
 
-**Påverkar WordArt‑effekter filstorleken på presentationen?**
+**Påverkar WordArt‑effekter presentationsfilens storlek?**
 
-Lite grann. WordArt‑effekter såsom skuggor, glöd och gradientfyllningar kan öka filstorleken något på grund av extra formateringsmetadata, men skillnaden är vanligtvis försumbar.
+Lite. WordArt‑effekter såsom skuggor, glöd och gradientfyllningar kan öka filstorleken något på grund av extra formateringsmetadata, men skillnaden är vanligtvis försumbar.
 
 **Kan jag förhandsgranska resultatet av WordArt‑effekter utan att spara presentationen?**
 
-Ja, du kan rendera bilder som innehåller WordArt till bildformat (t.ex. PNG, JPEG) med [Slide::getImage](https://reference.aspose.com/slides/sv/php-java/aspose.slides/slide/#getImage--), eller rendera enskilda former med [Shape::getImage](https://reference.aspose.com/slides/sv/php-java/aspose.slides/shape/#getImage--). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.
+Ja, du kan rendera bilder som innehåller WordArt till bilder (t.ex. PNG, JPEG) med [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage), eller rendera enskilda former med [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). Detta låter dig förhandsgranska resultatet i minnet eller på skärmen innan du sparar eller exporterar hela presentationen.

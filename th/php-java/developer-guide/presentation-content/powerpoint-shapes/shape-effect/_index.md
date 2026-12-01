@@ -1,43 +1,43 @@
 ---
-title: ใช้เอฟเฟ็กต์รูปทรงในงานนำเสนอด้วย PHP
-linktitle: เอฟเฟ็กต์รูปทรง
+title: ใช้เอฟเฟกต์รูปทรงในงานนำเสนอด้วย PHP
+linktitle: เอฟเฟกต์รูปทรง
 type: docs
 weight: 30
 url: /th/php-java/shape-effect/
 keywords:
-- เอฟเฟ็กต์รูปทรง
-- เอฟเฟ็กต์เงา
-- เอฟเฟ็กต์การสะท้อน
-- เอฟเฟ็กต์เรืองแสง
-- เอฟเฟ็กต์ขอบนุ่ม
-- รูปแบบเอฟเฟ็กต์
+- เอฟเฟกต์รูปทรง
+- เอฟเฟกต์เงา
+- เอฟเฟกต์การสะท้อน
+- เอฟเฟกต์เรืองแสง
+- เอฟเฟกต์ขอบนุ่ม
+- รูปแบบเอฟเฟกต์
 - PowerPoint
-- การนำเสนอ
+- งานนำเสนอ
 - PHP
 - Aspose.Slides
-description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟ็กต์รูปทรงขั้นสูงด้วย Aspose.Slides สำหรับ PHP via Java—สร้างสไลด์ที่ดูโดดเด่นและเป็นมืออาชีพในเวลาไม่กี่วินาที."
+description: "แปลงไฟล์ PPT และ PPTX ของคุณด้วยเอฟเฟกต์รูปทรงขั้นสูงโดยใช้ Aspose.Slides สำหรับ PHP via Java—สร้างสไลด์ที่โดดเด่นและเป็นมืออาชีพในไม่กี่วินาที."
 ---
 ## **บทนำ**
 
-ในขณะที่เอฟเฟ็กต์ใน PowerPoint สามารถใช้เพื่อทำให้รูปทรงเด่นขึ้นได้ แต่พวกมันแตกต่างจาก [การเติม](/slides/th/php-java/shape-formatting/#gradient-fill) หรือโครงร่าง การใช้เอฟเฟ็กต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่น่าเชื่อถือบนรูปทรง กระจายแสงเรืองของรูปทรง ฯลฯ
+ในขณะที่เอฟเฟกต์ใน PowerPoint สามารถใช้ทำให้รูปทรงเด่นขึ้นได้ แต่ก็แตกต่างจาก [การเติม](/slides/th/php-java/shape-formatting/#gradient-fill) หรือเส้นขอบ การใช้เอฟเฟกต์ของ PowerPoint คุณสามารถสร้างการสะท้อนที่ชัดเจนบนรูปทรง กระจายแสงเรืองแสงของรูปทรง ฯลฯ
 
-![เอฟเฟ็กต์รูปทรง](shape-effect.png)
+![เอฟเฟกต์รูปทรง](shape-effect.png)
 
-PowerPoint มีเอฟเฟ็กต์ทั้งหมดหกแบบที่สามารถใช้กับรูปทรงได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟ็กต์กับรูปทรงหนึ่งรูปได้
+PowerPoint มีเอฟเฟกต์ทั้งหมดหกแบบที่สามารถนำไปใช้กับรูปทรงได้ คุณสามารถใช้หนึ่งหรือหลายเอฟเฟกต์กับรูปทรงได้
 
-การผสมผสานบางอย่างของเอฟเฟ็กต์ดูดีขึ้นกว่าที่อื่น ด้วยเหตุนี้ PowerPoint จึงมีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset คือการผสมผสานของสองหรือมากกว่าเอฟเฟ็กต์ที่ทราบว่าดูดี ด้วยวิธีนี้ การเลือก Preset จะทำให้คุณไม่ต้องเสียเวลาทดสอบหรือผสมผสานเอฟเฟ็กต์ต่าง ๆ เพื่อค้นหาการผสมที่เหมาะสม
+บางการผสมผสานของเอฟเฟกต์ดูดีกว่าการผสมอื่น ๆ ด้วยเหตุนี้ PowerPoint มีตัวเลือกภายใต้ **Preset** ตัวเลือก Preset คือการผสมผสานของสองหรือมากกว่าหนึ่งเอฟเฟกต์ที่รู้ว่าดูดี วิธีนี้เมื่อเลือก Preset คุณจะไม่ต้องเสียเวลาทดสอบหรือผสมเอฟเฟกต์ต่าง ๆ เพื่อหาการผสมที่สวยงาม
 
-Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) ที่อนุญาตให้คุณใช้เอฟเฟ็กต์เดียวกันกับรูปทรงในงานนำเสนอ PowerPoint
+Aspose.Slides มีคุณสมบัติและเมธอดภายใต้คลาส [EffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/) ที่ช่วยให้คุณสามารถใช้เอฟเฟกต์เดียวกันกับรูปทรงในงานนำเสนอ PowerPoint
 
-## **ใช้เอฟเฟ็กต์เงา**
+## **ใช้เอฟเฟกต์เงา**
 
-Aspose.Slides สำหรับ PHP via Java รองรับเงานอกและเงาภายในสำหรับรูปทรง คุณสามารถปรับแต่งสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
+Aspose.Slides for PHP via Java รองรับเงานอกและเงาภายในสำหรับรูปทรง คุณสามารถปรับสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้ตรงกับการออกแบบงานนำเสนอของคุณ
 
 ### **ใช้เงานอก**
 
-ใช้เงานอกเพื่อทำให้การ์ดหรือแผงเด่นขึ้นจากพื้นหลังของสไลด์ เงาจะขยายออกนอกขอบของรูปทรง ทำให้ดูเหมือนรูปทรงยกขึ้นเหนือสไลด์ ปรับสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้ตรงกับแสงและสไตล์ของเทมเพลตของคุณ
+ใช้เงานอกเพื่อทำให้การ์ดหรือพาเนลโดดเด่นกว่าพื้นหลังสไลด์ เงานอกจะขยายออกไกลกว่าขอบของรูปทรง ทำให้ดูเหมือนรูปทรงลอยอยู่เหนือสไลด์ ปรับสี ทิศทาง ระยะทาง และรัศมีเบลอร์ให้สอดคล้องกับแสงและสไตล์ของแม่แบบของคุณ
 
-This PHP code shows how to apply the [เอฟเฟ็กต์เงานอก](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) to a rectangle:
+โค้ด PHP นี้แสดงวิธีการใช้ [outer shadow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getOuterShadowEffect) กับสี่เหลี่ยมผืนผ้า:
 
 ```php
 use aspose\slides\Presentation;
@@ -63,11 +63,11 @@ try {
 
 ![เอฟเฟ็กต์เงา](shadow_effect.png)
 
-#### **ควบคุมทิศทางเงาขณะรูปทรงหมุน**
+#### **ควบคุมทิศทางเงาเมื่อรูปร่างหมุน**
 
-โดยค่าเริ่มต้น เงานอกจะหมุนตามรูปทรง เพื่อทำให้รูปทรงที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศทางเดียวกัน ให้เรียก [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) ด้วยค่า `false` และใช้ [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) เพื่อกำหนดทิศทางเงาให้เหมือนกัน
+โดยค่าเริ่มต้นเงานอกจะหมุนตามรูปทรง เพื่อให้รูปทรงที่มีการหมุนต่างกันดูเหมือนได้รับแสงจากทิศทางเดียวกัน ให้เรียกใช้ [setRotateShadowWithShape](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setRotateShadowWithShape) ด้วยค่า `false` แล้วใช้ [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/outershadow/#setDirection) เพื่อกำหนดทิศทางเงาให้เหมือนกัน
 
-ตัวอย่างสร้างลูกศรสีน้ำเงินสองลูกที่มีเงาสีเทาเลื่อน 42 พอยต์ไปทางขวา (0°) จากนั้นทำสำเนาสไลด์และหมุนลูกศรทั้งสอง 90° ตามเข็มนาฬิกา
+ตัวอย่างสร้างลูกศรสีฟ้าสองลูกพร้อมเงาสีเทาที่เลื่อนไปด้านขวา 42 จุด (0°) จากนั้นคัดลอกสไลด์และหมุนลูกศรทั้งสอง 90° ไปทางทวนเข็มนาฬิกา
 
 ```php
 use aspose\slides\FillType;
@@ -108,17 +108,17 @@ try {
 }
 ```
 
-บนสไลด์ที่สอง ลูกศรด้านซ้ายทำเงาตกลงด้านล่าง ส่วนลูกศรด้านขวายังคงทำเงาไปทางขวา ทิศทางที่ตั้งค่ายังคงเป็น 0° สำหรับเงาทั้งสอง
+บนสไลด์ที่สอง ลูกศรซ้ายทำเงาลงด้านล่าง ส่วนลูกศรขวายังคงทำเงาไปทางขวา ทิศทางที่ตั้งไว้ยังคงเป็น 0° สำหรับเงาทั้งสอง
 
-![การเรนเดอร์ PowerPoint ก่อนและหลังการหมุน 90° เงาทั้งสองเริ่มอยู่ทางขวา หลังจากการหมุน เงาย้ายไปด้านล่างของลูกศรซ้ายและคงอยู่ทางขวาของลูกศรขวา](arrow-shadow-rotation.png)
+![การแสดงผล PowerPoint ก่อนและหลังการหมุน 90° เงาทั้งสองเริ่มจากด้านขวา หลังการหมุน เงาจะย้ายไปอยู่ด้านล่างของลูกศรซ้ายและค้างไว้ด้านขวาของลูกศรขวา](arrow-shadow-rotation.png)
 
 ### **ใช้เงาภายใน**
 
-เมื่อต้องทำซ้ำสไตล์ภาพของเทมเพลต ใช้เงาภายในเพื่อให้การ์ดหรือแผงดูมีลักษณะกดลงเข้าไป เงานอกขยายออกนอกรูปทรงทำให้ดูยกขึ้น ในขณะที่เงาภายในทำให้ด้านในของขอบมีการเงา
+เมื่อนำรูปแบบการออกแบบจากเทมเพลตมาใช้ ให้ใช้เงาภายในเพื่อให้การ์ดหรือพาเนลดูมีลักษณะฝังลงไป ภายในเงาจะทำให้ขอบด้านในมืดลง ในขณะที่เงานอกจะทำให้รูปทรงดูยกขึ้น
 
-เรียก [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect), จากนั้นกำหนดค่าการเงาที่คืนโดย [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect). ค่ารัศมีเบลอร์ที่ใหญ่กว่าจะทำให้ขอบนุ่มขึ้น
+เรียกใช้ [enableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableInnerShadowEffect) แล้วกำหนดค่าเงาที่ได้จาก [getInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getInnerShadowEffect) รัศมีเบลอร์ที่ใหญ่กว่าจะทำให้ขอบนุ่มขึ้น
 
-ตัวอย่าง PHP นี้สร้างการ์ดสีฟ้าอ่อนที่มีเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX ทิศทางของเงาอยู่ที่ 225 องศา ระยะห่าง 7 พอยต์ และรัศมีเบลอร์ 6 พอยต์:
+โค้ด PHP นี้สร้างการ์ดสีฟ้าอ่อนพร้อมเงาภายในสีเทาเข้มและบันทึกเป็นไฟล์ PPTX เงามีทิศทาง 225° ระยะทาง 7 จุด รัศมีเบลอร์ 6 จุด:
 
 ```php
 use aspose\slides\FillType;
@@ -152,13 +152,13 @@ try {
 
 ![สี่เหลี่ยมสีฟ้าอ่อนพร้อมเงาภายใน](inner_shadow_effect.png)
 
-เพื่อลบเงาภายใน ให้เรียก [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) บนฟอร์แมตเอฟเฟ็กต์ของรูปทรง
+หากต้องการลบเงาภายใน ให้เรียกใช้ [disableInnerShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableInnerShadowEffect) บนฟอร์แมตเอฟเฟกต์ของรูปทรง
 
-#### **ใช้ เปลี่ยน และลบเงา Preset**
+### **ใช้ เปลี่ยน และลบเงาแบบตั้งล่วงหน้า**
 
-เรียก [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) เพื่อเปิดใช้งานเงา Preset ใช้ [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) หรือสลับเป็นสไตล์อื่นบนรูปทรงเดียวกัน เรียก [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) เพื่อลบเงาโดยยังคงการเติมและโครงร่างไว้
+เรียกใช้ [enablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enablePresetShadowEffect) เพื่อเปิดใช้งานเงาแบบตั้งล่วงหน้า ใช้ [setPreset](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadow/#setPreset) เพื่อเลือก [PresetShadowType](https://reference.aspose.com/slides/php-java/aspose.slides/presetshadowtype/) หรือสลับเป็นสไตล์อื่นบนรูปทรงเดียวกัน เรียกใช้ [disablePresetShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disablePresetShadowEffect) เพื่อลบเงาโดยยังคงรักษาการเติมและเส้นขอบไว้
 
-ตัวอย่าง PHP นี้ทำสำเนาสี่เหลี่ยมหลังจากแต่ละขั้นตอนสามขั้นแรกเพื่อให้คุณเปรียบเทียบสี่ขั้นตอนทั้งหมดข้างกันบนสไลด์เดียว เงาทั้งสองเลื่อน 10 พอยต์ ทิศทาง 225° ทำให้เงาแรกอยู่ด้านบนและด้านซ้ายของสี่เหลี่ยม ส่วน 45° ทำให้เงาที่สองอยู่ด้านล่างและด้านขวา
+โค้ด PHP นี้ทำการคัดลอกสี่เหลี่ยมหลังแต่ละขั้นตอนแรกสามขั้นตอนเพื่อให้คุณสามารถเปรียบเทียบทั้งสี่ขั้นตอนเคียงข้างกันบนสไลด์เดียว เงาทั้งสองเลื่อนไป 10 จุด ทิศทาง 225° จะทำให้เงาแรกอยู่ด้านบนซ้ายของสี่เหลี่ยม และ 45° จะทำให้เงาที่สองอยู่ด้านล่างขวา
 
 ```php
 use aspose\slides\FillType;
@@ -212,15 +212,15 @@ try {
 }
 ```
 
-| ต้นฉบับ | Preset แรก | Preset ที่สอง | หลังการลบ |
+| ดั้งเดิม | Preset แรก | Preset ที่สอง | หลังการลบ |
 | :---: | :---: | :---: | :---: |
-| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาตกบนซ้าย](preset_shadow_top_left.png) | ![เงาตกล่างขวา](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังลบ](preset_shadow_removed.png) |
+| ![ไม่มีเงา](preset_shadow_original.png) | ![เงาดรอปซ้ายบน](preset_shadow_top_left.png) | ![เงาดรอปขวาล่าง](preset_shadow_bottom_right.png) | ![ไม่มีเงาหลังลบ](preset_shadow_removed.png) |
 
-## **ใช้เอฟเฟ็กต์การสะท้อน**
+## **ใช้เอฟเฟกต์การสะท้อน**
 
-เพื่อใช้เอฟเฟ็กต์การสะท้อนใน Aspose.Slides สำหรับ PHP via Java คุณสามารถเพิ่มการสะท้อนคล้ายกระจกให้กับรูปทรงโดยปรับพารามิเตอร์เช่น ระยะ, ความโปร่งแสง, และขนาด เอฟเฟ็กต์นี้ช่วยเพิ่มความสวยงามของงานนำเสนอโดยทำให้รูปทรงดูขัดเกลาและซับซ้อนยิ่งขึ้น ใช้ง่ายด้วยโค้ดง่าย ๆ ทำให้สามารถนำไปใช้กับหลายองค์ประกอบอย่างรวดเร็วเพื่อให้การออกแบบสม่ำเสมอ
+เพื่อใช้เอฟเฟกต์การสะท้อนใน Aspose.Slides for PHP via Java คุณสามารถเพิ่มการสะท้อนเหมือนกระจกให้กับรูปทรงโดยปรับพารามิเตอร์เช่น ระยะทาง ความโปร่งแสง และขนาด เอฟเฟกต์นี้ช่วยเพิ่มความสวยงามให้กับงานนำเสนอของคุณด้วยลุคที่ดูเป็นมืออาชีพและหรูหรา ติดตั้งง่ายด้วยโค้ดไม่ซับซ้อน ทำให้คุณสามารถนำไปใช้กับหลายองค์ประกอบได้อย่างรวดเร็วเพื่อความสม่ำเสมอของการออกแบบ
 
-This PHP code shows how to apply the [เอฟเฟ็กต์การสะท้อน](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) to a shape:
+โค้ด PHP นี้แสดงวิธีการใช้ [reflection effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getReflectionEffect) กับรูปทรง:
 
 ```php
 use aspose\slides\Presentation;
@@ -245,13 +245,75 @@ try {
 }
 ```
 
-![เอฟเฟ็กต์การสะท้อน](reflection_effect.png)
+![เอฟเฟกต์การสะท้อน](reflection_effect.png)
 
-## **ใช้เอฟเฟ็กต์เรืองแสง**
+#### **ควบคุมการจางของการสะท้อน**
 
-เพื่อใช้เอฟเฟ็กต์เรืองแสงกับรูปทรงใน Aspose.Slides สำหรับ PHP via Java คุณสามารถเพิ่มออร่าอ่อน ๆ ที่เปล่งแสงรอบรูปทรงโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟ็กต์นี้ช่วยให้รูปทรงโดดเด่นและเพิ่มองค์ประกอบที่น่าดึงดูดต่อสายตาในงานนำเสนอของคุณ ใช้ง่ายด้วยโค้ดขั้นต่ำ ช่วยเพิ่มรูปลักษณ์โดยรวมของสไลด์
+[setStartPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartPosAlpha) และ [setEndPosAlpha](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndPosAlpha) กำหนด **ตำแหน่ง** ที่การจางเริ่มและจบเป็นเปอร์เซ็นต์ของระยะทางตามกราเดียนท์ [setStartReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setStartReflectionOpacity) และ [setEndReflectionOpacity](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setEndReflectionOpacity) กำหนด **ความทึบ** ของการสะท้อนที่ตำแหน่งเหล่านั้น ตัวอย่างเช่น หากตำแหน่งเป็น 0% และ 50% พร้อมความทึบ 80% และ 0% การสะท้อนจะเริ่มที่ความทึบ 80% แล้วค่อยจางจนเต็มที่ที่กึ่งกลางของกราเดียนท์
 
-This PHP code shows how to apply the [เอฟเฟ็กต์เรืองแสง](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) to a shape:
+[setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setDirection) กำหนดมุมที่การสะท้อนเลื่อนออกจากรูปทรง [setFadeDirection](https://reference.aspose.com/slides/php-java/aspose.slides/reflection/#setFadeDirection) กำหนดมุมที่ความทึบเปลี่ยนแปลง ตัวอย่างวางการสะท้อนทั้งห้าตรงใต้สี่เหลี่ยมและคงสเกล ระยะทาง และเบลอร์เท่าเดิม
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\RectangleAlignment;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 200, SlideSizeScaleType::DoNotScale);
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    // ตำแหน่งเริ่ม (%) , ตำแหน่งสุด (%) , ความทึบเริ่ม (%) , ความทึบสุด (%) , มุมการจาง (องศา).
+    $settings = [
+        [0, 100, 80, 0, 90],
+        [50, 100, 80, 0, 90],
+        [0, 50, 80, 0, 90],
+        [0, 100, 50, 25, 90],
+        [0, 100, 80, 0, 0]
+    ];
+
+    foreach ($settings as $i => $fade) {
+        $x = 16 + 144 * $i;
+
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 48, 112, 62);
+        $shape->getEffectFormat()->enableReflectionEffect();
+        $reflection = $shape->getEffectFormat()->getReflectionEffect();
+        $reflection->setRectangleAlign(RectangleAlignment::Bottom);
+        $reflection->setDirection(90);
+        $reflection->setDistance(6);
+        $reflection->setScaleHorizontal(100);
+        $reflection->setScaleVertical(-100);
+        $reflection->setBlurRadius(0);
+        $reflection->setStartPosAlpha($fade[0]);
+        $reflection->setEndPosAlpha($fade[1]);
+        $reflection->setStartReflectionOpacity($fade[2]);
+        $reflection->setEndReflectionOpacity($fade[3]);
+        $reflection->setFadeDirection($fade[4]);
+    }
+
+    $presentation->save("reflection_fade.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+![ห้าสี่เหลี่ยมที่มีป้ายกำกับในแถวเดียว แรกสี่การสะท้อนจางลงด้านล่างและอันสุดท้ายจางไปทางขวา](reflection_fade.png)
+
+การอธิบายแสดงการตั้งค่าห้าแบบจากซ้ายไปขวา
+
+- **เส้นฐาน** ความทึบลดจาก 80% ไป 0% ตลอดความสูงของการสะท้อน
+- **เริ่มช้ากว่า** ครึ่งบนคงที่ที่ 80% ความทึบ การจางเริ่มที่กึ่งกลางลงมา
+- **จบเร็วกว่า** การสะท้อนถึง 0% ความทึบที่กึ่งกลางลงมา ทำให้ครึ่งล่างโปร่งใส
+- **ความทึบต่างกัน** การจางครอบเต็มความสูง เริ่มที่ 50% ความทึบและจบที่ 25% ทำให้ขอบล่างยังมองเห็นได้
+- **การจางแนวนอน** เปรียบเทียบสี่เหลี่ยมสุดท้ายกับเส้นฐานทางซ้ายสุด ทั้งสองการสะท้อนเลื่อนลงที่ 90° การเปลี่ยนอัตราการจางจาก 90° เป็น 0° จะทำให้กราเดียนท์หันไปทางขวา
+
+## **ใช้เอฟเฟกต์เรืองแสง**
+
+เพื่อใช้เอฟเฟกต์เรืองแสงกับรูปทรงใน Aspose.Slides for PHP via Java คุณสามารถเพิ่มออเร่่ะลูมิ่งอ่อน ๆ รอบรูปทรงโดยปรับคุณสมบัติเช่น สีและขนาด เอฟเฟกต์นี้ช่วยให้รูปทรงโดดเด่นและเพิ่มองค์ประกอบที่ดึงดูดสายตาให้กับงานนำเสนอของคุณ ทำได้ง่ายด้วยโค้ดสั้น ๆ ช่วยยกระดับความสวยงามของสไลด์ทั้งหมด
+
+โค้ด PHP นี้แสดงวิธีการใช้ [glow effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getGlowEffect) กับรูปทรง:
 
 ```php
 use aspose\slides\Presentation;
@@ -273,13 +335,13 @@ try {
 }
 ```
 
-![เอฟเฟ็กต์เรืองแสง](glow_effect.png)
+![เอฟเฟกต์เรืองแสง](glow_effect.png)
 
-## **ใช้เอฟเฟ็กต์ขอบนุ่ม**
+## **ใช้เอฟเฟกต์ขอบนุ่ม**
 
-เพื่อใช้เอฟเฟ็กต์ขอบนุ่มใน Aspose.Slides สำหรับ PHP via Java คุณสามารถสร้างการเปลี่ยนแปลงราบรื่นและพร่าไล่รอบขอบของรูปทรง เอฟเฟ็กต์นี้เพิ่มรูปลักษณ์ที่ละเอียดอ่อนและปราณีต เหมาะสำหรับการออกแบบที่ต้องการลุคอ่อนโยนและนุ่มนวล คุณสามารถปรับพารามิเตอร์เช่น รัศมีเพื่อให้ได้เอฟเฟ็กต์ที่ต้องการบนรูปทรงต่าง ๆ ในงานนำเสนอของคุณ
+เพื่อใช้เอฟเฟกต์ขอบนุ่มใน Aspose.Slides for PHP via Java คุณสามารถสร้างการเปลี่ยนแปลงที่เรียบและเบลอร์รอบขอบของรูปทรง เอฟเฟกต์นี้เพิ่มลุคที่ละเอียดอ่อนและสุภาพ เหมาะกับการออกแบบที่ต้องการความอ่อนโยน คุณสามารถปรับพารามิเตอร์เช่น รัศมี เพื่อให้ได้ผลลัพธ์ที่ต้องการในรูปทรงต่าง ๆ ของงานนำเสนอ
 
-This PHP code shows how to apply the [เอฟเฟ็กต์ขอบนุ่ม](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) to a shape:
+โค้ด PHP นี้แสดงวิธีการใช้ [soft edges effect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getSoftEdgeEffect) กับรูปทรง:
 
 ```php
 use aspose\slides\Presentation;
@@ -300,19 +362,19 @@ try {
 }
 ```
 
-![เอฟเฟ็กต์ขอบนุ่ม](soft_edges_effect.png)
+![เอฟเฟกต์ขอบนุ่ม](soft_edges_effect.png)
 
-## **ใช้เอฟเฟ็กต์เบลอร์**
+## **ใช้เอฟเฟกต์เบลอ**
 
-ใช้เบลอร์รูปทรงเพื่อทำให้การเติมและโครงร่างของรูปทรงนุ่มขึ้นขณะยังคงให้รูปทรงแก้ไขได้ เรียก [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) บนฟอร์แมตเอฟเฟ็กต์ของรูปทรง รัศมีวัดเป็นพอยต์ (1/72 นิ้ว): ใช้ค่าที่ไม่ติดลบ โดยค่าที่ใหญ่กว่าจะทำให้เบลอร์แรงขึ้น รัศมีศูนย์จะไม่มีการเปลี่ยนแปลงลักษณะเดิม
+ใช้เบลอรูปทรงเพื่อทำให้สีเติมและเส้นขอบของรูปทรงนุ่มขึ้นโดยยังคงให้รูปทรงแก้ไขได้ เรียกใช้ [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) บนฟอร์แมตเอฟเฟกต์ของรูปทรง รัศมีวัดเป็นจุด (1/72 นิ้ว) ให้ใช้ค่าไม่เป็นลบ โดยค่าที่ใหญ่กว่าจะทำให้เบลอแรงขึ้น รัศมีศูนย์จะไม่เปลี่ยนรูปลักษณ์
 
-[getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) ควบคุมขอบเขตที่มองเห็นของเอฟเฟ็กต์ เมื่อเป็น `false` เบลอร์จะถูกตัดตามขอบเดิมของการวาดรวมถึงโครงร่าง เมื่อเป็น `true` เบลอร์สามารถขยายเกินขอบเหล่านั้นได้ ทั้งสองค่าไม่ทำให้ตำแหน่งหรือขนาดของรูปทรงเปลี่ยนแปลง
+การตั้งค่า [getGrow](https://reference.aspose.com/slides/php-java/aspose.slides/blur/#getGrow) ควบคุมขอบมองเห็นของเอฟเฟกต์ เมื่อเป็น `false` เบลอจะถูกตัดให้อยู่ภายในขอบที่วาดเดิมรวมถึงเส้นขอบ เมื่อเป็น `true` เบลอสามารถขยายออกนอกขอบเหล่านั้นได้ การตั้งค่าใด ๆ จะไม่เปลี่ยนตำแหน่งหรือขนาดของรูปทรง
 
-การเปรียบเทียบด้านล่างใช้การเติม โครงร่าง และขนาดรูปทรงเหมือนกันทั้งสองแถว แถวบนใช้ `grow = false`; แถวล่างใช้ `grow = true`.
+การเปรียบเทียบด้านล่างใช้สีเติม เส้นขอบ และขนาดรูปทรงเดียวกันทั้งหมด แถวบนใช้ `grow = false` แถวล่างใช้ `grow = true`
 
-![สี่เหลี่ยมต้นฉบับเปรียบเทียบกับรัศมีเบลอร์ 5 และ 15 พอยต์ พร้อมการปิดและเปิดการขยาย](shape_blur_comparison.png)
+![สี่เหลี่ยมเดิมเทียบกับรัศมีเบลอ 5 และ 15 จุด พร้อม grow ปิดและเปิดใช้งาน](shape_blur_comparison.png)
 
-ตัวอย่าง PHP นี้สร้างสี่เหลี่ยมส้มที่มีโครงร่างสีน้ำเงินเข้ม ใช้เบลอร์ 5 พอยต์ และจากนั้นอัปเดตเป็นเบลอร์ 15 พอยต์โดยเรียก [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) อีกครั้ง บันทึกสภาวะเบลอร์ทั้งสอง แล้วเรียก [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) และบันทึกรูปทรงโดยไม่มีเบลอร์
+โค้ด PHP นี้สร้างสี่เหลี่ยมส้มพร้อมเส้นขอบสีน้ำเงินเข้ม ใช้เบลอ 5 จุด แล้วอัปเดตเป็นเบลอ 15 จุดโดยเรียกใช้ [setBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#setBlurEffect) อีกครั้ง บันทึกสถานะเบลอทั้งสอง จากนั้นเรียกใช้ [disableBlurEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableBlurEffect) และบันทึกรูปทรงโดยไม่มีเบลอ
 
 ```php
 use aspose\slides\FillType;
@@ -346,13 +408,13 @@ try {
 }
 ```
 
-เบลอร์รูปทรงส่งผลต่อการเติมและโครงร่างพร้อมกัน เอฟเฟ็กต์ขอบนุ่มทำให้ขอบรูปทรงจางลง ในขณะที่เบลอร์เงานุ่มเฉพาะเงาเท่านั้น เอฟเฟ็กต์การแปลงภาพทำงานกับเนื้อหาของภาพ; ตัวอย่างนี้ใช้เบลอร์โดยตรงกับฟอร์แมตเอฟเฟ็กต์ของรูปทรงโดยไม่แปลงรูปทรงเป็นภาพ
+เบลอรูปทรงส่งผลต่อการเติมและเส้นขอบพร้อมกัน เอฟเฟกต์ขอบนุ่มจะทำให้ขอบรูปทรงจางลง ขณะที่เบลอเงาจะทำให้เงานุ่มขึ้น การเปลี่ยนแปลงภาพทำงานบนเนื้อหาภาพ; ตัวอย่างนี้ใช้เบลอโดยตรงบนฟอร์แมตเอฟเฟกต์ของรูปทรงโดยไม่แปลงรูปทรงเป็นภาพ
 
-## **ใช้การวางซ้อนการเติม**
+## **ใช้เอฟเฟกต์การทับเติม**
 
-เมธอด [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) ของรูปทรงคืนค่าการตั้งค่าการเติมพื้นฐาน เรียก [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) เพื่อเพิ่มการเติมที่สอง ใช้ [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) บนการวางซ้อนที่คืนโดย [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) เพื่อกำหนดสีของการวางซ้อน วิธี [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) รับค่าของ [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) ที่ควบคุมวิธีการผสานการเติมทั้งสอง
+เมธอด [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat) ของรูปทรงจะคืนค่าการตั้งค่าสีพื้นฐาน เรียกใช้ [enableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableFillOverlayEffect) เพื่อเพิ่มการเติมที่สอง ใช้ [getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#getFillFormat) บนโอเวอร์เลย์ที่คืนจาก [getFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getFillOverlayEffect) เพื่อกำหนดสีของโอเวอร์เลย์ วิธี [setBlend](https://reference.aspose.com/slides/php-java/aspose.slides/filloverlay/#setBlend) รับค่า [FillBlendMode](https://reference.aspose.com/slides/php-java/aspose.slides/fillblendmode/) ที่ควบคุมการผสมระหว่างการเติมสองชั้น
 
-ตัวอย่างนี้เก็บสี่เหลี่ยมสีน้ำเงินต้นฉบับไว้เพื่อเปรียบเทียบ ใส่การวางซ้อนโค랄ทึบบนสำเนา แล้วเปลี่ยนโหมดผสานบนสำเนาถัดไปเท่านั้น ในสำเนาสุดท้าย [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) จะลบการวางซ้อนเพื่อเปิดเผยการเติมพื้นฐาน
+ตัวอย่างเก็บสี่เหลี่ยมสีน้ำเงินเดิมไว้เพื่อเปรียบเทียบ จากนั้นใส่โอเวอร์เลย์สีปะการังทึบบนสำเนา แล้วเปลี่ยนโหมดการผสมบนสำเนาถัดไป สุดท้ายบนสำเนาสุดท้ายเรียกใช้ [disableFillOverlayEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#disableFillOverlayEffect) เพื่อลบโอเวอร์เลย์และเผยสีพื้นฐาน
 
 ```php
 use aspose\slides\FillBlendMode;
@@ -392,20 +454,20 @@ try {
 }
 ```
 
-ใน PowerPoint, `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินมืดลงและ `Screen` ทำให้สว่างขึ้น หลังจากลบการวางซ้อน สี่เหลี่ยมสุดท้ายจะตรงกับต้นฉบับ
+ใน PowerPoint `Multiply` ทำให้สี่เหลี่ยมสีน้ำเงินมิดชิดและ `Screen` ทำให้สว่างขึ้น หลังจากลบโอเวอร์เลย์ สี่เหลี่ยมสุดท้ายจะเหมือนกับต้นฉบับ
 
-![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีฟ้าเดิม, มืดลงด้วย Multiply, สว่างขึ้นด้วย Screen, และสีฟ้ากลับมาอีกครั้งหลังลบการวางซ้อน](fill_overlay_comparison.png)
+![สี่สี่เหลี่ยมใน PowerPoint จากซ้ายไปขวา: สีฟ้าเดิม, สีมิดด้วย Multiply, สีสว่างด้วย Screen, และสีฟ้าอีกครั้งหลังลบโอเวอร์เลย์](fill_overlay_comparison.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถใช้หลายเอฟเฟ็กต์กับรูปทรงเดียวกันได้หรือไม่?**
+**ฉันสามารถใช้หลายเอฟเฟกต์กับรูปทรงเดียวกันได้หรือไม่?**
 
-ได้, คุณสามารถผสมผสานเอฟเฟ็กต์ต่าง ๆ เช่น เงา, การสะท้อน, และการเรืองแสง บนรูปทรงเดียวเพื่อสร้างลักษณะที่ไดนามิกมากขึ้น.
+ได้ คุณสามารถรวมเอฟเฟกต์ต่าง ๆ เช่น เงา การสะท้อน และเรืองแสงบนรูปทรงเดียวเพื่อสร้างลุคที่มีไดนามิกมากขึ้น
 
-**ฉันสามารถใช้เอฟเฟ็กต์กับรูปทรงประเภทใดได้บ้าง?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปทรงประเภทใดได้บ้าง?**
 
-คุณสามารถใช้เอฟเฟ็กต์กับรูปทรงต่าง ๆ รวมถึง autoshapes, แผนภูมิ, ตาราง, รูปภาพ, วัตถุ SmartArt, วัตถุ OLE และอื่น ๆ.
+คุณสามารถใช้เอฟเฟกต์กับรูปทรงหลายประเภท รวมถึงอัตตรภาพ (autoshapes) แผนภูมิ ตาราง รูปภาพ วัตถุ SmartArt วัตถุ OLE และอื่น ๆ
 
-**ฉันสามารถใช้เอฟเฟ็กต์กับกลุ่มรูปทรงได้หรือไม่?**
+**ฉันสามารถใช้เอฟเฟกต์กับรูปทรงที่จัดกลุ่มไว้ได้หรือไม่?**
 
-ได้, คุณสามารถใช้เอฟเฟ็กต์กับกลุ่มรูปทรงได้ เอฟเฟ็กต์จะถูกนำไปใช้กับกลุ่มทั้งหมด.
+ได้ คุณสามารถใช้เอฟเฟกต์กับรูปทรงที่จัดกลุ่มไว้ เอฟเฟกต์จะถูกนำไปใช้กับกลุ่มทั้งหมด

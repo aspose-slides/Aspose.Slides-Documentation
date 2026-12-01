@@ -7,11 +7,11 @@ url: /id/net/wordart/
 keywords:
 - WordArt
 - buat WordArt
-- templat WordArt
+- template WordArt
 - efek WordArt
 - efek bayangan
 - efek refleksi
-- efek cahaya bersinar
+- efek cahaya
 - transformasi WordArt
 - efek 3D
 - efek bayangan luar
@@ -21,15 +21,15 @@ keywords:
 - Aspose.Slides
 description: "Buat dan sesuaikan efek WordArt di Aspose.Slides untuk .NET. Panduan langkah demi langkah ini membantu pengembang meningkatkan presentasi dengan teks profesional dalam C#."
 ---
-## **Overview**
+## **Gambaran Umum**
 
-Efek WordArt memungkinkan Anda memberi gaya pada teks dengan isi, garis luar, bayangan, refleksi, cahaya bersinar, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek-efek ini dalam presentasi PowerPoint menggunakan Aspose.Slides untuk .NET, tanpa perlu menginstal Microsoft Office.
+Efek WordArt memungkinkan Anda menata teks dengan isian, garis tepi, bayangan, refleksi, cahaya, transformasi, dan pemformatan 3D. Artikel ini menjelaskan cara membuat dan menyesuaikan efek tersebut dalam presentasi PowerPoint menggunakan Aspose.Slides untuk .NET, tanpa harus menginstal Microsoft Office.
 
-## **Create a Simple WordArt Template and Apply It to Text**
+## **Buat Template WordArt Sederhana dan Terapkan ke Teks**
 
-Contoh-contoh berikut membuat gaya WordArt sederhana dengan mengatur teks, font, pola isi, dan garis luar.
+Contoh berikut membuat gaya WordArt sederhana dengan mengatur teks, font, pola isian, dan garis tepi.
 
-Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi bentuk diukur dalam poin:
+Setiap contoh membuat presentasi baru dan menambahkan persegi panjang ke slide pertama; tidak diperlukan file input. Contoh pertama mengatur teks menjadi "Aspose.Slides". Posisi dan dimensi shape diukur dalam poin:
 
 ```cs
 using Aspose.Slides;
@@ -44,7 +44,7 @@ var portion = textFrame.Paragraphs[0].Portions[0];
 portion.Text = "Aspose.Slides";
 ```
 
-Atur font menjadi Arial Black dengan ukuran 36 poin agar pemformatan lebih terlihat:
+Atur font menjadi Arial Black dengan ukuran 36 poin agar pemformatan lebih jelas:
 
 ```cs
 using Aspose.Slides;
@@ -60,7 +60,7 @@ portion.PortionFormat.LatinFont = new FontData("Arial Black");
 portion.PortionFormat.FontHeight = 36;
 ```
 
-Terapkan pola [SmallGrid](https://reference.aspose.com/slides/id/net/aspose.slides/patternstyle/) dengan latar depan oranye tua dan latar belakang putih, lalu tambahkan garis luar teks berwarna hitam dengan lebar 1 poin:
+Terapkan pola [SmallGrid](https://reference.aspose.com/slides/net/aspose.slides/patternstyle/) dengan latar depan oranye tua dan latar belakang putih, kemudian tambahkan garis tepi teks hitam dengan lebar 1 poin:
 
 ```cs
 using System.Drawing;
@@ -86,19 +86,19 @@ portion.PortionFormat.LineFormat.FillFormat.FillType = FillType.Solid;
 portion.PortionFormat.LineFormat.FillFormat.SolidFillColor.Color = Color.Black;
 ```
 
-Teks yang dihasilkan:
+Teks hasil:
 
-![Template WordArt sederhana](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Apply Other WordArt Effects**
+## **Terapkan Efek WordArt Lainnya**
 
-Contoh-contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya bersinar, transformasi, dan efek 3D ke teks.
+Contoh berikut menunjukkan cara menerapkan bayangan, refleksi, cahaya, transformasi, dan efek 3D pada teks.
 
-### **Apply Outer Shadow Effects**
+### **Terapkan Efek Bayangan Luar**
 
-Bayangan luar menambahkan kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan skew‑nya.
+Bayangan luar menambahkan kedalaman dengan menempatkan bayangan di belakang teks. Anda dapat menyesuaikan warna, arah, jarak, radius blur, skala, dan kemiringan bayangan.
 
-Contoh ini memanggil [EnableOuterShadowEffect](https://reference.aspose.com/slides/id/net/aspose.slides/effectformat/enableoutershadoweffect/) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara skew horizontal memiringkannya 20 derajat. Transformasi alpha mengatur opacity menjadi 32%:
+Contoh ini memanggil [EnableOuterShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableoutershadoweffect/) dan mengatur bayangan hitam dengan radius blur 4 poin, arah 230 derajat, dan jarak 30 poin. Nilai skala 100 mempertahankan ukuran bayangan, sementara kemiringan horizontal memiringkannya 20 derajat. Transformasi alfa mengatur opasitas menjadi 32%:
 
 ```cs
 using System.Drawing;
@@ -126,20 +126,20 @@ portion.PortionFormat.EffectFormat.OuterShadowEffect.SkewVertical = 0;
 portion.PortionFormat.EffectFormat.OuterShadowEffect.ShadowColor.ColorTransform.Add(ColorTransformOperation.SetAlpha, 0.32f);
 ```
 
-Teks yang dihasilkan:
+Teks hasil:
 
-![Efek Bayangan Luar](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Ketika bayangan luar dan bayangan preset digunakan bersamaan, hanya bayangan luar yang diterapkan.
-- Jika bayangan luar dan dalam digunakan secara simultan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013 efeknya menjadi dua kali lipat, sedangkan di PowerPoint 2007 hanya bayangan luar yang diterapkan.
+- Ketika bayangan luar dan bayangan preset digunakan bersama, hanya bayangan luar yang diterapkan.
+- Jika bayangan luar dan bayangan dalam digunakan secara bersamaan, efek yang dihasilkan tergantung pada versi PowerPoint. Misalnya, di PowerPoint 2013, efeknya menjadi dua kali lipat, sedangkan di PowerPoint 2007, hanya bayangan luar yang diterapkan.
 {{% /alert %}}
 
-### **Apply Reflection Effects**
+### **Terapkan Efek Refleksi**
 
-Refleksi membuat salinan cermin dari teks. Sesuaikan posisi, skala, blur, dan opacity untuk mengontrol tampilannya.
+Refleksi membuat salinan teks yang tercermin. Sesuaikan posisi, skala, blur, dan opasitasnya untuk mengontrol tampilannya.
 
-Contoh ini memanggil [EnableReflectionEffect](https://reference.aspose.com/slides/id/net/aspose.slides/effectformat/enablereflectioneffect/) dan membalik refleksi secara vertikal dengan skala -100%. Ia menggunakan radius blur 0,5 poin dan jarak 4,72 poin. Opacity menurun dari 60% menjadi 0,9% antara posisi 0% dan 60% sepanjang refleksi:
+Contoh ini memanggil [EnableReflectionEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablereflectioneffect/) dan membalikkan refleksi secara vertikal dengan skala -100%. Menggunakan radius blur 0.5-point dan jarak 4.72-point. Opasitas menurun dari 60% menjadi 0.9% antara posisi 0% dan 60% sepanjang refleksi:
 
 ```cs
 using Aspose.Slides;
@@ -167,15 +167,17 @@ portion.PortionFormat.EffectFormat.ReflectionEffect.EndReflectionOpacity = 0.9f;
 portion.PortionFormat.EffectFormat.ReflectionEffect.RectangleAlign = RectangleAlignment.BottomLeft;
 ```
 
-Teks yang dihasilkan:
+Teks hasil:
 
-![Efek Refleksi](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
 
-### **Apply Glow Effects**
+Untuk perbandingan visual posisi gradien, nilai opasitas, dan sudut fade, lihat [Kontrol Redupsi Refleksi](/slides/id/net/shape-effect/#control-the-reflection-fade).
 
-Cahaya bersinar menambahkan garis luar berwarna lembut di sekitar teks. Sesuaikan warna, opacity, dan radius untuk mengontrol efeknya.
+### **Terapkan Efek Cahaya**
 
-Contoh ini memanggil [EnableGlowEffect](https://reference.aspose.com/slides/id/net/aspose.slides/effectformat/enablegloweffect/) dan menerapkan cahaya bersinar merah dengan opacity 54% dan radius 7 poin:
+Cahaya menambahkan garis tepi berwarna lembut di sekitar teks. Sesuaikan warna, opasitas, dan radiusnya untuk mengontrol efek.
+
+Contoh ini memanggil [EnableGlowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablegloweffect/) dan menerapkan cahaya merah dengan opasitas 54% dan radius 7 poin:
 
 ```cs
 using Aspose.Slides;
@@ -196,15 +198,15 @@ portion.PortionFormat.EffectFormat.GlowEffect.Color.ColorTransform.Add(ColorTran
 portion.PortionFormat.EffectFormat.GlowEffect.Radius = 7;
 ```
 
-Teks yang dihasilkan:
+Teks hasil:
 
-![Efek Cahaya Bersinar](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
-### **Apply WordArt Transformations**
+### **Terapkan Transformasi WordArt**
 
-Transformasi WordArt melengkungkan, meregangkan, atau memelintir blok teks.
+Transformasi WordArt membengkokkan, meregangkan, atau memutar blok teks.
 
-Atur [Transform](https://reference.aspose.com/slides/id/net/aspose.slides/textframeformat/transform/) ke [ArchUpPour](https://reference.aspose.com/slides/id/net/aspose.slides/textshapetype/) untuk melengkungkan seluruh bingkai teks ke atas:
+Atur [Transform](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/transform/) ke [ArchUpPour](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) untuk melengkungkan seluruh frame teks ke atas:
 
 ```cs
 using Aspose.Slides;
@@ -219,19 +221,19 @@ textFrame.Text = "Aspose.Slides";
 textFrame.TextFrameFormat.Transform = TextShapeType.ArchUpPour;
 ```
 
-Teks yang dihasilkan:
+Teks hasil:
 
-![Transformasi WordArt](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides untuk .NET menyediakan sekumpulan [tipe transformasi](https://reference.aspose.com/slides/id/net/aspose.slides/textshapetype/) yang telah ditentukan.
+Aspose.Slides untuk .NET menyediakan sekumpulan [tipe transformasi](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) yang sudah ditentukan.
 {{% /alert %}}
 
-### **Apply 3D Effects to Shapes and Text**
+### **Terapkan Efek 3D pada Bentuk dan Teks**
 
-Anda dapat menerapkan efek 3D pada bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan akhir.
+Anda dapat menerapkan efek 3D pada sebuah bentuk atau pada teksnya. Bevel, ekstrusi, pencahayaan, dan pengaturan kamera mengontrol tampilan yang dihasilkan.
 
-Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/id/net/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah tua pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Material plastik, pencahayaan seimbang diputar 40 derajat di sekitar sumbu Z, dan kamera perspektif menentukan penampilannya:
+Contoh berikut menggunakan [ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/threedformat/) untuk menambahkan bevel melingkar, ekstrusi oranye, dan kontur merah gelap pada persegi panjang. Dimensi bevel, tinggi ekstrusi, lebar kontur, dan kedalaman diukur dalam poin. Bahan plastik, pencahayaan seimbang yang diputar 40 derajat di sekitar sumbu Z, serta kamera perspektif menentukan tampilannya:
 
 ```cs
 using System.Drawing;
@@ -268,11 +270,11 @@ autoShape.ThreeDFormat.LightRig.SetRotation(0, 0, 40);
 autoShape.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrastingRightFacing;
 ```
 
-Bentuk yang dihasilkan:
+Bentuk hasil:
 
-![Efek 3D Bentuk](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/id/net/aspose.slides/textframeformat/threedformat/). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberi kedalaman pada teks:
+Contoh ini menerapkan pemformatan 3D serupa pada teks melalui [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/threedformat/). Bevel yang lebih kecil membentuk tepi huruf, sementara ekstrusi dan pencahayaan memberikan kedalaman pada teks:
 
 ```cs
 using System.Drawing;
@@ -310,36 +312,36 @@ textFrame.TextFrameFormat.ThreeDFormat.LightRig.SetRotation(0, 0, 40);
 textFrame.TextFrameFormat.ThreeDFormat.Camera.CameraType = CameraPresetType.PerspectiveContrastingRightFacing;
 ```
 
-Teks yang dihasilkan:
+Teks hasil:
 
-![Efek 3D Teks](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Penerapan efek 3D pada teks atau bentuknya—dan interaksi antar efek tersebut—diatur oleh aturan khusus. Pertimbangkan sebuah adegan yang melibatkan teks dan bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempat objek tersebut ditempatkan.
+Penerapan efek 3D pada teks atau bentuknya—dan interaksi antara efek-efek tersebut—diatur oleh aturan tertentu. Pertimbangkan sebuah adegan yang melibatkan teks dan bentuk yang menampungnya. Efek 3D mencakup representasi 3D objek dan adegan tempatnya ditempatkan.
 
-- Jika adegan ditetapkan untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
-- Jika bentuk tidak memiliki adegan sendiri tetapi memiliki representasi 3D, adegan teks yang digunakan.
-- Jika bentuk tidak memiliki efek 3D sama sekali, ia diperlakukan sebagai datar, dan efek 3D hanya diterapkan pada teks.
+- Jika adegan diatur untuk baik bentuk maupun teks, adegan bentuk memiliki prioritas dan adegan teks diabaikan.
+- Jika bentuk tidak memiliki adegan sendiri namun memiliki representasi 3D, adegan teks yang digunakan.
+- Jika bentuk tidak memiliki efek 3D sama sekali, bentuk diperlakukan sebagai datar, dan efek 3D hanya diterapkan pada teks.
 
-Perilaku ini berhubungan dengan properti [ThreeDFormat.LightRig](https://reference.aspose.com/slides/id/net/aspose.slides/threedformat/lightrig/) dan [ThreeDFormat.Camera](https://reference.aspose.com/slides/id/net/aspose.slides/threedformat/camera/).
+Perilaku ini terkait dengan properti [ThreeDFormat.LightRig](https://reference.aspose.com/slides/net/aspose.slides/threedformat/lightrig/) dan [ThreeDFormat.Camera](https://reference.aspose.com/slides/net/aspose.slides/threedformat/camera/).
 {{% /alert %}}
 
-Untuk menjaga teks tetap datar dan mudah dibaca sambil mempertahankan pemformatan 3D bentuk, lihat [Keep Text Flat on a 3D Shape](/slides/id/net/3d-presentation/) untuk perbandingan kedua pengaturan dan contoh lengkap C#.
+Untuk menjaga teks tetap datar dan dapat dibaca sambil mempertahankan pemformatan 3D bentuknya, lihat [Jaga Teks Tetap Datar pada Bentuk 3D](/slides/id/net/3d-presentation/) untuk perbandingan antara kedua pengaturan dan contoh C# lengkap.
 
-## **FAQ**
+## **Tanya Jawab**
 
-**Apakah saya dapat menggunakan efek WordArt dengan font atau skrip berbeda (misalnya Arab, Cina)?**
+**Bisakah saya menggunakan efek WordArt dengan font atau skrip yang berbeda (mis., Arab, Cina)?**
 
-Ya, Aspose.Slides untuk .NET mendukung Unicode dan berfungsi dengan semua font dan skrip utama. Efek WordArt seperti bayangan, isi, dan garis luar dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendering dapat bergantung pada font sistem.
+Ya, Aspose.Slides untuk .NET mendukung Unicode dan bekerja dengan semua font serta skrip utama. Efek WordArt seperti bayangan, isian, dan garis tepi dapat diterapkan terlepas dari bahasa, meskipun ketersediaan font dan rendernya dapat bergantung pada font sistem.
 
-**Apakah saya dapat menerapkan efek WordArt pada elemen master slide?**
+**Bisakah saya menerapkan efek WordArt pada elemen master slide?**
 
-Ya, Anda dapat menerapkan efek WordArt pada bentuk di slide master, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan pada tata letak master akan tercermin pada semua slide yang terkait.
+Ya, Anda dapat menerapkan efek WordArt pada shape di master slide, termasuk placeholder judul, footer, atau teks latar belakang. Perubahan yang dibuat pada tata letak master akan tercermin pada semua slide yang terkait.
 
 **Apakah efek WordArt memengaruhi ukuran file presentasi?**
 
-Sedikit. Efek WordArt seperti bayangan, cahaya bersinar, dan isi gradien dapat sedikit menambah ukuran file karena metadata pemformatan tambahan, tetapi perbedaannya biasanya tidak signifikan.
+Sedikit. Efek WordArt seperti bayangan, cahaya, dan isian gradien dapat sedikit meningkatkan ukuran file karena penambahan metadata pemformatan, tetapi perbedaannya biasanya dapat diabaikan.
 
-**Apakah saya dapat melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
+**Bisakah saya melihat pratinjau hasil efek WordArt tanpa menyimpan presentasi?**
 
-Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (misalnya PNG, JPEG) menggunakan [ISlide.GetImage](https://reference.aspose.com/slides/id/net/aspose.slides/islide/getimage/), atau merender bentuk individual menggunakan [IShape.GetImage](https://reference.aspose.com/slides/id/net/aspose.slides/ishape/getimage/). Ini memungkinkan Anda melihat pratinjau hasil di memori atau di layar sebelum menyimpan atau mengekspor presentasi secara keseluruhan.
+Ya, Anda dapat merender slide yang berisi WordArt menjadi gambar (mis., PNG, JPEG) menggunakan [ISlide.GetImage](https://reference.aspose.com/slides/net/aspose.slides/islide/getimage/), atau merender shape individual menggunakan [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/). Ini memungkinkan Anda melihat pratinjau hasil dalam memori atau di layar sebelum menyimpan atau mengekspor seluruh presentasi.

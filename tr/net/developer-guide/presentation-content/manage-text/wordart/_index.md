@@ -1,17 +1,17 @@
 ---
-title: WordArt Efektlerini .NET'te Oluşturun ve Uygulayın
+title: ".NET'te WordArt Efektlerini Oluşturma ve Uygulama"
 linktitle: WordArt
 type: docs
 weight: 110
 url: /tr/net/wordart/
 keywords:
 - WordArt
-- WordArt oluştur
+- WordArt oluşturma
 - WordArt şablonu
 - WordArt efekti
 - gölge efekti
 - yansıma efekti
-- ışıldama efekti
+- parıltı efekti
 - WordArt dönüşümü
 - 3B efekti
 - dış gölge efekti
@@ -19,17 +19,17 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET içinde WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım kılavuz, geliştiricilerin C# içinde profesyonel metinle sunumları geliştirmesine yardımcı olur."
+description: "Aspose.Slides for .NET içinde WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım kılavuz, geliştiricilerin C#'ta profesyonel metinle sunumları geliştirmesine yardımcı olur."
 ---
 ## **Genel Bakış**
 
-WordArt efektleri, metni dolgu, kontur, gölge, yansıma, ışıldama, dönüşüm ve 3B biçimlendirme ile stil vermenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for .NET kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturacağınızı ve özelleştireceğinizi açıklar.
+WordArt efektleri, metni dolgu, kenarlık, gölge, yansıma, parıltı, dönüşüm ve 3B biçimlendirme ile biçimlendirmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan Aspose.Slides for .NET kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturup özelleştireceğinizi açıklar.
 
-## **Basit bir WordArt Şablonu Oluşturun ve Metne Uygulayın**
+## **Basit Bir WordArt Şablonu Oluşturun ve Metne Uygulayın**
 
-Aşağıdaki örnekler, metin, yazı tipi, desen dolgusu ve konturu ayarlayarak basit bir WordArt stili oluşturur.
+Aşağıdaki örnekler, metni, yazı tipini, desen doldurmasını ve kenarlığı ayarlayarak basit bir WordArt stili oluşturur.
 
-Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; giriş dosyasına ihtiyaç yoktur. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsinden ölçülür:
+Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; herhangi bir girdi dosyasına gerek yoktur. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şekil konumu ve boyutları puan cinsindendir:
 
 ```cs
 using Aspose.Slides;
@@ -44,7 +44,7 @@ var portion = textFrame.Paragraphs[0].Portions[0];
 portion.Text = "Aspose.Slides";
 ```
 
-Biçimin daha belirgin olmasını sağlamak için yazı tipini Arial Black ve 36 puan olarak ayarlayın:
+Biçimlendirmeyi daha belirgin hale getirmek için yazı tipini 36 puan Arial Black olarak ayarlayın:
 
 ```cs
 using Aspose.Slides;
@@ -60,7 +60,7 @@ portion.PortionFormat.LatinFont = new FontData("Arial Black");
 portion.PortionFormat.FontHeight = 36;
 ```
 
-Koyu turuncu ön plan ve beyaz arka plan ile bir [SmallGrid](https://reference.aspose.com/slides/tr/net/aspose.slides/patternstyle/) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin konturu ekleyin:
+Koyu turuncu ön plan ve beyaz arka planıyla bir [KüçükIzgara](https://reference.aspose.com/slides/net/aspose.slides/patternstyle/) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin kenarlığı ekleyin:
 
 ```cs
 using System.Drawing;
@@ -92,13 +92,13 @@ Ortaya çıkan metin:
 
 ## **Diğer WordArt Efektlerini Uygulayın**
 
-Aşağıdaki örnekler, metne gölge, yansıma, ışıldama, dönüşüm ve 3B efektler nasıl uygulanacağını gösterir.
+Aşağıdaki örnekler, metne gölge, yansıma, parıltı, dönüşüm ve 3B efektlerinin nasıl uygulanacağını gösterir.
 
-### **Dış Gölge Efektlerini Uygulayın**
+### **Dış Gölge Efektlerini Uygula**
 
-Dış gölge, metnin arkasına bir gölge yerleştirerek derinlik kazandırır. Renk, yön, mesafe, bulanıklaştırma yarıçapı, ölçek ve eğim gibi özelliklerini özelleştirebilirsiniz.
+Dış gölge, metnin arkasına bir gölge yerleştirerek derinlik kazandırır. Rengini, yönünü, uzaklığını, bulanıklık yarıçapını, ölçeğini ve eğimini özelleştirebilirsiniz.
 
-Bu örnek [EnableOuterShadowEffect](https://reference.aspose.com/slides/tr/net/aspose.slides/effectformat/enableoutershadoweffect/) metodunu çağırır ve 4 puan bulanık yarıçap, 230 derece yön ve 30 puan mesafe ile siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay eğim ise 20 derece eğim ekler. Alfa dönüşümü opaklığı %32 olarak ayarlar:
+Bu örnek [EnableOuterShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableoutershadoweffect/) çağırır ve 4 puan bulanıklık yarıçapı, 230 derece yön ve 30 puan uzaklıkla siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay eğim ise 20 derece eğer. Alfa dönüşümü opaklığını %32 olarak ayarlar:
 
 ```cs
 using System.Drawing;
@@ -128,18 +128,18 @@ portion.PortionFormat.EffectFormat.OuterShadowEffect.ShadowColor.ColorTransform.
 
 Ortaya çıkan metin:
 
-![Dış Gölge efekti](outer_shadow_effect.png)
+![Dış Gölge etkisi](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Dış ve önceden tanımlı gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
-- Dış ve iç gölgeler aynı anda kullanılırsa, ortaya çıkan efekt PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki katına çıkar, PowerPoint 2007'de ise sadece dış gölge uygulanır.
+- Dış ve önceden ayarlanmış gölgeler birlikte kullanıldığında, yalnızca dış gölge uygulanır.
+- Dış ve iç gölgeler aynı anda kullanılırsa, ortaya çıkan efekt PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki katına çıkar, PowerPoint 2007'de ise yalnızca dış gölge uygulanır.
 {{% /alert %}}
 
-### **Yansıma Efektlerini Uygulayın**
+### **Yansıma Efektlerini Uygula**
 
-Yansıma, metnin aynalı bir kopyasını oluşturur. Konum, ölçek, bulanıklık ve opaklığı ayarlayarak görünümünü kontrol edebilirsiniz.
+Yansıma, metnin bir ayna kopyasını oluşturur. Görünümünü kontrol etmek için konumunu, ölçeğini, bulanıklığını ve opaklığını ayarlayın.
 
-Bu örnek [EnableReflectionEffect](https://reference.aspose.com/slides/tr/net/aspose.slides/effectformat/enablereflectioneffect/) metodunu çağırır ve yansımayı -100% ölçekle dikey olarak ters çevirir. 0,5 puan bulanık yarıçap ve 4,72 puan mesafe kullanır. Opaklık, yansımanın 0% ile 60% konumları arasında %60'tan %0,9'a düşer:
+Bu örnek [EnableReflectionEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablereflectioneffect/) çağırır ve yansımayı -100% ölçekle dikey olarak ters çevirir. 0,5 puan bulanıklık yarıçapı ve 4,72 puan uzaklık kullanır. Opaklık, yansıma boyunca konumlar 0% ile 60% arasında %60'tan %0,9'a düşer:
 
 ```cs
 using Aspose.Slides;
@@ -169,13 +169,15 @@ portion.PortionFormat.EffectFormat.ReflectionEffect.RectangleAlign = RectangleAl
 
 Ortaya çıkan metin:
 
-![Yansıma efekti](reflection_effect.png)
+![Yansıma etkisi](reflection_effect.png)
 
-### **Işıldama Efektlerini Uygulayın**
+Degrade konumları, opaklık değerleri ve solma açıları için görsel karşılaştırma görmek isterseniz, [Yansıma Solmasını Kontrol Et](/slides/tr/net/shape-effect/#control-the-reflection-fade) sayfasına bakın.
 
-Işıldama, metnin etrafına yumuşak renkli bir kontur ekler. Renk, opaklık ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
+### **Parıltı Efektlerini Uygula**
 
-Bu örnek [EnableGlowEffect](https://reference.aspose.com/slides/tr/net/aspose.slides/effectformat/enablegloweffect/) metodunu çağırır ve %54 opaklıkta, 7 puan yarıçapta kırmızı bir ışıldama uygular:
+Parıltı, metnin etrafına yumuşak renkli bir kenarlık ekler. Etkiyi kontrol etmek için rengini, opaklığını ve yarıçapını ayarlayın.
+
+Bu örnek [EnableGlowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enablegloweffect/) çağırır ve %54 opaklıkta ve 7 puan yarıçapta kırmızı bir parıltı uygular:
 
 ```cs
 using Aspose.Slides;
@@ -198,13 +200,13 @@ portion.PortionFormat.EffectFormat.GlowEffect.Radius = 7;
 
 Ortaya çıkan metin:
 
-![Işıldama efekti](glow_effect.png)
+![Parıltı etkisi](glow_effect.png)
 
-### **WordArt Dönüşümlerini Uygulayın**
+### **WordArt Dönüşümlerini Uygula**
 
-WordArt dönüşümleri bir metin bloğunu bükebilir, uzatabilir veya çarpıtabilir.
+WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya şekillendirebilir.
 
-Metin çerçevesinin tamamını yukarı doğru kavis yapmak için [Transform](https://reference.aspose.com/slides/tr/net/aspose.slides/textframeformat/transform/) özelliğini [ArchUpPour](https://reference.aspose.com/slides/tr/net/aspose.slides/textshapetype/) olarak ayarlayın:
+Tam metin çerçevesini yukarı doğru kavislemek için [Transform](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/transform/)'ı [ArchUpPour](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) olarak ayarlayın:
 
 ```cs
 using Aspose.Slides;
@@ -224,14 +226,14 @@ Ortaya çıkan metin:
 ![WordArt dönüşümü](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for .NET, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/tr/net/aspose.slides/textshapetype/) sunar.
+Aspose.Slides for .NET, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/net/aspose.slides/textshapetype/) sağlar.
 {{% /alert %}}
 
-### **Şekillere ve Metne 3B Efektler Uygulayın**
+### **Şekillere ve Metne 3B Efektler Uygula**
 
-Bir şekle ya da metnine 3B efektler uygulayabilirsiniz. Koniç, ekstrüzyon, aydınlatma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
+Bir şekle veya metnine 3B efektler uygulayabilirsiniz. Kirişler, ekstrüzyon, ışıklandırma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
 
-Bu örnek, dikdörtgene dairesel koniçler, turuncu ekstrüzyon ve koyu kırmızı bir kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/tr/net/aspose.slides/threedformat/) kullanır. Koniç boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsinden ölçülür. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve perspektif kamera görünümünü tanımlar:
+Aşağıdaki örnek, dikdörtgene dairesel kirişler, turuncu ekstrüzyon ve koyu kırmızı bir kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/threedformat/) kullanır. Kiriş boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve perspektif kamera görünümünü tanımlar:
 
 ```cs
 using System.Drawing;
@@ -272,7 +274,7 @@ Ortaya çıkan şekil:
 
 ![Şekil 3B efekti](shape_3D_effect.png)
 
-Bu örnek, metne benzer 3B biçimlendirmeyi [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/tr/net/aspose.slides/textframeformat/threedformat/) aracılığıyla uygular. Daha küçük koniçler harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik katar:
+Bu örnek, metne benzer 3B biçimlendirmeyi [TextFrameFormat.ThreeDFormat](https://reference.aspose.com/slides/net/aspose.slides/textframeformat/threedformat/) aracılığıyla uygular. Daha küçük kirişler harf kenarlarını şekillendirirken, ekstrüzyon ve ışıklandırma metne derinlik kazandırır:
 
 ```cs
 using System.Drawing;
@@ -312,34 +314,34 @@ textFrame.TextFrameFormat.ThreeDFormat.Camera.CameraType = CameraPresetType.Pers
 
 Ortaya çıkan metin:
 
-![Metin 3B efekti](text_3B_effect.png)
+![Metin 3B efekti](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Metne veya şekillere 3B efektlerin uygulanması—ve bu efektler arasındaki etkileşim—belirli kurallara göre yönetilir. Hem metni hem de onu içeren şekli içeren bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsilini ve yerleştirildiği sahneyi içerir.
+Metne veya şekillerine 3B efektlerin uygulanması—ve bu efektler arasındaki etkileşim—belirli kurallara tabidir. Hem metni hem de onu içeren şekli içeren bir sahneyi düşünün. 3B efekt, nesnenin 3B temsili ve yerleştirildiği sahneyi içerir.
 
-- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi öncelik kazanır ve metnin sahnesi yoksayılır.
-- Şeklin kendine ait bir sahnesi yoksa ama bir 3B temsili varsa, metnin sahnesi kullanılır.
-- Şeklin hiç 3B efekti yoksa, şekil düz olarak kabul edilir ve 3B efekt yalnızca metne uygulanır.
+- Hem şekil hem de metin için bir sahne ayarlanmışsa, şeklin sahnesi öncelikli olur ve metnin sahnesi yok sayılır.
+- Şeklin kendi sahnesi yok ama bir 3B temsili varsa, metnin sahnesi kullanılır.
+- Şeklin hiç 3B efekti yoksa, düz olarak kabul edilir ve 3B efekt yalnızca metne uygulanır.
 
-Bu davranışlar [ThreeDFormat.LightRig](https://reference.aspose.com/slides/tr/net/aspose.slides/threedformat/lightrig/) ve [ThreeDFormat.Camera](https://reference.aspose.com/slides/tr/net/aspose.slides/threedformat/camera/) özellikleriyle ilişkilidir.
+Bu davranışlar, [ThreeDFormat.LightRig](https://reference.aspose.com/slides/net/aspose.slides/threedformat/lightrig/) ve [ThreeDFormat.Camera](https://reference.aspose.com/slides/net/aspose.slides/threedformat/camera/) özellikleriyle ilgilidir.
 {{% /alert %}}
 
-Metni düz ve okunabilir tutarken şeklin 3B biçimlendirmesini korumak için, her iki ayarın karşılaştırmasını ve tam bir C# örneğini içeren [Keep Text Flat on a 3D Shape](/slides/tr/net/3d-presentation/) sayfasına bakın.
+Metni düz ve okunabilir tutarken şeklin 3B biçimlendirmesini korumak için, her iki ayarın karşılaştırması ve tam bir C# örneği için [3B Şekilde Metni Düz Tut](/slides/tr/net/3d-presentation/) sayfasına bakın.
 
 ## **SSS**
 
-**Farklı yazı tipleri veya betikler (örn. Arapça, Çince) ile WordArt efektlerini kullanabilir miyim?**
+**Farklı yazı tipleri veya betiklerle (ör. Arapça, Çince) WordArt efektleri kullanabilir miyim?**
 
-Evet, Aspose.Slides for .NET Unicode'ı destekler ve tüm büyük yazı tipleri ve betiklerle çalışır. Gölge, doldurma ve kontur gibi WordArt efektleri, dil ne olursa olsun uygulanabilir; ancak yazı tipi bulunabilirliği ve renderleme sistem yazı tiplerine bağlı olabilir.
+Evet, Aspose.Slides for .NET Unicode desteği sağlar ve tüm başlıca yazı tipleri ve betiklerle çalışır. Gölge, dolgu ve kenarlık gibi WordArt efektleri dili ne olursa olsun uygulanabilir, ancak yazı tipi bulunabilirliği ve renderleme sistem yazı tiplerine bağlı olabilir.
 
-**Slayt ana düzeni (master) öğelerine WordArt efektlerini uygulayabilir miyim?**
+**Slide master (ana slayt) öğelerine WordArt efektleri uygulayabilir miyim?**
 
-Evet, başlık yer tutucuları, alt bilgi veya arka plan metni gibi ana slayt üzerindeki şekillere WordArt efektleri uygulayabilirsiniz. Ana düzen üzerinde yapılan değişiklikler, ilişkili tüm slaytlara yansıyacaktır.
+Evet, başlık yer tutucuları, altbilgiler veya arka plan metni dahil olmak üzere ana slayd üzerindeki şekillere WordArt efektleri uygulayabilirsiniz. Ana düzen üzerinde yapılan değişiklikler, ilişkili tüm slaytlara yansıtılır.
 
 **WordArt efektleri sunum dosya boyutunu etkiler mi?**
 
-Biraz. Gölge, ışıldama ve degrade dolgu gibi WordArt efektleri, ek biçimlendirme meta verileri nedeniyle dosya boyutunu biraz artırabilir, ancak fark genellikle önemsizdir.
+Biraz. Gölge, parıltı ve degrade dolgular gibi WordArt efektleri, ek biçimlendirme meta verileri nedeniyle dosya boyutunu hafifçe artırabilir, ancak fark genellikle ihmal edilebilir.
 
-**WordArt efektlerinin sonucunu sunumu kaydetmeden ön izleyebilir miyim?**
+**Sunumu kaydetmeden WordArt efektlerinin sonucunu önizleyebilir miyim?**
 
-Evet, WordArt içeren slaytları [ISlide.GetImage](https://reference.aspose.com/slides/tr/net/aspose.slides/islide/getimage/) ile görüntülere (ör. PNG, JPEG) renderleyebilir veya tek tek şekilleri [IShape.GetImage](https://reference.aspose.com/slides/tr/net/aspose.slides/ishape/getimage/) ile renderleyebilirsiniz. Bu sayede tam sunumu kaydetmeden veya dışa aktarmadan önce sonucu hafızada veya ekranda ön izleyebilirsiniz.
+Evet, WordArt içeren slaytları [ISlide.GetImage](https://reference.aspose.com/slides/net/aspose.slides/islide/getimage/) kullanarak görüntülere (ör. PNG, JPEG) renderleyebilir veya tek tek şekilleri [IShape.GetImage](https://reference.aspose.com/slides/net/aspose.slides/ishape/getimage/) ile renderleyebilirsiniz. Bu sayede tam sunumu kaydetmeden veya dışa aktarmadan önce sonucu bellek içinde ya da ekranda önizleyebilirsiniz.

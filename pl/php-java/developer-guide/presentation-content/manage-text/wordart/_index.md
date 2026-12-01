@@ -18,17 +18,17 @@ keywords:
 - efekt wewnętrznego cienia
 - PHP
 - Aspose.Slides
-description: "Tworzenie i dostosowywanie efektów WordArt w Aspose.Slides for PHP via Java. Ten przewodnik krok po kroku pomaga programistom ulepszyć prezentacje profesjonalnym tekstem w PHP."
+description: "Utwórz i dostosuj efekty WordArt w Aspose.Slides for PHP via Java. Ten przewodnik krok po kroku pomaga programistom ulepszyć prezentacje profesjonalnym tekstem w PHP."
 ---
 ## **Przegląd**
 
 Efekty WordArt umożliwiają stylizowanie tekstu przy użyciu wypełnień, konturów, cieni, odbić, poświaty, przekształceń i formatowania 3D. Ten artykuł wyjaśnia, jak tworzyć i dostosowywać te efekty w prezentacjach PowerPoint przy użyciu Aspose.Slides for PHP via Java, bez zainstalowanego Microsoft Office.
 
-## **Utworzenie prostego szablonu WordArt i zastosowanie go do tekstu**
+## **Utwórz prosty szablon WordArt i zastosuj go do tekstu**
 
-Poniższe przykłady tworzą prosty styl WordArt poprzez ustawienie tekstu, czcionki, wypełnienia wzorem i konturu.
+Poniższe przykłady tworzą prosty styl WordArt, ustawiając tekst, czcionkę, wypełnienie wzorem oraz kontur.
 
-Każdy przykład tworzy nową prezentację i dodaje prostokąt do pierwszego slajdu; nie jest wymaga pliku wejściowego. Pierwszy przykład ustawia tekst na "Aspose.Slides". Pozycja i wymiary kształtu są mierzone w punktach:
+Każdy przykład tworzy nową prezentację i dodaje prostokąt do pierwszego slajdu; nie jest wymagany żaden plik wejściowy. Pierwszy przykład ustawia tekst na „Aspose.Slides”. Pozycja i wymiary kształtu są mierzone w punktach:
 
 ```php
 use aspose\slides\Presentation;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Zastosuj wzór [SmallGrid](https://reference.aspose.com/slides/pl/php-java/aspose.slides/patternstyle/#SmallGrid) z ciemnopomarańczowym pierwszym planem i białym tłem, a następnie dodaj czarny kontur tekstu o szerokości 1 punktu:
+Zastosuj wzorzec [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) z ciemnopomarańczowym pierwszym planem i białym tłem, a następnie dodaj czarny kontur tekstu o szerokości 1 punktu:
 
 ```php
 use aspose\slides\FillType;
@@ -106,19 +106,17 @@ try {
 }
 ```
 
-Wynikowy tekst:
+Otrzymany tekst:
 
 ![Prosty szablon WordArt](WordArt_template.png)
 
-## **Zastosowanie innych efektów WordArt**
+## **Zastosuj inne efekty WordArt**
 
-Poniższe przykłady pokazują, jak zastosować cienie, odbicia, poświatę, przekształcenia i efekty 3D do tekstu.
+### **Zastosuj efekty zewnętrznego cienia**
 
-### **Zastosowanie efektu zewnętrznego cienia**
+Zewnętrzny cień dodaje głębię, umieszczając cień za tekstem. Możesz dostosować jego kolor, kierunek, odległość, promień rozmycia, skalę i pochylenie.
 
-Zewnętrzny cień dodaje głębi, umieszczając cień za tekstem. Możesz dostosować jego kolor, kierunek, odległość, promień rozmycia, skalę i pochylenie.
-
-Ten przykład wywołuje [enableOuterShadowEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) i ustawia czarny cień z promieniem rozmycia 4 punkty, kierunkiem 230 stopni oraz odległością 30 punktów. Wartość skali 100 zachowuje rozmiar cienia, a pochylenie poziome przechyla go o 20 stopni. Transformacja alfa ustawia jego nieprzezroczystość na 32%:
+Ten przykład wywołuje [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) i ustawia czarny cień z promieniem rozmycia 4 punkty, kierunkiem 230 stopni i odległością 30 punktów. Wartość skali 100 zachowuje rozmiar cienia, a pochylenie poziome przechyla go o 20 stopni. Transformacja alfa ustawia nieprzezroczystość na 32 %:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -153,20 +151,20 @@ try {
 }
 ```
 
-Wynikowy tekst:
+Otrzymany tekst:
 
 ![Efekt zewnętrznego cienia](outer_shadow_effect.png)
 
-{{% alert color="info" title="Uwaga" %}}
-- Gdy jednocześnie używane są zewnętrzne i wstępnie ustawione cienie, stosowany jest tylko zewnętrzny cień.
-- Jeśli jednocześnie używane są cienie zewnętrzne i wewnętrzne, ostateczny efekt zależy od wersji PowerPointa. Na przykład w PowerPoint 2013 efekt jest podwojony, natomiast w PowerPoint 2007 stosowany jest tylko zewnętrzny cień.
+{{% alert color="info" title="Note" %}}
+- Gdy zewnętrzne i wstępnie ustawione cienie są używane razem, stosowany jest tylko cień zewnętrzny.
+- Jeśli zewnętrzne i wewnętrzne cienie są używane jednocześnie, wynikowy efekt zależy od wersji PowerPointa. Na przykład w PowerPoint 2013 efekt jest podwojony, natomiast w PowerPoint 2007 stosowany jest tylko cień zewnętrzny.
 {{% /alert %}}
 
-### **Zastosowanie efektu odbicia**
+### **Zastosuj efekty odbicia**
 
-Odbicie tworzy lustrzane odbicie tekstu. Dostosuj jego pozycję, skalę, rozmycie i nieprzezroczystość, aby kontrolować wygląd.
+Odbicie tworzy lustrzaną kopię tekstu. Dostosuj jego pozycję, skalę, rozmycie i nieprzezroczystość, aby kontrolować wygląd.
 
-Ten przykład wywołuje [enableReflectionEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effectformat/#enableReflectionEffect--) i odwraca odbicie pionowo ze skalą -100%. Używa promienia rozmycia 0,5 punktu oraz odległości 4,72 punktu. Nieprzezroczystość zmniejsza się z 60% do 0,9% między pozycjami 0% i 60% wzdłuż odbicia:
+Ten przykład wywołuje [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) i odwraca odbicie pionowo ze skalą -100 %. Używa promienia rozmycia 0,5 punktu i odległości 4,72 punktu. Nieprzezroczystość zmniejsza się z 60 % do 0,9 % między pozycjami 0 % a 60 % wzdłuż odbicia:
 
 ```php
 use aspose\slides\FontData;
@@ -202,15 +200,17 @@ try {
 }
 ```
 
-Wynikowy tekst:
+Otrzymany tekst:
 
 ![Efekt odbicia](reflection_effect.png)
 
-### **Zastosowanie efektu poświaty**
+Aby zobaczyć wizualne porównanie pozycji gradientu, wartości nieprzezroczystości i kątów zaniku, zobacz [Control the Reflection Fade](/slides/pl/php-java/shape-effect/#control-the-reflection-fade).
+
+### **Zastosuj efekty poświaty**
 
 Poświata dodaje miękki, kolorowy kontur wokół tekstu. Dostosuj jej kolor, nieprzezroczystość i promień, aby kontrolować efekt.
 
-Ten przykład wywołuje [enableGlowEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effectformat/#enableGlowEffect--) i stosuje czerwoną poświatę z 54% nieprzezroczystością oraz promieniem 7 punktów:
+Ten przykład wywołuje [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) i stosuje czerwoną poświatę z nieprzezroczystością 54 % oraz promieniem 7 punktów:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -239,15 +239,15 @@ try {
 }
 ```
 
-Wynikowy tekst:
+Otrzymany tekst:
 
 ![Efekt poświaty](glow_effect.png)
 
-### **Zastosowanie przekształceń WordArt**
+### **Zastosuj przekształcenia WordArt**
 
 Przekształcenia WordArt wyginają, rozciągają lub deformują blok tekstu.
 
-Ustaw [setTransform](https://reference.aspose.com/slides/pl/php-java/aspose.slides/textframeformat/#setTransform-int-) na [ArchUpPour](https://reference.aspose.com/slides/pl/php-java/aspose.slides/textshapetype/#ArchUpPour), aby wygiąć cały ramkę tekstową w górę:
+Ustaw [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) na [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour), aby zakrzywić cały tekst w górę:
 
 ```php
 use aspose\slides\Presentation;
@@ -268,19 +268,19 @@ try {
 }
 ```
 
-Wynikowy tekst:
+Otrzymany tekst:
 
 ![Przekształcenie WordArt](transform_effect.png)
 
-{{% alert color="info" title="Uwaga" %}}
-Aspose.Slides for PHP via Java udostępnia zestaw wstępnie zdefiniowanych [typów przekształceń](https://reference.aspose.com/slides/pl/php-java/aspose.slides/textshapetype/).
+{{% alert color="info" title="Note" %}}
+Aspose.Slides for PHP via Java udostępnia zestaw wstępnie zdefiniowanych [transformation types](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Zastosowanie efektów 3D do kształtów i tekstu**
+### **Zastosuj efekty 3D do kształtów i tekstu**
 
-Możesz zastosować efekty 3D do kształtu lub jego tekstu. Krawędzie, ekstruzja, oświetlenie i ustawienia kamery kontrolują końcowy wygląd.
+Możesz zastosować efekty 3D do kształtu lub do jego tekstu. Bryły, ekstruzja, oświetlenie i ustawienia kamery kontrolują wynikowy wygląd.
 
-Poniższy przykład używa [ThreeDFormat](https://reference.aspose.com/slides/pl/php-java/aspose.slides/threedformat/), aby dodać okrągłe krawędzie, pomarańczową ekstruzję i ciemnoczerwony kontur do prostokąta. Wymiary krawędzi, wysokość ekstruzji, szerokość konturu i głębokość są mierzone w punktach. Materiał plastikowy, zrównoważone oświetlenie obrócone o 40 stopni wokół osi Z oraz kamera perspektywiczna definiują jego wygląd:
+Poniższy przykład używa [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) do dodania okrągłych krawędzi, pomarańczowej ekstruzji i ciemnoczerwonego konturu prostokąta. Wymiary krawędzi, wysokość ekstruzji, szerokość i głębokość konturu są mierzone w punktach. Materiał plastikowy, zrównoważone oświetlenie obrócone o 40 stopni wokół osi Z oraz perspektywiczna kamera definiują wygląd:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -328,11 +328,11 @@ try {
 }
 ```
 
-Wynikowy kształt:
+Otrzymany kształt:
 
 ![Efekt 3D kształtu](shape_3D_effect.png)
 
-Ten przykład stosuje podobne formatowanie 3D do tekstu przy użyciu [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/pl/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Mniejsze krawędzie kształtują krawędzie liter, a ekstruzja i oświetlenie nadają tekstowi głębię:
+Ten przykład stosuje podobne formatowanie 3D do tekstu za pomocą [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Mniejsze krawędzie kształtują krawędzie liter, a ekstruzja i oświetlenie nadają tekstowi głębokość:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -381,36 +381,36 @@ try {
 }
 ```
 
-Wynikowy tekst:
+Otrzymany tekst:
 
 ![Efekt 3D tekstu](text_3D_effect.png)
 
-{{% alert color="info" title="Uwaga" %}}
-Zastosowanie efektów 3D do tekstu lub ich kształtów — oraz interakcja między tymi efektami — jest regulowana określonymi zasadami. Rozważ scenę obejmującą zarówno tekst, jak i kształt go zawierający. Efekt 3D obejmuje trójwymiarową reprezentację obiektu oraz scenę, w której jest umieszczony.
+{{% alert color="info" title="Note" %}}
+Zastosowanie efektów 3D do tekstu lub ich kształtów — oraz interakcja między tymi efektami — jest regulowane przez określone zasady. Rozważ scenę obejmującą zarówno tekst, jak i zawierający go kształt. Efekt 3D obejmuje trójwymiarową reprezentację obiektu oraz scenę, w której jest umieszczony.
 
-- Jeśli scena jest ustawiona zarówno dla kształtu, jak i tekstu, scenę kształtu ma pierwszeństwo, a scena tekstu jest ignorowana.
-- Jeśli kształt nie ma własnej sceny, ale posiada reprezentację 3D, używana jest scena tekstu.
-- Jeśli kształt nie ma wcale efektu 3D, traktowany jest jako płaski, a efekt 3D jest stosowany wyłącznie do tekstu.
+- Jeśli scena jest ustawiona zarówno dla kształtu, jak i dla tekstu, priorytet ma scena kształtu, a scena tekstu jest ignorowana.
+- Jeśli kształt nie ma własnej sceny, ale posiada trójwymiarową reprezentację, używana jest scena tekstu.
+- Jeśli kształt nie ma w ogóle efektu 3D, traktowany jest jako płaski i efekt 3D jest stosowany tylko do tekstu.
 
-Te zachowania odnoszą się do metod [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/pl/php-java/aspose.slides/threedformat/#getLightRig--) i [ThreeDFormat::getCamera](https://reference.aspose.com/slides/pl/php-java/aspose.slides/threedformat/#getCamera--).
+Zachowania te dotyczą metod [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) i [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Więcej przykładów formatowania 3D znajdziesz w [Tworzenie efektów 3D w prezentacjach przy użyciu PHP](/slides/pl/php-java/3d-presentation/).
+Aby zobaczyć więcej przykładów formatowania 3D, zobacz [Create 3D Effects in Presentations Using PHP](/slides/pl/php-java/3d-presentation/).
 
 ## **FAQ**
 
 **Czy mogę używać efektów WordArt z różnymi czcionkami lub skryptami (np. arabski, chiński)?**
 
-Tak, Aspose.Slides for PHP via Java obsługuje Unicode i działa ze wszystkimi popularnymi czcionkami i skryptami. Efekty WordArt, takie jak cień, wypełnienie i kontur, można stosować niezależnie od języka, choć dostępność czcionek i ich renderowanie mogą zależeć od czcionek systemowych.
+Tak, Aspose.Slides for PHP via Java obsługuje Unicode i działa ze wszystkimi popularnymi czcionkami i skryptami. Efekty WordArt, takie jak cień, wypełnienie i kontur, można stosować niezależnie od języka, choć dostępność czcionek i renderowanie mogą zależeć od czcionek systemowych.
 
-**Czy mogę zastosować efekty WordArt do elementów mastera slajdu?**
+**Czy mogę zastosować efekty WordArt do elementów mastera slajdów?**
 
-Tak, możesz zastosować efekty WordArt do kształtów na slajdach master, w tym do pól tytułu, stopki lub tekstu tła. Zmiany wprowadzone w układzie master zostaną odzwierciedlone we wszystkich powiązanych slajdach.
+Tak, możesz stosować efekty WordArt do kształtów na slajdach master, w tym do pól zastępczych tytułu, stopki lub tekstu tła. Zmiany w układzie mastera będą odzwierciedlane we wszystkich powiązanych slajdach.
 
 **Czy efekty WordArt wpływają na rozmiar pliku prezentacji?**
 
-Nieznacznie. Efekty WordArt, takie jak cienie, poświaty i wypełnienia gradientowe, mogą nieco zwiększyć rozmiar pliku ze względu na dodatkowe metadane formatowania, ale różnica zazwyczaj jest pomijalna.
+Nieznacznie. Efekty WordArt, takie jak cienie, poświaty i wypełnienia gradientowe, mogą nieco zwiększyć rozmiar pliku ze względu na dodatkowe metadane formatowania, ale różnica jest zazwyczaj pomijalna.
 
 **Czy mogę podglądać wynik efektów WordArt bez zapisywania prezentacji?**
 
-Tak, możesz renderować slajdy zawierające WordArt do obrazów (np. PNG, JPEG) przy użyciu [Slide::getImage](https://reference.aspose.com/slides/pl/php-java/aspose.slides/slide/#getImage--), lub renderować poszczególne kształty przy użyciu [Shape::getImage](https://reference.aspose.com/slides/pl/php-java/aspose.slides/shape/#getImage--). Dzięki temu możesz podglądać wynik w pamięci lub na ekranie przed zapisaniem lub wyeksportowaniem pełnej prezentacji.
+Tak, możesz renderować slajdy zawierające WordArt do obrazów (np. PNG, JPEG) używając [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage) lub renderować poszczególne kształty za pomocą [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). Dzięki temu możesz podglądać wynik w pamięci lub na ekranie przed zapisaniem lub wyeksportowaniem pełnej prezentacji.

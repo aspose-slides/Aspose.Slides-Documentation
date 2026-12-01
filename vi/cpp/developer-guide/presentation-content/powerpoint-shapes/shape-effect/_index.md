@@ -1,6 +1,6 @@
 ---
-title: Áp dụng hiệu ứng hình dạng trong bản trình chiếu bằng C++
-linktitle: Hiệu ứng Hình dạng
+title: Áp dụng hiệu ứng hình dạng trong bài thuyết trình bằng C++
+linktitle: Hiệu ứng hình
 type: docs
 weight: 30
 url: /vi/cpp/shape-effect/
@@ -8,36 +8,36 @@ keywords:
 - hiệu ứng hình dạng
 - hiệu ứng bóng
 - hiệu ứng phản chiếu
-- hiệu ứng hào quang
-- hiệu ứng viền mềm
+- hiệu ứng phát sáng
+- hiệu ứng cạnh mềm
 - định dạng hiệu ứng
 - PowerPoint
-- bản trình chiếu
+- bản trình bày
 - C++
 - Aspose.Slides
-description: "Chuyển đổi các tệp PPT và PPTX của bạn với các hiệu ứng hình dạng nâng cao bằng Aspose.Slides cho C++ — tạo các slide ấn tượng, chuyên nghiệp trong vài giây."
+description: "Biến đổi các tệp PPT và PPTX của bạn với các hiệu ứng hình dạng tiên tiến bằng Aspose.Slides cho C++ — tạo các slide nổi bật, chuyên nghiệp trong vài giây."
 ---
 ## **Giới thiệu**
 
-Trong khi các hiệu ứng trong PowerPoint có thể được dùng để làm cho một hình dạng nổi bật, chúng khác với [đổ màu](/slides/vi/cpp/shape-formatting/#gradient-fill) hoặc viền. Sử dụng các hiệu ứng PowerPoint, bạn có thể tạo ra các phản chiếu thuyết phục trên một hình dạng, lan tỏa ánh hào quang của hình dạng, v.v.
+Trong khi các hiệu ứng trong PowerPoint có thể được sử dụng để làm nổi bật một hình dạng, chúng khác với [đổ màu](/slides/vi/cpp/shape-formatting/#gradient-fill) hoặc đường viền. Sử dụng các hiệu ứng PowerPoint, bạn có thể tạo ra những phản chiếu thuyết phục trên một hình dạng, làm lan tỏa ánh sáng phát sáng của hình dạng, v.v.
 
-![Hiệu ứng hình dạng](shape-effect.png)
+![Hiệu ứng hình](shape-effect.png)
 
 PowerPoint cung cấp sáu hiệu ứng có thể áp dụng cho các hình dạng. Bạn có thể áp dụng một hoặc nhiều hiệu ứng cho một hình dạng.
 
-Một số tổ hợp hiệu ứng trông đẹp hơn các tổ hợp khác. Vì lý do này, PowerPoint có các tùy chọn dưới **Preset**. Các tùy chọn Preset thực chất là một sự kết hợp của hai hoặc nhiều hiệu ứng được biết là hợp nhau. Nhờ đó, khi chọn một preset, bạn sẽ không phải tốn thời gian thử nghiệm hoặc kết hợp các hiệu ứng khác nhau để tìm một sự kết hợp tốt.
+Một số kết hợp của các hiệu ứng trông tốt hơn so với những cái khác. Vì lý do này, PowerPoint có các tùy chọn dưới **Preset**. Các tùy chọn Preset cơ bản là sự kết hợp của hai hoặc nhiều hiệu ứng được biết là trông tốt khi sử dụng cùng nhau. Nhờ vậy, khi chọn một preset, bạn sẽ không phải tốn thời gian thử nghiệm hoặc kết hợp các hiệu ứng khác nhau để tìm ra một kết hợp ưng ý.
 
-Aspose.Slides cung cấp các thuộc tính và phương thức trong lớp [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) cho phép bạn áp dụng các hiệu ứng tương tự cho các hình dạng trong bản trình bày PowerPoint.
+Aspose.Slides cung cấp các thuộc tính và phương thức dưới lớp [EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/) cho phép bạn áp dụng các hiệu ứng tương tự cho các hình dạng trong bài thuyết trình PowerPoint.
 
 ## **Áp dụng hiệu ứng bóng**
 
-Aspose.Slides for C++ hỗ trợ bóng ngoài và bóng trong cho các hình dạng. Bạn có thể tùy chỉnh màu, hướng, khoảng cách và bán kính làm mờ để phù hợp với thiết kế bản trình chiếu của mình.
+Aspose.Slides for C++ hỗ trợ bóng ngoài và bóng trong cho các hình dạng. Bạn có thể tùy chỉnh màu, hướng, khoảng cách và bán kính mờ để phù hợp với thiết kế của bản trình bày.
 
-### **Áp dụng bóng ngoài**
+### **Áp dụng bóng bên ngoài**
 
-Sử dụng bóng ngoài để làm cho một thẻ hoặc bảng nổi bật so với nền slide. Bóng mở rộng ra ngoài các cạnh của hình dạng, tạo ấn tượng rằng hình dạng được nâng lên trên slide. Điều chỉnh màu, hướng, khoảng cách và bán kính làm mờ để phù hợp với ánh sáng và kiểu dáng của mẫu.
+Sử dụng bóng bên ngoài để làm cho một thẻ hoặc bảng điều khiển nổi bật so với nền slide. Bóng mở rộng ra ngoài các cạnh của hình dạng, tạo ấn tượng rằng hình dạng được nâng lên phía trên slide. Điều chỉnh màu, hướng, khoảng cách và bán kính mờ để phù hợp với ánh sáng và phong cách của mẫu.
 
-C++ code dưới đây cho thấy cách áp dụng [hiệu ứng bóng ngoài](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) cho một hình chữ nhật:
+Đoạn mã C++ này cho thấy cách áp dụng [outer shadow effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_outershadoweffect/) cho một hình chữ nhật:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -71,11 +71,11 @@ presentation->Save(u"shadow_effect.pptx", SaveFormat::Pptx);
 
 ![Hiệu ứng bóng](shadow_effect.png)
 
-#### **Kiểm soát hướng bóng khi một hình dạng xoay**
+#### **Kiểm soát hướng bóng khi hình dạng xoay**
 
-Theo mặc định, bóng ngoài sẽ quay cùng với hình dạng của nó. Để các hình dạng có các góc quay khác nhau trông như được chiếu sáng từ cùng một hướng, gọi [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) với `false` và sử dụng [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) để đặt góc cho bóng.
+Mặc định, một bóng ngoài sẽ xoay cùng với hình dạng của nó. Để các hình dạng có các góc quay khác nhau xuất hiện được chiếu sáng từ cùng một hướng, gọi [set_RotateShadowWithShape](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_rotateshadowwithshape/) với `false` và sử dụng [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ioutershadow/set_direction/) để đặt góc cho bóng của chúng.
 
-Ví dụ tạo hai mũi tên có bóng màu xám lệch sang phải (0°). Sau đó sao chép slide và xoay cả hai mũi tên 90° theo chiều kim đồng hồ.
+Ví dụ tạo hai mũi tên với bóng xám lệch sang phải (0°). Sau đó sao chép slide và xoay cả hai mũi tên 90° theo chiều kim đồng hồ.
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -126,17 +126,17 @@ for (auto i = 0; i < after->get_Shapes()->get_Count(); ++i)
 presentation->Save(u"arrow_shadows.pptx", SaveFormat::Pptx);
 ```
 
-Trong slide thứ hai, mũi tên trái đổ bóng xuống phía dưới, trong khi mũi tên phải vẫn đổ bóng sang phải. Hướng đã cấu hình vẫn là 0° cho cả hai bóng.
+Trên slide thứ hai, mũi tên bên trái đổ bóng xuống dưới, trong khi mũi tên bên phải vẫn đổ bóng sang phải. Hướng đã cấu hình vẫn giữ là 0° cho cả hai bóng.
 
-![Kết xuất PowerPoint trước và sau khi xoay 90°. Cả hai bóng đều bắt đầu ở bên phải. Sau khi xoay, bóng di chuyển xuống dưới mũi tên trái và vẫn ở bên phải của mũi tên phải.](arrow-shadow-rotation.png)
+![Kết xuất PowerPoint trước và sau khi quay 90°. Cả hai bóng đều bắt đầu ở bên phải. Sau khi quay, bóng di chuyển xuống dưới mũi tên trái và vẫn ở bên phải của mũi tên phải.](arrow-shadow-rotation.png)
 
-### **Áp dụng bóng trong**
+### **Áp dụng bóng bên trong**
 
-Khi tái tạo kiểu dáng hình ảnh của mẫu, sử dụng bóng trong để tạo cảm giác khắc sâu cho thẻ hoặc bảng. Bóng ngoài mở rộng ra bên ngoài hình dạng và làm cho nó trông nổi lên, trong khi bóng trong làm tối bên trong các cạnh của hình dạng.
+Khi tái tạo phong cách trực quan của một mẫu, sử dụng bóng bên trong để tạo cảm giác khối thẻ hoặc bảng điều khiển bị chùn xuống. Bóng ngoài mở rộng ra ngoài hình dạng và làm nó trông nổi lên, trong khi bóng bên trong làm tối các cạnh bên trong của nó.
 
-Gọi [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), sau đó cấu hình [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Giá trị bán kính làm mờ lớn hơn sẽ tạo ra các cạnh mờ hơn.
+Gọi [EnableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/enableinnershadoweffect/), sau đó cấu hình [InnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_innershadoweffect/). Giá trị bán kính mờ lớn hơn tạo ra các cạnh mềm hơn.
 
-C++ example dưới đây tạo một thẻ màu xanh nhạt với bóng trong màu xám đậm và lưu dưới dạng tệp PPTX:
+Đoạn mã C++ này tạo một thẻ màu xanh nhạt với bóng bên trong màu xám đậm và lưu nó dưới dạng tệp PPTX:
 
 ```cpp
 #include <DOM/Effects/IInnerShadow.h>
@@ -175,15 +175,15 @@ shadow->set_BlurRadius(6);
 presentation->Save(u"inner_shadow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Hình chữ nhật màu xanh nhạt với bóng trong](inner_shadow_effect.png)
+![Hình chữ nhật màu xanh nhạt với bóng bên trong](inner_shadow_effect.png)
 
-Để loại bỏ bóng trong, gọi [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) trên định dạng hiệu ứng của hình dạng.
+Để xóa bỏ bóng bên trong, gọi [DisableInnerShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/disableinnershadoweffect/) trên định dạng hiệu ứng của hình dạng.
 
 ### **Áp dụng, Thay đổi và Xóa bỏ bóng Preset**
 
-Gọi [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) và sử dụng [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) để chọn một [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Để chuyển đổi kiểu, thay đổi preset trên cùng một hình dạng. Gọi [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) để xóa bóng trong khi vẫn giữ nguyên màu nền và viền.
+Gọi [EnablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablepresetshadoweffect/) và sử dụng [set_Preset](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ipresetshadow/set_preset/) để chọn một [PresetShadowType](https://reference.aspose.com/slides/cpp/aspose.slides/presetshadowtype/). Để chuyển đổi kiểu, thay đổi preset trên cùng một hình dạng. Gọi [DisablePresetShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablepresetshadoweffect/) để xóa bỏ bóng trong khi vẫn giữ nguyên đổ màu và đường viền.
 
-Ví dụ này giữ một bản sao của hình chữ nhật ở mỗi giai đoạn. Cả hai bóng đều lệch 10 điểm. Hướng 225° đặt bóng đầu tiên ở phía trên và bên trái của hình chữ nhật, và 45° đặt bóng thứ hai ở phía dưới và bên phải.
+Ví dụ này giữ một bản sao của hình chữ nhật ở mỗi giai đoạn. Cả hai bóng đều lệch 10 điểm. Hướng 225° đặt bóng đầu tiên phía trên và bên trái của hình chữ nhật, và 45° đặt bóng thứ hai phía dưới và bên phải.
 
 ```cpp
 #include <DOM/Effects/IPresetShadow.h>
@@ -250,15 +250,15 @@ textFrame->set_Text(u"No shadow");
 presentation->Save(u"preset_shadows.pptx", SaveFormat::Pptx);
 ```
 
-| Gốc | Preset đầu tiên | Preset thứ hai | Sau khi xóa |
+| Ban đầu | Preset đầu tiên | Preset thứ hai | Sau khi xóa |
 | :---: | :---: | :---: | :---: |
-| ![Không bóng](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Không bóng sau khi xóa](preset_shadow_removed.png) |
+| ![Không có bóng](preset_shadow_original.png) | ![Bóng rơi Trên Trái](preset_shadow_top_left.png) | ![Bóng rơi Dưới Phải](preset_shadow_bottom_right.png) | ![Không có bóng sau khi xóa](preset_shadow_removed.png) |
 
 ## **Áp dụng hiệu ứng phản chiếu**
 
-Để áp dụng hiệu ứng phản chiếu trong Aspose.Slides for C++, bạn có thể thêm một phản chiếu giống gương cho các hình dạng, điều chỉnh các tham số như khoảng cách, độ trong suốt và kích thước. Hiệu ứng này nâng cao thẩm mỹ của bản trình chiếu bằng cách tạo cho các hình dạng một diện mạo tinh tế và chuyên nghiệp hơn. Việc triển khai rất đơn giản với một đoạn mã ngắn, cho phép áp dụng nhanh chóng trên nhiều thành phần để duy trì thiết kế nhất quán.
+Để áp dụng hiệu ứng phản chiếu trong Aspose.Slides for C++, bạn có thể thêm một phản chiếu giống gương vào các hình dạng, điều chỉnh các tham số như khoảng cách, độ trong suốt và kích thước. Hiệu ứng này nâng cao thẩm mỹ của bản trình bày bằng cách cung cấp cho các hình dạng một vẻ ngoài mượt mà và tinh tế hơn. Nó dễ thực hiện với mã đơn giản, cho phép áp dụng nhanh chóng trên nhiều yếu tố để đạt được thiết kế nhất quán.
 
-C++ code dưới đây cho thấy cách áp dụng [hiệu ứng phản chiếu](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) cho một hình dạng:
+Đoạn mã C++ này cho thấy cách áp dụng [reflection effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_reflectioneffect/) cho một hình dạng:
 
 ```cpp
 #include <DOM/Effects/IReflection.h>
@@ -291,11 +291,88 @@ presentation->Save(u"reflection_effect.pptx", SaveFormat::Pptx);
 
 ![Hiệu ứng phản chiếu](reflection_effect.png)
 
-## **Áp dụng hiệu ứng hào quang**
+#### **Kiểm soát độ mờ của phản chiếu**
 
-Để áp dụng hiệu ứng hào quang cho một hình dạng trong Aspose.Slides for C++, bạn có thể thêm một hào quang mềm mại, phát sáng quanh các hình dạng, điều chỉnh các thuộc tính như màu và kích thước. Hiệu ứng này giúp các hình dạng nổi bật và tạo một yếu tố hình ảnh thu hút mắt cho bản trình chiếu của bạn. Việc triển khai rất dễ dàng với ít mã, nâng cao tổng thể giao diện của các slide.
+[set_StartPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startposalpha/) và [set_EndPosAlpha](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endposalpha/) chỉ định **vị trí** bắt đầu và kết thúc độ mờ, tính theo phần trăm khoảng cách dọc theo gradient. [set_StartReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_startreflectionopacity/) và [set_EndReflectionOpacity](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_endreflectionopacity/) chỉ định **độ đục** của phản chiếu tại các vị trí đó. Ví dụ, với vị trí 0% và 50% và độ đục 80% và 0%, phản chiếu bắt đầu ở độ đục 80% và dần trong suốt khi đạt tới giữa gradient.
 
-C++ code dưới đây cho thấy cách áp dụng [hiệu ứng hào quang](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) cho một hình dạng:
+[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_direction/) xác định góc mà phản chiếu lệch khỏi hình dạng. [set_FadeDirection](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ireflection/set_fadedirection/) xác định góc mà độ đục thay đổi. Ví dụ đặt tất cả năm phản chiếu dưới các hình chữ nhật và giữ nguyên tỉ lệ, khoảng cách và độ mờ.
+
+```cpp
+#include <DOM/Effects/IReflection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/Presentation.h>
+#include <DOM/RectangleAlignment.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 200, SlideSizeScaleType::DoNotScale);
+auto slide = presentation->get_Slide(0);
+
+struct FadeSettings
+{
+    int startPos;
+    int endPos;
+    int startOpacity;
+    int endOpacity;
+    int fadeAngle;
+};
+
+const FadeSettings settings[] = {
+    {0, 100, 80, 0, 90},
+    {50, 100, 80, 0, 90},
+    {0, 50, 80, 0, 90},
+    {0, 100, 50, 25, 90},
+    {0, 100, 80, 0, 0}
+};
+
+auto x = 16.0f;
+for (const auto& fade : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 48, 112, 62);
+    auto effectFormat = shape->get_EffectFormat();
+    effectFormat->EnableReflectionEffect();
+    auto reflection = effectFormat->get_ReflectionEffect();
+    reflection->set_RectangleAlign(RectangleAlignment::Bottom);
+    reflection->set_Direction(90);
+    reflection->set_Distance(6);
+    reflection->set_ScaleHorizontal(100);
+    reflection->set_ScaleVertical(-100);
+    reflection->set_BlurRadius(0);
+    reflection->set_StartPosAlpha(fade.startPos);
+    reflection->set_EndPosAlpha(fade.endPos);
+    reflection->set_StartReflectionOpacity(fade.startOpacity);
+    reflection->set_EndReflectionOpacity(fade.endOpacity);
+    reflection->set_FadeDirection(fade.fadeAngle);
+    x += 144;
+}
+
+presentation->Save(u"reflection_fade.pptx", SaveFormat::Pptx);
+```
+
+![Năm hình chữ nhật có nhãn trong một hàng. Bốn phản chiếu đầu tiên mờ xuống dưới và cái cuối cùng mờ sang phải.](reflection_fade.png)
+
+Bản minh họa cho thấy năm cài đặt từ trái sang phải.
+
+- **Cơ bản.** Độ đục giảm từ 80% xuống 0% trên toàn bộ chiều cao của phản chiếu.
+- **Bắt đầu trễ hơn.** Nửa trên vẫn ở độ đục 80%. Độ mờ bắt đầu từ giữa.
+- **Kết thúc sớm hơn.** Phản chiếu đạt độ đục 0% ở giữa, để nửa dưới trong suốt.
+- **Độ đục khác nhau.** Độ mờ trải toàn bộ chiều cao, bắt đầu ở 50% và kết thúc ở 25%, vì vậy cạnh dưới vẫn nhìn thấy được.
+- **Mờ ngang.** So sánh hình chữ nhật cuối cùng với cơ bản ở phía trái xa nhất. Cả hai phản chiếu đều lệch xuống dưới 90°. Thay đổi góc mờ từ 90° sang 0° làm gradient chuyển sang bên phải.
+
+## **Áp dụng hiệu ứng phát sáng**
+
+Để áp dụng hiệu ứng phát sáng cho một hình dạng trong Aspose.Slides for C++, bạn có thể thêm một hào quang mềm mại quanh các hình dạng, điều chỉnh các thuộc tính như màu và kích thước. Hiệu ứng này giúp các hình dạng nổi bật và thêm một yếu tố trực quan thu hút mắt vào bản trình bày của bạn. Nó dễ thực hiện với mã tối thiểu, nâng cao tổng thể giao diện các slide.
+
+Đoạn mã C++ này cho thấy cách áp dụng [glow effect](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_gloweffect/) cho một hình dạng:
 
 ```cpp
 #include <DOM/Effects/IGlow.h>
@@ -326,13 +403,13 @@ glowEffect->set_Radius(15);
 presentation->Save(u"glow_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Hiệu ứng hào quang](glow_effect.png)
+![Hiệu ứng phát sáng](glow_effect.png)
 
-## **Áp dụng hiệu ứng viền mềm**
+## **Áp dụng hiệu ứng cạnh mềm**
 
-Để áp dụng hiệu ứng viền mềm trong Aspose.Slides for C++, bạn có thể tạo một chuyển đổi mờ nhạt quanh các cạnh của một hình dạng. Hiệu ứng này mang lại vẻ ngoài tinh tế và nhẹ nhàng, hoàn hảo cho các thiết kế cần một diện mạo mềm mại hơn. Bạn có thể dễ dàng điều chỉnh các tham số như bán kính để đạt được hiệu quả mong muốn trên nhiều hình dạng trong bản trình chiếu.
+Để áp dụng hiệu ứng cạnh mềm trong Aspose.Slides for C++, bạn có thể tạo một chuyển đổi mờ, mượt quanh các cạnh của một hình dạng. Hiệu ứng này mang lại vẻ ngoài tinh tế, nhẹ nhàng, phù hợp cho các thiết kế cần sự mềm mại. Bạn có thể dễ dàng điều chỉnh các tham số như bán kính để đạt được hiệu quả mong muốn trên nhiều hình dạng trong bản trình bày.
 
-C++ code dưới đây cho thấy cách áp dụng [viền mềm](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) cho một hình dạng:
+Đoạn mã C++ này cho thấy cách áp dụng [soft edges](https://reference.aspose.com/slides/cpp/aspose.slides/effectformat/get_softedgeeffect/) cho một hình dạng:
 
 ```cpp
 #include <DOM/Effects/ISoftEdge.h>
@@ -359,19 +436,19 @@ softEdgeEffect->set_Radius(8);
 presentation->Save(u"soft_edges_effect.pptx", SaveFormat::Pptx);
 ```
 
-![Hiệu ứng viền mềm](soft_edges_effect.png)
+![Hiệu ứng cạnh mềm](soft_edges_effect.png)
 
 ## **Áp dụng hiệu ứng làm mờ**
 
-Sử dụng làm mờ hình dạng để làm mềm màu nền và viền của hình dạng trong khi vẫn giữ hình dạng có thể chỉnh sửa. Gọi [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) trên định dạng hiệu ứng của hình dạng. Bán kính được đo bằng điểm (1/72 inch): sử dụng giá trị không âm, giá trị lớn hơn tạo độ làm mờ mạnh hơn. Bán kính bằng không giữ nguyên ngoại hình.
+Sử dụng blur cho hình dạng để làm mềm đổ màu và đường viền trong khi vẫn giữ hình dạng có thể chỉnh sửa. Gọi [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/) trên định dạng hiệu ứng của hình dạng. Bán kính được đo bằng điểm (1/72 inch): sử dụng giá trị không âm, giá trị lớn hơn tạo độ mờ mạnh hơn. Bán kính bằng 0 giữ nguyên giao diện.
 
-Cài đặt [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) kiểm soát giới hạn hiển thị của hiệu ứng. Khi `false`, hiệu ứng làm mờ bị cắt trong giới hạn đã tô màu ban đầu, bao gồm cả viền. Khi `true`, hiệu ứng làm mờ có thể mở rộng ra ngoài các giới hạn đó. Cả hai cài đặt đều không thay đổi vị trí hoặc kích thước của hình dạng.
+Cài đặt [Grow](https://reference.aspose.com/slides/cpp/aspose.slides.effects/iblur/get_grow/) kiểm soát giới hạn hiển thị của hiệu ứng. Với `false`, blur bị cắt theo giới hạn vẽ gốc, bao gồm cả đường viền. Với `true`, blur có thể mở rộng ra ngoài giới hạn đó. Cả hai cài đặt đều không thay đổi vị trí hay kích thước của hình dạng.
 
-So sánh dưới đây sử dụng cùng màu nền, viền và kích thước hình dạng trong suốt. Hàng trên dùng `grow = false`; hàng dưới dùng `grow = true`.
+So sánh dưới đây sử dụng cùng một đổ màu, đường viền và kích thước hình dạng trong suốt quá trình. Hàng trên dùng `grow = false`; hàng dưới dùng `grow = true`.
 
-![Hình chữ nhật gốc so sánh với bán kính làm mờ 5 và 15 điểm, với grow bị tắt và bật](shape_blur_comparison.png)
+![Hình chữ nhật gốc so sánh với bán kính blur 5 và 15 điểm, với grow tắt và bật](shape_blur_comparison.png)
 
-C++ example này tạo một hình chữ nhật màu cam với viền màu xanh đậm, áp dụng làm mờ 5 điểm, sau đó cập nhật lên làm mờ 15 điểm bằng cách gọi lại [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Nó lưu cả hai trạng thái đã làm mờ, sau đó gọi [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) và lưu hình dạng không có làm mờ.
+Đoạn mã C++ này tạo một hình chữ nhật màu cam với đường viền màu xanh đậm, áp dụng blur 5 điểm, sau đó cập nhật lên blur 15 điểm bằng cách gọi lại [SetBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/setblureffect/). Nó lưu cả hai trạng thái blur, rồi gọi [DisableBlurEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disableblureffect/) và lưu hình dạng không có blur.
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -411,13 +488,13 @@ shape->get_EffectFormat()->DisableBlurEffect();
 presentation->Save(u"shape_blur_removed.pptx", SaveFormat::Pptx);
 ```
 
-Làm mờ hình dạng ảnh hưởng đến màu nền và viền đồng thời. Hiệu ứng viền mềm làm mờ các cạnh của hình dạng, trong khi làm mờ bóng chỉ làm mềm bóng. Các hiệu ứng biến đổi hình ảnh hoạt động trên nội dung hình ảnh; ví dụ này áp dụng làm mờ trực tiếp lên định dạng hiệu ứng của hình dạng mà không chuyển đổi hình dạng thành hình ảnh.
+Blur hình dạng ảnh hưởng đến cả đổ màu và đường viền. Hiệu ứng cạnh mềm làm mờ các cạnh hình dạng, trong khi blur bóng chỉ làm mềm bóng. Các hiệu ứng chuyển đổi ảnh hoạt động trên nội dung ảnh; ví dụ này áp dụng blur trực tiếp lên định dạng hiệu ứng của hình dạng mà không cần chuyển hình dạng thành ảnh.
 
-## **Áp dụng lớp phủ màu**
+## **Áp dụng lớp phủ tô đầy**
 
-Phương thức [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) của một hình dạng trả về định dạng màu nền cơ bản của nó. Gọi [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) để thêm một màu nền phụ. Sử dụng [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) trên lớp phủ trả về bởi [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) để đặt màu lớp phủ. Gửi một giá trị [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) đến [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) để kiểm soát cách hai màu nền kết hợp với nhau.
+Phương thức [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_fillformat/) của một hình dạng trả về định dạng đổ màu cơ bản. Gọi [EnableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablefilloverlayeffect/) để thêm một lớp đổ màu thứ hai. Sử dụng [get_FillFormat](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/get_fillformat/) trên lớp phủ trả về bởi [get_FillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_filloverlayeffect/) để đặt màu lớp phủ. Truyền một giá trị [FillBlendMode](https://reference.aspose.com/slides/cpp/aspose.slides/fillblendmode/) cho [set_Blend](https://reference.aspose.com/slides/cpp/aspose.slides.effects/ifilloverlay/set_blend/) để điều khiển cách hai lớp đổ màu kết hợp.
 
-Ví dụ giữ lại hình chữ nhật màu xanh gốc để so sánh. Nó áp dụng lớp phủ màu san hô đặc lên một bản sao, sau đó chỉ thay đổi chế độ pha trộn trên bản sao tiếp theo. Ở bản sao cuối cùng, [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) loại bỏ lớp phủ để hiển thị lại màu nền gốc.
+Ví dụ giữ nguyên hình chữ nhật xanh gốc để so sánh. Nó áp dụng một lớp phủ màu san hô đặc vào một bản sao, sau đó chỉ thay đổi chế độ hòa trộn trên bản sao tiếp theo. Ở bản sao cuối cùng, [DisableFillOverlayEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/disablefilloverlayeffect/) loại bỏ lớp phủ để lộ lại lớp đổ màu cơ bản.
 
 ```cpp
 #include <DOM/Effects/IFillOverlay.h>
@@ -466,20 +543,20 @@ removed->get_EffectFormat()->DisableFillOverlayEffect();
 presentation->Save(u"fill_overlay.pptx", SaveFormat::Pptx);
 ```
 
-Trong PowerPoint, `Multiply` làm tối hình chữ nhật màu xanh và `Screen` làm sáng nó. Sau khi lớp phủ bị xóa, hình chữ nhật cuối cùng khớp với hình gốc.
+Trong PowerPoint, `Multiply` làm tối hình chữ nhật xanh và `Screen` làm sáng nó. Sau khi lớp phủ bị xóa, hình chữ nhật cuối cùng giống hệt hình gốc.
 
 ![Bốn hình chữ nhật trong PowerPoint, từ trái sang phải: màu xanh gốc, tối hơn với Multiply, sáng hơn với Screen, và màu xanh lại sau khi xóa lớp phủ](fill_overlay_comparison.png)
 
 ## **Câu hỏi thường gặp**
 
-**Có thể áp dụng nhiều hiệu ứng cho cùng một hình dạng không?**
+**Tôi có thể áp dụng nhiều hiệu ứng cho cùng một hình dạng không?**
 
-Có, bạn có thể kết hợp các hiệu ứng khác nhau, chẳng hạn như bóng, phản chiếu và hào quang, trên một hình dạng duy nhất để tạo ra diện mạo động hơn.
+Có, bạn có thể kết hợp các hiệu ứng khác nhau, chẳng hạn như bóng, phản chiếu và phát sáng, trên một hình dạng duy nhất để tạo ra một giao diện năng động hơn.
 
 **Tôi có thể áp dụng hiệu ứng cho những hình dạng nào?**
 
-Bạn có thể áp dụng hiệu ứng cho nhiều loại hình dạng, bao gồm các hình tự động, biểu đồ, bảng, ảnh, đối tượng SmartArt, đối tượng OLE và nhiều hơn nữa.
+Bạn có thể áp dụng hiệu ứng cho nhiều loại hình dạng, bao gồm autoshapes, biểu đồ, bảng, hình ảnh, đối tượng SmartArt, đối tượng OLE và nhiều hơn nữa.
 
-**Có thể áp dụng hiệu ứng cho các hình dạng được nhóm không?**
+**Tôi có thể áp dụng hiệu ứng cho các hình dạng được nhóm không?**
 
-Có, bạn có thể áp dụng hiệu ứng cho các hình dạng đã được nhóm. Hiệu ứng sẽ được áp dụng cho toàn bộ nhóm.
+Có, bạn có thể áp dụng hiệu ứng cho các hình dạng được nhóm. Hiệu ứng sẽ áp dụng cho toàn bộ nhóm.

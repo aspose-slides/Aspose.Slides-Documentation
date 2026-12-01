@@ -9,26 +9,26 @@ keywords:
 - 阴影效果
 - 反射效果
 - 辉光效果
-- 柔化边缘效果
+- 柔和边缘效果
 - 效果格式
 - PowerPoint
 - 演示文稿
 - Python
 - Java
 - Aspose.Slides
-description: "使用 Aspose.Slides for Python via Java，对 PPT 和 PPTX 文件进行高级形状效果转换——在几秒钟内创建惊艳且专业的幻灯片。"
+description: "使用 Aspose.Slides for Python via Java 为您的 PPT 和 PPTX 文件添加高级形状效果——在几秒钟内创建惊艳、专业的幻灯片。"
 ---
 ## **介绍**
 
-虽然 PowerPoint 中的效果可用于让形状突出，但它们不同于 [填充](/slides/zh/python-java/shape-formatting/#gradient-fill) 或轮廓。使用 PowerPoint 效果，您可以在形状上创建逼真的反射，扩散形状的辉光等。
+虽然 PowerPoint 中的效果可用于使形状脱颖而出，但它们不同于 [填充](/slides/zh/python-java/shape-formatting/#gradient-fill) 或轮廓。使用 PowerPoint 效果，您可以在形状上创建逼真的反射、扩散形状的辉光等。
 
 ![形状效果](shape-effect.png)
 
 PowerPoint 提供六种可应用于形状的效果。您可以对形状应用一种或多种效果。
 
-某些效果组合看起来比其他组合更好。因此，PowerPoint 在 **Preset** 下提供选项。Preset 选项是两种或多种已知效果良好组合。通过选择预设，您无需花时间测试或组合不同效果以找到合适的组合。
+某些效果组合比其他组合更好看。为此，PowerPoint 在 **Preset** 下提供了选项。这些预设选项是已知外观良好的两种或更多效果的组合。通过选择预设，您无需花时间测试或组合不同的效果来寻找合适的组合。
 
-Aspose.Slides 在 [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) 类下提供属性和方法，允许您对 PowerPoint 演示文稿中的形状应用相同的效果。
+Aspose.Slides 在 [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) 类下提供属性和方法，允许您在 PowerPoint 演示文稿中对形状应用相同的效果。
 
 ## **应用阴影效果**
 
@@ -36,9 +36,9 @@ Aspose.Slides for Python via Java 支持形状的外部和内部阴影。您可�
 
 ### **应用外部阴影**
 
-使用外部阴影使卡片或面板在幻灯片背景下突出。阴影超出形状的边缘，营造形状悬浮在幻灯片上的感觉。调整其颜色、方向、距离和模糊半径，以匹配模板的光照和样式。
+使用外部阴影使卡片或面板在幻灯片背景上突出。阴影延伸到形状边缘之外，营造形状在幻灯片上方的感觉。调整其颜色、方向、距离和模糊半径，以匹配模板的光照和样式。
 
-以下 Python 代码演示如何对矩形应用 [外部阴影效果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect)：
+此 Python 代码演示如何将 [外部阴影效果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) 应用于矩形：
 
 ```python
 import jpype
@@ -67,11 +67,11 @@ finally:
 
 ![阴影效果](shadow_effect.png)
 
-#### **形状旋转时控制阴影方向**
+#### **在形状旋转时控制阴影方向**
 
-默认情况下，外部阴影会随形状旋转。若要使不同旋转角度的形状看起来从相同方向受光，请将 [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) 设置为 `False`，并使用 [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) 为它们的阴影指定相同的方向。
+默认情况下，外部阴影会随形状旋转。要使不同旋转的形状看起来从同一方向受光，请以 `False` 调用 [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) 并使用 [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) 为它们的阴影设置相同的方向。
 
-示例创建了两个蓝色箭头，带有向右偏移 42 点的灰色阴影（0°）。随后复制幻灯片并将两个箭头顺时针旋转 90°。
+示例创建了两个蓝色箭头，带有向右偏移 42 点（0°）的灰色阴影。然后复制幻灯片并将两个箭头顺时针旋转 90°。
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-在第二张幻灯片上，左侧箭头的阴影向下投射，而右侧箭头的阴影仍向右。两者的配置方向均保持为 0°。
+在第二张幻灯片中，左侧箭头的阴影向下投射，而右侧箭头的阴影仍向右投射。两个阴影的配置方向均保持为 0°。
 
-![PowerPoint 在 90° 旋转前后的渲染。两个阴影均起始在右侧。旋转后，左侧箭头的阴影移动到下方，右侧箭头的阴影仍在右侧。](arrow-shadow-rotation.png)
+![PowerPoint 在 90° 旋转前后的渲染。两个阴影最初在右侧，旋转后左箭头的阴影移至下方，右箭头的阴影仍在右侧。](arrow-shadow-rotation.png)
 
 ### **应用内部阴影**
 
-在还原模板的视觉样式时，使用内部阴影可为卡片或面板营造凹陷效果。外部阴影伸展至形状外部，使其看起来凸起；而内部阴影则在边缘内部进行遮蔽。
+在复现场景模板的视觉样式时，使用内部阴影为卡片或面板提供凹陷外观。外部阴影延伸到形状之外，使其看起来凸起，而内部阴影则对其边缘内部进行阴影处理。
 
-调用 [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect)，随后配置由 [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) 返回的阴影。较大的模糊半径值会产生更柔和的边缘。
+调用 [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect)，然后配置通过 [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) 返回的阴影。更大的模糊半径值会产生更柔和的边缘。
 
-以下 Python 示例创建一个浅蓝色卡片，带有深灰色内部阴影，并将其保存为 PPTX 文件。阴影方向为 225 度，距离为 7 点，模糊半径为 6 点：
+此 Python 示例创建一个淡蓝色卡片，带有深灰色内部阴影，并将其保存为 PPTX 文件。阴影方向为 225 度，距离为 7 点，模糊半径为 6 点：
 
 ```python
 import jpype
@@ -156,15 +156,15 @@ finally:
     presentation.dispose()
 ```
 
-![带内部阴影的浅蓝色矩形](inner_shadow_effect.png)
+![带内部阴影的淡蓝色矩形](inner_shadow_effect.png)
 
 要移除内部阴影，请在形状的 effect format 上调用 [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect)。
 
-### **应用、切换和移除预设阴影**
+### **应用、修改和移除预设阴影**
 
-调用 [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect)，随后使用 [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) 选择一个 [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/)。要切换样式，可在同一形状上更改预设。调用 [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) 可在保留填充和轮廓的同时移除阴影。
+调用 [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect)，然后使用 [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) 选择 [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/)。要切换样式，可在同一形状上更改预设。调用 [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) 可在保留填充和轮廓的情况下移除阴影。
 
-示例在每个阶段克隆矩形，以便在同一幻灯片上并排比较四种状态。两个阴影均偏移 10 点。225° 的方向使第一个阴影位于矩形的左上方，45° 的方向使第二个阴影位于右下方。
+示例在每个阶段克隆矩形，以便您在一张幻灯片上并排比较四种状态。两个阴影均偏移 10 点。225° 的方向将第一个阴影放在矩形的左上方。45° 的方向将第二个阴影放在右下方。
 
 ```python
 import jpype
@@ -216,15 +216,15 @@ finally:
     presentation.dispose()
 ```
 
-| 原始 | 第一个预设 | 第二个预设 | 删除后 |
+| 原始 | 第一个预设 | 第二个预设 | 移除后 |
 | :---: | :---: | :---: | :---: |
-| ![没有阴影](preset_shadow_original.png) | ![左上投影](preset_shadow_top_left.png) | ![右下投影](preset_shadow_bottom_right.png) | ![删除后无阴影](preset_shadow_removed.png) |
+| ![无阴影](preset_shadow_original.png) | ![左上投影阴影](preset_shadow_top_left.png) | ![右下投影阴影](preset_shadow_bottom_right.png) | ![移除后无阴影](preset_shadow_removed.png) |
 
 ## **应用反射效果**
 
-在 Aspose.Slides for Python via Java 中应用反射效果时，您可以为形状添加镜面反射，并调整距离、透明度和大小等参数。此效果通过赋予形状更精致、专业的外观来提升演示文稿的美感。使用简短代码即可轻松实现，可快速在多个元素上应用以保持设计一致性。
+要在 Aspose.Slides for Python via Java 中应用反射效果，您可以为形状添加类似镜面的反射，并调整距离、透明度和大小等参数。此效果通过为形状提供更精致、专业的外观来提升演示文稿的美感。实现简单，只需几行代码，即可快速在多个元素上应用，实现一致的设计。
 
-以下 Python 代码演示如何对形状应用 [reflection effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect)：
+此 Python 代码演示如何将 [反射效果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) 应用于形状：
 
 ```python
 import jpype
@@ -253,11 +253,72 @@ finally:
 
 ![反射效果](reflection_effect.png)
 
+### **控制反射淡化**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) 和 [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) 指定淡化的 **起始位置** 和 **结束位置**，以渐变距离的百分比表示。[setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) 和 [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) 指定在这些位置的反射 **不透明度**。例如，位置为 0% 和 50%，不透明度为 80% 和 0% 时，反射在 80% 不透明度开始，并在渐变一半时完全透明。
+
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) 设置反射相对于形状的偏移角度。[setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) 设置不透明度变化的角度。示例将所有五个反射放置在各自矩形下方，并保持其缩放、距离和模糊相同。
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # 起始位置（%），结束位置（%），起始不透明度（%），结束不透明度（%），淡化角度（度）。
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![一行中五个带标签的矩形。前四个反射向下淡化，最后一个向右淡化。](reflection_fade.png)
+
+插图从左到右显示了五种设置。
+
+- **基线。** 不透明度在反射的整个高度上从 80% 降至 0%。
+- **后起。** 上半部分保持 80% 不透明度，淡化在下半途中开始。
+- **前结束。** 反射在下半部途中达到 0% 不透明度，下半部透明。
+- **不同不透明度。** 淡化跨越整个高度，起始不透明度为 50%，结束为 25%，因此底部边缘仍可见。
+- **水平淡化。** 将最右侧矩形与最左侧的基线进行比较。两个反射都向下偏移 90°。将淡化角度从 90° 改为 0°，渐变会向右倾斜。
+
 ## **应用辉光效果**
 
-在 Aspose.Slides for Python via Java 中对形状应用辉光效果时，您可以在形状周围添加柔和、发光的光晕，并调整颜色和大小等属性。此效果有助于突出形状，为演示文稿增添吸引人、醒目的视觉元素。只需少量代码即可轻松实现，提升幻灯片的整体外观。
+要在 Aspose.Slides for Python via Java 中为形状应用辉光效果，您可以在形状周围添加柔和、发光的光晕，并调整颜色和大小等属性。此效果有助于突出形状，并为演示文稿添加吸引人、醒目的视觉元素。实现简便，只需少量代码，即可提升幻灯片的整体外观。
 
-以下 Python 代码演示如何对形状应用 [glow effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect)：
+此 Python 代码演示如何将 [辉光效果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) 应用于形状：
 
 ```python
 import jpype
@@ -285,11 +346,11 @@ finally:
 
 ![辉光效果](glow_effect.png)
 
-## **应用柔化边缘效果**
+## **应用柔和边缘效果**
 
-在 Aspose.Slides for Python via Java 中应用柔化边缘效果时，您可以在形状的边缘创建平滑、模糊的过渡。此效果增添更细腻、精致的外观，适用于需要柔和外形的设计。您可以轻松调节半径等参数，以在演示文稿的各种形状上实现所需效果。
+要在 Aspose.Slides for Python via Java 中应用柔和边缘效果，您可以在形状边缘创建平滑、模糊的过渡。此效果增添更细腻、精致的外观，适用于需要柔和、柔软外观的设计。您可以轻松调整半径等参数，以在演示文稿的各种形状上实现所需效果。
 
-以下 Python 代码演示如何对形状应用 [soft edges effect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect)：
+此 Python 代码演示如何将 [柔和边缘效果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) 应用于形状：
 
 ```python
 import jpype
@@ -313,19 +374,19 @@ finally:
     presentation.dispose()
 ```
 
-![柔化边缘效果](soft_edges_effect.png)
+![柔和边缘效果](soft_edges_effect.png)
 
 ## **应用模糊效果**
 
-使用形状模糊可在保持形状可编辑的前提下柔化其填充和轮廓。对形状的 effect format 调用 [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect)。半径以点为单位（1/72 英寸）：使用非负值，值越大模糊程度越强。半径为零时外观保持不变。
+使用形状模糊可在保持形状可编辑的情况下软化其填充和轮廓。对形状的 effect format 调用 [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect)。半径以点为单位（1/72 英寸）：使用非负值，值越大模糊程度越强。半径为零时外观保持不变。
 
-[getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) 设置控制效果的可见范围。设置为 `False` 时，模糊被裁剪到原始绘制范围，包括轮廓；设置为 `True` 时，模糊可延伸超出该范围。两种设置均不改变形状的位置或尺寸。
+[getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) 设置控制效果的可见范围。设置为 `False` 时，模糊被裁剪到原始绘制范围（包括轮廓）。设置为 `True` 时，模糊可超出该范围。两种设置都不改变形状的位置或尺寸。
 
-以下比较始终使用相同的填充、轮廓和形状尺寸。顶部行使用 `grow = False`；底部行使用 `grow = True`。
+下面的比较在整个过程中使用相同的填充、轮廓和形状尺寸。顶部行使用 `grow = False`；底部行使用 `grow = True`。
 
-![原始矩形与模糊半径 5 和 15 点的比较，分别在禁用和启用 grow 时](shape_blur_comparison.png)
+![原始矩形与 5 点和 15 点模糊半径的比较，分别在 grow 禁用和启用情况下](shape_blur_comparison.png)
 
-以下 Python 示例创建一个橙色矩形并配深蓝色轮廓，先应用 5 点模糊，然后再次调用 [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) 将其更新为 15 点模糊。它保存了两个模糊状态，然后调用 [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) 并保存未模糊的形状。
+此 Python 示例创建一个橙色矩形，配以深蓝色轮廓，先应用 5 点模糊，然后再次调用 [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) 将其更新为 15 点模糊。它保存了两种模糊状态，然后调用 [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) 并保存无模糊的形状。
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-形状模糊同时影响填充和轮廓。柔化边缘效果仅淡化形状的边缘，而阴影模糊仅软化阴影。图像变换效果作用于图像内容；本示例直接对形状的 effect format 应用模糊，而不将形状转换为图像。
+形状模糊同时影响填充和轮廓。柔和边缘效果淡化形状的边缘，而阴影模糊仅软化阴影。图像转换效果作用于图像内容；本示例直接对形状的 effect format 应用模糊，而不将形状转换为图像。
 
-## **应用填充叠加**
+## **应用填充覆盖**
 
-形状的 [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) 方法返回其基本填充设置。调用 [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) 可添加第二层填充。对由 [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) 返回的叠加层使用 [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) 来设置叠加颜色。其 [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) 方法接受一个 [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) 值，以控制两种填充的组合方式。
+形状的 [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) 方法返回其基本填充设置。调用 [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) 可添加第二层填充。对由 [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) 返回的覆盖层使用 [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) 来设置覆盖颜色。其 [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) 方法接受一个 [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) 值，用于控制两种填充的组合方式。
 
-示例保留原始蓝色矩形用于比较。它在副本上应用实色珊瑚叠加，然后在下一个副本仅更改混合模式。最后一个副本中，调用 [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) 移除叠加以显示基础填充。
+示例保留原始蓝色矩形用于比较。它对复制品应用纯色珊瑚覆盖，然后在下一个复制品上仅更改混合模式。最后一个复制品调用 [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) 移除覆盖，以显示基础填充。
 
 ```python
 import jpype
@@ -408,15 +469,15 @@ finally:
     presentation.dispose()
 ```
 
-在 PowerPoint 中，`Multiply` 使蓝色矩形变暗，`Screen` 使其变亮。叠加被移除后，最后的矩形与原始矩形相同。
+在 PowerPoint 中，`Multiply` 会使蓝色矩形变暗，`Screen` 会使其变亮。覆盖被移除后，最后的矩形与原始矩形相同。
 
-![PowerPoint 中的四个矩形，从左至右：原始蓝色、使用 Multiply 加深、使用 Screen 加亮以及移除叠加后再次显示蓝色](fill_overlay_comparison.png)
+![PowerPoint 中的四个矩形，从左到右：原始蓝色、使用 Multiply 变暗、使用 Screen 变亮、移除覆盖后再次为蓝色](fill_overlay_comparison.png)
 
 ## **常见问题**
 
-**我可以对同一个形状应用多个效果吗？**
+**我可以对同一形状应用多个效果吗？**
 
-是的，您可以在单个形状上组合不同的效果，如阴影、反射和辉光，以创建更具动感的外观。
+是的，您可以在单个形状上组合不同的效果，如阴影、反射和辉光，以创建更具动态感的外观。
 
 **我可以对哪些形状应用效果？**
 
@@ -424,4 +485,4 @@ finally:
 
 **我可以对组合形状应用效果吗？**
 
-是的，您可以对组合形状应用效果。该效果将作用于整个组。
+是的，您可以对组合形状应用效果。该效果将应用于整个组合。

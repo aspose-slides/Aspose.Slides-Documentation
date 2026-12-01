@@ -15,29 +15,29 @@ keywords:
 - prezentacja
 - Java
 - Aspose.Slides
-description: "Przekształć swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów wykorzystując Aspose.Slides dla Javy — twórz wyraziste, profesjonalne slajdy w kilka sekund."
+description: "Transformuj swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu Aspose.Slides for Java — twórz efektowne, profesjonalne slajdy w kilka sekund."
 ---
-## **Wprowadzenie**
+## **Wstęp**
 
-Podczas gdy efekty w PowerPoint mogą być używane do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/java/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozprzestrzeniać poświatę kształtu itp.
+Podczas gdy efekty w PowerPoint mogą być używane do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/java/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia kształtu, rozprzestrzeniać poświatę kształtu itp.
 
-![Efekt kształtu](shape-effect.png)
+![Shape effect](shape-effect.png)
 
 PowerPoint udostępnia sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
 
-Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint oferuje opcje w sekcji **Preset**. Opcje Preset to kombinacje dwóch lub więcej efektów, które wiadomo, że wyglądają dobrze. Dzięki temu, wybierając preset, nie będziesz musiał marnować czasu na testowanie lub łączenie różnych efektów w poszukiwaniu dobrej kombinacji.
+Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint udostępnia opcje w sekcji **Preset**. Opcje Preset to kombinacje dwóch lub więcej efektów, które są uważane za estetyczne. W ten sposób, wybierając preset, nie musisz marnować czasu na testowanie lub łączenie różnych efektów w celu znalezienia ładnej kombinacji.
 
 Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/), które pozwalają zastosować te same efekty do kształtów w prezentacjach PowerPoint.
 
 ## **Zastosowanie efektu cienia**
 
-Aspose.Slides for Java obsługuje cienie zewnętrzne i wewnętrzne dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby pasowały do projektu Twojej prezentacji.
+Aspose.Slides for Java obsługuje cienie zewnętrzne i wewnętrzne dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby pasowały do projektu prezentacji.
 
-### **Zastosowanie zewnętrznego cienia**
+### **Zastosowanie cienia zewnętrznego**
 
-Użyj zewnętrznego cienia, aby karta lub panel wyróżniały się na tle slajdu. Cień rozciąga się poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony nad slajdem. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
+Użyj cienia zewnętrznego, aby karta lub panel wyróżniały się na tle slajdu. Cień wykracza poza krawędzie kształtu, tworząc wrażenie, że kształt jest wypoczątkowany nad slajdem. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
 
-Ten kod Java pokazuje, jak zastosować [outer shadow effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) do prostokąta:
+Ten kod Java pokazuje, jak zastosować [efekt cienia zewnętrznego](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getOuterShadowEffect--) do prostokąta:
 
 ```java
 import com.aspose.slides.*;
@@ -59,11 +59,11 @@ try {
 }
 ```
 
-![Efekt cienia](shadow_effect.png)
+![Shadow effect](shadow_effect.png)
 
 #### **Kontrola kierunku cienia przy rotacji kształtu**
 
-Domyślnie zewnętrzny cień obraca się razem z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tego samego kierunku, wywołaj [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) z wartością `false` i użyj [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-), aby nadać ich cieniom ten sam kierunek.
+Domyślnie cień zewnętrzny obraca się wraz z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tego samego kierunku, wywołaj [setRotateShadowWithShape](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setRotateShadowWithShape-boolean-) z wartością `false` i użyj [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ioutershadow/#setDirection-float-), aby nadać ich cieniom ten sam kierunek.
 
 Przykład tworzy dwie niebieskie strzałki z szarymi cieniami przesuniętymi o 42 punkty w prawo (0°). Następnie duplikuje slajd i obraca obie strzałki o 90° zgodnie z ruchem wskazówek zegara.
 
@@ -105,15 +105,15 @@ try {
 
 Na drugim slajdzie lewa strzałka rzuca cień w dół, podczas gdy prawa strzałka nadal rzuca cień w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
 
-![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej stronie. Po obrocie cień przesuwa się pod lewą strzałkę i pozostaje po prawej od prawej strzałki.](arrow-shadow-rotation.png)
+![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej. Po obrocie cień przesuwa się pod lewą strzałkę i pozostaje po prawej stronie prawej strzałki.](arrow-shadow-rotation.png)
 
-### **Zastosowanie wewnętrznego cienia**
+### **Zastosowanie cienia wewnętrznego**
 
-Podczas odtwarzania stylu wizualnego szablonu użyj wewnętrznego cienia, aby nadać karcie lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wydaje się podniesiony, podczas gdy wewnętrzny cień przyciemnia wnętrze jego krawędzi.
+Podczas odtwarzania stylizacji wizualnej szablonu użyj cienia wewnętrznego, aby nadać karcie lub panelowi wklęsły wygląd. Cień zewnętrzny rozciąga się poza kształt, sprawiając, że wygląda na wypoczątkowany, natomiast cień wewnętrzny przyciemnia wnętrze jego krawędzi.
 
 Wywołaj [enableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#enableInnerShadowEffect--), a następnie skonfiguruj cień zwrócony przez [getInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getInnerShadowEffect--). Większe wartości promienia rozmycia dają miększe krawędzie.
 
-Ten przykład Java tworzy jasnoniebieską kartę z ciemnoszarym wewnętrznym cieniem i zapisuje ją jako plik PPTX. Kierunek cienia wynosi 225 stopni, odległość 7 punktów, a promień rozmycia 6 punktów:
+Ten przykład w Javie tworzy jasnoniebieską kartę z ciemnoszarym cieniem wewnętrznym i zapisuje ją jako plik PPTX. Kierunek cienia wynosi 225 stopni, odległość to 7 punktów, a promień rozmycia to 6 punktów:
 
 ```java
 import com.aspose.slides.*;
@@ -141,15 +141,15 @@ try {
 }
 ```
 
-![Jasnoniebieski prostokąt z wewnętrznym cieniem](inner_shadow_effect.png)
+![Jasnoniebieski prostokąt z cieniem wewnętrznym](inner_shadow_effect.png)
 
-Aby usunąć wewnętrzny cień, wywołaj [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) na formacie efektu kształtu.
+Aby usunąć cień wewnętrzny, wywołaj [disableInnerShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#disableInnerShadowEffect--) w formacie efektu kształtu.
 
-### **Zastosowanie, zmiana i usunięcie ustawionego cienia**
+### **Zastosowanie, zmiana i usunięcie presetowego cienia**
 
-Wywołaj [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) i użyj [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-) do wybrania [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--) aby usunąć cień, zachowując wypełnienie i kontur.
+Wywołaj [enablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enablePresetShadowEffect--) i użyj [setPreset](https://reference.aspose.com/slides/java/com.aspose.slides/ipresetshadow/#setPreset-int-), aby wybrać [PresetShadowType](https://reference.aspose.com/slides/java/com.aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [disablePresetShadowEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disablePresetShadowEffect--), aby usunąć cień, zachowując wypełnienie i obrys.
 
-Przykład pokazuje cztery etapy obok siebie na jednym slajdzie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° umieszcza drugi poniżej i po prawej.
+Ten przykład pokazuje cztery etapy obok siebie na jednym slajdzie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° umieszcza drugi poniżej i po prawej stronie.
 
 ```java
 import com.aspose.slides.*;
@@ -196,13 +196,13 @@ try {
 
 | Oryginalny | Pierwszy preset | Drugi preset | Po usunięciu |
 | :---: | :---: | :---: | :---: |
-| ![Brak cienia](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
+| ![Brak cienia](preset_shadow_original.png) | ![Cień w lewym górnym rogu](preset_shadow_top_left.png) | ![Cień w prawym dolnym rogu](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
 
 ## **Zastosowanie efektu odbicia**
 
-Aby zastosować efekt odbicia w Aspose.Slides for Java, możesz dodać lustrzane odbicie do kształtów, regulując parametry takie jak odległość, przejrzystość i rozmiar. Ten efekt podnosi estetykę Twoich prezentacji, nadając kształtom bardziej dopracowany i wyrafinowany wygląd. Łatwo go wdrożyć przy użyciu prostego kodu, umożliwiając szybkie zastosowanie w wielu elementach dla spójnego projektu.
+Aby zastosować efekt odbicia w Aspose.Slides for Java, możesz dodać lustrzane odbicie do kształtów, dostosowując parametry takie jak odległość, przezroczystość i rozmiar. Efekt ten podnosi estetykę prezentacji, nadając kształtom bardziej dopracowany i wyrafinowany wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, umożliwiając szybkie zastosowanie na wielu elementach w celu uzyskania spójnego projektu.
 
-Ten kod Java pokazuje, jak zastosować [reflection effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) do kształtu:
+Ten kod Java pokazuje, jak zastosować [efekt odbicia](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getReflectionEffect--) do kształtu:
 
 ```java
 import com.aspose.slides.*;
@@ -226,11 +226,70 @@ try {
 
 ![Efekt odbicia](reflection_effect.png)
 
+### **Kontrola zanikania odbicia**
+
+[setStartPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartPosAlpha-float-) i [setEndPosAlpha](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndPosAlpha-float-) określają **gdzie** zaczyna się i kończy zanikanie, jako procenty odległości wzdłuż gradientu. [setStartReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setStartReflectionOpacity-float-) i [setEndReflectionOpacity](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setEndReflectionOpacity-float-) określają **jak nieprzezroczyste** jest odbicie w tych pozycjach. Na przykład, przy pozycjach 0 % i 50 % oraz nieprzezroczystościach 80 % i 0 %, odbicie zaczyna się z 80 % nieprzezroczystości i staje się całkowicie przezroczyste w połowie gradientu.
+
+[setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setDirection-float-) ustawia kąt, pod jakim odbicie jest przesunięte względem kształtu. [setFadeDirection](https://reference.aspose.com/slides/java/com.aspose.slides/ireflection/#setFadeDirection-float-) ustawia kąt, wzdłuż którego zmienia się nieprzezroczystość. Przykład umieszcza wszystkie pięć odbić pod ich prostokątami i zachowuje ich skalę, odległość oraz rozmycie niezmienione.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    // Pozycja początkowa (%), pozycja końcowa (%), nieprzezroczystość początkowa (%), nieprzezroczystość końcowa (%), kąt zanikania (stopnie).
+    int[][] settings = {
+        {0, 100, 80, 0, 90},
+        {50, 100, 80, 0, 90},
+        {0, 50, 80, 0, 90},
+        {0, 100, 50, 25, 90},
+        {0, 100, 80, 0, 0}
+    };
+
+    for (int i = 0; i < settings.length; i++) {
+        int[] fade = settings[i];
+        int x = 16 + 144 * i;
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+        shape.getEffectFormat().enableReflectionEffect();
+        IReflection reflection = shape.getEffectFormat().getReflectionEffect();
+        reflection.setRectangleAlign(RectangleAlignment.Bottom);
+        reflection.setDirection(90);
+        reflection.setDistance(6);
+        reflection.setScaleHorizontal(100);
+        reflection.setScaleVertical(-100);
+        reflection.setBlurRadius(0);
+        reflection.setStartPosAlpha(fade[0]);
+        reflection.setEndPosAlpha(fade[1]);
+        reflection.setStartReflectionOpacity(fade[2]);
+        reflection.setEndReflectionOpacity(fade[3]);
+        reflection.setFadeDirection(fade[4]);
+    }
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Pięć opisanych prostokątów w jednym rzędzie. Pierwsze cztery odbicia zanikają w dół, a ostatnie zanika w prawo.](reflection_fade.png)
+
+Ilustracja przedstawia pięć ustawień od lewej do prawej.
+
+- **Podstawowe.** Nieprzezroczystość maleje z 80 % do 0 % na pełnej wysokości odbicia.
+- **Późniejsze rozpoczęcie.** Górna połowa pozostaje przy 80 % nieprzezroczystości. Zanikanie zaczyna się w połowie.
+- **Wcześniejsze zakończenie.** Odbicie osiąga 0 % nieprzezroczystości w połowie wysokości, pozostawiając dolną połowę przezroczystą.
+- **Różne nieprzezroczystości.** Zanikanie obejmuje pełną wysokość, zaczynając od 50 % nieprzezroczystości i kończąc na 25 %, więc dolna krawędź pozostaje widoczna.
+- **Poziome zanikanie.** Porównaj ostatni prostokąt z podstawowym po lewej. Oba odbicia są przesunięte w dół o 90°. Zmiana kąta zanikania z 90° na 0° powoduje, że gradient skierowany jest w prawo.
+
 ## **Zastosowanie efektu poświaty**
 
-Aby zastosować efekt poświaty do kształtu w Aspose.Slides for Java, możesz dodać miękką, świetlącą aurę wokół kształtów, regulując właściwości takie jak kolor i rozmiar. Ten efekt pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający wzrok element wizualny do Twojej prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, podnosząc ogólny wygląd slajdów.
+Aby zastosować efekt poświaty do kształtu w Aspose.Slides for Java, możesz dodać miękką, świetlistą aurę wokół kształtów, dostosowując właściwości takie jak kolor i rozmiar. Efekt ten pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający uwagę element wizualny do prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, podnosząc ogólny wygląd slajdów.
 
-Ten kod Java pokazuje, jak zastosować [glow effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) do kształtu:
+Ten kod Java pokazuje, jak zastosować [efekt poświaty](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getGlowEffect--) do kształtu:
 
 ```java
 import com.aspose.slides.*;
@@ -255,9 +314,9 @@ try {
 
 ## **Zastosowanie efektu miękkich krawędzi**
 
-Aby zastosować efekt miękkich krawędzi w Aspose.Slides for Java, możesz stworzyć płynne, rozmyte przejście wokół brzegów kształtu. Ten efekt dodaje subtelny i wyrafinowany wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Łatwo możesz dostosować parametry, takie jak promień, aby uzyskać pożądany efekt w różnych kształtach w swojej prezentacji.
+Aby zastosować efekt miękkich krawędzi w Aspose.Slides for Java, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Efekt ten dodaje subtelniejszy i bardziej wyrafinowany wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Możesz łatwo dostosować parametry, takie jak promień, aby uzyskać pożądany efekt na różnych kształtach w prezentacji.
 
-Ten kod Java pokazuje, jak zastosować [soft edges effect](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) do kształtu:
+Ten kod Java pokazuje, jak zastosować [efekt miękkich krawędzi](https://reference.aspose.com/slides/java/com.aspose.slides/effectformat/#getSoftEdgeEffect--) do kształtu:
 
 ```java
 import com.aspose.slides.*;
@@ -280,15 +339,15 @@ try {
 
 ## **Zastosowanie efektu rozmycia**
 
-Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, zachowując jednocześnie możliwość edycji kształtu. Wywołaj [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) na formacie efektu kształtu. Promień jest mierzony w punktach (1/72 cala): użyj wartości nieujemnej, przy czym większe wartości dają silniejsze rozmycie. Promień równy zero pozostawia wygląd niezmieniony.
+Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i obrys kształtu, jednocześnie pozostawiając kształt edytowalny. Wywołaj [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-) w formacie efektu kształtu. Promień jest mierzony w punktach (1/72 cala): użyj nieujemnej wartości, przy czym większe wartości dają silniejsze rozmycie. Promień zero pozostawia wygląd niezmieniony.
 
-Ustawienie [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) kontroluje widoczne granice efektu. Przy `false` rozmycie jest przycinane do oryginalnych pomalowanych granic, włącznie z konturem. Przy `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
+Ustawienie [getGrow](https://reference.aspose.com/slides/java/com.aspose.slides/iblur/#getGrow--) kontroluje widoczne granice efektu. Z wartością `false` rozmycie jest przycinane do pierwotnych granic malowania, w tym obrysu. Z wartością `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia położenia ani wymiarów kształtu.
 
-Poniższe porównanie używa tego samego wypełnienia, konturu i wymiarów kształtu w całej demonstracji. Górny wiersz używa `grow = false`; dolny wiersz używa `grow = true`.
+Poniższe porównanie używa tego samego wypełnienia, obrysu i wymiarów kształtu w całym zestawie. Górny wiersz używa `grow = false`; dolny wiersz używa `grow = true`.
 
 ![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, przy wyłączonym i włączonym grow](shape_blur_comparison.png)
 
-Ten przykład Java tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie 5 punktów, a następnie aktualizuje je do 15 punktów, ponownie wywołując [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Zapisuje oba stany rozmyte, a potem wywołuje [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) i zapisuje kształt bez rozmycia.
+Ten przykład w Javie tworzy pomarańczowy prostokąt z ciemnoniebieskim obrysem, stosuje rozmycie o promieniu 5 punktów, a następnie aktualizuje do rozmycia 15‑punktowego, ponownie wywołując [setBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#setBlurEffect-double-boolean-). Zapisuje oba rozmyte stany, a potem wywołuje [disableBlurEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableBlurEffect--) i zapisuje kształt bez rozmycia.
 
 ```java
 import com.aspose.slides.*;
@@ -318,13 +377,13 @@ try {
 }
 ```
 
-Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi przygasa krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektu kształtu, bez konwertowania kształtu na obraz.
+Rozmycie kształtu wpływa jednocześnie na wypełnienie i obrys. Efekt miękkich krawędzi rozmywa krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty przekształcenia obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektu kształtu, bez konwertowania kształtu na obraz.
 
 ## **Zastosowanie nakładki wypełnienia**
 
-Metoda [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) kształtu zwraca jego bazowe ustawienia wypełnienia. Wywołaj [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) aby dodać drugie wypełnienie. Użyj [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) na nakładce zwróconej przez [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) aby ustawić kolor nakładki. Jego metoda [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/), która kontroluje sposób łączenia dwóch wypełnień.
+Metoda [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getFillFormat--) kształtu zwraca jego podstawowe ustawienia wypełnienia. Wywołaj [enableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#enableFillOverlayEffect--) aby dodać drugie wypełnienie. Użyj [getFillFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#getFillFormat--) na nakładce zwróconej przez [getFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getFillOverlayEffect--) , aby ustawić kolor nakładki. Jej metoda [setBlend](https://reference.aspose.com/slides/java/com.aspose.slides/ifilloverlay/#setBlend-int-) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/java/com.aspose.slides/fillblendmode/) , która kontroluje sposób łączenia obu wypełnień.
 
-Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada na kopię jednolite wypełnienie koralowe, a następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
+Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolitą koralową nakładkę na kopię, następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii [disableFillOverlayEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#disableFillOverlayEffect--) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
 
 ```java
 import com.aspose.slides.*;
@@ -361,9 +420,9 @@ try {
 }
 ```
 
-W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt jest identyczny z oryginałem.
+W PowerPoint, `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt jest identyczny z oryginałem.
 
-![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony przez Multiply, rozjaśniony przez Screen i ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
+![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony za pomocą Multiply, rozjaśniony za pomocą Screen oraz ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
 
 ## **FAQ**
 
@@ -373,7 +432,7 @@ Tak, możesz łączyć różne efekty, takie jak cień, odbicie i poświata, na 
 
 **Do jakich kształtów mogę zastosować efekty?**
 
-Możesz stosować efekty do różnych kształtów, w tym automatycznych kształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
+Możesz stosować efekty do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
 
 **Czy mogę zastosować efekty do grupowanych kształtów?**
 

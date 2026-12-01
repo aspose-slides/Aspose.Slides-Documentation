@@ -16,29 +16,29 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Przekształć swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów używając Aspose.Slides dla .NET—twórz efektowne, profesjonalne slajdy w kilka sekund."
+description: "Przekształć swoje pliki PPT i PPTX za pomocą zaawansowanych efektów kształtów przy użyciu Aspose.Slides dla .NET — twórz efektowne, profesjonalne slajdy w kilka sekund."
 ---
 ## **Wprowadzenie**
 
-Podczas gdy efekty w programie PowerPoint mogą być użyte do wyróżnienia kształtu, różnią się od [wypełnień](/slides/pl/net/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozpraszać poświatę kształtu itp.
+Efekty w programie PowerPoint można używać, aby wyróżnić kształt, różnią się one jednak od [wypełnień](/slides/pl/net/shape-formatting/#gradient-fill) lub konturów. Korzystając z efektów PowerPoint, możesz tworzyć przekonujące odbicia na kształcie, rozprzestrzeniać poświatę kształtu itp.
 
 ![Efekt kształtu](shape-effect.png)
 
 PowerPoint oferuje sześć efektów, które można zastosować do kształtów. Możesz zastosować jeden lub więcej efektów do kształtu.
 
-Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint posiada opcje w sekcji **Preset**. Opcje Preset to zasadniczo znana, dobrze wyglądająca kombinacja dwóch lub więcej efektów. Dzięki temu, wybierając preset, nie musisz tracić czasu na testowanie lub łączenie różnych efektów w poszukiwaniu ładnej kombinacji.
+Niektóre kombinacje efektów wyglądają lepiej niż inne. Z tego powodu PowerPoint ma opcje w sekcji **Preset**. Opcje Preset to w zasadzie sprawdzona, estetyczna kombinacja dwóch lub więcej efektów. Dzięki temu, wybierając preset, nie musisz tracić czasu na testowanie lub łączenie różnych efektów w celu znalezienia ładnej kombinacji.
 
 Aspose.Slides udostępnia właściwości i metody w klasie [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/effectformat/), które pozwalają zastosować te same efekty do kształtów w prezentacjach PowerPoint.
 
 ## **Zastosowanie efektu cienia**
 
-Aspose.Slides for .NET obsługuje zewnętrzne i wewnętrzne cienie dla kształtów. Możesz dostosować ich kolor, kierunek, odległość oraz promień rozmycia, aby pasowały do projektu Twojej prezentacji.
+Aspose.Slides for .NET obsługuje zewnętrzne i wewnętrzne cienie dla kształtów. Możesz dostosować ich kolor, kierunek, odległość i promień rozmycia, aby dopasować je do projektu prezentacji.
 
 ### **Zastosowanie zewnętrznego cienia**
 
-Użyj zewnętrznego cienia, aby karta lub panel wyróżniły się na tle tła slajdu. Cień wykracza poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony nad slajdem. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
+Użyj zewnętrznego cienia, aby wyróżnić kartkę lub panel na tle slajdu. Cień rozciąga się poza krawędzie kształtu, tworząc wrażenie, że kształt jest podniesiony ponad slajd. Dostosuj jego kolor, kierunek, odległość i promień rozmycia, aby pasowały do oświetlenia i stylu szablonu.
 
-Ten kod C# pokazuje, jak zastosować [efekt zewnętrznego cienia](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) do prostokąta:
+Ten kod C# pokazuje, jak zastosować [outer shadow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/outershadoweffect/) do prostokąta:
 
 ```c#
 using System.Drawing;
@@ -59,9 +59,9 @@ presentation.Save("shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Efekt cienia](shadow_effect.png)
 
-#### **Kontrola kierunku cienia przy obrocie kształtu**
+#### **Sterowanie kierunkiem cienia przy obrocie kształtu**
 
-Domyślnie, [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) ma wartość `true`, więc cień obraca się wraz z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tego samego kierunku, ustaw tę właściwość na `false` i nadaj ich cieniom ten sam [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
+Domyślnie, [RotateShadowWithShape](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/rotateshadowwithshape/) ma wartość `true`, więc cień obraca się wraz z kształtem. Aby kształty o różnych obrotach wydawały się oświetlone z tej samej strony, ustaw tę właściwość na `false` i nadaj ich cieniom ten sam [Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ioutershadow/direction/).
 
 Przykład tworzy dwie strzałki z szarymi cieniami przesuniętymi w prawo (`Direction = 0`). Następnie duplikuje slajd i obraca obie strzałki o 90° zgodnie z ruchem wskazówek zegara.
 
@@ -97,17 +97,17 @@ foreach (var arrow in after.Shapes)
 presentation.Save("arrow_shadows.pptx", SaveFormat.Pptx);
 ```
 
-Na drugim slajdzie lewa strzałka rzuca swój cień w dół, podczas gdy prawa strzałka nadal rzuca cień w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
+Na drugim slajdzie lewa strzałka rzuca cień w dół, podczas gdy prawa strzałka nadal rzuca cień w prawo. Skonfigurowany kierunek pozostaje 0° dla obu cieni.
 
-![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej. Po obrocie cień przemieszcza się pod lewą strzałkę i pozostaje po prawej od prawej strzałki.](arrow-shadow-rotation.png)
+![Renderowanie PowerPoint przed i po obrocie o 90°. Oba cienie zaczynają się po prawej stronie. Po obrocie cień przechodzi pod lewą strzałkę i pozostaje po prawej stronie prawej strzałki.](arrow-shadow-rotation.png)
 
 ### **Zastosowanie wewnętrznego cienia**
 
-Podczas odtwarzania wizualnego stylu szablonu użyj wewnętrznego cienia, aby nadać karcie lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wydaje się podniesiony, podczas gdy wewnętrzny cień zacienia wnętrze jego krawędzi.
+Podczas odtwarzania wizualnego stylu szablonu użyj wewnętrznego cienia, aby nadać kartce lub panelowi wklęsły wygląd. Zewnętrzny cień rozciąga się poza kształt i sprawia, że wygląda on na podniesiony, natomiast wewnętrzny cień przyciemnia wewnętrzne krawędzie.
 
 Wywołaj [EnableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/enableinnershadoweffect/), a następnie skonfiguruj [InnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/innershadoweffect/). Większe wartości dają łagodniejsze krawędzie.
 
-Ten przykład C# tworzy jasnoniebieską kartę z ciemnoszarym wewnętrznym cieniem i zapisuje ją jako plik PPTX:
+Ten przykład C# tworzy jasnoniebieską kartkę z ciemnoszarym wewnętrznym cieniem i zapisuje ją jako plik PPTX:
 
 ```csharp
 using System.Drawing;
@@ -134,13 +134,13 @@ presentation.Save("inner_shadow_effect.pptx", SaveFormat.Pptx);
 
 ![Jasnoniebieski prostokąt z wewnętrznym cieniem](inner_shadow_effect.png)
 
-Aby usunąć wewnętrzny cień, wywołaj [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) na formacie efektów kształtu.
+Aby usunąć wewnętrzny cień, wywołaj [DisableInnerShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/disableinnershadoweffect/) na formacie efektu kształtu.
 
 ### **Zastosowanie, zmiana i usunięcie presetowego cienia**
 
-Wywołaj [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) i ustaw [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) na nazwany [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/) aby usunąć cień, zachowując wypełnienie i kontur.
+Wywołaj [EnablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablepresetshadoweffect/) i ustaw [Preset](https://reference.aspose.com/slides/net/aspose.slides.effects/ipresetshadow/preset/) na nazwany [PresetShadowType](https://reference.aspose.com/slides/net/aspose.slides/presetshadowtype/). Aby zmienić styl, zmień preset na tym samym kształcie. Wywołaj [DisablePresetShadowEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablepresetshadoweffect/), aby usunąć cień, zachowując wypełnienie i kontur.
 
-Ten przykład zachowuje kopię prostokąta na każdym etapie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° umieszcza drugi poniżej i po prawej stronie.
+Ten przykład utrzymuje kopię prostokąta na każdym etapie. Oba cienie są przesunięte o 10 punktów. Kierunek 225° umieszcza pierwszy cień powyżej i po lewej stronie prostokąta, a 45° drugi cień poniżej i po prawej.
 
 ```csharp
 using System.Drawing;
@@ -182,15 +182,15 @@ shape.TextFrame.Text = "No shadow";
 presentation.Save("preset_shadows.pptx", SaveFormat.Pptx);
 ```
 
-| Oryginalny | Pierwszy preset | Drugi preset | Po usunięciu |
+| Oryginał | Pierwszy preset | Drugi preset | Po usunięciu |
 | :---: | :---: | :---: | :---: |
-| ![Brak cienia](preset_shadow_original.png) | ![Cień w lewym górnym rogu](preset_shadow_top_left.png) | ![Cień w prawym dolnym rogu](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
+| ![Brak cienia](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Brak cienia po usunięciu](preset_shadow_removed.png) |
 
 ## **Zastosowanie efektu odbicia**
 
-Aby zastosować efekt odbicia w Aspose.Slides for .NET, możesz dodać lustrzane odbicie do kształtów, regulując parametry takie jak odległość, przezroczystość i rozmiar. Ten efekt podnosi estetykę Twoich prezentacji, nadając kształtom bardziej dopracowany i wyrafinowany wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, umożliwiając szybkie zastosowanie na wielu elementach w celu uzyskania spójnego projektu.
+Aby zastosować efekt odbicia w Aspose.Slides for .NET, możesz dodać lustrzane odbicie do kształtów, regulując parametry takie jak odległość, przezroczystość i rozmiar. Efekt ten podnosi estetykę prezentacji, nadając kształtom bardziej dopracowany i elegancki wygląd. Jest łatwy do wdrożenia przy użyciu prostego kodu, umożliwiając szybkie zastosowanie na wielu elementach dla spójnego projektu.
 
-Ten kod C# pokazuje, jak zastosować [efekt odbicia](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) do kształtu:
+Ten kod C# pokazuje, jak zastosować [reflection effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/reflectioneffect/) do kształtu:
 
 ```c#
 using Aspose.Slides;
@@ -211,11 +211,68 @@ presentation.Save("reflection_effect.pptx", SaveFormat.Pptx);
 
 ![Efekt odbicia](reflection_effect.png)
 
+### **Sterowanie zanikiem odbicia**
+
+[StartPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startposalpha/) i [EndPosAlpha](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endposalpha/) określają **gdzie** zaczyna się i kończy zanikanie, jako procent odległości wzdłuż gradientu. [StartReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/startreflectionopacity/) i [EndReflectionOpacity](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/endreflectionopacity/) określają **jak nieprzezroczyste** jest odbicie w tych pozycjach. Na przykład przy pozycjach 0% i 50% oraz przezroczystościach 80% i 0%, odbicie zaczyna się z 80% nieprzezroczystości i staje się całkowicie przezroczyste w połowie gradientu.
+
+[Direction](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/direction/) ustawia kąt, pod jakim odbicie jest odsunięte od kształtu. [FadeDirection](https://reference.aspose.com/slides/net/aspose.slides.effects/ireflection/fadedirection/) określa kąt, wzdłuż którego zmienia się nieprzezroczystość. Przykład umieszcza wszystkie pięć odbić pod ich prostokątami i utrzymuje ich skalę, odległość i rozmycie identyczne.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 200, SlideSizeScaleType.DoNotScale);
+var slide = presentation.Slides[0];
+
+var settings = new (int StartPos, int EndPos, int StartOpacity, int EndOpacity, int FadeAngle)[]
+{
+    (0, 100, 80, 0, 90),
+    (50, 100, 80, 0, 90),
+    (0, 50, 80, 0, 90),
+    (0, 100, 50, 25, 90),
+    (0, 100, 80, 0, 0)
+};
+
+for (int i = 0; i < settings.Length; i++)
+{
+    var fade = settings[i];
+    var x = 16 + 144 * i;
+    
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 48, 112, 62);
+    shape.EffectFormat.EnableReflectionEffect();
+    var reflection = shape.EffectFormat.ReflectionEffect;
+    reflection.RectangleAlign = RectangleAlignment.Bottom;
+    reflection.Direction = 90;
+    reflection.Distance = 6;
+    reflection.ScaleHorizontal = 100;
+    reflection.ScaleVertical = -100;
+    reflection.BlurRadius = 0;
+    reflection.StartPosAlpha = fade.StartPos;
+    reflection.EndPosAlpha = fade.EndPos;
+    reflection.StartReflectionOpacity = fade.StartOpacity;
+    reflection.EndReflectionOpacity = fade.EndOpacity;
+    reflection.FadeDirection = fade.FadeAngle;
+}
+
+presentation.Save("reflection_fade.pptx", SaveFormat.Pptx);
+```
+
+![Pięć oznaczonych prostokątów w jednym rzędzie. Cztery pierwsze odbicia stopniowo zanikają w dół, a ostatnie zanikają w prawo.](reflection_fade.png)
+
+Ilustracja pokazuje pięć ustawień od lewej do prawej.
+
+- **Podstawowe.** Nieprzezroczystość maleje z 80% do 0% na pełnej wysokości odbicia.
+- **Późniejszy początek.** Górna połowa pozostaje przy 80% nieprzezroczystości. Zanikanie zaczyna się w połowie wysokości.
+- **Wcześniejszy koniec.** Odbicie osiąga 0% nieprzezroczystości w połowie wysokości, pozostawiając dolną połowę przezroczystą.
+- **Różne nieprzezroczystości.** Zanikanie obejmuje pełną wysokość, zaczynając od 50% nieprzezroczystości i kończąc na 25%, więc dolna krawędź pozostaje widoczna.
+- **Poziome zanikanie.** Porównaj ostatni prostokąt z podstawowym po lewej. Oba odbicia są odsunięte w dół pod kątem 90°. Zmiana kąta zanikania z 90° na 0° powoduje, że gradient skierowany jest w prawo.
+
 ## **Zastosowanie efektu poświaty**
 
-Aby zastosować efekt poświaty do kształtu w Aspose.Slides for .NET, możesz dodać miękką, świetlistą aurę wokół kształtów, regulując właściwości takie jak kolor i rozmiar. Ten efekt pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający uwagę element wizualny do Twojej prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, poprawiając ogólny wygląd Twoich slajdów.
+Aby zastosować efekt poświaty do kształtu w Aspose.Slides for .NET, możesz dodać miękką, świecącą aurę wokół kształtów, regulując właściwości takie jak kolor i rozmiar. Efekt ten pomaga wyróżnić kształty i dodaje atrakcyjny, przyciągający uwagę element wizualny do prezentacji. Jest łatwy do wdrożenia przy minimalnym kodzie, podnosząc ogólny wygląd slajdów.
 
-Ten kod C# pokazuje, jak zastosować [efekt poświaty](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) do kształtu:
+Ten kod C# pokazuje, jak zastosować [glow effect](https://reference.aspose.com/slides/net/aspose.slides/effectformat/gloweffect/) do kształtu:
 
 ```c#
 using System.Drawing;
@@ -237,9 +294,9 @@ presentation.Save("glow_effect.pptx", SaveFormat.Pptx);
 
 ## **Zastosowanie efektu miękkich krawędzi**
 
-Aby zastosować efekt miękkich krawędzi w Aspose.Slides for .NET, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Ten efekt dodaje subtelniejszy i bardziej wyrafinowany wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Możesz łatwo dostosować parametry, takie jak promień, aby osiągnąć pożądany efekt na różnych kształtach w prezentacji.
+Aby zastosować efekt miękkich krawędzi w Aspose.Slides for .NET, możesz stworzyć płynne, rozmyte przejście wokół krawędzi kształtu. Efekt ten dodaje subtelną i wyrafinowaną wygląd, idealny dla projektów wymagających delikatnego, łagodniejszego wyglądu. Łatwo możesz dostosować parametry, takie jak promień, aby osiągnąć pożądany efekt w różnych kształtach w prezentacji.
 
-Ten kod C# pokazuje, jak zastosować [miękkie krawędzie](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) do kształtu:
+Ten kod C# pokazuje, jak zastosować [soft edges](https://reference.aspose.com/slides/net/aspose.slides/effectformat/softedgeeffect/) do kształtu:
 
 ```c#
 using Aspose.Slides;
@@ -259,15 +316,15 @@ presentation.Save("soft_edges_effect.pptx", SaveFormat.Pptx);
 
 ## **Zastosowanie efektu rozmycia**
 
-Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, zachowując jednocześnie możliwość edycji kształtu. Wywołaj [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) na formacie efektu kształtu. Promień jest mierzony w punktach (1/72 cala): użyj wartości nieujemnej, przy czym większe wartości dają silniejsze rozmycie. Promień równy zero pozostawia wygląd niezmieniony.
+Użyj rozmycia kształtu, aby zmiękczyć wypełnienie i kontur kształtu, zachowując jednocześnie możliwość edycji kształtu. Wywołaj [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/) na formacie efektu kształtu. Promień jest mierzony w punktach (1/72 cala): użyj nieujemnej wartości, przy czym większe wartości dają silniejsze rozmycie. Promień zero pozostawia wygląd niezmieniony.
 
-[Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) steruje widocznymi granicami efektu. Przy `false` rozmycie jest przycięte do oryginalnych malowanych granic, włącznie z konturem. Przy `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia pozycji ani wymiarów kształtu.
+Ustawienie [Grow](https://reference.aspose.com/slides/net/aspose.slides.effects/iblur/grow/) kontroluje widoczne granice efektu. Przy `false` rozmycie jest przycięte do pierwotnych pomalowanych granic, włącznie z konturem. Przy `true` rozmycie może wykraczać poza te granice. Żadne z ustawień nie zmienia pozycji ani wymiarów kształtu.
 
-Poniższe porównanie wykorzystuje takie same wypełnienie, kontur i wymiary kształtu w całym przykładzie. Górny wiersz używa `grow = false`; dolny wiersz używa `grow = true`.
+Poniższe porównanie używa tego samego wypełnienia, konturu i wymiarów kształtu w całym przykładzie. Górny rząd używa `grow = false`; dolny rząd używa `grow = true`.
 
 ![Oryginalny prostokąt porównany z promieniami rozmycia 5 i 15 punktów, przy wyłączonym i włączonym grow](shape_blur_comparison.png)
 
-Ten przykład C# tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie o promieniu 5 punktów, a następnie aktualizuje je do rozmycia o promieniu 15 punktów, ponownie wywołując [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/). Zapisuje oba stany rozmycia, a następnie wywołuje [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) i zapisuje kształt bez rozmycia.
+Ten przykład C# tworzy pomarańczowy prostokąt z ciemnoniebieskim konturem, stosuje rozmycie o promieniu 5 punktów, a następnie aktualizuje je do 15 punktów, ponownie wywołując [SetBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/setblureffect/). Zapisuje oba rozmyte stany, potem wywołuje [DisableBlurEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disableblureffect/) i zapisuje kształt bez rozmycia.
 
 ```csharp
 using System.Drawing;
@@ -294,13 +351,13 @@ shape.EffectFormat.DisableBlurEffect();
 presentation.Save("shape_blur_removed.pptx", SaveFormat.Pptx);
 ```
 
-Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi przyciemnia krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektu kształtu, bez konwertowania kształtu na obraz.
+Rozmycie kształtu wpływa jednocześnie na wypełnienie i kontur. Efekt miękkich krawędzi rozmywa krawędzie kształtu, podczas gdy rozmycie cienia zmiękcza tylko cień. Efekty transformacji obrazu działają na zawartość obrazu; ten przykład stosuje rozmycie bezpośrednio do formatu efektu kształtu, bez konwertowania kształtu na obraz.
 
 ## **Zastosowanie nakładki wypełnienia**
 
-Właściwość [FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) kształtu definiuje jego podstawowe wypełnienie. Wywołaj [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/), aby dodać drugie wypełnienie. Użyj [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) z [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/), aby ustawić kolor nakładki. Jego właściwość [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/), która kontroluje sposób łączenia obu wypełnień.
+[FillFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/fillformat/) kształtu definiuje jego podstawowe wypełnienie. Wywołaj [EnableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/enablefilloverlayeffect/), aby dodać drugie wypełnienie. Użyj [FillFormat](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/fillformat/) efektu [FillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/filloverlayeffect/), aby ustawić kolor nakładki. Jego właściwość [Blend](https://reference.aspose.com/slides/net/aspose.slides.effects/ifilloverlay/blend/) przyjmuje wartość [FillBlendMode](https://reference.aspose.com/slides/net/aspose.slides/fillblendmode/), która kontroluje sposób łączenia dwóch wypełnień.
 
-Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolitą koralową nakładkę na kopię, a następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii, [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/) usuwa nakładkę, odsłaniając podstawowe wypełnienie.
+Przykład zachowuje oryginalny niebieski prostokąt do porównania. Nakłada jednolitą koralową warstwę na kopię, następnie zmienia tylko tryb mieszania na kolejnej kopii. W ostatniej kopii wywołuje [DisableFillOverlayEffect](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/disablefilloverlayeffect/), aby usunąć nakładkę i odsłonić podstawowe wypełnienie.
 
 ```csharp
 using System.Drawing;
@@ -334,9 +391,9 @@ removed.EffectFormat.DisableFillOverlayEffect();
 presentation.Save("fill_overlay.pptx", SaveFormat.Pptx);
 ```
 
-W PowerPoint, `Multiply` przyciemnia niebieski prostokąt, a `Screen` rozjaśnia go. Po usunięciu nakładki ostatni prostokąt jest taki sam jak oryginał.
+W PowerPoint `Multiply` przyciemnia niebieski prostokąt, a `Screen` go rozjaśnia. Po usunięciu nakładki ostatni prostokąt odpowiada pierwowzorowi.
 
-![Cztery prostokąty w PowerPoint, od lewej do prawej: oryginalny niebieski, przyciemniony przy użyciu Multiply, rozjaśniony przy użyciu Screen i ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
+![Cztery prostokąty w PowerPoint, od lewej: oryginalny niebieski, przyciemniony metodą Multiply, rozjaśniony metodą Screen oraz ponownie niebieski po usunięciu nakładki](fill_overlay_comparison.png)
 
 ## **FAQ**
 
@@ -344,10 +401,10 @@ W PowerPoint, `Multiply` przyciemnia niebieski prostokąt, a `Screen` rozjaśnia
 
 Tak, możesz łączyć różne efekty, takie jak cień, odbicie i poświata, na jednym kształcie, aby uzyskać bardziej dynamiczny wygląd.
 
-**Do jakich kształtów mogę zastosować efekty?**
+**Do jakich kształtów mogę stosować efekty?**
 
-Efekty można stosować do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
+Możesz stosować efekty do różnych kształtów, w tym autokształtów, wykresów, tabel, obrazów, obiektów SmartArt, obiektów OLE i innych.
 
-**Czy mogę zastosować efekty do grupowanych kształtów?**
+**Czy mogę stosować efekty do grupowanych kształtów?**
 
-Tak, możesz zastosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.
+Tak, możesz stosować efekty do grupowanych kształtów. Efekt zostanie zastosowany do całej grupy.

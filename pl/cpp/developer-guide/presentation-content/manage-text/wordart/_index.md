@@ -1,34 +1,34 @@
 ---
-title: "Tworzenie i stosowanie efektów WordArt w C++"
-linktitle: "WordArt"
+title: Tworzenie i stosowanie efektów WordArt w C++
+linktitle: WordArt
 type: docs
 weight: 110
 url: /pl/cpp/wordart/
 keywords:
-- "WordArt"
-- "tworzenie WordArt"
-- "szablon WordArt"
-- "efekt WordArt"
-- "efekt cienia"
-- "efekt odbicia"
-- "efekt poświaty"
-- "przekształcenie WordArt"
-- "efekt 3D"
-- "efekt zewnętrznego cienia"
-- "efekt wewnętrznego cienia"
-- "C++"
-- "Aspose.Slides"
-description: "Tworzenie i dostosowywanie efektów WordArt w Aspose.Slides dla C++. Ten przewodnik krok po kroku pomaga programistom ulepszyć prezentacje dzięki profesjonalnemu tekstowi w C++."
+- WordArt
+- tworzenie WordArt
+- szablon WordArt
+- efekt WordArt
+- efekt cienia
+- efekt odbicia
+- efekt poświaty
+- przekształcenie WordArt
+- efekt 3D
+- efekt zewnętrznego cienia
+- efekt wewnętrznego cienia
+- C++
+- Aspose.Slides
+description: "Utwórz i dostosuj efekty WordArt w Aspose.Slides for C++. Ten przewodnik krok po kroku pomaga programistom ulepszyć prezentacje profesjonalnym tekstem w C++."
 ---
 ## **Przegląd**
 
-Efekty WordArt umożliwiają stylizowanie tekstu przy użyciu wypełnień, konturów, cieni, odbić, poświaty, przekształceń i formatowania 3D. Ten artykuł wyjaśnia, jak tworzyć i dostosowywać te efekty w prezentacjach PowerPoint przy użyciu Aspose.Slides dla C++, bez zainstalowanego Microsoft Office.
+Efekty WordArt umożliwiają stylizowanie tekstu za pomocą wypełnień, konturów, cieni, odbić, poświaty, przekształceń i formatowania 3D. Ten artykuł wyjaśnia, jak tworzyć i dostosowywać te efekty w prezentacjach PowerPoint przy użyciu Aspose.Slides for C++, bez zainstalowanego Microsoft Office.
 
-## **Utwórz prosty szablon WordArt i zastosuj go do tekstu**
+## **Utworzenie prostego szablonu WordArt i zastosowanie go do tekstu**
 
-Poniższe przykłady tworzą prosty styl WordArt, ustawiając tekst, czcionkę, wypełnienie wzorem i kontur.
+Poniższe przykłady tworzą prosty styl WordArt poprzez ustawienie tekstu, czcionki, wypełnienia wzorem i konturu.
 
-Każdy przykład tworzy nową prezentację i dodaje prostokąt do jej pierwszego slajdu; nie jest wymagany żaden plik wejściowy. Pierwszy przykład ustawia tekst na „Aspose.Slides”. Pozycja i wymiary kształtu są mierzone w punktach:
+Każdy przykład tworzy nową prezentację i dodaje prostokąt na pierwszym slajdzie; nie wymaga pliku wejściowego. Pierwszy przykład ustawia tekst na „Aspose.Slides”. Pozycja i wymiary kształtu są mierzone w punktach:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -86,7 +86,7 @@ portion->get_PortionFormat()->set_LatinFont(fontData);
 portion->get_PortionFormat()->set_FontHeight(36.0f);
 ```
 
-Zastosuj wzór [SmallGrid](https://reference.aspose.com/slides/pl/cpp/aspose.slides/patternstyle/) z ciemnopomarańczowym pierwszym planem i białym tłem, a następnie dodaj czarny kontur tekstu o szerokości 1 punktu:
+Zastosuj wzór [SmallGrid](https://reference.aspose.com/slides/cpp/aspose.slides/patternstyle/) z ciemnopomarańczowym kolorem pierwszego planu i białym tłem, a następnie dodaj czarny kontur tekstu o szerokości 1 punktu:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -138,19 +138,19 @@ lineFillFormat->set_FillType(FillType::Solid);
 lineFillFormat->get_SolidFillColor()->set_Color(Color::get_Black());
 ```
 
-Otrzymany tekst:
+Wynikowy tekst:
 
 ![Prosty szablon WordArt](WordArt_template.png)
 
-## **Zastosuj inne efekty WordArt**
+## **Zastosowanie innych efektów WordArt**
 
-Poniższe przykłady pokazują, jak zastosować cienie, odbicia, poświatę, przekształcenia i efekty 3D do tekstu.
+Poniższe przykłady demonstrują, jak zastosować cienie, odbicia, poświatę, przekształcenia i efekty 3D do tekstu.
 
-### **Zastosuj efekty zewnętrznego cienia**
+### **Zastosowanie efektu zewnętrznego cienia**
 
 Zewnętrzny cień dodaje głębi, umieszczając cień za tekstem. Możesz dostosować jego kolor, kierunek, odległość, promień rozmycia, skalę i pochylenie.
 
-Ten przykład wywołuje [EnableOuterShadowEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) i ustawia czarny cień z promieniem rozmycia 4 punkty, kierunkiem 230 stopni i odległością 30 punktów. Wartości skali 100 zachowują rozmiar cienia, a pochylenie poziome przechyla go o 20 stopni. Transformacja alfa ustawia jego nieprzezroczystość na 32%:
+Ten przykład wywołuje [EnableOuterShadowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enableoutershadoweffect/) i ustawia czarny cień z promieniem rozmycia 4 punkty, kierunkiem 230 stopni oraz odległością 30 punktów. Wartość skali 100 zachowuje rozmiar cienia, a pochylenie poziome przechyla go o 20 stopni. Transformacja alfa ustawia jego nieprzezroczystość na 32%:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -203,20 +203,20 @@ outerShadowEffect->set_SkewVertical(0);
 outerShadowEffect->get_ShadowColor()->get_ColorTransform()->Add(ColorTransformOperation::SetAlpha, 0.32f);
 ```
 
-Otrzymany tekst:
+Wynikowy tekst:
 
 ![Efekt zewnętrznego cienia](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- Gdy używane są jednocześnie zewnętrzne i presetowane cienie, stosowany jest tylko zewnętrzny cień.
-- Jeśli jednocześnie zastosowane są zewnętrzne i wewnętrzne cienie, uzyskany efekt zależy od wersji PowerPoint. Na przykład w PowerPoint 2013 efekt jest podwajany, natomiast w PowerPoint 2007 stosowany jest tylko zewnętrzny cień.
+- Gdy jednocześnie używane są cienie zewnętrzne i predefiniowane, stosowany jest tylko cień zewnętrzny.  
+- Jeśli jednocześnie używane są cienie zewnętrzne i wewnętrzne, wynikowy efekt zależy od wersji PowerPoint. Na przykład w PowerPoint 2013 efekt jest podwojony, natomiast w PowerPoint 2007 stosowany jest tylko cień zewnętrzny.
 {{% /alert %}}
 
-### **Zastosuj efekty odbicia**
+### **Zastosowanie efektów odbicia**
 
-Odbicie tworzy lustrzaną kopię tekstu. Dostosuj jego pozycję, skalę, rozmycie i nieprzezroczystość, aby kontrolować wygląd.
+Odbicie tworzy lustrzaną kopię tekstu. Dostosuj pozycję, skalę, rozmycie i nieprzezroczystość, aby kontrolować jego wygląd.
 
-Ten przykład wywołuje [EnableReflectionEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) i odwraca odbicie pionowo ze skalą -100%. Używa promienia rozmycia 0,5 punktu i odległości 4,72 punktu. Nieprzezroczystość zmniejsza się z 60% do 0,9% między pozycjami 0% a 60% wzdłuż odbicia:
+Ten przykład wywołuje [EnableReflectionEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablereflectioneffect/) i odwraca odbicie pionowo przy skali -100 %. Używa promienia rozmycia 0,5 punktu oraz odległości 4,72 punktu. Nieprzezroczystość zmniejsza się z 60 % do 0,9 % między pozycjami 0 % a 60 % wzdłuż odbicia:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -266,15 +266,17 @@ reflectionEffect->set_EndReflectionOpacity(0.9f);
 reflectionEffect->set_RectangleAlign(RectangleAlignment::BottomLeft);
 ```
 
-Otrzymany tekst:
+Wynikowy tekst:
 
 ![Efekt odbicia](reflection_effect.png)
 
-### **Zastosuj efekty poświaty**
+Aby zobaczyć wizualne porównanie pozycji gradientu, wartości nieprzezroczystości i kątów zanikania, zobacz [Control the Reflection Fade](/slides/pl/cpp/shape-effect/#control-the-reflection-fade).
+
+### **Zastosowanie efektu poświaty**
 
 Poświata dodaje miękki, kolorowy kontur wokół tekstu. Dostosuj jej kolor, nieprzezroczystość i promień, aby kontrolować efekt.
 
-Ten przykład wywołuje [EnableGlowEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ieffectformat/enablegloweffect/) i stosuje czerwoną poświatę z nieprzezroczystością 54% oraz promieniem 7 punktów:
+Ten przykład wywołuje [EnableGlowEffect](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/enablegloweffect/) i stosuje czerwoną poświatę z nieprzezroczystością 54 % oraz promieniem 7 punktów:
 
 ```cpp
 #include <drawing/color.h>
@@ -321,15 +323,15 @@ glowEffect->get_Color()->get_ColorTransform()->Add(ColorTransformOperation::SetA
 glowEffect->set_Radius(7);
 ```
 
-Otrzymany tekst:
+Wynikowy tekst:
 
 ![Efekt poświaty](glow_effect.png)
 
-### **Zastosuj przekształcenia WordArt**
+### **Zastosowanie przekształceń WordArt**
 
 Przekształcenia WordArt wyginają, rozciągają lub deformują blok tekstu.
 
-Ustaw [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/pl/cpp/aspose.slides/itextframeformat/set_transform/) na [ArchUpPour](https://reference.aspose.com/slides/pl/cpp/aspose.slides/textshapetype/), aby zakrzywić cały tekst w górę:
+Ustaw [ITextFrameFormat::set_Transform](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/set_transform/) na [ArchUpPour](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/), aby zakrzywić cały ramkę tekstu w górę:
 
 ```cpp
 #include <DOM/IAutoShape.h>
@@ -353,19 +355,19 @@ textFrame->set_Text(u"Aspose.Slides");
 textFrame->get_TextFrameFormat()->set_Transform(TextShapeType::ArchUpPour);
 ```
 
-Otrzymany tekst:
+Wynikowy tekst:
 
 ![Przekształcenie WordArt](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides dla C++ udostępnia zestaw predefiniowanych [typów przekształceń](https://reference.aspose.com/slides/pl/cpp/aspose.slides/textshapetype/).
+Aspose.Slides for C++ udostępnia zestaw predefiniowanych [transformation types](https://reference.aspose.com/slides/cpp/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Zastosuj efekty 3D do kształtów i tekstu**
+### **Zastosowanie efektów 3D do kształtów i tekstu**
 
-Możesz zastosować efekty 3D do kształtu lub jego tekstu. Krawężniki, wyciąganie, oświetlenie i ustawienia kamery kontrolują uzyskany wygląd.
+Możesz zastosować efekty 3D do kształtu lub do jego tekstu. Bryły, ekstruzja, oświetlenie i ustawienia kamery kontrolują ostateczny wygląd.
 
-Poniższy przykład używa [IThreeDFormat](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ithreedformat/) do dodania okrągłych krawężników, pomarańczowego wyciągnięcia i ciemnoczerwonego konturu do prostokąta. Wymiary krawężników, wysokość wyciągnięcia, szerokość konturu i głębokość są mierzone w punktach. Materiał plastikowy, zrównoważone oświetlenie obrócone o 40 stopni wokół osi Z oraz kamera perspektywiczna definiują jego wygląd:
+Poniższy przykład używa [IThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/) do dodania okrągłych brył, pomarańczowej ekstruzji i ciemnoczerwonego konturu do prostokąta. Wymiary brył, wysokość ekstruzji, szerokość konturu i głębokość mierzone są w punktach. Materiał plastiku, zrównoważone oświetlenie obrócone o 40 stopni wokół osi Z oraz perspektywiczna kamera definiują jego wygląd:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -422,11 +424,11 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-Otrzymany kształt:
+Wynikowy kształt:
 
 ![Efekt 3D kształtu](shape_3D_effect.png)
 
-Ten przykład stosuje podobne formatowanie 3D do tekstu za pomocą [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/pl/cpp/aspose.slides/itextframeformat/get_threedformat/). Mniejsze krawężniki kształtują krawędzie liter, a wyciągnięcie i oświetlenie nadają tekstowi głębokość:
+Ten przykład stosuje podobne formatowanie 3D do tekstu za pomocą [ITextFrameFormat::get_ThreeDFormat](https://reference.aspose.com/slides/cpp/aspose.slides/itextframeformat/get_threedformat/). Mniejsze bryły kształtują krawędzie liter, a ekstruzja i oświetlenie nadają tekstowi głębię:
 
 ```cpp
 #include <DOM/BevelPresetType.h>
@@ -486,36 +488,36 @@ threeDFormat->get_LightRig()->SetRotation(0.0f, 0.0f, 40.0f);
 threeDFormat->get_Camera()->set_CameraType(CameraPresetType::PerspectiveContrastingRightFacing);
 ```
 
-Otrzymany tekst:
+Wynikowy tekst:
 
 ![Efekt 3D tekstu](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Stosowanie efektów 3D do tekstu lub ich kształtów — oraz interakcja między tymi efektami — jest regulowane przez określone zasady. Rozważ scenę obejmującą zarówno tekst, jak i kształt go zawierający. Efekt 3D obejmuje trójwymiarową reprezentację obiektu oraz scenę, w której jest umieszczony.
+Zastosowanie efektów 3D do tekstu lub ich kształtów — oraz interakcja między tymi efektami — podlega określonym regułom. Rozważ scenę obejmującą zarówno tekst, jak i kształt go zawierający. Efekt 3D obejmuje trójwymiarową reprezentację obiektu oraz scenę, w której jest umieszczony.
 
-- Jeśli scena jest ustawiona zarówno dla kształtu, jak i tekstu, scena kształtu ma pierwszeństwo i scena tekstu jest ignorowana.
-- Jeśli kształt nie ma własnej sceny, ale ma reprezentację 3D, używana jest scena tekstu.
-- Jeśli kształt nie ma żadnego efektu 3D, jest traktowany jako płaski, a efekt 3D jest stosowany wyłącznie do tekstu.
+- Jeśli scena jest ustawiona zarówno dla kształtu, jak i tekstu, priorytet ma scena kształtu, a scena tekstu jest ignorowana.  
+- Jeśli kształt nie ma własnej sceny, ale ma trójwymiarową reprezentację, używana jest scena tekstu.  
+- Jeśli kształt nie ma w ogóle efektu 3D, traktowany jest jako płaski, a efekt 3D stosowany jest wyłącznie do tekstu.
 
-Te zachowania odnoszą się do metod [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ithreedformat/get_lightrig/) i [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ithreedformat/get_camera/).
+Zachowania te dotyczą metod [IThreeDFormat::get_LightRig](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_lightrig/) i [IThreeDFormat::get_Camera](https://reference.aspose.com/slides/cpp/aspose.slides/ithreedformat/get_camera/).
 {{% /alert %}}
 
-Aby utrzymać tekst płaski i czytelny przy zachowaniu formatowania 3D kształtu, zobacz [Keep Text Flat on a 3D Shape](/slides/pl/cpp/3d-presentation/) po porównanie obu ustawień i pełny przykład C++.
+Aby zachować tekst płaski i czytelny, jednocześnie zachowując formatowanie 3D kształtu, zobacz [Keep Text Flat on a 3D Shape](/slides/pl/cpp/3d-presentation/) – porównanie obu ustawień oraz kompletny przykład w C++.
 
 ## **FAQ**
 
 **Czy mogę używać efektów WordArt z różnymi czcionkami lub skryptami (np. arabski, chiński)?**
 
-Tak, Aspose.Slides dla C++ obsługuje Unicode i działa ze wszystkimi głównymi czcionkami i skryptami. Efekty WordArt, takie jak cień, wypełnienie i kontur, mogą być stosowane niezależnie od języka, choć dostępność czcionek i renderowanie mogą zależeć od czcionek systemowych.
+Tak, Aspose.Slides for C++ obsługuje Unicode i działa ze wszystkimi głównymi czcionkami i skryptami. Efekty WordArt, takie jak cień, wypełnienie i kontur, można zastosować niezależnie od języka, choć dostępność czcionek i renderowanie mogą zależeć od czcionek systemowych.
 
 **Czy mogę zastosować efekty WordArt do elementów mastera slajdu?**
 
-Tak, możesz stosować efekty WordArt do kształtów na slajdach master, w tym do placeholderów tytułu, stopki lub tekstu w tle. Zmiany w układzie master będą widoczne we wszystkich powiązanych slajdach.
+Tak, możesz stosować efekty WordArt do kształtów na slajdach mastera, w tym do pól wypełniania tytułu, stopek lub tekstu w tle. Zmiany w układzie mastera będą odzwierciedlane we wszystkich powiązanych slajdach.
 
 **Czy efekty WordArt wpływają na rozmiar pliku prezentacji?**
 
-Nieznacznie. Efekty WordArt, takie jak cienie, poświaty i gradientowe wypełnienia, mogą nieco zwiększyć rozmiar pliku ze względu na dodatkowe metadane formatowania, ale różnica jest zazwyczaj pomijalna.
+Nieznacznie. Efekty WordArt, takie jak cienie, poświaty i gradientowe wypełnienia, mogą nieco zwiększyć rozmiar pliku ze względu na dodatkowe metadane formatowania, ale różnica zazwyczaj jest pomijalna.
 
-**Czy mogę zobaczyć podgląd efektów WordArt bez zapisywania prezentacji?**
+**Czy mogę podglądnąć wynik efektów WordArt bez zapisywania prezentacji?**
 
-Tak, możesz renderować slajdy zawierające WordArt do obrazów (np. PNG, JPEG) przy użyciu [ISlide::GetImage](https://reference.aspose.com/slides/pl/cpp/aspose.slides/islide/getimage/), lub renderować pojedyncze kształty przy użyciu [IShape::GetImage](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ishape/getimage/). Pozwala to na podgląd wyniku w pamięci lub na ekranie przed zapisaniem lub eksportem całej prezentacji.
+Tak, możesz renderować slajdy zawierające WordArt do obrazów (np. PNG, JPEG) używając [ISlide::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/islide/getimage/), lub renderować pojedyncze kształty za pomocą [IShape::GetImage](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/getimage/). Pozwala to podglądnąć wynik w pamięci lub na ekranie przed zapisaniem lub wyeksportowaniem całej prezentacji.

@@ -1,44 +1,44 @@
 ---
-title: プレゼンテーションで Python via Java を使用して図形エフェクトを適用する
-linktitle: 図形エフェクト
+title: Python via Java を使用してプレゼンテーションにシェイプ効果を適用する
+linktitle: シェイプ効果
 type: docs
 weight: 30
 url: /ja/python-java/shape-effect/
 keywords:
-- 図形エフェクト
-- 影エフェクト
-- 反射エフェクト
-- グローエフェクト
-- ソフトエッジエフェクト
-- エフェクトフォーマット
-- PowerPoint
-- プレゼンテーション
-- Python
-- Java
-- Aspose.Slides
-description: "Aspose.Slides for Python via Java を使用して高度な図形エフェクトで PPT および PPTX ファイルを変換し、数秒で印象的でプロフェッショナルなスライドを作成します。"
+  - シェイプ効果
+  - 影効果
+  - 反射効果
+  - グロー効果
+  - ソフトエッジ効果
+  - エフェクト形式
+  - PowerPoint
+  - プレゼンテーション
+  - Python
+  - Java
+  - Aspose.Slides
+description: "Aspose.Slides for Python via Java を使用して高度なシェイプ効果で PPT および PPTX ファイルを変換し、数秒で印象的でプロフェッショナルなスライドを作成します。"
 ---
-## **導入**
+## **概要**
 
-PowerPoint のエフェクトは図形を際立たせるために使用できますが、[塗りつぶし](/slides/ja/python-java/shape-formatting/#gradient-fill)や輪郭とは異なります。PowerPoint のエフェクトを使用すると、図形にリアルな反射を付けたり、図形の光彩を広げたりすることができます。
+PowerPoint の効果は形状を際立たせるために使用できますが、[塗りつぶし](/slides/ja/python-java/shape-formatting/#gradient-fill) やアウトラインとは異なります。PowerPoint の効果を使用すると、形状にリアルな反射を作成したり、形状の発光を広げたりすることができます。
 
-![図形効果](shape-effect.png)
+![Shape effect](shape-effect.png)
 
-PowerPoint には図形に適用できる 6 つのエフェクトが用意されています。1 つまたは複数のエフェクトを図形に適用できます。
+PowerPoint は形状に適用できる 6 つの効果を提供しています。形状に 1 つまたは複数の効果を適用できます。
 
-エフェクトの組み合わせの中には、他より見栄えが良いものがあります。このため、PowerPoint では **Preset** の下にオプションが用意されています。Preset オプションは、見栄えが良いと知られる 2 つ以上のエフェクトの組み合わせです。これにより、プリセットを選択するだけで、さまざまなエフェクトをテストしたり組み合わせて良い組み合わせを探す手間が省けます。
+効果の組み合わせの中には、他よりも見栄えが良いものがあります。そのため、PowerPoint は **Preset** の下にオプションを提供しています。Preset オプションは、見栄えが良いとされる 2 つ以上の効果の組み合わせです。このように、プリセットを選択すれば、時間をかけてさまざまな効果をテストしたり組み合わせたりして、良い組み合わせを探す必要がなくなります。
 
-Aspose.Slides は、PowerPoint プレゼンテーションの図形に同じエフェクトを適用できるよう、[EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) クラスのプロパティとメソッドを提供します。
+Aspose.Slides は、PowerPoint プレゼンテーションの形状に同じ効果を適用できるように、[EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) クラスの下にプロパティとメソッドを提供しています。
 
-## **影エフェクトの適用**
+## **影効果の適用**
 
-Aspose.Slides for Python via Java は、図形に対する外側と内側の影をサポートしています。影の色、方向、距離、ぼかし半径をカスタマイズして、プレゼンテーションのデザインに合わせることができます。
+Aspose.Slides for Python via Java は、形状に対して外側および内側のシャドウをサポートしています。色、方向、距離、ぼかし半径をカスタマイズして、プレゼンテーションのデザインに合わせることができます。
 
-### **外側の影の適用**
+### **外側シャドウの適用**
 
-外側の影を使用すると、カードやパネルをスライドの背景から際立たせることができます。影は図形のエッジの外側まで伸び、図形がスライド上に浮き上がっているように見せます。テンプレートの照明やスタイルに合わせて、影の色、方向、距離、ぼかし半径を調整してください。
+外側シャドウを使用して、カードやパネルをスライドの背景から際立たせます。シャドウは形状のエッジの外側に広がり、形状がスライドの上に持ち上げられたように見えます。色、方向、距離、ぼかし半径を調整して、テンプレートの照明やスタイリングに合わせます。
 
-この Python コードは、矩形に[外側の影エフェクト](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect)を適用する方法を示しています：
+この Python コードは、矩形に[外側シャドウ効果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect)を適用する方法を示しています：
 
 ```python
 import jpype
@@ -65,13 +65,13 @@ finally:
     presentation.dispose()
 ```
 
-![影エフェクト](shadow_effect.png)
+![Shadow effect](shadow_effect.png)
 
-#### **図形が回転したときの影の方向の制御**
+#### **形状が回転したときのシャドウ方向の制御**
 
-デフォルトでは、外側の影は図形とともに回転します。回転角度が異なる図形でも同じ方向から光が当たっているように見せるには、`False` を指定して [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) を呼び出し、[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) を使用して影の方向を同じにします。
+デフォルトでは、外側シャドウは形状とともに回転します。異なる回転を持つ形状が同じ方向から光っているように見せるには、`False` を指定して[setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape)を呼び出し、[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection)を使用してシャドウの方向を同じに設定します。
 
-この例では、右方向に 42 ポイントオフセットしたグレーの影を持つ青色の矢印を 2 本作成します (0°)。その後、スライドを複製し、両方の矢印を時計回りに 90° 回転させます。
+この例では、左に 42 ポイントオフセットした灰色のシャドウを持つ 2 本の青い矢印を作成します（0°）。次にスライドを複製し、両方の矢印を時計回りに 90° 回転させます。
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-2 枚目のスライドでは、左側の矢印の影は下向きに投げられ、右側の矢印の影は依然として右向きのままです。設定された方向は両方の影で 0° のままです。
+2 枚目のスライドでは、左側の矢印のシャドウは下向きに投影され、右側の矢印のシャドウは右向きのままです。設定された方向は両方のシャドウで 0° のままです。
 
-![90° 回転前後の PowerPoint 表示。両方の影は右側から始まり、回転後、左矢印の影は下に移動し、右矢印の影は右側に残ります。](arrow-shadow-rotation.png)
+![PowerPoint rendering before and after a 90° rotation. Both shadows start on the right. After rotation, the shadow moves below the left arrow and stays to the right of the right arrow.](arrow-shadow-rotation.png)
 
-### **内側の影の適用**
+### **内側シャドウの適用**
 
-テンプレートのビジュアルスタイルを再現する際は、内側の影を使用してカードやパネルにくぼんだ外観を付けます。外側の影は図形の外側に伸びて浮き上がって見えるのに対し、内側の影はエッジの内側に陰影を付けます。
+テンプレートのビジュアルスタイルを再現する際は、内側シャドウを使用してカードやパネルに凹んだ外観を付けます。外側シャドウは形状の外側に広がり、持ち上げられたように見えるのに対し、内側シャドウはエッジの内部をシェーディングします。
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) を呼び出し、次に [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) が返す影を設定します。ぼかし半径の値が大きいほど、エッジが柔らかくなります。
+[enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) を呼び出し、次に [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) が返すシャドウを設定します。ぼかし半径が大きいほどエッジは柔らかくなります。
 
-この Python の例は、淡い青色のカードに濃い灰色の内側の影を付け、PPTX ファイルとして保存します。影の方向は 225 度、距離は 7 ポイント、ぼかし半径は 6 ポイントです：
+この Python 例では、薄い青のカードに濃い灰色の内側シャドウを付け、PPTX ファイルとして保存します。シャドウ方向は 225 度、距離は 7 ポイント、ぼかし半径は 6 ポイントです：
 
 ```python
 import jpype
@@ -156,15 +156,15 @@ finally:
     presentation.dispose()
 ```
 
-![内側の影がある淡い青色の矩形](inner_shadow_effect.png)
+![Light blue rectangle with an inner shadow](inner_shadow_effect.png)
 
-内側の影を削除するには、図形の EffectFormat で [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) を呼び出します。
+内側シャドウを削除するには、形状の effect format で[disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect)を呼び出します。
 
-### **プリセット影の適用、変更、削除**
+### **プリセットシャドウの適用、変更、削除**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) を呼び出し、[setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) を使用して [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) を選択します。同じ図形でスタイルを切り替えるには、プリセットを変更します。塗りつぶしと輪郭を保持したまま影を削除するには、[disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) を呼び出します。
+まず[enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect)を呼び出し、次に[setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset)を使用して[PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/)を選択します。スタイルを切り替えるには、同じ形状でプリセットを変更します。シャドウを削除して塗りつぶしとアウトラインは保持したままにするには、[disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect)を呼び出します。
 
-この例では、各段階で矩形をクローンし、1 つのスライド上で 4 つの状態を横に比較できるようにしています。両方の影は 10 ポイントオフセットしています。方向 225° は最初の影を矩形の左上に配置し、方向 45° は 2 番目の影を右下に配置します。
+この例では、各段階で矩形をクローンし、1 つのスライドで 4 つの状態を横に比較できるようにしています。両方のシャドウは 10 ポイントオフセットです。方向 225° は最初のシャドウを矩形の左上に、方向 45° は二番目のシャドウを右下に配置します。
 
 ```python
 import jpype
@@ -216,15 +216,15 @@ finally:
     presentation.dispose()
 ```
 
-| 元 | 最初のプリセット | 2 番目のプリセット | 削除後 |
+| オリジナル | 最初のプリセット | 2 番目のプリセット | 削除後 |
 | :---: | :---: | :---: | :---: |
-| ![影なし](preset_shadow_original.png) | ![左上のドロップ影](preset_shadow_top_left.png) | ![右下のドロップ影](preset_shadow_bottom_right.png) | ![削除後の影なし](preset_shadow_removed.png) |
+| ![No shadow](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![No shadow after removal](preset_shadow_removed.png) |
 
-## **反射エフェクトの適用**
+## **反射効果の適用**
 
-Aspose.Slides for Python via Java で反射エフェクトを適用するには、形状に鏡のような反射を追加し、距離、透明度、サイズなどのパラメーターを調整します。このエフェクトは、形状により洗練された外観を与えることでプレゼンテーションの美観を向上させます。シンプルなコードで簡単に実装でき、複数の要素に迅速に適用して一貫したデザインを実現できます。
+Aspose.Slides for Python via Java で反射効果を適用するには、形状に鏡のような反射を追加し、距離、透明度、サイズなどのパラメータを調整できます。この効果は、形状に洗練された外観を与え、プレゼンテーションの美しさを向上させます。簡単なコードで実装でき、複数の要素に迅速に適用して一貫したデザインが実現できます。
 
-この Python コードは、形状に[反射エフェクト](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect)を適用する方法を示しています：
+この Python コードは、形状に[反射効果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect)を適用する方法を示しています：
 
 ```python
 import jpype
@@ -251,13 +251,74 @@ finally:
     presentation.dispose()
 ```
 
-![反射エフェクト](reflection_effect.png)
+![Reflection effect](reflection_effect.png)
 
-## **グローエフェクトの適用**
+### **反射のフェードの制御**
 
-Aspose.Slides for Python via Java で形状にグローエフェクトを適用するには、形状の周囲に柔らかく光るオーラを追加し、色やサイズなどのプロパティを調整します。このエフェクトは形状を際立たせ、プレゼンテーションに魅力的で目を引くビジュアル要素を加えます。最小限のコードで簡単に実装でき、スライド全体の外観を向上させます。
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) と [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) は、グラデーション上の距離のパーセンテージとして、フェードの開始位置と終了位置を指定します。[setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) と [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) は、これらの位置での反射の不透明度を指定します。例えば、位置が 0% と 50%、不透明度が 80% と 0% の場合、反射は 80% の不透明度で始まり、グラデーションの途中で完全に透明になります。
 
-この Python コードは、形状に[グローエフェクト](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect)を適用する方法を示しています：
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) は形状から反射がオフセットされる角度を設定します。[setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) は不透明度が変化する角度を設定します。例では、5 つの反射すべてを矩形の下に配置し、スケール、距離、ぼかしを同一に保ちます。
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # 開始位置 (%), 終了位置 (%), 開始不透明度 (%), 終了不透明度 (%), フェード角度 (度).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Five labeled rectangles in one row. The first four reflections fade downward and the last fades to the right.](reflection_fade.png)
+
+図は左から右へ 5 つの設定を示しています。
+
+- **ベースライン。** 不透明度は 80% から 0% へ、反射全体の高さにわたり減少します。
+- **開始が遅い。** 上半分は 80% の不透明度のままです。フェードは途中から始まります。
+- **終了が早い。** 反射は途中で 0% の不透明度に達し、下半分は透明になります。
+- **異なる不透明度。** フェードは全高さにわたり、開始は 50% の不透明度、終了は 25% で、下端は見えるままです。
+- **水平フェード。** 左端のベースラインの矩形と比較してください。両方の反射は 90° 下にオフセットされています。フェード角度を 90° から 0° に変更すると、グラデーションが右向きになります。
+
+## **グロー効果の適用**
+
+Aspose.Slides for Python via Java で形状にグロー効果を適用するには、形状の周囲に柔らかく光るオーラを追加し、色やサイズなどのプロパティを調整できます。この効果は形状を際立たせ、プレゼンテーションに魅力的で目を引くビジュアル要素を追加します。最小限のコードで簡単に実装でき、スライド全体の外観を向上させます。
+
+この Python コードは、形状に[グロー効果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect)を適用する方法を示しています：
 
 ```python
 import jpype
@@ -283,13 +344,13 @@ finally:
     presentation.dispose()
 ```
 
-![グローエフェクト](glow_effect.png)
+![Glow effect](glow_effect.png)
 
-## **ソフトエッジエフェクトの適用**
+## **ソフトエッジ効果の適用**
 
-Aspose.Slides for Python via Java でソフトエッジエフェクトを適用するには、形状のエッジ周辺に滑らかでぼやけたトランジションを作成できます。このエフェクトは、より微妙で洗練された外観を加え、柔らかく優しい外観が必要なデザインに最適です。半径などのパラメーターを簡単に調整して、プレゼンテーション内のさまざまな形状に目的の効果を実現できます。
+Aspose.Slides for Python via Java でソフトエッジ効果を適用すると、形状のエッジ周囲に滑らかでぼやけた移行を作成できます。この効果は、デザインに微妙で洗練された外観を加えるのに最適です。半径などのパラメータを簡単に調整して、プレゼンテーション内のさまざまな形状に希望の効果を実現できます。
 
-この Python コードは、形状に[ソフトエッジエフェクト](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect)を適用する方法を示しています：
+この Python コードは、形状に[ソフトエッジ効果](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect)を適用する方法を示しています：
 
 ```python
 import jpype
@@ -313,19 +374,19 @@ finally:
     presentation.dispose()
 ```
 
-![ソフトエッジエフェクト](soft_edges_effect.png)
+![Soft edges effect](soft_edges_effect.png)
 
-## **ぼかしエフェクトの適用**
+## **ぼかし効果の適用**
 
-形状のぼかしを使用すると、形状の塗りつぶしと輪郭を柔らかくしつつ、形状は編集可能なままです。形状の EffectFormat で [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) を呼び出します。半径はポイント (1/72 インチ) で測定され、負の値は使用できず、値が大きいほど強いぼかしになります。半径が 0 の場合、外観は変わりません。
+形状のぼかしを使用すると、形状の塗りつぶしとアウトラインをソフトにしながら、形状を編集可能なままにできます。形状の effect format で[setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect)を呼び出します。半径はポイント単位（1/72 インチ）で指定し、負の値は使用できません。値が大きいほどぼかしが強くなります。半径が 0 の場合、外観は変更されません。
 
-[getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) 設定はエフェクトの可視範囲を制御します。`False` の場合、ぼかしは元の描画範囲（輪郭を含む）にクリップされます。`True` の場合、ぼかしはその範囲を超えて広がることができます。どちらの設定も形状の位置やサイズは変更しません。
+[getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) 設定は効果の表示範囲を制御します。`False` の場合、ぼかしは元の描画範囲（アウトラインを含む）にクリップされます。`True` の場合、ぼかしはその範囲を超えて広がることができます。どちらの設定でも、形状の位置やサイズは変更されません。
 
-以下の比較では、塗りつぶし、輪郭、形状のサイズはすべて同じです。上段は `grow = False`、下段は `grow = True` を使用しています。
+以下の比較では、同じ塗りつぶし、アウトライン、形状サイズを使用しています。上段は `grow = False`、下段は `grow = True` です。
 
-![ぼかし半径 5 と 15 ポイント、grow 無効と有効の比較（元の矩形）](shape_blur_comparison.png)
+![Original rectangle compared with blur radii of 5 and 15 points, with grow disabled and enabled](shape_blur_comparison.png)
 
-この Python の例は、オレンジ色の矩形に濃い青色の輪郭を付け、5 ポイントのぼかしを適用し、次に [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) を再度呼び出して 15 ポイントのぼかしに更新します。両方のぼかし状態を保存し、その後 [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) を呼び出してぼかしのない形状を保存します。
+この Python の例では、オレンジの矩形に濃い青のアウトラインを付け、5 ポイントのぼかしを適用し、次に[setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect)を再度呼び出して 15 ポイントのぼかしに更新します。両方のぼかし状態を保存し、最後に[disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect)を呼び出してぼかしなしの形状を保存します。
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-形状のぼかしは塗りつぶしと輪郭の両方に影響します。ソフトエッジエフェクトは形状のエッジをぼかし、影のぼかしは影だけを柔らかくします。画像変換エフェクトは画像コンテンツに対して作用しますが、この例では形状を画像に変換せずに、直接形状の EffectFormat にぼかしを適用しています。
+形状のぼかしは塗りつぶしとアウトラインの両方に影響します。ソフトエッジ効果は形状のエッジをフェードさせ、シャドウのぼかしはシャドウだけをソフトにします。画像変換効果は画像コンテンツに作用します。この例では、形状を画像に変換せず、shape の effect format に直接ぼかしを適用しています。
 
 ## **塗りつぶしオーバーレイの適用**
 
-図形の [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) メソッドは基本の塗り設定を返します。2 番目の塗りを追加するには [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) を呼び出します。[getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) が返すオーバーレイに対して [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) を使用し、オーバーレイの色を設定します。その [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) メソッドは、2 つの塗りがどのように合成されるかを制御する [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) の値を受け取ります。
+形状の[getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat)メソッドは基本的な塗りつぶし設定を返します。[enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect)を呼び出すと、2 番目の塗りつぶしを追加できます。[getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect)が返すオーバーレイに対して[getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat)を使用し、オーバーレイの色を設定します。その[setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend)メソッドは、2 つの塗りつぶしがどのように組み合わされるかを制御する[FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/)の値を受け取ります。
 
-この例では比較のために元の青い矩形を保持します。コピーに単色のコーラルオーバーレイを適用し、次のコピーではブレンドモードのみを変更します。最後のコピーでは [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) を呼び出してオーバーレイを削除し、基本の塗りを表示します。
+この例では、比較用に元の青い矩形を保持します。コピーに対しては、ソリッドコーラのオーバーレイを適用し、次のコピーではブレンドモードだけを変更します。最後のコピーでは、[disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect)を呼び出してオーバーレイを削除し、基本の塗りつぶしを表示させます。
 
 ```python
 import jpype
@@ -408,20 +469,20 @@ finally:
     presentation.dispose()
 ```
 
-PowerPoint では、`Multiply` は青い矩形を暗くし、`Screen` は明るくします。オーバーレイを削除した後、最後の矩形は元と一致します。
+PowerPoint では、`Multiply` は青い矩形を暗くし、`Screen` は明るくします。オーバーレイを削除した後、最後の矩形は元のものと同じになります。
 
-![PowerPoint の 4 つの矩形（左から右へ順に：元の青、Multiply で暗くしたもの、Screen で明るくしたもの、オーバーレイ削除後の再び青）](fill_overlay_comparison.png)
+![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
-## **よくある質問**
+## **FAQ**
 
-**Can I apply multiple effects to the same shape?**
+**同じ形状に複数の効果を適用できますか？**
 
-はい、影、反射、グローなど、さまざまなエフェクトを単一の図形に組み合わせて、より動的な外観を作り出すことができます。
+はい、影、反射、グローなどの異なる効果を組み合わせて、単一の形状に適用し、より動的な外観を作成できます。
 
-**What shapes can I apply effects to?**
+**どのような形状に効果を適用できますか？**
 
-自動図形、チャート、表、画像、SmartArt オブジェクト、OLE オブジェクトなど、さまざまな図形にエフェクトを適用できます。
+自動図形、チャート、テーブル、画像、SmartArt オブジェクト、OLE オブジェクトなど、さまざまな形状に効果を適用できます。
 
-**Can I apply effects to grouped shapes?**
+**グループ化された形状に効果を適用できますか？**
 
-はい、グループ化された図形にもエフェクトを適用できます。エフェクトはグループ全体に適用されます。
+はい、グループ化された形状にも効果を適用できます。効果はグループ全体に適用されます。

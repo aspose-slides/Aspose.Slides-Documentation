@@ -1,5 +1,5 @@
 ---
-title: Python via Java kullanarak Sunumlarda Şekil Efektleri Uygulama
+title: Python via Java kullanarak Sunumlarda Şekil Efektlerini Uygulama
 linktitle: Şekil Efekti
 type: docs
 weight: 30
@@ -8,7 +8,7 @@ keywords:
 - şekil efekti
 - gölge efekti
 - yansıma efekti
-- parlama efekti
+- parıltı efekti
 - yumuşak kenarlar efekti
 - efekt formatı
 - PowerPoint
@@ -20,23 +20,23 @@ description: "Aspose.Slides for Python via Java kullanarak gelişmiş şekil efe
 ---
 ## **Giriş**
 
-PowerPoint'teki efektler bir şekli öne çıkarmak için kullanılabilirken, [dolgu](/slides/tr/python-java/shape-formatting/#gradient-fill) veya kenarlıklardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin üzerinde ikna edici yansımalar oluşturabilir, şeklin parlaklığını yayabilirsiniz vb.
+PowerPoint'teki efektler bir şekli öne çıkarmak için kullanılabilirken, [dolgu](/slides/tr/python-java/shape-formatting/#gradient-fill) veya anahatlardan farklıdır. PowerPoint efektlerini kullanarak bir şeklin üzerine ikna edici yansımalar oluşturabilir, şeklin parıltısını yayabilir vb.
 
 ![Şekil efekti](shape-effect.png)
 
 PowerPoint, şekillere uygulanabilen altı efekt sağlar. Bir şekle bir veya daha fazla efekt uygulayabilirsiniz.
 
-Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu nedenle PowerPoint, **Preset** altında seçenekler sunar. Preset seçenekleri, iyi görünmesi bilinen iki veya daha fazla efektin kombinasyonudur. Böylece bir preset seçerek, güzel bir kombinasyon bulmak için farklı efektleri denemek veya birleştirmek için zaman harcamazsınız.
+Bazı efekt kombinasyonları diğerlerinden daha iyi görünür. Bu yüzden PowerPoint **Preset** altında seçenekler sunar. Preset seçenekleri, iyi göründüğü bilinen iki veya daha fazla efektin kombinasyonudur. Böylece bir preset seçerek, güzel bir kombinasyon bulmak için farklı efektleri test etme veya birleştirme konusunda zaman kaybetmezsiniz.
 
-Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanızı sağlayan [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) sınıfı altında özellikler ve yöntemler sunar.
+Aspose.Slides, PowerPoint sunumlarındaki şekillere aynı efektleri uygulamanızı sağlayan [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) sınıfı altında özellikler ve yöntemler sağlar.
 
 ## **Gölge Efekti Uygulama**
 
-Aspose.Slides for Python via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklaştırma yarıçapını sunum tasarımınıza uyduracak şekilde özelleştirebilirsiniz.
+Aspose.Slides for Python via Java, şekiller için dış ve iç gölgeleri destekler. Renk, yön, mesafe ve bulanıklık yarıçapını sunumunuzun tasarımına uygun şekilde özelleştirebilirsiniz.
 
-### **Dış Gölge Uygula**
+### **Dış Gölge Uygulama**
 
-Bir kartın ya da panelin slayt arka planına karşı öne çıkmasını sağlamak için dış gölge kullanın. Gölge, şeklin kenarlarının ötesine uzanarak şeklin slayt üzerinde yükselmiş gibi görünmesini sağlar. Renk, yön, mesafe ve bulanıklaştırma yarıçapını şablonunuzun ışıklandırması ve stiline uyacak şekilde ayarlayın.
+Dış gölgeyi, bir kartın veya panelin slayt arka planına karşı öne çıkmasını sağlamak için kullanın. Gölge, şeklin kenarlarının ötesine uzanarak şeklin slayt üzerinde kaldırılmış gibi görünmesini sağlar. Renk, yön, mesafe ve bulanıklık yarıçapını şablonunuzun ışıklandırması ve stiline uygun şekilde ayarlayın.
 
 Bu Python kodu, bir dikdörtgene [dış gölge efekti](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) nasıl uygulanacağını gösterir:
 
@@ -67,11 +67,11 @@ finally:
 
 ![Gölge efekti](shadow_effect.png)
 
-#### **Şekil Döndürüldüğünde Gölge Yönünü Kontrol Et**
+#### **Şekil Döndürüldüğünde Gölge Yönünü Kontrol Etme**
 
-Varsayılan olarak, dış gölge şekil ile birlikte döner. Farklı döndürmelere sahip şekillerin aynı yönden aydınlatılmış gibi görünmesini sağlamak için [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) metodunu `False` değeriyle çağırın ve gölgelerine aynı yönü vermek için [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) metodunu kullanın.
+Varsayılan olarak dış gölge, şekil ile birlikte döner. Farklı döndürmelere sahip şekillerin aynı yönden ışık alıyormuş gibi görünmesi için `False` ile [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) çağırın ve gölgelerin aynı yönde olmasını sağlamak için [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) kullanın.
 
-Örnek, 42 puan sağa (0°) kaydırılmış gri gölgeli iki mavi ok oluşturur. Ardından slaytı çoğaltır ve her iki oku da saat yönünde 90° döndürür.
+Örnek, gri gölgeli iki mavi ok oluşturur; gölgeler 42 puan sağa kaydırılmıştır (0°). Ardından slaytı kopyalar ve her iki oku da 90° saat yönünde döndürür.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-İkinci slaytta, sol ok gölgesini aşağı doğru verirken, sağ ok hâlâ gölgesini sağa verir. Ayarlanan yön her iki gölge için de 0° olarak kalır.
+İkinci slaytta, sol ok gölgesini aşağı doğru, sağ ok gölgesini ise hala sağa doğru atar. Yapılandırılan yön her iki gölge için de 0° olarak kalır.
 
-![90° döndürmeden önce ve sonraki PowerPoint renderı. Her iki gölge de başlangıçta sağda. Döndürmeden sonra gölge sol okun altında konumlanır ve sağ okun sağında kalır.](arrow-shadow-rotation.png)
+![90° döndürmeden önce ve sonra PowerPoint renderı. Her iki gölge de başlangıçta sağda. Döndürmeden sonra gölge sol okun altında ve sağ okun sağında kalıyor.](arrow-shadow-rotation.png)
 
-### **İç Gölge Uygula**
+### **İç Gölge Uygulama**
 
-Bir şablonun görsel stilini yeniden oluştururken, bir kart ya da panele gömülmüş bir görünüm kazandırmak için iç gölge kullanın. Dış gölge şeklin dışına uzanarak yükselmiş gibi görünmesini sağlarken, iç gölge kenarların içini gölgeler.
+Bir şablonun görsel stilini yeniden oluştururken, bir kartın veya panelin gömülmüş görünmesini sağlamak için iç gölgeyi kullanın. Dış gölge şeklin dışına uzanarak yükselmiş gibi görünürken, iç gölge kenarların iç kısmını gölgelendirir.
 
-[enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) metodunu çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanık yarıçap değerleri daha yumuşak kenarlar üretir.
+[enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect) çağırın, ardından [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect) tarafından döndürülen gölgeyi yapılandırın. Daha büyük bulanıklık yarıçapı değerleri daha yumuşak kenarlar üretir.
 
-Bu Python örneği, koyu gri bir iç gölgeye sahip açık mavi bir kart oluşturur ve PPTX dosyası olarak kaydeder. Gölge yönü 225 derece, mesafesi 7 puan ve bulanık yarıçapı 6 puandır:
+Bu Python örneği, açık mavi bir kart oluşturur, koyu gri bir iç gölge ekler ve PPTX dosyası olarak kaydeder. Gölge yönü 225 derece, mesafesi 7 puan, bulanıklık yarıçapı 6 puandır:
 
 ```python
 import jpype
@@ -158,13 +158,13 @@ finally:
 
 ![İç gölgeli açık mavi dikdörtgen](inner_shadow_effect.png)
 
-İç gölgeyi kaldırmak için şeklin efekt formatında [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) metodunu çağırın.
+İç gölgeyi kaldırmak için şeklin efekt formatı üzerinde [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) çağırın.
 
-### **Preset Gölge Uygulama, Değiştirme ve Kaldırma**
+### **Hazır Gölgeyi Uygulama, Değiştirme ve Kaldırma**
 
-[enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) metodunu çağırın, ardından [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) metodunu kullanarak bir [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) seçin. Stilleri değiştirmek için aynı şekilde preset’i değiştirin. Gölgeyi, dolgu ve kenarlık korunarak kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) metodunu çağırın.
+[enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect) çağırın, ardından bir [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/) seçmek için [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) kullanın. Stilleri değiştirmek için aynı şekil üzerinde preset'i değiştirin. Gölgeyi doldurma ve anahattı koruyarak kaldırmak için [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) çağırın.
 
-Örnek, her aşamada dikdörtgeni kopyalayarak dört durumu tek bir slaytta yan yana karşılaştırmanızı sağlar. Her iki gölge de 10 puan kaydırılmıştır. 225° yön ilk gölgeyi dikdörtgenin üstüne ve soluna, 45° yön ise ikincisini altına ve sağına yerleştirir.
+Örnek, her aşamada dikdörtgeni kopyalar, böylece dört durumu yan yana aynı slaytta karşılaştırabilirsiniz. Her iki gölge de 10 puan kaydırılmıştır. 225° yönü ilk gölgeyi dikdörtgenin sol üstüne yerleştirir. 45° yönü ise ikincisini sağ altına yerleştirir.
 
 ```python
 import jpype
@@ -216,13 +216,13 @@ finally:
     presentation.dispose()
 ```
 
-| Orijinal | İlk preset | İkinci preset | Kaldırdıktan sonra |
+| Orijinal | İlk preset | İkinci preset | Kaldırma sonrası |
 | :---: | :---: | :---: | :---: |
-| ![Gölge yok](preset_shadow_original.png) | ![Üst Sol Düşük Gölge](preset_shadow_top_left.png) | ![Alt Sağ Düşük Gölge](preset_shadow_bottom_right.png) | ![Kaldırdıktan sonra gölge yok](preset_shadow_removed.png) |
+| ![Gölge yok](preset_shadow_original.png) | ![ÜstSolDüşenGölge](preset_shadow_top_left.png) | ![AltSağDüşenGölge](preset_shadow_bottom_right.png) | ![Kaldırma sonrası gölge yok](preset_shadow_removed.png) |
 
 ## **Yansıma Efekti Uygulama**
 
-Aspose.Slides for Python via Java'da yansıma efekti uygulamak için şekillere ayna benzeri bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumunuzun estetiğini artırır. Basit kodla kolayca uygulanabilir ve tutarlı bir tasarım için birden çok öğeye hızlıca uygulanabilir.
+Aspose.Slides for Python via Java'da yansıma efekti uygulamak için şekillere ayna gibi bir yansıma ekleyebilir, mesafe, şeffaflık ve boyut gibi parametreleri ayarlayabilirsiniz. Bu efekt, şekillere daha cilalı ve sofistike bir görünüm kazandırarak sunumların estetiğini artırır. Basit kodla kolayca uygulanabilir ve birden çok öğeye tutarlı bir tasarım sağlar.
 
 Bu Python kodu, bir şekle [yansıma efekti](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) nasıl uygulanacağını gösterir:
 
@@ -253,11 +253,72 @@ finally:
 
 ![Yansıma efekti](reflection_effect.png)
 
-## **Parlama Efekti Uygulama**
+### **Yansıma Solmasını Kontrol Etme**
 
-Aspose.Slides for Python via Java'da bir şekle parlama efekti uygulamak için şeklin etrafına yumuşak, ışıldayan bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici, göz alıcı bir görsel öğe ekler. Az bir kodla kolayca uygulanabilir ve slaytlarınızın genel görünümünü iyileştirir.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) ve [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha), solmanın **nereden** başladığını ve **nerede** bittiğini, gradyan boyunca yüzde olarak belirler. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) ve [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity), bu konumlardaki yansımanın **ne kadar opak** olduğunu belirler. Örneğin, konumları %0 ve %50, opasiteleri %80 ve %0 ise, yansıma %80 opaklıkta başlar ve gradyanın yarısında tamamen şeffaf olur.
 
-Bu Python kodu, bir şekle [parlama efekti](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) nasıl uygulanacağını gösterir:
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) yansımanın şekilden ne açıyla offsetleneceğini ayarlar. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) ise şeffaflığın hangi açıyla değişeceğini belirler. Örnek, beş yansımayı dikdörtgenlerinin altında konumlandırır ve ölçek, mesafe ve bulanıklığı aynı tutar.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # Başlangıç konumu (%), bitiş konumu (%), başlangıç opaklığı (%), bitiş opaklığı (%), solma açısı (derece).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Bir satırda beş etiketli dikdörtgen. İlk dört yansıma aşağı doğru solarken sonuncusu sağa doğru soluyor.](reflection_fade.png)
+
+Açıklama, soldan sağa doğru beş ayarı gösterir.
+
+- **Temel.** Opaklık, yansımanın tam yüksekliği boyunca %80'den %0'a düşer.
+- **Daha geç başlangıç.** Üst yarı %80 opaklıkta kalır. Solma yarı yolda başlar.
+- **Daha erken bitiş.** Yansıma yarı yolda %0 opaklığa ulaşır, alt yarıyı şeffaf bırakır.
+- **Farklı opasiteler.** Solma tam yüksekliği kapsar, %50 opaklıkta başlar ve %25'te biter, böylece alt kenar hâlâ görülür.
+- **Yatay solma.** En soldaki temel dikdörtkenle son dikdörtgeni karşılaştırın. Her iki yansıma da 90° aşağı offsetlenmiştir. Solma açısını 90°'den 0°'ye değiştirerek gradyanı sağa çevirir.
+
+## **Parıltı Efekti Uygulama**
+
+Aspose.Slides for Python via Java'da bir şekle parıltı efekti eklemek için şekillerin etrafına yumuşak, ışıldayan bir aura ekleyebilir, renk ve boyut gibi özellikleri ayarlayabilirsiniz. Bu efekt, şekilleri öne çıkarmaya yardımcı olur ve sunumunuza çekici bir görsel öğe katar. Minimum kodla kolayca uygulanır ve slaytların genel görünümünü iyileştirir.
+
+Bu Python kodu, bir şekle [parıltı efekti](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) nasıl uygulanacağını gösterir:
 
 ```python
 import jpype
@@ -283,11 +344,11 @@ finally:
     presentation.dispose()
 ```
 
-![Parlama efekti](glow_effect.png)
+![Parıltı efekti](glow_effect.png)
 
 ## **Yumuşak Kenarlar Efekti Uygulama**
 
-Aspose.Slides for Python via Java'da bir şekle yumuşak kenarlar efekti uygulamak için şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha nazik ve rafine bir görünüm ekler; hafif, daha yumuşak bir görünüm gerektiren tasarımlar için idealdir. Yarıçap gibi parametreleri kolayca ayarlayarak istediğiniz etkiyi farklı şekillerde elde edebilirsiniz.
+Aspose.Slides for Python via Java'da yumuşak kenarlar efekti uygulayarak bir şeklin kenarları etrafında pürüzsüz, bulanık bir geçiş oluşturabilirsiniz. Bu efekt, daha hafif ve ince bir görünüm ekler; özellikle nazik, daha yumuşak bir görünüm gerektiren tasarımlar için idealdir. Çeşitli şekillerde istenen etkiyi elde etmek için radius gibi parametreleri kolayca ayarlayabilirsiniz.
 
 Bu Python kodu, bir şekle [yumuşak kenarlar efekti](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) nasıl uygulanacağını gösterir:
 
@@ -315,17 +376,17 @@ finally:
 
 ![Yumuşak kenarlar efekti](soft_edges_effect.png)
 
-## **Bulanıklık Efekti Uygulama**
+## **Bulanıklaştırma Efekti Uygulama**
 
-Şekil bulanıklığını, şeklin doldurmasını ve kenarlığını yumuşatmak için, şekli düzenlenebilir tutarak kullanın. Şeklin efekt formatında [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) metodunu çağırın. Yarıçap puan (1/72 inç) cinsindendir: negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır ise görünüm değişmez.
+Şekil bulanıklığı, şeklin dolgu ve anahattını yumuşatarak şekli düzenlenebilir tutar. Şeklin efekt formatı üzerinde [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) çağırın. Yarıçap, puan cinsinden ölçülür (1/72 inç): negatif olmayan bir değer kullanın; daha büyük değerler daha güçlü bulanıklık üretir. Yarıçap sıfır ise görünüm değişmez.
 
-[getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) ayarı, etkinin görünür sınırlarını kontrol eder. `False` ise bulanıklık, outline dahil, özgün boyanmış sınırlara kırpılır. `True` ise bulanıklık bu sınırların ötesine uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
+[getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) ayarı, etkinin görünür sınırlarını kontrol eder. `False` olduğunda bulanıklık, orijinal boyalı sınırlar dahil anahattıyla kesilir. `True` olduğunda bulanıklık bu sınırların ötesine uzanabilir. Hiçbir ayar şeklin konumunu veya boyutlarını değiştirmez.
 
-Aşağıdaki karşılaştırma, aynı doldurma, outline ve şekil boyutları kullanılarak yapılmıştır. Üst satır `grow = False`; alt satır `grow = True` kullanır.
+Aşağıdaki karşılaştırma, aynı dolgu, anahat ve şekil boyutlarını kullanır. Üst satır `grow = False`; alt satır `grow = True` ile gösterilir.
 
-![Orijinal dikdörtgen, 5 ve 15 puan bulanıklık yarıçaplarıyla, grow devre dışı ve etkin olarak karşılaştırma](shape_blur_comparison.png)
+![Orijinal dikdörtgen, 5 ve 15 puan bulanıklık yarıçaplarıyla, grow kapalı ve açık şekilde karşılaştırması](shape_blur_comparison.png)
 
-Bu Python örneği, koyu mavi bir outline’a sahip turuncu bir dikdörtgen oluşturur, 5 puan bulanıklık uygular ve ardından [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) metodunu tekrar çağırarak 15 puan bulanıklığa günceller. Her iki bulanık durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) metodunu çağırarak bulanık olmadan şekli kaydeder.
+Bu Python örneği, turuncu bir dikdörtgen oluşturur, koyu mavi bir anahat ekler, 5 puanlık bulanıklık uygular ve ardından aynı şekle [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) tekrar çağırarak 15 puana çıkarır. Her iki bulanıklandırılmış durumu kaydeder, ardından [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) çağırarak bulanıklığı kaldırıp şekli kaydeder.
 
 ```python
 import jpype
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-Şekil bulanıklığı doldurma ve outline’ı birlikte etkiler. Yumuşak kenarlar efekti şeklin kenarlarını soluklaştırırken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriği üzerinde çalışır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin efekt formatına bulanıklık uygular.
+Şekil bulanıklığı dolgu ve anahattı birlikte etkiler. Yumuşak kenarlar efekti şeklin kenarlarını soluklaştırırken, gölge bulanıklığı yalnızca gölgeyi yumuşatır. Görüntü dönüşüm efektleri görüntü içeriği üzerinde çalışır; bu örnek, şekli bir görüntüye dönüştürmeden doğrudan şeklin efekt formatına bulanıklık uygular.
 
-## **Doldurma Katmanı Uygulama**
+## **Dolgu Kaplaması Uygulama**
 
-Bir şeklin [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) metodu, temel doldurma ayarlarını döndürür. İkinci bir doldurma eklemek için [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) metodunu çağırın. [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) tarafından döndürülen katmanda renk ayarlamak için [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) metodunu kullanın. Bunun [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) metodu, iki dolgunun nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) değeri alır.
+Bir şeklin [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) yöntemi temel dolgu ayarlarını döndürür. İkinci bir dolgu eklemek için [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) çağırın. Üst katmanın rengi ayarlamak için [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) tarafından döndürülen üst katmanda [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) kullanın. [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) yöntemi, iki dolgunun nasıl birleştirileceğini kontrol eden bir [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) değeri alır.
 
-Örnek, karşılaştırma için orijinal mavi dikdörtgeni tutar. Bir kopyasına katı mercan rengi bir katman uygular, ardından sonraki kopyada yalnızca blend modunu değiştirir. Son kopyada, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) metodu katmanı kaldırarak temel doldurmayı ortaya çıkarır.
+Örnek, karşılaştırma için orijinal mavi dikdörtgeni korur. Bir kopyasına katı mercan üst katman uygular, ardından sonraki kopyada yalnızca blend modunu değiştirir. Son kopyada, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) üst katmanı kaldırarak temel dolguyu gösterir.
 
 ```python
 import jpype
@@ -408,17 +469,20 @@ finally:
     presentation.dispose()
 ```
 
-PowerPoint'te `Multiply` mavi dikdörtgeni karartır, `Screen` ise aydınlatır. Katman kaldırıldıktan sonra son dikdörtgen orijinaliyle aynı olur.
+PowerPoint'ta `Multiply` mavi dikdörtgeni karartır, `Screen` ise açar. Üst katman kaldırıldıktan sonra son dikdörtgen orijinaliyle eşleşir.
 
-![PowerPoint’te dört dikdörtgen, soldan sağa: orijinal mavi, Multiply ile kararmış, Screen ile aydınlanmış ve katman kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
+![PowerPoint'ta dört dikdörtgen, soldan sağa: orijinal mavi, Multiply ile karartılmış, Screen ile açılmış ve üst katman kaldırıldıktan sonra tekrar mavi](fill_overlay_comparison.png)
 
 ## **SSS**
 
-**Aynı şekle birden fazla efekt uygulayabilir miyim?**  
-Evet, gölge, yansıma ve parlama gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm elde edebilirsiniz.
+**Aynı şekle birden fazla efekt uygulayabilir miyim?**
 
-**Hangi şekillere efekt uygulayabilirim?**  
-Otomatik şekiller, grafikler, tablolar, resimler, SmartArt nesneleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
+Evet, gölge, yansıma ve parıltı gibi farklı efektleri tek bir şekle birleştirerek daha dinamik bir görünüm elde edebilirsiniz.
 
-**Gruplandırılmış şekillere efekt uygulayabilir miyim?**  
+**Hangi şekillere efekt uygulayabilirim?**
+
+Autoshape'ler, grafikler, tablolar, resimler, SmartArt nesneleri, OLE nesneleri ve daha fazlası dahil olmak üzere çeşitli şekillere efekt uygulayabilirsiniz.
+
+**Gruplandırılmış şekillere efekt uygulayabilir miyim?**
+
 Evet, gruplandırılmış şekillere efekt uygulayabilirsiniz. Efekt, tüm grup üzerinde uygulanır.

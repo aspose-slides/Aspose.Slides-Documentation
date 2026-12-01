@@ -1,5 +1,5 @@
 ---
-title: Criar e Aplicar Efeitos WordArt em PHP
+title: Criar e aplicar efeitos WordArt em PHP
 linktitle: WordArt
 type: docs
 weight: 110
@@ -10,7 +10,7 @@ keywords:
 - modelo WordArt
 - efeito WordArt
 - efeito de sombra
-- efeito de reflexão
+- efeito de reflexo
 - efeito de brilho
 - transformação WordArt
 - efeito 3D
@@ -22,9 +22,9 @@ description: "Crie e personalize efeitos WordArt no Aspose.Slides para PHP via J
 ---
 ## **Visão geral**
 
-Os efeitos WordArt permitem estilizar texto com preenchimentos, contornos, sombras, reflexos, brilho, transformações e formatação 3D. Este artigo explica como criar e personalizar esses efeitos em apresentações do PowerPoint usando Aspose.Slides for PHP via Java, sem a necessidade de ter o Microsoft Office instalado.
+Os efeitos WordArt permitem estilizar texto com preenchimentos, contornos, sombras, reflexos, brilho, transformações e formatação 3D. Este artigo explica como criar e personalizar esses efeitos em apresentações do PowerPoint usando Aspose.Slides for PHP via Java, sem necessidade de Microsoft Office instalado.
 
-## **Criar um Modelo WordArt Simples e Aplicá‑lo ao Texto**
+## **Criar um modelo WordArt simples e aplicá‑lo ao texto**
 
 Os exemplos a seguir criam um estilo WordArt simples definindo o texto, a fonte, o preenchimento de padrão e o contorno.
 
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Defina a fonte como Arial Black com 36 pontos para tornar a formatação mais evidente:
+Defina a fonte como Arial Black em 36 pontos para tornar a formatação mais visível:
 
 ```php
 use aspose\slides\FontData;
@@ -71,7 +71,7 @@ try {
 }
 ```
 
-Aplicar um padrão [SmallGrid](https://reference.aspose.com/slides/pt/php-java/aspose.slides/patternstyle/#SmallGrid) com primeiro plano laranja escuro e fundo branco, e então adicionar um contorno de texto preto com largura de 1 ponto:
+Aplique um padrão [SmallGrid](https://reference.aspose.com/slides/php-java/aspose.slides/patternstyle/#SmallGrid) com primeiro plano laranja escuro e fundo branco, depois adicione um contorno de texto preto com largura de 1 ponto:
 
 ```php
 use aspose\slides\FillType;
@@ -106,19 +106,19 @@ try {
 }
 ```
 
-Texto resultante:
+O texto resultante:
 
-![O modelo WordArt simples](WordArt_template.png)
+![The simple WordArt template](WordArt_template.png)
 
-## **Aplicar Outros Efeitos WordArt**
+## **Aplicar outros efeitos WordArt**
 
 Os exemplos a seguir demonstram como aplicar sombras, reflexos, brilho, transformações e efeitos 3D ao texto.
 
-### **Aplicar Efeito de Sombra Externa**
+### **Aplicar efeitos de sombra externa**
 
-Uma sombra externa adiciona profundidade ao colocar uma sombra atrás do texto. É possível personalizar sua cor, direção, distância, raio de desfoque, escala e inclinação.
+Uma sombra externa adiciona profundidade ao colocar uma sombra atrás do texto. Você pode personalizar sua cor, direção, distância, raio de desfoque, escala e inclinação.
 
-Este exemplo chama [enableOuterShadowEffect](https://reference.aspose.com/slides/pt/php-java/aspose.slides/effectformat/#enableOuterShadowEffect--) e define uma sombra preta com raio de desfoque de 4 pontos, direção de 230 graus e distância de 30 pontos. Valores de escala de 100 mantêm o tamanho da sombra, enquanto a inclinação horizontal a inclina em 20 graus. A transformação alfa define sua opacidade em 32%:
+Este exemplo chama [enableOuterShadowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableOuterShadowEffect) e define uma sombra preta com raio de desfoque de 4 pontos, direção de 230 graus e distância de 30 pontos. Valores de escala de 100 preservam o tamanho da sombra, enquanto a inclinação horizontal a inclina em 20 graus. A transformação alfa define sua opacidade em 32%:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -153,20 +153,20 @@ try {
 }
 ```
 
-Texto resultante:
+O texto resultante:
 
-![O efeito de sombra externa](outer_shadow_effect.png)
+![The Outer Shadow effect](outer_shadow_effect.png)
 
-{{% alert color="info" title="Note" %}}
+{{% alert color="info" title="Nota" %}}
 - Quando sombras externas e predefinidas são usadas juntas, apenas a sombra externa é aplicada.
 - Se sombras externas e internas forem usadas simultaneamente, o efeito resultante depende da versão do PowerPoint. Por exemplo, no PowerPoint 2013 o efeito é dobrado, enquanto no PowerPoint 2007 apenas a sombra externa é aplicada.
 {{% /alert %}}
 
-### **Aplicar Efeitos de Reflexão**
+### **Aplicar efeitos de reflexo**
 
-Uma reflexão cria uma cópia espelhada do texto. Ajuste sua posição, escala, desfoque e opacidade para controlar sua aparência.
+Um reflexo cria uma cópia espelhada do texto. Ajuste sua posição, escala, desfoque e opacidade para controlar a aparência.
 
-Este exemplo chama [enableReflectionEffect](https://reference.aspose.com/slides/pt/php-java/aspose.slides/effectformat/#enableReflectionEffect--) e inverte a reflexão verticalmente com escala de -100%. Usa um raio de desfoque de 0,5 ponto e uma distância de 4,72 pontos. A opacidade diminui de 60% para 0,9% entre as posições 0% e 60% ao longo da reflexão:
+Este exemplo chama [enableReflectionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableReflectionEffect) e inverte o reflexo verticalmente com escala de -100%. Usa um raio de desfoque de 0,5 ponto e distância de 4,72 pontos. A opacidade diminui de 60% para 0,9% entre as posições 0% e 60% ao longo do reflexo:
 
 ```php
 use aspose\slides\FontData;
@@ -202,15 +202,17 @@ try {
 }
 ```
 
-Texto resultante:
+O texto resultante:
 
-![O efeito de reflexão](reflection_effect.png)
+![The Reflection effect](reflection_effect.png)
 
-### **Aplicar Efeitos de Brilho**
+Para uma comparação visual das posições de gradiente, valores de opacidade e ângulos de desvanecimento, consulte [Control the Reflection Fade](/slides/pt/php-java/shape-effect/#control-the-reflection-fade).
 
-Um brilho adiciona um contorno suave colorido ao redor do texto. Ajuste sua cor, opacidade e raio para controlar o efeito.
+### **Aplicar efeitos de brilho**
 
-Este exemplo chama [enableGlowEffect](https://reference.aspose.com/slides/pt/php-java/aspose.slides/effectformat/#enableGlowEffect--) e aplica um brilho vermelho com 54% de opacidade e raio de 7 pontos:
+Um brilho adiciona um contorno colorido suave ao redor do texto. Ajuste sua cor, opacidade e raio para controlar o efeito.
+
+Este exemplo chama [enableGlowEffect](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#enableGlowEffect) e aplica um brilho vermelho com 54% de opacidade e raio de 7 pontos:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -239,15 +241,15 @@ try {
 }
 ```
 
-Texto resultante:
+O texto resultante:
 
-![O efeito de brilho](glow_effect.png)
+![The Glow effect](glow_effect.png)
 
-### **Aplicar Transformações WordArt**
+### **Aplicar transformações WordArt**
 
-As transformações WordArt dobram, esticam ou distorcem um bloco de texto.
+As transformações WordArt curvam, esticam ou deformam um bloco de texto.
 
-Defina [setTransform](https://reference.aspose.com/slides/pt/php-java/aspose.slides/textframeformat/#setTransform-int-) para [ArchUpPour](https://reference.aspose.com/slides/pt/php-java/aspose.slides/textshapetype/#ArchUpPour) para curvar todo o quadro de texto para cima:
+Defina [setTransform](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#setTransform) para [ArchUpPour](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/#ArchUpPour) para curvar todo o quadro de texto para cima:
 
 ```php
 use aspose\slides\Presentation;
@@ -268,19 +270,19 @@ try {
 }
 ```
 
-Texto resultante:
+O texto resultante:
 
-![A transformação WordArt](transform_effect.png)
+![The WordArt transformation](transform_effect.png)
 
-{{% alert color="info" title="Note" %}}
-Aspose.Slides for PHP via Java fornece um conjunto de [tipos de transformação](https://reference.aspose.com/slides/pt/php-java/aspose.slides/textshapetype/) predefinidos.
+{{% alert color="info" title="Nota" %}}
+Aspose.Slides for PHP via Java fornece um conjunto de [tipos de transformação predefinidos](https://reference.aspose.com/slides/php-java/aspose.slides/textshapetype/).
 {{% /alert %}}
 
-### **Aplicar Efeitos 3D a Formas e Texto**
+### **Aplicar efeitos 3D a formas e texto**
 
-É possível aplicar efeitos 3D a uma forma ou ao seu texto. Chanfros, extrusão, iluminação e configurações de câmera controlam a aparência resultante.
+Você pode aplicar efeitos 3D a uma forma ou ao seu texto. Chanfros, extrusão, iluminação e configurações de câmera controlam a aparência resultante.
 
-O exemplo a seguir usa [ThreeDFormat](https://reference.aspose.com/slides/pt/php-java/aspose.slides/threedformat/) para adicionar chanfros circulares, extrusão laranja e contorno vermelho escuro ao retângulo. As dimensões do chanfre, altura da extrusão, largura e profundidade do contorno são medidas em pontos. Um material plástico, iluminação equilibrada girada 40 graus ao redor do eixo Z, e uma câmera em perspectiva definem sua aparência:
+O exemplo a seguir usa [ThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/) para adicionar chanfros circulares, extrusão laranja e contorno vermelho escuro ao retângulo. As dimensões do chanfro, altura da extrusão, largura do contorno e profundidade são medidas em pontos. Um material plástico, iluminação balanceada girada 40 graus ao redor do eixo Z e uma câmera em perspectiva definem sua aparência:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -328,11 +330,11 @@ try {
 }
 ```
 
-Forma resultante:
+A forma resultante:
 
-![O efeito 3D da forma](shape_3D_effect.png)
+![The shape 3D effect](shape_3D_effect.png)
 
-Este exemplo aplica formatação 3D semelhante ao texto por meio de [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/pt/php-java/aspose.slides/textframeformat/#getThreeDFormat--). Chanfros menores moldam as bordas das letras, enquanto a extrusão e a iluminação dão profundidade ao texto:
+Este exemplo aplica formatação 3D semelhante ao texto via [TextFrameFormat::getThreeDFormat](https://reference.aspose.com/slides/php-java/aspose.slides/textframeformat/#getThreeDFormat). Chanfros menores modelam as bordas das letras, enquanto extrusão e iluminação dão profundidade ao texto:
 
 ```php
 use aspose\slides\BevelPresetType;
@@ -381,36 +383,36 @@ try {
 }
 ```
 
-Texto resultante:
+O texto resultante:
 
-![O efeito 3D do texto](text_3D_effect.png)
+![The text 3D effect](text_3D_effect.png)
 
-{{% alert color="info" title="Note" %}}
+{{% alert color="info" title="Nota" %}}
 A aplicação de efeitos 3D ao texto ou às suas formas — e a interação entre esses efeitos — é regida por regras específicas. Considere uma cena envolvendo tanto o texto quanto a forma que o contém. Um efeito 3D inclui a representação 3D do objeto e a cena em que ele está inserido.
 
 - Se uma cena for definida tanto para a forma quanto para o texto, a cena da forma tem prioridade e a cena do texto é ignorada.
-- Se a forma não possuir sua própria cena, mas tiver uma representação 3D, a cena do texto será usada.
-- Se a forma não possuir efeito 3D algum, ela será tratada como plana, e o efeito 3D será aplicado somente ao texto.
+- Se a forma não possuir sua própria cena mas tiver representação 3D, a cena do texto será usada.
+- Se a forma não possuir efeito 3D algum, ela é tratada como plana e o efeito 3D é aplicado apenas ao texto.
 
-Esses comportamentos relacionam‑se aos métodos [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/pt/php-java/aspose.slides/threedformat/#getLightRig--) e [ThreeDFormat::getCamera](https://reference.aspose.com/slides/pt/php-java/aspose.slides/threedformat/#getCamera--).
+Esses comportamentos relacionam‑se aos métodos [ThreeDFormat::getLightRig](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getLightRig) e [ThreeDFormat::getCamera](https://reference.aspose.com/slides/php-java/aspose.slides/threedformat/#getCamera).
 {{% /alert %}}
 
-Para mais exemplos de formatação 3D, veja [Criar Efeitos 3D em Apresentações Usando PHP](/slides/pt/php-java/3d-presentation/).
+Para mais exemplos de formatação 3D, consulte [Create 3D Effects in Presentations Using PHP](/slides/pt/php-java/3d-presentation/).
 
 ## **FAQ**
 
-**Posso usar efeitos WordArt com diferentes fontes ou scripts (por exemplo, Árabe, Chinês)?**
+**Posso usar efeitos WordArt com diferentes fontes ou scripts (por exemplo, árabe, chinês)?**
 
-Sim, o Aspose.Slides for PHP via Java oferece suporte a Unicode e funciona com todas as principais fontes e scripts. Efeitos WordArt como sombra, preenchimento e contorno podem ser aplicados independentemente do idioma, embora a disponibilidade da fonte e a renderização possam depender das fontes instaladas no sistema.
+Sim, Aspose.Slides for PHP via Java oferece suporte a Unicode e funciona com todas as principais fontes e scripts. Efeitos WordArt como sombra, preenchimento e contorno podem ser aplicados independentemente do idioma, embora a disponibilidade de fontes e a renderização possam depender das fontes do sistema.
 
-**Posso aplicar efeitos WordArt aos elementos do mestre de slides?**
+**Posso aplicar efeitos WordArt a elementos do slide master?**
 
-Sim, você pode aplicar efeitos WordArt a formas nos mestres de slides, incluindo espaços reservados de título, rodapés ou texto de fundo. Alterações feitas no layout mestre serão refletidas em todos os slides associados.
+Sim, você pode aplicar efeitos WordArt a formas em slides mestre, incluindo marcadores de título, rodapés ou texto de fundo. Alterações feitas no layout mestre serão refletidas em todos os slides associados.
 
 **Os efeitos WordArt afetam o tamanho do arquivo da apresentação?**
 
-Um pouco. Efeitos WordArt como sombras, brilhos e preenchimentos em gradiente podem aumentar ligeiramente o tamanho do arquivo devido aos metadados de formatação adicionais, mas a diferença costuma ser insignificante.
+Levemente. Efeitos WordArt como sombras, brilhos e preenchimentos gradientes podem aumentar um pouco o tamanho do arquivo devido aos metadados de formatação adicionais, mas a diferença costuma ser insignificante.
 
 **Posso visualizar o resultado dos efeitos WordArt sem salvar a apresentação?**
 
-Sim, você pode renderizar slides que contêm WordArt em imagens (por exemplo, PNG, JPEG) usando [Slide::getImage](https://reference.aspose.com/slides/pt/php-java/aspose.slides/slide/#getImage--), ou renderizar formas individuais usando [Shape::getImage](https://reference.aspose.com/slides/pt/php-java/aspose.slides/shape/#getImage--). Isso permite visualizar o resultado na memória ou na tela antes de salvar ou exportar a apresentação completa.
+Sim, você pode renderizar slides que contêm WordArt em imagens (por exemplo, PNG, JPEG) usando [Slide::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/slide/#getImage), ou renderizar formas individuais usando [Shape::getImage](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage). Isso permite pré‑visualizar o resultado na memória ou na tela antes de salvar ou exportar a apresentação completa.

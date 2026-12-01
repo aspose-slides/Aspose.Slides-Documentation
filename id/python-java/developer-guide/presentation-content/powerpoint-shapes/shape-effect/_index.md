@@ -1,5 +1,5 @@
 ---
-title: Terapkan Efek Bentuk pada Presentasi Menggunakan Python via Java
+title: Terapkan Efek Bentuk dalam Presentasi Menggunakan Python via Java
 linktitle: Efek Bentuk
 type: docs
 weight: 30
@@ -20,25 +20,25 @@ description: "Ubah file PPT dan PPTX Anda dengan efek bentuk lanjutan menggunaka
 ---
 ## **Pendahuluan**
 
-Sementara efek di PowerPoint dapat digunakan untuk menonjolkan sebuah bentuk, efek tersebut berbeda dari [isi](/slides/id/python-java/shape-formatting/#gradient-fill) atau garis tepi. Dengan menggunakan efek PowerPoint, Anda dapat membuat refleksi yang meyakinkan pada sebuah bentuk, menyebarkan cahaya pada bentuk, dll.
+Sementara efek di PowerPoint dapat digunakan untuk membuat sebuah bentuk menonjol, mereka berbeda dari [isi](/slides/id/python-java/shape-formatting/#gradient-fill) atau outline. Dengan menggunakan efek PowerPoint, Anda dapat membuat refleksi yang meyakinkan pada sebuah bentuk, menyebarkan cahaya pada bentuk, dll.
 
 ![Efek Bentuk](shape-effect.png)
 
 PowerPoint menyediakan enam efek yang dapat diterapkan pada bentuk. Anda dapat menerapkan satu atau lebih efek pada sebuah bentuk.
 
-Beberapa kombinasi efek terlihat lebih baik daripada yang lain. Untuk alasan ini, PowerPoint menyediakan opsi di bawah **Preset**. Opsi Preset adalah kombinasi dua atau lebih efek yang diketahui menghasilkan tampilan yang bagus. Dengan memilih preset, Anda tidak perlu menghabiskan waktu menguji atau menggabungkan efek yang berbeda untuk menemukan kombinasi yang tepat.
+Beberapa kombinasi efek terlihat lebih baik daripada yang lain. Karena itu, PowerPoint menyediakan opsi di bawah **Preset**. Opsi Preset adalah kombinasi dua atau lebih efek yang diketahui terlihat bagus. Dengan cara ini, dengan memilih preset, Anda tidak perlu membuang waktu menguji atau menggabungkan efek yang berbeda untuk menemukan kombinasi yang bagus.
 
-Aspose.Slides menyediakan properti dan metode di bawah kelas [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) yang memungkinkan Anda menerapkan efek yang sama pada bentuk dalam presentasi PowerPoint.
+Aspose.Slides menyediakan properti dan metode di dalam kelas [EffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/) yang memungkinkan Anda menerapkan efek yang sama pada bentuk dalam presentasi PowerPoint.
 
 ## **Menerapkan Efek Bayangan**
 
-Aspose.Slides for Python via Java mendukung bayangan luar dan dalam untuk bentuk. Anda dapat menyesuaikan warna, arah, jarak, dan radius blur agar sesuai dengan desain presentasi Anda.
+Aspose.Slides for Python via Java mendukung bayangan luar dan dalam untuk bentuk. Anda dapat menyesuaikan warna, arah, jarak, dan radius blur mereka agar cocok dengan desain presentasi Anda.
 
 ### **Menerapkan Bayangan Luar**
 
-Gunakan bayangan luar untuk membuat kartu atau panel menonjol dari latar belakang slide. Bayangan ini meluas melewati tepi bentuk, menciptakan kesan bahwa bentuk tersebut terangkat di atas slide. Sesuaikan warna, arah, jarak, dan radius blur agar cocok dengan pencahayaan dan gaya template Anda.
+Gunakan bayangan luar untuk membuat kartu atau panel menonjol di latar belakang slide. Bayangan memperluas ke luar tepi bentuk, menciptakan kesan bahwa bentuk terangkat di atas slide. Sesuaikan warna, arah, jarak, dan radius blur agar cocok dengan pencahayaan dan gaya templat Anda.
 
-Kode Python berikut memperlihatkan cara menerapkan [efek bayangan luar](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) pada sebuah persegi panjang:
+Kode Python ini menunjukkan cara menerapkan [efek bayangan luar](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getOuterShadowEffect) pada sebuah persegi panjang:
 
 ```python
 import jpype
@@ -67,11 +67,11 @@ finally:
 
 ![Efek Bayangan](shadow_effect.png)
 
-#### **Mengontrol Arah Bayangan Saat Bentuk Diputar**
+#### **Mengontrol Arah Bayangan Saat Bentuk Berputar**
 
-Secara default, bayangan luar berputar bersama bentuk. Untuk membuat bentuk dengan rotasi berbeda tampak diterangi dari arah yang sama, panggil [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) dengan `False` dan gunakan [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) untuk memberi bayangan arah yang sama.
+Secara default, bayangan luar berputar bersama bentuk. Untuk membuat bentuk dengan rotasi berbeda tampak diterangi dari arah yang sama, panggil [setRotateShadowWithShape](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setRotateShadowWithShape) dengan `False` dan gunakan [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/outershadow/#setDirection) untuk memberikan arah yang sama pada bayangan mereka.
 
-Contoh ini membuat dua panah biru dengan bayangan abu‑abu yang dipindahkan 42 poin ke kanan (0°). Kemudian slide diduplikasi dan kedua panah diputar 90° searah jarum jam.
+Contoh ini membuat dua panah biru dengan bayangan abu‑abu yang digeser 42 poin ke kanan (0°). Kemudian slide diduplikasi dan kedua panah diputar 90° searah jarum jam.
 
 ```python
 import jpype
@@ -113,17 +113,17 @@ finally:
     presentation.dispose()
 ```
 
-Pada slide kedua, panah kiri melempar bayangannya ke bawah, sementara panah kanan masih melempar bayangannya ke kanan. Arah yang dikonfigurasi tetap 0° untuk kedua bayangan.
+Pada slide kedua, panah kiri menebarkan bayangannya ke bawah, sementara panah kanan masih menebarkan bayangannya ke kanan. Arah yang dikonfigurasi tetap 0° untuk kedua bayangan.
 
-![Rendering PowerPoint sebelum dan setelah rotasi 90°. Kedua bayangan memulai di kanan. Setelah rotasi, bayangan bergerak di bawah panah kiri dan tetap di kanan panah kanan.](arrow-shadow-rotation.png)
+![Render PowerPoint sebelum dan sesudah rotasi 90°. Kedua bayangan mulai di sebelah kanan. Setelah rotasi, bayangan bergerak ke bawah panah kiri dan tetap di sebelah kanan panah kanan.](arrow-shadow-rotation.png)
 
 ### **Menerapkan Bayangan Dalam**
 
-Saat mereproduksi gaya visual template, gunakan bayangan dalam untuk memberi kartu atau panel tampilan tertekan. Bayangan luar meluas ke luar batas bentuk dan membuatnya terlihat terangkat, sedangkan bayangan dalam memberi bayangan pada bagian dalam tepi bentuk.
+Saat meniru gaya visual templat, gunakan bayangan dalam untuk memberi kartu atau panel tampilan terukir. Bayangan luar memperluas ke luar bentuk dan membuatnya tampak terangkat, sementara bayangan dalam memberi bayangan pada bagian dalam tepi bentuk.
 
-Panggil [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), lalu konfigurasikan bayangan yang dikembalikan oleh [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Nilai radius blur yang lebih besar menghasilkan tepi yang lebih lembut.
+Panggil [enableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableInnerShadowEffect), kemudian konfigurasikan bayangan yang dikembalikan oleh [getInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getInnerShadowEffect). Nilai radius blur yang lebih besar menghasilkan tepi yang lebih lembut.
 
-Contoh Python berikut membuat kartu biru muda dengan bayangan dalam abu‑abu gelap dan menyimpannya sebagai file PPTX. Arah bayangan adalah 225 derajat, jaraknya 7 poin, dan radius blurnya 6 poin:
+Contoh Python ini membuat kartu biru muda dengan bayangan dalam abu‑abu gelap dan menyimpannya sebagai file PPTX. Arah bayangan adalah 225 derajat, jaraknya 7 poin, dan radius blurnya 6 poin:
 
 ```python
 import jpype
@@ -160,11 +160,11 @@ finally:
 
 Untuk menghapus bayangan dalam, panggil [disableInnerShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableInnerShadowEffect) pada format efek bentuk.
 
-### **Menerapkan, Mengubah, dan Menghapus Preset Bayangan**
+### **Menerapkan, Mengubah, dan Menghapus Bayangan Preset**
 
-Panggil [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), lalu gunakan [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) untuk memilih sebuah [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Untuk mengganti gaya, ubah preset pada bentuk yang sama. Panggil [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) untuk menghapus bayangan sambil mempertahankan isi dan garis tepi.
+Panggil [enablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enablePresetShadowEffect), kemudian gunakan [setPreset](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadow/#setPreset) untuk memilih sebuah [PresetShadowType](https://reference.aspose.com/slides/python-java/aspose.slides/presetshadowtype/). Untuk beralih gaya, ubah preset pada bentuk yang sama. Panggil [disablePresetShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disablePresetShadowEffect) untuk menghapus bayangan sambil mempertahankan isi dan outline.
 
-Contoh ini menggandakan persegi panjang pada setiap tahap sehingga Anda dapat membandingkan keempat kondisi berdampingan dalam satu slide. Kedua bayangan dipindahkan 10 poin. Arah 225° menempatkan bayangan pertama di atas dan ke kiri persegi panjang. Arah 45° menempatkan bayangan kedua di bawah dan ke kanan.
+Contoh ini menggandakan persegi panjang pada setiap tahap sehingga Anda dapat membandingkan keempat keadaan berdampingan pada satu slide. Kedua bayangan digeser 10 poin. Arah 225° menempatkan bayangan pertama di atas dan ke kiri persegi panjang. Arah 45° menempatkan bayangan kedua di bawah dan ke kanan.
 
 ```python
 import jpype
@@ -218,13 +218,13 @@ finally:
 
 | Asli | Preset pertama | Preset kedua | Setelah dihapus |
 | :---: | :---: | :---: | :---: |
-| ![Tidak ada bayangan](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Tidak ada bayangan setelah dihapus](preset_shadow_removed.png) |
+| ![Tanpa bayangan](preset_shadow_original.png) | ![TopLeftDropShadow](preset_shadow_top_left.png) | ![BottomRightDropShadow](preset_shadow_bottom_right.png) | ![Tanpa bayangan setelah dihapus](preset_shadow_removed.png) |
 
 ## **Menerapkan Efek Refleksi**
 
-Untuk menerapkan efek refleksi di Aspose.Slides for Python via Java, Anda dapat menambahkan refleksi seperti cermin pada bentuk, menyesuaikan parameter seperti jarak, transparansi, dan ukuran. Efek ini meningkatkan estetika presentasi Anda dengan memberikan bentuk tampilan yang lebih halus dan canggih. Implementasinya sederhana dengan kode singkat, memungkinkan penerapan cepat pada banyak elemen untuk desain yang konsisten.
+Untuk menerapkan efek refleksi di Aspose.Slides for Python via Java, Anda dapat menambahkan refleksi seperti cermin pada bentuk, menyesuaikan parameter seperti jarak, transparansi, dan ukuran. Efek ini meningkatkan estetika presentasi Anda dengan memberikan bentuk tampilan yang lebih halus dan elegan. Implementasinya mudah dengan kode sederhana, memungkinkan penerapan cepat pada banyak elemen untuk desain yang konsisten.
 
-Kode Python berikut memperlihatkan cara menerapkan [efek refleksi](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) pada sebuah bentuk:
+Kode Python ini menunjukkan cara menerapkan [efek refleksi](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getReflectionEffect) pada sebuah bentuk:
 
 ```python
 import jpype
@@ -253,11 +253,72 @@ finally:
 
 ![Efek Refleksi](reflection_effect.png)
 
-## **Menerapkan Efek Cahaya**
+### **Mengontrol Fade Refleksi**
 
-Untuk menerapkan efek cahaya pada sebuah bentuk di Aspose.Slides for Python via Java, Anda dapat menambahkan aura lembut yang bersinar di sekitar bentuk, menyesuaikan properti seperti warna dan ukuran. Efek ini membantu bentuk menonjol dan menambah elemen visual yang menarik pada presentasi Anda. Implementasinya mudah dengan kode minimal, meningkatkan tampilan keseluruhan slide Anda.
+[setStartPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartPosAlpha) dan [setEndPosAlpha](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndPosAlpha) menentukan **di mana** fade dimulai dan berakhir, sebagai persentase jarak sepanjang gradien. [setStartReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setStartReflectionOpacity) dan [setEndReflectionOpacity](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setEndReflectionOpacity) menentukan **seberapa pekat** refleksi pada posisi tersebut. Misalnya, dengan posisi 0% dan 50% serta opasitas 80% dan 0%, refleksi dimulai dengan opasitas 80% dan menjadi sepenuhnya transparan di tengah gradien.
 
-Kode Python berikut memperlihatkan cara menerapkan [efek cahaya](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) pada sebuah bentuk:
+[setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setDirection) mengatur sudut di mana refleksi dipindahkan dari bentuk. [setFadeDirection](https://reference.aspose.com/slides/python-java/aspose.slides/reflection/#setFadeDirection) mengatur sudut di mana opasitas berubah. Contoh ini menempatkan semua lima refleksi di bawah persegi panjang mereka dan mempertahankan skala, jarak, serta blur yang identik.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, RectangleAlignment, SaveFormat, ShapeType, SlideSizeScaleType
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 200, SlideSizeScaleType.DoNotScale)
+    slide = presentation.getSlides().get_Item(0)
+
+    # Posisi awal (%), posisi akhir (%), opasitas awal (%), opasitas akhir (%), sudut fade (derajat).
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 48, 112, 62)
+        shape.getEffectFormat().enableReflectionEffect()
+        reflection = shape.getEffectFormat().getReflectionEffect()
+        reflection.setRectangleAlign(RectangleAlignment.Bottom)
+        reflection.setDirection(90)
+        reflection.setDistance(6)
+        reflection.setScaleHorizontal(100)
+        reflection.setScaleVertical(-100)
+        reflection.setBlurRadius(0)
+        reflection.setStartPosAlpha(start_pos)
+        reflection.setEndPosAlpha(end_pos)
+        reflection.setStartReflectionOpacity(start_opacity)
+        reflection.setEndReflectionOpacity(end_opacity)
+        reflection.setFadeDirection(fade_angle)
+
+    presentation.save("reflection_fade.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![Lima persegi panjang berlabel dalam satu baris. Empat refleksi pertama memudar ke bawah dan yang terakhir memudar ke kanan.](reflection_fade.png)
+
+Ilustrasi menunjukkan lima pengaturan dari kiri ke kanan.
+
+- **Garis Dasar.** Opasitas menurun dari 80% ke 0% sepanjang tinggi penuh refleksi.  
+- **Mulai Lebih Lambat.** Setengah bagian atas tetap pada opasitas 80%. Fade dimulai di tengah.  
+- **Akhir Lebih Awal.** Refleksi mencapai opasitas 0% di tengah, sehingga setengah bagian bawah menjadi transparan.  
+- **Opasitas Berbeda.** Fade mencakup seluruh tinggi, dimulai pada opasitas 50% dan berakhir pada 25%, sehingga tepi bawah tetap terlihat.  
+- **Fade Horizontal.** Bandingkan persegi terakhir dengan garis dasar di paling kiri. Kedua refleksi dipindahkan ke bawah pada 90°. Mengubah sudut fade dari 90° ke 0° memutar gradien ke kanan.
+
+## **Menerapkan Efek Glow**
+
+Untuk menerapkan efek glow pada sebuah bentuk di Aspose.Slides for Python via Java, Anda dapat menambahkan aura lembut yang bersinar di sekitar bentuk, menyesuaikan properti seperti warna dan ukuran. Efek ini membantu bentuk menonjol dan menambah elemen visual yang menarik pada presentasi Anda. Implementasinya mudah dengan kode minimal, meningkatkan penampilan keseluruhan slide Anda.
+
+Kode Python ini menunjukkan cara menerapkan [efek glow](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getGlowEffect) pada sebuah bentuk:
 
 ```python
 import jpype
@@ -283,16 +344,16 @@ finally:
     presentation.dispose()
 ```
 
-![Efek Cahaya](glow_effect.png)
+![Efek Glow](glow_effect.png)
 
-## **Menerapkan Efek Tepi Lembut**
+## **Menerapkan Efek Soft Edges**
 
-Untuk menerapkan efek tepi lembut di Aspose.Slides for Python via Java, Anda dapat menciptakan transisi halus dan kabur di sekitar tepi sebuah bentuk. Efek ini menambah tampilan yang lebih halus dan terperinci, cocok untuk desain yang memerlukan penampilan lembut. Anda dapat dengan mudah menyesuaikan parameter seperti radius untuk mencapai efek yang diinginkan pada berbagai bentuk dalam presentasi Anda.
+Untuk menerapkan efek soft edges di Aspose.Slides for Python via Java, Anda dapat menciptakan transisi halus dan buram di sekitar tepi sebuah bentuk. Efek ini memberikan tampilan yang lebih subtil dan halus, cocok untuk desain yang memerlukan penampilan lembut. Anda dapat dengan mudah menyesuaikan parameter seperti radius untuk mencapai efek yang diinginkan pada berbagai bentuk dalam presentasi Anda.
 
-Kode Python berikut memperlihatkan cara menerapkan [efek tepi lembut](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) pada sebuah bentuk:
+Kode Python ini menunjukkan cara menerapkan [efek soft edges](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getSoftEdgeEffect) pada sebuah bentuk:
 
 ```python
-import jpime
+import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -313,22 +374,22 @@ finally:
     presentation.dispose()
 ```
 
-![Efek Tepi Lembut](soft_edges_effect.png)
+![Efek Soft Edges](soft_edges_effect.png)
 
 ## **Menerapkan Efek Blur**
 
-Gunakan blur bentuk untuk melunakkan isi dan garis tepi bentuk sambil tetap mempertahankan bentuk dapat diedit. Panggil [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) pada format efek bentuk. Radius diukur dalam poin (1/72 inci): gunakan nilai non‑negatif, dengan nilai yang lebih besar menghasilkan blur yang lebih kuat. Radius nol tidak mengubah tampilan.
+Gunakan blur bentuk untuk melunakkan isi dan outline bentuk sambil tetap dapat diedit. Panggil [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) pada format efek bentuk. Radius diukur dalam poin (1/72 inci): gunakan nilai non‑negatif, dengan nilai yang lebih besar menghasilkan blur yang lebih kuat. Radius nol tidak mengubah tampilan.
 
-Pengaturan [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) mengontrol batas tampak efek. Dengan `False`, blur terpotong pada batas lukisan asli, termasuk garis tepi. Dengan `True`, blur dapat meluas melampaui batas tersebut. Kedua pengaturan tidak mengubah posisi atau dimensi bentuk.
+Pengaturan [getGrow](https://reference.aspose.com/slides/python-java/aspose.slides/blur/#getGrow) mengontrol batas tampak efek. Dengan `False`, blur dipotong pada batas terlukis asli, termasuk outline. Dengan `True`, blur dapat melampaui batas tersebut. Kedua pengaturan tidak mengubah posisi atau dimensi bentuk.
 
-Perbandingan di bawah menggunakan isi, garis tepi, dan dimensi bentuk yang sama sepanjang contoh. Baris atas menggunakan `grow = False`; baris bawah menggunakan `grow = True`.
+Perbandingan di bawah menggunakan isi, outline, dan dimensi bentuk yang sama sepanjang contoh. Baris atas menggunakan `grow = False`; baris bawah menggunakan `grow = True`.
 
-![Persegi panjang asli dibandingkan dengan radius blur 5 dan 15 poin, dengan grow dinonaktifkan dan diaktifkan](shape_blur_comparison.png)
+![Persegi panjang asli dibandingkan dengan radius blur 5 dan 15 poin, dengan grow dimatikan dan diaktifkan](shape_blur_comparison.png)
 
-Contoh Python ini membuat persegi panjang oranye dengan garis tepi biru tua, menerapkan blur 5 poin, lalu memperbaruinya menjadi blur 15 poin dengan memanggil [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) lagi. Kedua keadaan blur disimpan, kemudian [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) dipanggil dan bentuk disimpan tanpa blur.
+Contoh Python ini membuat persegi panjang oranye dengan outline biru tua, menerapkan blur 5 poin, lalu memperbaruinya menjadi blur 15 poin dengan memanggil [setBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#setBlurEffect) lagi. Kedua keadaan blur disimpan, kemudian [disableBlurEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableBlurEffect) dipanggil dan bentuk disimpan tanpa blur.
 
 ```python
-import jpype
+import jpase
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -360,13 +421,13 @@ finally:
     presentation.dispose()
 ```
 
-Blur bentuk memengaruhi isi dan garis tepi bersama-sama. Efek tepi lembut memudarkan tepi bentuk, sedangkan blur bayangan hanya melunakkan bayangan. Efek transformasi gambar beroperasi pada konten gambar; contoh ini menerapkan blur langsung pada format efek bentuk tanpa mengonversi bentuk menjadi gambar.
+Blur bentuk memengaruhi isi dan outline bersama. Efek soft edges memudar tepi bentuk, sementara blur bayangan hanya melunakkan bayangan. Efek transformasi gambar beroperasi pada konten gambar; contoh ini menerapkan blur langsung pada format efek bentuk tanpa mengonversi bentuk menjadi gambar.
 
 ## **Menerapkan Overlay Isi**
 
-Metode [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) sebuah bentuk mengembalikan pengaturan isi dasarnya. Panggil [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) untuk menambahkan isi kedua. Gunakan [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) pada overlay yang dikembalikan oleh [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) untuk mengatur warna overlay. Metodenya [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) menerima nilai [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) yang mengontrol cara dua isi digabungkan.
+Metode [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getFillFormat) bentuk mengembalikan pengaturan isi dasarnya. Panggil [enableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableFillOverlayEffect) untuk menambahkan isi kedua. Gunakan [getFillFormat](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#getFillFormat) pada overlay yang dikembalikan oleh [getFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getFillOverlayEffect) untuk mengatur warna overlay. Metode [setBlend](https://reference.aspose.com/slides/python-java/aspose.slides/filloverlay/#setBlend) menerima nilai [FillBlendMode](https://reference.aspose.com/slides/python-java/aspose.slides/fillblendmode/) yang mengontrol cara dua isi digabungkan.
 
-Contoh ini mempertahankan persegi panjang biru asli untuk perbandingan. Ia menerapkan overlay koral padat pada salinan, kemudian mengubah hanya mode blend pada salinan berikutnya. Pada salinan terakhir, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) menghapus overlay untuk memperlihatkan isi dasar.
+Contoh ini menjaga persegi panjang biru asli untuk perbandingan. Ia menerapkan overlay solid coral pada salinan, kemudian mengubah hanya mode blend pada salinan berikutnya. Pada salinan terakhir, [disableFillOverlayEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#disableFillOverlayEffect) menghapus overlay untuk menampilkan isi dasar.
 
 ```python
 import jpype
@@ -408,7 +469,7 @@ finally:
     presentation.dispose()
 ```
 
-Di PowerPoint, `Multiply` menggelapkan persegi panjang biru dan `Screen` menerangnya. Setelah overlay dihapus, persegi panjang terakhir cocok dengan yang asli.
+Di PowerPoint, `Multiply` menggelapkan persegi panjang biru dan `Screen` mencerahkannya. Setelah overlay dihapus, persegi panjang terakhir cocok dengan yang asli.
 
 ![Empat persegi panjang di PowerPoint, dari kiri ke kanan: biru asli, gelap dengan Multiply, terang dengan Screen, dan biru lagi setelah overlay dihapus](fill_overlay_comparison.png)
 
@@ -416,11 +477,11 @@ Di PowerPoint, `Multiply` menggelapkan persegi panjang biru dan `Screen` meneran
 
 **Apakah saya dapat menerapkan beberapa efek pada bentuk yang sama?**
 
-Ya, Anda dapat menggabungkan berbagai efek, seperti bayangan, refleksi, dan cahaya, pada satu bentuk untuk menciptakan tampilan yang lebih dinamis.
+Ya, Anda dapat menggabungkan efek yang berbeda, seperti bayangan, refleksi, dan glow, pada satu bentuk untuk menciptakan tampilan yang lebih dinamis.
 
-**Bentuk apa saja yang dapat saya berikan efek?**
+**Bentuk apa saja yang dapat saya terapkan efek?**
 
-Anda dapat menerapkan efek pada berbagai bentuk, termasuk autoshape, diagram, tabel, gambar, objek SmartArt, objek OLE, dan lainnya.
+Anda dapat menerapkan efek pada berbagai bentuk, termasuk autoshapes, diagram, tabel, gambar, objek SmartArt, objek OLE, dan lainnya.
 
 **Apakah saya dapat menerapkan efek pada bentuk yang dikelompokkan?**
 

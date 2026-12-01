@@ -21,17 +21,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "在 Aspose.Slides for Python via Java 中建立與自訂 WordArt 效果。此步驟說明指南協助開發人員在 Python via Java 中使用專業文字提升簡報。"
+description: "在 Aspose.Slides for Python via Java 中建立與自訂 WordArt 效果。本逐步指南協助開發人員在 Python via Java 中以專業文字增強簡報。"
 ---
-## **概觀**
+## **概覽**
 
-WordArt 效果讓您可以使用填充、輪廓、陰影、反射、發光、變形和 3D 格式化來美化文字。本篇說明如何在未安裝 Microsoft Office 的情況下，使用 Aspose.Slides for Python via Java 在 PowerPoint 簡報中建立與自訂這些效果。
+WordArt 效果可讓您使用填色、外框、陰影、反射、發光、變形以及 3D 格式化來設計文字。本篇說明如何在未安裝 Microsoft Office 的情況下，使用 Aspose.Slides for Python via Java 在 PowerPoint 簡報中建立與自訂這些效果。
 
 ## **建立簡易 WordArt 範本並套用至文字**
 
-以下範例透過設定文字、字型、圖案填充與輪廓，建立簡易的 WordArt 風格。
+以下範例透過設定文字、字型、圖樣填色與外框，建立簡易的 WordArt 風格。
 
-每個範例會建立新簡報並在第一張投影片上新增一個矩形；不需要輸入檔案。第一個範例將文字設為「Aspose.Slides」。形狀的位置與尺寸以點 (point) 為單位：
+每個範例會建立新的簡報，並在第一張投影片加入一個矩形；不需要輸入檔案。第一個範例將文字設定為「Aspose.Slides」。形狀的位置與尺寸以點為單位：
 
 ```python
 import jpype
@@ -55,7 +55,7 @@ finally:
     presentation.dispose()
 ```
 
-將字型設為 36 點的 Arial Black，以便讓格式更明顯：
+將字型設定為 Arial Black，大小 36 點，使格式更為明顯：
 
 ```python
 import jpype
@@ -81,7 +81,7 @@ finally:
     presentation.dispose()
 ```
 
-套用具有深橙色前景與白色背景的 [SmallGrid](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/patternstyle/#SmallGrid) 圖案，接著加入寬度為 1 點的黑色文字輪廓：
+套用 [SmallGrid](https://reference.aspose.com/slides/python-java/aspose.slides/patternstyle/#SmallGrid) 圖樣，前景為深橘色、背景為白色，然後加入寬度 1 點的黑色文字外框：
 
 ```python
 import jpype
@@ -120,17 +120,17 @@ finally:
 
 產生的文字：
 
-![The simple WordArt template](WordArt_template.png)
+![簡易 WordArt 範本](WordArt_template.png)
 
 ## **套用其他 WordArt 效果**
 
-以下範例示範如何將陰影、反射、發光、變形與 3D 效果套用至文字。
+以下範例示範如何對文字套用陰影、反射、發光、變形與 3D 效果。
 
 ### **套用外部陰影效果**
 
-外部陰影透過在文字後方放置陰影來增添深度。您可以自訂其顏色、方向、距離、模糊半徑、比例與斜切。
+外部陰影會在文字後方放置陰影以增加深度。您可以自訂其顏色、方向、距離、模糊半徑、比例與傾斜。
 
-此範例呼叫 [enableOuterShadowEffect](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/effectformat/#enableOuterShadowEffect) 並設定黑色陰影，模糊半徑 4 點、方向 230 度、距離 30 點。比例值 100 保持陰影大小，水平斜切則讓陰影向右傾斜 20 度。alpha 變換將不透明度設定為 32%：
+此範例呼叫 [enableOuterShadowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableOuterShadowEffect)，並設定黑色陰影，模糊半徑 4 點、方向 230 度、距離 30 點。比例值 100 會保留陰影大小，而水平傾斜會將其傾斜 20 度。Alpha 變換將不透明度設定為 32%：
 
 ```python
 import jpype
@@ -170,18 +170,18 @@ finally:
 
 產生的文字：
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![外部陰影效果](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
-- 同時使用外部陰影與預設陰影時，僅套用外部陰影。
-- 若同時使用外部與內部陰影，最終效果取決於 PowerPoint 版本。例如，在 PowerPoint 2013 中效果會加倍，而在 PowerPoint 2007 中僅套用外部陰影。
+- 當同時使用外部陰影與預設陰影時，僅套用外部陰影。
+- 若同時使用外部陰影與內部陰影，最終效果取決於 PowerPoint 版本。例如，在 PowerPoint 2013 中，效果會加倍；而在 PowerPoint 2007 中，僅套用外部陰影。
 {{% /alert %}}
 
 ### **套用反射效果**
 
-反射會在文字下方產生鏡像副本。您可調整位置、比例、模糊與不透明度以控制外觀。
+反射會產生文字的鏡像副本。調整其位置、比例、模糊與不透明度即可控制外觀。
 
-此範例呼叫 [enableReflectionEffect](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/effectformat/#enableReflectionEffect) 並將反射垂直翻轉，比例為 -100%。使用 0.5 點的模糊半徑與 4.72 點的距離。從 0% 到 60% 的位置，不透明度由 60% 下降至 0.9%：
+此範例呼叫 [enableReflectionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableReflectionEffect)，將反射垂直翻轉，比例為 -100%。使用 0.5 點的模糊半徑與 4.72 點的距離。沿反射的 0% 到 60% 位置，不透明度由 60% 降至 0.9%：
 
 ```python
 import jpype
@@ -221,13 +221,15 @@ finally:
 
 產生的文字：
 
-![The Reflection effect](reflection_effect.png)
+![反射效果](reflection_effect.png)
+
+如需圖形比較漸層位置、不透明度值與淡出角度，請參閱 [控制反射淡出](/slides/zh-hant/python-java/shape-effect/#control-the-reflection-fade)。
 
 ### **套用發光效果**
 
-發光會在文字周圍添加柔和的彩色輪廓。您可調整顏色、不透明度與半徑來控制效果。
+發光會在文字周圍產生柔和的彩色輪廓。調整其顏色、不透明度與半徑即可控制效果。
 
-此範例呼叫 [enableGlowEffect](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/effectformat/#enableGlowEffect) 並套用 54% 不透明度、半徑 7 點的紅色發光：
+此範例呼叫 [enableGlowEffect](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#enableGlowEffect)，套用紅色發光，透明度 54%，半徑 7 點：
 
 ```python
 import jpype
@@ -261,13 +263,13 @@ finally:
 
 產生的文字：
 
-![The Glow effect](glow_effect.png)
+![發光效果](glow_effect.png)
 
 ### **套用 WordArt 變形**
 
 WordArt 變形會彎曲、拉伸或扭曲文字區塊。
 
-將 [setTransform](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/textframeformat/#setTransform) 設為 [ArchUpPour](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/textshapetype/#ArchUpPour) 以使整個文字框向上拱形：
+將 [setTransform](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#setTransform) 設定為 [ArchUpPour](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/#ArchUpPour) 以使整個文字框向上彎曲：
 
 ```python
 import jpype
@@ -293,17 +295,17 @@ finally:
 
 產生的文字：
 
-![The WordArt transformation](transform_effect.png)
+![WordArt 變形](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides for Python via Java 提供一組預定義的 [transformation types](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/textshapetype/)。
+Aspose.Slides for Python via Java 提供一組預定義的 [變形類型](https://reference.aspose.com/slides/python-java/aspose.slides/textshapetype/)。
 {{% /alert %}}
 
 ### **套用 3D 效果於形狀與文字**
 
-您可以將 3D 效果套用於形狀或其文字。斜角、擠出、光源與攝影機設定決定最終外觀。
+您可以對形狀或其文字套用 3D 效果。斜角、擠出、光源和相機設定會控制最終外觀。
 
-以下範例使用 [ThreeDFormat](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/threedformat/) 為矩形加入圓形斜角、橙色擠出與深紅色輪廓。斜角尺寸、擠出高度、輪廓寬度與深度皆以點為單位。使用塑膠材質、旋轉 40 度的平衡光源（繞 Z 軸），以及透視攝影機來定義外觀：
+以下範例使用 [ThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/) 為矩形加入圓形斜角、橙色擠出以及深紅色外框。斜角尺寸、擠出高度、外框寬度與深度均以點為單位。塑膠材質、旋轉 40 度繞 Z 軸的均衡光源，以及透視相機決定其外觀：
 
 ```python
 import jpype
@@ -353,9 +355,9 @@ finally:
 
 產生的形狀：
 
-![The shape 3D effect](shape_3D_effect.png)
+![形狀 3D 效果](shape_3D_effect.png)
 
-此範例透過 [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/textframeformat/#getThreeDFormat) 為文字套用相似的 3D 格式。較小的斜角塑造字母邊緣，而擠出與光源則賦予文字深度：
+此範例透過 [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/python-java/aspose.slides/textframeformat/#getThreeDFormat) 為文字套用類似的 3D 格式。較小的斜角塑造字母邊緣，而擠出與光源則賦予文字深度：
 
 ```python
 import jpype
@@ -406,34 +408,34 @@ finally:
 
 產生的文字：
 
-![The text 3D effect](text_3D_effect.png)
+![文字 3D 效果](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-將 3D 效果套用於文字或其形狀——以及這些效果之間的交互——受特定規則管控。考慮同時包含文字與其容納形狀的場景。一個 3D 效果包含物件的 3D 表現以及其所在的場景。
+將 3D 效果套用於文字或其形狀──以及這些效果之間的互動──受到特定規則的約束。請考慮同時包含文字與其所屬形狀的場景。3D 效果包含物件的 3D 表示以及其所處的場景。
 
-- 若形狀與文字均設定了場景，形狀的場景優先，文字的場景將被忽略。
-- 若形狀沒有自己的場景但有 3D 表現，則使用文字的場景。
-- 若形狀根本沒有 3D 效果，則視為平面，3D 效果僅套用於文字。
+- 如果同時為形狀與文字設定了場景，形狀的場景優先，文字的場景將被忽略。
+- 如果形狀沒有自己的場景但具備 3D 表示，則使用文字的場景。
+- 如果形狀根本沒有 3D 效果，則視為平面，僅對文字套用 3D 效果。
 
-上述行為與 [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/threedformat/#getLightRig) 與 [ThreeDFormat.getCamera](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/threedformat/#getCamera) 方法相關。
+這些行為與 [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getLightRig) 與 [ThreeDFormat.getCamera](https://reference.aspose.com/slides/python-java/aspose.slides/threedformat/#getCamera) 方法相關。
 {{% /alert %}}
 
-若要在保持文字可讀的同時保留形狀的 3D 格式，請參考 [Keep Text Flat on a 3D Shape](/slides/zh-hant/python-java/3d-presentation/) 以比較兩種設定並取得完整的 Python 範例。
+若要在保留形狀 3D 格式的同時讓文字保持平面且易讀，請參閱 [Keep Text Flat on a 3D Shape](/slides/zh-hant/python-java/3d-presentation/)，以比較兩種設定並取得完整的 Python 範例。
 
 ## **常見問題**
 
-**我可以將 WordArt 效果套用於不同字體或文字系統（例如阿拉伯文、中文）嗎？**
+**我可以將 WordArt 效果套用於不同字型或文字系統（例如阿拉伯文、中文）嗎？**
 
-可以，Aspose.Slides for Python via Java 支援 Unicode，能與所有主要字體與文字系統一同使用。陰影、填充與輪廓等 WordArt 效果不受語言限制，雖然字體的可用性與渲染可能取決於系統安裝的字體。
+可以，Aspose.Slides for Python via Java 支援 Unicode，並可搭配所有主要字型與文字系統使用。無論語言為何，都能套用 WordArt 效果，例如陰影、填色與外框，但字型的可用性與呈現可能受系統字型限制。
 
-**我可以將 WordArt 效果套用於投影片母版元素嗎？**
+**我可以將 WordArt 效果套用於投影片母片元素嗎？**
 
-可以，您可以在母版投影片上（包括標題占位符、頁腳或背景文字）套用 WordArt 效果。對母版版面的變更會自動反映至所有使用該母版的投影片。
+可以，您可以將 WordArt 效果套用於母片投影片上的形狀，包括標題佔位元、頁尾或背景文字。對母版版面的變更會套用到所有相關投影片。
 
 **WordArt 效果會影響簡報檔案大小嗎？**
 
-會略為增加。陰影、發光與漸層填充等效果會因為額外的格式化資訊而稍微提升檔案大小，但差異通常不明顯。
+會稍微增加。陰影、發光與漸層填色等 WordArt 效果可能因新增格式資訊而略為提升檔案大小，但差異通常可忽略不計。
 
-**我可以在未儲存簡報的情況下預覽 WordArt 效果的結果嗎？**
+**我可以在不儲存簡報的情況下預覽 WordArt 效果的結果嗎？**
 
-可以，您可以使用 [Slide.getImage](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/slide/#getImage) 將含有 WordArt 的投影片渲染為影像（例如 PNG、JPEG），或使用 [Shape.getImage](https://reference.aspose.com/slides/zh-hant/python-java/aspose.slides/shape/#getImage) 渲染單一形狀。這讓您能在記憶體或螢幕上即時預覽結果，然後再決定是否儲存或匯出完整簡報。
+可以，您可以使用 [Slide.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getImage) 將含有 WordArt 的投影片轉換為圖片（例如 PNG、JPEG），或使用 [Shape.getImage](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) 轉換單一形狀。這讓您在儲存或匯出完整簡報之前，於記憶體或螢幕上預覽結果。

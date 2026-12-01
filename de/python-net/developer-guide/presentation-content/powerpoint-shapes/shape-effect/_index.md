@@ -1,6 +1,6 @@
 ---
-title: Anwenden von Formeffekten in Präsentationen mit Python
-linktitle: Formeffekt
+title: Shape-Effekte in Präsentationen mit Python anwenden
+linktitle: Shape-Effekt
 type: docs
 weight: 30
 url: /de/python-net/shape-effect
@@ -9,36 +9,36 @@ keywords:
 - Schatteneffekt
 - Reflexionseffekt
 - Leuchteffekt
-- Weiche Kanten Effekt
+- Weiche-Kanten-Effekt
 - Effektformat
 - PowerPoint
 - OpenDocument
 - Präsentation
 - Python
 - Aspose.Slides
-description: "Transformieren Sie Ihre PPT-, PPTX- und ODP-Dateien mit fortgeschrittenen Formeffekten mithilfe von Aspose.Slides für Python — erstellen Sie in Sekundenschnelle eindrucksvolle, professionelle Folien."
+description: "Transformieren Sie Ihre PPT-, PPTX- und ODP-Dateien mit erweiterten Formeffekten mithilfe von Aspose.Slides für Python — erstellen Sie in Sekunden eindrucksvolle, professionelle Folien."
 ---
-## **Einführung**
+## **Einleitung**
 
-Während Effekte in PowerPoint verwendet werden können, um eine Form hervorzuheben, unterscheiden sie sich von [Füllungen](/slides/de/python-net/shape-formatting/#gradient-fill) oder Konturen. Mit PowerPoint‑Effekten können Sie überzeugende Spiegelungen einer Form erzeugen, das Leuchten einer Form verbreiten usw.
+Während Effekte in PowerPoint dazu verwendet werden können, eine Form hervorzuheben, unterscheiden sie sich von [Füllungen](/slides/de/python-net/shape-formatting/#gradient-fill) oder Konturen. Mit PowerPoint‑Effekten können Sie überzeugende Reflexionen auf einer Form erzeugen, den Schein einer Form verbreiten usw.
 
 ![Formeffekt](shape-effect.png)
 
-PowerPoint bietet sechs Effekte, die auf Formen angewendet werden können. Sie können einer Form einen oder mehrere Effekte zuweisen.
+PowerPoint bietet sechs Effekte, die auf Formen angewendet werden können. Sie können einen oder mehrere Effekte auf eine Form anwenden.
 
-Einige Kombinationen von Effekten sehen besser aus als andere. Aus diesem Grund bietet PowerPoint Optionen unter **Preset**. Die Preset‑Optionen sind im Wesentlichen eine bekannte, gut aussehende Kombination aus zwei oder mehr Effekten. Auf diese Weise müssen Sie beim Auswählen eines Presets keine Zeit damit verschwenden, verschiedene Effekte zu testen oder zu kombinieren, um eine schöne Kombination zu finden.
+Einige Kombinationen von Effekten sehen besser aus als andere. Aus diesem Grund verfügt PowerPoint über Optionen unter **Preset**. Die Preset‑Optionen sind im Wesentlichen eine bewährte Kombination aus zwei oder mehr Effekten. So müssen Sie bei Auswahl eines Presets nicht mehr Zeit damit verbringen, verschiedene Effekte zu testen oder zu kombinieren, um eine gute Kombination zu finden.
 
-Aspose.Slides bietet Eigenschaften und Methoden in der Klasse [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/), mit denen Sie dieselben Effekte auf Formen in PowerPoint‑Präsentationen anwenden können.
+Aspose.Slides stellt Eigenschaften und Methoden in der Klasse [EffectFormat](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/) bereit, mit denen Sie dieselben Effekte auf Formen in PowerPoint‑Präsentationen anwenden können.
 
 ## **Schatteneffekt anwenden**
 
-Aspose.Slides for Python via .NET unterstützt äußere und innere Schatten für Formen. Sie können deren Farbe, Richtung, Abstand und Weichzeichnungsradius an das Design Ihrer Präsentation anpassen.
+Aspose.Slides für Python via .NET unterstützt äußere und innere Schatten für Formen. Sie können deren Farbe, Richtung, Abstand und Unschärferadius an das Design Ihrer Präsentation anpassen.
 
 ### **Äußeren Schatten anwenden**
 
-Verwenden Sie einen äußeren Schatten, um eine Karte oder ein Panel gegenüber dem Folienhintergrund hervorzuheben. Der Schatten erstreckt sich über die Kanten der Form hinaus und vermittelt den Eindruck, dass die Form über der Folie schwebt. Passen Sie Farbe, Richtung, Abstand und Weichzeichnungsradius an die Beleuchtung und das Styling Ihrer Vorlage an.
+Verwenden Sie einen äußeren Schatten, um eine Karte oder ein Panel gegenüber dem Folienhintergrund hervorzuheben. Der Schatten erstreckt sich über die Kanten der Form hinaus und erzeugt den Eindruck, dass die Form über der Folie schwebt. Passen Sie Farbe, Richtung, Abstand und Unschärferadius an die Beleuchtung und das Styling Ihrer Vorlage an.
 
-Dieser Python‑Code zeigt, wie man den [äußeren Schatteneffekt](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) auf ein Rechteck anwendet:
+Dieser Python‑Code zeigt, wie der [outer shadow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/outer_shadow_effect/) auf ein Rechteck angewendet wird:
 
 ```python
 import aspose.slides as slides
@@ -55,13 +55,13 @@ with slides.Presentation() as presentation:
     presentation.save("shadow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Schatteneffekt](shadow_effect.png)
+![Schatteneindruck](shadow_effect.png)
 
 #### **Steuerung der Schattenrichtung bei Rotation einer Form**
 
-Standardmäßig ist [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True`, sodass der Schatten mit der Form rotiert. Um Formen mit unterschiedlichen Rotationen aus derselben Richtung beleuchtet erscheinen zu lassen, setzen Sie diese Eigenschaft auf `False` und geben ihren Schatten dieselbe [direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) vor.
+Standardmäßig ist [OuterShadow.rotate_shadow_with_shape](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/rotate_shadow_with_shape/) `True`, sodass sich der Schatten mit der Form dreht. Damit Formen mit unterschiedlichen Rotationen aus derselben Richtung beleuchtet erscheinen, setzen Sie diese Eigenschaft auf `False` und geben ihren Schatten dieselbe [direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/outershadow/direction/) vor.
 
-Das Beispiel erstellt zwei Pfeile mit grauen Schatten, die um 42 Punkte nach rechts versetzt sind (`direction = 0`). Anschließend wird die Folie dupliziert und beide Pfeile um 90° im Uhrzeigersinn gedreht.
+Das Beispiel erzeugt zwei Pfeile mit grauen Schatten, die um 42 Punkte nach rechts versetzt sind (`direction = 0`). Anschließend wird die Folie dupliziert und beide Pfeile um 90° im Uhrzeigersinn gedreht.
 
 ```python
 import aspose.slides as slides
@@ -95,15 +95,15 @@ with slides.Presentation() as presentation:
 
 Auf der zweiten Folie wirft der linke Pfeil seinen Schatten nach unten, während der rechte Pfeil seinen Schatten weiterhin nach rechts wirft. Die konfigurierte Richtung bleibt für beide Schatten bei 0°.
 
-![PowerPoint‑Darstellung vor und nach einer 90°‑Rotation. Beide Schatten beginnen rechts. Nach der Rotation bewegt sich der Schatten unter den linken Pfeil und bleibt rechts vom rechten Pfeil.](arrow-shadow-rotation.png)
+![PowerPoint‑Darstellung vor und nach einer 90°‑Drehung. Beide Schatten starten rechts. Nach der Drehung befindet sich der Schatten unter dem linken Pfeil und bleibt rechts vom rechten Pfeil.](arrow-shadow-rotation.png)
 
 ### **Inneren Schatten anwenden**
 
-Wenn Sie das visuelle Styling einer Vorlage reproduzieren, verwenden Sie einen inneren Schatten, um einer Karte oder einem Panel ein vertieftes Erscheinungsbild zu verleihen. Ein äußerer Schatten erstreckt sich außerhalb der Form und lässt sie erhöht erscheinen, während ein innerer Schatten die Innenseiten ihrer Kanten abschattet.
+Wenn Sie das visuelle Styling einer Vorlage reproduzieren, verwenden Sie einen inneren Schatten, um einer Karte oder einem Panel ein vertieftes Aussehen zu verleihen. Ein äußerer Schatten erstreckt sich außerhalb der Form und lässt sie erhöht erscheinen, während ein innerer Schatten die Innenseite ihrer Kanten abdunkelt.
 
-Rufen Sie [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) auf und konfigurieren Sie dann [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). Größere Weichzeichnungs‑Radius‑Werte erzeugen weichere Kanten.
+Rufen Sie [enable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_inner_shadow_effect/) auf und konfigurieren Sie anschließend [inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/inner_shadow_effect/). Größere Unschärferadius‑Werte erzeugen weichere Kanten.
 
-Dieses Python‑Beispiel erstellt eine hellblaue Karte mit einem dunkelgrauen inneren Schatten und speichert sie als PPTX‑Datei:
+Dieses Python‑Beispiel erzeugt eine hellblaue Karte mit einem dunkelgrauen inneren Schatten und speichert sie als PPTX‑Datei:
 
 ```python
 import aspose.slides as slides
@@ -126,15 +126,15 @@ with slides.Presentation() as presentation:
     presentation.save("inner_shadow_effect.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Hellblaues Rechteck mit einem inneren Schatten](inner_shadow_effect.png)
+![Hellblaues Rechteck mit innerem Schatten](inner_shadow_effect.png)
 
-Um den inneren Schatten zu entfernen, rufen Sie [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) auf dem Effektformat der Form auf.
+Um den inneren Schatten zu entfernen, rufen Sie [disable_inner_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_inner_shadow_effect/) im EffectFormat der Form auf.
 
-### **Vordefinierten Schatten anwenden, ändern und entfernen**
+### **Voreingestellten Schatten anwenden, ändern und entfernen**
 
-Rufen Sie [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) auf und setzen Sie die [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/)‑Eigenschaft des Schattens auf einen Wert vom Typ [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/). Um den Stil zu wechseln, ändern Sie das Preset an derselben Form. Rufen Sie [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) auf, um den Schatten zu entfernen, während Füllung und Kontur erhalten bleiben.
+Rufen Sie [enable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_preset_shadow_effect/) auf und setzen Sie die [preset](https://reference.aspose.com/slides/python-net/aspose.slides.effects/presetshadow/preset/)‑Eigenschaft des Schattens auf einen Wert des [PresetShadowType](https://reference.aspose.com/slides/python-net/aspose.slides/presetshadowtype/). Um den Stil zu wechseln, ändern Sie das Preset derselben Form. Mit [disable_preset_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_preset_shadow_effect/) entfernen Sie den Schatten, während Füllung und Kontur erhalten bleiben.
 
-Dieses Beispiel zeigt vier Phasen nebeneinander auf einer Folie. Es klont das Rechteck vor jeder Änderung, damit Sie die Ergebnisse vergleichen können. Beide Schatten sind um 10 Punkte versetzt. Eine Richtung von 225° positioniert den ersten Schatten oben links vom Rechteck, und 45° positioniert den zweiten unten rechts.
+Dieses Beispiel zeigt vier Stufen nebeneinander auf einer Folie. Vor jeder Änderung wird das Rechteck dupliziert, sodass Sie die Ergebnisse vergleichen können. Beide Schatten sind um 10 Punkte versetzt. Eine Richtung von 225° positioniert den ersten Schatten oben links vom Rechteck, und 45° positioniert den zweiten Schatten unten rechts.
 
 ```python
 import aspose.slides as slides
@@ -174,15 +174,15 @@ with slides.Presentation() as presentation:
     presentation.save("preset_shadows.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Original | Erstes Preset | Zweites Preset | Nach Entfernung |
+| Original | Erster Preset | Zweiter Preset | Nach Entfernung |
 | :---: | :---: | :---: | :---: |
-| ![Kein Schatten](preset_shadow_original.png) | ![Oben‑links fallender Schatten](preset_shadow_top_left.png) | ![Unten‑rechts fallender Schatten](preset_shadow_bottom_right.png) | ![Kein Schatten nach Entfernung](preset_shadow_removed.png) |
+| ![Kein Schatten](preset_shadow_original.png) | ![Oben‑links‑Schatten](preset_shadow_top_left.png) | ![Unten‑rechts‑Schatten](preset_shadow_bottom_right.png) | ![Kein Schatten nach Entfernung](preset_shadow_removed.png) |
 
 ## **Reflexionseffekt anwenden**
 
-Um einen Reflexionseffekt in Aspose.Slides for Python via .NET anzuwenden, können Sie einer Form eine spiegelähnliche Reflexion hinzufügen und Parameter wie Abstand, Transparenz und Größe einstellen. Dieser Effekt verbessert die Ästhetik Ihrer Präsentationen, indem er Formen ein polierteres und anspruchsvolleres Aussehen verleiht. Er lässt sich mit einfachem Code leicht implementieren und ermöglicht eine schnelle Anwendung auf mehrere Elemente für ein konsistentes Design.
+Um in Aspose.Slides für Python via .NET einen Reflexionseffekt hinzuzufügen, können Sie Formen einen spiegelartigen Reflexionseffekt verleihen und Parameter wie Abstand, Transparenz und Größe anpassen. Dieser Effekt verbessert das ästhetische Erscheinungsbild Ihrer Präsentationen, indem er Formen ein gehobenes und anspruchsvolles Aussehen verleiht. Die Implementierung erfolgt mit einfachem Code und ermöglicht eine schnelle Anwendung auf mehrere Elemente für ein konsistentes Design.
 
-Dieser Python‑Code zeigt, wie man den [reflection effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) auf eine Form anwendet:
+Dieser Python‑Code zeigt, wie der [reflection effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/reflection_effect/) auf eine Form angewendet wird:
 
 ```python
 import aspose.slides as slides
@@ -202,11 +202,62 @@ with slides.Presentation() as presentation:
 
 ![Reflexionseffekt](reflection_effect.png)
 
+### **Steuerung des Reflexions‑Fades**
+
+[start_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_pos_alpha/) und [end_pos_alpha](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_pos_alpha/) geben an, **wo** der Fade beginnt und endet, als Prozentsatz des Abstandes entlang des Farbverlaufs. [start_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/start_reflection_opacity/) und [end_reflection_opacity](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/end_reflection_opacity/) geben an, **wie undurchsichtig** die Reflexion an diesen Positionen ist. Beispiel: Bei Positionen von 0 % und 50 % sowie Opazitäten von 80 % und 0 % startet die Reflexion bei 80 % Opazität und wird zur Hälfte des Verlaufs vollständig transparent.
+
+[direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/direction/) legt den Winkel fest, in dem die Reflexion von der Form versetzt ist. [fade_direction](https://reference.aspose.com/slides/python-net/aspose.slides.effects/reflection/fade_direction/) legt den Winkel fest, entlang dessen sich die Opazität ändert. Das Beispiel positioniert alle fünf Reflexionen unter ihren Rechtecken und lässt Maßstab, Abstand und Unschärfe identisch.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    presentation.slide_size.set_size(720, 200, slides.SlideSizeScaleType.DO_NOT_SCALE)
+    slide = presentation.slides[0]
+
+    settings = [
+        (0, 100, 80, 0, 90),
+        (50, 100, 80, 0, 90),
+        (0, 50, 80, 0, 90),
+        (0, 100, 50, 25, 90),
+        (0, 100, 80, 0, 0),
+    ]
+
+    for i, (start_pos, end_pos, start_opacity, end_opacity, fade_angle) in enumerate(settings):
+        x = 16 + 144 * i
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 48, 112, 62)
+        shape.effect_format.enable_reflection_effect()
+        reflection = shape.effect_format.reflection_effect
+        reflection.rectangle_align = slides.RectangleAlignment.BOTTOM
+        reflection.direction = 90
+        reflection.distance = 6
+        reflection.scale_horizontal = 100
+        reflection.scale_vertical = -100
+        reflection.blur_radius = 0
+        reflection.start_pos_alpha = start_pos
+        reflection.end_pos_alpha = end_pos
+        reflection.start_reflection_opacity = start_opacity
+        reflection.end_reflection_opacity = end_opacity
+        reflection.fade_direction = fade_angle
+
+    presentation.save("reflection_fade.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![Fünf beschriftete Rechtecke in einer Reihe. Die ersten vier Reflexionen verblassen nach unten, die letzte verblasst nach rechts.](reflection_fade.png)
+
+Die Abbildung zeigt die fünf Einstellungen von links nach rechts.
+
+- **Baseline.** Die Opazität nimmt über die gesamte Höhe der Reflexion von 80 % auf 0 % ab.
+- **Later start.** Die obere Hälfte bleibt bei 80 % Opazität. Der Fade beginnt zur Hälfte nach unten.
+- **Earlier end.** Die Reflexion erreicht in der Mitte 0 % Opazität, sodass die untere Hälfte transparent bleibt.
+- **Different opacities.** Der Fade erstreckt sich über die gesamte Höhe, beginnt bei 50 % Opazität und endet bei 25 %, sodass die untere Kante sichtbar bleibt.
+- **Horizontal fade.** Vergleichen Sie das letzte Rechteck mit dem Basis‑Beispiel ganz links. Beide Reflexionen sind um 90 ° nach unten versetzt. Durch Ändern des Fade‑Winkels von 90 ° auf 0 ° wird der Verlauf nach rechts gedreht.
+
 ## **Leuchteffekt anwenden**
 
-Um einen Leuchteffekt auf eine Form in Aspose.Slides for Python via .NET anzuwenden, können Sie eine weiche, leuchtende Aura um Formen hinzufügen und Eigenschaften wie Farbe und Größe anpassen. Dieser Effekt hilft, Formen hervorzuheben und fügt Ihrer Präsentation ein attraktives, aufmerksamkeitsstarkes visuelles Element hinzu. Er lässt sich mit minimalem Code leicht implementieren und verbessert das Gesamterscheinungsbild Ihrer Folien.
+Um in Aspose.Slides für Python via .NET einen Leuchteffekt auf eine Form anzuwenden, können Sie eine weiche, leuchtende Aura um Formen hinzufügen und Eigenschaften wie Farbe und Größe anpassen. Dieser Effekt lässt Formen hervorstechen und verleiht Ihrer Präsentation ein attraktives, auffälliges visuelles Element. Die Implementierung ist mit minimalem Codeaufwand einfach und verbessert das Gesamtbild Ihrer Folien.
 
-Dieser Python‑Code zeigt, wie man den [glow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) auf eine Form anwendet:
+Dieser Python‑Code zeigt, wie der [glow effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/glow_effect/) auf eine Form angewendet wird:
 
 ```python
 import aspose.slides as slides
@@ -226,9 +277,9 @@ with slides.Presentation() as presentation:
 
 ## **Weiche Kanten anwenden**
 
-Um einen Effekt mit weichen Kanten in Aspose.Slides for Python via .NET anzuwenden, können Sie einen sanften, unscharfen Übergang um die Kanten einer Form erstellen. Dieser Effekt verleiht ein subtileres und verfeinertes Aussehen, perfekt für Designs, die ein sanftes, weicheres Erscheinungsbild benötigen. Sie können leicht Parameter wie den Radius anpassen, um den gewünschten Effekt auf verschiedene Formen in Ihrer Präsentation zu erzielen.
+Um in Aspose.Slides für Python via .NET einen Weiche‑Kanten‑Effekt zu erzeugen, können Sie einen sanften, unscharfen Übergang um die Kanten einer Form erstellen. Dieser Effekt verleiht ein subtileres und feineres Aussehen, ideal für Designs, die ein sanfteres Erscheinungsbild benötigen. Sie können Parameter wie den Radius leicht anpassen, um den gewünschten Effekt auf verschiedene Formen in Ihrer Präsentation anzuwenden.
 
-Dieser Python‑Code zeigt, wie man die [soft edges](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) auf eine Form anwendet:
+Dieser Python‑Code zeigt, wie die [soft edges](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/soft_edge_effect/) auf eine Form angewendet werden:
 
 ```python
 import aspose.slides as slides
@@ -245,17 +296,17 @@ with slides.Presentation() as presentation:
 
 ![Weiche Kanten Effekt](soft_edges_effect.png)
 
-## **Weichzeichner‑Effekt anwenden**
+## **Unschärfeeffekt anwenden**
 
-Verwenden Sie den Form‑Weichzeichner, um die Füllung und Kontur einer Form zu verwischen, während die Form editierbar bleibt. Rufen Sie [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) auf dem Effektformat der Form auf. Der Radius wird in Punkten (1/72 Zoll) gemessen: Verwenden Sie einen nicht‑negativen Wert, wobei größere Werte eine stärkere Unschärfe erzeugen. Ein Radius von Null lässt das Aussehen unverändert.
+Verwenden Sie Form‑Unschärfe, um die Füllung und Kontur einer Form weichzuzeichnen, während die Form bearbeitbar bleibt. Rufen Sie [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) im EffectFormat der Form auf. Der Radius wird in Punkten (1/72 Zoll) gemessen: Verwenden Sie einen nicht‑negativen Wert, wobei größere Werte zu stärkerer Unschärfe führen. Ein Radius von Null lässt das Aussehen unverändert.
 
-Die Einstellung [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) steuert die sichtbaren Grenzen des Effekts. Bei `False` wird die Unschärfe auf die ursprünglichen gemalten Grenzen, einschließlich der Kontur, beschränkt. Bei `True` kann die Unschärfe über diese Grenzen hinaus reichen. Keine der Einstellungen verändert die Position oder Größe der Form.
+Die Einstellung [grow](https://reference.aspose.com/slides/python-net/aspose.slides.effects/blur/grow/) steuert die sichtbaren Begrenzungen des Effekts. Bei `False` wird die Unschärfe auf die ursprünglichen gemalten Begrenzungen, einschließlich der Kontur, zugeschnitten. Bei `True` kann die Unschärfe über diese Grenzen hinausgehen. Keine der beiden Einstellungen verändert die Position oder Größe der Form.
 
-Der Vergleich unten verwendet durchgehend dieselbe Füllung, Kontur und Formabmessungen. Die obere Zeile nutzt `grow = False`; die untere Zeile nutzt `grow = True`.
+Der Vergleich unten verwendet durchgehend dieselbe Füllung, Kontur und Formgröße. Die obere Zeile nutzt `grow = False`; die untere Zeile nutzt `grow = True`.
 
-![Originales Rechteck im Vergleich mit Unschärferadien von 5 und 15 Punkten, bei deaktiviertem und aktiviertem Grow](shape_blur_comparison.png)
+![Originalrechteck im Vergleich zu Unschärferadien von 5 und 15 Punkten, mit deaktiviertem bzw. aktiviertem Grow](shape_blur_comparison.png)
 
-Dieses Python‑Beispiel erstellt ein orangefarbenes Rechteck mit einer dunkelblauen Kontur, wendet einen 5‑Punkt‑Weichzeichner an und aktualisiert es anschließend zu einem 15‑Punkt‑Weichzeichner, indem es erneut [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) aufruft. Es speichert beide unscharfen Zustände, ruft dann [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) auf und speichert die Form ohne Unschärfe.
+Dieses Python‑Beispiel erstellt ein orangefarbenes Rechteck mit einer dunkelblauen Kontur, wendet eine Unschärfe von 5 Punkten an und erhöht sie anschließend auf 15 Punkte, indem [set_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/set_blur_effect/) erneut aufgerufen wird. Beide verwischten Zustände werden gespeichert, danach wird [disable_blur_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_blur_effect/) aufgerufen und die Form ohne Unschärfe gespeichert.
 
 ```python
 import aspose.slides as slides
@@ -280,13 +331,13 @@ with slides.Presentation() as presentation:
     presentation.save("shape_blur_removed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Der Form‑Weichzeichner betrifft sowohl die Füllung als auch die Kontur. Ein Weiche‑Kanten‑Effekt verblasst die Kanten der Form, während ein Schatten‑Weichzeichner nur den Schatten verwischt. Bild‑Transformations‑Effekte wirken auf Bildinhalte; dieses Beispiel wendet den Unschärfe‑Effekt direkt auf das Effektformat der Form an, ohne die Form in ein Bild umzuwandeln.
+Form‑Unschärfe wirkt sich sowohl auf die Füllung als auch auf die Kontur aus. Ein Weiche‑Kanten‑Effekt verblasst die Kanten der Form, während Schatten‑Unschärfe nur den Schatten selbst weichzeichnet. Bild‑Transformations‑Effekte arbeiten am Bildinhalt; dieses Beispiel wendet Unschärfe direkt auf das EffectFormat der Form an, ohne die Form in ein Bild zu konvertieren.
 
 ## **Füllüberlagerung anwenden**
 
-Das [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) einer Form definiert ihre Grundfüllung. Rufen Sie [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) auf, um eine zweite Füllung hinzuzufügen. Verwenden Sie das [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) des [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/), um die Überlagerungsfarbe festzulegen. Seine [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/)‑Eigenschaft nimmt einen Wert vom Typ [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/) entgegen, der steuert, wie die beiden Füllungen kombiniert werden.
+Das [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/fill_format/) einer Form definiert deren Grundfüllung. Rufen Sie [enable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_fill_overlay_effect/) auf, um eine zweite Füllung hinzuzufügen. Verwenden Sie das [fill_format](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/fill_format/) des [fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/fill_overlay_effect/), um die Überlagerungsfarbe festzulegen. Seine [blend](https://reference.aspose.com/slides/python-net/aspose.slides.effects/filloverlay/blend/)‑Eigenschaft akzeptiert einen Wert des [FillBlendMode](https://reference.aspose.com/slides/python-net/aspose.slides/fillblendmode/), der steuert, wie die beiden Füllungen kombiniert werden.
 
-Das Beispiel behält das ursprüngliche blaue Rechteck zum Vergleich bei. Es wendet eine solide Korallen‑Überlagerung auf eine Kopie an und ändert dann nur den Mischmodus auf der nächsten Kopie. In der letzten Kopie entfernt [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) die Überlagerung, um die Grundfüllung wieder sichtbar zu machen.
+Das Beispiel behält das originale blaue Rechteck zum Vergleich bei. Es wendet auf einer Kopie eine einfarbige Korallen‑Überlagerung an und ändert anschließend nur den Blend‑Modus bei der nächsten Kopie. In der letzten Kopie entfernt [disable_fill_overlay_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/disable_fill_overlay_effect/) die Überlagerung, sodass die Grundfüllung wieder sichtbar wird.
 
 ```python
 import aspose.slides as slides
@@ -320,18 +371,18 @@ with slides.Presentation() as presentation:
 
 In PowerPoint verdunkelt `MULTIPLY` das blaue Rechteck und `SCREEN` hellt es auf. Nachdem die Überlagerung entfernt wurde, entspricht das letzte Rechteck dem Original.
 
-![Vier Rechtecke in PowerPoint, von links nach rechts: ursprüngliches Blau, mit Multiply verdunkelt, mit Screen aufgehellt und nach Entfernen der Überlagerung wieder blau](fill_overlay_comparison.png)
+![Vier Rechtecke in PowerPoint, von links nach rechts: Originalblau, mit Multiply verdunkelt, mit Screen aufgehellt und nach Entfernen der Überlagerung wieder blau](fill_overlay_comparison.png)
 
 ## **FAQ**
 
 **Kann ich mehrere Effekte auf dieselbe Form anwenden?**
 
-Ja, Sie können verschiedene Effekte wie Schatten, Reflexion und Leuchteffekt auf einer einzelnen Form kombinieren, um ein dynamischeres Erscheinungsbild zu erzeugen.
+Ja, Sie können verschiedene Effekte wie Schatten, Reflexion und Leuchteffekt auf einer einzelnen Form kombinieren, um ein dynamischeres Erscheinungsbild zu erzielen.
 
-**Welche Formen kann ich mit Effekten versehen?**
+**Auf welche Formen kann ich Effekte anwenden?**
 
-Sie können Effekte auf verschiedene Formen anwenden, einschließlich Autoformen, Diagrammen, Tabellen, Bildern, SmartArt‑Objekten, OLE‑Objekten und mehr.
+Sie können Effekte auf diverse Formen anwenden, einschließlich Autoformen, Diagrammen, Tabellen, Bildern, SmartArt‑Objekten, OLE‑Objekten und mehr.
 
-**Können Effekte auf gruppierte Formen angewendet werden?**
+**Kann ich Effekte auf gruppierte Formen anwenden?**
 
-Ja, Sie können Effekte auf gruppierte Formen anwenden. Der Effekt wird auf die gesamte Gruppe angewendet.
+Ja, Sie können Effekte auf gruppierte Formen anwenden. Der Effekt wird dann auf die gesamte Gruppe angewendet.

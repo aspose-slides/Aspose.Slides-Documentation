@@ -10,7 +10,7 @@ keywords:
 - WordArt-Vorlage
 - WordArt-Effekt
 - Schatteneffekt
-- Reflexionseffekt
+- Spiegelungseffekt
 - Leuchteffekt
 - WordArt-Transformation
 - 3D-Effekt
@@ -18,17 +18,17 @@ keywords:
 - innerer Schatteneffekt
 - Python
 - Aspose.Slides
-description: "Erstellen und Anpassen von WordArt-Effekten in Aspose.Slides für Python via .NET. Diese Schritt-für-Schritt-Anleitung unterstützt Entwickler dabei, Präsentationen mit professionellem Text in Python zu verbessern."
+description: "Erstellen und Anpassen von WordArt-Effekten in Aspose.Slides für Python via .NET. Dieser Schritt‑für‑Schritt‑Leitfaden hilft Entwicklern, Präsentationen mit professionellem Text in Python zu verbessern."
 ---
 ## **Übersicht**
 
-WordArt-Effekte ermöglichen es Ihnen, Text mit Füllungen, Konturen, Schatten, Reflexionen, Leuchten, Transformationen und 3D-Formatierung zu gestalten. Dieser Artikel erklärt, wie Sie diese Effekte in PowerPoint‑Präsentationen mit Aspose.Slides für Python via .NET erstellen und anpassen, ohne dass Microsoft Office installiert ist.
+WordArt-Effekte ermöglichen es Ihnen, Text mit Füllungen, Konturen, Schatten, Spiegelungen, Leuchten, Transformationen und 3D-Formatierung zu gestalten. Dieser Artikel erklärt, wie Sie diese Effekte in PowerPoint-Präsentationen mit Aspose.Slides für Python via .NET erstellen und anpassen, ohne dass Microsoft Office installiert ist.
 
-## **Ein einfaches WordArt‑Template erstellen und auf Text anwenden**
+## **Einfaches WordArt‑Template erstellen und es auf Text anwenden**
 
-Die folgenden Beispiele erstellen einen einfachen WordArt‑Stil, indem sie Text, Schriftart, Musterfüllung und Kontur festlegen.
+Die folgenden Beispiele erstellen einen einfachen WordArt-Stil, indem sie Text, Schriftart, Musterfüllung und Kontur festlegen.
 
-Jedes Beispiel erstellt eine neue Präsentation und fügt ihrem ersten Folienblatt ein Rechteck hinzu; eine Eingabedatei ist nicht erforderlich. Das erste Beispiel setzt den Text auf „Aspose.Slides“. Die Position und Abmessungen der Form werden in Punkten gemessen:
+Jedes Beispiel erstellt eine neue Präsentation und fügt ihrer ersten Folie ein Rechteck hinzu; eine Eingabedatei ist nicht erforderlich. Das erste Beispiel setzt den Text auf „Aspose.Slides“. Die Position und Abmessungen der Form werden in Punkten gemessen:
 
 ```python
 import aspose.slides as slides
@@ -43,7 +43,7 @@ with slides.Presentation() as presentation:
     portion.text = "Aspose.Slides"
 ```
 
-Stellen Sie die Schriftart auf Arial Black mit 36 Punkten ein, um die Formatierung deutlicher zu machen:
+Setzen Sie die Schriftart auf Arial Black mit 36 Punkten, um die Formatierung deutlicher zu machen:
 
 ```python
 import aspose.slides as slides
@@ -59,7 +59,7 @@ with slides.Presentation() as presentation:
     portion.portion_format.font_height = 36
 ```
 
-Wenden Sie ein [SMALL_GRID](https://reference.aspose.com/slides/de/python-net/aspose.slides/patternstyle/)‑Muster mit einem dunkelorangenen Vordergrund und einem weißen Hintergrund an und fügen Sie anschließend eine schwarze Textkontur mit einer Breite von 1 Punkt hinzu:
+Wenden Sie ein [SMALL_GRID](https://reference.aspose.com/slides/python-net/aspose.slides/patternstyle/) Muster mit einem dunkelorangefarbenen Vordergrund und einem weißen Hintergrund an und fügen Sie dann eine schwarze Textkontur mit einer Breite von 1 Punkt hinzu:
 
 ```python
 import aspose.slides as slides
@@ -87,17 +87,17 @@ with slides.Presentation() as presentation:
 
 Der resultierende Text:
 
-![The simple WordArt template](WordArt_template.png)
+![Das einfache WordArt-Template](WordArt_template.png)
 
 ## **Weitere WordArt‑Effekte anwenden**
 
-Die folgenden Beispiele zeigen, wie Schatten, Reflexionen, Leuchten, Transformationen und 3D‑Effekte auf Text angewendet werden.
+Die folgenden Beispiele zeigen, wie Schatten, Spiegelungen, Leuchten, Transformationen und 3D‑Effekte auf Text angewendet werden.
 
 ### **Äußere Schatteneffekte anwenden**
 
-Ein äußerer Schatten verleiht Tiefe, indem er einen Schatten hinter den Text legt. Sie können seine Farbe, Richtung, Entfernung, Weichzeichnungsradius, Skalierung und Schrägstellung anpassen.
+Ein äußerer Schatten verleiht Tiefe, indem er einen Schatten hinter den Text legt. Sie können Farbe, Richtung, Abstand, Unschärferadius, Skalierung und Schrägstellung anpassen.
 
-Dieses Beispiel ruft [enable_outer_shadow_effect](https://reference.aspose.com/slides/de/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) auf und setzt einen schwarzen Schatten mit einem Weichzeichnungsradius von 4 Punkten, einer Richtung von 230 Grad und einer Entfernung von 30 Punkten. Skalierungswerte von 100 erhalten die Schattengröße, während eine horizontale Schrägstellung ihn um 20 Grad neigt. Die Alpha‑Transformation setzt die Deckkraft auf 32 %:
+Dieses Beispiel ruft [enable_outer_shadow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_outer_shadow_effect/) auf und legt einen schwarzen Schatten mit einem Unschärferadius von 4 Punkten, einer Richtung von 230 Grad und einem Abstand von 30 Punkten fest. Skalierungswerte von 100 erhalten die Schattengröße, während die horizontale Schrägstellung ihn um 20 Grad neigt. Die Alpha-Transformation setzt seine Deckkraft auf 32%:
 
 ```python
 import aspose.slides as slides
@@ -127,18 +127,18 @@ with slides.Presentation() as presentation:
 
 Der resultierende Text:
 
-![The Outer Shadow effect](outer_shadow_effect.png)
+![Der äußere Schatteneffekt](outer_shadow_effect.png)
 
 {{% alert color="info" title="Note" %}}
 - Wenn äußere und voreingestellte Schatten zusammen verwendet werden, wird nur der äußere Schatten angewendet.
-- Werden äußere und innere Schatten gleichzeitig verwendet, hängt der resultierende Effekt von der PowerPoint-Version ab. In PowerPoint 2013 wird der Effekt verdoppelt, während in PowerPoint 2007 nur der äußere Schatten angewendet wird.
+- Wenn äußere und innere Schatten gleichzeitig verwendet werden, hängt der resultierende Effekt von der PowerPoint-Version ab. Zum Beispiel wird der Effekt in PowerPoint 2013 verdoppelt, während in PowerPoint 2007 nur der äußere Schatten angewendet wird.
 {{% /alert %}}
 
-### **Reflexionseffekte anwenden**
+### **Spiegelungseffekte anwenden**
 
-Eine Reflexion erzeugt eine gespiegelte Kopie des Textes. Passen Sie Position, Skalierung, Weichzeichnung und Deckkraft an, um das Erscheinungsbild zu steuern.
+Eine Spiegelung erzeugt eine spiegelbildliche Kopie des Textes. Passen Sie Position, Skalierung, Unschärfe und Deckkraft an, um das Aussehen zu steuern.
 
-Dieses Beispiel ruft [enable_reflection_effect](https://reference.aspose.com/slides/de/python-net/aspose.slides/effectformat/enable_reflection_effect/) auf und spiegelt die Reflexion vertikal mit einer Skalierung von -100 %. Es verwendet einen Weichzeichnungsradius von 0,5 Punkten und eine Entfernung von 4,72 Punkten. Die Deckkraft sinkt von 60 % auf 0,9 % zwischen den Positionen 0 % und 60 % entlang der Reflexion:
+Dieses Beispiel ruft [enable_reflection_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_reflection_effect/) auf und spiegelt die Spiegelung vertikal mit einer Skalierung von -100 %. Es verwendet einen Unschärferadius von 0,5 Punkten und einen Abstand von 4,72 Punkten. Die Deckkraft sinkt von 60 % auf 0,9 % zwischen den Positionen 0 % und 60 % entlang der Spiegelung:
 
 ```python
 import aspose.slides as slides
@@ -166,13 +166,17 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.reflection_effect.rectangle_align = slides.RectangleAlignment.BOTTOM_LEFT
 ```
 
-![Der Reflexionseffekt](reflection_effect.png)
+Der resultierende Text:
+
+![Der Spiegelungseffekt](reflection_effect.png)
+
+Für einen visuellen Vergleich von Verlauf‑Positionen, Deckkraftwerten und Verblass‑Winkeln siehe [Steuerung des Spiegelungs‑Verblassens](/slides/de/python-net/shape-effect/#control-the-reflection-fade).
 
 ### **Leuchteffekte anwenden**
 
-Ein Leuchten fügt um den Text eine weiche farbige Kontur hinzu. Passen Sie Farbe, Deckkraft und Radius an, um den Effekt zu steuern.
+Ein Leuchten fügt rund um den Text eine weiche farbige Kontur hinzu. Passen Sie Farbe, Deckkraft und Radius an, um den Effekt zu steuern.
 
-Dieses Beispiel ruft [enable_glow_effect](https://reference.aspose.com/slides/de/python-net/aspose.slides/effectformat/enable_glow_effect/) auf und wendet ein rotes Leuchten mit 54 % Deckkraft und einem Radius von 7 Punkten an:
+Dieses Beispiel ruft [enable_glow_effect](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/enable_glow_effect/) auf und wendet ein rotes Leuchten mit 54 % Deckkraft und einem Radius von 7 Punkten an:
 
 ```python
 import aspose.slides as slides
@@ -194,13 +198,15 @@ with slides.Presentation() as presentation:
     portion.portion_format.effect_format.glow_effect.radius = 7
 ```
 
+Der resultierende Text:
+
 ![Der Leuchteffekt](glow_effect.png)
 
 ### **WordArt‑Transformationen anwenden**
 
-WordArt‑Transformationen biegen, strecken oder verformen einen Textblock.
+WordArt‑Transformationen biegen, dehnen oder verformen einen Textblock.
 
-Setzen Sie [transform](https://reference.aspose.com/slides/de/python-net/aspose.slides/textframeformat/transform/) auf [ARCH_UP_POUR](https://reference.aspose.com/slides/de/python-net/aspose.slides/textshapetype/), um den gesamten Textrahmen nach oben zu biegen:
+Setzen Sie [transform](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/transform/) auf [ARCH_UP_POUR](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) um den gesamten Textrahmen nach oben zu krümmen:
 
 ```python
 import aspose.slides as slides
@@ -215,17 +221,19 @@ with slides.Presentation() as presentation:
     text_frame.text_frame_format.transform = slides.TextShapeType.ARCH_UP_POUR
 ```
 
-![Die WordArt‑Transformation](transform_effect.png)
+Der resultierende Text:
+
+![Die WordArt-Transformation](transform_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Aspose.Slides für Python via .NET bietet eine Reihe vordefinierter [Transformationsarten](https://reference.aspose.com/slides/de/python-net/aspose.slides/textshapetype/).
+Aspose.Slides für Python via .NET stellt eine Reihe vordefinierter [Transformationstypen](https://reference.aspose.com/slides/python-net/aspose.slides/textshapetype/) bereit.
 {{% /alert %}}
 
 ### **3D‑Effekte auf Formen und Text anwenden**
 
-Sie können 3D‑Effekte auf eine Form oder deren Text anwenden. Abschrägungen, Extrusion, Beleuchtung und Kameraeinstellungen bestimmen das resultierende Aussehen.
+Sie können 3D‑Effekte auf eine Form oder auf deren Text anwenden. Abschrägungen, Extrusion, Beleuchtung und Kameraeinstellungen steuern das Ergebnis.
 
-Das folgende Beispiel verwendet [ThreeDFormat](https://reference.aspose.com/slides/de/python-net/aspose.slides/threedformat/), um dem Rechteck runde Abschrägungen, orangefarbene Extrusion und einen dunkelroten Kontur hinzuzufügen. Abschrägungsmaße, Extrusionshöhe, Konturbreite und Tiefe werden in Punkten gemessen. Ein Kunststoffmaterial, ausgewogene Beleuchtung, um 40 Grad um die Z‑Achse gedreht, und eine Perspektivkamera bestimmen das Erscheinungsbild:
+Das folgende Beispiel verwendet [ThreeDFormat](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/) um dem Rechteck kreisförmige Abschrägungen, orangefarbene Extrusion und eine dunkelrote Kontur hinzuzufügen. Abschrägungsmaße, Extrusionshöhe, Konturbreite und Tiefe werden in Punkten gemessen. Ein Kunststoffmaterial, ausgewogene Beleuchtung, um 40 Grad um die Z‑Achse gedreht, und eine Perspektivkamera bestimmen das Aussehen:
 
 ```python
 import aspose.slides as slides
@@ -262,9 +270,11 @@ with slides.Presentation() as presentation:
     auto_shape.three_d_format.camera.camera_type = slides.CameraPresetType.PERSPECTIVE_CONTRASTING_RIGHT_FACING
 ```
 
+Die resultierende Form:
+
 ![Der 3D‑Formeffekt](shape_3D_effect.png)
 
-Dieses Beispiel wendet eine ähnliche 3D‑Formatierung auf den Text über [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/de/python-net/aspose.slides/textframeformat/three_d_format/) an. Kleinere Abschrägungen formen die Buchstabenränder, während Extrusion und Beleuchtung dem Text Tiefe verleihen:
+Dieses Beispiel wendet eine ähnliche 3D‑Formatierung auf den Text über [TextFrameFormat.three_d_format](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/three_d_format/) an. Kleinere Abschrägungen formen die Buchstabenränder, während Extrusion und Beleuchtung dem Text Tiefe verleihen:
 
 ```python
 import aspose.slides as slides
@@ -302,34 +312,36 @@ with slides.Presentation() as presentation:
     text_frame.text_frame_format.three_d_format.camera.camera_type = slides.CameraPresetType.PERSPECTIVE_CONTRASTING_RIGHT_FACING
 ```
 
+Der resultierende Text:
+
 ![Der 3D‑Texteffekt](text_3D_effect.png)
 
 {{% alert color="info" title="Note" %}}
-Die Anwendung von 3D‑Effekten auf Text oder deren Formen – und die Interaktion zwischen diesen Effekten – wird durch spezifische Regeln bestimmt. Betrachten Sie eine Szene, die sowohl Text als auch die ihn enthaltende Form umfasst. Ein 3D‑Effekt beinhaltet die 3D‑Darstellung des Objekts und die Szene, in der es platziert ist.
+Die Anwendung von 3D‑Effekten auf Text oder deren Formen – und die Interaktion zwischen diesen Effekten – wird durch spezifische Regeln gesteuert. Betrachten Sie eine Szene, die sowohl Text als auch die ihn enthaltende Form umfasst. Ein 3D‑Effekt beinhaltet die 3D‑Darstellung des Objekts und die Szene, in der es platziert ist.
 
 - Wenn für sowohl die Form als auch den Text eine Szene festgelegt ist, hat die Szene der Form Vorrang und die Szene des Textes wird ignoriert.
 - Wenn die Form keine eigene Szene hat, aber eine 3D‑Darstellung besitzt, wird die Szene des Textes verwendet.
-- Wenn die Form überhaupt keinen 3D‑Effekt hat, wird sie als flach behandelt und der 3D‑Effekt nur auf den Text angewendet.
+- Wenn die Form überhaupt keinen 3D‑Effekt hat, wird sie als flach behandelt, und der 3D‑Effekt wird nur auf den Text angewendet.
 
-Diese Verhaltensweisen beziehen sich auf die Eigenschaften [ThreeDFormat.light_rig](https://reference.aspose.com/slides/de/python-net/aspose.slides/threedformat/light_rig/) und [ThreeDFormat.camera](https://reference.aspose.com/slides/de/python-net/aspose.slides/threedformat/camera/).
+Diese Verhaltensweisen beziehen sich auf die Eigenschaften [ThreeDFormat.light_rig](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/light_rig/) und [ThreeDFormat.camera](https://reference.aspose.com/slides/python-net/aspose.slides/threedformat/camera/).
 {{% /alert %}}
 
-Um Text flach und lesbar zu halten und gleichzeitig die 3D‑Formatierung seiner Form beizubehalten, siehe [Keep Text Flat on a 3D Shape](/slides/de/python-net/3d-presentation/) für einen Vergleich beider Einstellungen und ein vollständiges Python‑Beispiel.
+Um Text flach und lesbar zu halten und gleichzeitig die 3D‑Formatierung der Form beizubehalten, siehe [Text auf einer 3D‑Form flach halten](/slides/de/python-net/3d-presentation/) für einen Vergleich beider Einstellungen und ein vollständiges Python‑Beispiel.
 
 ## **FAQ**
 
-**Kann ich WordArt‑Effekte mit verschiedenen Schriftarten oder Skripten (z. B. Arabisch, Chinesisch) verwenden?**
+**Kann ich WordArt‑Effekte mit verschiedenen Schriften oder Skripten (z. B. Arabisch, Chinesisch) verwenden?**
 
-Ja, Aspose.Slides für Python via .NET unterstützt Unicode und funktioniert mit allen gängigen Schriftarten und Skripten. WordArt‑Effekte wie Schatten, Füllung und Kontur können unabhängig von der Sprache angewendet werden, wobei die Verfügbarkeit und das Rendering der Schriftarten von den Systemschriftarten abhängen können.
+Ja, Aspose.Slides für Python via .NET unterstützt Unicode und funktioniert mit allen gängigen Schriften und Skripten. WordArt‑Effekte wie Schatten, Füllung und Kontur können unabhängig von der Sprache angewendet werden, wobei die Verfügbarkeit von Schriftarten und die Darstellung von den Systemschriftarten abhängen können.
 
 **Kann ich WordArt‑Effekte auf Elemente des Folienmasters anwenden?**
 
-Ja, Sie können WordArt‑Effekte auf Formen in Master‑Folien anwenden, einschließlich Titel‑Platzhaltern, Fußzeilen oder Hintergrundtext. Änderungen am Master‑Layout wirken sich auf alle zugehörigen Folien aus.
+Ja, Sie können WordArt‑Effekte auf Formen in Masterfolien anwenden, einschließlich Titelplatzhaltern, Fußzeilen oder Hintergrundtext. Änderungen am Master‑Layout werden in allen zugehörigen Folien übernommen.
 
 **Beeinflussen WordArt‑Effekte die Dateigröße der Präsentation?**
 
 Leicht. WordArt‑Effekte wie Schatten, Leuchten und Farbverlauf‑Füllungen können die Dateigröße aufgrund zusätzlicher Formatierungs‑Metadaten geringfügig erhöhen, aber der Unterschied ist in der Regel vernachlässigbar.
 
-**Kann ich das Ergebnis von WordArt‑Effekten anzeigen, ohne die Präsentation zu speichern?**
+**Kann ich das Ergebnis von WordArt‑Effekten sehen, ohne die Präsentation zu speichern?**
 
-Ja, Sie können Folien, die WordArt enthalten, mithilfe von [Slide.get_image](https://reference.aspose.com/slides/de/python-net/aspose.slides/slide/get_image/) in Bilder (z. B. PNG, JPEG) rendern oder einzelne Formen über [Shape.get_image](https://reference.aspose.com/slides/de/python-net/aspose.slides/shape/get_image/) rendern. So können Sie das Ergebnis im Speicher oder auf dem Bildschirm anzeigen, bevor Sie die gesamte Präsentation speichern oder exportieren.
+Ja, Sie können Folien, die WordArt enthalten, zu Bildern (z. B. PNG, JPEG) rendern mithilfe von [Slide.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/slide/get_image/), oder einzelne Formen mittels [Shape.get_image](https://reference.aspose.com/slides/python-net/aspose.slides/shape/get_image/) rendern. So können Sie das Ergebnis im Speicher oder auf dem Bildschirm ansehen, bevor Sie die vollständige Präsentation speichern oder exportieren.

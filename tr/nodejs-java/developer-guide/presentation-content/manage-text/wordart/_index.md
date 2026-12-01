@@ -6,30 +6,30 @@ weight: 110
 url: /tr/nodejs-java/wordart/
 keywords:
 - WordArt
-- WordArt oluştur
-- WordArt şablonu
-- WordArt efekti
-- gölge efekti
-- yansıma efekti
-- parıltı efekti
-- WordArt dönüşümü
-- 3B efekti
-- dış gölge efekti
-- iç gölge efekti
+- WordArt Oluşturma
+- WordArt Şablonu
+- WordArt Efekti
+- Gölge Efekti
+- Yansıma Efekti
+- Parlama Efekti
+- WordArt Dönüşümü
+- 3B Efekti
+- Dış Gölge Efekti
+- İç Gölge Efekti
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Aspose.Slides for Node.js via Java'da WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım kılavuz, geliştiricilerin Node.js'te profesyonel metinle sunumları geliştirmesine yardımcı olur."
+description: "Aspose.Slides for Node.js via Java'da WordArt efektlerini oluşturun ve özelleştirin. Bu adım adım kılavuz, geliştiricilerin Node.js'te sunumları profesyonel metinle geliştirmesine yardımcı olur."
 ---
-## **Overview**
+## **Genel Bakış**
 
-WordArt efektleri, metni dolgu, kenarlık, gölge, yansıma, parıltı, dönüşüm ve 3B biçimlendirme ile stilize etmenizi sağlar. Bu makale, Microsoft Office yüklü olmadan, Aspose.Slides for Node.js via Java kullanarak PowerPoint sunumlarında bu efektlerin nasıl oluşturulacağını ve özelleştirileceğini açıklar.
+WordArt efektleri, metni dolgu, kontur, gölge, yansıma, parlama, dönüşüm ve 3B biçimlendirme ile stilize etmenizi sağlar. Bu makale, Microsoft Office kurulmadan, Aspose.Slides for Node.js via Java kullanarak PowerPoint sunumlarında bu efektleri nasıl oluşturup özelleştireceğinizi açıklar.
 
-## **Create a Simple WordArt Template and Apply It to Text**
+## **Basit bir WordArt Şablonu Oluşturma ve Metne Uygulama**
 
-Aşağıdaki örnekler, metni, yazı tipini, desen dolgusunu ve kenarlığı ayarlayarak basit bir WordArt stili oluşturur.
+Aşağıdaki örnekler, metni, yazı tipini, desen dolgusunu ve konturu ayarlayarak basit bir WordArt stili oluşturur.
 
-Her örnek yeni bir sunum oluşturur ve ilk slayta bir dikdörtgen ekler; hiçbir giriş dosyasına ihtiyaç yoktur. İlk örnek, metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları punto cinsindendir:
+Her örnek yeni bir sunum oluşturur ve ilk slaytına bir dikdörtgen ekler; herhangi bir giriş dosyası gerekmez. İlk örnek metni "Aspose.Slides" olarak ayarlar. Şeklin konumu ve boyutları puan cinsindendir:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -48,7 +48,7 @@ try {
 }
 ```
 
-Biçimlendirmeyi daha belirgin hale getirmek için yazı tipini 36 punto Arial Black olarak ayarlayın:
+Biçimlendirmeyi daha belirgin yapmak için yazı tipini Arial Black ve 36 puan olarak ayarlayın:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -69,7 +69,7 @@ try {
 }
 ```
 
-Koyu turuncu ön plan ve beyaz arka planla bir [SmallGrid] (https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 punto genişliğinde siyah bir metin kenarlığı ekleyin:
+Koyu turuncu ön plan ve beyaz arka plan ile bir [SmallGrid](https://reference.aspose.com/slides/nodejs-java/aspose.slides/patternstyle/#SmallGrid) deseni uygulayın, ardından 1 puan genişliğinde siyah bir metin konturu ekleyin:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -101,19 +101,19 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
 ![Basit WordArt şablonu](WordArt_template.png)
 
-## **Apply Other WordArt Effects**
+## **Diğer WordArt Efektlerini Uygulama**
 
-Aşağıdaki örnekler, gölgeler, yansımalar, parıltılar, dönüşümler ve 3B efektlerin metne nasıl uygulanacağını gösterir.
+Aşağıdaki örnekler, metne gölgeler, yansımalar, parlamalar, dönüşümler ve 3B efektler nasıl uygulanır göstermek için.
 
-### **Apply Outer Shadow Effects**
+### **Dış Gölge Efektlerini Uygulama**
 
-Dış gölge, metnin arkasına bir gölge ekleyerek derinlik kazandırır. Renk, yön, mesafe, bulanıklaştırma yarıçapı, ölçek ve eğim gibi özelliklerini özelleştirebilirsiniz.
+Dış gölge, metnin arkasına bir gölge yerleştirerek derinlik katar. Renk, yön, mesafe, bulanıklık yarıçapı, ölçek ve eğim gibi özelliklerini özelleştirebilirsiniz.
 
-Bu örnek, [enableOuterShadowEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) metodunu çağırır ve 4 nokta bulanıklaştırma yarıçapı, 230 derece yön ve 30 nokta mesafe ile siyah bir gölge ayarlar. Ölçek değeri 100 gölgenin boyutunu korur, yatay eğim ise 20 derece ile gölgeyi eğer. Alfa dönüşümü opaklığı %32 olarak belirler:
+Bu örnek [enableOuterShadowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableOuterShadowEffect) metodunu çağırır ve 4 puan bulanıklık yarıçapı, 230 derece yön ve 30 puan mesafe ile siyah bir gölge ayarlar. 100 ölçek değeri gölge boyutunu korur, yatay eğim ise 20 derece eğilir. Alfa dönüşümü gölgenin saydamlığını %32 olarak ayarlar:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -146,20 +146,20 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
 ![Dış Gölge efekti](outer_shadow_effect.png)
 
-{{% alert color="info" title="Not" %}}
-- Dış ve önceden ayarlanmış gölgeler aynı anda kullanıldığında yalnızca dış gölge uygulanır.
-- Dış ve iç gölgeler aynı anda kullanıldığında, sonuç PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki kat olur, PowerPoint 2007'de yalnızca dış gölge uygulanır.
+{{% alert color="info" title="Note" %}}
+- Dış ve önceden ayarlanmış gölgeler birlikte kullanıldığında yalnızca dış gölge uygulanır.
+- Dış ve iç gölgeler aynı anda kullanıldığında, ortaya çıkan efekt PowerPoint sürümüne bağlıdır. Örneğin, PowerPoint 2013'te efekt iki kat olur, PowerPoint 2007'de ise yalnızca dış gölge uygulanır.
 {{% /alert %}}
 
-### **Apply Reflection Effects**
+### **Yansıma Efektlerini Uygulama**
 
-Yansıma, metnin yansıtılmış bir kopyasını oluşturur. Konum, ölçek, bulanıklık ve opaklık ayarlarıyla görünümünü kontrol edebilirsiniz.
+Yansıma, metnin ayna gibi bir kopyasını oluşturur. Konumunu, ölçeğini, bulanıklığını ve saydamlığını ayarlayarak görünümünü kontrol edebilirsiniz.
 
-Bu örnek, [enableReflectionEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) metodunu çağırır ve yansımayı -100% ölçekle dikey olarak ters çevirir. 0,5 nokta bulanıklaştırma yarıçapı ve 4,72 nokta mesafe kullanır. Opaklık, yansımadaki konum %0 ile %60 arasında %60'tan %0,9'a düşer:
+Bu örnek [enableReflectionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableReflectionEffect) metodunu çağırır ve yansımayı -100% ölçekle dikey olarak ters çevirir. 0,5 puan bulanıklık yarıçapı ve 4,72 puan mesafe kullanır. Saydamlık, yansıma boyunca konumlar %0 ve %60 arasında %60'tan %0,9'a düşer:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -193,15 +193,17 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
 ![Yansıma efekti](reflection_effect.png)
 
-### **Apply Glow Effects**
+Görsel bir karşılaştırma için, degrade konumları, saydamlık değerleri ve solma açılarını inceleyin: [Yansıma Solmasını Kontrol Et](/slides/tr/nodejs-java/shape-effect/#control-the-reflection-fade).
 
-Parıltı, metnin etrafına yumuşak renkli bir kenarlık ekler. Renk, opaklık ve yarıçap ayarlarıyla efekti kontrol edebilirsiniz.
+### **Parlama Efektlerini Uygulama**
 
-Bu örnek, [enableGlowEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) metodunu çağırır ve %54 opaklığa sahip kırmızı bir parıltı uygular; yarıçap 7 noktadır:
+Parlama, metnin etrafına yumuşak renkli bir kontur ekler. Renk, saydamlık ve yarıçapını ayarlayarak efekti kontrol edebilirsiniz.
+
+Bu örnek [enableGlowEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effectformat/#enableGlowEffect) metodunu çağırır ve %54 saydamlık ve 7 puan yarıçapla kırmızı bir parlamayı uygular:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -228,15 +230,15 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
-![Parıltı efekti](glow_effect.png)
+![Parlama efekti](glow_effect.png)
 
-### **Apply WordArt Transformations**
+### **WordArt Dönüşümlerini Uygulama**
 
-WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya eğebilir.
+WordArt dönüşümleri, bir metin bloğunu bükebilir, uzatabilir veya şekillendirebilir.
 
-[setTransform](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/textframeformat/#setTransform) metodunu [ArchUpPour](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) ile ayarlayarak tüm metin çerçevesini yukarı doğru kavisli hale getirin:
+Tam metin çerçevesini yukarı doğru eğmek için [setTransform](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTransform) metodunu [ArchUpPour](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/#ArchUpPour) değerine ayarlayın:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -256,19 +258,19 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
 ![WordArt dönüşümü](transform_effect.png)
 
-{{% alert color="info" title="Not" %}}
-Aspose.Slides for Node.js via Java, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/textshapetype/) sağlar.
+{{% alert color="info" title="Note" %}}
+Aspose.Slides for Node.js via Java, önceden tanımlanmış bir dizi [dönüşüm türü](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textshapetype/) sunar.
 {{% /alert %}}
 
-### **Apply 3D Effects to Shapes and Text**
+### **Şekillere ve Metne 3B Efektleri Uygulama**
 
-Bir şekle veya şeklin metnine 3B efektler uygulayabilirsiniz. Burulma, ekstrüzyon, aydınlatma ve kamera ayarları nihai görünümü belirler.
+Bir şekle veya şeklin metnine 3B efektler uygulayabilirsiniz. Keskinlikler, ekstrüzyon, aydınlatma ve kamera ayarları ortaya çıkan görünümü kontrol eder.
 
-Aşağıdaki örnek, dikdörtgene dairesel köşe yumuşatmaları, turuncu ekstrüzyon ve koyu kırmızı kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/threedformat/) kullanır. Köşe yumuşatma boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik punto cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece döndürülmüş dengeli aydınlatma ve perspektif kamera görünümünü tanımlar:
+Sonraki örnek, dikdörtgene dairesel keskinlikler, turuncu ekstrüzyon ve koyu kırmızı bir kontur eklemek için [ThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/) kullanır. Keskinlik boyutları, ekstrüzyon yüksekliği, kontur genişliği ve derinlik puan cinsindendir. Plastik bir malzeme, Z ekseni etrafında 40 derece dönen dengeli aydınlatma ve perspektif kamera görünümünü tanımlar:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -311,11 +313,11 @@ try {
 }
 ```
 
-Oluşan şekil:
+Ortaya çıkan şekil:
 
 ![Şekil 3B efekti](shape_3D_effect.png)
 
-Bu örnek, [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) aracılığıyla metne benzer 3B biçimlendirme uygular. Daha küçük köşe yumuşatmaları harf kenarlarını şekillendirirken, ekstrüzyon ve aydınlatma metne derinlik kazandırır:
+Bu örnek, metne benzer bir 3B biçimlendirmeyi [TextFrameFormat.getThreeDFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#getThreeDFormat) üzerinden uygular. Daha küçük keskinlikler harf kenarlarını şekillendirir, ekstrüzyon ve aydınlatma ise metne derinlik katar:
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -359,36 +361,36 @@ try {
 }
 ```
 
-Oluşan metin:
+Ortaya çıkan metin:
 
 ![Metin 3B efekti](text_3D_effect.png)
 
-{{% alert color="info" title="Not" %}}
-Metne veya şekline 3B efektlerin uygulanması ve bu efektlerin etkileşimi belirli kurallara tabidir. Metni ve onu içeren şekli içeren bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsili ve yerleştirildiği sahneyi kapsar.
+{{% alert color="info" title="Note" %}}
+Metne veya şekline 3B efektlerin uygulanması—ve bu efektler arasındaki etkileşim—belirli kurallara tabidir. Hem metni hem de onu içeren şekli kapsayan bir sahneyi düşünün. Bir 3B efekt, nesnenin 3B temsilini ve yerleştirildiği sahneyi içerir.
 
-- Eğer sahne hem şekil hem de metin için ayarlanmışsa, şeklin sahnesi önceliklidir ve metnin sahnesi göz ardı edilir.
+- Eğer hem şekil hem de metin için bir sahne ayarlanmışsa, şeklin sahnesi öncelikli olur ve metnin sahnesi yok sayılır.
 - Şeklin kendi sahnesi yoksa ancak bir 3B temsili varsa, metnin sahnesi kullanılır.
-- Şeklin hiç 3B efekti yoksa, düz olarak değerlendirilir ve 3B efekt yalnızca metne uygulanır.
+- Şeklin hiç 3B etkisi yoksa, düz olarak kabul edilir ve 3B efekt yalnızca metne uygulanır.
 
-Bu davranışlar, [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/threedformat/#getLightRig) ve [ThreeDFormat.getCamera](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/threedformat/#getCamera) metodlarıyla ilgilidir.
+Bu davranışlar, [ThreeDFormat.getLightRig](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getLightRig) ve [ThreeDFormat.getCamera](https://reference.aspose.com/slides/nodejs-java/aspose.slides/threedformat/#getCamera) yöntemleriyle ilgilidir.
 {{% /alert %}}
 
-Metnin düz kalmasını ve şeklin 3B biçimlendirmesini korumak için, her iki ayarın karşılaştırmasını ve tam bir JavaScript örneğini içeren [3B Şekilde Metni Düz Tutma](/slides/tr/nodejs-java/3d-presentation/) sayfasına bakın.
+Metni düz ve okunabilir tutarken şeklin 3B biçimlendirmesini korumak için, her iki ayarın karşılaştırıldığı ve tam bir JavaScript örneği bulunan [3B Şekilde Metni Düz Tut](/slides/tr/nodejs-java/3d-presentation/) sayfasına bakın.
 
-## **FAQ**
+## **SSS**
 
-**Farklı yazı tipleri veya alfabeler (ör. Arapça, Çince) ile WordArt efektlerini kullanabilir miyim?**
+**Farklı yazı tipleri veya diller (ör. Arapça, Çince) ile WordArt efektleri kullanabilir miyim?**
 
-Evet, Aspose.Slides for Node.js via Java Unicode desteği sunar ve tüm büyük yazı tipleri ve alfabelerle çalışır. WordArt efektleri (gölge, dolgu, kenarlık vb.) dil fark etmeksizin uygulanabilir; ancak yazı tipi bulunabilirliği ve renderlama sistem yazı tiplerine bağlı olabilir.
+Evet, Aspose.Slides for Node.js via Java Unicode'ı destekler ve tüm büyük yazı tipleri ve dillerle çalışır. WordArt efektleri (gölge, dolgu, kontur gibi) dil fark etmeksizin uygulanabilir, ancak yazı tipi bulunabilirliği ve renderlama sistem yazı tiplerine bağlı olabilir.
 
-**WordArt efektlerini slayt master öğelerine uygulayabilir miyim?**
+**WordArt efektlerini slayt ana düzeni öğelerine uygulayabilir miyim?**
 
-Evet, başlık yer tutucuları, alt bilgi alanları veya arka plan metni gibi master slayt üzerindeki şekillere WordArt efektleri uygulayabilirsiniz. Master düzeninde yapılan değişiklikler, ilişkilendirilmiş tüm slaytlara yansır.
+Evet, başlık yer tutucuları, alt bilgi veya arka plan metni gibi ana slayt üzerindeki şekillere WordArt efektleri uygulayabilirsiniz. Ana düzen üzerinde yapılan değişiklikler, ilişkili tüm slaytlara yansır.
 
 **WordArt efektleri sunum dosya boyutunu etkiler mi?**
 
-Bir miktar etkiler. Gölge, parıltı ve degrade dolgu gibi WordArt efektleri, ek biçimlendirme metası eklediği için dosya boyutunu hafifçe artırabilir, ancak fark genellikle önemsiz düzeydedir.
+Biraz. Gölge, parlama ve degrade dolgular gibi WordArt efektleri, ek biçimlendirme meta verileri nedeniyle dosya boyutunu hafifçe artırabilir, fakat fark genellikle ihmal edilebilir.
 
-**Sunumu kaydetmeden WordArt efektlerinin sonucunu önizleyebilir miyim?**
+**Sunumu kaydetmeden WordArt efektlerinin sonucunu ön izleyebilir miyim?**
 
-Evet, WordArt içeren slaytları [Slide.getImage](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/slide/#getImage) ile görüntülere (PNG, JPEG vb.) dönüştürebilir veya bireysel şekilleri [Shape.getImage](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/shape/#getImage) ile renderlayabilirsiniz. Bu sayede tam sunumu kaydetmeden veya dışa aktarmadan önce bellekte ya da ekranda önizleme yapabilirsiniz.
+Evet, WordArt içeren slaytları [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage) kullanarak görüntülere (örn. PNG, JPEG) renderlayabilir ya da bireysel şekilleri [Shape.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) ile renderlayabilirsiniz. Bu sayede tam sunumu kaydetmeden ya da dışa aktarmadan önce sonucu bellek içinde veya ekranda ön izleyebilirsiniz.
