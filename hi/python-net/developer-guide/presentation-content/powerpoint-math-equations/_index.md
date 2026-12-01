@@ -1,49 +1,49 @@
 ---
-title: "Python में PowerPoint प्रस्तुतियों में गणितीय समीकरण जोड़ें"
-linktitle: "PowerPoint गणितीय समीकरण"
+title: Python के साथ PowerPoint प्रस्तुतियों में गणित समीकरण जोड़ें
+linktitle: PowerPoint गणित समीकरण
 type: docs
 weight: 80
 url: /hi/python-net/powerpoint-math-equations/
 keywords:
-- "गणितीय समीकरण"
-- "गणितीय प्रतीक"
-- "गणितीय सूत्र"
-- "गणितीय पाठ"
-- "गणितीय समीकरण जोड़ें"
-- "गणितीय प्रतीक जोड़ें"
-- "गणितीय सूत्र जोड़ें"
-- "गणितीय पाठ जोड़ें"
-- "PowerPoint"
-- "प्रस्तुति"
-- "Python"
-- "Aspose.Slides"
-description: "Aspose.Slides for Python via .NET के साथ PowerPoint PPT और PPTX में गणितीय समीकरण डालें और संपादित करें, OMML का समर्थन, स्वरूपण नियंत्रण, और स्पष्ट Python कोड उदाहरण प्रदान करता है।"
+- गणित समीकरण
+- गणित प्रतीक
+- गणित सूत्र
+- गणित पाठ
+- गणित समीकरण जोड़ें
+- गणित प्रतीक जोड़ें
+- गणित सूत्र जोड़ें
+- गणित पाठ जोड़ें
+- PowerPoint
+- प्रस्तुति
+- Python
+- Aspose.Slides
+description: "Aspose.Slides for Python via .NET के साथ PowerPoint PPT और PPTX में गणित समीकरण सम्मिलित और संपादित करें, OMML को समर्थन देते हुए, स्वरूपण नियंत्रण और स्पष्ट Python कोड उदाहरण प्रदान करता है।"
 ---
 ## **परिचय**
 
-PowerPoint समीकरणों को Office Math Markup Language (OMML) के रूप में संग्रहीत करता है। Aspose.Slides for Python via .NET के साथ, आप प्रोग्रामmatically समान प्रकार की गणितीय सामग्री बना सकते हैं: भिन्न, मूल, फ़ंक्शन, सीमा, N-ary ऑपरेटर, मैट्रिक्स, एरे, और स्वरूपित गणित ब्लॉक।
+PowerPoint समीकरणों को Office Math Markup Language (OMML) में संग्रहित करता है। Aspose.Slides for Python via .NET के साथ, आप प्रोग्रामेटिक रूप से समान प्रकार की गणित सामग्री बना सकते हैं: भिन्न, मूल, फ़ंक्शन, सीमाएँ, N-ary ऑपरेटर, मैट्रिक्स, एरे, और स्वरूपित गणित ब्लॉक्स।
 
-PowerPoint में, उपयोगकर्ता सामान्यतः समीकरण **Insert > Equation** से जोड़ते हैं:
+PowerPoint में, उपयोगकर्ता सामान्यतः **Insert > Equation** से समीकरण जोड़ते हैं:
 
 ![PowerPoint Insert टैब जिसमें Equation कमांड चयनित है](powerpoint-math-equations_1.png)
 
-परिणाम में स्लाइड पर संपाद्य गणित पाठ दिखता है:
+परिणाम स्लाइड पर संपादन योग्य गणित पाठ है:
 
-![एक PowerPoint स्लाइड जिसमें एक संपाद्य गणित समीकरण है](powerpoint-math-equations_2.png)
+![एक PowerPoint स्लाइड जिसमें संपादन योग्य गणित समीकरण है](powerpoint-math-equations_2.png)
 
-Aspose.Slides उस गणित पाठ को तीन मुख्य ऑब्जेक्ट्स के माध्यम से बनाता है:
+Aspose.Slides उस गणित पाठ को तीन मुख्य वस्तुओं के माध्यम से बनाता है:
 
-- एक math shape, जिसे [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) से बनाया गया है, वह shape है जिसमें समीकरण होता है।
-- [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) shape के टेक्स्ट फ्रेम के भीतर गणित सामग्री को संग्रहीत करता है।
-- [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) में एक या अधिक [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) ऑब्जेक्ट होते हैं।
+- एक गणितीय आकार, जिसे [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) द्वारा बनाया जाता है, वह आकार है जिसमें समीकरण होता है।
+- [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) आकार के टेक्स्ट फ्रेम के भीतर गणित सामग्री संग्रहीत करता है।
+- [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) में एक या अधिक [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) वस्तुएँ होती हैं।
 
-नीचे के अधिकांश उदाहरण [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) और [MathElementBase](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/) की fluent विधियों का उपयोग करते हैं ताकि कोड छोटा और पठनीय रहे।
+नीचे कई उदाहरण [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) और [MathElementBase](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/) की फ़्लुएंट विधियों का उपयोग करके कोड को संक्षिप्त और पठनीय बनाते हैं।
 
-MathML निर्यात परिदृश्यों के लिए, देखें [Python के माध्यम से .NET में प्रस्तुतियों से गणितीय समीकरण निर्यात](/slides/hi/python-net/exporting-math-equations/)।
+MathML निर्यात परिदृश्यों के लिए देखें [Export Math Equations from Presentations in Python via .NET](/slides/hi/python-net/exporting-math-equations/)।
 
-## **समीकरण बनाएं**
+## **एक समीकरण बनाएँ**
 
-यह उदाहरण [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) का उपयोग करके एक math shape बनाता है और पाइथागोरस प्रमेय जोड़ता है:
+यह उदाहरण [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) का उपयोग करके एक गणितीय आकार बनाता है और पाइथागोरस प्रमेय जोड़ता है:
 
 ![समीकरण c² = a² + b²](powerpoint-math-equations_3.png)
 
@@ -71,13 +71,13 @@ with slides.Presentation() as presentation:
     presentation.save("pythagorean-theorem.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-{{% alert color="info" title="नोट" %}}
-[add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) एक shape बनाता है जिसमें पहले से ही एक math paragraph होता है। पहले [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) तक पहुंचें, उसका [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) प्राप्त करें, और उसमें math blocks या math elements जोड़ें।
+{{% alert color="info" title="Note" %}}
+[add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) एक ऐसा आकार बनाता है जिसमें पहले से ही एक गणितीय अनुच्छेद होता है। पहले [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) तक पहुँचें, उसका [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) प्राप्त करें, और उसमें गणित ब्लॉक्स या गणित तत्व जोड़ें।
 {{% /alert %}}
 
-### **Math Blocks को मिलाएँ**
+### **गणितीय ब्लॉक्स को मिलाएँ**
 
-जब समीकरण के भाग स्वतंत्र रूप से [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) ऑब्जेक्ट्स के रूप में बनते हैं, तो उन्हें मिलाने के लिए [join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) का उपयोग करें। उदाहरण में बाएँ ब्लॉक में `c² =` और दाएँ ब्लॉक में `a² + b²` बनाया गया है। [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/) सभी तीन पावरों के लिए संपाद्य गणितीय superscripts बनाता है।
+जब किसी समीकरण के भाग स्वतंत्र रूप से [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/) वस्तुओं के रूप में निर्मित होते हैं, तो उन्हें मिलाने के लिए [join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) का उपयोग करें। यह उदाहरण बाएँ ब्लॉक में `c² =` और दाएँ ब्लॉक में `a² + b²` बनाता है। [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/) सभी तीन घातों के लिए संपादन योग्य गणितीय सुपरस्क्रिप्ट बनाता है।
 
 ```py
 import aspose.slides as slides
@@ -104,15 +104,15 @@ with slides.Presentation() as presentation:
     presentation.save("equation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-[join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) `left_block` को स्वयं वापस देता है, अब क्रम में दोनों भाग सम्मिलित होते हैं, और `right_block` को खाली छोड़ देता है। संयुक्त ब्लॉक को केवल एक बार [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) में जोड़ें। `equation.pptx` को पुनः खोलने के बाद, पैराग्राफ में एक ब्लॉक होता है जो `c² = a² + b²` को दर्शाता है, और सभी तीन पावर गणितीय superscripts के रूप में संरक्षित रहते हैं।
+[join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) `left_block` स्वयं को लौटाता है, अब क्रम में दोनों हिस्से शामिल होते हैं, और `right_block` खाली छोड़ देता है। संयुक्त ब्लॉक को केवल एक बार [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) में जोड़ें। `equation.pptx` को पुनः खोलने के बाद, अनुच्छेद में एक ब्लॉक होता है जो `c² = a² + b²` को दर्शाता है, जहाँ सभी तीन घातें गणितीय सुपरस्क्रिप्ट के रूप में संरक्षित रहती हैं।
 
-[add](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/add/) को `left_block.add(right_block)` के रूप में कॉल करने पर एक ब्लॉक को सीधे दूसरे के अंदर नेस्ट करने का प्रयास किया जाता है और यह .NET `InvalidOperationException` को लपेटते हुए `RuntimeError` उत्पन्न करता है।
+`left_block.add(right_block)` रूप में [add](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/add/) को कॉल करने से एक ब्लॉक को सीधे दूसरे के भीतर नेस्ट करने का प्रयास किया जाता है और यह .NET `InvalidOperationException` को लपेटते हुए `RuntimeError` फेंकता है।
 
 ## **भिन्न जोड़ें**
 
-[divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) का उपयोग करके एक भिन्न बनाएं। आप [MathFractionTypes](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) से भिन्न शैली चुन सकते हैं।
+एक भिन्न बनाने के लिए [divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) का उपयोग करें। आप [MathFractionTypes](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) के साथ भिन्न शैली चुन सकते हैं।
 
-![एक विकृति भिन्न जिसमें एक को x से विभाजित दिखाया गया है](powerpoint-math-equations_4.png)
+![एक विकृत गणितीय भिन्न जिसमें एक को x से विभाजित दिखाया गया है](powerpoint-math-equations_4.png)
 
 ```py
 import aspose.slides as slides
@@ -131,7 +131,7 @@ with slides.Presentation() as presentation:
     presentation.save("fraction.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-एक stacked भिन्न के लिए, [MathFractionTypes.BAR](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) का उपयोग करें:
+स्टैक्ड भिन्न के लिए, उपयोग करें [MathFractionTypes.BAR](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/) :
 
 ```py
 import aspose.slides.mathtext as math
@@ -139,11 +139,11 @@ import aspose.slides.mathtext as math
 stacked_fraction = math.MathematicalText("x + 1").divide("y - 1", math.MathFractionTypes.BAR)
 ```
 
-## **रैडिकल जोड़ें**
+## **रैडिकल्स जोड़ें**
 
-[radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) का उपयोग करके একটি वर्गमूल, क्यूब रूट, या अन्य मूल बनाएं। वर्तमान तत्व आधार बन जाता है, और तर्क डिग्री बन जाता है।
+[square root], [cube root] या अन्य मूल बनाने के लिए [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) का उपयोग करें। वर्तमान तत्व आधार बन जाता है, तथा तर्क डिग्री बन जाता है।
 
-![एक n-ठ मूल (radical) अभिव्यक्ति जिसमें x मूल चिह्न के नीचे है](powerpoint-math-equations_5.png)
+![एक n-थ मूल अभिव्यक्ति जिसमें x मूल चिह्न के नीचे है](powerpoint-math-equations_5.png)
 
 ```py
 import aspose.slides as slides
@@ -164,11 +164,11 @@ with slides.Presentation() as presentation:
 
 ### **वर्गमूल की डिग्री दिखाएँ या छिपाएँ**
 
-वर्गमूल स्पष्ट 2 दिखा सकता है या पारंपरिक √x नोटेशन का उपयोग कर सकता है। [hide_degree](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/hide_degree/) प्रॉपर्टी [MathRadical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/) की निर्धारित करती है कि कौन सा रूप दिखे। दोनों रूपों में डिग्री 2 और radicand x संपाद्य समीकरण में रहते हैं।
+एक वर्गमूल स्पष्ट 2 दिखा सकता है या पारंपरिक √x संकेतन का उपयोग कर सकता है। [MathRadical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/) की [hide_degree](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/hide_degree/) संपत्ति निर्धारित करती है कि कौन सा रूप दिखे। दोनों रूप समीकरण में डिग्री 2 और radicand x को रखे रहते हैं।
 
-![x का वर्गमूल, बाएँ में डिग्री 2 दृश्यमान और दाएँ में छिपा हुआ](square-root-degree.png)
+![बाएँ पर डिग्री 2 दिखाई देने वाला और दाएँ पर छिपा हुआ वर्गमूल x का](square-root-degree.png)
 
-उदाहरण समान वर्गमूल दो बार सहेजता है। 2 `visible-degree.pptx` में दृश्यमान है और `hidden-degree.pptx` में छिपा है।
+उदाहरण समान वर्गमूल को दो बार सहेजता है। `visible-degree.pptx` में 2 दिखाई देता है और `hidden-degree.pptx` में छिपा रहता है।
 
 ```py
 import aspose.slides as slides
@@ -190,11 +190,11 @@ with slides.Presentation() as presentation:
     presentation.save("hidden-degree.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **फ़ंक्शन और सीमा जोड़ें**
+## **फ़ंक्शन और सीमाएँ जोड़ें**
 
-[as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) या [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) का उपयोग `sin(x)`, `log(x)` जैसे फ़ंक्शन या कस्टम फ़ंक्शन नामों के लिए करें। सीमाओं के लिए, `lim` को एक [MathLimit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathlimit/) में रखें या [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/) का उपयोग करें।
+फ़ंक्शन जैसे `sin(x)`, `log(x)` या कस्टम फ़ंक्शन नामों के लिए [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) या [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) का उपयोग करें। सीमाओं के लिए, `lim` को एक [MathLimit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathlimit/) में रखें या [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/) का उपयोग करें।
 
-![x की सीमा जब x अनंत की ओर जाता है](powerpoint-math-equations_8.png)
+![सीमा जहाँ x अनंत की ओर बढ़ता है](powerpoint-math-equations_8.png)
 
 ```py
 import aspose.slides as slides
@@ -217,7 +217,7 @@ with slides.Presentation() as presentation:
     presentation.save("functions-and-limits.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-कस्टम फ़ंक्शन नाम के लिए, फ़ंक्शन नाम को वर्तमान तत्व बनाएं और उसके तर्क के साथ [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) को कॉल करें:
+कस्टम फ़ंक्शन नाम के लिए, वर्तमान तत्व को फ़ंक्शन नाम बनाकर उसे तर्क के साथ [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) से कॉल करें:
 
 ```py
 import aspose.slides.mathtext as math
@@ -225,11 +225,11 @@ import aspose.slides.mathtext as math
 custom_function = math.MathematicalText("f").function("x + 1")
 ```
 
-## **N-ary ऑपरेटर और इंटीग्रल जोड़ें**
+## **N-ary ऑपरेटर्स और इंटीग्रल्स जोड़ें**
 
-[summations, unions, intersections, and other large operators] के लिए [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/) का उपयोग करें। इंटीग्रल के लिए [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) का उपयोग करें। दोनों विधियों से आप निचली और ऊपरी सीमाएं सेट कर सकते हैं।
+संकलन, संघ, अंतर्संग्म और अन्य बड़े ऑपरेटर्स के लिए [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/) का उपयोग करें। इंटीग्रल्स के लिए [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) का उपयोग करें। दोनों विधियों से आप निचली और ऊपरी सीमाएँ सेट कर सकते हैं।
 
-![एक समिश्र (summation) जिसमें निचली और ऊपरी सीमाएं हैं](powerpoint-math-equations_7.png)
+![निचली और ऊपरी सीमाओं के साथ एक समाकलन](powerpoint-math-equations_7.png)
 
 ```py
 import aspose.slides as slides
@@ -254,9 +254,9 @@ with slides.Presentation() as presentation:
     presentation.save("nary-operators.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-N-ary ऑपरेटर बड़े ऑपरेटरों के लिए होते हैं जिनमें वैकल्पिक सीमाएं होती हैं। सरल ऑपरेटर जैसे `+`, `-`, और `=` आमतौर पर [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) के रूप में जोड़े जाते हैं और अभिव्यक्ति में सम्मिलित होते हैं।
+N-ary ऑपरेटर्स बड़े ऑपरेटर्स के लिए होते हैं जिनमें वैकल्पिक सीमाएँ हो सकती हैं। सरल ऑपरेटर्स जैसे `+`, `-`, और `=` आमतौर पर [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) के रूप में जोड़े जाते हैं और अभिव्यक्ति में शामिल किए जाते हैं।
 
-इंटीग्रल के लिए, [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) का उपयोग करें:
+इंटीग्रल के लिए, उपयोग करें [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) :
 
 ```py
 import aspose.slides.mathtext as math
@@ -265,11 +265,37 @@ integral_base = math.MathematicalText("x").join(math.MathematicalText("dx").to_b
 integral = integral_base.integral(math.MathIntegralTypes.SIMPLE, "0", "1")
 ```
 
+## **जटिल ऑपरेटर बनाएँ**
+
+दो ऑपेरैण्ड के बीच `==` को एकल ऑपरेटर के रूप में उपयोग करने के लिए, दोनों समान चिह्नों वाले [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) पर [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) कॉल करें। परिणामी [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/) पर [operator_emulator](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/operator_emulator/) को `True` सेट करें ताकि समूह एक गणितीय ऑपरेटर के रूप में कार्य करे। डिफ़ॉल्ट `False` है।
+
+[no_break](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/no_break/) बॉक्स के भीतर लाइन ब्रेक को नियंत्रित करता है। उदाहरण स्पष्ट रूप से इसे `True` (डिफ़ॉल्ट मान) पर सेट करता है ताकि दो समान चिह्न साथ रहें। शेष समीकरण अभी भी रैप हो सकता है।
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    math_shape = slide.shapes.add_math_shape(20, 20, 300, 60)
+    math_paragraph = math_shape.text_frame.paragraphs[0].portions[0].math_paragraph
+
+    compound_operator = math.MathematicalText("==").to_box()
+    compound_operator.operator_emulator = True
+    compound_operator.no_break = True
+
+    equation = math.MathematicalText("a").join(compound_operator).join(math.MathematicalText("b"))
+    math_paragraph.add(equation)
+
+    presentation.save("compound-operator.pptx", slides.export.SaveFormat.PPTX)
+```
+
 ## **मैट्रिक्स जोड़ें**
 
-[pंक्तियों और स्तंभों] के लिए [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) का उपयोग करें। मैट्रिक्स में डिफ़ॉल्ट रूप से कोष्ठक नहीं होते, इसलिए जब आप कोष्ठक, ब्रैकेट, या ब्रेस की आवश्यकता हो तो मैट्रिक्स को घेरें।
+पंक्तियों और स्तंभों के लिए [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) का उपयोग करें। मैट्रिक्स डिफ़ॉल्ट रूप से कोष्ठक शामिल नहीं करता, इसलिए जब आपको कोष्ठक, ब्रेस या ब्रैकेट की आवश्यकता हो तो मैट्रिक्स को घेरें।
 
-![दो पंक्तियों वाला गणितीय मैट्रिक्स जिसमें एक खाली सेल है](powerpoint-math-equations_10.png)
+![एक दो-पंक्तियों वाला गणितीय मैट्रिक्स जिसमें एक खाली सेल है](powerpoint-math-equations_10.png)
 
 ```py
 import aspose.slides as slides
@@ -295,11 +321,11 @@ with slides.Presentation() as presentation:
 
 ### **मौजूदा मैट्रिक्स संपादित करें**
 
-मान लें कि एक रैखिक बीजगणित पाठ में `matrix.pptx` में गुणांक मैट्रिक्स है, जो पिछले उदाहरण द्वारा सहेजा गया है। अगले अभ्यास में, पहली समीकरण रखें, दूसरी को दो नई समीकरणों से बदलें, और चर सेट को संशोधित करें। मौजूदा मैट्रिक्स को [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) के रूप में एक्सेस करके उन गुणांक को रखें जो अभी भी लागू हैं।
+मान लीजिए एक रैखिक बीजगणित पाठ्यक्रम `matrix.pptx` में गुणांक मैट्रिक्स से शुरू होता है, जो पिछले उदाहरण द्वारा सहेजा गया था। अगले अभ्यास के लिए, पहले समीकरण को रखें, दूसरे को दो नए समीकरणों से बदलें, और चर सेट को संशोधित करें। मौजूदा मैट्रिक्स को एक [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) के रूप में पहुँचाएँ ताकि वे गुणांक बरकरार रहें जो अभी भी लागू होते हैं।
 
-![मूल दो-पंक्तियों वाला गुणांक मैट्रिक्स जिसमें पहली पंक्ति में 1, x और एक खाली सेल, और दूसरी पंक्ति में x, 2, तथा y हैं](matrix-before-edit.png)
+![मौलिक दो-पंक्तियों वाला गुणांक मैट्रिक्स जिसमें पहली पंक्ति में 1, x और एक खाली सेल, व दूसरी पंक्ति में x, 2 और y हैं](matrix-before-edit.png)
 
-पंक्ति और स्तंभ सूचकांक शून्य से शुरू होते हैं और प्रत्येक कॉल के अनुसार वर्तमान मैट्रिक्स को दर्शाते हैं। सूचकांक 1 से पहले पंक्ति डालने से मूल दूसरी पंक्ति सूचकांक 2 पर चली जाती है। सूचकांक 2 के बाद डालने से एक पंक्ति जोड़ जाती है। पंक्ति 2 को हटाने से मूल दूसरी समीकरण हट जाती है और जोड़ी गई पंक्ति एक स्थान ऊपर चली जाती है। स्तंभ भी इसी प्रकार शिफ्ट होते हैं।
+पंक्तियों और स्तंभों के अनुक्रमांक शून्य से शुरू होते हैं और प्रत्येक कॉल पर मैट्रिक्स की वर्तमान स्थिति को दर्शाते हैं। अनुक्रमांक 1 से पहले पंक्ति डालने से मूल दूसरी पंक्ति अनुक्रमांक 2 पर चली जाती है। अनुक्रमांक 2 के बाद डालने से एक पंक्ति जुड़ती है। पंक्ति 2 को हटाने से मूल दूसरी समीकरण हट जाता है और जुड़ी पंक्ति एक स्थान ऊपर आती है। स्तंभ भी उसी प्रकार शिफ्ट होते हैं।
 
 ```py
 import aspose.slides as slides
@@ -333,15 +359,15 @@ with slides.Presentation("matrix.pptx") as presentation:
     presentation.save("updated-matrix.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-[set_column_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_column_alignment/) पहली स्तंभ को बाएँ संरेखित करता है। [set_columns_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_columns_alignment/) एक साथ तीन स्तंभों को दाएँ संरेखित करता है, सूचकांक 1 से शुरू करके। `updated-matrix.pptx` में, मैट्रिक्स में तीन समीकरण और चार चर हैं। मूल पहली पंक्तियों के गुणांक `1` और `x` अब पहली और तीसरी स्तंभ में दिखाई देते हैं।
+[set_column_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_column_alignment/) प्रथम स्तंभ को बाएँ संरेखित करता है। [set_columns_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_columns_alignment/) अनुक्रमांक 1 से शुरू होकर तीन लगातार स्तंभों को दाएँ संरेखित करता है। `updated-matrix.pptx` में मैट्रिक्स में तीन समीकरण और चार चर होते हैं। मूल प्रथम-पंक्ति के गुणांक `1` तथा `x` अब प्रथम और तृतीय स्तंभ में देखे जाते हैं।
 
-![अपडेटेड तीन-पंक्तियों वाला मैट्रिक्स जिसमें पंक्तियाँ 1, 0, x, 0; 12, 1, 0, 0; और 0, 0, 10, 1 दिखाए गए हैं](matrix-after-edit.png)
+![अपडेटेड तीन-पंक्तियों वाला मैट्रिक्स जिसमें पंक्तियाँ 1, 0, x, 0; 12, 1, 0, 0; और 0, 0, 10, 1 हैं](matrix-after-edit.png)
 
 ## **समीकरण एरे जोड़ें**
 
-जब आपको संरेखित समीकरणों या अभिव्यक्तियों की वर्टिकल स्टैक की आवश्यकता हो, तो [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) का उपयोग करें।
+जब आपको संरेखित समीकरणों या अभिव्यक्तियों की вертикल स्टैक की आवश्यकता हो, तो [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) का उपयोग करें।
 
-![एक वर्टिकल गणित एरे जिसमें x ऊपर y है](powerpoint-math-equations_11.png)
+![एक ऊर्ध्वाधर गणितीय एरे जिसमें x ऊपर y है](powerpoint-math-equations_11.png)
 
 ```py
 import aspose.slides as slides
@@ -364,11 +390,11 @@ with slides.Presentation() as presentation:
     presentation.save("equation-array.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **आसपास के तत्वों के साथ एरे संरेखित करें**
+### **आस-पास के तत्वों के साथ एरे संरेखित करें**
 
-[MathArray.base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/) एरे को उसके बगल में स्थित गणितीय तत्वों के सापेक्ष वर्टिकल संरेखण को नियंत्रित करता है। नीचे का उदाहरण पहली पंक्ति, एरे के केंद्र, और अंतिम पंक्ति के साथ संरेखण की तुलना करता है।
+[MathArray.base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/) एरे को उसके बगल के गणितीय तत्वों के सापेक्ष लंबवत संरेखण नियंत्रित करता है। नीचे का उदाहरण प्रथम पंक्ति, एरे केंद्र, और अंतिम पंक्ति के साथ संरेखण की तुलना करता है।
 
-निम्न उदाहरण तीन समान एरे बनाता है, प्रत्येक में तीन पंक्तियाँ और पड़ोसी तत्व `A=` और `=B` हैं। सभी गणितीय पाठ Cambria Math पर 24 पॉइंट के साथ है। केवल एरे संरेखण बदलता है।
+निम्न उदाहरण तीन समान एरे बनाता है, प्रत्येक में तीन पंक्तियाँ और पड़ोसी तत्व `A=` तथा `=B` हैं। सभी गणितीय पाठ Cambria Math में 24 पॉइंट पर हैं। केवल एरे संरेखण बदलता है।
 
 ```py
 import aspose.slides as slides
@@ -414,17 +440,17 @@ with slides.Presentation() as presentation:
     presentation.save("equation-array-alignment.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-निम्न तुलना PowerPoint में सहेजी गई प्रस्तुति को दिखाती है। प्रत्येक एरे के बगल में `A=` और `=B` की स्थिति देखें।
+निम्न तुलना PowerPoint में सहेजे गए प्रस्तुतीकरण को दिखाती है। प्रत्येक एरे के बगल में `A=` और `=B` की स्थिति पर ध्यान दें।
 
-![Top, Center, और Bottom संरेखण के साथ PowerPoint में समीकरण एरे और समान पड़ोसी तत्व](equation-array-alignment.png)
+![PowerPoint में एरे के साथ Top, Center, और Bottom संरेखण और समान पड़ोसी तत्वों के साथ दिखाया गया है](equation-array-alignment.png)
 
 ### **पंक्ति अंतराल कॉन्फ़िगर करें**
 
-[row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) एरे के भीतर पंक्तियों के लिए अंतराल नियम चुनता है। [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/) स्पष्ट अंतराल नियम के लिए संख्यात्मक मान प्रदान करता है और प्रीसेट नियमों द्वारा अनदेखा किया जाता है।
+[row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) एरे में पंक्तियों के अंतराल नियम को चुनता है। [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/) स्पष्ट अंतराल नियम के लिए संख्यात्मक मान प्रदान करता है और प्रीसेट नियमों द्वारा अनदेखा किया जाता है।
 
-सटीक अंतराल के लिए मान पॉइंट में मापा जाता है। अनुपातिक अंतराल के लिए यह आधी लाइनों में मापा जाता है: उदाहरण में मान `3` 1.5 लाइनों को दर्शाता है। स्पष्ट मान निर्दिष्ट करते समय दोनों प्रॉपर्टी सेट करें; केवल संख्यात्मक मान बदलने से अंतराल नियम नहीं चुना जाता।
+सटीक अंतराल के लिए मान पॉइंट में मापा जाता है। अनुपातिक अंतराल के लिए यह आधी‑लाइन में मापा जाता है: उदाहरण में मान `3` वास्तव में 1.5 लाइनों को दर्शाता है। स्पष्ट मान निर्दिष्ट करते समय दोनों गुणधर्म सेट करें; केवल संख्यात्मक मान बदलने से अंतराल नियम चयन नहीं होता।
 
-नीचे वाला उदाहरण समान समीकरण, संरेखण, और फ़ॉन्ट सेटिंग्स के साथ पाँच प्रस्तुति सहेजता है। पहले तीन प्रीसेट उपयोग करते हैं; अंतिम दो स्पष्ट मान दिखाते हैं।
+निम्न उदाहरण पाँच प्रस्तुतियों को समान समीकरणों, संरेखण और फ़ॉन्ट सेटिंग्स के साथ सहेजता है। पहली तीन प्रीसेट का उपयोग करती हैं; अंतिम दो स्पष्ट मान दिखाती हैं।
 
 ```py
 import aspose.slides as slides
@@ -469,11 +495,11 @@ for rule, spacing in settings:
         presentation.save(file_name, slides.export.SaveFormat.PPTX)
 ```
 
-एरे पंक्ति अंतराल पैराग्राफ अंतराल से अलग है। [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) और [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) कंटेनिंग पैराग्राफ के चारों ओर स्थान जोड़ते हैं, एरे पंक्तियों के बीच नहीं। इसी प्रकार, [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) पूरे गणित पैराग्राफ को क्षैतिज रूप से स्थित करता है; यह एरे की वर्टिकल संरेखण सेटिंग को प्रतिस्थापित नहीं करता।
+एरे पंक्ति अंतराल पैराग्राफ अंतराल से अलग होता है। [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) और [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) containing पैराग्राफ के चारों ओर स्पेस जोड़ते हैं, न कि एरे पंक्तियों के बीच। इसी प्रकार, [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) पूरी गणितीय पैराग्राफ को क्षैतिज रूप से स्थित करता है; यह एरे की लंबवत संरेखण सेटिंग को बदलता नहीं है।
 
 ## **त्रिकोणमितीय फ़ंक्शन जोड़ें**
 
-जब तर्क वर्तमान तत्व है और फ़ंक्शन नाम ज्ञात है, तो [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) का उपयोग करें।
+जब तर्क वर्तमान तत्व है और फ़ंक्शन नाम ज्ञात है, तब [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) का उपयोग करें।
 
 ![त्रिकोणमितीय फ़ंक्शन cos को 2x पर लागू किया गया है](powerpoint-math-equations_6.png)
 
@@ -496,11 +522,11 @@ with slides.Presentation() as presentation:
     presentation.save("trigonometric-function.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **सबस्क्रिप्ट और सुपरसक्रिप्ट जोड़ें**
+## **सबस्क्रिप्ट और सुपरस्क्रिप्ट जोड़ें**
 
-सूचकांक और पावर के लिए सबस्क्रिप्ट और सुपरसक्रिप्ट हेल्पर्स का उपयोग करें। जब सूचकांक को आधार के बाएं पक्ष पर दिखाना हो, तो [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) का उपयोग करें।
+सूचकांक और घातों के लिए सबस्क्रिप्ट और सुपरस्क्रिप्ट सहायक का उपयोग करें। जब सूचकांक को आधार के बाएँ तरफ दिखाना हो, तो [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) का उपयोग करें।
 
-![बायें‑साइड सबस्क्रिप्ट 1 और सुपरस्क्रिप्ट n के साथ एक बड़ा Y](powerpoint-math-equations_9.png)
+![बाएँ‑पक्षीय सबस्क्रिप्ट 1 और सुपरस्क्रिप्ट n के साथ एक बड़े Y अक्षर](powerpoint-math-equations_9.png)
 
 ```py
 import aspose.slides as slides
@@ -519,11 +545,51 @@ with slides.Presentation() as presentation:
     presentation.save("subscript-superscript.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **डिलीमीटर जोड़ें**
+### **दाएँ‑पक्षीय सबस्क्रिप्ट और सुपरस्क्रिप्ट संरेखित करें**
 
-[enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) का उपयोग करके अभिव्यक्ति को डिलीमीटर में रखें। कई तत्वों वाले डिलीमीटर अभिव्यक्तियों के लिए आप एक विभाजक अक्षर भी सेट कर सकते हैं।
+जब दोनों स्क्रिप्ट एक ही आधार से संबंधित हों, तो [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/) का उपयोग करें। इसका [align_scripts](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/align_scripts/) गुणधर्म उनके क्षैतिज स्थिति को नियंत्रित करता है: `False` (डिफ़ॉल्ट) उन्हें आधार की रूपरेखा का अनुसरण करने देता है, जबकि `True` स्क्रिप्ट को एक‑दूसरे के साथ क्षैतिज रूप से संरेखित करता है।
 
-![x, y, और z को वर्टिकल बार द्वारा अलग किया गया एक डिलीमीटर अभिव्यक्ति](powerpoint-math-equations_13.png)
+यह उदाहरण दो समान संपादन योग्य अभिव्यक्तियों को बगल‑बगल रखता है। दोनों में गणितीय इटैलिक f (U+1D453), निचला स्क्रिप्ट 1, ऊपरी स्क्रिप्ट 2, तथा Cambria Math 72 पॉइंट उपयोग किया गया है। ढलान वाले आधार से अंतर PowerPoint में स्पष्ट दिखता है। उदाहरण चलाने से पहले Cambria Math इंस्टॉल करें।
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation() as presentation:
+    presentation.slide_size.set_size(900, 250, slides.SlideSizeScaleType.DO_NOT_SCALE)
+    slide = presentation.slides[0]
+
+    text_format = slides.PortionFormat()
+    text_format.font_height = 72
+    text_format.latin_font = slides.FontData("Cambria Math")
+
+    for i in range(2):
+        left = 40 + i * 440
+        shape = slide.shapes.add_math_shape(left, 75, 380, 150)
+
+        base_text = math.MathematicalText("\U0001D453", text_format)
+        subscript = math.MathematicalText("1", text_format)
+        superscript = math.MathematicalText("2", text_format)
+        scripts = math.MathRightSubSuperscriptElement(base_text, subscript, superscript)
+        scripts.align_scripts = i == 1
+
+        portion = shape.text_frame.paragraphs[0].portions[0]
+        portion.portion_format.font_height = text_format.font_height
+        portion.portion_format.latin_font = text_format.latin_font
+        portion.math_paragraph.add(math.MathBlock(scripts))
+
+    presentation.save("aligned-scripts.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![बाएँ पर align_scripts False और दाएँ पर True के साथ दो संपादन योग्य अभिव्यक्तियाँ](aligned-scripts.png)
+
+बाएँ पर, निचला स्क्रिप्ट बाएँ अधिक शुरू होता है और आधार की रूपरेखा का अनुसरण करता है। दाएँ पर, दोनों स्क्रिप्ट एक‑दूसरे के साथ क्षैतिज रूप से संरेखित होते हैं।
+
+## **डिलिमीटर जोड़ें**
+
+एक अभिव्यक्ति को डिलिमीटर के भीतर रखने के लिए [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) का उपयोग करें। आप अनेक तत्वों वाली डिलिमीटर अभिव्यक्तियों के लिए विभाजक अक्षर भी सेट कर सकते हैं।
+
+![एक डिलिमीटर अभिव्यक्ति जिसमें x, y, और z ऊर्ध्वाधर बार द्वारा अलग किए गए हैं](powerpoint-math-equations_13.png)
 
 ```py
 import aspose.slides as slides
@@ -548,11 +614,11 @@ with slides.Presentation() as presentation:
     presentation.save("delimiters.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **डिलीमीटर का आकार और संरेखण**
+### **डिलिमीटर का आकार और संरेखण**
 
-`True` करने पर [grow_to_match_operand_height](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/grow_to_match_operand_height/) पैरेंट ऑपरेन्ड की ऊँचाई के अनुसार कोष्ठकों को बड़ा बनाता है, `False` करने पर सामान्य आकार बना रहता है। [delimiter_shape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/delimiter_shape/) दो में से एक [MathDelimiterShape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimitershape/) मान लेता है। `CENTERED` कोष्ठकों को गणितीय अक्ष पर केंद्रित करता है, जो बराबर चिन्ह के मध्य से चलता है। `MATCH` उन्हें enclosed सामग्री के साथ संरेखित करता है। ये सेटिंग केवल डिलीमीटर को प्रभावित करती है; अंदर की अभिव्यक्ति वही रहती है।
+[grow_to_match_operand_height](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/grow_to_match_operand_height/) को `True` पर सेट करें ताकि ऊँचे ऑपरेण्ड के चारों ओर कोष्ठक बड़े हों, या `False` पर सेट करें ताकि उनका सामान्य आकार बना रहे। [delimiter_shape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/delimiter_shape/) दो में से एक [MathDelimiterShape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimitershape/) मान लेता है। `CENTERED` कोष्ठकों को गणितीय अक्ष पर केंद्रित करता है, जो बराबर चिह्न के मध्य से गुजरता है। `MATCH` उन्हें समाहित सामग्री के साथ संरेखित करता है। दोनों सेटिंग केवल डिलिमीटर को प्रभावित करती हैं; अंदर की अभिव्यक्ति वही रहती है।
 
-उदाहरण में `x` के एक्सपोनेंट में एक भिन्न रखा गया है, जिससे अभिव्यक्ति बेसलाइन के ऊपर अधिक विस्तारित होती है। चारों समीकरण समान कोष्ठकों और फ़ॉन्ट सेटिंग्स का उपयोग करते हैं।
+उदाहरण में `x` के घात में एक भिन्न रखी गई है ताकि अभिव्यक्ति नीचे से अधिक ऊपर विस्तृत हो। सभी चार समीकरण समान कोष्ठक और फ़ॉन्ट सेटिंग्स का उपयोग करते हैं।
 
 ```python
 import aspose.slides as slides
@@ -583,15 +649,15 @@ with slides.Presentation() as presentation:
     presentation.save("delimiter-sizing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-PowerPoint में पंक्तियों की तुलना करके वृद्धि प्रभाव देखें। ऊपर की पंक्ति में कोष्ठक एक्सपोनेंट को घेरने के लिए बढ़ते हैं और दोनों आकार समान दिखते हैं। नीचे की पंक्ति में वृद्धि बंद है। बाएँ ( `CENTERED` ) कोष्ठक बराबर चिन्ह के साथ संरेखित हैं, जबकि दाएँ (`MATCH`) कोष्ठक अभिव्यक्ति के ऊपर स्थित हैं।
+PowerPoint में पंक्तियों की तुलना करके वृद्धि प्रभाव देखें। ऊपर की पंक्ति में कोष्ठक घात को समेटते हैं और दोनों आकार समान दिखते हैं। नीचे की पंक्ति में वृद्धि बंद है। बाएँ की छोटी कोष्ठक (`CENTERED`) बराबर चिह्न के साथ संरेखित होती है, जबकि दाएँ (`MATCH`) अभिव्यक्ति के ऊपर अधिक स्थित होती है।
 
-![ऊपर और नीचे दोनों में डिलीमीटर वृद्धि के साथ और बिना, बाएँ में Centered और दाएँ में Match के साथ चार समीकरण](delimiter-sizing.png)
+![उपर और नीचे वृद्धि के साथ तथा बाएँ CENTERED और दाएँ MATCH के साथ PowerPoint में चार समीकरण](delimiter-sizing.png)
 
 ## **बॉर्डर बॉक्स जोड़ें**
 
-एक भिन्न पर [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) को कॉल करके पूरी अभिव्यक्ति को फ्रेम करें। लौटाया गया [MathBorderBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/) डिफ़ॉल्ट रूप से चारों पक्ष दिखाता है। व्यक्तिगत पक्ष हटाने के लिए [hide_top](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_top/), [hide_bottom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_bottom/), [hide_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_left/), और [hide_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_right/) का उपयोग करें।
+एक भिन्न पर [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) कॉल करके पूरे अभिव्यक्ति को फ्रेम करें। डिफ़ॉल्ट रूप से लौटाया गया [MathBorderBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/) चारों तरफ दिखाता है। व्यक्तिगत पक्ष हटाने के लिए [hide_top](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_top/), [hide_bottom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_bottom/), [hide_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_left/), और [hide_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_right/) का उपयोग करें।
 
-उदाहरण में एक ही भिन्न की छह प्रतियां एक स्लाइड पर रखी गईं। रद्द करने के लिए सभी चार पक्ष छिपाए गए और ऊपर‑बाएँ से नीचे‑दाएँ की ओर उठती हुई विकर्ण (↗) के लिए [strikethrough_bottom_left_to_top_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_bottom_left_to_top_right/) या नीचे‑बाएँ से ऊपर‑दाएँ की ओर गिरती हुई विकर्ण (↘) के लिए [strikethrough_top_left_to_bottom_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_top_left_to_bottom_right/) सेट किया गया है। आप किसी भी संयोजन के साथ [strikethrough_horizontal](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_horizontal/) या [strikethrough_vertical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_vertical/) भी उपयोग कर सकते हैं।
+उदाहरण में समान भिन्न के छह कॉपी एक स्लाइड पर रखे गए हैं। रद्धीकरण दिखाने के लिए सभी चार पक्ष छिपाएँ और [strikethrough_bottom_left_to_top_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_bottom_left_to_top_right/) को बढ़ती विकर्ण (↗) या [strikethrough_top_left_to_bottom_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_top_left_to_bottom_right/) को गिरती विकर्ण (↘) के लिए सेट करें। आप किसी भी संयोजन में दृश्यमान पक्षों के साथ [strikethrough_horizontal](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_horizontal/) या [strikethrough_vertical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_vertical/) भी उपयोग कर सकते हैं।
 
 ```py
 import aspose.slides as slides
@@ -628,24 +694,24 @@ with slides.Presentation() as presentation:
     presentation.save("border-box.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![ऊपर की पंक्ति: पूर्ण बॉर्डर, नीचे और बाएँ पक्ष, उठती हुई विकर्ण। नीचे की पंक्ति: गिरती हुई विकर्ण, क्षैतिज स्ट्राइक, पूर्ण बॉर्डर के साथ वर्टिकल स्ट्राइक के साथ छह संपाद्य भिन्न।](border-box-fractions.png)
+![PowerPoint में छह संपादन योग्य भिन्न। शीर्ष पंक्ति: पूर्ण बॉर्डर, नीचे व बाएँ पक्ष, बढ़ती विकर्ण। नीचे पंक्ति: गिरती विकर्ण, क्षैतिज स्ट्राइक, ऊर्ध्वाधर स्ट्राइक पूर्ण बॉर्डर के साथ।](border-box-fractions.png)
 
-इस भिन्न में, क्षैतिज स्ट्राइक भिन्न रेखा के ऊपर ओवरलैप करता है। वर्टिकल स्ट्राइक अंश और हर दोनों को काटता है जबकि आसपास का बॉर्डर दिखाई देता है। ये रेखाएं पूरी अभिव्यक्ति को सजाते हैं। सामान्य पाठ स्ट्राइक‑थ्रू केवल टेक्स्ट रन के अक्षरों पर लागू होता है। PowerPoint में प्रस्तुति को पुनः खोलने के बाद, आप अभी भी अंश और हर को स्वतंत्र रूप से संपादित कर सकते हैं।
+इस भिन्न पर, क्षैतिज स्ट्राइक भिन्न रेखा के ऊपर ओवरलैप करता है। ऊर्ध्विक स्ट्राइक अंश एवं हर दोनों को काटता है जबकि आसपास का बॉर्डर दिखाई देता रहता है। ये रेखाएँ पूरी अभिव्यक्ति को सजाता है। सामान्य टेक्स्ट स्ट्राइक‑थ्रू अक्षर रन पर लागू होता है। प्रस्तुति को PowerPoint में पुनः खोलने पर आप अभी भी अंश और हर को स्वतंत्र रूप से संपादित कर सकते हैं।
 
-## **Phantom तत्वों के साथ दृश्यता और लेआउट नियंत्रण**
+## **Phantom तत्वों के साथ दृश्यता और लेआउट नियंत्रित करें**
 
-एक अभिव्यक्ति को [MathPhantom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/) में लपेटें ताकि उसकी दृश्यता और वह समीकरण में जो स्थान लेता है, स्वतंत्र रूप से नियंत्रित हो सके। इसकी प्रॉपर्टी नीचे दी गई हैं:
+एक अभिव्यक्ति को [MathPhantom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/) में लपेटें ताकि उसकी दृश्यता और समीकरण में वह जो स्थान लेता है, स्वतंत्र रूप से नियंत्रित हो। इसके गुण निम्नलिखित को नियंत्रित करते हैं:
 
-| प्रॉपर्टी | प्रभाव |
+| Property | Effect |
 | --- | --- |
-| [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) | `False` पर सेट करने से अभिव्यक्ति छिप जाती है। इसके परिमाण फिर भी लेआउट में योगदान देते हैं जब तक कि नीचे दी गई संबंधित प्रॉपर्टी `True` न हो। |
-| [zero_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_width/) | अभिव्यक्ति की क्षैतिज चौड़ाई को शून्य मानें, जिससे पड़ोसी तत्व एक-दूसरे के करीब आ सकें। |
-| [zero_asc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_asc/) | इसका आरोह (baseline के ऊपर की ऊँचाई) शून्य मानें। इससे पड़ोसी तत्वों के ऊपर आरक्षित स्थान कम हो सकता है। |
-| [zero_desc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_desc/) | इसका अवरोह (baseline के नीचे की गहराई) शून्य मानें। इससे भिन्न रेखा या अन्य सामग्री जो अभिव्यक्ति के नीचे है, पड़ोसी तत्वों के करीब आ सकती है। |
+| [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) | `False` सेट करने पर अभिव्यक्ति छिपती है। इसके आयाम फिर भी लेआउट में योगदान देते हैं जब तक कि नीचे की संबंधित गुणधर्म `True` न हों। |
+| [zero_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_width/) | अभिव्यक्ति की क्षैतिज चौड़ाई को शून्य मानता है, जिससे पड़ोसी तत्व एक‑दूसरे के करीब आ सकते हैं। |
+| [zero_asc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_asc/) | असेंट (बेसलाइन के ऊपर की ऊँचाई) को शून्य मानता है, जिससे ऊपर की जगह कम हो सकती है। |
+| [zero_desc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_desc/) | डिसेंट (बेसलाइन के नीचे का गहराई) को शून्य मानता है, जिससे फ्रा्शन बार या अन्य सामग्री नीचे की अभिव्यक्ति के पास आ जा सकती है। |
 
-baseline वह संदर्भ रेखा है जिसपर सामान्य गणितीय अक्षर स्थित होते हैं। सामग्री को छुपाने से उसके परिमाण नहीं हटते, और परिमाण को शून्य मानने से अभिव्यक्ति नहीं हटती। अंतर्निहित अभिव्यक्ति [base](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/base/) के द्वारा उपलब्ध रहती है। फिर से दिखाने के लिए [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) को `True` सेट करें; परिमाण सेटिंग्स अपरिवर्तित रहती हैं।
+बेसलाइन वह संदर्भ रेखा है जिस पर सामान्य गणितीय अक्षर बैठते हैं। सामग्री को छिपाने से उसके आयाम हटते नहीं हैं, और आयाम को शून्य मानने से अभिव्यक्ति हटती नहीं है। अंतर्निहित अभिव्यक्ति [base](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/base/) द्वारा उपलब्ध रहती है। [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) को `True` पर पुनः सेट करके इसे फिर से प्रदर्शित किया जा सकता है; आयाम सेटिंग अपरिवर्तित रहती है।
 
-निचला उदाहरण पांच साइड‑बाय‑साइड वैरिएंट बनाता है: एक दृश्यमान भिन्न, एक छिपा हुआ भिन्न जो स्थान आरक्षित रखता है, और तीन छिपे हुए भिन्न जिनमें एक परिमाण शून्य माना गया है। प्रत्येक वैरिएंट समान आसपास की अभिव्यक्ति और Cambria Math पर 24 पॉइंट फ़ॉन्ट का उपयोग करता है। सभी समीकरण आकार समान शीर्ष स्थिति में होते हैं, जो ग्रे गाइड द्वारा चिह्नित है। बाहरी भिन्न के अंश में phantom रखने से वर्टिकल लेआउट परिवर्तन आसानी से देखे जा सकते हैं।
+निम्न उदाहरण पाँच साइड‑बाय‑साइड वैरिएंट बनाता है: एक दृश्यमान भिन्न, एक छिपा हुआ भिन्न जो जगह रखता है, और तीन छिपे हुए भिन्न जिनमें एक आयाम शून्य किया गया है। प्रत्येक वैरिएंट समान आसपास की अभिव्यक्ति और Cambria Math 24 पॉइंट पर उपयोग करता है। सभी समीकरण आकार समान है, ग्रे गाइड से चिह्नित शीर्ष स्थिति से शुरू। बाहरी भिन्न के अंश में phantom रखने से लंबवत लेआउट परिवर्तन देखना आसान हो जाता है।
 
 ```py
 import aspose.slides as slides
@@ -702,13 +768,13 @@ with slides.Presentation() as presentation:
     presentation.save("math-phantom.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![दृश्यमान भिन्न, स्थान आरक्षित करने वाला छिपा भिन्न, और ZeroWidth, ZeroAsc, या ZeroDesc सक्षम वाले छिपे भिन्नों की तुलना करने वाले पाँच PowerPoint समीकरणों की छवि](math-phantom.png)
+![PowerPoint में पाँच समीकरण जिन्हें दृश्यमान भिन्न, जगह रखने वाला छिपा भिन्न, और ZeroWidth, ZeroAsc, या ZeroDesc सक्षम छिपे हुए भिन्न की तुलना दिखाती है](math-phantom.png)
 
-## **शब्द समूहित करें**
+## **टर्म समूहित करें**
 
-[group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) का उपयोग करके अभिव्यक्ति के ऊपर या नीचे एक समूहिंग अक्षर रखें। समूहित शब्दों को लेबल करने के लिए एक सीमा जोड़ें।
+एक अभिव्यक्ति के ऊपर या नीचे समूह करने वाला प्रतीक रखने के लिए [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) का उपयोग करें। समूहित टर्म्स को लेबल करने के लिए एक सीमा जोड़ें।
 
-![x + y अभिव्यक्ति को नीचे किसी भी पाठ के लेबल के साथ समूहित किया गया है](powerpoint-math-equations_15.png)
+![अभिव्यक्ति x + y को लेबल any text के साथ नीचे समूहित किया गया है](powerpoint-math-equations_15.png)
 
 ```py
 import aspose.slides as slides
@@ -731,11 +797,11 @@ with slides.Presentation() as presentation:
     presentation.save("grouped-terms.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **गणित तत्वों को स्वरूपित करें**
+## **गणितीय तत्वों को स्वरूपित करें**
 
-फ़ॉर्मेटिंग हेल्पर्स का केवल तभी उपयोग करें जब वे सूत्र को स्पष्ट करें। उदाहरण के लिए, [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) गणितीय तत्व के ऊपर एक बार रखता है।
+केवल उस जगह स्वरूपण सहायक उपयोग करें जहाँ वे सूत्र को स्पष्ट बनाते हैं। उदाहरण के तौर पर, [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) गणितीय तत्व के ऊपर एक रेखा रखता है।
 
-![एक गणितीय अभिव्यक्ति ABC जिसमें एक overbar है](powerpoint-math-equations_14.png)
+![एक गणितीय अभिव्यक्ति ABC के ऊपर एक ओवरबार के साथ](powerpoint-math-equations_14.png)
 
 ```py
 import aspose.slides as slides
@@ -754,11 +820,11 @@ with slides.Presentation() as presentation:
     presentation.save("overbar.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **मौजूदा समीकरण में पाठ स्वरूपित करें**
+### **मौजूदा समीकरण में टेक्स्ट स्वरूपित करें**
 
-एक मौजूदा समीकरण में पूरे पाठ को स्वरूपित करने के लिए, प्रत्येक गणित ब्लॉक के तत्व वृक्ष को पार करें। [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) केवल तत्काल बच्चों को लौटाता है, इसलिए इसे पुनरावर्ती रूप से कॉल करें ताकि आप भिन्नों, स्क्रिप्ट्स, रैडिकल्स और अन्य नेस्टेड संरचनाओं के अंदर के पाठ तक पहुंच सकें। वर्तमान तत्व और उसके बच्चों दोनों की जाँच करें ताकि जब वह [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) हो तो प्रारंभिक तत्व भी शामिल हो।
+एक मौजूद समीकरण में पूरे टेक्स्ट को स्वरूपित करने के लिए, प्रत्येक गणितीय ब्लॉक के तत्व वृक्ष को पार करें। [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) केवल तत्काल बच्चे लौटाता है, इसलिए सभी नेस्टेड संरचनाओं (भिन्न, स्क्रिप्ट, मूल आदि) तक पहुँचने के लिए इसे पुनरावर्ती रूप से कॉल करें। प्रारम्भिक तत्व और उसके बच्चे दोनों की जाँच करें ताकि शुरुआती तत्व भी शामिल हो when वह [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) हो।
 
-यह उदाहरण मानता है कि `input.pptx` में एक समीकरण है जैसे `z = xᵢ / ∛y`, जिसमें अंश में सबस्क्रिप्ट और हर में रैडिकल है। केवल ब्लॉक के शीर्ष‑स्तर तत्वों को प्रोसेस करने से भिन्न के अंदर का पाठ छूट जाता। उदाहरण स्लाइड टेक्स्ट फ्रेम में गणितीय हिस्सों को खोजता है, उनके ब्लॉकों को [MathPortion.math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) के माध्यम से एक्सेस करता है, और प्रत्येक पाठ तत्व के [format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/) प्रॉपर्टी के माध्यम से [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) को 28 पॉइंट सेट करता है।
+यह उदाहरण मानता है कि `input.pptx` में ऐसा समीकरण है जैसे `z = xᵢ / ∛y`, जिसमें अंश में एक सबस्क्रिप्ट और हर में एक मूल है। केवल ब्लॉक के शीर्ष‑स्तरीय तत्वों को प्रोसेस करने से भिन्न के अंदर के टेक्स्ट से चूक जाएगी। उदाहरण स्लाइड टेक्स्ट फ्रेम में गणितीय भाग ढूँढ़ता है, उनके ब्लॉकों को [MathPortion.math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) के माध्यम से पहुँचता है, और प्रत्येक टेक्स्ट तत्व के [format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/) गुणधर्म के माध्यम से [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) को 28 पॉइंट सेट करता है।
 
 ```py
 import aspose.slides as slides
@@ -788,37 +854,37 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("formatted-equations.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-सहेजा गया प्रस्तुति प्रत्येक प्रोसेस किए गए समीकरण के हर स्तर पर अद्यतन पाठ स्वरूपण रखता है, जबकि उसका पाठ सामग्री और गणितीय संरचना बनी रहती है।
+सहेजी गई प्रस्तुति प्रत्येक प्रोसेस किए गए समीकरण के प्रत्येक स्तर पर अपडेटेड टेक्स्ट स्वरूपण को रखती है, जबकि उसके टेक्स्ट कंटेंट और गणितीय संरचना को संरक्षित रखती है।
 
 ## **त्वरित संदर्भ**
 
-| कार्य | मुख्य API |
+| Task | Main API |
 | --- | --- |
-| गणित पाठ बनाएं | [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) |
-| तत्वों को मिलाएँ | [MathElementBase.join](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/join/) |
+| गणितीय पाठ बनाएं | [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) |
+| तत्व मिलाएँ | [MathElementBase.join](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/join/) |
 | भिन्न बनाएं | [MathElementBase.divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) |
-| superscript या subscript जोड़ें | [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/), [set_subscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_subscript/) |
+| सुपरस्क्रिप्ट या सबस्क्रिप्ट जोड़ें | [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/), [set_subscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_subscript/) |
 | फ़ंक्शन जोड़ें | [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/), [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) |
-| मूल (radicals) जोड़ें | [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) |
+| रैडिकल जोड़ें | [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) |
 | सीमाएँ जोड़ें | [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/), [set_upper_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_upper_limit/) |
-| बाएँ‑साइड स्क्रिप्ट जोड़ें | [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) |
-| समिश्र और इंटीग्रल जोड़ें | [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/), [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) |
+| बाएँ‑पक्षीय स्क्रिप्ट जोड़ें | [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) |
+| संकलन और इंटीग्रल जोड़ें | [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/), [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) |
 | मैट्रिक्स जोड़ें | [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) |
 | समीकरण एरे जोड़ें | [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) |
-| डिलीमीटर जोड़ें | [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) |
+| डिलिमीटर जोड़ें | [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) |
 | बार और बॉर्डर जोड़ें | [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/), [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) |
-| शब्द समूहित करें | [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) |
+| टर्म समूहित करें | [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) |
 
-## **FAQ**
+## **अक्सर पूछे जाने वाले प्रश्न**
 
 **क्या मैं मौजूदा PowerPoint समीकरण को संपादित कर सकता हूँ?**
 
-हाँ। प्रस्तुति खोलें, उस shape को खोजें जिसमें एक [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) हो, उसका [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) प्राप्त करें, और उस पैराग्राफ में गणित ब्लॉक को अपडेट करें।
+हाँ। प्रस्तुतीकरण खोलें, वह आकार खोजें जिसमें एक [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) हो, उसका [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/) प्राप्त करें, और उस पैराग्राफ में गणित ब्लॉक्स को अपडेट करें।
 
-**क्या समीकरण संपाद्य PowerPoint गणित के रूप में सहेजे जाते हैं?**
+**क्या समीकरण को संपादन योग्य PowerPoint गणित के रूप में सहेजा जाता है?**
 
-हाँ। PPTX में सहेजते समय, Aspose.Slides समीकरण को संपाद्य Office Math सामग्री के रूप में लिखता है।
+हाँ। PPTX में सहेजते समय, Aspose.Slides समीकरण को संपादन योग्य Office गणित सामग्री के रूप में लिखता है।
 
 **क्या मैं समीकरण को LaTeX में निर्यात कर सकता हूँ?**
 
-हाँ। समीकरण के [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) को उसके [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) से प्राप्त करें, और [MathParagraph.to_latex](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/to_latex/) को कॉल करके सीधे निर्यात करें। पूर्ण उदाहरण के लिए देखें [Python के माध्यम से .NET में प्रस्तुतियों से गणितीय समीकरण निर्यात](/slides/hi/python-net/exporting-math-equations/#export-math-equations-to-latex)।
+हाँ। समीकरण के [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) को उसके [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) से प्राप्त करें, और सीधे निर्यात करने के लिए [MathParagraph.to_latex](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/to_latex/) को कॉल करें। पूरी उदाहरण के लिए देखें [Export Math Equations from Presentations in Python via .NET](/slides/hi/python-net/exporting-math-equations/#export-math-equations-to-latex)।

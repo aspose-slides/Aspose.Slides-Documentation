@@ -7,45 +7,45 @@ url: /zh/php-java/powerpoint-math-equations/
 keywords:
 - 数学公式
 - 数学符号
-- 数学公式
+- 数学表达式
 - 数学文本
 - 添加数学公式
 - 添加数学符号
-- 添加数学公式
+- 添加数学表达式
 - 添加数学文本
 - PowerPoint
 - 演示文稿
 - PHP
 - Aspose.Slides
-description: "在 PowerPoint PPT 和 PPTX 中插入并编辑数学公式，使用 Aspose.Slides for PHP via Java，支持 OMML、格式控制和清晰的 PHP 代码示例。"
+description: "使用 Aspose.Slides for PHP via Java 在 PowerPoint PPT 和 PPTX 中插入和编辑数学公式，支持 OMML、格式控制以及清晰的 PHP 代码示例。"
 ---
 ## **概述**
 
-PowerPoint 将公式存储为 Office Math Markup Language (OMML)。使用 Aspose.Slides for PHP via Java，您可以以编程方式创建相同类型的数学内容：分数、根式、函数、极限、N 元运算符、矩阵、数组和格式化的数学块。
+PowerPoint 将公式存储为 Office Math Markup Language（OMML）。使用 Aspose.Slides for PHP via Java，您可以以编程方式创建相同类型的数学内容：分数、根式、函数、极限、N 元运算符、矩阵、数组以及格式化的数学块。
 
-在 PowerPoint 中，用户通常从 **Insert > Equation** 添加公式：
+在 PowerPoint 中，用户通常通过 **Insert > Equation** 添加公式：
 
-![PowerPoint 的 插入 选项卡，已选择 Equation 命令](powerpoint-math-equations_1.png)
+![PowerPoint 插入选项卡，已选中 Equation 命令](powerpoint-math-equations_1.png)
 
-结果是在幻灯片上可编辑的数学文本：
+结果是在幻灯片上出现可编辑的数学文本：
 
 ![包含可编辑数学公式的 PowerPoint 幻灯片](powerpoint-math-equations_2.png)
 
-Aspose.Slides 通过三个主要对象构建该数学文本：
+Aspose.Slides 通过以下三个主要对象构建该数学文本：
 
-- 一个数学形状，通过 [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) 创建，用于包含公式的形状。
-- [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) 在形状文本框内存储数学内容。
+- 通过 [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) 创建的数学形状，是包含公式的形状。
+- [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) 在形状的文本框中存储数学内容。
 - [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) 包含一个或多个 [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) 对象。
 
-下面的大多数示例使用 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 和来自 [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) 的流畅方法，以保持代码简短且易读。
+下面的大多数示例使用 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 以及来自 [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) 的流式方法，以保持代码简洁易读。
 
-有关 MathML 导出场景，请参阅 [导出演示文稿中的数学公式 (PHP via Java)](/slides/zh/php-java/exporting-math-equations/)。
+有关 MathML 导出场景，请参阅 [Export Math Equations from Presentations in PHP via Java](/slides/zh/php-java/exporting-math-equations/)。
 
 ## **创建公式**
 
-此示例使用 [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) 创建一个数学形状并添加勾股定理：
+此示例使用 [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) 创建数学形状并添加勾股定理：
 
-![公式 c² = a² + b²](powerpoint-math-equations_3.png)
+![公式 c² = a² + b² 的示意图](powerpoint-math-equations_3.png)
 
 ```php
 $presentation = new Presentation();
@@ -74,12 +74,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) 创建一个已经包含数学段落的形状。访问第一个 [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)，调用 [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph)，并向其添加数学块或数学元素。
+[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) 创建的形状已包含一个数学段落。访问第一个 [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)，调用 [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph)，并向其中添加数学块或数学元素。
 {{% /alert %}}
 
 ### **合并数学块**
 
-当公式的各部分独立构建为 [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) 对象时，使用 [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) 将它们合并。示例在左块中构建 `c² =`，在右块中构建 `a² + b²`。[setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) 为这三个幂创建可编辑的数学上标。
+当公式的部分被分别构建为 [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) 对象时，可使用 [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) 将它们合并。示例在左块中构建 `c² =`，在右块中构建 `a² + b²`。[setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) 为这三个幂创建可编辑的数学上标。
 
 ```php
 use aspose\slides\MathBlock;
@@ -113,15 +113,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) 返回 `$leftBlock` 本身，现在按顺序包含两个部分，并使 `$rightBlock` 为空。仅将合并后的块添加一次到 [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)。重新打开 `equation.pptx` 后，段落包含一个表示 `c² = a² + b²` 的块，三个幂均保留为数学上标。
+[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) 返回 `$leftBlock` 本身，此时它已按顺序包含两个部分，并使 `$rightBlock` 为空。仅将合并后的块添加到 [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) 一次。重新打开 `equation.pptx` 后，段落仅包含一个块，表示 `c² = a² + b²`，且三个幂均保留为数学上标。
 
-改为使用 `$leftBlock->add($rightBlock)` 调用 [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) 会尝试将一个块直接嵌套在另一个块内部，导致抛出 `InvalidOperationException`。
+如果使用 [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) 作为 `$leftBlock->add($rightBlock)`，则尝试将一个块直接嵌套在另一个块内部，会抛出 `InvalidOperationException`。
 
 ## **添加分数**
 
-使用 [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) 创建分数。您可以使用 [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/) 选择分数样式。
+使用 [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) 创建分数。可以通过 [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/) 选择分数样式。
 
-![一个倾斜的数学分数，显示 1 除以 x](powerpoint-math-equations_4.png)
+![倾斜的数学分数，显示 1 除以 x](powerpoint-math-equations_4.png)
 
 ```php
 $presentation = new Presentation();
@@ -153,9 +153,9 @@ $stackedFraction = (new MathematicalText("x + 1"))->divide("y - 1", MathFraction
 
 ## **添加根式**
 
-使用 [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) 创建平方根、立方根或其他根式。当前元素成为基底，参数成为次数。
+使用 [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) 创建平方根、立方根或其他根式。当前元素成为根式的底数，参数成为指数。
 
-![一个 n 次根式，根号下为 x](powerpoint-math-equations_5.png)
+![包含 x 在根号下的 n 次根表达式](powerpoint-math-equations_5.png)
 
 ```php
 $presentation = new Presentation();
@@ -179,13 +179,13 @@ try {
 }
 ```
 
-### **显示或隐藏平方根的次数**
+### **显示或隐藏平方根的指数**
 
-平方根可以显示显式的 2，或使用传统的 √x 符号。[MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) 的 [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) 方法控制显示哪种形式。这两种形式在可编辑公式中均保留次数 2 和被开方数 x。
+平方根可以显示显式的 2，或使用传统的 √x 记法。[MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) 的 [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) 方法控制显示哪种形式。两种形式均保留指数 2 和被开方数 x。
 
-![相同的平方根，左侧显示次数，右侧隐藏](square-root-degree.png)
+![左侧指数可见、右侧指数隐藏的相同平方根](square-root-degree.png)
 
-示例将相同的平方根保存两次。在 `visible-degree.pptx` 中，2 可见；在 `hidden-degree.pptx` 中，2 被隐藏。
+示例将相同的平方根保存两次。`visible-degree.pptx` 中指数可见，`hidden-degree.pptx` 中指数隐藏。
 
 ```php
 use aspose\slides\MathBlock;
@@ -215,9 +215,9 @@ try {
 
 ## **添加函数和极限**
 
-对于 `sin(x)`、`log(x)` 或自定义函数名等函数，使用 [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) 或 [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function)。对于极限，将 `lim` 放入 [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) 或使用 [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit)。
+使用 [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) 或 [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) 添加 `sin(x)`、`log(x)` 或自定义函数名等函数。对于极限，将 `lim` 放入 [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) 或使用 [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit)。
 
-![x 趋于无穷大的极限](powerpoint-math-equations_8.png)
+![极限 lim x 当 x 趋于无穷大时的示意图](powerpoint-math-equations_8.png)
 
 ```php
 $presentation = new Presentation();
@@ -242,7 +242,7 @@ try {
 }
 ```
 
-对于自定义函数名，将函数名设为当前元素，然后使用其参数调用 [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function)：
+对于自定义函数名，将函数名设为当前元素并使用其参数调用 [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function)：
 
 ```php
 $customFunction = (new MathematicalText("f"))->function("x + 1");
@@ -250,9 +250,9 @@ $customFunction = (new MathematicalText("f"))->function("x + 1");
 
 ## **添加 N 元运算符和积分**
 
-使用 [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) 进行求和、并集、交集以及其他大运算符。使用 [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) 处理积分。这两种方法都可以设置下限和上限。
+使用 [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) 添加求和、并集、交集等大型运算符。使用 [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) 添加积分。两种方法均可设置上下限。
 
-![带有下限和上限的求和](powerpoint-math-equations_7.png)
+![带上下限的求和示意图](powerpoint-math-equations_7.png)
 
 ```php
 $presentation = new Presentation();
@@ -279,7 +279,7 @@ try {
 }
 ```
 
-N 元运算符用于带可选上下限的大运算符。诸如 `+`、`-`、`=` 等简单运算符通常以 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 添加并组合到表达式中。
+N 元运算符用于带可选上下限的大型运算符。诸如 `+`、`-`、`=` 等简单运算符通常使用 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 添加并拼接到表达式中。
 
 对于积分，使用 [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral)：
 
@@ -288,11 +288,42 @@ $integralBase = (new MathematicalText("x"))->join((new MathematicalText("dx"))->
 $integral = $integralBase->integral(MathIntegralTypes::Simple, "0", "1");
 ```
 
+## **创建复合运算符**
+
+若要将 `==` 视为两个操作数之间的单一运算符，对包含两个等号的 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 调用 [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox)。在得到的 [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) 上调用 [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) 并传入 `true`，使该组充当数学运算符，默认值为 `false`。
+
+[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) 控制箱体内部的换行。示例显式将此选项设置为默认值 `true`，以保持两个等号在同一行。其余部分仍可换行。
+
+```php
+use aspose\slides\MathematicalText;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $shape = $slide->getShapes()->addMathShape(20, 20, 300, 60);
+    $portion = $shape->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0);
+
+    $compoundOperator = (new MathematicalText("=="))->toBox();
+    $compoundOperator->setOperatorEmulator(true);
+    $compoundOperator->setNoBreak(true);
+
+    $equation = (new MathematicalText("a"))->join($compoundOperator)->join(new MathematicalText("b"));
+    $portion->getMathParagraph()->add($equation);
+
+    $presentation->save("compound-operator.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
 ## **添加矩阵**
 
-使用 [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) 来表示行和列。矩阵默认不包含括号，因此在需要圆括号、方括号或大括号时需要自行包裹矩阵。
+使用 [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) 创建行列。默认情况下矩阵不包含括号，如需括号、方括号或花括号，请自行在矩阵外部添加。
 
-![一个两行的数学矩阵，其中一个单元格为空](powerpoint-math-equations_10.png)
+![两行数学矩阵，包含一个空单元格](powerpoint-math-equations_10.png)
 
 ```php
 $presentation = new Presentation();
@@ -320,13 +351,13 @@ try {
 }
 ```
 
-### **编辑现有矩阵**
+### **编辑已有矩阵**
 
-假设线性代数课程以 `matrix.pptx` 中的系数矩阵开始（该矩阵由前面的示例保存）。在下一练习中，保留第一条公式，用两条新公式替换第二条，并修改变量集。通过 [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) 打开现有矩阵，以保留仍然适用的系数。
+假设线性代数课首先展示 `matrix.pptx` 中的系数矩阵（由前面的示例生成）。在下一个练习中，保留第一条公式，使用两条新公式替换第二条，并修改变量集合。通过 [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) 打开已有矩阵，以保留仍然适用的系数。
 
-![原始的两行系数矩阵：第一行包含 1、x 和一个空单元格，第二行包含 x、2 和 y](matrix-before-edit.png)
+![原始两行系数矩阵，第一行 1、x、空单元格，第二行 x、2、y](matrix-before-edit.png)
 
-行和列索引从零开始，指向每次调用时的矩阵状态。在索引 1 之前插入行会将原来的第二行移动到索引 2。随后在索引 2 之后插入会追加一行。删除第 2 行会移除原来的第二条公式，并将追加的行上移一位。列的移动方式相同。
+行列索引从零开始，对每次调用时的矩阵有效。向索引 1 之前插入行会将原第二行移动到索引 2。随后在索引 2 之后插入会追加一行。删除第 2 行会移除原第二条公式，并使追加的行上移一位。列的移动方式相同。
 
 ```php
 use aspose\slides\MathematicalText;
@@ -380,9 +411,9 @@ try {
 
 ## **添加公式数组**
 
-需要对齐的公式或垂直堆叠表达式时，使用 [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray)。
+当需要对齐公式或垂直堆叠表达式时，使用 [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray)。
 
-![垂直数学数组，x 在 y 上方](powerpoint-math-equations_11.png)
+![垂直数学数组，x 在上方，y 在下方](powerpoint-math-equations_11.png)
 
 ```php
 $presentation = new Presentation();
@@ -407,11 +438,11 @@ try {
 }
 ```
 
-### **将数组与周围元素对齐**
+### **使数组与周围元素对齐**
 
-[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) 控制数组相对于其旁边数学元素的垂直对齐方式。下面的示例比较了与第一行、数组中心和最后一行的对齐方式。
+[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) 控制数组相对于其旁边数学元素的垂直对齐方式。下面的示例比较了与第一行、数组中心以及最后一行的对齐效果。
 
-以下示例创建了三个相同的数组，每个数组有三行，邻近元素为 `A=` 和 `=B`。所有数学文本均使用 24 磅的 Cambria Math。唯一改变的是数组的对齐方式。
+以下示例创建了三个相同的数组，每个数组都有三行，并在两侧分别放置 `A=` 和 `=B`。所有数学文本使用 Cambria Math，字号 24 点。仅更改数组的对齐方式。
 
 ```php
 use aspose\slides\FillType;
@@ -475,17 +506,17 @@ try {
 }
 ```
 
-下面的比较显示了在 PowerPoint 中保存的演示文稿。请注意每个数组旁边的 `A=` 和 `=B` 的位置。
+以下对比展示了在 PowerPoint 中保存的演示文稿。请注意每个数组旁边的 `A=` 与 `=B` 的位置。
 
-![PowerPoint 中的公式数组，分别为顶部、居中和底部对齐，且邻近元素相同](equation-array-alignment.png)
+![PowerPoint 中的公式数组，分别展示顶部、居中和底部对齐，旁边的元素保持相同](equation-array-alignment.png)
 
 ### **配置行间距**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) 选择数组内部行的间距规则。[setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) 为显式间距规则提供数值，预设规则会忽略此值。
+[setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) 用于选择数组内部行的间距规则。[setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) 为显式间距规则提供数值，预设规则会忽略该值。
 
-精确间距的单位是磅。比例间距的单位是半行：示例中的值 `3` 表示 1.5 行。指定显式值时需要同时设置两个属性，仅更改数值不会选择间距规则。
+显式间距的数值单位为点（pt）。比例间距的单位为半行：示例中的数值 `3` 表示 1.5 行。指定显式数值时，需要同时设置上述两个属性；仅更改数值而不选择间距规则是无效的。
 
-下面的示例保存了五个演示文稿，使用相同的公式、对齐方式和字体设置。前三个使用预设，后两个显示显式数值。
+下面的示例保存了五个演示文稿，内容、对齐方式和字体设置相同。前三个使用预设，后两个展示显式数值。
 
 ```php
 use aspose\slides\FontData;
@@ -543,13 +574,13 @@ foreach ($settings as $name => [$rule, $spacing]) {
 }
 ```
 
-数组行间距与段落间距是分开的。[setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) 和 [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) 为包含段落的前后添加空白，而不是数组行之间的间距。同样，[MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) 水平定位整个数学段落；它不会替代数组的垂直对齐设置。
+数组行间距独立于段落间距。[setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) 与 [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) 为包含段落的上下空白添加间距，而不是数组行之间的间距。同样，[MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) 控制整个数学段落的水平位置；它并不会替代数组的垂直对齐设置。
 
 ## **添加三角函数**
 
-当参数是当前元素且已知函数名时，使用 [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction)。
+当参数是当前元素且函数名已知时，使用 [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction)。
 
-![三角函数 cos 作用于 2x](powerpoint-math-equations_6.png)
+![三角函数 cos 作用于 2x 的示例](powerpoint-math-equations_6.png)
 
 ```php
 $presentation = new Presentation();
@@ -575,9 +606,9 @@ try {
 
 ## **添加下标和上标**
 
-使用下标和上标帮助函数来表示索引和幂。当索引需要出现在基底左侧时，使用 [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft)。
+使用下标和上标帮助器处理索引和幂。当索引必须出现在基数左侧时，使用 [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft)。
 
-![大写字母 Y，左侧下标 1，上标 n](powerpoint-math-equations_9.png)
+![带左侧下标 1 和上标 n 的大写字母 Y](powerpoint-math-equations_9.png)
 
 ```php
 $presentation = new Presentation();
@@ -601,11 +632,11 @@ try {
 }
 ```
 
-### **对齐右侧下标和上标**
+### **右侧下标和上标对齐**
 
-当两个脚本属于同一基底时，使用 [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/)。其 [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) 方法控制它们的水平位置：`false`（默认）使其遵循基底轮廓，而 `true` 则使脚本水平对齐。
+当两个脚本属于同一基数时，使用 [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/)。其 [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) 方法控制水平位置：`false`（默认）让它们沿基数轮廓排列，`true` 则将两个脚本在水平方向上对齐。
 
-此示例将相同的可编辑表达式的两个副本并排放置。两者均使用数学斜体 f (U+1D453)、下标 1、上标 2，且字体为 72 磅的 Cambria Math。倾斜的基底使差异在 PowerPoint 中可见。运行示例前请先安装 Cambria Math。
+本示例并排放置了同一可编辑表达式的两个副本。两者均使用数学斜体 f（U+1D453），下标 1，上标 2，Cambria Math，字号 72 点。倾斜的基数使差异在 PowerPoint 中可见。运行示例前请先安装 Cambria Math。
 
 ```php
 use aspose\slides\FontData;
@@ -652,13 +683,13 @@ try {
 
 ![PowerPoint 中的两个可编辑表达式，左侧 setAlignScripts 为 false，右侧为 true](aligned-scripts.png)
 
-左侧，下标起点比上标更靠左，遵循基底轮廓。右侧，两者水平对齐。
+左侧的下标起始位置比上标更靠左，遵循基数轮廓；右侧则两者水平对齐。
 
-## **添加分隔符**
+## **添加界定符**
 
-使用 [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) 将表达式放入分隔符内。对于包含多个元素的分隔符表达式，还可以设置分隔字符。
+使用 [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) 将表达式置于界定符之间。对于包含多个元素的界定符表达式，还可以设置分隔符字符。
 
-![包含 x、y、z 并由竖线分隔的分隔符表达式](powerpoint-math-equations_13.png)
+![包含 x、y、z 并用竖线分隔的界定符表达式](powerpoint-math-equations_13.png)
 
 ```php
 $presentation = new Presentation();
@@ -685,11 +716,11 @@ try {
 }
 ```
 
-### **大小和对齐分隔符**
+### **界定符的大小与对齐**
 
-向 [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) 传入 `true` 可让括号随高操作数而增长，传入 `false` 则保持正常大小。使用 [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) 并结合两种 [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/) 值之一。`Centered` 将括号居中在数学轴上，即等号中线；`Match` 将其对齐到所包围的内容。两个设置仅影响括号本身，内部表达式保持不变。
+将 `true` 传递给 [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) 可使括号随高操作数自动伸展，传 `false` 则保持正常大小。使用 [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) 并选择两种 [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/) 之一。`Centered` 将括号在数学轴上居中（轴穿过等号中部），`Match` 则与括号内部内容对齐。两种设置仅影响括号本身，内部表达式保持不变。
 
-示例在 `x` 的指数位置放置分数，使表达式在基线以上的延伸超过基线以下。四个公式均使用相同的括号和字体设置。
+示例将分数放在 `x` 的指数位置，使表达式在基线以上的延伸大于基线以下。所有四个公式使用相同的括号和字体设置。
 
 ```php
 use aspose\slides\MathDelimiterShape;
@@ -723,15 +754,15 @@ try {
 }
 ```
 
-在 PowerPoint 中比较各行可见增长效果。顶部行，括号会增长以包围指数，两种形状看起来相同。底部行，增长关闭。左侧较小的括号（`Centered`）与等号对齐，而右侧（`Match`）则在表达式上方更高。
+在 PowerPoint 中比较上下两行可见效果。上行中，括号随指数伸展，两种形状相同；下行中关闭伸展，左侧的 `Centered` 括号与等号对齐，右侧的 `Match` 括号则更高地环绕表达式。
 
-![PowerPoint 中的四个公式，上排启用分隔符增长，下排未启用，左侧为 Centered，右侧为 Match](delimiter-sizing.png)
+![PowerPoint 中的四个公式，上下行分别展示了括号伸展开启与关闭，左侧使用 Centered，右侧使用 Match](delimiter-sizing.png)
 
 ## **添加边框框**
 
-对分数调用 [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) 可为整个表达式加框。返回的 [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) 默认显示四个边。使用 [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop)、[setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom)、[setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) 和 [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) 可单独隐藏边。
+对分数调用 [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) 可为整个表达式添加边框。返回的 [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) 默认显示四条边。使用 [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop)、[setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom)、[setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) 与 [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) 可单独隐藏边线。
 
-示例在一张幻灯片上放置相同分数的六个副本。为显示消除效果，先隐藏四个边，然后对上升对角线 (↗) 传入 `true` 给 [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight)，或对下降对角线 (↘) 传入 `true` 给 [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight)。也可以使用 [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) 或 [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) 与任意可见边组合。
+示例在同一幻灯片上放置了相同分数的六个副本。为了显示消除效果，隐藏四条边并对上升对角线（↗）调用 `true` 的 [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight)，或对下降对角线（↘）调用 [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight)。也可以使用 [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) 或 [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) 并任意组合可见边线。
 
 ```php
 use aspose\slides\MathBlock;
@@ -778,22 +809,24 @@ try {
 }
 ```
 
-![PowerPoint 中的六个可编辑分数。上排：完整边框、底部和左侧边、上升对角线。下排：下降对角线、水平划线、垂直划线并带完整边框。](border-box-fractions.png)
+![PowerPoint 中的六个可编辑分数。顶部行：完整边框、底部和左侧边框、上升对角线。底部行：下降对角线、水平划线、垂直划线并带完整边框](border-box-fractions.png)
 
-在此分数中，水平划线与分数线重叠。垂直划线穿过分子和分母，而周围的边框仍然可见。这些线装饰整个表达式。普通文本的删除线仅作用于文字运行中的字符。重新在 PowerPoint 中打开演示文稿后，仍可独立编辑分子和分母。
+在此分数上，水平划线会覆盖分数横线。垂直划线穿过分子和分母，而外围边框仍然可见。这些线条装饰整个表达式。普通文本的删除线仅作用于文本运行中的字符。重新在 PowerPoint 中打开演示文稿后，仍可分别编辑分子和分母。
 
-## **使用 Phantom 元素控制可见性和布局**
+## **使用幻影元素控制可见性和布局**
 
-将表达式包装在 [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) 中，可独立控制其可见性以及在公式中占用的空间。[MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) 方法可控制以下内容：
+将表达式包装在 [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) 中，可独立控制其可见性以及对等式布局的空间贡献。[MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) 的方法控制以下方面：
 
 | 方法 | 效果 |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | 传入 `false` 可隐藏表达式。除非下面相应方法接收 `true`，否则其尺寸仍会影响布局。 |
+| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | 传入 `false` 可隐藏表达式。除非后续方法将相应维度设为 `true`，否则其尺寸仍会参与布局。 |
 | [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | 将表达式的水平宽度视为零，使相邻元素更靠近。 |
-| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | 将其上升高度（基线以上的高度）视为零，可减少相邻元素上方保留的空间。 |
-| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | 将其下降深度（基线以下的深度）视为零，可使分数线或表达式下方的内容更靠近相邻元素。 |
+| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | 将上升高度（基线以上的部分）视为零，可减少上方预留的空间。 |
+| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | 将下降深度（基线以下的部分）视为零，可使分数线或其他内容更靠近下方元素。 |
 
-基线是普通数学字母所在的参考线。隐藏内容并不会移除其尺寸，将尺寸设为零也并不删除表达式。底层表达式可通过 [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase) 获得。传入 `true` 给 [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) 可再次显示；尺寸设置保持不变。
+基线是普通数学字符所处的参考线。隐藏内容并不会删除其尺寸，将维度设为零亦不等同于删除表达式。底层表达式仍可通过 [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase) 访问。调用 [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) 并传入 `true` 可重新显示，之前的维度设置保持不变。
+
+下面的示例创建了五种并排变体：可见分数、保留空间的隐藏分数，以及三个将某一维度设为零的隐藏分数。每种变体都使用相同的外围表达式和 Cambria Math，字号 24 点。所有公式形状的顶部位置相同，以灰色参考线标记。将幻影放在外部分数的分子中，可更直观地观察垂直布局的变化。
 
 ```php
 use aspose\slides\FillType;
@@ -869,13 +902,13 @@ try {
 }
 ```
 
-![PowerPoint 中的五个公式，比较可见分数、保留空间的隐藏分数，以及启用 ZeroWidth、ZeroAsc 或 ZeroDesc 的隐藏分数](math-phantom.png)
+![PowerPoint 中的五个公式，比较可见分数、保留空间的隐藏分数，以及开启 ZeroWidth、ZeroAsc、ZeroDesc 的隐藏分数](math-phantom.png)
 
 ## **分组项**
 
-使用 [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group) 在表达式上方或下方放置分组字符。添加极限可为分组项加标签。
+使用 [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group) 将分组字符放置在表达式上方或下方。可添加极限以标记分组的项。
 
-![表达式 x + y 被分组，并在下方加标签 any text](powerpoint-math-equations_15.png)
+![将表达式 x+y 进行分组，并在下方添加标签 any text](powerpoint-math-equations_15.png)
 
 ```php
 $presentation = new Presentation();
@@ -902,9 +935,9 @@ try {
 
 ## **格式化数学元素**
 
-仅在有助于阐明公式时使用格式化帮助函数。例如，[overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) 在数学元素上方放置一条横线。
+仅在有助于澄清公式时使用格式化帮助器。例如，[overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) 可在数学元素上方添加横线。
 
-![数学表达式 ABC 带有上划线](powerpoint-math-equations_14.png)
+![数学表达式 ABC 上方的横线](powerpoint-math-equations_14.png)
 
 ```php
 $presentation = new Presentation();
@@ -927,11 +960,11 @@ try {
 }
 ```
 
-### **在现有公式中格式化文本**
+### **格式化已有公式中的文本**
 
-要在整个现有公式中格式化文本，需要遍历每个数学块的元素树。[MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) 只返回直接子元素，需要递归调用以访问分数、上下标、根式及其他嵌套结构中的文本。检查当前元素及其子元素，以在起始元素为 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 时也能包含在内。
+要对已有公式的全部文本进行格式化，需要遍历每个数学块的元素树。[MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) 仅返回直接子节点，需递归调用以触达分数、上下标、根式及其他嵌套结构内部的文本。既要检查当前元素，也要检查其子元素，以便在该元素为 [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) 时也能被处理。
 
-此示例假设 `input.pptx` 包含类似 `z = xᵢ / ∛y` 的公式，其中分子包含下标，分母包含根式。仅处理块的顶层元素会遗漏分数内部的文本。示例在幻灯片文本框中查找数学部分，通过 [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) 访问其块，并使用 [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) 将每个文本元素的 [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) 方法中的字体大小设为 28 磅。
+本示例假设 `input.pptx` 包含类似 `z = xᵢ / ∛y` 的公式，其中分数的分子带有下标，分母为根式。仅处理块的顶层元素会遗漏分数内部的文本。示例在幻灯片文本框中查找数学段落，访问其块，通过 [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) 获取段落，并使用 [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) 将每个文本元素的字体大小设置为 28 点（通过其 [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) 方法实现）。
 
 ```php
 use aspose\slides\Presentation;
@@ -987,7 +1020,7 @@ try {
 }
 ```
 
-保存的演示文稿在每个处理过的公式的各级别中都包含了更新后的文本格式，同时保留了其文本内容和数学结构。
+保存的演示文稿在每个处理过的公式的每个层级中都更新了文本格式，同时保持了原有的文本内容和数学结构。
 
 ## **快速参考**
 
@@ -1004,20 +1037,20 @@ try {
 | 添加求和和积分 | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | 添加矩阵 | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
 | 添加公式数组 | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| 添加分隔符 | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| 添加界定符 | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | 添加横线和边框 | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | 分组项 | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 
-## **常见问题**
+## **常见问答**
 
 **我可以编辑已有的 PowerPoint 公式吗？**
 
 可以。打开演示文稿，找到包含 [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) 的形状，调用 [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph)，并更新该段落中的数学块。
 
-**公式是否以可编辑的 PowerPoint 数学形式保存？**
+**公式会以可编辑的 PowerPoint 数学形式保存吗？**
 
-是的。保存为 PPTX 时，Aspose.Slides 会将公式写入为可编辑的 Office 数学内容。
+会。保存为 PPTX 时，Aspose.Slides 会将公式写入可编辑的 Office 数学内容。
 
 **我可以将公式导出为 LaTeX 吗？**
 
-是的。获取其 [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)（从 [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) 获得），然后调用 [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex) 直接导出。完整示例请参阅 [导出演示文稿中的数学公式 (PHP via Java)](/slides/zh/php-java/exporting-math-equations/#export-math-equations-to-latex)。
+可以。获取公式的 [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)（通过其 [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)），然后调用 [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex) 直接导出。完整示例请参阅 [Export Math Equations from Presentations in PHP via Java](/slides/zh/php-java/exporting-math-equations/#export-math-equations-to-latex)。

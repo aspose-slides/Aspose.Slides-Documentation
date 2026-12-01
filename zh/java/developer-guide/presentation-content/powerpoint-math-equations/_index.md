@@ -1,15 +1,15 @@
 ---
-title: 在 Java 中向 PowerPoint 演示文稿添加数学方程式
-linktitle: PowerPoint 数学方程式
+title: 在 Java 中向 PowerPoint 演示文稿添加数学公式
+linktitle: PowerPoint 数学公式
 type: docs
 weight: 80
 url: /zh/java/powerpoint-math-equations/
 keywords:
-- 数学方程
+- 数学公式
 - 数学符号
 - 数学公式
 - 数学文本
-- 添加数学方程式
+- 添加数学公式
 - 添加数学符号
 - 添加数学公式
 - 添加数学文本
@@ -17,35 +17,35 @@ keywords:
 - 演示文稿
 - Java
 - Aspose.Slides
-description: "在 PowerPoint PPT 和 PPTX 中使用 Aspose.Slides for Java 插入和编辑数学方程式，支持 OMML、格式控制以及清晰的 Java 代码示例。"
+description: "使用 Aspose.Slides for Java 在 PowerPoint PPT 和 PPTX 中插入和编辑数学公式，支持 OMML、格式控制，并提供清晰的 Java 代码示例。"
 ---
-## **概述**
+## **概览**
 
-PowerPoint 将方程式存储为 Office Math Markup Language（OMML）。使用 Aspose.Slides for Java，您可以以编程方式创建相同类型的数学内容：分数、根式、函数、极限、N 元运算符、矩阵、数组以及格式化的数学块。
+PowerPoint 将公式存储为 Office Math Markup Language (OMML)。使用 Aspose.Slides for Java，您可以以编程方式创建相同类型的数学内容：分数、根式、函数、极限、N 元运算符、矩阵、数组以及格式化的数学块。
 
-在 PowerPoint 中，用户通常通过 **插入 > 公式** 添加方程式：
+在 PowerPoint 中，用户通常通过 **插入 > 公式** 添加公式：
 
-![PowerPoint Insert tab with the Equation command selected](powerpoint-math-equations_1.png)
+![PowerPoint 插入选项卡，选中“公式”命令的截图](powerpoint-math-equations_1.png)
 
 结果是幻灯片上的可编辑数学文本：
 
-![A PowerPoint slide containing an editable math equation](powerpoint-math-equations_2.png)
+![包含可编辑数学公式的 PowerPoint 幻灯片截图](powerpoint-math-equations_2.png)
 
-Aspose.Slides 通过三个主要对象构建该数学文本：
+Aspose.Slides 通过以下三个主要对象构建该数学文本：
 
-- 数学形状，由 [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) 创建，是包含方程式的形状。
-- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) 在形状文本框内部存储数学内容。
+- 使用 [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) 创建的数学形状，是包含公式的形状。
+- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) 将数学内容存储在形状的文本框中。
 - [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) 包含一个或多个 [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/) 对象。
 
-下面的大多数示例使用 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 和来自 [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) 的流畅方法，以保持代码简短且易读。
+下面的大多数示例使用 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 和来自 [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) 的流式方法，以保持代码简短且易读。
 
-有关 MathML 导出场景，请参阅 [从演示文稿中导出数学方程（Java）](/slides/zh/java/exporting-math-equations/)。
+有关 MathML 导出场景，请参阅 [Export Math Equations from Presentations in Java](/slides/zh/java/exporting-math-equations/)。
 
-## **创建方程式**
+## **创建公式**
 
-此示例使用 [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) 创建数学形状并添加勾股定理：
+此示例使用 [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) 创建数学形状，并添加勾股定理：
 
-![The equation c squared equals a squared plus b squared](powerpoint-math-equations_3.png)
+![公式 c² = a² + b² 的截图](powerpoint-math-equations_3.png)
 
 ```java
 import com.aspose.slides.*;
@@ -73,13 +73,15 @@ try {
 }
 ```
 
-{{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) 创建一个已经包含数学段落的形状。访问第一个 [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/)，调用 [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--)，并向其添加数学块或数学元素。
+{{% alert color="info" title="注意" %}}
+
+[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) 创建的形状已经包含一个数学段落。访问第一个 [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/)，调用 [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--)，并向其中添加数学块或数学元素。
+
 {{% /alert %}}
 
-### **合并数学块**
+### **组合数学块**
 
-当方程式的部分独立构建为 [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) 对象时，使用 [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) 将它们合并。示例在左块中构建 `c² =`，在右块中构建 `a² + b²`。[setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) 为所有三个幂创建可编辑的数学上标。
+当公式的部分以独立的 [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) 对象构建时，使用 [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) 将它们组合。示例在左块中构建 `c² =`，在右块中构建 `a² + b²`。[setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) 为这三个幂创建可编辑的数学上标。
 
 ```java
 import com.aspose.slides.*;
@@ -110,15 +112,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) 返回自身 `leftBlock`，现在按顺序包含两个部分，并使 `rightBlock` 变为空。仅将合并后的块添加到 [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) 一次。重新打开 `equation.pptx` 后，段落包含一个表示 `c² = a² + b²` 的块，所有三个幂均保留为数学上标。
+[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) 返回自身 `leftBlock`，现在按顺序包含两个部分，并将 `rightBlock` 置为空。仅一次将组合后的块添加到 [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/)。重新打开 `equation.pptx` 后，段落只包含一个块，表示 `c² = a² + b²`，且所有三个幂均保留为数学上标。
 
-调用 [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) `leftBlock.add(rightBlock)` 会尝试将一个块直接嵌套在另一个块内部，并抛出 `InvalidOperationException`。
+将 [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) 写成 `leftBlock.add(rightBlock)` 会尝试将一个块直接嵌套在另一个块内部，并抛出 `InvalidOperationException`。
 
 ## **添加分数**
 
-使用 [divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) 创建分数。可以使用 [MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/) 选择分数样式。
+使用 [divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) 创建分数。您可以使用 [MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/) 选择分数样式。
 
-![A skewed math fraction showing one divided by x](powerpoint-math-equations_4.png)
+![显示 1 除以 x 的倾斜分数截图](powerpoint-math-equations_4.png)
 
 ```java
 import com.aspose.slides.*;
@@ -142,7 +144,7 @@ try {
 }
 ```
 
-对于堆叠式分数，使用 [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar)：
+对于堆叠分数，使用 [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar)：
 
 ```java
 import com.aspose.slides.*;
@@ -152,9 +154,9 @@ IMathFraction stackedFraction = new MathematicalText("x + 1").divide("y - 1", Ma
 
 ## **添加根式**
 
-使用 [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) 创建平方根、立方根或其他根式。当前元素成为基数，参数成为指数。
+使用 [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) 创建平方根、立方根或其他根式。当前元素成为底数，参数成为指数。
 
-![An n-th root radical expression with x under the radical sign](powerpoint-math-equations_5.png)
+![带有 x 在根号下的 n 次根式截图](powerpoint-math-equations_5.png)
 
 ```java
 import com.aspose.slides.*;
@@ -180,11 +182,11 @@ try {
 
 ### **显示或隐藏平方根的指数**
 
-平方根可以显示显式的 2 或使用常规的 √x 记法。[setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) 方法（位于 [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/)）控制显示哪种形式。两种形式都保留指数 2 和被开方数 x 在可编辑方程中。
+平方根可以显示显式的 2，或使用传统的 √x 表记。[IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) 的 [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) 方法控制哪种形式出现。两种形式都保留指数 2 和被开方数 x。
 
-![The same square root with the degree visible on the left and hidden on the right](square-root-degree.png)
+![左侧显示指数、右侧隐藏指数的相同平方根截图](square-root-degree.png)
 
-示例将同一平方根保存两次。在 `visible-degree.pptx` 中，2 可见；在 `hidden-degree.pptx` 中，2 隐藏。
+示例将相同的平方根保存两次。`visible-degree.pptx` 中指数可见，`hidden-degree.pptx` 中指数被隐藏。
 
 ```java
 import com.aspose.slides.*;
@@ -211,9 +213,9 @@ try {
 
 ## **添加函数和极限**
 
-使用 [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) 或 [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) 处理 `sin(x)`、`log(x)` 等函数或自定义函数名。对于极限，将 `lim` 放入 [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) 或使用 [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-)。
+使用 [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) 或 [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) 处理 `sin(x)`、`log(x)` 或自定义函数名等函数。对于极限，将 `lim` 放入 [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) 或使用 [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-)。
 
-![The limit of x as x approaches infinity](powerpoint-math-equations_8.png)
+![x 趋向无穷大的极限截图](powerpoint-math-equations_8.png)
 
 ```java
 import com.aspose.slides.*;
@@ -238,7 +240,7 @@ try {
 }
 ```
 
-对于自定义函数名，将函数名设为当前元素，然后使用其参数调用 [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-)：
+对于自定义函数名，将函数名设为当前元素并调用 [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) 并传入其参数：
 
 ```java
 import com.aspose.slides.*;
@@ -248,9 +250,9 @@ IMathFunction customFunction = new MathematicalText("f").function("x + 1");
 
 ## **添加 N 元运算符和积分**
 
-使用 [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) 处理求和、并集、交集等大型运算符。使用 [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) 处理积分。这两种方法都可以设置上下限。
+使用 [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) 处理求和、并集、交集等大型运算符。使用 [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) 处理积分。两者均可设置上下限。
 
-![A summation with lower and upper limits](powerpoint-math-equations_7.png)
+![带有上下限的求和公式截图](powerpoint-math-equations_7.png)
 
 ```java
 import com.aspose.slides.*;
@@ -277,7 +279,7 @@ try {
 }
 ```
 
-N 元运算符用于带可选上下限的大型运算符。诸如 `+`、`-`、`=` 等简单运算符通常使用 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 添加并连接到表达式中。
+N 元运算符用于带有可选上下限的大型运算符。像 `+`、`-`、`=` 这类简单运算符通常使用 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 并加入表达式。
 
 对于积分，使用 [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)：
 
@@ -288,11 +290,40 @@ IMathBlock integralBase = new MathematicalText("x").join(new MathematicalText("d
 IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
+## **创建复合运算符**
+
+要将 `==` 作为两个操作数之间的单一运算符，请对包含两个等号的 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 调用 [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--)。在得到的 [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) 上调用 [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) 并传入 `true`，使该组合作为数学运算符。默认值为 `false`。
+
+[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) 控制框内的换行。示例显式将该选项设为默认值 `true`，以保持两个等号在同一行。其余公式仍可换行。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addMathShape(20, 20, 300, 60);
+    IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+
+    IMathBox compoundOperator = new MathematicalText("==").toBox();
+    compoundOperator.setOperatorEmulator(true);
+    compoundOperator.setNoBreak(true);
+
+    IMathBlock equation = new MathematicalText("a").join(compoundOperator).join(new MathematicalText("b"));
+    portion.getMathParagraph().add(equation);
+
+    presentation.save("compound-operator.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
 ## **添加矩阵**
 
-使用 [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) 处理行和列。矩阵默认不包含括号，如需括号、方括号或大括号请自行包裹矩阵。
+使用 [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) 处理行列。矩阵默认不包含括号，如需括号、方括号或花括号，请自行在矩阵外部添加。
 
-![A two-row math matrix with one empty cell](powerpoint-math-equations_10.png)
+![一个两行矩阵，包含一个空单元格的截图](powerpoint-math-equations_10.png)
 
 ```java
 import com.aspose.slides.*;
@@ -320,13 +351,13 @@ try {
 }
 ```
 
-### **编辑现有矩阵**
+### **编辑已有矩阵**
 
-假设线性代数课程从 `matrix.pptx` 中的系数矩阵开始，这个矩阵由前面的示例保存。下一练习保留第一条方程，使用两条新方程替换第二条，并修改变量集合。通过 [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) 打开现有矩阵，以保留仍然适用的系数。
+假设线性代数课程以 `matrix.pptx` 中的系数矩阵开始，该文件由前面的示例保存。接下来的练习需要保留第一个公式，替换第二个公式为两个新公式，并修改变量集合。通过 [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) 打开已有矩阵，以保留仍然适用的系数。
 
-![Original two-row coefficient matrix with entries 1, x, and an empty cell in the first row and x, 2, and y in the second](matrix-before-edit.png)
+![原始两行系数矩阵的截图，第一行 1、x 与空单元格，第二行 x、2、y](matrix-before-edit.png)
 
-行列索引从零开始，并指向每次调用时矩阵的当前状态。在索引 1 之前插入一行会将原来的第二行移动到索引 2。随后在索引 2 之后插入会追加一行。删除第 2 行会移除原来的第二条方程，并将追加的行上移一位。列的移动方式相同。
+行列索引从零开始，并指代每次调用时矩阵的当前状态。在索引 1 之前插入一行会将原第二行移至索引 2。随后在索引 2 之后插入会追加一行。删除第 2 行会移除原第二个公式，并将追加的行上移一位。列的移动方式相同。
 
 ```java
 import com.aspose.slides.*;
@@ -367,15 +398,15 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) 将第一列左对齐。[setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) 将从索引 1 开始的连续三列右对齐。在 `updated-matrix.pptx` 中，矩阵包含三条方程和四个变量。原始第一行的系数 `1` 和 `x` 现在出现在第一列和第三列。
+[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) 将第一列左对齐。[setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) 将从索引 1 开始的连续三列右对齐。在 `updated-matrix.pptx` 中，矩阵包含三条公式和四个变量。原来的第一行系数 `1` 与 `x` 现在分别出现在第一列和第三列。
 
-![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
+![更新后的三行矩阵截图，显示行 1,0,x,0; 12,1,0,0; 0,0,10,1](matrix-after-edit.png)
 
-## **添加方程数组**
+## **添加公式数组**
 
-需要对齐方程或垂直堆叠表达式时，使用 [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--)。
+当需要对齐的公式或垂直堆叠的表达式时，使用 [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--)。
 
-![A vertical math array with x above y](powerpoint-math-equations_11.png)
+![垂直公式数组，x 在上方、y 在下方的截图](powerpoint-math-equations_11.png)
 
 ```java
 import com.aspose.slides.*;
@@ -400,11 +431,11 @@ try {
 }
 ```
 
-### **对齐数组与周围元素**
+### **将数组与周围元素对齐**
 
-[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) 控制数组相对于其侧边数学元素的垂直对齐。下面的示例比较第一行、数组中心和最后一行的对齐方式。
+[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) 控制数组相对于旁边数学元素的垂直对齐方式。下面的示例比较了以第一行、数组中心和最后一行对齐的效果。
 
-以下示例创建三个相同的数组，每个数组有三行，并在两侧放置邻近元素 `A=` 和 `=B`。所有数学文本均使用 Cambria Math，字号 24 点。唯一变化的是数组的对齐方式。
+以下示例创建了三个相同的数组，每个数组都有三行，旁边的元素为 `A=` 和 `=B`。所有数学文本使用 Cambria Math，字号 24 点。唯一变化的是数组的对齐方式。
 
 ```java
 import com.aspose.slides.*;
@@ -460,17 +491,17 @@ try {
 }
 ```
 
-下面的比较在 PowerPoint 中展示了保存的演示文稿。注意每个数组旁边的 `A=` 和 `=B` 的位置。
+下面的比较展示了在 PowerPoint 中保存的演示文稿。请注意每个数组旁边 `A=` 与 `=B` 的位置。
 
-![Equation arrays in PowerPoint with Top, Center, and Bottom alignment and identical neighboring elements](equation-array-alignment.png)
+![PowerPoint 中公式数组的顶部、居中、底部对齐比较截图，旁边元素相同](equation-array-alignment.png)
 
 ### **配置行间距**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) 选择数组内部行的间距规则。[setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) 为显式间距规则提供数值，该数值会被预设规则忽略。
+[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) 选择数组内部行的间距规则。[setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) 为显式间距规则提供数值，在使用预设规则时会被忽略。
 
-对于精确间距，数值以点 (point) 为单位。对于比例间距，数值以半行为单位：示例中的数值 `3` 表示 1.5 行。指定显式数值时需同时设置两属性，仅更改数值本身并不会选择间距规则。
+对于精确间距，值以磅为单位。对于比例间距，值以半行计：示例中的 `3` 表示 1.5 行。指定显式值时需同时设置两属性；仅更改数值并不会选中间距规则。
 
-下面的示例保存了五个演示文稿，方程、对齐和字体设置相同。前三使用预设，后两显示显式数值。
+下面的示例保存了五个演示文稿，公式、对齐方式和字体设置相同。前三个使用预设，后两个显示显式数值。
 
 ```java
 import com.aspose.slides.*;
@@ -519,13 +550,13 @@ for (int i = 0; i < rules.length; i++) {
 }
 ```
 
-数组行间距与段落间距分离。[setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) 和 [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) 为包含段落的上下添加空间，而不是数组行之间的间距。同样，[IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) 水平定位整段数学文本，且不替代数组的垂直对齐设置。
+数组行间距独立于段落间距。[setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) 与 [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) 为包含段落的上下留白，而不是数组行之间的间距。同理，[IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) 控制整个数学段落的水平位置，并不替代数组的垂直对齐设置。
 
 ## **添加三角函数**
 
-当参数是当前元素且函数名已知时，使用 [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-)。
+当参数为当前元素且函数名已知时，使用 [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-)。
 
-![The trigonometric function cos applied to 2x](powerpoint-math-equations_6.png)
+![三角函数 cos 作用于 2x 的截图](powerpoint-math-equations_6.png)
 
 ```java
 import com.aspose.slides.*;
@@ -551,9 +582,9 @@ try {
 
 ## **添加下标和上标**
 
-使用下标和上标辅助方法处理索引和幂。当索引必须出现在基数左侧时，使用 [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)。
+使用下标和上标助手处理索引和幂。当索引必须出现在基数左侧时，使用 [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)。
 
-![A capital Y with left-side subscript 1 and superscript n](powerpoint-math-equations_9.png)
+![左侧下标 1、上标 n 的大写字母 Y 的截图](powerpoint-math-equations_9.png)
 
 ```java
 import com.aspose.slides.*;
@@ -577,11 +608,11 @@ try {
 }
 ```
 
-### **对齐右侧下标和上标**
+### **右侧下标和上标对齐**
 
-当两个脚本属于同一基数时，使用 [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/)。其 [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) 方法控制水平位置：`false`（默认）让脚本沿基数轮廓排列，`true` 则使脚本水平对齐。
+当两个脚本属于同一基数时，使用 [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/)。其 [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) 方法控制水平位置：`false`（默认）让它们沿基数轮廓排列，`true` 则使脚本在水平方向上相互对齐。
 
-本示例将同一可编辑表达式的两个副本并排放置。两者均使用数学斜体 f (U+1D453)、下标 1、上标 2，字号 72 点。倾斜的基数使差异在 PowerPoint 中可见。运行示例前请先安装 Cambria Math。
+本示例将同一可编辑表达式的两个副本并排放置。两者均使用数学斜体 f (U+1D453)、下标 1、上标 2，且字体为 Cambria Math，字号 72 点。倾斜的基数使差异在 PowerPoint 中可见。运行示例前请先安装 Cambria Math。
 
 ```java
 import com.aspose.slides.*;
@@ -617,15 +648,15 @@ try {
 }
 ```
 
-![Two editable expressions in PowerPoint with setAlignScripts set to false on the left and true on the right](aligned-scripts.png)
+![左侧 setAlignScripts 为 false、右侧为 true 的两个可编辑表达式截图](aligned-scripts.png)
 
-左侧，下标起始位置比上标更左，沿基数轮廓排列。右侧，两脚本水平对齐。
+左侧，下标起始位置更左，沿基数轮廓；右侧，两脚本水平对齐。
 
-## **添加定界符**
+## **添加分隔符**
 
-使用 [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) 将表达式置于定界符内。也可以为包含多个元素的定界符表达式设置分隔符字符。
+使用 [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) 将表达式放入分隔符中。对于包含多个元素的分隔符表达式，还可以设置分隔字符。
 
-![A delimiter expression containing x, y, and z separated by vertical bars](powerpoint-math-equations_13.png)
+![用竖线分隔 x、y、z 的分隔符表达式截图](powerpoint-math-equations_13.png)
 
 ```java
 import com.aspose.slides.*;
@@ -652,11 +683,11 @@ try {
 }
 ```
 
-### **定界符的大小和对齐**
+### **分隔符的尺寸与对齐**
 
-向 [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) 传入 `true` 使括号随高操作数伸长，或传入 `false` 保持正常大小。使用 [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) 并选择两种 [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) 之一。`Centered` 将括号在数学轴上居中，对齐于等号中线；`Match` 使其与所围内容对齐。两种设置仅影响定界符本身，内部表达式保持不变。
+向 [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) 传入 `true`，使括号随高大的操作数伸展；传入 `false` 则保持常规大小。使用 [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) 并配合 [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) 的两种取值之一。`Centered` 将括号居中于数学轴（通过等号中线），`Match` 将其与所包含内容对齐。两者仅影响分隔符本身，内部表达式保持不变。
 
-示例将分数放在 `x` 的指数位置，使表达式在基线以上的延伸大于基线以下。四个方程均使用相同的括号和字体设置。
+示例将分数放在 `x` 的指数位置，使表达式在基线以上的延伸大于基线以下。四个公式均使用相同的括号和字体设置。
 
 ```java
 import com.aspose.slides.*;
@@ -685,15 +716,15 @@ try {
 }
 ```
 
-在 PowerPoint 中比较各行可见伸长效果。顶部行的括号随指数伸长，两种形状表现相同。底部行关闭伸长。左侧较小的括号（`Centered`）与等号对齐，右侧（`Match`）则在表达式上方更高。
+在 PowerPoint 中比较上下两行即可看到效果。上行中，括号因指数而伸展，左右两种形状看起来相同。下行中关闭伸展，左侧的 `Centered` 括号与等号对齐，右侧的 `Match` 括号则在表达式上方更高。
 
-![Four equations in PowerPoint with delimiter growth enabled above and disabled below, and Centered on the left and Match on the right](delimiter-sizing.png)
+![四个公式的截图，展示了括号在上行伸展、下行不伸展，以及左侧 Centered、右侧 Match 的区别](delimiter-sizing.png)
 
 ## **添加边框框**
 
-对分数调用 [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) 可为整个表达式加框。返回的 [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) 默认显示四条边。使用 [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-)、[setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-)、[setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-)、[setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) 可单独去除边。
+对分数调用 [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) 可为整个表达式加框。返回的 [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) 默认显示四条边。使用 [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-)、[setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-)、[setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-)、[setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) 可单独隐藏边。
 
-示例在一张幻灯片上放置同一分数的六个副本。为了显示抵消效果，隐藏四条边并将 `true` 传给 [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) 形成上升对角线 (↗)，或传给 [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) 形成下降对角线 (↘)。也可以使用 [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) 或 [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) 任意组合可见边。
+示例在同一幻灯片上放置同一分数的六个副本。为显示消除效果，隐藏所有四条边，并将 [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) 设为 `true` 以得到上升对角线 (↗)，或将 [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) 设为 `true` 以得到下降对角线 (↘)。也可以使用 [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) 或 [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) 并任意组合可见的边。
 
 ```java
 import com.aspose.slides.*;
@@ -738,24 +769,24 @@ try {
 }
 ```
 
-![Six editable fractions in PowerPoint. Top row: full border, bottom and left sides, rising diagonal. Bottom row: falling diagonal, horizontal strike, vertical strike with a full border.](border-box-fractions.png)
+![六个可编辑分数的截图：上排完整边框、下左边框并带上升对角线；下排下降对角线、水平划线、垂直划线并带完整边框](border-box-fractions.png)
 
-在该分数上，水平划线覆盖分数线。垂直划线穿过分子和分母，而周围边框仍可见。这些线装饰整个表达式。普通文本的删除线仅作用于文本运行中的字符。重新打开 PowerPoint 后，仍可独立编辑分子和分母。
+在此分数上，水平划线与分数线重叠。垂直划线穿过分子和分母，而周围的边框仍可见。这些线装饰整个表达式。普通文字的删除线只作用于文本运行中的字符。重新打开 PowerPoint 后，仍可分别编辑分子和分母。
 
 ## **使用幻影元素控制可见性和布局**
 
-将表达式包装在 [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) 中，可独立控制其可见性以及对方程式布局的贡献。以下方法（位于 [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/)）控制相应行为：
+将表达式包装在 [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) 中，可独立控制其可见性以及对公式布局的空间贡献。[IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) 方法控制以下方面：
 
 | 方法 | 效果 |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | 传入 `false` 隐藏表达式。除非下列方法传入 `true`，否则其尺寸仍会影响布局。 |
-| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | 将表达式的水平宽度视为零，使邻近元素靠得更近。 |
-| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | 将其上升（基线以上的高度）视为零，可减少邻近元素上方预留的空间。 |
-| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | 将其下降（基线以下的深度）视为零，可使分数线或其他内容靠近下方邻近元素。 |
+| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | 传入 `false` 隐藏表达式。除非下面的方法也设为 `true`，否则其尺寸仍会参与布局。 |
+| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | 将表达式的水平宽度视为零，使相邻元素更靠近。 |
+| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | 将上升高度（基线以上的部分）视为零，可减少相邻元素上方保留的空间。 |
+| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | 将下降深度（基线以下的部分）视为零，可使分数线或其他内容更靠近下方的相邻元素。 |
 
-基线是普通数学字母所站立的参考线。隐藏内容并不会移除其尺寸，将尺寸视为零也不删除表达式。底层表达式仍可通过 [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--) 访问。将 `true` 传给 [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) 可再次显示该表达式，尺寸设置保持不变。
+基线是普通数学字母所在的参考线。隐藏内容并不移除其尺寸，将维度设为零也不删除表达式。底层表达式仍可通过 [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--) 访问。传入 `true` 到 [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) 可再次显示，维度设置保持不变。
 
-下面的示例创建了五个并排变体：一个可见分数、一个保留空间的隐藏分数，以及三个将某一维度设为零的隐藏分数。每个变体使用相同的外围表达式和 Cambria Math（24 点）。所有方程形状的顶部位置相同，以灰色参考线标记。将幻影放在外部分数的分子中，可更直观地观察垂直布局的变化。
+下面的示例创建了五种并排的变体：一个可见的分数、一个保留空间的隐藏分数，以及三个分别将宽度、上升或下降设为零的隐藏分数。每种变体使用相同的外围表达式和 Cambria Math，字号 24 点。所有公式形状的顶部位置相同，由灰色参考线标记。将幻影放在外部分数的分子中，可更直观地看到垂直布局的变化。
 
 ```java
 import com.aspose.slides.*;
@@ -824,13 +855,13 @@ try {
 }
 ```
 
-![Five equations in PowerPoint comparing a visible fraction, a hidden fraction that reserves space, and hidden fractions with ZeroWidth, ZeroAsc, or ZeroDesc enabled](math-phantom.png)
+![五个 PowerPoint 公式的比较截图，展示可见分数、保留空间的隐藏分数以及 ZeroWidth、ZeroAsc、ZeroDesc 版本](math-phantom.png)
 
-## **分组项**
+## **组合项**
 
-使用 [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) 在表达式上方或下方放置分组字符。可添加上下限为分组项标注。
+使用 [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) 在表达式上方或下方放置分组字符。可以为分组项添加极限标签。
 
-![The expression x plus y grouped with the label any text below it](powerpoint-math-equations_15.png)
+![带有标签“任意文本”的 x + y 分组表达式截图](powerpoint-math-equations_15.png)
 
 ```java
 import com.aspose.slides.*;
@@ -857,9 +888,9 @@ try {
 
 ## **格式化数学元素**
 
-仅在有助于澄清公式时使用格式化辅助方法。例如，[overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) 为数学元素上方添加横杠。
+仅在能提升公式可读性的情况下使用格式化助手。例如，使用 [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) 在数学元素上方添加横线。
 
-![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
+![带有上划线的数学表达式 ABC 的截图](powerpoint-math-equations_14.png)
 
 ```java
 import com.aspose.slides.*;
@@ -882,11 +913,11 @@ try {
 }
 ```
 
-### **格式化现有方程式中的文本**
+### **格式化现有公式中的文本**
 
-要格式化现有方程式中的全部文本，需遍历每个数学块的元素树。[IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) 仅返回直接子元素，需要递归调用以触及分数、脚本、根式及其他嵌套结构中的文本。检查当前元素及其子元素，以在元素为 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 时也将其包括在内。
+要对现有公式中的文本进行格式化，需要遍历每个数学块的元素树。[IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) 仅返回直接子元素，需递归调用以到达分数、上下标、根式以及其他嵌套结构内部的文本。检查当前元素及其子元素，以便在元素本身是 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) 时也进行处理。
 
-本示例假设 `input.pptx` 包含类似 `z = xᵢ / ∛y` 的方程，其中分数的分子含有下标，分母含有根式。仅处理块的顶层元素会遗漏分数内部的文本。示例在幻灯片文本框中查找数学部分，通过 [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) 访问其块，并使用 [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) 将每个文本元素的字体大小设置为 28 点（通过其 [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) 方法）。
+此示例假设 `input.pptx` 包含类似 `z = xᵢ / ∛y` 的公式，其中分数的分子包含下标，分母包含根式。仅处理块的顶层元素会遗漏分数内部的文本。示例在幻灯片文本框中查找数学部分，通过 [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) 访问其块，并使用 [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) 将每个文本元素的 [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) 方法返回的字体大小设为 28 磅。
 
 ```java
 import com.aspose.slides.*;
@@ -937,14 +968,14 @@ try {
 }
 ```
 
-保存的演示文稿在每个已处理方程式的每一级都包含更新后的文本格式，同时保留其文本内容和数学结构。
+保存的演示文稿在每个已处理公式的每一层都更新了文本格式，同时保留了文本内容和数学结构。
 
 ## **快速参考**
 
 | 任务 | 主要 API |
 | --- | --- |
 | 创建数学文本 | [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) |
-| 合并元素 | [IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) |
+| 组合元素 | [IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) |
 | 创建分数 | [IMathElement.divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) |
 | 添加上标或下标 | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
 | 添加函数 | [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-), [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) |
@@ -953,21 +984,21 @@ try {
 | 添加左侧脚本 | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | 添加求和和积分 | [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-), [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | 添加矩阵 | [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) |
-| 添加方程数组 | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
-| 添加定界符 | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
-| 添加横杠和边框 | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
-| 分组项 | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
+| 添加公式数组 | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
+| 添加分隔符 | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
+| 添加横线和边框 | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
+| 组合项 | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
 
 ## **常见问题**
 
-**我可以编辑现有的 PowerPoint 方程式吗？**
+**我可以编辑已有的 PowerPoint 公式吗？**
 
 可以。打开演示文稿，找到包含 [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) 的形状，调用 [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--)，并更新该段落中的数学块。
 
-**方程式是否保存为可编辑的 PowerPoint 数学内容？**
+**公式会以可编辑的 PowerPoint 数学形式保存吗？**
 
-是的。保存为 PPTX 时，Aspose.Slides 将方程式写入可编辑的 Office 数学内容。
+会。保存为 PPTX 时，Aspose.Slides 会将公式写入为可编辑的 Office 数学内容。
 
-**我可以将方程式导出为 LaTeX 吗？**
+**我可以将公式导出为 LaTeX 吗？**
 
-可以。首先从其 [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/) 获取 [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/)，然后调用 [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) 直接导出。完整示例请参阅 [从演示文稿中导出数学方程（Java）](/slides/zh/java/exporting-math-equations/#export-math-equations-to-latex)。
+可以。从其 [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/) 获取 [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/)，并调用 [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) 直接导出。完整示例请参阅 [Export Math Equations from Presentations in Java](/slides/zh/java/exporting-math-equations/#export-math-equations-to-latex)。
