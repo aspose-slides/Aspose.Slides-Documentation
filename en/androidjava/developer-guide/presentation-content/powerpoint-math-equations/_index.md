@@ -405,6 +405,46 @@ try {
 
 ![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
 
+### **Set Matrix Row and Column Spacing**
+
+The example creates a 2 × 2 matrix of fractions with a minimum column width of 48 points, a column gap of 12 points, and a row gap of 1.5 lines.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IAutoShape shape = slide.getShapes().addMathShape(20, 40, 300, 180);
+    IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+
+    MathMatrix matrix = new MathMatrix(2, 2);
+    matrix.set_Item(0, 0, new MathematicalText("1").divide("2"));
+    matrix.set_Item(0, 1, new MathematicalText("1").divide("3"));
+    matrix.set_Item(1, 0, new MathematicalText("2").divide("3"));
+    matrix.set_Item(1, 1, new MathematicalText("3").divide("4"));
+
+    matrix.setMinColumnWidth(960);
+    matrix.setColumnGapRule(MathSpacingRules.Exactly);
+    matrix.setColumnGap(240);
+    matrix.setRowGapRule(MathSpacingRules.Multiple);
+    matrix.setRowGap(3);
+
+    portion.getMathParagraph().add(new MathBlock(matrix));
+
+    presentation.save("matrix-spacing.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+[setMinColumnWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) sets the minimum width of each column in twips (20 twips = 1 point). [setColumnGap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnGap-long-) adds space between adjacent columns. Both contribute to the distance from the start of one column to the start of the next.
+
+[setColumnGapRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) and [setRowGapRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setRowGapRule-int-) select the [MathSpacingRules](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathspacingrules/) value for each direction. With `Exactly`, both gap values are measured in twips. With `Multiple`, each unit passed to `setColumnGap` represents 0.5 em, and each unit passed to [setRowGap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setRowGap-long-) represents half a line. The other column spacing rules ignore the value passed to `setColumnGap`.
+
+These settings apply within the matrix. Paragraph spacing controls the surrounding text layout. For rows within an equation array, see [Configure Row Spacing](#configure-row-spacing).
+
 ## **Add Equation Arrays**
 
 Use [toMathArray](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toMathArray--) when you need aligned equations or a vertical stack of expressions.

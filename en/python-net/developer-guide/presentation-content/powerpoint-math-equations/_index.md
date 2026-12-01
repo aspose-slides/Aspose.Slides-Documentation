@@ -366,6 +366,34 @@ with slides.Presentation("matrix.pptx") as presentation:
 
 ![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
 
+### **Set Matrix Row and Column Spacing**
+
+The example opens the 2 × 2 matrix of fractions in [fraction-matrix.pptx](fraction-matrix.pptx) and sets a minimum column width of 48 points, a column gap of 12 points, and a row gap of 1.5 lines.
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation("fraction-matrix.pptx") as presentation:
+    shape = presentation.slides[0].shapes[0]
+    portion = shape.text_frame.paragraphs[0].portions[0]
+    matrix = portion.math_paragraph[0][0]
+
+    matrix.min_column_width = 960
+    matrix.column_gap_rule = math.MathSpacingRules.EXACTLY
+    matrix.column_gap = 240
+    matrix.row_gap_rule = math.MathSpacingRules.MULTIPLE
+    matrix.row_gap = 3
+
+    presentation.save("matrix-spacing.pptx", slides.export.SaveFormat.PPTX)
+```
+
+[min_column_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/min_column_width/) sets the minimum width of each column in twips (20 twips = 1 point). [column_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap/) adds space between adjacent columns. Both contribute to the distance from the start of one column to the start of the next.
+
+[column_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap_rule/) and [row_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap_rule/) select the [MathSpacingRules](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathspacingrules/) value for each direction. With `EXACTLY`, both gap values are measured in twips. With `MULTIPLE`, each unit of `column_gap` represents 0.5 em, and each unit of [row_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap/) represents half a line. The other column spacing rules ignore `column_gap`.
+
+These settings apply within the matrix. Paragraph spacing controls the surrounding text layout. For rows within an equation array, see [Configure Row Spacing](#configure-row-spacing).
+
 ## **Add Equation Arrays**
 
 Use [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) when you need aligned equations or a vertical stack of expressions.
