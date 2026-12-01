@@ -378,6 +378,44 @@ presentation.Save("updated-matrix.pptx", SaveFormat.Pptx);
 
 ![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
 
+### **Set Matrix Row and Column Spacing**
+
+The example creates a 2 × 2 matrix of fractions with a minimum column width of 48 points, a column gap of 12 points, and a row gap of 1.5 lines.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var shape = slide.Shapes.AddMathShape(20, 40, 300, 180);
+var portion = (IMathPortion)shape.TextFrame.Paragraphs[0].Portions[0];
+
+var matrix = new MathMatrix(2, 2);
+matrix[0, 0] = new MathematicalText("1").Divide("2");
+matrix[0, 1] = new MathematicalText("1").Divide("3");
+matrix[1, 0] = new MathematicalText("2").Divide("3");
+matrix[1, 1] = new MathematicalText("3").Divide("4");
+
+matrix.MinColumnWidth = 960;
+matrix.ColumnGapRule = MathSpacingRules.Exactly;
+matrix.ColumnGap = 240;
+matrix.RowGapRule = MathSpacingRules.Multiple;
+matrix.RowGap = 3;
+
+portion.MathParagraph.Add(new MathBlock(matrix));
+
+presentation.Save("matrix-spacing.pptx", SaveFormat.Pptx);
+```
+
+[MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) sets the minimum width of each column in twips (20 twips = 1 point). [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) adds space between adjacent columns. Both contribute to the distance from the start of one column to the start of the next.
+
+[ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) and [RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) select the [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) value for each direction. With `Exactly`, both gap values are measured in twips. With `Multiple`, each unit of `ColumnGap` represents 0.5 em, and each unit of [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) represents half a line. The other column spacing rules ignore `ColumnGap`.
+
+These settings apply within the matrix. Paragraph spacing controls the surrounding text layout. For rows within an equation array, see [Configure Row Spacing](#configure-row-spacing).
+
 ## **Add Equation Arrays**
 
 Use [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) when you need aligned equations or a vertical stack of expressions.
