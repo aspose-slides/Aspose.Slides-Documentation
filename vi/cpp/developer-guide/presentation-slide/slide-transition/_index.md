@@ -1,33 +1,33 @@
 ---
-title: Quản lý hiệu ứng chuyển slide trong bản trình bày bằng C++
-linktitle: Hiệu ứng chuyển slide
+title: Quản lý chuyển đổi slide trong bản trình bày bằng C++
+linktitle: Chuyển đổi Slide
 type: docs
 weight: 80
 url: /vi/cpp/slide-transition/
 keywords:
-- hiệu ứng chuyển slide
-- thêm hiệu ứng chuyển slide
-- áp dụng hiệu ứng chuyển slide
-- hiệu ứng chuyển slide nâng cao
-- hiệu ứng Morph
-- kiểu chuyển
-- hiệu ứng chuyển
+- chuyển đổi slide
+- thêm chuyển đổi slide
+- áp dụng chuyển đổi slide
+- chuyển đổi slide nâng cao
+- chuyển đổi Morph
+- loại chuyển đổi
+- hiệu ứng chuyển đổi
 - PowerPoint
 - OpenDocument
 - bản trình bày
 - C++
 - Aspose.Slides
-description: "Áp dụng hiệu ứng chuyển slide, cấu hình tự động chuyển tiếp slide, và tùy chỉnh Morph và các hiệu ứng chuyển khác với Aspose.Slides cho C++."
+description: "Áp dụng chuyển đổi slide, cấu hình tự động tiến slide, và tùy chỉnh Morph cùng các hiệu ứng chuyển đổi khác với Aspose.Slides cho C++."
 ---
 ## **Tổng quan**
 
-Hiệu ứng chuyển slide kiểm soát cách các slide xuất hiện trong một buổi chiếu slide. Với Aspose.Slides cho C++, bạn có thể chọn một hiệu ứng chuyển cho mỗi slide, cấu hình việc chuyển tiếp bằng nhấp chuột hoặc bộ hẹn giờ, và điều chỉnh các tùy chọn riêng cho một hiệu ứng. Bài viết này sử dụng các ví dụ C++ để áp dụng hiệu ứng chuyển, đặt thời gian chuyển chính xác, quản lý thời gian slide, và tạo một hiệu ứng Morph giữa hai slide. Các ví dụ cũng cho thấy cách lưu cài đặt vào tệp PPTX.
+Hiệu ứng chuyển đổi slide kiểm soát cách các slide xuất hiện trong buổi trình chiếu. Với Aspose.Slides cho C++, bạn có thể chọn một hiệu ứng chuyển đổi cho mỗi slide, cấu hình việc chuyển tiếp bằng cú nhấp chuột hoặc bộ hẹn giờ, và điều chỉnh các tùy chọn riêng cho mỗi hiệu ứng. Bài viết này sử dụng các ví dụ C++ để áp dụng chuyển đổi, đặt thời lượng chuyển đổi chính xác, quản lý thời gian slide, và tạo một chuyển đổi Morph giữa hai slide. Các ví dụ cũng cho thấy cách lưu cài đặt vào tệp PPTX.
 
-## **Thêm hiệu ứng chuyển slide**
+## **Thêm chuyển đổi slide**
 
-Để áp dụng một hiệu ứng chuyển, tải một bản trình bày bằng lớp [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) và truy cập cài đặt chuyển của slide thông qua [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với một giá trị từ enumeration [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), sau đó lưu bản trình bày.
+Để áp dụng một chuyển đổi, tải một bản trình bày bằng lớp [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) và truy cập cài đặt chuyển đổi của slide thông qua [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với một giá trị từ enumeration [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), sau đó lưu bản trình bày.
 
-Ví dụ dưới đây áp dụng hiệu ứng Circle cho slide đầu tiên và hiệu ứng Comb cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
+Ví dụ dưới đây áp dụng chuyển đổi Circle cho slide đầu tiên và chuyển đổi Comb cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -60,11 +60,11 @@ else
 presentation->Dispose();
 ```
 
-## **Hiệu ứng Wheel**
+## **Chuyển đổi bánh xe**
 
-Phương thức [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) của [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) kiểm soát số sector tia radial sẽ tiết lộ slide đích. Gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với Wheel từ [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) trước khi truy cập [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) như [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
+Phương thức [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) của [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) điều khiển số sector tia radial sẽ hiển thị slide đích. Gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với Wheel từ [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) trước khi truy cập [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) dưới dạng [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
 
-Ví dụ này tạo hai cặp slide giống hệt nhau: một slide đen sau đó là một slide có hình chữ nhật màu vàng. Các slide đích sử dụng số spoke là 1 và 8, với tốc độ giống nhau được đặt qua [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) và thời lượng rõ ràng 8.000 miligiây được đặt qua [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) để dễ quan sát sự khác biệt.
+Ví dụ này tạo hai cặp slide giống hệt: một slide đen tiếp theo là một slide có hình chữ nhật màu vàng. Các slide đích sử dụng số sector 1 và 8, với cùng tốc độ được đặt qua [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) và thời lượng rõ ràng 8.000 mili giây được đặt qua [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) để dễ quan sát sự khác biệt.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Mở bản trình bày đầu ra trong PowerPoint và chạy buổi chiếu slide. Tiến từ slide 1 đến slide 2, sau đó từ slide 3 đến slide 4. Trong chế độ phát PowerPoint, số spoke đã xác nhận là 1 sẽ tiết lộ slide bằng một vòng quay theo chiều kim đồng hồ; số 8 sẽ tiết lộ nó qua tám sector radial đồng thời. Nội dung đích và thời gian chuyển đều giống nhau, vì vậy sự khác biệt chỉ là số sector tiết lộ.
+Mở bản trình chiếu đầu ra trong PowerPoint và chạy buổi trình chiếu. Tiến tới slide 2 từ slide 1, sau đó từ slide 4 từ slide 3. Trong chế độ phát lại của PowerPoint, số sector 1 hiển thị slide bằng một vòng quay theo chiều kim đồng hồ; số sector 8 hiển thị slide bằng tám sector đồng thời. Nội dung và thời gian chuyển đổi của các slide đích là giống nhau, vì vậy sự khác biệt duy nhất là số sector hiển thị.
 
-## **Fade Through Black với hiệu ứng Reveal**
+## **Đặt hướng Flythrough và Bounce**
 
-Đặt kiểu chuyển của slide đích thành Reveal, sau đó gọi [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) trên giao diện [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Ví dụ tạo một slide nguồn màu xanh ngọc và một slide đích màu san hô, sau đó sao chép cả hai để bạn có thể so sánh cùng một hiệu ứng hai giây với việc làm mờ qua màu đen bị tắt và bật.
+Trên slide đích, gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với `TransitionType::Flythrough` trước khi truy cập giá trị trả về bởi [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) dưới dạng [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/). Kiểu đã chọn xác định các cài đặt nào khả dụng. Gọi [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) với `In` hoặc `Out` từ [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) để chọn hướng di chuyển. Gọi [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) với `true` để thêm hiệu ứng nẩy.
+
+Ví dụ tạo một slide có hình chữ nhật và một slide có vòng tròn, sau đó sao chép cặp này. Cả hai chuyển đổi đều sử dụng hướng vào trong và kéo dài hai giây. Chỉ slide thứ hai có hiệu ứng nẩy.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Mở `flythrough.pptx` trong PowerPoint và nhấn **F5** để bắt đầu buổi trình chiếu. Tiến tới slide 2 từ slide 1 để xem chuyển động không nẩy, rồi tiến tới slide 4 từ slide 3 để xem chuyển động có nẩy. Hình ảnh tĩnh của slide chỉ hiển thị các hình dạng khi đứng yên.
+
+![Phát lại PowerPoint song song của chuyển đổi Flythrough vào trong không nẩy ở phía trái và có nẩy ở phía bên phải.](flythrough-bounce.gif)
+
+## **Fade Through Black với chuyển đổi Reveal**
+
+Đặt kiểu chuyển đổi của slide đích thành Reveal, sau đó gọi [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) trên giao diện [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Ví dụ tạo một slide nguồn màu xanh ngọc và một slide đích màu san hô, rồi sao chép cả hai để bạn có thể so sánh cùng một chuyển đổi hai giây với tính năng fade through black được tắt và bật.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Trong một buổi chiếu slide PowerPoint, tiến từ slide 1 đến slide 2. Màu xanh ngọc mờ trực tiếp sang màu san hô. Sau đó tiến từ slide 3 đến slide 4. Màn hình tạm thời tối gần đen trước khi slide màu san hô xuất hiện. Cả hai slide đều giữ nguyên màu nền gốc.
+Trong một buổi trình chiếu PowerPoint, tiến tới slide 2 từ slide 1. Slide xanh ngọc chuyển trực tiếp sang slide san hô. Sau đó tiến tới slide 4 từ slide 3. Màn hình tạm thời tối gần như đen trước khi slide san hô xuất hiện. Cả hai slide vẫn giữ màu nền gốc của chúng.
 
-Các hàng bên dưới hiển thị các khung hình từ PowerPoint mỗi nửa giây. So sánh khung hình ở giữa mỗi hàng để thấy hiệu ứng của cài đặt.
+Các hàng dưới đây hiển thị các khung hình PowerPoint tại khoảng nửa giây. So sánh khung giữa trong mỗi hàng để thấy hiệu ứng của cài đặt.
 
-![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![Phát lại PowerPoint với ThroughBlack tắt (trên) và bật (dưới). Chỉ hàng dưới đi qua màu gần đen.](reveal-through-black.png)
 
-## **Thêm hiệu ứng chuyển slide nâng cao**
+## **Thêm chuyển đổi slide nâng cao**
 
-Bạn có thể cấu hình thời gian một slide ở lại trên màn hình và liệu một cú nhấp chuột có chuyển tiếp buổi chiếu slide hay không. Các phương thức sau kiểm soát hành vi này:
+Bạn có thể cấu hình thời gian một slide ở trên màn hình và việc một cú nhấp chuột có chuyển tiếp buổi trình chiếu hay không. Các phương thức sau kiểm soát hành vi này:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) cho phép người xem tiến bằng cách nhấp chuột.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) bật chuyển tiếp tự động.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) chỉ định độ trễ trước khi chuyển tiếp tự động, tính bằng miligiây.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) cho phép người xem chuyển tiếp bằng cách nhấp chuột.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) kích hoạt chuyển tiếp tự động.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) chỉ định độ trễ trước khi chuyển tiếp tự động, tính bằng mili giây.
 
-Bật cả chuyển tiếp bằng nhấp chuột và bằng thời gian để người xem có thể tiến tiếp bằng nhấp chuột hoặc chờ bộ hẹn giờ. Để chỉ dùng bộ hẹn giờ, gọi [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) với `false`. Độ trễ kiểm soát thời điểm buổi chiếu slide chuyển tiếp; nó không đặt thời lượng của hiệu ứng chuyển hình.
+Bật cả chuyển tiếp bằng nhấp chuột và theo thời gian để người xem có thể di chuyển bằng một cú nhấp hoặc chờ bộ hẹn giờ. Để chỉ dùng bộ hẹn giờ, gọi [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) với `false`. Độ trễ điều khiển thời điểm buổi trình chiếu chuyển sang slide tiếp theo; nó không đặt thời lượng của hiệu ứng chuyển đổi trực quan.
 
-Ví dụ này gán các hiệu ứng khác nhau cho ba slide đầu và bật chuyển tiếp tự động sau 3, 5, và 7 giây tương ứng. Các slide cũng có thể được tiến bằng nhấp chuột. Sử dụng tệp `input.pptx` có ít nhất ba slide.
+Ví dụ này gán các hiệu ứng khác nhau cho ba slide đầu tiên và bật chuyển tiếp tự động sau 3, 5 và 7 giây tương ứng. Các slide cũng có thể được chuyển tiếp bằng cú nhấp chuột. Sử dụng tệp `input.pptx` có ít nhất ba slide.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-Để kiểm tra xem chuyển tiếp tự động có được bật hay không, gọi [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Một độ trễ được lưu riêng không đồng nghĩa với việc bộ hẹn giờ đang hoạt động.
+Để kiểm tra xem chuyển tiếp tự động có được bật hay không, gọi [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Một độ trễ được lưu không đồng nghĩa với việc bộ hẹn giờ đang hoạt động.
 
-Ví dụ tiếp theo mở tệp đã lưu ở trên, báo cáo mỗi bộ hẹn giờ đã bật, và tắt chuyển tiếp tự động cho các slide có độ trễ lớn hơn hai giây. Nó bật nhấp chuột cho những slide đó và lưu lại cài đặt đã cập nhật.
+Ví dụ tiếp theo mở tệp đã lưu ở trên, báo cáo mỗi bộ hẹn giờ đã bật, và vô hiệu hoá chuyển tiếp tự động cho các slide có độ trễ lớn hơn hai giây. Nó bật chuyển tiếp bằng nhấp chuột cho các slide đó và lưu lại cài đặt đã cập nhật.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -311,27 +368,27 @@ presentation->Save(u"adjusted-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Kiểm soát thời gian chuyển một cách chính xác**
+## **Kiểm soát thời gian chuyển đổi một cách chính xác**
 
-Sử dụng [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) để chỉ định độ dài chính xác của một hiệu ứng chuyển tính bằng miligiây. Phương thức [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) của slide cung cấp các cài đặt này qua [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
+Sử dụng [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) để chỉ định độ dài chính xác của một hiệu ứng chuyển đổi tính bằng mili giây. Phương thức [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) của slide cung cấp các cài đặt này thông qua [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
 
 | Phương thức | Mục đích |
 | --- | --- |
-| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Đặt thời lượng của chính hiệu ứng chuyển, tính bằng miligiây. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Đặt độ trễ trước khi slide tự động chuyển tiếp, tính bằng miligiây. Gọi [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) với `true` để kích hoạt bộ hẹn giờ này. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Chọn một danh mục tốc độ định sẵn từ [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium, hoặc Fast. Được sử dụng khi không có thời lượng rõ ràng được chỉ định. |
+| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Đặt thời lượng của hiệu ứng chuyển đổi tính bằng mili giây. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Đặt độ trễ trước khi slide tự động chuyển tiếp, tính bằng mili giây. Gọi [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) với `true` để kích hoạt bộ hẹn giờ này. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Chọn một danh mục tốc độ định sẵn từ [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium hoặc Fast. Thư viện này được dùng khi không có thời lượng chính xác được chỉ định. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) chỉ kiểm soát hiệu ứng chuyển; nó không quyết định thời gian slide vẫn hiển thị. Cấu hình độ trễ tự động chuyển riêng biệt. Khi không đặt thời lượng cụ thể, Aspose.Slides sẽ xác định thời lượng hiệu ứng dựa trên kiểu chuyển và giá trị trả về của [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) chỉ điều khiển hiệu ứng chuyển đổi; nó không quyết định thời gian slide vẫn hiển thị. Cấu hình độ trễ tự động chuyển tiếp riêng biệt. Khi không có thời lượng rõ ràng, Aspose.Slides sẽ xác định thời lượng hiệu ứng dựa trên kiểu chuyển đổi và giá trị trả về bởi [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Các thanh riêng biệt thể hiện thời lượng chuyển đổi 750‑ms và cài đặt tự động chuyển tiếp 5.000‑ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
+*Ví dụ chung này đặt mỗi slide có chuyển đổi Fade 750 ms và đồng thời bật tự động chuyển tiếp sau 5.000 ms. Thời lượng chuyển đổi chỉ ảnh hưởng đến hiệu ứng; tự động chuyển tiếp quyết định thời điểm rời slide. Các thanh này là biểu đồ minh hoạ, không phải một thời gian thực đo lường chung.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Áp dụng cùng một thời lượng cho mọi slide**
 
-Để duy trì tốc độ nhất quán, áp dụng cùng một hiệu ứng và thời lượng chính xác cho mọi slide. Ví dụ này tải `input.pptx`, chọn Fade từ [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), và đặt thời lượng 750 miligiây cho mỗi chuyển. Nó cũng bật chuyển tiếp tự động sau 5.000 miligiây và tắt chuyển tiếp bằng nhấp chuột, sau đó lưu kết quả dưới dạng PPTX.
+Để duy trì nhịp độ nhất quán, áp dụng cùng một hiệu ứng và thời lượng chính xác cho mọi slide. Ví dụ này tải `input.pptx`, chọn Fade từ [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), và đặt thời lượng mỗi chuyển đổi là 750 mili giây. Nó đồng thời bật tự động chuyển tiếp sau 5.000 mili giây và tắt chuyển tiếp bằng nhấp chuột, rồi lưu kết quả dưới dạng PPTX.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -354,7 +411,7 @@ for (auto&& slide : presentation->get_Slides())
     transition->set_Type(TransitionType::Fade);
     transition->set_Duration(750);
 
-    // Cấu hình tự động tiến tiếp độc lập với thời lượng hiệu ứng.
+    // Cấu hình tự động tiến slide một cách độc lập với thời lượng hiệu ứng.
     transition->set_AdvanceAfter(true);
     transition->set_AdvanceAfterTime(5000);
     transition->set_AdvanceOnClick(false);
@@ -365,9 +422,9 @@ presentation->Save(u"precise-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Đặt thời lượng khác nhau cho từng slide**
+### **Đặt thời lượng khác nhau cho các slide riêng lẻ**
 
-Các slide khác nhau có thể dùng thời lượng hiệu ứng khác nhau. Ví dụ, sử dụng một chuyển ngắn cho slide tiêu đề và một chuyển dài hơn cho phần giới thiệu chương. Ví dụ này đặt 500 miligiây cho slide đầu và 1.200 miligiây cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
+Các slide khác nhau có thể sử dụng thời lượng hiệu ứng khác nhau. Ví dụ, dùng một chuyển đổi ngắn cho slide tiêu đề và một chuyển đổi dài hơn cho slide giới thiệu phần. Ví dụ này đặt 500 ms cho slide đầu tiên và 1.200 ms cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -405,15 +462,15 @@ else
 presentation->Dispose();
 ```
 
-### **Phối hợp chuyển với đầu ra hoạt hình**
+### **Phối hợp chuyển đổi với đầu ra hoạt hình**
 
-Khi chuẩn bị một [animated GIF](/slides/vi/cpp/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/vi/cpp/export-to-html5/), hoặc [video](/slides/vi/cpp/convert-powerpoint-to-video/), đặt thời lượng chuyển chính xác trước khi xuất để khớp với tốc độ mong muốn. Ví dụ, sử dụng chuyển fade 600 miligiây giữa các cảnh, và điều chỉnh độ trễ chuyển của mỗi slide riêng biệt để cho phép thời gian cho phần thuyết minh hoặc nội dung.
+Khi chuẩn bị một [animated GIF](/slides/vi/cpp/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/vi/cpp/export-to-html5/), hoặc [video](/slides/vi/cpp/convert-powerpoint-to-video/), đặt thời lượng chuyển đổi chính xác trước khi xuất để phù hợp với nhịp độ dự định. Ví dụ, sử dụng fade 600 ms giữa các cảnh, và điều chỉnh độ trễ chuyển tiếp của mỗi slide riêng biệt để cho phép thời gian cho lời thuyết minh hoặc nội dung.
 
-Đối với GIF và video, đồng bộ tốc độ khung ảnh đầu ra với thời lượng hiệu ứng: 600 miligiây tương đương 18 khung ở 30 fps. Trong HTML5, bật chuyển động hoạt hình trong cài đặt xuất. Kiểm tra các hiệu ứng và tùy chọn thời gian được hỗ trợ của định dạng xuất đã chọn, và xem trước đầu ra để xác nhận đồng bộ.
+Đối với GIF và video, đồng bộ tốc độ khung hình đầu ra với thời lượng hiệu ứng: 600 ms tương đương 18 khung hình ở 30 fps. Trong HTML5, bật chuyển đổi hoạt hình trong cài đặt xuất. Kiểm tra các hiệu ứng và tùy chọn thời gian được hỗ trợ bởi định dạng xuất đã chọn, và xem trước đầu ra để xác nhận đồng bộ.
 
-### **Đọc thời lượng chuyển đã tồn tại**
+### **Đọc thời lượng chuyển đổi hiện có**
 
-Gọi [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) trước khi sửa đổi chuyển để xác định liệu có giá trị rõ ràng được lưu không. Giá trị `-1` nghĩa là không có thời lượng cụ thể; giá trị không âm chỉ thời lượng đã lưu tính bằng miligiây. Giá trị chưa đặt không phải là thời gian phát thực tế: Aspose.Slides sử dụng kiểu chuyển và giá trị trả về của [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) để xác định thời lượng đó. Đặt kiểu chuyển có thể khởi tạo thời lượng, vì vậy hãy kiểm tra cài đặt gốc trước.
+Gọi [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) trước khi thay đổi chuyển đổi để xác định có giá trị rõ ràng nào được lưu không. Giá trị `-1` nghĩa là không có thời lượng rõ ràng; một giá trị không âm chỉ thời lượng lưu tính bằng mili giây. Giá trị chưa được đặt không phải là thời gian phát lại đã tính: Aspose.Slides sử dụng kiểu chuyển đổi và giá trị trả về bởi [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) để xác định thời lượng đó. Đặt một kiểu chuyển đổi có thể khởi tạo thời lượng, vì vậy hãy kiểm tra cài đặt gốc trước.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -447,11 +504,11 @@ for (auto&& slide : presentation->get_Slides())
 presentation->Dispose();
 ```
 
-## **Hiệu ứng Morph**
+## **Chuyển đổi Morph**
 
-Hiệu ứng Morph hoạt hình các thay đổi giữa các đối tượng trên các slide liên tiếp. Để tạo một hiệu ứng Morph đơn giản, sao chép một slide, di chuyển hoặc thay đổi kích thước một đối tượng trên bản sao, và áp dụng hiệu ứng Morph cho slide thứ hai. Điều này cho phép các đối tượng tương ứng được hoạt hình từ trạng thái gốc sang trạng thái đã chỉnh sửa.
+Chuyển đổi Morph tạo hoạt ảnh cho các thay đổi giữa các đối tượng trên các slide liên tiếp. Để tạo một hiệu ứng Morph đơn giản, sao chép một slide, di chuyển hoặc thay đổi kích thước một đối tượng trên bản sao, và áp dụng chuyển đổi Morph cho slide thứ hai. Điều này cung cấp các đối tượng tương ứng để hoạt ảnh giữa trạng thái gốc và đã chỉnh sửa.
 
-Ví dụ sau tạo một slide có hình chữ nhật chứa văn bản, sao chép slide, và thay đổi vị trí và kích thước của hình chữ nhật trên bản sao. Sau đó chọn Morph từ enumeration [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) cho slide thứ hai. Mở tệp đã lưu trong một trình xem bản trình bày hỗ trợ Morph để xem hiệu ứng trong buổi chiếu slide.
+Ví dụ sau tạo một slide có hình chữ nhật chứa văn bản, sao chép slide, và thay đổi vị trí và kích thước của hình chữ nhật trên bản sao. Sau đó chọn Morph từ enumeration [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) cho slide thứ hai. Mở tệp đã lưu trong trình xem bản trình bày hỗ trợ Morph để xem hiệu ứng trong buổi trình chiếu.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,15 +550,15 @@ presentation->Dispose();
 
 ## **Các loại Morph Transition**
 
-Enumeration [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) kiểm soát cách Morph khớp và hoạt hình nội dung:
+Enumeration [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) kiểm soát cách Morph khớp và hoạt ảnh nội dung:
 
-- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) xem mỗi hình dạng như một đối tượng toàn bộ.
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) hoạt hình văn bản bằng cách khớp các từ khi có thể.
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) hoạt hình văn bản bằng cách khớp các ký tự khi có thể.
+- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) xem mỗi hình dạng như một đối tượng nguyên vẹn.
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) hoạt ảnh văn bản bằng cách khớp các từ khi có thể.
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) hoạt ảnh văn bản bằng cách khớp các ký tự khi có thể.
 
-Gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với Morph trước khi truy cập [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Giá trị trả về sẽ cung cấp giao diện [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), trong đó phương thức [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) chọn chế độ khớp.
+Gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với Morph trước khi truy cập [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Giá trị trả về cung cấp giao diện [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), phương thức [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) của nó chọn chế độ khớp.
 
-Ví dụ này mở bản trình bày được tạo trong phần trước và cấu hình slide thứ hai sử dụng hoạt hình Morph dựa trên từ.
+Ví dụ này mở bản trình bày được tạo ở phần trước và cấu hình slide thứ hai để sử dụng hoạt ảnh Morph dựa trên từ.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -547,11 +604,11 @@ else
 presentation->Dispose();
 ```
 
-## **Đặt các hiệu ứng chuyển**
+## **Đặt hiệu ứng chuyển đổi**
 
-Một số chuyển cung cấp các tùy chọn bổ sung, chẳng hạn như hướng hoặc việc hiệu ứng bắt đầu từ màn hình đen. Các tùy chọn khả dụng phụ thuộc vào kiểu chuyển đã chọn. Đặt kiểu trước, sau đó sử dụng giao diện thích hợp trả về bởi [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
+Một số chuyển đổi cung cấp các tùy chọn bổ sung, chẳng hạn như hướng hoặc việc hiệu ứng bắt đầu từ màn hình đen. Các tùy chọn khả dụng phụ thuộc vào kiểu chuyển đổi đã chọn. Đặt kiểu trước, sau đó sử dụng giao diện phù hợp trả về bởi [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
 
-Ví dụ dưới áp dụng chuyển Cut cho slide đầu tiên của `input.pptx`. Nó gọi [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) với `true` qua [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) để chuyển bắt đầu từ màn hình đen.
+Ví dụ sau áp dụng chuyển đổi Cut cho slide đầu tiên của `input.pptx`. Nó gọi [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) với `true` thông qua [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) để chuyển đổi bắt đầu từ màn hình đen.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -590,18 +647,18 @@ presentation->Dispose();
 
 ## **Câu hỏi thường gặp**
 
-**Tôi có thể kiểm soát tốc độ phát của một hiệu ứng chuyển slide không?**
+**Tôi có thể kiểm soát tốc độ phát lại của một chuyển đổi slide không?**
 
-Có. Ưu tiên sử dụng [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) khi bạn cần thời lượng hiệu ứng chính xác tính bằng miligiây. Sử dụng [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) khi một danh mục [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) đã định — Slow, Medium, hoặc Fast — là đủ và không có thời lượng rõ ràng được đặt. Các cài đặt này điều khiển hiệu ứng chuyển riêng biệt với độ trễ tự động chuyển.
+Có. Ưu tiên sử dụng [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) khi cần thời lượng hiệu ứng chính xác tính bằng mili giây. Sử dụng [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) khi một danh mục tốc độ định sẵn từ [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) (Slow, Medium, Fast) là đủ và không có thời lượng rõ ràng được đặt. Các cài đặt này điều khiển hiệu ứng chuyển đổi độc lập với độ trễ tự động chuyển tiếp.
 
-**Tôi có thể gắn âm thanh vào một hiệu ứng chuyển và lặp lại nó không?**
+**Tôi có thể gắn âm thanh vào một chuyển đổi và lặp lại nó không?**
 
-Có. Gán âm thanh nhúng bằng [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), gọi [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) với StartSound từ enumeration [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), và bật lặp lại bằng [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Âm thanh sẽ lặp lại cho đến sự kiện âm thanh tiếp theo trong buổi chiếu slide.
+Có. Gán âm thanh nhúng bằng [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), gọi [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) với StartSound từ enumeration [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), và bật lặp lại bằng [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Âm thanh sẽ lặp cho đến sự kiện âm thanh tiếp theo trong buổi trình chiếu.
 
-**Cách nhanh nhất để áp dụng cùng một hiệu ứng chuyển cho mọi slide là gì?**
+**Cách nhanh nhất để áp dụng cùng một chuyển đổi cho mọi slide là gì?**
 
-Duyệt qua bộ sưu tập trả về bởi phương thức [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) của bản trình bày và gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với cùng một giá trị cho mỗi slide. Đặt bất kỳ thời gian và tùy chọn hiệu ứng nào trong cùng một vòng lặp để duy trì hành vi nhất quán giữa các slide.
+Lặp qua bộ sưu tập trả về bởi phương thức [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) của bản trình bày và gọi [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) với cùng một giá trị cho mỗi slide. Đặt bất kỳ tùy chọn thời gian và hiệu ứng nào trong cùng một vòng lặp để duy trì hành vi nhất quán trên tất cả các slide.
 
-**Làm sao tôi kiểm tra được hiệu ứng chuyển hiện đang được đặt trên một slide?**
+**Làm sao tôi kiểm tra được chuyển đổi hiện tại được đặt trên một slide?**
 
-Gọi [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) trên đối tượng chuyển trả về bởi phương thức [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) của slide. Nó trả về một giá trị từ enumeration [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None có nghĩa là không có hiệu ứng chuyển nào được áp dụng.
+Gọi [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) trên đối tượng chuyển đổi trả về bởi phương thức [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) của slide. Phương thức này trả về một giá trị từ enumeration [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); giá trị None nghĩa là không có hiệu ứng chuyển đổi nào được áp dụng.

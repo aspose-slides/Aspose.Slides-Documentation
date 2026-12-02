@@ -1,5 +1,5 @@
 ---
-title: Diaátmenetek kezelése prezentációkban Python segítségével
+title: Diaátmenetek kezelése prezentációkban Python használatával
 linktitle: Diaátmenet
 type: docs
 weight: 90
@@ -11,23 +11,23 @@ keywords:
 - fejlett diaátmenet
 - Morph átmenet
 - átmenettípus
-- átmeneti effektus
+- átmeneti hatás
 - PowerPoint
 - OpenDocument
 - prezentáció
 - Python
 - Aspose.Slides
-description: "Diaátmenetek alkalmazása, automatikus dia előrehaladás beállítása, valamint a Morph és egyéb átmeneti effektusok testreszabása az Aspose.Slides for Python via .NET segítségével."
+description: "Alkalmazza a diaátmeneteket, állítsa be az automatikus diaelőrehaladást, és testre szabja a Morph és egyéb átmeneti hatásokat az Aspose.Slides for Python via .NET használatával."
 ---
 ## **Áttekintés**
 
-Diaátmenetek szabályozzák, hogy a diák hogyan jelennek meg egy diavetítés során. Az Aspose.Slides for Python via .NET segítségével kiválaszthatja az átmeneti effektust minden egyes diára, beállíthatja az előrehaladást egérkattintással vagy időzítővel, és módosíthatja az effektusra jellemző beállításokat. Ez a cikk Python‑példákat használ a átmenetek alkalmazására, a pontos átmeneti időtartamok beállítására, a diaidőzítés kezelésére, és a Morph átmenet létrehozására két dia között. A példák azt is bemutatják, hogyan kell elmenteni a beállításokat PPTX fájlba.
+A diaátmenetek szabályozzák, hogyan jelennek meg a diák egy diavetítés során. Az Aspose.Slides for Python via .NET segítségével minden diára kiválaszthat egy átmeneti hatást, beállíthatja a haladást egérkattintással vagy időzítővel, és módosíthatja az adott hatáshoz tartozó beállításokat. Ez a cikk Python példákat mutat be az átmenetek alkalmazására, pontos átmeneti időtartamok beállítására, diaidőzítés kezelésére, valamint két dia közötti Morph átmenet létrehozására. A példák azt is bemutatják, hogyan menthetők a beállítások PPTX fájlba.
 
 ## **Diaátmenet hozzáadása**
 
-Az átmenet alkalmazásához töltse be a bemutatót a [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) osztállyal, és érje el a dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) tulajdonságát. Állítsa be a [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) felsorolt értéke közül, majd mentse a bemutatót.
+Egy átmenet alkalmazásához töltse be a prezentációt a [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) osztállyal, és érje el a dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) tulajdonságát. Állítsa be a [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) felsorolás egyik elemére, majd mentse a prezentációt.
 
-Az alábbi példa kör (Circle) átmenetet alkalmaz az első diára, és Comb átmenetet a másodikra. Használjon egy legalább két diát tartalmazó `input.pptx` fájlt.
+Az alábbi példa egy Circle átmenetet alkalmaz az első diára és egy Comb átmenetet a másodjára. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
 
 ```python
 import aspose.slides as slides
@@ -44,9 +44,9 @@ with slides.Presentation("input.pptx") as presentation:
 
 ## **Kerékátmenet**
 
-[spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) tulajdonság a [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) osztályban szabályozza, hogy hány sugárirányú szektor fedje fel a cél diát. Állítsa a dia átmenetének [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét WHEEL‑re a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑ból, mielőtt a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) értékét [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/)‑ként elérné.
+A [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) tulajdonság a [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) osztályban szabályozza, hány sugárirányú szektor fedje fel a céldiát. Állítsa a dia [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét WHEEL-re a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑ből, mielőtt a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/)‑t a [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/)‑ként elérné.
 
-Ez a példa két azonos diáspárt hoz létre: egy fekete diát, amelyet egy arany téglalappal rendelkező dia követ. A cél diák 1 és 8 sugárszámmal rendelkeznek, ugyanazzal a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) beállítással és egy 8 000 milliszekundumos [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) értékkel, hogy a különbség könnyen megfigyelhető legyen.
+Ez a példa két azonos dia‑párt hoz létre: egy fekete diát, amelyet egy arany téglalapú dia követ. A céldiák 1 és 8 szegmensű kerékértéket használnak, ugyanazzal a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/)‑vel és 8 000 milliszekundumos explicit [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/)‑val, a különbség könnyen megfigyelhető legyen.
 
 ```python
 import aspose.slides as slides
@@ -82,11 +82,45 @@ with slides.Presentation() as presentation:
     presentation.save("wheel-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Nyissa meg a kimeneti bemutatót PowerPointban, és indítsa el a diavetítést. Haladjon az 1. diáról a 2.-re, majd a 3.-ról a 4.-re. PowerPoint lejátszás során az 1 sugár helyes száma egy óramutató járásával megegyező mozdulattal mutatja fel a diát; a 8 sugár helyes száma nyolc sugárszektor egyszerre fed fel. A cél tartalom és az átmenet időzítése azonos, így a különbség a felfedési szektorok száma.
+Nyissa meg a kimeneti prezentációt a PowerPointban, és indítsa el a diavetítést. Haladjon az 1‑es diáról a 2‑esre, majd a 3‑asról a 4‑esre. A PowerPoint lejátszásában az 1‑es szegmens értéke egy óramutató járásával megegyező széllel fed fel; a 8‑as érték nyolc sugárirányú szektorral egyszerre. A tartalom és az időzítés azonos, a különbség csak a felfedési szektorok száma.
 
-## **Feketével való áttűnés a Reveal átmenettel**
+## **Átmenet irányának és visszapattanás beállítása**
 
-Állítsa a cél dia átmenetének [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét Reveal‑re, majd állítsa be a [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) tulajdonságot a létrejött [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/) objektumban. A példa egy türkiz forrás diát és egy korall cél diát hoz létre, majd klónozza a párost. Mindkét pár ugyanazt a két másodperces Reveal átmenetet használja. Csak a második pár feketével történő áttűnést alkalmaz.
+A céldián állítsa a [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét a [TransitionType.FLYTHROUGH](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑re, mielőtt a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/)‑t a [FlyThroughTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/)‑ként elérné. A kiválasztott típus határozza meg, mely beállítások érhetők el. Állítsa a [direction](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/direction/)‑t `IN` vagy `OUT` értékre a [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitioninoutdirectiontype/)‑ből, a mozgás irányának meghatározásához. Engedélyezze a [has_bounce](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/has_bounce/)‑t a visszapattanás hozzáadásához.
+
+A példa egy téglalappal és egy körrel ellátott diát hoz létre, majd klónozza a párt. Mindkét átmenet befelé irányul, és két másodpercig tart. Csak a második rendelkezik visszapattanással.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    source = presentation.slides[0]
+    destination = presentation.slides.add_empty_slide(source.layout_slide)
+    source.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 50, 100, 240, 150)
+    destination.shapes.add_auto_shape(slides.ShapeType.ELLIPSE, 380, 200, 200, 200)
+
+    presentation.slides.add_clone(source)
+    destination_with_bounce = presentation.slides.add_clone(destination)
+
+    for slide, has_bounce in ((destination, False), (destination_with_bounce, True)):
+        transition = slide.slide_show_transition
+        transition.type = slides.slideshow.TransitionType.FLYTHROUGH
+        transition.duration = 2000
+
+        flythrough = transition.value
+        flythrough.direction = slides.slideshow.TransitionInOutDirectionType.IN
+        flythrough.has_bounce = has_bounce
+
+    presentation.save("flythrough.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Nyissa meg a `flythrough.pptx` fájlt a PowerPointban, és nyomja meg az **F5**‑öt a diavetítés indításához. Haladjon az 1‑es diáról a 2‑esre, hogy a visszapattanás nélküli mozgást lássa, majd a 3‑asról a 4‑esre a visszapattanással. A statikus diaképek csak a nyugalmi alakzatokat mutatják.
+
+![Az inwards Flythrough átmenet bal oldalon visszapattanás nélkül, jobb oldalon visszapattanással.](flythrough-bounce.gif)
+
+## **Fekete átfedés a Reveal átmenettel**
+
+Állítsa a céldia [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét Reveal‑re, majd a kapott [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/) objektumon állítsa be a [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/)‑t. A példa egy türkiz forrándiát és egy korall céldiát hoz létre, majd klónozza a párt. Mindkét pár ugyanazt a kétszekundumos Reveal átmenetet használja. Csak a második pár halványít a fekete felé.
 
 ```python
 import aspose.slides as slides
@@ -123,23 +157,23 @@ with slides.Presentation() as presentation:
     presentation.save("reveal-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Nyissa meg a `reveal-transitions.pptx` fájlt PowerPointban, és indítsa el a diavetítést. Haladjon az 1. diáról a 2.-re, hogy lássa, ahogy a türkiz közvetlenül a korallba olvad. Ezután lépjen a 3. diáról a 4.-re. A képernyő röviden majdnem feketévé sötétedik, mielőtt a korall dia megjelenik. Mindkét dia megtartja eredeti háttérszínét.
+Nyissa meg a `reveal-transitions.pptx` fájlt a PowerPointban, és indítsa el a diavetítést. Haladjon az 1‑es diáról a 2‑esre, hogy a türkiz közvetlenül a korallba olvadjon. Ezután haladjon a 3‑asról a 4‑esre. A képernyő röviden majdnem fekete lesz, mielőtt a korall dia megjelenik. Mindkét dia megtartja eredeti háttérszínét.
 
-A lenti sorok fél másodpercenkénti PowerPoint‑képkockákat mutatnak. Hasonlítsa össze minden sor középső képkockáját, hogy lássa a beállítás hatását.
+Az alábbi sorok fél másodperces intervallumokban mutatják a PowerPoint képkockáit. Hasonlítsa össze minden sor középső képkockáját a beállítás hatásának megfigyeléséhez.
 
-![PowerPoint lejátszás a through_black letiltva (felül) és engedélyezve (alul). Csak az alsó sor halad át a közel fekete színűn.](reveal-through-black.png)
+![PowerPoint lejátszás a through_black letiltásával (felül) és engedélyezésével (alul). Csak az alsó sor halad át a közelfeketébe.](reveal-through-black.png)
 
-## **Fejlett diaátmenet hozzáadása**
+## **Speciális diaátmenet hozzáadása**
 
-Beállíthatja, hogy egy dia mennyi ideig maradjon a képernyőn, és hogy egérkattintás léptesse‑e előre a diavetítést. A következő tulajdonságok szabályozzák ezt a viselkedést:
+Beállíthatja, mennyi ideig marad egy dia a képernyőn, és hogy egérkattintás vagy időzítő lépjen-e tovább a diavetítést. Az alábbi tulajdonságok szabályozzák ezt a viselkedést:
 
 - [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) lehetővé teszi a néző számára, hogy egérkattintással lépjen tovább.
-- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) automatikus előrehaladást tesz lehetővé.
-- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) megadja az automatikus előrehaladás késleltetését ezredmásodpercben.
+- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) engedélyezi az automatikus előrehaladást.
+- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) adja meg az automatikus előrehaladás késleltetését milliszekundumban.
 
-Engedélyezze mind a kattintással, mind az időzített előrehaladást, hogy a néző kattintással léphessen tovább vagy a timerre várjon. Ha csak a timert szeretné használni, állítsa a [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) értékét `False`‑ra. A késleltetés szabályozza, mikor lép tovább a diavetítés; nem határozza meg a vizuális átmenet effektus időtartamát.
+Engedélyezze mind a kattintásos, mind az időzített előrehaladást, hogy a néző vagy kattintással, vagy a timerrel léphessen tovább. Ha csak az időzítőt kívánja használni, állítsa az [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/)‑t `False`‑ra. A késleltetés azt szabályozza, mikor lép tovább a diavetítés; nem a vizuális átmenet időtartamát állítja be.
 
-Ez a példa különböző effektusokat rendel az első három diához, és automatikus előrehaladást engedélyez 3, 5 és 7 másodperc után, rendre. Egérkattintással is léphet tovább ezeken a diákon. Használjon egy legalább három diát tartalmazó `input.pptx` fájlt.
+Ez a példa különböző hatásokat rendel az első három diához, és 3, 5 és 7 másodperc után engedélyezi az automatikus előrehaladást. Egérkattintással is elő lehet lépni. Használjon egy `input.pptx` fájlt, amely legalább három diát tartalmaz.
 
 ```python
 import aspose.slides as slides
@@ -169,9 +203,9 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least three slides.")
 ```
 
-A timed előrehaladás engedélyezésének ellenőrzéséhez olvassa ki a [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) értékét. Egy tárolt késleltetés önmagában nem jelzi, hogy a timer aktív.
+Az időzített előrehaladás engedélyezésének ellenőrzéséhez olvassa a [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) értékét. A tárolt késleltetés önmagában nem jelzi, hogy a timer aktív-e.
 
-A következő példa megnyitja a fent mentett fájlt, jelentést készít minden engedélyezett timer‑ről, és letiltja az automatikus előrehaladást azoknál a diáknál, ahol a késleltetés nagyobb mint két másodperc. Ezeknél a diáknál engedélyezi az egérkattintást, majd elmenti a módosított beállításokat.
+A következő példa megnyitja az előbb mentett fájlt, jelent minden engedélyezett timert, és letiltja az automatikus előrehaladást azoknál a diákon, amelyek késleltetése több mint két másodperc. Ezeknél a diáknál engedélyezi a kattintást, és elmenti a módosított beállításokat.
 
 ```python
 import aspose.slides as slides
@@ -192,25 +226,25 @@ with slides.Presentation("advanced-transitions.pptx") as presentation:
 
 ## **Az átmenet időzítésének pontos szabályozása**
 
-A [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) segítségével adható meg egy átmeneti effektus pontos hossza ezredmásodpercben. A dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) tulajdonsága ezeket a beállításokat a [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/) objektumon keresztül teszi elérhetővé:
+Használja a [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/)‑t egy átmeneti hatás pontos hosszának meghatározásához milliszekundumban. A dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) tulajdonsága ezeket a beállításokat a [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/) objektumon keresztül teszi elérhetővé:
 
-| Tulajdonság | Cél |
+| Tulajdonság | Leírás |
 | --- | --- |
-| [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Beállítja az átmeneti effektus tényleges időtartamát ezredmásodpercben. |
-| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Beállítja a késleltetést, mielőtt a dia automatikusan előrehalad, ezredmásodpercben. Engedélyezze a [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) a timer aktiválásához. |
-| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Kiválaszt egy előre definiált sebesség kategóriát a [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/)-ból: SLOW, MEDIUM vagy FAST. Akkor használatos, ha nincs megadva konkrét időtartam. |
+| [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Az átmeneti hatás tényleges időtartama milliszekundumban. |
+| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Az időzített előrehaladás késleltetése milliszekundumban. A [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) aktiválásával működik a timer. |
+| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Előre definiált sebességkategória kiválasztása a [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/)‑ből: SLOW, MEDIUM vagy FAST. Akkor használatos, ha nincs pontos időtartam megadva. |
 
-[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) csak az átmeneti effektust szabályozza; nem határozza meg, mennyi ideig marad látható a dia. A automatikus előrehaladás késleltetését külön kell beállítani. Ha nincs explicit időtartam megadva, az Aspose.Slides a transition type‑ból és a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) értékből határozza meg a hatás időtartamát.
+A [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) csak az átmeneti hatást szabályozza; nem határozza meg, mennyi ideig marad a dia látható. Az automatikus előrehaladás késleltetését külön kell beállítani. Ha nincs explicit időtartam megadva, az Aspose.Slides az átmenet típusát és a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) értékét használja a hatás időtartamának meghatározásához.
 
 <!-- visual-explanation:slide-transition:start -->
-[![Külön sávok jelzik a 750 ms átmeneti időtartamot és az 5 000 ms automatikus előrehaladási beállítást.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Különálló sávok mutatják a 750 ms átmeneti időtartamot és az 5 000 ms automatikus előrehaladási beállítást.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*The shared example gives each slide a 750‑ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
+*A megosztott példa minden diához 750 ms Fade átmenetet ad, és külön engedélyezi az automatikus előrehaladást 5 000 ms‑nél. Az átmeneti időtartam a hatást szabályozza; az előrehaladás azt, mikor hagyjuk el a diát. Ezek a sávok séma beállítások, nem egy mért, összesített idővonal.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Ugyanazon időtartam alkalmazása minden diára**
+### **Ugyanazon időtartam alkalmazása minden dia**
 
-Az egységes ritmus érdekében ugyanazt az effektust és pontos időtartamot alkalmazza minden diára. Ez a példa betölti az `input.pptx`‑et, a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑ból a Fade‑ot választja, és minden átmenetnek 750 milliszekundumos időtartamot ad. Külön engedélyezi az automatikus előrehaladást 5 000 milliszekundum után, letiltja a kattintásos előrehaladást, majd PPTX‑ként elmenti az eredményt.
+Az egységes tempó érdekében alkalmazza ugyanazt a hatást és pontos időtartamot minden diához. Ez a példa betölti a `input.pptx` fájlt, a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑ból a Fade‑t választja, és minden átmenetnek 750 milliszekundumos időtartamot ad. Külön engedélyezi az automatikus előrehaladást 5 000 milliszekundum után, és letiltja a kattintásos előrehaladást, majd a végeredményt PPTX‑ként menti.
 
 ```python
 import aspose.slides as slides
@@ -221,7 +255,7 @@ with slides.Presentation("input.pptx") as presentation:
         transition.type = slides.slideshow.TransitionType.FADE
         transition.duration = 750
 
-        # Állítsa be az automatikus előrehaladást függetlenül az effektus időtartamától.
+        # Állítsa be az automatikus előrehaladást a hatás időtartamától függetlenül.
         transition.advance_after = True
         transition.advance_after_time = 5000
         transition.advance_on_click = False
@@ -231,7 +265,7 @@ with slides.Presentation("input.pptx") as presentation:
 
 ### **Különböző időtartamok beállítása egyedi diákhoz**
 
-Különböző diák különböző effektus időtartamokat használhatnak. Például egy cím dia számára rövid átmenetet, egy szekció bevezető diára hosszabbat alkalmazhat. Ez a példa 500 ms‑t ad az első diához, és 1 200 ms‑t a másodikhoz. Használjon egy legalább két diát tartalmazó `input.pptx` fájlt.
+Különböző diák eltérő átmeneti időtartamokat használhatnak. Például egy címdiára rövid átmenetet, egy szekcióbevezetőre hosszabbat alkalmazhat. Ez a példa 500 ms‑t állít be az első diára, és 1 200 ms‑t a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
 
 ```python
 import aspose.slides as slides
@@ -251,15 +285,15 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least two slides.")
 ```
 
-### **Átmenetek összehangolása animált kimenettel**
+### **Az átmenetek összehangolása animált kimenettel**
 
-Amikor [animated GIF](/slides/hu/python-net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/hu/python-net/export-to-html5/) vagy [video](/slides/hu/python-net/convert-powerpoint-to-video/) exportál, állítsa be a pontos átmeneti időtartamokat a kívánt tempóhoz. Például használjon 600 ms‑os fade‑et a jelenetek között, és külön módosítsa a diaidőzítést, hogy elegendő idő legyen a narrációnak vagy a tartalomnak.
+Amikor [animált GIF](/slides/hu/python-net/convert-powerpoint-to-animated-gif/), [HTML5 prezentáció](/slides/hu/python-net/export-to-html5/) vagy [videó](/slides/hu/python-net/convert-powerpoint-to-video/) előállítására készül, állítsa be a pontos átmeneti időtartamokat exportálás előtt, hogy a kívánt tempóval egyezzenek. Például használjon 600 ms‑es halványítást a jelenetek között, és külön szabályozza minden dia előrehaladási késleltetését a narráció vagy a tartalom időtartamához.
 
-GIF‑ és videó esetén egyeztesse a kimeneti képkockasebességet az effektus időtartamával: 600 ms‑nak megfelelő 18 képkocka 30 fps‑nél. HTML5‑ben engedélyezze az animált átmeneteket az export beállításokban. Ellenőrizze, hogy a kiválasztott exportformátum támogatja‑e a kívánt effektusokat és időzítési beállításokat, és tekintse meg a kimenetet a szinkronizáció ellenőrzéséhez.
+GIF‑hez és videóhoz illessze a kimeneti képkocka‑ráta a hatás időtartamához: 600 ms 30 fps‑nél 18 képkockának felel meg. HTML5‑ben engedélyezze az animált átmeneteket az exportálási beállításokban. Ellenőrizze a kiválasztott exportformátum támogatott hatásait és időzítési beállításait, és tekintse meg az eredményt a szinkronizáció megerősítéséhez.
 
-### **Létező átmeneti időtartam kiolvasása**
+### **Meglévő átmenet időtartamának olvasása**
 
-Mielőtt módosítaná az átmenetet, olvassa ki a [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) értékét, hogy megállapítsa, tárolva van‑e explicit érték. A `-1` érték azt jelenti, hogy nincs explicit időtartam beállítva; egy nem negatív érték a tárolt időtartamot jelöli ezredmásodpercben. A nem beállított érték nem a lejátszási időtartam: az Aspose.Slides a transition type‑ból és a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/)‑ből számolja ki. Egy átmenettípus beállítása inicializálhat egy időtartamot, ezért előbb ellenőrizze az eredeti beállításokat.
+Olvassa el a [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/)‑t a módosítás előtt, hogy megállapítsa, van-e kifejezett érték tárolva. A `-1` érték azt jelenti, hogy nincs explicit időtartam megadva; egy nemnegatív érték a tárolt időtartamot adja milliszekundumban. A beállítatlan érték nem a lejátszott időtartam: az Aspose.Slides a transition‑type‑t és a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/)‑t használja a számításhoz. Egy átmenet típusának beállítása inicializálhat egy időtartamot, ezért előbb ellenőrizze az eredeti beállításokat.
 
 ```python
 import aspose.slides as slides
@@ -277,9 +311,9 @@ with slides.Presentation("input.pptx") as presentation:
 
 ## **Morph átmenet**
 
-A Morph átmenet animálja a tárgyak változását egymást követő diákon. Egyszerű Morph effektus létrehozásához klónozzon egy diát, mozdítsa vagy méretezze át a tárgyat a klónon, és alkalmazza a Morph átmenetet a második diára. Ez az eredeti és a módosított állapotok közötti animációt biztosítja.
+A Morph átmenet animálja a tárgyak változását egymást követő diákon. Egyszerű Morph effektus létrehozásához klónozzon egy diát, mozdítsa el vagy méretezze át az objektumot a klónon, majd alkalmazza a Morph átmenetet a második diára. Így a megfelelő objektumok animálódnak az eredeti és a módosított állapot között.
 
-Az alábbi példa egy szövegtéglalapot tartalmazó diát hoz létre, klónozza, majd a klónon megváltoztatja a téglalap pozícióját és méretét. Ezután a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑ból a Morph‑ot választja a második diára. Nyissa meg a mentett fájlt egy Morph‑ot támogató megjelenítőben, hogy lássa a hatást a diavetítés során.
+Az alábbi példa egy szöveges téglalappal ellátott diát hoz létre, klónozza azt, és a klón téglalapjának helyét és méretét módosítja. Ezután a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑ból a Morph‑t választja a második diához. Nyissa meg a mentett fájlt egy Morph‑ot támogató prezentációs nézőben az effektus megtekintéséhez diavetítés közben.
 
 ```python
 import aspose.slides as slides
@@ -303,15 +337,15 @@ with slides.Presentation() as presentation:
 
 ## **Morph átmenet típusok**
 
-A [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) felsorolt értéke szabályozza, hogy a Morph hogyan illeszti és animálja a tartalmat:
+A [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) felsorolás szabályozza, hogyan párosítja és animálja a Morph a tartalmat:
 
-- [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) minden alakzatot egy egész objektumként kezel.
-- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) a szöveget szavak alapján animálja, ahol lehetséges.
-- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) a szöveget karakterek alapján animálja, ahol lehetséges.
+- [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) minden alakzatot egy egészként kezel.
+- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) a szöveget szavonként animálja, ahol lehetséges.
+- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) a szöveget karakterenként animálja, ahol lehetséges.
 
-Állítsa a transition [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét Morph‑ra, mielőtt elérné a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/)‑t. A value ezután a [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/) objektumot adja, amelynek a [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) tulajdonsága választja ki a match módot.
+Állítsa a [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/)‑t Morph‑ra, mielőtt a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/)‑t elérné. A visszakapott érték a [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/) objektumot adja, amelynek a [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) tulajdonsága választja ki a párosítási módot.
 
-Ez a példa megnyitja az előző szekcióban létrehozott bemutatót, és a második diát szó‑alapú Morph animációra konfigurálja.
+Ez a példa megnyitja az előző szekcióban létrehozott prezentációt, és a második diát szó‑alapú Morph animációra állítja be.
 
 ```python
 import aspose.slides as slides
@@ -331,11 +365,11 @@ with slides.Presentation("morph-transition.pptx") as presentation:
         print("The input presentation must contain at least two slides.")
 ```
 
-## **Átmeneti effektusok beállítása**
+## **Átmeneti hatások beállítása**
 
-Néhány átmenet további opciókat tesz elérhetővé, például irányt vagy hogy az effektus fekete képernyővel induljon‑e. Az elérhető opciók az adott transition [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) függvényei. Előbb állítsa be a típust, majd használja a megfelelő transition objektumot a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/)‑ból.
+Néhány átmenet további opciókat tesz elérhetővé, például irányt vagy azt, hogy a hatás fekete képernyőről induljon-e. A rendelkezésre álló opciók a kiválasztott [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/)‑tól függenek. Először állítsa be a típust, majd a megfelelő átmeneti objektumot használja a [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/)‑ből.
 
-Az alábbi példa egy Cut átmenetet alkalmaz az `input.pptx` első diájára. A [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) beállítást a [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/)‑on keresztül állítja be, hogy az átmenet fekete képernyőből induljon.
+Az alábbi példa egy Cut átmenetet alkalmaz az `input.pptx` első diájára. A [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/) [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) tulajdonságának beállításával a transzíció fekete képernyőről indul.
 
 ```python
 import aspose.slides as slides
@@ -352,20 +386,20 @@ with slides.Presentation("input.pptx") as presentation:
         print("Cut transition options are unavailable.")
 ```
 
-## **FAQ**
+## **GYIK**
 
-**Szabályozhatom a diaátmenet lejátszási sebességét?**
+**Mikor tudom szabályozni a diaátmenet lejátszási sebességét?**
 
-Igen. Használja a [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) beállítást, ha pontos effektus időtartamot ezredmásodpercben szükséges megadni. Ha elegendő egy előre definiált [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/) kategória – SLOW, MEDIUM vagy FAST – és nincs explicit időtartam beállítva, használja a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) beállítást. Ezek a beállítások függetlenül szabályozzák az átmenet effektust és az automatikus előrehaladási késleltetést.
+Igen. Használja a [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/)‑t, ha pontos hatásidőre van szükség milliszekundumban. Használja a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/)‑t, ha egy előre definiált [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/) kategória – SLOW, MEDIUM vagy FAST – elegendő, és nincs explicit időtartam beállítva. Ezek a beállítások az átmeneti hatást szabályozzák az automatikus előrehaladási késleltetéstől függetlenül.
 
-**Csatolhatok hangot egy átmenethez, és ismételhetem?**
+**Csatolhatok hangot egy átmenethez, és lehet-e az ismétlődő?**
 
-Igen. A beágyazott hangot a [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/)‑ben adhatja meg, a [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/)‑t állítsa START_SOUND‑ra a [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/) felsorolt értékek közül, és engedélyezze a [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/)-t. A hang a következő hangeseményig ismétlődik a diavetítésben.
+Igen. Adjon beágyazott hangot a [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/)‑nek, állítsa a [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/)‑t START_SOUND‑ra a [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/) felsorolásból, és engedélyezze a [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/)-t. A hang addig ismétlődik, amíg a következő hangesemény meg nem jelenik a diavetítésben.
 
-**Mi a leggyorsabb módja ugyanazon átmenet alkalmazásának minden diára?**
+**Mi a leggyorsabb módja annak, hogy ugyanazt az átmenetet minden diára alkalmazzam?**
 
-Iteráljon a bemutató [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) gyűjteményén, és állítsa minden dia transition [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét ugyanarra. A időzítési és effektus opciókat ugyanabban a ciklusban állítsa be, hogy a viselkedés minden dián konzisztens legyen.
+Iteráljon végig a prezentáció [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) gyűjteményén, és állítsa minden dia átmeneti [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) értékét ugyanarra az értékre. Az időzítési és hatásbeállításokat ugyanabban a ciklusban adja meg, hogy a viselkedés minden dián konzisztens legyen.
 
-**Hogyan ellenőrzhetem, hogy melyik átmenet van jelenleg beállítva egy dián?**
+**Hogyan ellenőrizhetem, hogy melyik átmenet van jelenleg beállítva egy dián?**
 
-Olvassa ki a [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) tulajdonságot a dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/)‑ból. Ez a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) felsorolt értékét adja vissza; a NONE azt jelenti, hogy nincs alkalmazva átmeneti effektus.
+Olvassa a [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) tulajdonságot a dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/)‑ből. Egy értéket ad vissza a [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) felsorolásból; a NONE azt jelenti, hogy nincs átmeneti hatás alkalmazva.

@@ -1,5 +1,5 @@
 ---
-title: จัดการการเปลี่ยนสไลด์ในงานนำเสนอด้วย .NET
+title: จัดการการเปลี่ยนสไลด์ในการนำเสนอใน .NET
 linktitle: การเปลี่ยนสไลด์
 type: docs
 weight: 90
@@ -9,26 +9,26 @@ keywords:
 - เพิ่มการเปลี่ยนสไลด์
 - ใช้การเปลี่ยนสไลด์
 - การเปลี่ยนสไลด์ขั้นสูง
-- การเปลี่ยน Morph
-- ชนิดการเปลี่ยน
+- การเปลี่ยนแบบ Morph
+- ประเภทการเปลี่ยน
 - เอฟเฟกต์การเปลี่ยน
 - PowerPoint
 - OpenDocument
-- งานนำเสนอ
+- การนำเสนอ
 - .NET
 - C#
 - Aspose.Slides
-description: "ใช้การเปลี่ยนสไลด์ กำหนดการเลื่อนสไลด์อัตโนมัติ และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ .NET."
+description: "ใช้การเปลี่ยนสไลด์, กำหนดการเลื่อนสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ .NET."
 ---
 ## **ภาพรวม**
 
-การเปลี่ยนสไลด์ควบคุมวิธีการที่สไลด์ปรากฏระหว่างการแสดงสไลด์ ด้วย Aspose.Slides for .NET คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสไลด์สำหรับแต่ละสไลด์ กำหนดการเลื่อนไปโดยคลิกเมาส์หรือด้วยตัวจับเวลา และปรับตัวเลือกที่เฉพาะเจาะจงต่อเอฟเฟกต์ บทความนี้ใช้ตัวอย่าง C# เพื่อใช้การเปลี่ยนสไลด์ ตั้งระยะเวลาการเปลี่ยนสไลด์ที่แม่นยำ จัดการเวลาแสดงสไลด์ และสร้างการเปลี่ยนสไลด์ Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX
+การเปลี่ยนสไลด์ควบคุมวิธีที่สไลด์ปรากฏระหว่างการแสดงสไลด์โชว์ ด้วย Aspose.Slides for .NET คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสไลด์สำหรับแต่ละสไลด์ กำหนดการเลื่อนหน้าด้วยการคลิกเมาส์หรือด้วยตัวจับเวลา และปรับตัวเลือกเฉพาะของเอฟเฟกต์ บทความนี้ใช้ตัวอย่าง C# เพื่อประยุกต์ใช้การเปลี่ยนสไลด์ ตั้งค่าระยะเวลาการเปลี่ยนสไลด์ที่แม่นยำ จัดการเวลาแสดงสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX
 
 ## **เพิ่มการเปลี่ยนสไลด์**
 
-เพื่อใช้การเปลี่ยนสไลด์ ให้โหลดการนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) แล้วเข้าถึงคุณสมบัติ [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) ของสไลด์ ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ให้เป็นค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) จากนั้นบันทึกการนำเสนอ
+เพื่อประยุกต์ใช้การเปลี่ยนสไลด์ ให้โหลดการนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) และเข้าถึงคุณสมบัติ [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) ของสไลด์ ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ให้เป็นค่าหนึ่งจากการนับจำนวน [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) แล้วบันทึกการนำเสนอ
 
-ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Circle กับสไลด์แรกและการเปลี่ยน Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+ตัวอย่างต่อไปนี้ใช้การเปลี่ยนแบบ Circle กับสไลด์แรกและการเปลี่ยนแบบ Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```csharp
 using System;
@@ -51,11 +51,11 @@ else
 }
 ```
 
-## **การเปลี่ยน Wheel**
+## **การเปลี่ยนแบบ Wheel**
 
-คุณสมบัติ [Spokes](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/spokes/) ของ [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/) ควบคุมจำนวนเซกเตอร์รัศมีที่เปิดเผยสไลด์ปลายทาง ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ของสไลด์เป็น Wheel จาก [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) ก่อนเข้าถึง [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) ในฐานะ [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/)
+คุณสมบัติ [Spokes](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/spokes/) ของ [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/) ควบคุมจำนวนส่วนรัศมีที่เปิดเผยสไลด์เป้าหมาย ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ของการเปลี่ยนสไลด์เป็น Wheel จาก [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) ก่อนเข้าถึง [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) ในรูปแบบของ [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/)
 
-ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่: สไลด์สีดำตามด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์ปลายทางใช้จำนวน spoke 1 และ 8 โดยมี [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) เท่ากันและตั้งค่า [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) อย่างชัดเจนเป็น 8,000 มิลลิวินาที เพื่อให้สังเกตความแตกต่างได้ง่าย
+ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่: สไลด์สีดำตามด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์เป้าหมายใช้จำนวน spoke เป็น 1 และ 8 พร้อมด้วย [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) เดียวกันและ [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) ชัดเจนที่ 8,000 มิลลิวินาทีเพื่อให้สังเกตความแตกต่างได้ง่าย
 
 ```csharp
 using System.Drawing;
@@ -96,11 +96,50 @@ for (var i = 0; i < spokeCounts.Length; i++)
 presentation.Save("wheel-transitions.pptx", SaveFormat.Pptx);
 ```
 
-เปิดการนำเสนอผลลัพธ์ใน PowerPoint แล้วรันการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 จากนั้นจากสไลด์ 3 ไปสไลด์ 4 ในการเล่นของ PowerPoint จำนวน spoke 1 ที่ตรวจสอบแล้วจะเปิดสไลด์ด้วยการกวาดตามเข็มนาฬิกาเดียว; จำนวน 8 ที่ตรวจสอบแล้วจะเปิดโดยใช้แปดเซกเตอร์รัศมีพร้อมกัน เนื้อหาและเวลาการเปลี่ยนสไลด์ของสไลด์ปลายทางเหมือนกัน ดังนั้นความแตกต่างจึงเป็นจำนวนเซกเตอร์ที่เปิดเผย
+เปิดไฟล์นำเสนอผลลัพธ์ใน PowerPoint และรันการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปยังสไลด์ 2 แล้วจากสไลด์ 3 ไปยังสไลด์ 4 ในการเล่นของ PowerPoint จำนวน spoke ที่ตรวจสอบแล้วเป็น 1 จะเปิดเผยสไลด์ด้วยการสวิงตามเข็มนาฬิกาเดียว; จำนวน 8 จะเปิดเผยโดยผ่านส่วนรัศมีแปดส่วนพร้อมกัน เนื้อหาเป้าหมายและระยะเวลาการเปลี่ยนเหมือนกัน ดังนั้นความแตกต่างอยู่ที่จำนวนส่วนที่เปิดเผย
 
-## **Fade Through Black พร้อมการเปลี่ยน Reveal**
+## **ตั้งทิศทาง Flythrough และ Bounce**
 
-ตั้งประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วใช้ [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) เพื่อตั้งค่า [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/) ตัวอย่างนี้สร้างสไลด์ต้นทางสีเทาเขียวและสไลด์ปลายทางสีโค้รัล จากนั้นโคลนทั้งสองสไลด์เพื่อให้คุณเปรียบเทียบการเปลี่ยนสองวินาทีที่เปิดหรือปิดการจาง
+บนสไลด์เป้าหมาย ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) เป็น `TransitionType.Flythrough` ก่อนเข้าถึง [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) ในรูปแบบของ [IFlyThroughTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/) ประเภทที่เลือกจะกำหนดว่ามีการตั้งค่าใดบ้างที่พร้อมใช้งาน ตั้งค่า [Direction](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/direction/) เป็น `In` หรือ `Out` จาก [TransitionInOutDirectionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitioninoutdirectiontype/) เพื่อเลือกทิศทางของการเคลื่อนที่ เปิดใช้ [HasBounce](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/hasbounce/) เพื่อเพิ่มการกระเด้งให้กับการเคลื่อนที่
+
+ตัวอย่างนี้สร้างสไลด์ที่มีสี่เหลี่ยมและสไลด์ที่มีวงกลม จากนั้นทำสำเนาคู่ ทั้งสองการเปลี่ยนใช้ทิศทางเข้าและใช้เวลาสองวินาที เพียงสไลด์ที่สองเท่านั้นมีการกระเด้ง
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.SlideShow;
+
+using var presentation = new Presentation();
+
+var source = presentation.Slides[0];
+var destination = presentation.Slides.AddEmptySlide(source.LayoutSlide);
+source.Shapes.AddAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+destination.Shapes.AddAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+presentation.Slides.AddClone(source);
+var destinationWithBounce = presentation.Slides.AddClone(destination);
+
+foreach (var slide in new[] { destination, destinationWithBounce })
+{
+    var transition = slide.SlideShowTransition;
+    transition.Type = TransitionType.Flythrough;
+    transition.Duration = 2000;
+    
+    var flythrough = (IFlyThroughTransition)transition.Value;
+    flythrough.Direction = TransitionInOutDirectionType.In;
+    flythrough.HasBounce = slide == destinationWithBounce;
+}
+
+presentation.Save("flythrough.pptx", SaveFormat.Pptx);
+```
+
+เปิด `flythrough.pptx` ใน PowerPoint และกด **F5** เพื่อเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการเคลื่อนที่โดยไม่มีการกระเด้ง แล้วจากสไลด์ 3 ไปสไลด์ 4 เพื่อดูการกระเด้ง ภาพสไลด์คงที่จะแสดงเฉพาะรูปร่างในสภาพนิ่ง
+
+![การเปรียบเทียบการเล่น PowerPoint ของการเปลี่ยน Flythrough เข้าโดยไม่มีการกระเด้งทางซ้ายและมีการกระเด้งทางขวา.](flythrough-bounce.gif)
+
+## **การจางผ่านสีดำด้วยการเปลี่ยน Reveal**
+
+ตั้งประเภทการเปลี่ยนของสไลด์เป้าหมายเป็น Reveal แล้วใช้ [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) เพื่อกำหนด [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/). ตัวอย่างนี้สร้างสไลด์ต้นฉบับสีเทาลมและสไลด์เป้าหมายสีปะการัง จากนั้นทำสำเนาทั้งสองเพื่อให้คุณเปรียบเทียบการเปลี่ยนสองวินาทีเดียวกันโดยเปิดหรือปิดการจาง
 
 ```csharp
 using System.Drawing;
@@ -143,23 +182,23 @@ void StyleSlide(ISlide slide, Color background, string label)
 }
 ```
 
-ในการแสดงสไลด์ของ PowerPoint เลื่อนจากสไลด์ 1 ไปสไลด์ 2 สีเทาเขียวจางโดยตรงเข้าสีโค้รัล จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะคลายสีไปเกือบสีดำก่อนที่สไลด์โค้รัลจะปรากฏ สไลด์ทั้งสองคงสีพื้นหลังเดิมของตน
+ในการแสดงสไลด์ของ PowerPoint เลื่อนจากสไลด์ 1 ไปสไลด์ 2 สีเทาจะจางโดยตรงเข้าสีปะการัง แล้วเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะแปดสีเข้มใกล้สีดำชั่วคราวก่อนที่สไลด์สีปะการังจะแสดง ทั้งสองสไลด์ยังคงสีพื้นหลังเดิมของตน
 
 แถวด้านล่างแสดงเฟรมจาก PowerPoint ทุกครึ่งวินาที เปรียบเทียบเฟรมกลางของแต่ละแถวเพื่อดูผลของการตั้งค่า
 
-![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![การเล่น PowerPoint โดยมี ThroughBlack ปิด (บน) และเปิด (ล่าง). เฉพาะแถวล่างจะผ่านสีใกล้สีดำ.](reveal-through-black.png)
 
 ## **เพิ่มการเปลี่ยนสไลด์ขั้นสูง**
 
-คุณสามารถกำหนดเวลาที่สไลด์ค้างบนหน้าจอและว่าการคลิกเมาส์จะเลื่อนไปหรือไม่ คุณสมบัติดังต่อไปนี้ควบคุมพฤติกรรมนี้:
+คุณสามารถกำหนดระยะเวลาที่สไลด์อยู่บนหน้าจอและว่าการคลิกเมาส์จะทำให้การแสดงสไลด์เลื่อนไปหรือไม่ คุณสมบัติดังต่อไปนี้ควบคุมพฤติกรรมดังกล่าว:
 
-- [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) ให้ผู้ชมเลื่อนไปโดยคลิกเมาส์
-- [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) เปิดการเลื่อนอัตโนมัติ
-- [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceaftertime/) ระบุความล่าช้าก่อนการเลื่อนอัตโนมัติเป็นมิลลิวินาที
+- [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) อนุญาตให้ผู้ชมเลื่อนหน้าโดยคลิกเมาส์
+- [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) เปิดใช้งานการเลื่อนอัตโนมัติ
+- [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceaftertime/) กำหนดระยะเวลาหน่วงก่อนการเลื่อนอัตโนมัติเป็นมิลลิวินาที
 
-เปิดการเลื่อนด้วยคลิกและด้วยตัวจับเวลาเพื่อให้ผู้ชมสามารถกดคลิกหรือรอจนกาตัวจับเวลาจะทำงาน หากต้องการใช้เฉพาะตัวจับเวลา ให้ตั้งค่า [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) เป็น `false` ความล่าช้าควบคุมเวลาที่การแสดงสไลด์เลื่อนไป ไม่ได้กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนสไลด์
+เปิดใช้งานทั้งการคลิกและการเลื่อนตามเวลาเพื่อให้ผู้ชมสามารถคลิกเพื่อดำเนินการต่อหรือรอจนตัวจับเวลา ทำให้ [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) เป็น `false` หากต้องการใช้เพียงตัวจับเวลา ระยะหน่วงควบคุมเวลาที่การแสดงสไลด์เลื่อนไป; ไม่ได้กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนภาพ
 
-ตัวอย่างนี้กำหนดเอฟเฟกต์ต่าง ๆ ให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัติหลัง 3, 5 และ 7 วินาทีตามลำดับ การคลิกเมาส์ก็สามารถเลื่อนสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
+ตัวอย่างนี้กำหนดเอฟเฟกต์ต่างกันให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัติหลังจาก 3, 5 และ 7 วินาทีตามลำดับ สไลด์เหล่านี้ก็สามารถเลื่อนด้วยการคลิกเมาส์ได้เช่นกัน ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
 
 ```csharp
 using System;
@@ -197,9 +236,9 @@ else
 }
 ```
 
-เพื่อเช็คว่าการเลื่อนตามเวลาเปิดอยู่หรือไม่ ให้อ่านค่า [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) ค่าที่เก็บไว้เพียงอย่างเดียวไม่แสดงว่าตัวจับเวลาใช้งานอยู่
+เพื่อตรวจสอบว่าการเลื่อนตามเวลาถูกเปิดใช้งานหรือไม่ ให้อ่านค่า [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/). ค่าหน่วงที่บันทึกไว้เพียงอย่างเดียวไม่บ่งบอกว่าตัวจับเวลาเปิดอยู่
 
-ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานแต่ละตัวจับเวลาที่เปิดอยู่และปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีความล่าชุมากกว่าสองวินาที พร้อมเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าใหม่
+ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานตัวจับเวลาที่เปิดใช้งานแต่ละตัว และปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีระยะหน่วงมากกว่าสองวินาที เปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าอัปเดต
 
 ```csharp
 using System;
@@ -229,19 +268,19 @@ presentation.Save("adjusted-transitions.pptx", SaveFormat.Pptx);
 
 ## **ควบคุมระยะเวลาการเปลี่ยนอย่างแม่นยำ**
 
-ใช้ [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) เพื่อระบุความยาวที่แน่นอนของเอฟเฟกต์การเปลี่ยนในหน่วยมิลลิวินาที คุณสมบัติ [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [ISlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/):
+ใช้ [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) เพื่อระบุความยาวที่แม่นยำของเอฟเฟกต์การเปลี่ยนเป็นมิลลิวินาที คุณสมบัติ [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [ISlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/):
 
-| คุณสมบัติ | วัตถุประสงค์ |
+| Property | Purpose |
 | --- | --- |
-| [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) | กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเองในหน่วยมิลลิวินาที |
-| [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/advanceaftertime/) | กำหนดความล่าช้าก่อนสไลด์เลื่อนไปอัตโนมัติในหน่วยมิลลิวินาที เปิดใช้งาน [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) เพื่อให้ตัวจับเวลานี้ทำงาน |
-| [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/) ได้แก่ Slow, Medium หรือ Fast ใช้เมื่อไม่ได้ระบุระยะเวลาอย่างชัดเจน |
+| [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) | ตั้งค่าระยะเวลาของเอฟเฟกต์การเปลี่ยนเองเป็นมิลลิวินาที |
+| [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/advanceaftertime/) | กำหนดระยะเวลาหน่วงก่อนสไลด์เลื่อนไปอัตโนมัติเป็นมิลลิวินาที เปิดใช้ [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) เพื่อเปิดใช้งานตัวจับเวลานี้ |
+| [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) | เลือกประเภทความเร็วที่กำหนดไว้จาก [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/): Slow, Medium หรือ Fast ใช้เมื่อไม่ได้ระบุระยะเวลาที่แน่นอน |
 
-[Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน ไม่ได้กำหนดเวลาที่สไลด์คงอยู่บนหน้าจอ กำหนดความล่าช้าการเลื่อนอัตโนมัติต่างหาก เมื่อไม่มีการตั้งค่า Duration อย่างชัดเจน Aspose.Slides จะคำนวณระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่า [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/)
+[Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) ควบคุมเพียงเอฟเฟกต์การเปลี่ยน; ไม่ได้กำหนดเวลาที่สไลด์คงอยู่บนหน้าจอ จัดการระยะหน่วงการเลื่อนอัตโนมัติแยกต่างหาก เมื่อไม่มีการกำหนดระยะเวลาที่ชัดเจน Aspose.Slides จะกำหนดระยะเวลาของเอฟเฟกต์จากประเภทการเปลี่ยนและค่า [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/)
 
-### **กำหนดระยะเวลาเดียวกันให้ทุกสไลด์**
+### **ใช้ระยะเวลาเดียวกันกับทุกสไลด์**
 
-เพื่อให้จังหวะคงที่ ให้ใช้เอฟเฟกต์และระยะเวลาเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) แล้วกำหนดระยะเวลาให้แต่ละการเปลี่ยนเป็น 750 มิลลิวินาที แยกเปิดการเลื่อนอัตโนมัติหลัง 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยคลิกเมาส์ แล้วบันทึกผลเป็น PPTX
+เพื่อให้จังหวะสอดคล้อง ให้ใช้เอฟเฟกต์และระยะเวลาที่แม่นยำเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) และกำหนดระยะเวลาการเปลี่ยนเป็น 750 มิลลิวินาทีสำหรับแต่ละสไลด์ นอกจากนี้ยังเปิดการเลื่อนอัตโนมัติหลัง 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยการคลิกเมาส์ แล้วบันทึกผลลัพธ์เป็น PPTX
 
 ```csharp
 using Aspose.Slides;
@@ -256,7 +295,7 @@ foreach (var slide in presentation.Slides)
     transition.Type = TransitionType.Fade;
     transition.Duration = 750;
 
-    // กำหนดการเลื่อนอัตโนมัติอย่างอิสระจากระยะเวลาเอฟเฟ็กต์.
+    // กำหนดการเลื่อนอัตโนมัติโดยอิสระจากระยะเวลาเอฟเฟกต์.
     transition.AdvanceAfter = true;
     transition.AdvanceAfterTime = 5000;
     transition.AdvanceOnClick = false;
@@ -265,9 +304,9 @@ foreach (var slide in presentation.Slides)
 presentation.Save("precise-transitions.pptx", SaveFormat.Pptx);
 ```
 
-### **กำหนดระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
+### **ตั้งระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
 
-สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่ต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวข้อและใช้การเปลี่ยนยาวสำหรับสไลด์แนะนำส่วน ตัวอย่างนี้ตั้งค่า 500 มิลลิวินาทีสำหรับสไลด์แรกและ 1,200 มิลลิวินาทีสำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่ต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับสไลด์แนะนำส่วน ตัวอย่างนี้ตั้งค่า 500 มิลลิวินาทีสำหรับสไลด์แรกและ 1,200 มิลลิวินาทีสำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```csharp
 using System;
@@ -295,15 +334,15 @@ else
 }
 ```
 
-### **ประสานการเปลี่ยนกับผลลัพธ์แบบเคลื่อนไหว**
+### **ประสานการเปลี่ยนกับผลลัพธ์แอนิเมชัน**
 
-เมื่อเตรียม [animated GIF](/slides/th/net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/net/export-to-html5/) หรือ [video](/slides/th/net/convert-powerpoint-to-video/) ให้ตั้งระยะเวลาเปลี่ยนที่แม่นยำก่อนส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 มิลลิวินาทีระหว่างฉาก และปรับความล่าช้าการเลื่อนของแต่ละสไลด์แยกต่างหากเพื่อให้มีเวลาแก่การบรรยายหรือเนื้อหา
+เมื่อเตรียม [animated GIF](/slides/th/net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/net/export-to-html5/), หรือ [video](/slides/th/net/convert-powerpoint-to-video/), ให้ตั้งระยะเวลาการเปลี่ยนที่แม่นยำก่อนการส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 มิลลิวินาทีระหว่างฉาก และปรับระยะหน่วงการเลื่อนของแต่ละสไลด์แยกต่างหากเพื่อให้มีเวลาสำหรับการบรรยายหรือเนื้อหา
 
-สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 มิลลิวินาทีเท่ากับ 18 เฟรมที่ 30 เฟรมต่อวินาที ใน HTML5 เปิดการเปลี่ยนแบบเคลื่อนไหวในการตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาที่ฟอร์แมตการส่งออกสนับสนุนและดูตัวอย่างผลลัพธ์เพื่อยืนยันการซิงโครไนส์
+สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 มิลลิวินาทีเท่ากับ 18 เฟรมที่ 30 เฟรมต่อวินาที ใน HTML5 ให้เปิดการเปลี่ยนแอนิเมชันในการตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาที่สนับสนุนของรูปแบบการส่งออกที่เลือก และดูตัวอย่างผลลัพธ์เพื่อยืนยันการซิงค์
 
-### **อ่านระยะเวลาเปลี่ยนที่มีอยู่**
+### **อ่านระยะเวลาการเปลี่ยนที่มีอยู่**
 
-ก่อนแก้ไขการเปลี่ยนให้อ่านค่า [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) เพื่อดูว่ามีค่าที่ระบุไว้หรือไม่ ค่า `-1` หมายถึงไม่มีการกำหนดระยะเวลาอย่างชัดเจน; ค่าที่เป็นจำนวนเต็มบวกหรือศูนย์คือระยะเวลาที่เก็บไว้เป็นมิลลิวินาที ค่าไม่ได้ตั้งนี้ไม่ใช่ระยะเวลาการเล่นที่คำนวณแล้ว: Aspose.Slides ใช้ประเภทการเปลี่ยนและ [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) เพื่อกำหนดระยะเวลา การตั้งประเภทการเปลี่ยนอาจกำหนดค่า Duration ให้โดยอัตโนมัติ ดังนั้นควรตรวจสอบการตั้งค่าเดิมก่อน
+อ่านค่า [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) ก่อนแก้ไขการเปลี่ยนเพื่อพิจารณาว่ามีค่าที่กำหนดไว้หรือไม่ ค่า `-1` หมายความว่าไม่ได้กำหนดระยะเวลาชัดเจน; ค่าที่ไม่เป็นลบระบุระยะเวลาที่บันทึกเป็นมิลลิวินาที ค่าที่ไม่ได้ตั้งค่าไม่ใช่ระยะเวลาการเล่นที่คำนวณ: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่า [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) เพื่อกำหนดระยะเวลานั้น การตั้งค่าประเภทการเปลี่ยนอาจทำให้มีการกำหนดค่าเริ่มต้นของระยะเวลา ดังนั้นตรวจสอบการตั้งค่าเดิมก่อน
 
 ```csharp
 using System;
@@ -329,9 +368,9 @@ foreach (var slide in presentation.Slides)
 
 ## **การเปลี่ยน Morph**
 
-การเปลี่ยน Morph ทำให้วัตถุเปลี่ยนแปลงระหว่างสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟกต์ Morph อย่างง่าย ให้โคลนสไลด์ ย้ายหรือปรับขนาดวัตถุบนสำเนา แล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง การทำเช่นนี้จะทำให้วัตถุที่สอดคล้องกันทำการเคลื่อนไหวจากสถานะเดิมไปยังสถานะที่แก้ไข
+Morph animate การเปลี่ยนแปลงระหว่างวัตถุบนสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟกต์ Morph อย่างง่าย ให้ทำสำเนาสไลด์ ย้ายหรือปรับขนาดวัตถุในสำเนา แล้วประยุกต์ใช้การเปลี่ยน Morph กับสไลด์ที่สอง วิธีนี้ทำให้วัตถุที่ตรงกันถูกแอนิเมตจากสถานะเดิมไปยังสถานะที่แก้ไข
 
-ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ โคลนสไลด์นั้นและเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสำเนา จากนั้นเลือก Morph จาก enumeration [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกไว้ในโปรแกรมดูการนำเสนอที่สนับสนุน Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
+ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ ทำสำเนาสไลด์ และเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมในสำเนา จากนั้นเลือก Morph จากการนับจำนวน [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกไว้ในโปรแกรมดูการนำเสนอที่รองรับ Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
 
 ```csharp
 using Aspose.Slides;
@@ -358,15 +397,15 @@ presentation.Save("morph-transition.pptx", SaveFormat.Pptx);
 
 ## **ประเภทการเปลี่ยน Morph**
 
-enumeration [TransitionMorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และเคลื่อนไหวเนื้อหา:
+การนับจำนวน [TransitionMorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และแอนิเมตเนื้อหา:
 
-- [ByObject](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) พิจารณาทรูรูปร่างแต่ละอันเป็นวัตถุทั้งหมด
-- [ByWord](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) เคลื่อนที่ข้อความโดยจับคู่ตามคำเมื่อเป็นไปได้
-- [ByChar](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) เคลื่อนที่ข้อความโดยจับคู่ตามอักขระเมื่อเป็นไปได้
+- [ByObject](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) ถือว่าทรงแต่ละรูปเป็นวัตถุหนึ่งทั้งหมด
+- [ByWord](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) ทำแอนิเมชันข้อความโดยจับคู่คำที่เป็นไปได้
+- [ByChar](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) ทำแอนิเมชันข้อความโดยจับคู่ตัวอักษรที่เป็นไปได้
 
-ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ของการเปลี่ยนเป็น Morph ก่อนเข้าถึง [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) ค่าแล้วจะให้ interface [IMorphTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/) ซึ่งคุณสมบัติ [MorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/morphtype/) เลือกโหมดการจับคู่
+ตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) เป็น Morph ก่อนเข้าถึง [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/). ค่าเหล่านั้นจะให้ส่วนต่อประสาน [IMorphTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/) ซึ่งคุณสมบัติ [MorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/morphtype/) เลือกโหมดการจับคู่
 
-ตัวอย่างนี้เปิดการนำเสนอที่สร้างในส่วนก่อนหน้าและกำหนดให้สไลด์ที่สองใช้การเคลื่อนไหว Morph แบบจับคู่ตามคำ
+ตัวอย่างนี้เปิดการนำเสนอที่สร้างในส่วนก่อนหน้าและกำหนดให้สไลด์ที่สองใช้ Morph แบบจับคู่ตามคำ
 
 ```csharp
 using System;
@@ -397,18 +436,17 @@ else
 }
 ```
 
-
 <!-- visual-explanation:slide-transition:start -->
-[![Morph matching units shown as a whole shape, individual words, and individual characters.](visual-slide-transition-76bdbee41cb7.svg)](visual-slide-transition-76bdbee41cb7.svg)
+[![หน่วยการจับคู่ Morph แสดงเป็นรูปทรงทั้งหมด คำแบบแยกส่วน และอักขระแบบแยกส่วน.](visual-slide-transition-76bdbee41cb7.svg)](visual-slide-transition-76bdbee41cb7.svg)
 
-*Morph สามารถจับคู่รูปทรงทั้งหมด คำ หรืออักขระเมื่อเป็นไปได้ กล่องเหล่านี้บ่งบอกหน่วยที่จับคู่ ไม่ใช่การเคลื่อนที่ที่เห็น ตัวอย่างเลือก ByWord บนสไลด์ที่สอง*
+*Morph สามารถจับคู่รูปทรงทั้งหมด, คำ หรืออักขระตามที่เป็นไปได้ กล่องเหล่านี้บ่งบอกหน่วยการจับคู่ไม่ใช่การเคลื่อนที่ที่สังเกตได้ ตัวอย่างเลือก ByWord บนสไลด์ที่สอง.*
 <!-- visual-explanation:slide-transition:end -->
 
 ## **ตั้งค่าเอฟเฟกต์การเปลี่ยน**
 
-บางการเปลี่ยนมีตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นกับ [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ที่เลือก ให้ตั้งประเภทก่อน แล้วใช้ interface ที่เหมาะสมจาก [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/)
+การเปลี่ยนบางอย่างเปิดเผยตัวเลือกเพิ่มเติม เช่น ทิศทาง หรือว่าเอฟเฟกต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่มีอยู่ขึ้นอยู่กับ [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ที่เลือก ตั้งค่าประเภทก่อน แล้วใช้ส่วนต่อประสานที่เหมาะสมจาก [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/)
 
-ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` ตั้งค่า [FromBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/fromblack/) ผ่าน [IOptionalBlackTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
+ตัวอย่างต่อไปนี้ประยุกต์ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` ตั้งค่า [FromBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/fromblack/) ผ่าน [IOptionalBlackTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
 
 ```csharp
 using System;
@@ -431,20 +469,21 @@ else
 }
 ```
 
-## **คำถามที่พบบ่อย**
+## **FAQ**
 
 **ฉันสามารถควบคุมความเร็วการเล่นของการเปลี่ยนสไลด์ได้หรือไม่?**
 
-ได้. ควรใช้ [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แม่นยำเป็นมิลลิวินาที ใช้ [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) เมื่อหมวดความเร็วที่กำหนดไว้ล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/) เช่น Slow, Medium หรือ Fast เพียงพอและไม่มีการตั้งค่า Duration อย่างชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนโดยอิสระจากความล่าช้าการเลื่อนอัตโนมัติ
+ใช่. ให้ใช้ [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แม่นยำในมิลลิวินาที ใช้ [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) เมื่อประเภท [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/) เช่น Slow, Medium หรือ Fast เพียงพอและไม่มีการตั้งค่าระยะเวลาที่ชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนแยกจากระยะหน่วงการเลื่อนอัตโนมัติ
 
-**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้วนได้หรือไม่?**
+**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้วนซ้ำได้หรือไม่?**
 
-ได้. กำหนดเสียงฝังลงใน [Sound](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/sound/) ตั้งค่า [SoundMode](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundmode/) เป็น StartSound จาก enumeration [TransitionSoundMode](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionsoundmode/) แล้วเปิดใช้งาน [SoundLoop](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundloop/) เสียงจะวนจนกว่าจะมีเหตุการณ์เสียงถัดไปในการแสดงสไลด์
+ใช่. กำหนดเสียงฝังลงใน [Sound](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/sound/), ตั้งค่า [SoundMode](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundmode/) เป็น StartSound จากการนับจำนวน [TransitionSoundMode](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionsoundmode/) และเปิดใช้งาน [SoundLoop](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundloop/). เสียงจะวนซ้ำจนกว่าจะมีเหตุการณ์เสียงต่อไปในการแสดงสไลด์
 
-**วิธีที่เร็วที่สุดในการใช้การเปลี่ยนเดียวกันกับทุกสไลด์คืออะไร?**
+**วิธีที่เร็วที่สุดในการประยุกต์ใช้การเปลี่ยนเดียวกันกับทุกสไลด์คืออะไร?**
 
-วนลูปผ่านคอลเลกชัน [Slides](https://reference.aspose.com/slides/net/aspose.slides/presentation/slides/) ของการนำเสนอและตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ของการเปลี่ยนของแต่ละสไลด์ให้เป็นค่าเดียวกัน ตั้งค่าการจังหวะและตัวเลือกเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันระหว่างสไลด์ทั้งหมด
+ทำลูปผ่านคอลเลกชัน [Slides](https://reference.aspose.com/slides/net/aspose.slides/presentation/slides/) ของการนำเสนอและตั้งค่า [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) ของการเปลี่ยนแต่ละสไลด์ให้เป็นค่าเดียวกัน ตั้งค่าตัวเลือกเวลาและเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันทั่วสไลด์ทั้งหมด
 
-**ฉันจะตรวจสอบว่าการเปลี่ยนใดตั้งอยู่บนสไลด์ปัจจุบันได้อย่างไร?**
+**ฉันจะตรวจสอบว่าการเปลี่ยนใดตั้งอยู่บนสไลด์ในขณะนี้ได้อย่างไร?**
 
-อ่านคุณสมบัติ [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) จาก [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) ของสไลด์ จะได้ค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) ค่า None หมายถึงไม่มีการตั้งค่าเอฟเฟกต์การเปลี่ยน.
+อ่านคุณสมบัติ [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) จาก [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) ของสไลด์ มันจะคืนค่าจากการนับจำนวน [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/); ค่า None หมายถึงไม่มีการประยุกต์ใช้เอฟเฟกต์การเปลี่ยน
+

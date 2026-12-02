@@ -1,5 +1,5 @@
 ---
-title: مدیریت انتقال‌های اسلاید در ارائه‌ها با استفاده از PHP
+title: مدیریت انتقال اسلایدها در ارائه‌ها با استفاده از PHP
 linktitle: انتقال اسلاید
 type: docs
 weight: 80
@@ -8,26 +8,26 @@ keywords:
 - انتقال اسلاید
 - افزودن انتقال اسلاید
 - اعمال انتقال اسلاید
-- انتقال اسلاید پیشرفته
+- انتقال پیشرفته اسلاید
 - انتقال مورف
 - نوع انتقال
 - اثر انتقال
-- PowerPoint
-- OpenDocument
+- پاورپوینت
+- سند باز
 - ارائه
 - PHP
 - Aspose.Slides
-description: "انتقال‌های اسلاید را اعمال کنید، پیشرفت خودکار اسلایدها را پیکربندی کنید و اثرات Morph و سایر اثرات انتقال را با Aspose.Slides برای PHP از طریق Java سفارشی کنید."
+description: "انتقال اسلایدها را اعمال کنید، پیشرفت خودکار اسلایدها را پیکربندی کنید و اثرات Morph و سایر اثرات انتقال را با Aspose.Slides برای PHP از طریق Java سفارشی کنید."
 ---
 ## **نمای کلی**
 
-انتقال‌های اسلاید نحوه نمایش اسلایدها را در طول یک نمایش اسلاید کنترل می‌کنند. با Aspose.Slides برای PHP از طریق Java می‌توانید برای هر اسلاید یک اثر انتقال انتخاب کنید، پیشرفت را با کلیک ماوس یا زمان‌سنج پیکربندی کنید و گزینه‌های خاص به یک اثر را تنظیم نمایید. این مقاله از مثال‌های PHP برای اعمال انتقال‌ها، تنظیم دقیق زمان‌برداری انتقال، مدیریت زمان اسلاید و ایجاد انتقال Morph بین دو اسلاید استفاده می‌کند. مثال‌ها همچنین نشان می‌دهند چگونه تنظیمات را در یک فایل PPTX ذخیره کنید.
+تبدیل‌های اسلاید تعیین می‌کند که اسلایدها چگونه در طول ارائه نمایش داده شوند. با Aspose.Slides برای PHP از طریق Java، می‌توانید برای هر اسلاید یک اثر تبدیل انتخاب کنید، پیشروی را با کلیک ماوس یا زمان‌سنج تنظیم کنید و گزینه‌های خاص یک اثر را تنظیم نمایید. این مقاله از مثال‌های PHP برای اعمال تبدیل‌ها، تنظیم مدت زمان دقیق تبدیل، مدیریت زمان اسلاید و ایجاد تبدیل Morph بین دو اسلاید استفاده می‌کند. مثال‌ها همچنین نشان می‌دهند چطور تنظیمات را در یک فایل PPTX ذخیره کنید.
 
 ## **افزودن انتقال اسلاید**
 
-برای اعمال یک انتقال، ارائه را با کلاس [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) بارگذاری کنید و تنظیمات انتقال اسلاید را از طریق [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) دسترسی پیدا کنید. از [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) با مقداری از شمارشگر [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) استفاده کنید، سپس ارائه را ذخیره کنید.
+برای اعمال یک تبدیل، یک ارائه را با کلاس [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) بارگذاری کنید و تنظیمات تبدیل اسلاید را از طریق [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) دریافت کنید. از [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) با یک مقدار از شمارش‌گر [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) استفاده کنید، سپس ارائه را ذخیره کنید.
 
-مثال زیر یک انتقال Circle را برای اسلاید اول و یک انتقال Comb را برای اسلاید دوم اعمال می‌کند. از فایلی به نام `input.pptx` که حداقل دو اسلاید دارد، استفاده کنید.
+مثال زیر یک تبدیل Circle را برای اولین اسلاید و یک تبدیل Comb را برای دومین اسلاید اعمال می‌کند. از فایلی به نام `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
 
 ```php
 use aspose\slides\Presentation;
@@ -49,11 +49,11 @@ try {
 }
 ```
 
-## **انتقال Wheel**
+## **انتقال چرخ**
 
-متد [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) تعداد بخش‌های شعاعی که اسلاید مقصد را نشان می‌دهند، کنترل می‌کند. برای انتخاب Wheel از [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) از [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) استفاده کنید، سپس برای دسترسی به تنظیمات [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/) از [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) فراخوانی کنید.
+متد [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) تعداد بخش‌های شعاعی که اسلاید مقصد را نشان می‌دهند، کنترل می‌کند. با استفاده از [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) مقدار Wheel را از [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) انتخاب کنید، سپس با فراخوانی [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) تنظیمات [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/) را دریافت کنید.
 
-مثال دو جفت اسلاید مشابه ایجاد می‌کند. هر جفت با یک اسلاید سیاه شروع می‌شود و با اسلایدی که توسط یک مستطیل طلایی پوشش داده شده به پایان می‌رسد. اسلاید ۲ از یک قسمت (spoke) استفاده می‌کند و اسلاید ۴ از هشت قسمت. هر دو انتقال با سرعت کند یکسانی تنظیم شده‌اند که با [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) تنظیم می‌شود و مدت زمان صریح ۸۰۰۰ میلی‌ثانیه‌ای با [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) تعیین می‌شود.
+این مثال دو جفت اسلاید مشابه ایجاد می‌کند. هر جفت با یک اسلاید سیاه شروع می‌شود و با اسلایدی که مستطیل طلایی دارد تمام می‌شود. اسلاید ۲ از یک بخش استفاده می‌کند و اسלاید ۴ از هشت بخش. هر دو تبدیل با سرعت آهسته‌ای که با [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) تنظیم می‌شود، و مدت زمان صریح ۸٫۰۰۰ میلی‌ثانیه که با [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) تنظیم می‌شود، اعمال می‌شوند.
 
 ```php
 use aspose\slides\BackgroundType;
@@ -103,11 +103,54 @@ try {
 }
 ```
 
-نمایش ارائه ذخیره‌شده را در PowerPoint باز کنید و نمایش اسلاید را آغاز کنید. از اسلاید ۱ به اسلاید ۲ پیش بروید تا یک حرکت ساعت‌گرد تک‌دور را مشاهده کنید. سپس از اسلاید ۳ به اسلاید ۴ پیش بروید تا هشت بخش شعاعی به طور همزمان مستطیل را نمایش دهند.
+فایل ارائه ذخیره‌شده را در PowerPoint باز کنید و نمایش اسلایدها را شروع کنید. از اسلاید ۱ به اسلاید ۲ پیش بروید تا یک چرخش ساعت‌گرد تک را ببینید. سپس از اسلاید ۳ به اسلاید ۴ پیش بروید تا هشت بخش شعاعی همزمان مستطیل را نشان دهند.
 
-## **Fade Through Black با انتقال Reveal**
+## **تنظیم جهت Flythrough و Bounce**
 
-نوع انتقال اسلاید مقصد را به Reveal تنظیم کنید، سپس متد [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) را بر روی تنظیمات [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/) فراخوانی کنید. مثال یک اسلاید منبع رنگ فیروزه‌ای و یک اسلاید مقصد رنگ مرجانی ایجاد می‌کند، سپس هر دو را کلون می‌کند. هر جفت از یک انتقال Reveal دو ثانیه‌ای یکسان استفاده می‌کند. تنها جفت دوم با عبور از سیاه (fade through black) انجام می‌شود.
+در اسلاید مقصد، قبل از فراخوانی [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue)، با [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) مقدار `TransitionType::Flythrough` را تنظیم کنید تا به تنظیمات [FlyThroughTransition](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/) دسترسی پیدا کنید. نوع انتخاب‌شده تعیین می‌کند چه تنظیماتی در دسترس هستند. مقدار `In` یا `Out` از [TransitionInOutDirectionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitioninoutdirectiontype/) را به [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setDirection) بدهید تا جهت حرکت انتخاب شود. برای افزودن پرش به حرکت، `true` را به [setBounce](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setBounce) پاس دهید.
+
+مثال یک اسلاید با مستطیل و یک اسلاید با دایره ایجاد می‌کند، سپس جفت را کپی می‌کند. هر دو تبدیل از جهت inward استفاده می‌کنند و دو ثانیه طول می‌کشند. فقط اسلاید دوم پرش دارد.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\TransitionInOutDirectionType;
+use aspose\slides\TransitionType;
+
+$presentation = new Presentation();
+try {
+    $source = $presentation->getSlides()->get_Item(0);
+    $destination = $presentation->getSlides()->addEmptySlide($source->getLayoutSlide());
+    $source->getShapes()->addAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+    $destination->getShapes()->addAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+    $presentation->getSlides()->addClone($source);
+    $destinationWithBounce = $presentation->getSlides()->addClone($destination);
+
+    foreach ([$destination, $destinationWithBounce] as $slide) {
+        $transition = $slide->getSlideShowTransition();
+        $transition->setType(TransitionType::Flythrough);
+        $transition->setDuration(2000);
+
+        $flythrough = $transition->getValue();
+        $flythrough->setDirection(TransitionInOutDirectionType::In);
+        $flythrough->setBounce($slide === $destinationWithBounce);
+    }
+
+    $presentation->save("flythrough.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+فایل `flythrough.pptx` را در PowerPoint باز کنید و با فشار **F5** نمایش اسلایدها را آغاز کنید. از اسلاید ۱ به اسلاید ۲ پیش بروید تا حرکت بدون پرش را ببینید، سپس از اسلاید ۳ به اسلاید ۴ پیش بروید تا با پرش مشاهده شود. تصاویر ثابت فقط شکل‌ها را در حالت استاتیک نشان می‌دهند.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **محو شدن در سیاه با تبدیل Reveal**
+
+نوع تبدیل اسلاید مقصد را به Reveal تنظیم کنید، سپس متد [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) را روی تنظیمات [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/) صدا بزنید. مثال یک اسلاید منبع به رنگ سبز آبیش و یک اسلاید مقصد به رنگ مرجانی ایجاد می‌کند، سپس هر دو را کپی می‌کند. هر جفت از همان تبدیل Reveal دو ثانیه‌ای استفاده می‌کند. فقط جفت دوم از طریق سیاه محو می‌شود.
 
 ```php
 use aspose\slides\BackgroundType;
@@ -154,23 +197,23 @@ try {
 }
 ```
 
-نمایش ارائه ذخیره‌شده را در PowerPoint باز کنید و نمایش اسلاید را آغاز کنید. از اسلاید ۱ به اسلاید ۲ پیش بروید تا فیروزه‌ای مستقیماً به مرجانی تبدیل شود. سپس از اسلاید ۳ به اسلاید ۴ پیش بروید؛ صفحه برای لحظه‌ای تقریباً سیاه می‌شود قبل از اینکه اسلاید مرجانی ظاهر شود. هر دو اسلاید رنگ پس‌زمینه اصلی خود را حفظ می‌کنند.
+ارائه ذخیره‌شده را در PowerPoint باز کنید و نمایش اسلایدها را آغاز کنید. از اسلاید ۱ به اسلاید ۲ پیش بروید تا سبز مستقیماً به مرجان تبدیل شود. سپس از اسلاید ۳ به اسلاید ۴ پیش بروید؛ صفحه به‌مدت کوتاهی به‌سوی سیاه تیره می‌شود و سپس اسلاید مرجان ظاهر می‌شود. هر دو اسلاید رنگ پس‌زمینه اصلی خود را حفظ می‌کنند.
 
-تصاویر زیر فریم‌هایی از PowerPoint با فاصله نیم‌ثانیه‌ای را نشان می‌دهند. برای مشاهده اثر، فریم میانی هر ردیف را مقایسه کنید.
+در ردیف‌های زیر فریم‌ها با فاصله نیم‌ثانیه از PowerPoint نشان داده شده‌اند. برای مشاهده اثر، فریم میانی هر ردیف را با یکدیگر مقایسه کنید.
 
-![پخش PowerPoint با غیرفعال (بالا) و فعال (پایین) کردن fade through black. تنها ردیف پایین از رنگ تقریباً سیاه عبور می‌کند.](reveal-through-black.png)
+![PowerPoint playback with fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
 ## **افزودن انتقال پیشرفته اسلاید**
 
-می‌توانید مدت زمان نمایش یک اسلاید روی صفحه و این که آیا کلیک ماوس پیشرفت نمایش اسلاید را فعال می‌کند یا نه را تنظیم کنید. متدهای زیر این رفتار را کنترل می‌کنند:
+می‌توانید مدت زمانی که یک اسلاید روی صفحه می‌ماند و اینکه آیا کلیک ماوس پیشروی نمایش را فعال می‌کند، پیکربندی کنید. روش‌های زیر این رفتار را کنترل می‌کنند:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) اجازه می‌دهد کاربر با کلیک ماوس پیش بروید.
-- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) پیشرفت خودکار را فعال می‌کند.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) تاخیر پیش از پیشرفت خودکار را به میلی‌ثانیه تعیین می‌کند.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) اجازه می‌دهد کاربر با کلیک ماوس پیش برود.
+- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) پیشروی خودکار را فعال می‌کند.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) تاخیر پیشرفت خودکار را بر حسب میلی‌ثانیه تعیین می‌کند.
 
-هر دو پیشرفت کلیک و زمان‌دار را فعال کنید تا کاربر با کلیک یا انتظار برای زمان‌سنج بتواند جلو برود. برای استفاده فقط از زمان‌سنج، مقدار `false` را به [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) ارسال کنید. تاخیر زمان پیشرفت را کنترل می‌کند؛ مدت زمان اثر بصری انتقال را تنظیم نمی‌کند.
+هر دو پیشروی کلیک و زمان‌دار را فعال کنید تا کاربر بتواند با کلیک یا انتظار برای زمان‌سنج ادامه دهد. برای استفاده فقط از زمان‌سنج، `false` را به [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) پاس دهید. تاخیر زمان پیشروی را تعیین می‌کند؛ مدت زمان اثر بصری را تنظیم نمی‌کند.
 
-این مثال اثرهای متفاوتی را برای سه اسلاید اول اختصاص می‌دهد و پیشرفت خودکار پس از ۳، ۵ و ۷ ثانیه به ترتیب فعال می‌کند. کلیک‌های ماوس نیز می‌توانند این اسلایدها را پیش ببرند. از فایلی به نام `input.pptx` که حداقل سه اسلاید دارد، استفاده کنید.
+این مثال اثرهای متفاوتی را به سه اسلاید اول اختصاص می‌دهد و پیشروی خودکار را پس از ۳، ۵ و ۷ ثانیه به ترتیب فعال می‌کند. کلیک ماوس نیز می‌تواند این اسلایدها را پیش ببرد. از فایلی به نام `input.pptx` که حداقل سه اسلاید دارد استفاده کنید.
 
 ```php
 use aspose\slides\Presentation;
@@ -207,9 +250,9 @@ try {
 }
 ```
 
-برای بررسی اینکه پیشرفت زمان‌دار فعال است یا نه، متد [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter) را فراخوانی کنید. فقط داشتن مقدار تاخیر به تنهایی نشانگر فعال بودن زمان‌سنج نیست.
+برای بررسی اینکه آیا پیشروی زمان‌دار فعال است، متد [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter) را فراخوانی کنید. تنها داشتن یک تاخیر ذخیره‌شده نشانگر فعال بودن زمان‌سنج نیست.
 
-مثال بعدی فایل ذخیره‌شده در بالا را باز می‌کند، هر زمان‌سنج فعال شده را گزارش می‌دهد و پیشرفت خودکار را برای اسلایدهایی که تاخیر بیش از دو ثانیه دارند، غیرفعال می‌کند. برای آن اسلایدها کلیک ماوس فعال می‌شود و تنظیمات به‌روز ذخیره می‌گردند.
+مثال بعدی فایل ذخیره‌شده در بالا را باز می‌کند، هر زمان‌سنج فعال را گزارش می‌دهد و پیشروی خودکار را برای اسلایدهایی که تاخیر بیش از دو ثانیه دارند غیرفعال می‌کند. برای آن اسلایدها کلیک ماوس فعال می‌شود و تنظیمات به‌روزشده ذخیره می‌شوند.
 
 ```php
 use aspose\slides\Presentation;
@@ -237,27 +280,27 @@ try {
 }
 ```
 
-## **کنترل دقیق زمان‌بندی انتقال**
+## **کنترل دقیق زمان‌بندی تبدیل**
 
-از [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) برای تعیین دقیق طول یک اثر انتقال بر حسب میلی‌ثانیه استفاده کنید. متد [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) اسلاید این تنظیمات را از طریق [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/) در اختیار می‌گذارد:
+از [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) برای مشخص کردن دقیق طول یک اثر تبدیل بر حسب میلی‌ثانیه استفاده کنید. متد [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) اسلاید این تنظیمات را از طریق [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/) در اختیار می‌گذارد:
 
 | متد | هدف |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | مدت زمان خود اثر انتقال را بر حسب میلی‌ثانیه تنظیم می‌کند. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | تاخیر پیش از پیشرفت خودکار اسلاید را بر حسب میلی‌ثانیه تنظیم می‌کند. برای فعال‌سازی این زمان‌سنج مقدار `true` را به [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) بدهید. |
-| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | یک دسته سرعت پیش‌فرض از [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) را انتخاب می‌کند: Slow، Medium یا Fast. وقتی مدت زمان صریحی مشخص نشده باشد، از این مقدار استفاده می‌شود. |
+| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | مدت زمان خود اثر تبدیل را بر حسب میلی‌ثانیه تنظیم می‌کند. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | تاخیر پیشرفت خودکار اسلاید را بر حسب میلی‌ثانیه تنظیم می‌کند. برای فعال‌سازی این زمان‌سنج `true` را به [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) پاس دهید. |
+| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | یک دسته سرعت پیش‌تعریف‌شده از [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) (Slow, Medium یا Fast) را انتخاب می‌کند. زمانی که مدت زمان صریحی مشخص نشده باشد، استفاده می‌شود. |
 
-[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) فقط بر اثر انتقال تأثیر می‌گذارد؛ مدت زمان باقی ماندن اسلاید روی صفحه را تعیین نمی‌کند. تاخیر پیشرفت خودکار را به‌طور جداگانه تنظیم کنید. وقتی مدت زمان صریحی تعیین نشود، Aspose.Slides مدت زمان اثر را بر اساس نوع انتقال و مقدار [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) محاسبه می‌کند.
+[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) تنها بر اثر تبدیل تأثیر می‌گذارد؛ مدت زمانی که اسلاید قابل مشاهده است را تعیین نمی‌کند. تاخیر پیشروی خودکار را جداگانه تنظیم کنید. وقتی مدت زمان صریحی تنظیم نشده باشد، Aspose.Slides مدت زمان اثر را از نوع تبدیل و مقدار [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) تعیین می‌کند.
 
 <!-- visual-explanation:slide-transition:start -->
-[![نوارهای جداگانه مدت زمان ۷۵۰‑ms انتقال و تنظیم ۵۰۰۰‑ms پیشرفت خودکار را نشان می‌دهند.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*مثال مشترک به هر اسلاید یک انتقال Fade ۷۵۰‑ms می‌دهد و پیشرفت خودکار را به طور جداگانه در ۵۰۰۰ ms فعال می‌کند. مدت زمان انتقال فقط اثر را کنترل می‌کند؛ پیشرفت زمان خروج از اسلاید را تعیین می‌کند. این نوارها تنظیمات شماتیک هستند نه یک خط زمان ترکیبی اندازه‌گیری شده.*  
+*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **اعمال همان مدت زمان به همه اسلایدها**
+### **اعمال همان مدت زمان بر همه اسلایدها**
 
-برای هماهنگی ثابت، همان اثر و مدت زمان دقیق را به همه اسلایدها اعمال کنید. این مثال `input.pptx` را بارگذاری می‌کند، Fade را از [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) انتخاب می‌کند و به هر انتقال مدت زمان ۷۵۰ میلی‌ثانیه می‌دهد. پیشرفت خودکار پس از ۵۰۰۰ میلی‌ثانیه فعال می‌شود و پیشرفت با کلیک ماوس غیرفعال می‌شود، سپس نتیجه به صورت PPTX ذخیره می‌شود.
+برای حفظ سرعت ثابت، همان اثر و مدت زمان دقیق را بر تمام اسلایدها اعمال کنید. این مثال `input.pptx` را بارگذاری می‌کند، `Fade` را از [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) انتخاب می‌کند و به هر تبدیل مدت زمان ۷۵۰ میلی‌ثانیه می‌دهد. پیشروی خودکار را پس از ۵۰۰۰ میلی‌ثانیه فعال می‌کند و پیشروی با کلیک ماوس را غیرفعال می‌سازد، سپس نتیجه را به صورت PPTX ذخیره می‌کند.
 
 ```php
 use aspose\slides\Presentation;
@@ -272,7 +315,7 @@ try {
         $transition->setType(TransitionType::Fade);
         $transition->setDuration(750);
 
-        // پیکربندی پیشرفت خودکار به‌طور مستقل از مدت زمان اثر.
+        // پیکربندی پیشرفت خودکار به طور مستقل از مدت زمان اثر.
         $transition->setAdvanceAfter(true);
         $transition->setAdvanceAfterTime(5000);
         $transition->setAdvanceOnClick(false);
@@ -284,9 +327,9 @@ try {
 }
 ```
 
-### **تنظیم مدت زمان‌های متفاوت برای اسلایدهای جداگانه**
+### **تنظیم مدت زمان‌های مختلف برای اسلایدهای جداگانه**
 
-اسلایدهای مختلف می‌توانند مدت زمان اثر متفاوتی داشته باشند. به عنوان مثال، از یک انتقال کوتاه برای اسلاید عنوان و یک انتقال طولانی برای مقدمه بخش استفاده کنید. این مثال برای اسلاید اول ۵۰۰ میلی‌ثانیه و برای اسلاید دوم ۱٬۲۰۰ میلی‌ثانیه تنظیم می‌کند. از فایلی به نام `input.pptx` که حداقل دو اسلاید دارد، استفاده کنید.
+اسلایدهای مختلف می‌توانند از مدت زمان‌های متفاوت استفاده کنند. برای مثال، برای اسلاید عنوان یک تبدیل کوتاه و برای معرفی بخش یک تبدیل طولانی‌تر به کار ببرید. این مثال برای اسلاید اول ۵۰۰ میلی‌ثانیه و برای اسلاید دوم ۱۲۰۰ میلی‌ثانیه تنظیم می‌کند. از فایلی به نام `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
 
 ```php
 use aspose\slides\Presentation;
@@ -313,15 +356,15 @@ try {
 }
 ```
 
-### **همگام‌سازی انتقال‌ها با خروجی‌های پویا**
+### **هماهنگ‌سازی انتقال‌ها با خروجی انیمیشن‌شده**
 
-هنگامی که یک [GIF انیمیشنی](/slides/fa/php-java/convert-powerpoint-to-animated-gif/)، [ارائه HTML5](/slides/fa/php-java/export-to-html5/)، یا [ویدئو](/slides/fa/php-java/convert-powerpoint-to-video/) آماده می‌کنید، قبل از خروجی‌گیری مدت زمان دقیق انتقال‌ها را تنظیم کنید تا با سرعت‌پیس‌بندی موردنظر مطابقت داشته باشد. به عنوان مثال، یک fade ۶۰۰‑ms بین صحنه‌ها استفاده کنید و تاخیر پیشرفت هر اسلاید را به‌صورت جداگانه تنظیم کنید تا برای روایت یا محتوای آن زمان کافی باشد.
+هنگام آماده‌سازی یک [animated GIF](/slides/fa/php-java/convert-powerpoint-to-animated-gif/)، [HTML5 presentation](/slides/fa/php-java/export-to-html5/) یا [video](/slides/fa/php-java/convert-powerpoint-to-video/)، قبل از خروجی‌گیری مدت زمان دقیق تبدیل‌ها را تنظیم کنید تا با سرعت موردنظر همگام باشد. به‌عنوان مثال، یک محو شدن ۶۰۰ میلی‌ثانیه‌ای بین صحنه‌ها استفاده کنید و تاخیر پیشروی هر اسلاید را جداگانه تنظیم کنید تا زمان کافی برای روایت یا محتوای آن فراهم شود.
 
-برای GIF و ویدئو، نرخ فریم خروجی را با مدت زمان اثر هماهنگ کنید: ۶۰۰ میلی‌ثانیه معادل ۱۸ فریم در ۳۰ فریم بر ثانیه است. در HTML5، انتقال‌های انیمیشنی را در تنظیمات خروجی فعال کنید. قالب خروجی انتخاب‌شده را برای اثرات و گزینه‌های زمان‌بندی پشتیبانی‌شده بررسی کنید و خروجی را پیش‌نمایش کنید تا همگام‌سازی تأیید شود.
+برای GIF و ویدیو، نرخ فریم خروجی را با مدت زمان اثر هماهنگ کنید: ۶۰۰ میلی‌ثانیه معادل ۱۸ فریم با ۳۰ فریم بر ثانیه است. در HTML5، انتقال‌های انیمیشنی را در تنظیمات خروجی فعال کنید. فرمت خروجی انتخاب‌شده را از نظر اثرات پشتیبانی‌شده و گزینه‌های زمان‌بندی بررسی کنید و پیش‌نمایش خروجی را برای تأیید همگامی انجام دهید.
 
 ### **خواندن مدت زمان انتقال موجود**
 
-قبل از تغییر انتقال، با فراخوانی [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) بررسی کنید آیا مقدار صریحی ذخیره شده است یا نه. مقدار `-1` به این معناست که مدت زمان صریحی تنظیم نشده؛ مقدار غیرمنفی نشان‌دهنده مدت زمان ذخیره‌شده بر حسب میلی‌ثانیه است. مقدار تنظیم‌نشده معادل مدت زمان محاسبه‌شده پخش نیست؛ Aspose.Slides مدت زمان را بر اساس نوع انتقال و مقدار [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) تعیین می‌کند. تنظیم یک نوع انتقال می‌تواند مدت زمان را مقداردهی اولیه کند، بنابراین ابتدا تنظیمات اصلی را بررسی کنید.
+قبل از تغییر تبدیل، متد [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) را فراخوانی کنید تا مشخص شود آیا مقدار صریحی ذخیره شده است یا خیر. مقدار `-1` به این معناست که هیچ مدت زمان صریحی تنظیم نشده؛ مقدار غیرمنفی مدت زمان ذخیره‌شده را بر حسب میلی‌ثانیه نشان می‌دهد. این مقدار تنظیم‌نشده برابر با مدت زمان محاسبه‌شده پخش نیست؛ Aspose.Slides مدت زمان را از نوع تبدیل و مقدار [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) تعیین می‌کند. تنظیم نوع تبدیل می‌تواند یک مدت زمان اولیه ایجاد کند، بنابراین ابتدا تنظیمات اصلی را بررسی کنید.
 
 ```php
 use aspose\slides\Presentation;
@@ -346,9 +389,9 @@ try {
 
 ## **انتقال Morph**
 
-انتقال Morph تغییرات بین اشیاء روی اسلایدهای متوالی را انیمیشن می‌دهد. برای ایجاد یک اثر ساده Morph، اسلایدی را کلون کنید، شیء‌ای را روی کلون جابه‌جا یا اندازه‌اش را تغییر دهید و انتقال Morph را به اسلاید دوم اعمال کنید. این کار به انتقال اجازه می‌دهد تا اشیاء مرتبط را بین حالت اولیه و تغییر یافته انیمیشن کند.
+تبدیل Morph تغییرات بین اشیاء در اسلایدهای متوالی را انیمیشن می‌دهد. برای ایجاد یک اثر Morph ساده، یک اسلاید را کپی کنید، شیئی را در کپی جابه‌جا یا تغییر اندازه دهید و تبدیل Morph را به اسلاید دوم اعمال کنید. این کار اشیاء متناظر را برای انیمیشن بین حالت اصلی و تغییر یافته آماده می‌سازد.
 
-مثال زیر یک اسلاید با یک مستطیل متنی ایجاد می‌کند، اسلاید را کلون می‌کند و موقعیت و اندازه مستطیل را در کلون تغییر می‌دهد. سپس Morph را از شمارشگر [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) برای اسلاید دوم انتخاب می‌کند. فایل ذخیره‌شده را در یک نمایش‌دهنده‌ای که از Morph پشتیبانی می‌کند باز کنید تا اثر را در طول نمایش اسلاید مشاهده کنید.
+مثال زیر یک اسلاید با مستطیل متنی ایجاد می‌کند، اسلاید را کپی می‌کند و موقعیت و اندازه مستطیل را در کپی تغییر می‌دهد. سپس برای اسلاید دوم Morph را از شمارش‌گر [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) انتخاب می‌کند. فایل ذخیره‌شده را در یک برنامه نمایش‌دهنده که از Morph پشتیبانی می‌کند باز کنید تا اثر را در حین نمایش اسلایدها ببینید.
 
 ```php
 use aspose\slides\Presentation;
@@ -379,15 +422,15 @@ try {
 
 ## **انواع انتقال Morph**
 
-شمارشگر [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) تعیین می‌کند Morph چگونه محتوا را مطابق‌سازی و انیمیشن می‌دهد:
+شمارش‌گر [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) تعیین می‌کند Morph چگونه محتوا را مطابقت و انیمیشن می‌کند:
 
-- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) هر شکل را به عنوان یک شیء کامل در نظر می‌گیرد.
-- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) متن را با تطبیق کلمات (در صورت امکان) انیمیشن می‌کند.
-- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) متن را با تطبیق حروف (در صورت امکان) انیمیشن می‌کند.
+- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) هر شکل را به‌عنوان یک شیء کامل درنظر می‌گیرد.
+- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) متن را با تطبیق کلمات (در صورت امکان) انیمیشن می‌دهد.
+- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) متن را با تطبیق حروف (در صورت امکان) انیمیشن می‌دهد.
 
-از [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) برای انتخاب Morph پیش از دسترسی به [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) استفاده کنید. سپس مقدار بازگشتی یک شیء [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/) است که متد [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) حالت تطبیق را انتخاب می‌کند.
+از [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) برای انتخاب Morph قبل از دسترسی به [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) استفاده کنید. سپس مقدار برگشتی یک شیء [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/) است که متد [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) حالت تطبیق را انتخاب می‌کند.
 
-این مثال ارائه ایجاد‌شده در بخش قبلی را باز می‌کند و اسلاید دوم را برای استفاده از انیمیشن Morph مبتنی بر واژه تنظیم می‌کند.
+این مثال ارائه ایجاد شده در بخش قبلی را باز می‌کند و اسلاید دوم را برای استفاده از انیمیشن Morph مبتنی بر کلمه تنظیم می‌کند.
 
 ```php
 use aspose\slides\Presentation;
@@ -416,11 +459,11 @@ try {
 }
 ```
 
-## **تنظیم اثرهای انتقال**
+## **تنظیم اثرات تبدیل**
 
-برخی از انتقال‌ها گزینه‌های اضافی مانند جهت یا این که اثر از صفحه سیاه شروع شود را در اختیار می‌گذارند. گزینه‌های موجود بسته به انتقالی که با [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) انتخاب شده‌اند، متفاوت است. ابتدا نوع را تنظیم کنید، سپس شیء انتقال مناسب را از [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) دریافت کنید.
+برخی از تبدیل‌ها گزینه‌های اضافی مانند جهت یا اینکه آیا اثر از صفحه سیاه شروع می‌شود را در اختیار می‌گذارند. گزینه‌های موجود به تبدیل انتخاب‌شده با [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) وابسته است. ابتدا نوع را تنظیم کنید، سپس از شیء تبدیل مناسب که از طریق [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) به‌دست می‌آید، استفاده کنید.
 
-مثال زیر یک انتقال Cut را به اسلاید اول `input.pptx` اعمال می‌کند. از طریق [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/) متد [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) را فراخوانی می‌کند تا انتقال از صفحه سیاه شروع شود.
+مثال زیر یک تبدیل Cut را بر اسلاید اول `input.pptx` اعمال می‌کند. از متد [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) از طریق [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/) استفاده می‌کند تا تبدیل از صفحه سیاه شروع شود.
 
 ```php
 use aspose\slides\Presentation;
@@ -446,18 +489,18 @@ try {
 
 ## **سؤالات متداول**
 
-**آیا می‌توانم سرعت پخش یک انتقال اسلاید را کنترل کنم؟**
+**آیا می‌توانم سرعت پخش انتقال اسلاید را کنترل کنم؟**
 
-بله. وقتی به مدت دقیق اثر بر حسب میلی‌ثانیه نیاز دارید، از [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) استفاده کنید. وقتی یک دسته سرعت پیش‌فرض از [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) کافی است و مدت زمان صریحی تنظیم نشده، از [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) بهره ببرید. این تنظیمات اثر انتقال را به‌صورت مستقل از تاخیر پیشرفت خودکار کنترل می‌کنند.
+بله. وقتی به مدت زمان دقیق اثر بر حسب میلی‌ثانیه نیاز دارید، از [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) استفاده کنید. وقتی دسته سرعت پیش‌تعریف‌شده‌ای مثل [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) (Slow, Medium یا Fast) کافی است و مدت زمان صریحی تنظیم نشده، از [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) استفاده کنید. این تنظیمات فقط اثر تبدیل را کنترل می‌کنند و مستقل از تاخیر پیشروی خودکار هستند.
 
-**آیا می‌توانم صدا را به یک انتقال وصل کنم و حلقه‌دار کنم؟**
+**آیا می‌توانم صدا به یک انتقال وصل کنم و آن را حلقه‌ای کنم؟**
 
-بله. صدا را با [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound) اضافه کنید، مقدار `StartSound` از شمارشگر [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) را به [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) بفرستید و با `true` به [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) فعال کنید. صدا تا رخداد صوتی بعدی در نمایش اسلاید حلقه می‌زند.
+بله. می‌توانید صدا داخلی را با [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound) اختصاص دهید، مقدار StartSound از شمارش‌گر [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) را به [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) پاس دهید و با `true` به [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) فعال کنید. صدا تا رویداد صوتی بعدی در نمایش اسلایدها حلقه می‌زند.
 
-**سریع‌ترین راه برای اعمال یک انتقال یکسان به همه اسلایدها چیست؟**
+**سریع‌ترین راه برای اعمال یک انتقال همانند بر تمام اسلایدها چیست؟**
 
-در حلقه‌ای بر روی مجموعه [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) ارائه، برای هر اسلاید متد [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) را با مقدار یکسان فراخوانی کنید. هر تنظیمات زمان‌بندی و اثر را در همان حلقه تنظیم کنید تا رفتار در تمام اسلایدها یکسان بماند.
+در مجموعه [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) ارائه حلقه بزنید و برای هر اسلاید متد [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) را با همان مقدار فراخوانی کنید. هر تنظیم زمان‌بندی و گزینه اثر را در همان حلقه تنظیم کنید تا رفتار در تمام اسلایدها یکسان بماند.
 
-**چگونه می‌توانم بررسی کنم که چه انتقالی در حال حاضر بر یک اسلاید تنظیم شده است؟**
+**چگونه می‌توانم بررسی کنم که کدام انتقال در حال حاضر بر یک اسلاید تنظیم شده است؟**
 
-متد [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) را بر روی نتیجه‌ی [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) اسلاید فراخوانی کنید. این مقدار از شمارشگر [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) برمی‌گرداند؛ مقدار None به این معناست که هیچ اثر انتقالی اعمال نشده است.
+متد [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) را بر نتیجه [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) اسلاید فراخوانی کنید. این مقدار از شمارش‌گر [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) برمی‌گردد؛ None به این معنی است که هیچ اثر تبدیلی اعمال نشده است.

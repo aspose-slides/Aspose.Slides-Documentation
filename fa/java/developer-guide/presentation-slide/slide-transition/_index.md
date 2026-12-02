@@ -1,5 +1,5 @@
 ---
-title: مدیریت انتقال اسلایدها در ارائه‌ها با استفاده از Java
+title: مدیریت انتقال اسلایدها در ارائه‌ها با استفاده از جاوا
 linktitle: انتقال اسلاید
 type: docs
 weight: 80
@@ -17,17 +17,17 @@ keywords:
 - ارائه
 - Java
 - Aspose.Slides
-description: "اعمال انتقال اسلایدها، پیکربندی پیشرفت خودکار اسلاید و سفارشی‌سازی انتقال‌های Morph و سایر افکت‌های انتقال با Aspose.Slides برای Java."
+description: "انتقال اسلایدها را اعمال کنید، پیشرفت خودکار اسلایدها را پیکربندی کنید، و اثرات Morph و سایر اثرات انتقال را با Aspose.Slides برای جاوا سفارشی کنید."
 ---
-## **بررسی اجمالی**
+## **مرور کلی**
 
-انتقالات اسلاید کنترل می‌کند که اسلایدها در حین نمایش اسلاید چگونه ظاهر شوند. با Aspose.Slides برای Java، می‌توانید یک اثر انتقال برای هر اسلاید انتخاب کنید، پیشرفت را با کلیک ماوس یا تایمر تنظیم کنید و گزینه‌های خاص هر اثر را تنظیم نمایید. این مقاله از مثال‌های Java برای اعمال انتقال‌ها، تنظیم دقیق مدت زمان انتقال، مدیریت زمان‌بندی اسلاید و ایجاد انتقال Morph بین دو اسلاید استفاده می‌کند. مثال‌ها همچنین نشان می‌دهند که چگونه تنظیمات را در فایل PPTX ذخیره کنید.
+انتقال‌های اسلاید نحوه نمایش اسلایدها در حین ارائه را کنترل می‌کنند. با Aspose.Slides for Java می‌توانید یک اثر انتقال را برای هر اسلاید انتخاب کنید، پیشرفت را با کلیک ماوس یا زمان‌سنج تنظیم کنید و گزینه‌های خاص یک اثر را تنظیم کنید. این مقاله از مثال‌های جاوا برای اعمال انتقال‌ها، تنظیم دقیق مدت زمان انتقال، مدیریت زمان اسلاید و ایجاد انتقال Morph بین دو اسلاید استفاده می‌کند. همچنین مثال‌ها نشان می‌دهند چگونه تنظیمات را در یک فایل PPTX ذخیره کنید.
 
 ## **افزودن انتقال اسلاید**
 
-برای اعمال یک انتقال، یک ارائه را با کلاس [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) بارگذاری کنید و به تنظیمات انتقال اسلاید از طریق [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) دسترسی پیدا کنید. از [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) با مقدار از شمارشگر [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) استفاده کنید و سپس ارائه را ذخیره کنید.
+برای اعمال یک انتقال، یک ارائه را با کلاس [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) بارگذاری کنید و به تنظیمات انتقال اسلاید از طریق [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) دسترسی پیدا کنید. از [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) با مقداری از enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) استفاده کنید و سپس ارائه را ذخیره کنید.
 
-مثال زیر انتقال Circle را به اولین اسلاید و انتقال Comb را به دومین اسلاید اعمال می‌کند. از یک فایل `input.pptx` که حداقل شامل دو اسلاید است استفاده کنید.
+مثال زیر یک انتقال Circle را به اسلاید اول و یک انتقال Comb را به اسلاید دوم اعمال می‌کند. از یک فایل `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
 
 ```java
 import com.aspose.slides.*;
@@ -47,11 +47,11 @@ try {
 }
 ```
 
-## **انتقال Wheel**
+## **انتقال چرخ‌دنده‌ای (Wheel Transition)**
 
-متد [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) از [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) تعداد بخش‌های شعاعی که اسلاید مقصد را نشان می‌دهند، کنترل می‌کند. نوع انتقال اسلاید را به Wheel از [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) با استفاده از [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) تنظیم کنید، سپس قبل از دسترسی به [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) به عنوان [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) اقدام کنید.
+متد [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) در [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) تعداد سکتورهای شعاعی که اسلاید مقصد را آشکار می‌کنند، تنظیم می‌کند. نوع انتقال اسلاید را به Wheel از [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) با استفاده از [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) تنظیم کنید و سپس به [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) به عنوان [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) دسترسی پیدا کنید.
 
-این مثال دو جفت اسلاید یکسان ایجاد می‌کند: یک اسلاید سیاه به دنبال اسلایدی با یک مستطیل طلایی. اسلایدهای مقصد از تعداد 1 و 8 شعاع استفاده می‌کنند، با همان سرعت که از طریق [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) تنظیم شده و مدت زمان صریح 8 000 میلی‌ثانیه از طریق [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) برای مشاهده واضح تفاوت تنظیم می‌شود.
+این مثال دو جفت اسلاید یکسان ایجاد می‌کند: یک اسلاید سیاه و پس از آن یک اسلاید با مستطیل طلایی. اسلایدهای مقصد با تعداد spokeهای 1 و 8 ساخته می‌شوند، سرعت برابر با [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) تنظیم می‌شود و مدت زمان صریح 8 000 میلی‌ثانیه با [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) برای مشاهده واضح تفاوت تنظیم می‌شود.
 
 ```java
 import java.awt.Color;
@@ -94,11 +94,50 @@ try {
 }
 ```
 
-نمایش ارائه خروجی در PowerPoint را باز کنید و اسلاید شو را اجرا کنید. از اسلاید 1 به اسلاید 2 پیش بروید، سپس از اسلاید 3 به اسلاید 4. در پخش PowerPoint، تعداد 1 شعاع باعث می‌شود اسلاید با یک حرکت ساعتگرد آشکار شود؛ تعداد 8 شعاع اسلاید را همزمان از طریق هشت بخش شعاعی نشان می‌دهد. محتوا و زمان‌بندی انتقال مقصد یکسان هستند، بنابراین تفاوت تنها در تعداد بخش‌های آشکارسازی است.
+پیشنهادنامه خروجی را در PowerPoint باز کنید و نمایش اسلاید را اجرا کنید. از اسلاید 1 به اسلاید 2 پیش بروید، سپس از اسلاید 3 به اسلاید 4. در پخش PowerPoint، شمارش spoke تأیید شدهٔ 1 اسلاید را با یک حرکت ساعت‌گرد نشان می‌دهد؛ شمارش تأیید شدهٔ 8 اسلاید را به‌صورت هشت سکتور شعاعی همزمان آشکار می‌کند. محتوای مقصد و زمان‌بندی انتقال یکسان است، بنابراین تفاوت فقط در تعداد سکتورهای آشکارسازی است.
 
-## **Fade Through Black با انتقال Reveal**
+## **تنظیم جهت Flythrough و Bounce**
 
-نوع انتقال اسلاید مقصد را به Reveal تنظیم کنید، سپس متد [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) را بر روی تنظیمات [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) فراخوانی کنید. مثال یک اسلاید مبدا به رنگ فیروزه‌ای و یک اسلاید مقصد به رنگ مرجانی ایجاد می‌کند، سپس هر دو را کلون می‌گیرد. هر جفت از همان انتقال Reveal دو ثانیه‌ای استفاده می‌کند. فقط جفت دوم از طریق سیاه محو می‌شود.
+در اسلاید مقصد، قبل از تبدیل نتیجهٔ [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) به [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/) متد [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) را با `TransitionType.Flythrough` فراخوانی کنید. نوع انتخاب‌شده تعیین می‌کند چه تنظیماتی در دسترس هستند. از `In` یا `Out` موجود در [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) به [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) پاس دهید تا جهت حرکت را انتخاب کنید. برای افزودن bounce به حرکت، `true` را به [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) بدهید.
+
+مثال یک اسلاید با مستطیل و یک اسلاید با دایره ایجاد می‌کند، سپس جفت را کپی می‌کند. هر دو انتقال از جهت inward استفاده می‌کنند و دو ثانیه طول می‌کشند. فقط دومین انتقال bounce دارد.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+فایل `flythrough.pptx` را در PowerPoint باز کنید و کلید **F5** را بزنید تا نمایش اسلاید آغاز شود. از اسلاید 1 به اسلاید 2 پیش بروید تا حرکت بدون bounce را ببینید، سپس از اسلاید 3 به اسلاید 4 تا حرکت با bounce را مشاهده کنید. تصاویر ثابت اسلاید فقط شکل‌ها را در حالت استراحت نشان می‌دهند.
+
+![پخش هم‌زمان PowerPoint از انتقال Flythrough به سمت درون بدون bounce در سمت چپ و با bounce در سمت راست.](flythrough-bounce.gif)
+
+## **محو شدن در سیاه با انتقال Reveal**
+
+نوع انتقال اسلاید مقصد را به Reveal تنظیم کنید، سپس متد [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) را بر روی تنظیمات [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) صدا بزنید. مثال یک اسلاید منبع به رنگ سبز سیر (teal) و یک اسلاید مقصد به رنگ مرجانی (coral) ایجاد می‌کند، سپس هر دو را کپی می‌کند. هر جفت از همان انتقال Reveal دو ثانیه‌ای استفاده می‌کند. فقط جفت دوم به‌صورت fade از طریق سیاه انجام می‌شود.
 
 ```java
 import java.awt.Color;
@@ -142,23 +181,23 @@ try {
 }
 ```
 
-پرزنتیشن ذخیره‌شده را در PowerPoint باز کنید و اسلاید شو را آغاز کنید. از اسلاید 1 به اسلاید 2 پیش بروید تا تغییر رنگ فیروزه‌ای مستقیم به مرجانی را ببینید. سپس از اسلاید 3 به اسلاید 4 پیش بروید. صفحه به‌ طور موقت تقریباً سیاه می‌شود قبل از اینکه اسلاید مرجانی ظاهر شود. هر دو اسلاید پس‌زمینه اصلی خود را حفظ می‌کنند.
+پیشنهادنامه ذخیره‌شده را در PowerPoint باز کنید و نمایش اسلاید را آغاز کنید. از اسلاید 1 به اسلاید 2 پیش بروید تا teal مستقیماً به coral تبدیل شود. سپس از اسلاید 3 به اسلاید 4 پیش بروید. صفحه به‌طور موقت تقریباً به رنگ سیاه تاریک می‌شود پیش از ظاهر شدن اسلاید coral. هر دو اسلاید رنگ پس‌زمینهٔ اصلی خود را حفظ می‌کنند.
 
-ردیف‌های زیر فریم‌های PowerPoint را در فواصل نیم‌ثانیه نشان می‌دهند. برای مشاهده اثر، فریم میانی هر ردیف را با هم مقایسه کنید.
+سطرهای زیر فریم‌های PowerPoint را با فاصله نیم‌ثانیه نشان می‌دهند. برای مشاهدهٔ اثر، فریم میانی هر سطر را با یکدیگر مقایسه کنید.
 
-![نوارهای جداگانه مدت زمان انتقال ۷۵۰‑ms و تنظیم پیشرفت خودکار ۵,۰۰۰‑ms را شناسایی می‌کنند.](reveal-through-black.png)
+![پخش PowerPoint با غیرفعال (بالا) و فعال (پایین) شدن fade از طریق سیاه. فقط ردیف پایینی از طریق نزدیک به سیاه عبور می‌کند.](reveal-through-black.png)
 
-## **افزودن انتقال اسلاید پیشرفته**
+## **افزودن انتقال پیشرفته به اسلاید**
 
-می‌توانید زمان ماندن اسلاید روی صفحه و این که آیا کلیک ماوس اسلاید شو را پیش می‌برد یا نه را تنظیم کنید. متدهای زیر این رفتار را کنترل می‌کنند:
+می‌توانید مدت زمان ماندن یک اسلاید روی صفحه و این که آیا کلیک ماوس اسلایدشو را پیش می‌برد یا نه را پیکربندی کنید. متدهای زیر این رفتار را کنترل می‌کنند:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) اجازه می‌دهد کاربر با کلیک ماوس پیش برود.
-- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) پیشرفت خودکار را فعال می‌کند.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) تاخیر پیشرفت خودکار را بر حسب میلی‌ثانیه مشخص می‌کند.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) امکان پیش‌برد توسط کلیک ماوس را به بیننده می‌دهد.
+- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) پیش‌برد خودکار را فعال می‌کند.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) تاخیر پیش‌برد خودکار را بر حسب میلی‌ثانیه تعیین می‌کند.
 
-هر دو پیشرفت کلیک و زمان‌دار را فعال کنید تا کاربر بتواند با کلیک یا انتظار برای تایمر ادامه دهد. برای استفاده فقط از تایمر، `false` را به [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) پاس بدهید. تاخیر زمان پیشرفت را کنترل می‌کند؛ این مقدار زمان نمایش اثر بصری را تعیین نمی‌کند.
+هر دو پیش‌برد کلیکی و زمان‌بندی‌شده را فعال کنید تا بیننده بتواند با کلیک ادامه دهد یا صبر کند تا تایمر کار کند. برای استفاده تنها از تایمر، `false` را به [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) بفرستید. تاخیر زمان پیش‌برد را کنترل می‌کند؛ بلکه مدت زمان اثر بصری انتقال را تنظیم نمی‌کند.
 
-این مثال اثرهای مختلف را به اولین سه اسلاید اختصاص می‌دهد و پیشرفت خودکار را پس از 3، 5 و 7 ثانیه به ترتیب فعال می‌کند. کلیک ماوس نیز می‌تواند این اسلایدها را پیش ببرد. از یک فایل `input.pptx` که حداقل شامل سه اسلاید است استفاده کنید.
+این مثال اثرهای مختلفی را به اولین سه اسلاید اختصاص می‌دهد و پیش‌برد خودکار پس از 3، 5 و 7 ثانیه به ترتیب فعال می‌کند. کلیک‌های ماوس نیز می‌توانند این اسلایدها را پیش ببرند. از یک فایل `input.pptx` که حداقل سه اسلاید دارد استفاده کنید.
 
 ```java
 import com.aspose.slides.*;
@@ -193,9 +232,9 @@ try {
 }
 ```
 
-برای بررسی فعال بودن پیشرفت زمان‌دار، متد [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) را فراخوانی کنید. وجود یک تاخیر ذخیره‌شده لزوماً نشان‌دهنده فعال بودن تایمر نیست.
+برای بررسی اینکه آیا پیش‌برد زمان‌بندی‌شده فعال است یا نه، متد [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) را فراخوانی کنید. وجود تنها یک مقدار تاخیر نشانگر فعال بودن تایمر نیست.
 
-مثال بعدی فایلی را که در بالا ذخیره شد باز می‌کند، هر تایمر فعال را گزارش می‌دهد و پیشرفت خودکار را برای اسلایدهایی که تاخیر بیش از دو ثانیه دارند غیرفعال می‌کند. برای آن اسلایدها کلیک ماوس فعال می‌شود و تنظیمات به‌روزشده ذخیره می‌شوند.
+مثال بعدی فایلی که بالا ذخیره شد را باز می‌کند، هر تایمر فعال را گزارش می‌دهد و پیش‌برد خودکار را برای اسلایدهایی که تاخیر بیش از دو ثانیه دارند غیرفعال می‌کند. برای آن اسلایدها کلیک ماوس فعال می‌شود و تنظیمات به‌روز ذخیره می‌شود.
 
 ```java
 import com.aspose.slides.*;
@@ -223,25 +262,25 @@ try {
 
 ## **کنترل دقیق زمان‌بندی انتقال**
 
-از [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) برای تعیین دقیق طول یک اثر انتقال بر حسب میلی‌ثانیه استفاده کنید. متد [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) اسلاید این تنظیمات را از طریق [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/) در اختیار می‌گذارد:
+از [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) برای تعیین دقیق طول یک اثر انتقال بر حسب میلی‌ثانیه استفاده کنید. متد [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) اسلاید این تنظیمات را از طریق [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/) در دسترس می‌گذارد:
 
 | متد | هدف |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | مدت زمان اثر انتقال را به میلی‌ثانیه تنظیم می‌کند. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | تاخیر پیشرفت خودکار اسلاید را به میلی‌ثانیه تنظیم می‌کند. برای فعال‌سازی این تایمر، `true` را به [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) بدهید. |
-| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | یک دسته سرعت پیش‌فرض از [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium یا Fast را انتخاب می‌کند. زمانی که مدت زمان دقیقی تعیین نشده باشد استفاده می‌شود. |
+| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | مدت زمان خود اثر انتقال را بر حسب میلی‌ثانیه تنظیم می‌کند. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | تاخیر پیش‌برد خودکار اسلاید را بر حسب میلی‌ثانیه تنظیم می‌کند. برای فعال‌سازی این تایمر، `true` را به [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) پاس دهید. |
+| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | یک دسته سرعت پیش‌فرض از [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) (Slow, Medium یا Fast) انتخاب می‌کند. وقتی مدت زمان صریحی مشخص نشده باشد، از این مقدار استفاده می‌شود. |
 
-[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) فقط اثر انتقال را کنترل می‌کند؛ این مقدار طول ماندن اسلاید روی صفحه را تعیین نمی‌کند. تاخیر پیشرفت خودکار را به‌ طور جداگانه تنظیم کنید. وقتی هیچ مدت زمان صریحی تنظیم نشود، Aspose.Slides مدت زمان اثر را بر پایه نوع انتقال و مقدار [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) تعیین می‌کند.
+[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) فقط بر اثر انتقال کنترل دارد؛ مدت زمان ماندن اسلاید روی صفحه را تعیین نمی‌کند. تاخیر پیش‌برد خودکار را به‌طور جداگانه تنظیم کنید. وقتی مدت زمان صریحی تنظیم نشده باشد، Aspose.Slides مدت زمان اثر را بر پایه نوع انتقال و مقدار [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) تعیین می‌کند.
 
 <!-- visual-explanation:slide-transition:start -->
-[![نوارهای جداگانه مدت زمان انتقال ۷۵۰‑ms و تنظیم پیشرفت خودکار ۵,۰۰۰‑ms را شناسایی می‌کنند.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![نوارهای جداکننده مدت زمان انتقال 750 ms و تنظیم پیش‌برد خودکار 5 000 ms را نشان می‌دهند.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*مثال مشترک برای هر اسلاید یک انتقال Fade به مدت ۷۵۰ ms اعمال می‌کند و به‌ طور جداگانه پیشرفت خودکار را بعد از ۵,۰۰۰ ms فعال می‌کند. مدت زمان انتقال فقط اثر را کنترل می‌کند؛ پیشرفت زمان خروج از اسلاید را تنظیم می‌کند. این نوارها تنظیمات شماتیک هستند، نه یک خط زمانی ترکیبی اندازه‌گیری‌شده.* 
+*مثال مشترک به هر اسلاید یک انتقال Fade با مدت زمان 750 ms می‌دهد و به‌طور جداگانه پیش‌برد خودکار را در 5 000 ms فعال می‌کند. مدت زمان انتقال فقط بر اثر تأثیر می‌گذارد؛ پیش‌برد زمان خروج از اسلاید را تعیین می‌کند. این نوارها تنظیمات شماتیک هستند، نه یک خط زمان ترکیبی اندازه‌گیری‌شده.*  
 <!-- visual-explanation:slide-transition:end -->
 
-### **اعمال همان مدت زمان به همه اسلایدها**
+### **اعمال همان مدت زمان بر تمام اسلایدها**
 
-برای حفظ ریتم یکنواخت، همان اثر و همان مدت زمان دقیق را به همه اسلایدها اعمال کنید. این مثال `input.pptx` را بارگذاری می‌کند، Fade را از [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) انتخاب می‌کند و به هر انتقال مدت زمان 750 میلی‌ثانیه می‌دهد. پیشرفت خودکار را بعد از 5 000 میلی‌ثانیه فعال کرده و پیشرفت توسط کلیک ماوس را غیرفعال می‌کند، سپس نتیجه را به صورت PPTX ذخیره می‌کند.
+برای حفظ ثبات سرعت، همان اثر و مدت زمان دقیق را بر تمام اسلایدها اعمال کنید. این مثال `input.pptx` را بارگذاری می‌کند، Fade را از [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) انتخاب می‌کند و به هر انتقال مدت زمان 750 میلی‌ثانیه می‌دهد. پیش‌برد خودکار را پس از 5 000 میلی‌ثانیه فعال و پیش‌برد کلیکی را غیرفعال می‌کند، سپس نتیجه را به‌صورت PPTX ذخیره می‌کند.
 
 ```java
 import com.aspose.slides.*;
@@ -253,7 +292,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // پیکربندی پیشرفت خودکار به طور مستقل از مدت زمان اثر.
+        // پیکربندی پیش‌برد خودکار به‌صورت مستقل از مدت زمان اثر.
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -267,7 +306,7 @@ try {
 
 ### **تنظیم مدت زمان‌های متفاوت برای اسلایدهای جداگانه**
 
-اسلایدهای مختلف می‌توانند مدت زمان اثر متفاوت داشته باشند. برای مثال، یک انتقال کوتاه برای اسلاید عنوان و یک انتقال طولانی‌تر برای معرفی بخش. این مثال 500 میلی‌ثانیه برای اسلاید اول و 1 200 میلی‌ثانیه برای اسلاید دوم تنظیم می‌کند. از یک فایل `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
+هر اسلاید می‌تواند مدت زمان اثر متفاوتی داشته باشد. به‌عنوان مثال، برای اسلاید عنوان یک انتقال کوتاه و برای معرفی بخش یک انتقال طولانی‌تر استفاده کنید. این مثال 500 میلی‌ثانیه برای اسلاید اول و 1 200 میلی‌ثانیه برای اسلاید دوم تنظیم می‌کند. از یک فایل `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
 
 ```java
 import com.aspose.slides.*;
@@ -292,15 +331,15 @@ try {
 }
 ```
 
-### **هماهنگی انتقال‌ها با خروجی انیمیشنی**
+### **هماهنگ‌سازی انتقال‌ها با خروجی انیمیشنی**
 
-هنگام آماده‌سازی یک [animated GIF](/slides/fa/java/convert-powerpoint-to-animated-gif/)، [HTML5 presentation](/slides/fa/java/export-to-html5/)، یا [video](/slides/fa/java/convert-powerpoint-to-video/)، مدت زمان دقیق انتقال‌ها را قبل از خروجی تنظیم کنید تا با ریتم موردنظر همخوانی داشته باشد. برای مثال، یک محو 600 میلی‌ثانیه‌ای بین صحنه‌ها استفاده کنید و تاخیر پیشرفت هر اسلاید را به‌ طور جداگانه تنظیم کنید تا زمان کافی برای روایت یا محتوای آن داشته باشید.
+هنگام آماده‌سازی یک [animated GIF](/slides/fa/java/convert-powerpoint-to-animated-gif/)، [HTML5 presentation](/slides/fa/java/export-to-html5/) یا [video](/slides/fa/java/convert-powerpoint-to-video/)، قبل از خروجی‌گیری مدت زمان دقیق انتقال‌ها را تنظیم کنید تا با سرعت موردنظر هماهنگ باشد. به‌عنوان مثال، یک fade 600 میلی‌ثانیه‌ای بین صحنه‌ها استفاده کنید و تاخیر پیش‌برد هر اسلاید را جداگانه تنظیم کنید تا زمان کافی برای روایت یا محتوای آن داشته باشد.
 
-برای GIF و ویدئو، نرخ فریم خروجی را با مدت زمان اثر هماهنگ کنید: 600 میلی‌ثانیه معادل 18 فریم در سرعت 30 فریم بر ثانیه است. در HTML5، انتقال‌های انیمیشنی را در تنظیمات خروجی فعال کنید. گزینه‌های پشتیبانی‌شده توسط قالب خروجی را بررسی کنید و خروجی را پیش‌نمایش کنید تا هماهنگی تأیید شود.
+برای GIF و ویدئو، نرخ فریم خروجی را با مدت زمان اثر هماهنگ کنید: 600 میلی‌ثانیه برابر با 18 فریم در 30 فریم بر ثانیه است. در HTML5، انتقال‌های انیمیشنی را در تنظیمات خروجی فعال کنید. فرمت خروجی موردنظر را برای پشتیبانی از اثرات و گزینه‌های زمان‌بندی بررسی کنید و خروجی را پیش‌نمایش کنید تا همگام‌سازی تأیید شود.
 
 ### **خواندن مدت زمان انتقال موجود**
 
-قبل از تغییر انتقال، متد [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) را فراخوانی کنید تا ببینید آیا مقدار صریحی ذخیره شده است یا نه. مقدار `-1` به این معنی است که هیچ مدت زمان صریحی تنظیم نشده؛ مقدار غیرمنفی مدت زمان ذخیره‌شده را به میلی‌ثانیه نشان می‌دهد. مقدار تنظیم‌نشده برابر با مدت زمان محاسبه‌شده پخش نیست: Aspose.Slides مدت زمان را بر پایه نوع انتقال و مقدار [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) تعیین می‌کند. تنظیم نوع انتقال می‌تواند یک مدت زمان اولیه ایجاد کند، بنابراین ابتدا تنظیمات اصلی را بررسی کنید.
+قبل از تغییر انتقال، متد [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) را صدا بزنید تا ببینید آیا مقدار صریحی ذخیره شده است یا نه. مقدار `-1` به این معنی است که هیچ مدت زمان صریحی تنظیم نشده؛ مقدار غیرمنفی مدت زمان ذخیره‌شده را بر حسب میلی‌ثانیه نشان می‌دهد. مقدار تنظیم‌نشده برابر با مدت زمان محاسبه‌شدهٔ پخش نیست: Aspose.Slides مدت زمان را بر پایه نوع انتقال و مقدار [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) تعیین می‌کند. تنظیم نوع انتقال می‌تواند یک مدت زمان را مقداردهی اولیه کند، بنابراین ابتدا تنظیمات اصلی را بررسی کنید.
 
 ```java
 import com.aspose.slides.*;
@@ -324,9 +363,9 @@ try {
 
 ## **انتقال Morph**
 
-انتقال Morph تغییرات بین اشیا را در اسلایدهای متوالی انیمیشن می‌کند. برای ایجاد یک اثر ساده Morph، یک اسلاید را کلون کنید، یک شیء را روی کلون جابجا یا تغییر اندازه دهید و انتقال Morph را به اسلاید دوم اعمال کنید. این کار اشیاء مربوطه را بین حالت اصلی و تغییر یافته انیمیشن می‌دهد.
+انتقال Morph تغییرات بین اشیا را در اسلایدهای متوالی انیمیت می‌کند. برای ایجاد یک اثر Morph ساده، یک اسلاید را کپی کنید، شیء‌ای را در نسخهٔ کپی‌شده جابه‌جا یا اندازه‌اش را تغییر دهید و انتقال Morph را به اسلاید دوم اعمال کنید. این کار باعث می‌شود اشیای متناظر بین حالت اصلی و تغییر یافته انیمیت شوند.
 
-مثال زیر یک اسلاید با یک مستطیل متنی ایجاد می‌کند، اسلاید را کلون می‌کند و موقعیت و اندازه مستطیل را در کلون تغییر می‌دهد. سپس Morph را از شمارشگر [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) برای اسلاید دوم انتخاب می‌کند. فایل ذخیره‌شده را در یک برنامه نمایش ارائه که از Morph پشتیبانی می‌کند باز کنید تا اثر را در طول اسلاید شو ببینید.
+مثال زیر یک اسلاید با مستطیل متنی ایجاد می‌کند، اسلاید را کپی می‌کند و موقعیت و اندازهٔ مستطیل را در نسخهٔ کپی تغییر می‌دهد. سپس برای اسلاید دوم Morph را از enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) انتخاب می‌کند. فایل ذخیره‌شده را در یک نمایش‌کنندهٔ ارائه که Morph را پشتیبانی می‌کند باز کنید تا اثر را در حین نمایش اسلاید مشاهده کنید.
 
 ```java
 import com.aspose.slides.*;
@@ -354,15 +393,15 @@ try {
 
 ## **انواع انتقال Morph**
 
-شمارشگر [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) تعیین می‌کند Morph چگونه محتوا را مطابقت داده و انیمیشن می‌کند:
+enumeration [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) نحوهٔ تطبیق و انیمیشن محتوا را تعیین می‌کند:
 
-- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) هر شکل را به عنوان یک شیء کلی در نظر می‌گیرد.
-- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) متن را با تطبیق کلمات (در صورت امکان) انیمیشن می‌کند.
-- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) متن را با تطبیق حروف (در صورت امکان) انیمیشن می‌کند.
+- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) هر شکل را به‌عنوان یک شیء کامل در نظر می‌گیرد.
+- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) متن را با تطبیق کلمات (در صورت امکان) انیمیت می‌کند.
+- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) متن را با تطبیق کاراکترها (در صورت امکان) انیمیت می‌کند.
 
-از [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) برای انتخاب Morph قبل از دسترسی به [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) استفاده کنید. سپس مقدار به رابط [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/) باز می‌گردد که متد [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) مود مطابقت را انتخاب می‌کند.
+از [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) برای انتخاب Morph قبل از دسترسی به [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) استفاده کنید. سپس مقدار به رابط [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/) تبدیل می‌شود؛ متد [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) حالت تطبیق را انتخاب می‌کند.
 
-این مثال ارائه‌ای را که در بخش قبلی ایجاد شد باز می‌کند و اسلاید دوم را برای استفاده از انیمیشن Morph بر مبنای کلمه تنظیم می‌کند.
+این مثال ارائهٔ ساخته‌شده در بخش قبلی را باز می‌کند و اسلاید دوم را برای استفاده از انیمیشن Morph مبتنی بر کلمه تنظیم می‌کند.
 
 ```java
 import com.aspose.slides.*;
@@ -389,11 +428,11 @@ try {
 }
 ```
 
-## **تنظیم اثرهای انتقال**
+## **تنظیم گزینه‌های اثر انتقال**
 
-برخی انتقال‌ها گزینه‌های اضافی مانند جهت یا این که اثر از صفحه سیاه شروع شود را نمایان می‌کنند. گزینه‌های در دسترس به انتقال انتخاب‌شده با [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) بستگی دارد. ابتدا نوع را تنظیم کنید، سپس از رابط مناسب از طریق [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) استفاده کنید.
+برخی از انتقال‌ها گزینه‌های اضافی مانند جهت یا این که اثر از یک صفحهٔ سیاه شروع شود را افشا می‌کنند. گزینه‌های موجود به انتقالی که با [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) انتخاب می‌شود، بستگی دارد. ابتدا نوع را تنظیم کنید، سپس از رابط مناسب که از [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) بر می‌گردد، استفاده کنید.
 
-مثال زیر یک انتقال Cut را به اولین اسلاید `input.pptx` اعمال می‌کند. از طریق [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) متد [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) را فراخوانی می‌کند تا انتقال از صفحه سیاه شروع شود.
+مثال زیر یک انتقال Cut را به اسلاید اول `input.pptx` اعمال می‌کند. از طریق [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) متد [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) را فراخوانی می‌کند تا انتقال از یک صفحهٔ سیاه آغاز شود.
 
 ```java
 import com.aspose.slides.*;
@@ -416,20 +455,20 @@ try {
 }
 ```
 
-## **پرسش‌های متداول**
+## **سؤالات متداول**
 
 **آیا می‌توانم سرعت پخش یک انتقال اسلاید را کنترل کنم؟**
 
-بله. وقتی به مدت زمان دقیق اثر به میلی‌ثانیه نیاز دارید، از [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) استفاده کنید. وقتی یک دسته سرعت پیش‌فرض از [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) (Slow, Medium یا Fast) کافی است و مدت زمان صریحی تنظیم نشده، از [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) استفاده کنید. این تنظیمات اثر انتقال را به‌ طور مستقل از تاخیر پیشرفت خودکار کنترل می‌کنند.
+بله. وقتی به مدت زمان دقیق اثر بر حسب میلی‌ثانیه نیاز دارید، از [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) استفاده کنید. وقتی یک دسته سرعت پیش‌فرض از [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) (Slow, Medium یا Fast) کافی است و مدت زمان صریحی تنظیم نمی‌شود، از [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) استفاده کنید. این تنظیمات اثر انتقال را به‌صورت مستقل از تاخیر پیش‌برد خودکار کنترل می‌کنند.
 
-**آیا می‌توانم صدا را به یک انتقال پیوست کنم و حلقه‌ای پخش کنم؟**
+**آیا می‌توانم صدا به یک انتقال اضافه کنم و آن را به‑صورت حلقه‌ای پخش کنم؟**
 
-بله. صدا داخلی را با [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) اختصاص دهید، مقدار StartSound از شمارشگر [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) را به [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-) بدهید و با `true` متد [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) را فعال کنید. صدا تا رویداد صوتی بعدی در اسلاید شو حلقه می‌زند.
+بله. صدا درون‌ساخت را با [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) اختصاص دهید، مقدار StartSound از enumeration [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) را به [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-) پاس دهید و با `true` متد [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) را فعال کنید. صدا تا رخداد صوتی بعدی در نمایش‌اسلاید حلقه می‌زند.
 
-**سریع‌ترین راه برای اعمال یک انتقال یکسان به همه اسلایدها چیست؟**
+**سریع‌ترین راه برای اعمال همان انتقال بر تمام اسلایدها چیست؟**
 
-از حلقه‌ای برای پیمایش مجموعه [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) ارائه استفاده کنید و برای هر اسلاید متد [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) را با همان مقدار فراخوانی کنید. هر تنظیم زمان و اثر را در همان حلقه تنظیم کنید تا رفتار در تمام اسلایدها یکسان بماند.
+روی مجموعهٔ [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) ارائه حلقه بزنید و برای هر اسلاید متد [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) را با همان مقدار فراخوانی کنید. هر تنظیم زمان و اثر را در همان حلقه تنظیم کنید تا رفتار در تمام اسلایدها یکسان بماند.
 
-**چگونه می‌توانم بررسی کنم که در حال حاضر چه انتقالی بر روی یک اسلاید تنظیم شده است؟**
+**چگونه می‌توانم بررسی کنم که روی یک اسلاید چه انتقالی تنظیم شده است؟**
 
-متد [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) را بر روی نتیجه [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) اسلاید فراخوانی کنید. این مقدار از شمارشگر [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) باز می‌گردد؛ مقدار None نشان می‌دهد هیچ اثر انتقالی اعمال نشده است.
+متد [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) را بر روی نتیجهٔ [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) اسلاید فراخوانی کنید. این متد یک مقدار از enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) بر می‌گرداند؛ None به معنای عدم اعمال هرگونه اثر انتقال است.

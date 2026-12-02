@@ -1,5 +1,5 @@
 ---
-title: Διαχείριση Μεταβάσεων Διαφάνειας σε Παρουσιάσεις Χρησιμοποιώντας C++
+title: Διαχείριση Μεταβάσεων Διαφανειών σε Παρουσιάσεις με C++
 linktitle: Μετάβαση Διαφάνειας
 type: docs
 weight: 80
@@ -8,8 +8,8 @@ keywords:
 - μετάβαση διαφάνειας
 - προσθήκη μετάβασης διαφάνειας
 - εφαρμογή μετάβασης διαφάνειας
-- προχωρημένη μετάβαση διαφάνειας
-- μετάβαση Morph
+- προηγμένη μετάβαση διαφάνειας
+- μετάβαση morph
 - τύπος μετάβασης
 - εφέ μετάβασης
 - PowerPoint
@@ -17,17 +17,17 @@ keywords:
 - παρουσίαση
 - C++
 - Aspose.Slides
-description: "Εφαρμόστε μεταβάσεις διαφάνειας, ρυθμίστε την αυτόματη προώθηση διαφανειών και προσαρμόστε τη μετάβαση Morph και άλλα εφέ μετάβασης με το Aspose.Slides για C++."
+description: "Εφαρμόστε μεταβάσεις διαφανειών, ρυθμίστε την αυτόματη προώθηση διαφανειών και προσαρμόστε το Morph και άλλα εφέ μετάβασης με το Aspose.Slides για C++."
 ---
 ## **Επισκόπηση**
 
-Οι μεταβάσεις διαφάνειας ελέγχουν πώς εμφανίζονται οι διαφάνειες κατά τη διάρκεια μιας παρουσίασης. Με το Aspose.Slides for C++ μπορείτε να επιλέξετε ένα εφέ μετάβασης για κάθε διαφάνεια, να ρυθμίσετε την προώθηση με κλικ του ποντικιού ή χρονοδιακόπτη και να προσαρμόσετε επιλογές συγκεκριμένες για το εφέ. Αυτό το άρθρο χρησιμοποιεί παραδείγματα C++ για να εφαρμόσει μεταβάσεις, να ορίσει ακριβείς διάρκειες μετάβασης, να διαχειριστεί το χρονοδιάγραμμα των διαφανειών και να δημιουργήσει μια μετάβαση Morph μεταξύ δύο διαφανειών. Τα παραδείγματα δείχνουν επίσης πώς να αποθηκεύσετε τις ρυθμίσεις σε αρχείο PPTX.
+Οι μεταβάσεις διαφανειών ελέγχουν πώς εμφανίζονται οι διαφάνειες κατά τη διάρκεια μιας παρουσίασης. Με το Aspose.Slides for C++ μπορείτε να επιλέξετε ένα εφέ μετάβασης για κάθε διαφάνεια, να ρυθμίσετε την προώθηση με κλικ ποντικιού ή χρονομετρητή και να προσαρμόσετε επιλογές ειδικές για ένα εφέ. Αυτό το άρθρο χρησιμοποιεί παραδείγματα C++ για την εφαρμογή μεταβάσεων, τον καθορισμό ακριβών χρόνων μετάβασης, τη διαχείριση του χρόνου διαφάνειας και τη δημιουργία μιας μετάβασης Morph μεταξύ δύο διαφανειών. Τα παραδείγματα δείχνουν επίσης πώς να αποθηκεύσετε τις ρυθμίσεις σε αρχείο PPTX.
 
-## **Προσθήκη μετάπτωσης διαφάνειας**
+## **Προσθήκη Μετάβασης Διαφάνειας**
 
-Για να εφαρμόσετε μια μετάβαση, φορτώστε μια παρουσίαση με την κλάση [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) και αποκτήστε πρόσβαση στις ρυθμίσεις μετάβασης μιας διαφάνειας μέσω του [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με τιμή από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), μετά αποθηκεύστε την παρουσίαση.
+Για να εφαρμόσετε μια μετάβαση, φορτώστε μια παρουσίαση με την κλάση [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) και αποκτήστε πρόσβαση στις ρυθμίσεις μετάβασης μιας διαφάνειας μέσω του [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με μια τιμή από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), στη συνέχεια αποθηκεύστε την παρουσίαση.
 
-Το παρακάτω παράδειγμα εφαρμόζει μια μετάβαση Circle στην πρώτη διαφάνεια και μια μετάβαση Comb στη δεύτερη. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον δύο διαφάνειες.
+Το παρακάτω παράδειγμα εφαρμόζει μια μετάβαση Circle στη πρώτη διαφάνεια και μια μετάβαση Comb στη δεύτερη. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον δύο διαφάνειες.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -62,9 +62,9 @@ presentation->Dispose();
 
 ## **Μετάβαση Wheel**
 
-Η μέθοδος [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) του [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) ελέγχει τον αριθμό των κεκεντρικών τμημάτων που αποκαλύπτουν τη διαφάνεια-στόχο. Καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με Wheel από το [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) πριν προσπελάσετε το [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) ως [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
+Η μέθοδος [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) του [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) ελέγχει τον αριθμό των ακτινικών τομέων που αποκαλύπτουν τη διαφάνεια-στόχο. Καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με Wheel από το [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) πριν αποκτήσετε πρόσβαση στο [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) ως [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
 
-Αυτό το παράδειγμα δημιουργεί δύο ζεύγη πανομοιότυπων διαφανειών: μια μαύρη διαφάνεια ακολουθείται από μια διαφάνεια με χρυσό ορθογώνιο. Οι διαφάνειες-στόχοι χρησιμοποιούν αριθμούς ακίδων 1 και 8, με την ίδια ταχύτητα ορισμένη μέσω του [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) και ρητή διάρκεια 8 000 χιλιοστών του δευτερολέπτου ορισμένη μέσω του [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) ώστε η διαφορά να είναι εύκολα παρατηρήσιμη.
+Αυτό το παράδειγμα δημιουργεί δύο ζεύγη πανομοιότυπων διαφανειών: μια μαύρη διαφάνεια ακολουθούμενη από μια διαφάνεια με χρυσό παραλληλόγραμμο. Οι διαφάνειες-στόχοι χρησιμοποιούν αριθμούς ακτίνων 1 και 8, με την ίδια ταχύτητα που ορίζεται μέσω του [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) και μια ρητή διάρκεια 8 000 χιλιοστών του δευτερολέπτου που ορίζεται μέσω του [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) για να γίνει η διαφορά εύκολα παρατηρήσιμη.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Ανοίξτε την παραγόμενη παρουσίαση στο PowerPoint και τρέξτε την παρουσίαση. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2, έπειτα από τη διαφάνεια 3 στη διαφάνεια 4. Στην αναπαραγωγή του PowerPoint, η επαληθευμένη ακίδα 1 αποκαλύπτει τη διαφάνεια με μια κυκλική σάρωση δεξιόστροφα· η επαληθευμένη ακίδα 8 την αποκαλύπτει μέσω οκτώ ακτινικών τμημάτων ταυτόχρονα. Το περιεχόμενο-στόχος και το χρονοδιάγραμμα της μετάβασης είναι ίδια, οπότε η διαφορά είναι ο αριθμός των τμημάτων αποκάλυψης.
+Ανοίξτε την έξοδο παρουσίασης στο PowerPoint και εκτελέστε τη παρουσίαση. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2, έπειτα από τη διαφάνεια 3 στη διαφάνεια 4. Στην αναπαραγωγή του PowerPoint, η επαληθευμένη τιμή ακτίνου 1 αποκαλύπτει τη διαφάνεια με μία κυκλική σάρωση· η επαληθευμένη τιμή 8 την αποκαλύπτει μέσω οχτώ ακτινικών τομέων ταυτόχρονα. Το περιεχόμενο-στόχος και ο χρόνος μετάβασης είναι ταυτόσημα, οπότε η διαφορά είναι ο αριθμός των τομέων αποκάλυψης.
 
-## **Fade Through Black με τη μετάβαση Reveal**
+## **Ορισμός Κατεύθυνσης Flythrough και Bounce**
 
-Ορίστε τον τύπο μετάβασης της διαφάνειας-στόχου σε Reveal, έπειτα καλέστε το [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) στο περιβάλλον [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Το παράδειγμα δημιουργεί μια γαλαζοπράσινη διαφάνεια-πηγή και μια κοραλική διαφάνεια-στόχο, και στη συνέχεια κλωνοποιεί και τις δύο ώστε να μπορείτε να συγκρίνετε την ίδια διουστική μετάβαση των δύο δευτερολέπτων με το fade through black απενεργοποιημένο και ενεργοποιημένο.
+Στη διαφάνεια-στόχο, καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με `TransitionType::Flythrough` πριν αποκτήσετε την τιμή που επιστρέφει το [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) ως [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/). Ο επιλεγμένος τύπος καθορίζει ποιες ρυθμίσεις είναι διαθέσιμες. Καλέστε το [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) με `In` ή `Out` από το [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) για να επιλέξετε την κατεύθυνση κίνησης. Καλέστε το [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) με `true` για να προσθέσετε bounce στην κίνηση.
+
+Το παράδειγμα δημιουργεί μια διαφάνεια με παραλληλόγραμμο και μια διαφάνεια με κύκλο, έπειτα κλωνοποιεί το ζεύγος. Και οι δύο μεταβάσεις χρησιμοποιούν την εσωτερική κατεύθυνση και διαρκούν δύο δευτερόλεπτα. Μόνο η δεύτερη έχει bounce.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Ανοίξτε το `flythrough.pptx` στο PowerPoint και πατήστε **F5** για εκκίνηση της παρουσίασης. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2 για να δείτε την κίνηση χωρίς bounce, έπειτα από τη διαφάνεια 3 στη διαφάνεια 4 για να τη δείτε με bounce. Στα στατικά στιγμιότυπα διαφάνειας εμφανίζονται μόνο τα σχήματα σε ηρεμία.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Fade Through Black με τη Μετάβαση Reveal**
+
+Ορίστε τον τύπο μετάβασης της διαφάνειας-στόχου σε Reveal, έπειτα καλέστε το [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) στην διεπαφή [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Το παράδειγμα δημιουργεί μια γαλαζοπράσινη διαφάνεια-πηγή και μια κοραλλίδα διαφάνεια-στόχο, έπειτα κλωνοποιεί και τις δύο ώστε να συγκρίνετε τη ίδια μετάβαση δύο δευτερολέπτων με το fade through black απενεργοποιημένο και ενεργοποιημένο.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,25 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Σε μια παρουσίαση PowerPoint, προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2. Η γαλαζοπράσινη διαφάνεια γίνεται άμεσα κοραλική. Έπειτα προχωρήστε από τη διαφάνεια 3 στη διαφάνεια 4. Η οθόνη σκοτεινώνει προσωρινά σχεδόν σε μαύρο πριν εμφανιστεί η κοραλική διαφάνεια. Και οι δύο διαφάνειες διατηρούν τα αρχικά χρώματα φόντου.
+Σε μια παρουσίαση PowerPoint, προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2. Η γαλαζοπράσινη σκιαζει άμεσα στην κοραλλίδα. Έπειτα προχωρήστε από τη διαφάνεια 3 στη διαφάνεια 4. Η οθόνη σκοτεινιάζει προσωρινά σχεδόν σε μαύρο πριν εμφανιστεί η κοραλλίδα. Και οι δύο διαφάνειες διατηρούν τα αρχικά χρώματα φόντου.
 
-Οι παρακάτω γραμμές δείχνουν καρέ από το PowerPoint ανά μισό δευτερόλεπτο. Συγκρίνετε το μεσαίο καρέ σε κάθε γραμμή για να δείτε το αποτέλεσμα της ρύθμισης.
+Οι παρακάτω γραμμές δείχνουν καρέ από το PowerPoint σε διαστήματα μισού δευτερολέπτου. Συγκρίνετε το μεσαίο καρέ σε κάθε σειρά για να δείτε το αποτέλεσμα της ρύθμισης.
 
 ![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
-*Το κοινό παράδειγμα δίνει σε κάθε διαφάνεια μια μετάβαση Fade 750 ms και ενεργοποιεί ξεχωριστά την αυτόματη προώθηση στα 5 000 ms. Η διάρκεια της μετάβασης ελέγχει το εφέ· η προώθηση ελέγχει πότε να φύγει η διαφάνεια. Αυτές οι μπαρ είναι σχήμαστικές ρυθμίσεις, όχι μετρημένη συνδυασμένη χρονογραμμή.*
+## **Προσθήκη Προηγμένων Μεταβάσεων Διαφάνειας**
 
-## **Προσθήκη προχωρημένης μετάπτωσης διαφάνειας**
+Μπορείτε να ρυθμίσετε πόσο χρόνο παραμένει μια διαφάνεια στην οθόνη και εάν ένα κλικ ποντικιού προωθεί την παρουσίαση. Οι ακόλουθες μέθοδοι ελέγχουν αυτή τη συμπεριφορά:
 
-Μπορείτε να ρυθμίσετε πόσο καιρό παραμένει μια διαφάνεια στην οθόνη και αν ένα κλικ του ποντικιού προωθεί την παρουσίαση. Οι παρακάτω μέθοδοι ελέγχουν αυτή τη συμπεριφορά:
-
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) επιτρέπει στον θεατή να προχωρήσει κλικάροντας το ποντίκι.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) επιτρέπει στον θεατή να προχωρήσει κάνοντας κλικ.
 - [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) ενεργοποιεί αυτόματη προώθηση.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) ορίζει την καθυστέρηση πριν από την αυτόματη προώθηση, σε χιλιοστά του δευτερολέπτου.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) καθορίζει την καθυστέρηση προτού γίνει αυτόματη προώθηση, σε χιλιοστά του δευτερολέπτου.
 
-Ενεργοποιήστε και το κλικ και την χρονομετρημένη προώθηση ώστε ο θεατής να μπορεί να προχωρήσει με κλικ ή να περιμένει τον χρονοδιακόπτη. Για χρήση μόνο του χρονοδιακόπτη, καλέστε το [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) με `false`. Η καθυστέρηση ελέγχει πότε η παρουσίαση προχωρά· δεν ορίζει τη διάρκεια του οπτικού εφέ μετάβασης.
+Ενεργοποιήστε τόσο το κλικ όσο και την χρονομετρημένη προώθηση ώστε ο θεατής να μπορεί να προχωρήσει με κλικ ή να περιμένει το χρονομετρητή. Για χρήση μόνο του χρονομετρητή, καλέστε το [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) με `false`. Η καθυστέρηση ελέγχει πότε προχωρά η παρουσίαση· δεν ορίζει τη διάρκεια του οπτικού εφέ μετάβασης.
 
-Αυτό το παράδειγμα εκχωρεί διαφορετικά εφέ στις πρώτες τρεις διαφάνειες και ενεργοποιεί αυτόματη προώθηση μετά από 3, 5 και 7 δευτερόλεπτα, αντίστοιχα. Τα κλικ του ποντικιού μπορούν επίσης να προωθήσουν αυτές τις διαφάνειες. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον τρεις διαφάνειες.
+Αυτό το παράδειγμα εκχωρεί διαφορετικά εφέ στις πρώτες τρεις διαφάνειες και ενεργοποιεί αυτόματη προώθηση μετά από 3, 5 και 7 δευτερόλεπτα, αντίστοιχα. Τα κλικ ποντικιού μπορούν επίσης να προωθήσουν αυτές τις διαφάνειες. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον τρεις διαφάνειες.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -274,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-Για να ελέγξετε αν η χρονομετρημένη προώθηση είναι ενεργοποιημένη, καλέστε το [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Μια αποθηκευμένη καθυστέρηση από μόνη της δεν υποδεικνύει ότι ο χρονοδιακόπτης είναι ενεργός.
+Για να ελέγξετε εάν η χρονομετρημένη προώθηση είναι ενεργοποιημένη, καλέστε το [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Μια αποθηκευμένη καθυστέρηση από μόνη της δεν σημαίνει ότι ο χρονομετρητής είναι ενεργός.
 
-Το επόμενο παράδειγμα ανοίγει το παραπάνω αρχείο, αναφέρει κάθε ενεργοποιημένο χρονοδιακόπτη και απενεργοποιεί την αυτόματη προώθηση για διαφάνειες με καθυστέρηση μεγαλύτερη από δύο δευτερόλεπτα. Ενεργοποιεί κλικ του ποντικιού για αυτές τις διαφάνειες και αποθηκεύει τις ενημερωμένες ρυθμίσεις.
+Το επόμενο παράδειγμα ανοίγει το αποθηκευμένο αρχείο, αναφέρει κάθε ενεργοποιημένο χρονομετρητή και απενεργοποιεί την αυτόματη προώθηση για διαφάνειες με καθυστέρηση μεγαλύτερη των δύο δευτερολέπτων. Ενεργοποιεί κλικ ποντικιού για αυτές τις διαφάνειες και αποθηκεύει τις ενημερωμένες ρυθμίσεις.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -313,27 +368,27 @@ presentation->Save(u"adjusted-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Ακριβής έλεγχος του χρονοδιαγράμματος της μετάβασης**
+## **Ακριβής Έλεγχος Χρόνου Μετάβασης**
 
-Χρησιμοποιήστε το [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) για να ορίσετε το ακριβές μήκος ενός εφέ μετάβασης σε χιλιοστά του δευτερολέπτου. Η μέθοδος [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) της διαφάνειας αποκαλύπτει αυτές τις ρυθμίσεις μέσω του [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
+Χρησιμοποιήστε το [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) για να ορίσετε το ακριβές μήκος ενός εφέ μετάβασης σε χιλιοστά του δευτερολέπτου. Η μέθοδος [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) της διαφάνειας εκθέτει αυτές τις ρυθμίσεις μέσω του [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
 
 | Μέθοδος | Σκοπός |
 | --- | --- |
 | [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Ορίζει τη διάρκεια του ίδιου του εφέ μετάβασης, σε χιλιοστά του δευτερολέπτου. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Ορίζει την καθυστέρηση πριν από την αυτόματη προώθηση της διαφάνειας, σε χιλιοστά του δευτερολέπτου. Καλέστε το [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) με `true` για να ενεργοποιήσετε αυτόν τον χρονοδιακόπτη. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Επιλέγει μια προ‑καθορισμένη κατηγορία ταχύτητας από το [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium ή Fast. Χρησιμοποιείται όταν δεν έχει οριστεί ακριβής διάρκεια. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Ορίζει την καθυστέρηση πριν η διαφάνεια προχωρήσει αυτόματα, σε χιλιοστά του δευτερολέπτου. Καλέστε το [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) με `true` για ενεργοποίηση του χρονομετρητή. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Επιλέγει μια προκαθορισμένη κατηγορία ταχύτητας από το [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium ή Fast. Χρησιμοποιείται όταν δεν καθορίζεται ακριβής διάρκεια. |
 
-Το [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) ελέγχει μόνο το εφέ της μετάβασης· δεν καθορίζει πόσο καιρό παραμένει η διαφάνεια ορατή. Ρυθμίστε την αυτόματη καθυστέρηση προώθησης ξεχωριστά. Όταν δεν έχει οριστεί ρητή διάρκεια, το Aspose.Slides υπολογίζει τη διάρκεια του εφέ από τον τύπο της μετάβασης και την τιμή που επιστρέφει η [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+Το [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) ελέγχει μόνο το εφέ μετάβασης· δεν καθορίζει πόσο χρόνο παραμένει η διαφάνεια ορατή. Ρυθμίστε την αυτόματη καθυστέρηση προώθησης ξεχωριστά. Όταν δεν ορίζεται ρητή διάρκεια, το Aspose.Slides υπολογίζει τη διάρκεια του εφέ από τον τύπο μετάβασης και την τιμή που επιστρέφει το [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
 
 <!-- visual-explanation:slide-transition:start -->
 [![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Το κοινό παράδειγμα δίνει σε κάθε διαφάνεια μια μετάβαση Fade 750 ms και ξεχωριστά ενεργοποιεί την αυτόματη προώθηση στα 5 000 ms. Η διάρκεια της μετάβασης ελέγχει το εφέ· η προώθηση ελέγχει πότε η διαφάνεια θα φύγει. Αυτές οι μπαρ είναι σχήμαστικές ρυθμίσεις, όχι μια μετρημένη συνδυασμένη χρονογραμμή.*
+*Το κοινό παράδειγμα δίνει σε κάθε διαφάνεια μια μετάβαση Fade 750 ms και ενεργοποιεί ξεχωριστά την αυτόματη προώθηση στα 5 000 ms. Η διάρκεια της μετάβασης ελέγχει το εφέ· η προώθηση ελέγχει πότε θα φύγει η διαφάνεια. Αυτές οι γραμμές είναι σχήματα ρυθμίσεων, όχι μετρημένη σύνθετη χρονογραμμή.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Εφαρμογή της ίδιας διάρκειας σε κάθε διαφάνεια**
+### **Εφαρμογή της Ίδιας Διάρκειας σε Κάθε Διαφάνεια**
 
-Για σταθερό ρυθμό, εφαρμόστε το ίδιο εφέ και την ίδια ακριβή διάρκεια σε κάθε διαφάνεια. Αυτό το παράδειγμα φορτώνει το `input.pptx`, επιλέγει Fade από το [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) και δίνει σε κάθε μετάβαση διάρκεια 750 ms. Ενεργοποιεί ξεχωριστά την αυτόματη προώθηση μετά από 5 000 ms και απενεργοποιεί την προώθηση με κλικ του ποντικιού, έπειτα αποθηκεύει το αποτέλεσμα ως PPTX.
+Για σταθερό ρυθμό, εφαρμόστε το ίδιο εφέ και ακριβή διάρκεια σε όλες τις διαφάνειες. Αυτό το παράδειγμα φορτώνει το `input.pptx`, επιλέγει Fade από το [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) και δίνει σε κάθε μετάβαση διάρκεια 750 ms. Ενεργοποιεί ξεχωριστά την αυτόματη προώθηση μετά από 5 000 ms και απενεργοποιεί την προώθηση με κλικ ποντικιού, έπειτα αποθηκεύει το αποτέλεσμα ως PPTX.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -367,9 +422,9 @@ presentation->Save(u"precise-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Ορισμός διαφορετικών διάρκειων για μεμονωμένες διαφάνειες**
+### **Ορισμός Διαφορετικών Διάρκειων για Ατομικές Διαφάνειες**
 
-Διαφορετικές διαφάνειες μπορούν να έχουν διαφορετικές διάρκειες εφέ. Για παράδειγμα, χρησιμοποιήστε μια σύντομη μετάβαση για μια διαφάνεια τίτλου και μια μεγαλύτερη για μια εισαγωγική διαφάνεια ενότητας. Αυτό το παράδειγμα ορίζει 500 ms για την πρώτη διαφάνεια και 1 200 ms για τη δεύτερη. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον δύο διαφάνειες.
+Διαφορετικές διαφάνειες μπορούν να έχουν διαφορετικές διάρκειες εφέ. Για παράδειγμα, χρησιμοποιήστε μια σύντομη μετάβαση για μια διαφάνεια τίτλου και μια μεγαλύτερη για μια εισαγωγή ενότητας. Αυτό το παράδειγμα ορίζει 500 ms για την πρώτη διαφάνεια και 1 200 ms για τη δεύτερη. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον δύο διαφάνειες.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -407,15 +462,15 @@ else
 presentation->Dispose();
 ```
 
-### **Συντονισμός μεταβάσεων με εξαγόμενη κίνηση**
+### **Συντονισμός Μεταβάσεων με Ανιμαγμένο Έξοδο**
 
-Κατά την προετοιμασία ενός [animated GIF](/slides/el/cpp/convert-powerpoint-to-animated-gif/), μιας [HTML5 presentation](/slides/el/cpp/export-to-html5/) ή ενός [video](/slides/el/cpp/convert-powerpoint-to-video/), ορίστε ακριβείς διάρκειες μεταβάσεων πριν από την εξαγωγή ώστε να ταιριάζουν με τον επιθυμητό ρυθμό. Για παράδειγμα, χρησιμοποιήστε fade 600 ms μεταξύ σκηνών και προσαρμόστε ξεχωριστά την καθυστέρηση προώθησης κάθε διαφάνειας ώστε να υπάρχει χρόνος για αφήγηση ή περιεχόμενο.
+Κατά την προετοιμασία ενός [animated GIF](/slides/el/cpp/convert-powerpoint-to-animated-gif/), μιας [HTML5 presentation](/slides/el/cpp/export-to-html5/), ή ενός [video](/slides/el/cpp/convert-powerpoint-to-video/), ορίστε ακριβείς διάρκειες μεταβάσεων πριν την εξαγωγή ώστε να ταιριάζουν με τον προγραμματισμένο ρυθμό. Για παράδειγμα, χρησιμοποιήστε fade 600 ms μεταξύ σκηνών και προσαρμόστε ξεχωριστά την καθυστέρηση προώθησης κάθε διαφάνειας για να επιτρέψετε χρόνο για αφήγηση ή περιεχόμενο.
 
-Για GIF και βίντεο, συντονίστε το ρυθμό καρέ εξόδου με τη διάρκεια του εφέ: 600 ms αντιστοιχούν σε 18 καρέ στα 30 fps. Στο HTML5, ενεργοποιήστε τις αναλυτικές μεταβάσεις στις ρυθμίσεις εξαγωγής. Ελέγξτε τις υποστηριζόμενες επιλογές εφέ και χρονοδιαγράμματος του επιλεγμένου φορμά εξαγωγής και προεπισκοπήστε το αποτέλεσμα για επιβεβαίωση του συγχρονισμού.
+Για GIF και βίντεο, συντονίστε το ρυθμό καρέ του εξόδου με τη διάρκεια του εφέ: 600 ms αντιστοιχούν σε 18 καρέ στα 30 fps. Στο HTML5, ενεργοποιήστε τις ανιμαγμένες μεταβάσεις στις ρυθμίσεις εξαγωγής. Ελέγξτε τις υποστηριζόμενες επιδράσεις και επιλογές χρόνου του επιλεγμένου μορφότυπου εξόδου και προεπισκόπηση του αποτελέσματος για επιβεβαίωση του συγχρονισμού.
 
-### **Ανάγνωση υπάρχουσας διάρκειας μετάβασης**
+### **Ανάγνωση Υπάρχουσας Διάρκειας Μετάβασης**
 
-Καλέστε το [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) πριν τροποποιήσετε τη μετάβαση για να διαπιστώσετε αν υπάρχει αποθηκευμένη ρητή τιμή. Μια τιμή `-1` σημαίνει ότι δεν έχει οριστεί ρητή διάρκεια· μια μη αρνητική τιμή δηλώνει τη διάρκεια σε χιλιοστά του δευτερολέπτου. Η μη ορισμένη τιμή δεν είναι η υπολογιζόμενη διάρκεια αναπαραγωγής: το Aspose.Slides χρησιμοποιεί τον τύπο της μετάβασης και την τιμή που επιστρέφει η [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) για να την καθορίσει. Ο ορισμός ενός τύπου μετάβασης μπορεί να αρχικοποιήσει μια διάρκεια, γι'αυτό πρώτα ελέγξτε τις αρχικές ρυθμίσεις.
+Καλέστε το [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) πριν τροποποιήσετε τη μετάβαση για να καθορίσετε εάν υπάρχει αποθηκευμένη ρητή τιμή. Μια τιμή `-1` σημαίνει ότι δεν υπάρχει ρητή διάρκεια· μια μη αρνητική τιμή καθορίζει τη διάρκεια σε χιλιοστά του δευτερολέπτου. Η μη ορισμένη τιμή δεν είναι η υπολογισμένη διάρκεια αναπαραγωγής: το Aspose.Slides χρησιμοποιεί τον τύπο μετάβασης και την τιμή που επιστρέφει το [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) για να την προσδιορίσει. Ο ορισμός ενός τύπου μετάβασης μπορεί να αρχικοποιήσει μια διάρκεια, επομένως εξετάστε πρώτα τις αρχικές ρυθμίσεις.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -451,9 +506,9 @@ presentation->Dispose();
 
 ## **Μετάβαση Morph**
 
-Η μετάβαση Morph ανιματοποιεί αλλαγές μεταξύ αντικειμένων σε διαδοχικές διαφάνειες. Για να δημιουργήσετε ένα απλό εφέ Morph, κλωνοποιήστε μια διαφάνεια, μετακινήστε ή αλλάξτε το μέγεθος ενός αντικειμένου στο κλώνο και εφαρμόστε τη μετάβαση Morph στη δεύτερη διαφάνεια. Έτσι τα αντίστοιχα αντικείμενα θα αναπαραχθούν μεταξύ των αρχικών και των τροποποιημένων καταστάσεών τους.
+Η μετάβαση Morph ανιμαγεί τις αλλαγές μεταξύ αντικειμένων σε διαδοχικές διαφάνειες. Για να δημιουργήσετε ένα απλό εφέ Morph, κλωνοποιήστε μια διαφάνεια, μετακινήστε ή αλλάξτε το μέγεθος ενός αντικειμένου στην κλώνο, και εφαρμόστε τη μετάβαση Morph στη δεύτερη διαφάνεια. Αυτό παρέχει στα αντίστοιχα αντικείμενα τη δυνατότητα ανίμαξης μεταξύ των αρχικών και τροποποιημένων καταστάσεων.
 
-Το παρακάτω παράδειγμα δημιουργεί μια διαφάνεια με ορθογώνιο κείμενο, κλωνοποιεί τη διαφάνεια και αλλάζει τη θέση και το μέγεθος του ορθογωνίου στο κλώνο. Στη συνέχεια επιλέγει Morph από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) για τη δεύτερη διαφάνεια. Ανοίξτε το αποθηκευμένο αρχείο σε προβολέα που υποστηρίζει Morph για να δείτε το εφέ κατά τη διάρκεια μιας παρουσίασης.
+Το παρακάτω παράδειγμα δημιουργεί μια διαφάνεια με παραλληλόγραμμο κειμένου, κλωνοποιεί τη διαφάνεια και αλλάζει τη θέση και το μέγεθος του παραλληλογράμμου στον κλώνο. Στη συνέχεια επιλέγει Morph από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) για τη δεύτερη διαφάνεια. Ανοίξτε το αποθηκευμένο αρχείο σε προβολέα παρουσίασης που υποστηρίζει Morph για να δείτε το εφέ κατά τη διάρκεια της παρουσίασης.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,17 +548,17 @@ presentation->Save(u"morph-transition.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Τύποι Morph Transition**
+## **Τύποι Μετάβασης Morph**
 
-Η απαρίθμηση [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) ελέγχει πώς το Morph ταιριάζει και ανιματοποιεί το περιεχόμενο:
+Η απαρίθμηση [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) ελέγχει πώς το Morph αντιστοιχίζει και ανιμαγεί το περιεχόμενο:
 
 - [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) αντιμετωπίζει κάθε σχήμα ως ολόκληρο αντικείμενο.
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) ανιματοποιεί το κείμενο ταιριάζοντας λέξεις όπου είναι δυνατόν.
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) ανιματοποιεί το κείμενο ταιριάζοντας χαρακτήρες όπου είναι δυνατόν.
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) ανιμαγεί κείμενο αντιστοιχίζοντας λέξεις όπου είναι δυνατόν.
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) ανιμαγεί κείμενο αντιστοιχίζοντας χαρακτήρες όπου είναι δυνατόν.
 
-Καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με Morph πριν προσπελάσετε το [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Η τιμή παρέχει το περιβάλλον [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), του οποίου η μέθοδος [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) επιλέγει τη λειτουργία αντιστοίχισης.
+Καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με Morph πριν αποκτήσετε πρόσβαση στο [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Η τιμή τότε παρέχει τη διεπαφή [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), της οποίας η μέθοδος [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) επιλέγει τη λειτουργία αντιστοίχισης.
 
-Αυτό το παράδειγμα ανοίγει την παρουσίαση που δημιουργήθηκε στην προηγούμενη ενότητα και ρυθμίζει τη δεύτερη διαφάνεια να χρησιμοποιεί Morph βάσει λέξεων.
+Αυτό το παράδειγμα ανοίγει την παρουσίαση που δημιουργήθηκε στην προηγούμενη ενότητα και ρυθμίζει τη δεύτερη διαφάνεια να χρησιμοποιεί ανιμαγμένη μορφοποίηση βάσει λέξεων.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -549,11 +604,11 @@ else
 presentation->Dispose();
 ```
 
-## **Ορισμός εφέ μετάβασης**
+## **Ορισμός Εφέ Μετάβασης**
 
-Ορισμένες μεταβάσεις εκθέτουν πρόσθετες επιλογές, όπως κατεύθυνση ή αν το εφέ ξεκινά από μαύρη οθόνη. Οι διαθέσιμες επιλογές εξαρτώνται από τον επιλεγμένο τύπο μετάβασης. Ορίστε πρώτα τον τύπο, έπειτα χρησιμοποιήστε το αντίστοιχο περιβάλλον που επιστρέφεται από το [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
+Κάποιες μεταβάσεις εκθέτουν επιπλέον επιλογές, όπως κατεύθυνση ή εάν το εφέ αρχίζει από μαύρη οθόνη. Οι διαθέσιμες επιλογές εξαρτώνται από τον επιλεγμένο τύπο μετάβασης. Ορίστε πρώτα τον τύπο, έπειτα χρησιμοποιήστε τη σχετική διεπαφή που επιστρέφει το [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
 
-Το παρακάτω παράδειγμα εφαρμόζει μια μετάβαση Cut στην πρώτη διαφάνεια του `input.pptx`. Καλει το [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) με `true` μέσω του [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) ώστε η μετάβαση να ξεκινά από μαύρη οθόνη.
+Το παρακάτω παράδειγμα εφαρμόζει μια μετάβαση Cut στην πρώτη διαφάνεια του `input.pptx`. Καλεί το [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) με `true` μέσω της διεπαφής [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) ώστε η μετάβαση να ξεκινά από μαύρη οθόνη.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -590,20 +645,20 @@ else
 presentation->Dispose();
 ```
 
-## **ΣΥΝΕΧΩΣ ΕΡΩΤΗΜΑΤΑ**
+## **Συχνές Ερωτήσεις**
 
 **Μπορώ να ελέγξω την ταχύτητα αναπαραγωγής μιας μετάβασης διαφάνειας;**
 
-Ναι. Προτιμήστε το [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) όταν χρειάζεστε ακριβή διάρκεια εφέ σε χιλιοστά του δευτερολέπτου. Χρησιμοποιήστε το [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) όταν αρκεί μια προ‑καθορισμένη κατηγορία [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium ή Fast, και δεν έχει οριστεί ρητή διάρκεια. Αυτές οι ρυθμίσεις ελέγχουν το εφέ μετάβασης ανεξάρτητα από την καθυστέρηση αυτόματης προώθησης.
+Ναι. Προτιμήστε το [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) όταν χρειάζεστε ακριβή διάρκεια εφέ σε χιλιοστά του δευτερολέπτου. Χρησιμοποιήστε το [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) όταν μια προκαθορισμένη κατηγορία [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) — Slow, Medium ή Fast — αρκεί και δεν έχει οριστεί ρητή διάρκεια. Αυτές οι ρυθμίσεις ελέγχουν το εφέ μετάβασης ανεξάρτητα από την καθυστέρηση αυτόματης προώθησης.
 
-**Μπορώ να προσθέσω ήχο σε μια μετάβαση και να τον επαναλαμβάνω;**
+**Μπορώ να συνδέσω ήχο με μια μετάβαση και να τον βάλω σε βρόχο;**
 
-Ναι. Αναθέστε ενσωματωμένο ήχο με το [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), καλέστε το [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) με StartSound από την απαρίθμηση [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), και ενεργοποιήστε την επανάληψη με το [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Ο ήχος επαναλαμβάνεται μέχρι το επόμενο ηχητικό γεγονός στην παρουσίαση.
+Ναι. Αναθέστε ενσωματωμένο ήχο με το [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), καλέστε το [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) με StartSound από την απαρίθμηση [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) και ενεργοποιήστε τον βρόχο με το [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Ο ήχος βρόχο μέχρι το επόμενο ηχητικό γεγονός στην παρουσίαση.
 
-**Ποιος είναι ο πιο γρήγορος τρόπος για να εφαρμόσω την ίδια μετάβαση σε όλες τις διαφάνειες;**
+**Ποιος είναι ο γρηγορότερος τρόπος να εφαρμόσω την ίδια μετάβαση σε όλες τις διαφάνειες;**
 
-Κάντε βρόχο μέσω της συλλογής που επιστρέφει η μέθοδος [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) της παρουσίασης και καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με την ίδια τιμή για τη μετάβαση κάθε διαφάνειας. Ορίστε τυχόν χρονοδιαγράμματα και επιλογές εφέ στο ίδιο βρόχο ώστε η συμπεριφορά να είναι ομοιόμορφη.
+Διέλθετε τη συλλογή που επιστρέφεται από τη μέθοδο [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) της παρουσίασης και καλέστε το [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) με την ίδια τιμή για τη μετάβαση κάθε διαφάνειας. Ορίστε τυχόν χρόνους και επιλογές εφέ στον ίδιο βρόχο για να διατηρήσετε τη συμπεριφορά συνεπή σε όλες τις διαφάνειες.
 
 **Πώς μπορώ να ελέγξω ποια μετάβαση είναι αυτή τη στιγμή ορισμένη σε μια διαφάνεια;**
 
-Καλέστε το [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) στη μετάβαση που επιστρέφεται από τη μέθοδο [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) της διαφάνειας. Επιστρέφει μια τιμή από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); η τιμή None σημαίνει ότι δεν έχει εφαρμοστεί καμία μετάβαση.
+Καλέστε το [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) στη μετάβαση που επιστρέφεται από τη μέθοδο [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) της διαφάνειας. Επιστρέφει μια τιμή από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); η τιμή None σημαίνει ότι δεν έχει εφαρμοστεί κανένα εφέ μετάβασης.

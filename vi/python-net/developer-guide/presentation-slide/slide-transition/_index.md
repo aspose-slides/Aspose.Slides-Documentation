@@ -1,5 +1,5 @@
 ---
-title: Quản lý chuyển đổi slide trong bản trình chiếu bằng Python
+title: Quản lý chuyển đổi slide trong bài thuyết trình bằng Python
 linktitle: Chuyển đổi Slide
 type: docs
 weight: 90
@@ -10,24 +10,24 @@ keywords:
 - áp dụng chuyển đổi slide
 - chuyển đổi slide nâng cao
 - chuyển đổi morph
-- loại chuyển đổi
+- kiểu chuyển đổi
 - hiệu ứng chuyển đổi
 - PowerPoint
 - OpenDocument
-- bản trình chiếu
+- bài thuyết trình
 - Python
 - Aspose.Slides
-description: "Áp dụng chuyển đổi slide, cấu hình tiến tự động của slide, và tùy chỉnh Morph và các hiệu ứng chuyển đổi khác với Aspose.Slides for Python qua .NET."
+description: "Áp dụng chuyển đổi slide, cấu hình tiến triển slide tự động, và tùy chỉnh Morph cùng các hiệu ứng chuyển đổi khác với Aspose.Slides cho Python qua .NET."
 ---
 ## **Tổng quan**
 
-Hiệu ứng chuyển đổi slide điều khiển cách các slide xuất hiện trong một buổi trình chiếu. Với Aspose.Slides for Python qua .NET, bạn có thể chọn hiệu ứng chuyển đổi cho từng slide, cấu hình việc chuyển tiếp bằng cú nhấp chuột hoặc hẹn giờ, và điều chỉnh các tùy chọn riêng cho một hiệu ứng. Bài viết này sử dụng các ví dụ Python để áp dụng chuyển đổi, đặt thời lượng chuyển đổi chính xác, quản lý thời gian slide, và tạo chuyển đổi Morph giữa hai slide. Các ví dụ cũng cho thấy cách lưu các cài đặt vào tệp PPTX.
+Chuyển đổi slide điều khiển cách các slide xuất hiện trong buổi chiếu. Với Aspose.Slides for Python via .NET, bạn có thể chọn hiệu ứng chuyển đổi cho mỗi slide, cấu hình việc tiến tới bằng cú nhấp chuột hoặc hẹn giờ, và điều chỉnh các tùy chọn riêng cho mỗi hiệu ứng. Bài viết này sử dụng các ví dụ Python để áp dụng chuyển đổi, đặt thời lượng chuyển đổi chính xác, quản lý thời gian slide, và tạo chuyển đổi Morph giữa hai slide. Các ví dụ cũng cho thấy cách lưu các cài đặt vào tệp PPTX.
 
 ## **Thêm chuyển đổi slide**
 
-Để áp dụng một chuyển đổi, tải một bản trình chiếu bằng lớp [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) và truy cập thuộc tính [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) của slide. Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) thành một giá trị từ enumeration [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), sau đó lưu bản trình chiếu.
+Để áp dụng một chuyển đổi, tải một bản trình chiếu bằng lớp [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) và truy cập thuộc tính [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) của slide. Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của nó thành một giá trị từ liệt kê [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), sau đó lưu bản trình chiếu.
 
-Ví dụ sau áp dụng chuyển đổi Circle cho slide đầu tiên và chuyển đổi Comb cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
+Ví dụ sau áp dụng chuyển đổi Circle cho slide đầu tiên và chuyển đổi Comb cho slide thứ hai. Sử dụng tệp `input.pptx` chứa ít nhất hai slide.
 
 ```python
 import aspose.slides as slides
@@ -44,9 +44,9 @@ with slides.Presentation("input.pptx") as presentation:
 
 ## **Chuyển đổi Wheel**
 
-Thuộc tính [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) của [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) kiểm soát số lượng sector tia radial để hiển thị slide đích. Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của chuyển đổi slide thành WHEEL từ [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) trước khi truy cập [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) dưới dạng [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/).
+Thuộc tính [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) của [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) điều khiển số sector tia radial tiết lộ slide đích. Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của slide thành WHEEL từ [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) trước khi truy cập [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) dưới dạng [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/).
 
-Ví dụ này tạo hai cặp slide giống hệt nhau: một slide màu đen tiếp theo là một slide có hình chữ nhật màu vàng. Các slide đích sử dụng số lượng spokes là 1 và 8, với cùng [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) và một [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) rõ ràng là 8.000 mili giây để dễ dàng quan sát sự khác biệt.
+Ví dụ này tạo hai cặp slide giống hệt: một slide màu đen theo sau là slide có hình chữ nhật màu vàng. Các slide đích sử dụng số spoke là 1 và 8, với cùng một [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) và một [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) rõ ràng là 8.000 mili giây để dễ quan sát sự khác biệt.
 
 ```python
 import aspose.slides as slides
@@ -82,11 +82,45 @@ with slides.Presentation() as presentation:
     presentation.save("wheel-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Mở bản trình chiếu đầu ra trong PowerPoint và chạy buổi trình chiếu. Tiến từ slide 1 tới slide 2, sau đó từ slide 3 tới slide 4. Khi phát trong PowerPoint, số spokes đã xác nhận là 1 sẽ hiển thị slide bằng một vòng quay theo chiều kim đồng hồ; số 8 sẽ hiển thị nó qua tám sector tia đồng thời. Nội dung đích và thời gian chuyển đổi đều giống nhau, vì vậy sự khác biệt chỉ là số lượng sector hiển thị.
+Mở bản trình chiếu đầu ra trong PowerPoint và chạy chiếu slide. Tiến từ slide 1 tới slide 2, rồi từ slide 3 tới slide 4. Trong phát lại PowerPoint, số spoke 1 được xác nhận sẽ tiết lộ slide bằng một vòng quay đồng hồ; số 8 sẽ tiết lộ nó qua tám sector radial đồng thời. Nội dung và thời gian chuyển đổi của slide đích là giống nhau, do đó sự khác nhau chỉ nằm ở số sector hiển thị.
+
+## **Đặt hướng Flythrough và Bounce**
+
+Trên slide đích, đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) thành [TransitionType.FLYTHROUGH](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) trước khi truy cập [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) dưới dạng [FlyThroughTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/). Kiểu đã chọn quyết định các cài đặt khả dụng. Đặt [direction](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/direction/) thành `IN` hoặc `OUT` từ [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitioninoutdirectiontype/) để chọn hướng di chuyển. Bật [has_bounce](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/has_bounce/) để thêm hiệu ứng rebound cho chuyển động.
+
+Ví dụ tạo một slide chứa hình chữ nhật và một slide chứa hình tròn, sau đó sao chép cặp này. Cả hai chuyển đổi đều sử dụng hướng inward và kéo dài hai giây. Chỉ slide thứ hai có bounce.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    source = presentation.slides[0]
+    destination = presentation.slides.add_empty_slide(source.layout_slide)
+    source.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 50, 100, 240, 150)
+    destination.shapes.add_auto_shape(slides.ShapeType.ELLIPSE, 380, 200, 200, 200)
+
+    presentation.slides.add_clone(source)
+    destination_with_bounce = presentation.slides.add_clone(destination)
+
+    for slide, has_bounce in ((destination, False), (destination_with_bounce, True)):
+        transition = slide.slide_show_transition
+        transition.type = slides.slideshow.TransitionType.FLYTHROUGH
+        transition.duration = 2000
+
+        flythrough = transition.value
+        flythrough.direction = slides.slideshow.TransitionInOutDirectionType.IN
+        flythrough.has_bounce = has_bounce
+
+    presentation.save("flythrough.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Mở `flythrough.pptx` trong PowerPoint và nhấn **F5** để bắt đầu chiếu slide. Tiến từ slide 1 tới slide 2 để xem chuyển động không có bounce, sau đó từ slide 3 tới slide 4 để xem có bounce. Ảnh tĩnh của slide chỉ hiển thị các hình dạng khi đứng yên.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
 
 ## **Fade Through Black với chuyển đổi Reveal**
 
-Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của chuyển đổi slide đích thành Reveal, sau đó thiết lập [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) trên đối tượng [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/) được tạo ra. Ví dụ tạo một slide nguồn màu teal và một slide đích màu coral, sau đó sao chép cặp này. Cả hai cặp đều sử dụng cùng một chuyển đổi Reveal kéo dài hai giây. Chỉ cặp thứ hai sẽ fade qua màu đen.
+Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của slide đích thành Reveal, sau đó đặt [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) trên đối tượng [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/) được tạo ra. Ví dụ này tạo một slide nguồn màu xanh lam và một slide đích màu san hô, rồi sao chép cặp này. Cả hai cặp đều sử dụng cùng một chuyển đổi Reveal kéo dài hai giây. Chỉ cặp thứ hai thực hiện fade qua màu đen.
 
 ```python
 import aspose.slides as slides
@@ -123,23 +157,23 @@ with slides.Presentation() as presentation:
     presentation.save("reveal-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Mở `reveal-transitions.pptx` trong PowerPoint và bắt đầu buổi trình chiếu. Tiến từ slide 1 tới slide 2 để xem màu teal fade trực tiếp sang coral. Sau đó tiến từ slide 3 tới slide 4. Màn hình sẽ tối lên nhanh chóng gần màu đen trước khi slide coral xuất hiện. Cả hai slide vẫn giữ màu nền gốc của mình.
+Mở `reveal-transitions.pptx` trong PowerPoint và bắt đầu chiếu slide. Tiến từ slide 1 tới slide 2 để thấy màu xanh lam chuyển trực tiếp sang màu san hô. Sau đó tiến từ slide 3 tới slide 4. Màn hình sẽ nhanh chóng tối gần đen trước khi slide san hô xuất hiện. Cả hai slide vẫn giữ màu nền gốc.
 
-Các hàng dưới đây hiển thị các khung hình từ PowerPoint với khoảng thời gian nửa giây. So sánh khung hình ở giữa mỗi hàng để thấy hiệu ứng của thiết lập.
+Các hàng dưới đây hiển thị các khung hình PowerPoint mỗi nửa giây. So sánh khung giữa trong mỗi hàng để thấy hiệu ứng của cài đặt.
 
-![Phát lại PowerPoint với through_black bị tắt (trên) và bật (dưới). Chỉ hàng dưới đi qua gần màu đen.](reveal-through-black.png)
+![PowerPoint playback with through_black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
 ## **Thêm chuyển đổi slide nâng cao**
 
-Bạn có thể cấu hình thời gian một slide vẫn hiển thị trên màn hình và liệu một cú nhấp chuột có tiến buổi trình chiếu hay không. Các thuộc tính sau kiểm soát hành vi này:
+Bạn có thể cấu hình thời gian một slide ở lại màn hình và liệu một cú nhấp chuột có tiến tới slide tiếp theo hay không. Các thuộc tính sau điều khiển hành vi này:
 
-- [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) cho phép người xem tiến lên bằng cách nhấp chuột.
-- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) cho phép tiến tự động.
-- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) đặt độ trễ trước khi tiến tự động, tính bằng mili giây.
+- [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) cho phép người xem tiến tới bằng cách nhấp chuột.
+- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) kích hoạt tiến tới tự động.
+- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) chỉ định độ trễ trước khi tiến tới tự động, tính bằng mili giây.
 
-Bật cả tiến bằng nhấp chuột và tiến theo hẹn giờ để cho phép người xem di chuyển bằng một cú nhấp hoặc chờ hẹn giờ. Để chỉ dùng hẹn giờ, đặt [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) thành `False`. Độ trễ kiểm soát thời điểm buổi trình chiếu tiến; nó không thiết lập thời lượng của hiệu ứng chuyển đổi trực quan.
+Bật cả hai cách tiến tới bằng nhấp chuột và thời gian để người xem có thể tiến tới bằng cách nhấp hoặc chờ hẹn giờ. Để chỉ dùng hẹn giờ, đặt [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) thành `False`. Độ trễ kiểm soát thời điểm slide chiếu tiến tới; nó không xác định thời lượng của hiệu ứng chuyển đổi trực quan.
 
-Ví dụ này gán các hiệu ứng khác nhau cho ba slide đầu tiên và bật tiến tự động sau 3, 5 và 7 giây, tương ứng. Các cú nhấp chuột cũng có thể tiến các slide này. Sử dụng tệp `input.pptx` có ít nhất ba slide.
+Ví dụ này gán các hiệu ứng khác nhau cho ba slide đầu tiên và bật tiến tới tự động sau 3, 5, và 7 giây tương ứng. Các slide cũng có thể được tiến tới bằng cú nhấp chuột. Sử dụng tệp `input.pptx` chứa ít nhất ba slide.
 
 ```python
 import aspose.slides as slides
@@ -169,9 +203,9 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least three slides.")
 ```
 
-Để kiểm tra xem tiến tự động có được bật hay không, đọc [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). Một độ trễ được lưu không đồng nghĩa với việc bộ hẹn giờ đang hoạt động.
+Để kiểm tra xem tiến tới theo thời gian có được bật hay không, đọc [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). Một độ trễ được lưu không đồng nghĩa với việc timer đang hoạt động.
 
-Ví dụ tiếp theo mở tệp đã lưu ở trên, báo cáo mỗi bộ hẹn giờ được bật và tắt tiến tự động cho các slide có độ trễ lớn hơn hai giây. Nó bật nhấp chuột cho những slide đó và lưu các cài đặt đã cập nhật.
+Ví dụ tiếp theo mở tệp đã lưu ở trên, báo cáo mỗi timer được bật, và tắt tiến tới tự động cho các slide có độ trễ lớn hơn hai giây. Nó bật nhấp chuột cho các slide đó và lưu lại cài đặt đã cập nhật.
 
 ```python
 import aspose.slides as slides
@@ -194,13 +228,13 @@ with slides.Presentation("advanced-transitions.pptx") as presentation:
 
 Sử dụng [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) để chỉ định độ dài chính xác của một hiệu ứng chuyển đổi tính bằng mili giây. Thuộc tính [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) của slide cung cấp các cài đặt này qua [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/):
 
-| Thuộc tính | Mục đích |
+| Property | Purpose |
 | --- | --- |
-| [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Đặt thời lượng của hiệu ứng chuyển đổi, tính bằng mili giây. |
-| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Đặt độ trễ trước khi slide tự động tiến, tính bằng mili giây. Bật [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) để kích hoạt bộ hẹn giờ này. |
-| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Chọn một danh mục tốc độ định trước từ [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM, hoặc FAST. Được sử dụng khi không chỉ định thời lượng chính xác. |
+| [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Đặt thời lượng của chính hiệu ứng chuyển đổi, tính bằng mili giây. |
+| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Đặt độ trễ trước khi slide tự động tiến tới, tính bằng mili giây. Bật [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) để kích hoạt timer này. |
+| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Chọn một hạng mục tốc độ định trước từ [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM hoặc FAST. Được sử dụng khi không có thời lượng cụ thể được chỉ định. |
 
-[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) chỉ kiểm soát hiệu ứng chuyển đổi; nó không quyết định thời gian slide vẫn hiển thị. Cấu hình độ trễ tiến tự động riêng biệt. Khi không đặt thời lượng rõ ràng, Aspose.Slides sẽ xác định thời lượng hiệu ứng dựa trên loại chuyển đổi và giá trị [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/).
+[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) chỉ kiểm soát hiệu ứng chuyển đổi; nó không quyết định thời gian slide còn hiển thị. Cấu hình độ trễ tiến tới tự động riêng biệt. Khi không có thời lượng cụ thể, Aspose.Slides sẽ xác định thời lượng hiệu ứng dựa trên kiểu chuyển đổi và giá trị [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/).
 
 <!-- visual-explanation:slide-transition:start -->
 [![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
@@ -210,7 +244,7 @@ Sử dụng [duration](https://reference.aspose.com/slides/python-net/aspose.sli
 
 ### **Áp dụng cùng một thời lượng cho mọi slide**
 
-Để duy trì tốc độ đồng nhất, áp dụng cùng một hiệu ứng và thời lượng chính xác cho mọi slide. Ví dụ này tải `input.pptx`, chọn Fade từ [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), và đặt thời lượng cho mỗi chuyển đổi là 750 mili giây. Nó riêng biệt bật tiến tự động sau 5.000 mili giây và tắt tiến bằng nhấp chuột, sau đó lưu kết quả dưới dạng PPTX.
+Để duy trì nhịp độ đồng nhất, áp dụng cùng một hiệu ứng và thời lượng chính xác cho mọi slide. Ví dụ này tải `input.pptx`, chọn Fade từ [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), và đặt thời lượng mỗi chuyển đổi là 750 mili giây. Nó bật tiến tới tự động sau 5.000 mili giây và tắt tiến tới bằng nhấp chuột, sau đó lưu kết quả dưới dạng PPTX.
 
 ```python
 import aspose.slides as slides
@@ -221,7 +255,7 @@ with slides.Presentation("input.pptx") as presentation:
         transition.type = slides.slideshow.TransitionType.FADE
         transition.duration = 750
 
-        # Cấu hình tiến tự động một cách độc lập với thời lượng hiệu ứng.
+        # Cấu hình tiến trình tự động riêng biệt với thời lượng hiệu ứng.
         transition.advance_after = True
         transition.advance_after_time = 5000
         transition.advance_on_click = False
@@ -229,9 +263,9 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("precise-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Đặt thời lượng khác nhau cho từng slide riêng lẻ**
+### **Đặt thời lượng khác nhau cho từng slide**
 
-Các slide khác nhau có thể sử dụng thời lượng hiệu ứng khác nhau. Ví dụ, sử dụng chuyển đổi ngắn cho slide tiêu đề và chuyển đổi dài hơn cho phần giới thiệu chương. Ví dụ này đặt 500 mili giây cho slide đầu tiên và 1.200 mili giây cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
+Các slide khác nhau có thể dùng thời lượng hiệu ứng khác nhau. Ví dụ, dùng chuyển đổi ngắn cho slide tiêu đề và chuyển đổi dài hơn cho slide giới thiệu phần. Ví dụ này đặt 500 mili giây cho slide đầu tiên và 1.200 mili giây cho slide thứ hai. Sử dụng tệp `input.pptx` chứa ít nhất hai slide.
 
 ```python
 import aspose.slides as slides
@@ -251,15 +285,15 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least two slides.")
 ```
 
-### **Phối hợp chuyển đổi với đầu ra hoạt hình**
+### **Phối hợp chuyển đổi với đầu ra động**
 
-Khi chuẩn bị một [animated GIF](/slides/vi/python-net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/vi/python-net/export-to-html5/), hoặc [video](/slides/vi/python-net/convert-powerpoint-to-video/), đặt thời lượng chuyển đổi chính xác trước khi xuất để khớp với nhịp điệu mong muốn. Ví dụ, sử dụng fade 600 mili giây giữa các cảnh, và điều chỉnh độ trễ tiến mỗi slide riêng biệt để cho phép thời gian cho lời thuyết minh hoặc nội dung của nó.
+Khi chuẩn bị một [animated GIF](/slides/vi/python-net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/vi/python-net/export-to-html5/), hoặc [video](/slides/vi/python-net/convert-powerpoint-to-video/), đặt thời lượng chuyển đổi chính xác trước khi xuất để đồng bộ nhịp độ mong muốn. Ví dụ, dùng fade 600 mili giây giữa các cảnh, và điều chỉnh độ trễ tiến tới của mỗi slide riêng biệt để cho phép thời gian cho lời thuyết minh hoặc nội dung.
 
-Đối với GIF và video, phối hợp tốc độ khung hình đầu ra với thời lượng hiệu ứng: 600 mili giây tương đương 18 khung hình ở tốc độ 30 khung/giây. Trong HTML5, bật chuyển đổi hoạt hình trong cài đặt xuất. Kiểm tra các hiệu ứng và tùy chọn thời gian mà định dạng xuất hỗ trợ, và xem trước đầu ra để xác nhận đồng bộ.
+Đối với GIF và video, đồng bộ tốc độ khung hình đầu ra với thời lượng hiệu ứng: 600 mili giây tương đương 18 khung ở tốc độ 30 khung/giây. Trong HTML5, bật chuyển đổi động trong cài đặt xuất. Kiểm tra các hiệu ứng và tùy chọn thời gian được hỗ trợ của định dạng xuất đã chọn, và xem trước đầu ra để xác nhận sự đồng bộ.
 
 ### **Đọc thời lượng chuyển đổi hiện có**
 
-Đọc [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) trước khi sửa đổi chuyển đổi để xác định xem có giá trị rõ ràng nào được lưu không. Giá trị `-1` có nghĩa là không có thời lượng rõ ràng được đặt; giá trị không âm chỉ định thời lượng đã lưu tính bằng mili giây. Giá trị chưa đặt không phải là thời lượng phát lại đã tính: Aspose.Slides sử dụng loại chuyển đổi và [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) để xác định thời lượng đó. Đặt một loại chuyển đổi có thể khởi tạo một thời lượng, vì vậy hãy kiểm tra các cài đặt gốc trước.
+Đọc [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) trước khi thay đổi chuyển đổi để xác định có giá trị cụ thể nào được lưu hay không. Giá trị `-1` nghĩa là không có thời lượng rõ ràng; giá trị không âm chỉ thời lượng đã lưu tính bằng mili giây. Giá trị chưa đặt không phải là thời lượng phát lại được tính toán: Aspose.Slides sử dụng kiểu chuyển đổi và [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) để xác định thời lượng đó. Đặt kiểu chuyển đổi có thể khởi tạo thời lượng, vì vậy hãy kiểm tra cài đặt gốc trước.
 
 ```python
 import aspose.slides as slides
@@ -277,9 +311,9 @@ with slides.Presentation("input.pptx") as presentation:
 
 ## **Chuyển đổi Morph**
 
-Chuyển đổi Morph hoạt hình các thay đổi giữa các đối tượng trên các slide liên tiếp. Để tạo hiệu ứng Morph đơn giản, sao chép một slide, di chuyển hoặc thay đổi kích thước một đối tượng trên bản sao, và áp dụng chuyển đổi Morph cho slide thứ hai. Điều này cung cấp cho các đối tượng tương ứng khả năng hoạt hình giữa trạng thái gốc và đã chỉnh sửa.
+Chuyển đổi Morph tạo hoạt ảnh cho các thay đổi giữa các đối tượng trên các slide liên tiếp. Để tạo hiệu ứng Morph đơn giản, sao chép một slide, di chuyển hoặc thay đổi kích thước một đối tượng trên bản sao, và áp dụng chuyển đổi Morph cho slide thứ hai. Điều này cho phép các đối tượng tương ứng chuyển động giữa trạng thái ban đầu và đã chỉnh sửa.
 
-Ví dụ sau tạo một slide có một hình chữ nhật chứa văn bản, sao chép slide, và thay đổi vị trí và kích thước của hình chữ nhật trên bản sao. Sau đó chọn Morph từ enumeration [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) cho slide thứ hai. Mở tệp đã lưu trong một trình xem bản trình chiếu hỗ trợ Morph để thấy hiệu ứng trong buổi trình chiếu.
+Ví dụ sau tạo một slide có hình chữ nhật chứa văn bản, sao chép slide, và thay đổi vị trí và kích thước của hình chữ nhật trên bản sao. Sau đó chọn Morph từ liệt kê [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) cho slide thứ hai. Mở tệp đã lưu trong một trình xem hỗ trợ Morph để xem hiệu ứng trong buổi chiếu slide.
 
 ```python
 import aspose.slides as slides
@@ -301,17 +335,17 @@ with slides.Presentation() as presentation:
     presentation.save("morph-transition.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Các loại chuyển đổi Morph**
+## **Các loại Morph Transition**
 
-Enumeration [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) kiểm soát cách Morph khớp và hoạt hình nội dung:
+Liệt kê [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) quyết định cách Morph khớp và hoạt ảnh nội dung:
 
-- [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) xem mỗi hình dạng như một đối tượng toàn bộ.
-- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) hoạt hình văn bản bằng cách ghép các từ khi có thể.
-- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) hoạt hình văn bản bằng cách ghép các ký tự khi có thể.
+- [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) xử lý mỗi hình dạng như một đối tượng toàn bộ.
+- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) hoạt ảnh văn bản bằng cách khớp các từ khi có thể.
+- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) hoạt ảnh văn bản bằng cách khớp các ký tự khi có thể.
 
-Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của chuyển đổi thành Morph trước khi truy cập [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/). Giá trị sau đó cung cấp đối tượng [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/), thuộc tính [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) của nó chọn chế độ khớp.
+Đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của chuyển đổi thành Morph trước khi truy cập [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/). Giá trị sau đó cung cấp đối tượng [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/), trong đó thuộc tính [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) chọn chế độ khớp.
 
-Ví dụ này mở bản trình chiếu được tạo ở phần trước và cấu hình slide thứ hai để sử dụng hoạt hình Morph dựa trên từ.
+Ví dụ này mở bản trình chiếu được tạo trong phần trước và cấu hình slide thứ hai sử dụng hoạt ảnh Morph dựa trên từ.
 
 ```python
 import aspose.slides as slides
@@ -333,7 +367,7 @@ with slides.Presentation("morph-transition.pptx") as presentation:
 
 ## **Đặt hiệu ứng chuyển đổi**
 
-Một số chuyển đổi cung cấp các tùy chọn bổ sung, chẳng hạn như hướng hoặc liệu hiệu ứng có bắt đầu từ màn hình đen hay không. Các tùy chọn khả dụng phụ thuộc vào [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của chuyển đổi đã chọn. Đặt loại trước, sau đó sử dụng đối tượng chuyển đổi thích hợp từ [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/).
+Một số chuyển đổi cung cấp các tùy chọn bổ sung, chẳng hạn như hướng hoặc liệu hiệu ứng có bắt đầu từ màn hình đen hay không. Các tùy chọn khả dụng phụ thuộc vào [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của chuyển đổi đã chọn. Đặt kiểu trước, sau đó sử dụng đối tượng chuyển đổi thích hợp từ [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/).
 
 Ví dụ sau áp dụng chuyển đổi Cut cho slide đầu tiên của `input.pptx`. Nó đặt [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) qua [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/) để chuyển đổi bắt đầu từ màn hình đen.
 
@@ -352,20 +386,20 @@ with slides.Presentation("input.pptx") as presentation:
         print("Cut transition options are unavailable.")
 ```
 
-## **FAQ**
+## **Câu hỏi thường gặp**
 
-**Tôi có thể kiểm soát tốc độ phát lại của chuyển đổi slide không?**
+**Tôi có thể kiểm soát tốc độ phát lại của một chuyển đổi slide không?**
 
-Có. Ưu tiên sử dụng [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) khi bạn cần thời lượng hiệu ứng chính xác tính bằng mili giây. Sử dụng [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) khi một danh mục [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/) đã định – SLOW, MEDIUM, hoặc FAST – là đủ và không có thời lượng rõ ràng được đặt. Các cài đặt này kiểm soát hiệu ứng chuyển đổi một cách độc lập với độ trễ tiến tự động.
+Có. Ưu tiên sử dụng [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) khi bạn cần thời lượng hiệu ứng chính xác tính bằng mili giây. Dùng [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) khi một hạng mục [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/) định trước—SLOW, MEDIUM hoặc FAST—đủ và không cần đặt thời lượng cụ thể. Các cài đặt này kiểm soát hiệu ứng chuyển đổi một cách độc lập với độ trễ tiến tới tự động.
 
-**Tôi có thể đính kèm âm thanh vào chuyển đổi và lặp lại không?**
+**Tôi có thể gắn âm thanh vào một chuyển đổi và lặp lại nó không?**
 
-Có. Gán âm thanh nhúng vào [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/), đặt [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/) thành START_SOUND từ enumeration [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/), và bật [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/). Âm thanh sẽ lặp lại cho tới sự kiện âm thanh tiếp theo trong buổi trình chiếu.
+Có. Gán âm thanh nhúng cho [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/), đặt [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/) thành START_SOUND từ liệt kê [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/), và bật [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/). Âm thanh sẽ lặp lại cho đến sự kiện âm thanh tiếp theo trong buổi chiếu.
 
 **Cách nhanh nhất để áp dụng cùng một chuyển đổi cho mọi slide là gì?**
 
-Lặp qua bộ sưu tập [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) của bản trình chiếu và đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của mỗi slide thành cùng một giá trị. Đặt bất kỳ tùy chọn thời gian và hiệu ứng nào trong cùng một vòng lặp để giữ hành vi nhất quán trên các slide.
+Duyệt qua bộ sưu tập [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) của bản trình chiếu và đặt [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) của mỗi slide thành cùng một giá trị. Đặt bất kỳ tùy chọn thời gian và hiệu ứng nào trong cùng một vòng lặp để duy trì hành vi nhất quán trên mọi slide.
 
-**Làm sao tôi kiểm tra được chuyển đổi hiện đang được đặt trên một slide?**
+**Làm sao kiểm tra chuyển đổi nào đang được đặt trên một slide?**
 
-Đọc thuộc tính [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) từ [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) của slide. Nó trả về một giá trị từ enumeration [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/); NONE có nghĩa là không có hiệu ứng chuyển đổi nào được áp dụng.
+Đọc thuộc tính [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) từ [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) của slide. Nó sẽ trả về một giá trị từ liệt kê [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/); NONE có nghĩa là không có hiệu ứng chuyển đổi nào được áp dụng.

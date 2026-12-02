@@ -6,10 +6,10 @@ weight: 80
 url: /sv/cpp/slide-transition/
 keywords:
 - bildövergång
-- lägga till bildövergång
+- lägg till bildövergång
 - tillämpa bildövergång
 - avancerad bildövergång
-- Morph‑övergång
+- morph-övergång
 - övergångstyp
 - övergångseffekt
 - PowerPoint
@@ -17,17 +17,17 @@ keywords:
 - presentation
 - C++
 - Aspose.Slides
-description: "Applicera bildövergångar, konfigurera automatisk bildframsteg och anpassa Morph och andra övergångseffekter med Aspose.Slides för C++."
+description: "Tillämpa bildövergångar, konfigurera automatisk bildavancering och anpassa Morph och andra övergångseffekter med Aspose.Slides för C++."
 ---
 ## **Översikt**
 
-Bildövergångar styr hur bilder visas under ett bildspel. Med Aspose.Slides för C++ kan du välja en övergångseffekt för varje bild, konfigurera vidaregång med musklick eller timer och justera alternativ som är specifika för en effekt. Denna artikel använder C++‑exempel för att tillämpa övergångar, ange exakta övergångstider, hantera bildtidtagning och skapa en Morph‑övergång mellan två bilder. Exemplen visar också hur man sparar inställningarna i en PPTX‑fil.
+Bildövergångar styr hur bilder visas under en bildspelspresentation. Med Aspose.Slides för C++ kan du välja en övergångseffekt för varje bild, konfigurera avancerning genom musklick eller timer och justera alternativ som är specifika för en effekt. Denna artikel använder C++-exempel för att applicera övergångar, ange exakt övergångstid, hantera bildens timing och skapa en Morph‑övergång mellan två bilder. Exemplen visar också hur man sparar inställningarna till en PPTX‑fil.
 
 ## **Lägg till bildövergång**
 
-För att tillämpa en övergång, läs in en presentation med klassen [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) och nå en bilds övergångsinställningar via [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med ett värde från uppräkningen [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), spara sedan presentationen.
+För att applicera en övergång, läs in en presentation med klassen [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) och nå en bilds övergångsinställningar via [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med ett värde från uppräkningen [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) och spara sedan presentationen.
 
-Följande exempel tillämpar en Circle‑övergång på den första bilden och en Comb‑övergång på den andra. Använd en `input.pptx`‑fil med minst två bilder.
+Följande exempel applicerar en Circle‑övergång på den första bilden och en Comb‑övergång på den andra. Använd en `input.pptx`‑fil med minst två bilder.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -62,9 +62,9 @@ presentation->Dispose();
 
 ## **Hjul‑övergång**
 
-Metoden [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) i [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) styr antalet radiala sektorer som avslöjar destinationsbilden. Anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med Wheel från [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) innan du får åtkomst till [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) som [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
+Metoden [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) för [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) styr antalet radiella sektorer som avslöjar destinationsbilden. Anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med Wheel från [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) innan du får åtkomst till [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) som [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
 
-Detta exempel skapar två identiska bildpar: en svart bild följt av en bild med en gul rektangel. Destinationsbilderna använder spoke‑antal på 1 respektive 8, med samma hastighet inställd via [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) och en explicit varaktighet på 8 000 millisekunder inställd via [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) för att göra skillnaden enkel att observera.
+Detta exempel skapar två identiska par bilder: en svart bild följt av en bild med en guldrutig rektangel. Destinationsbilderna använder spokantal på 1 respektive 8, med samma hastighet satt via [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) och en explicit varaktighet på 8 000 millisekunder satt via [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) för att göra skillnaden lätt att observera.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Öppna den genererade presentationen i PowerPoint och kör bildspelet. Gå vidare från bild 1 till bild 2, sedan från bild 3 till bild 4. I PowerPoint‑uppspelning visar det verifierade spoke‑antalet 1 bilden med en medurs svepning; det verifierade antalet 8 visar den genom åtta radiala sektorer samtidigt. Destinationsinnehållet och övergångstiden är identiska, så skillnaden är antalet avslöjandesektorer.
+Öppna den genererade presentationen i PowerPoint och kör bildspelet. Gå vidare från bild 1 till bild 2, sedan från bild 3 till bild 4. I PowerPoint‑uppspelning avslöjar det verifierade spokantalet 1 bilden med ett medurs svep; det verifierade antalet 8 avslöjar den genom åtta radiella sektorer simultant. Destinationsinnehållet och övergångens timing är identiska, så skillnaden är antalet avslöjningssektorer.
 
-## **Tona genom svart med Reveal‑övergång**
+## **Ställ in Flythrough‑riktning och studs**
 
-Ställ in destinationsbildens övergångstyp till Reveal, anropa sedan [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) på gränssnittet [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Exemplet skapar en teal‑källbild och en coral‑destinationsbild, klonar sedan båda så att du kan jämföra samma tvåsekunders övergång med toning genom svart inaktiverad och aktiverad.
+På destinationsbilden, anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med `TransitionType::Flythrough` innan du får värdet tillbaka från [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) som [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/). Den valda typen avgör vilka inställningar som finns tillgängliga. Anropa [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) med `In` eller `Out` från [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) för att välja rörelsens riktning. Anropa [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) med `true` för att lägga till ett studs i rörelsen.
+
+Exemplet skapar en bild med en rektangel och en bild med en cirkel, och klonar sedan paret. Båda övergångarna använder den inåtriktade riktningen och varar i två sekunder. Endast den andra har ett studs.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Öppna `flythrough.pptx` i PowerPoint och tryck **F5** för att starta bildspelet. Gå från bild 1 till bild 2 för att se rörelsen utan studs, sedan från bild 3 till bild 4 för att se den med studs. Statiska bildbilder visar endast formerna i viloläge.
+
+![Sido‑vid‑sido‑uppspelning i PowerPoint av den inåtriktade Flythrough‑övergången utan studs till vänster och med studs till höger.](flythrough-bounce.gif)
+
+## **Tona genom svart med Reveal‑övergången**
+
+Ställ in destinationsbildens övergångstyp till Reveal, och anropa sedan [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) på gränssnittet [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Exemplet skapar en blågrön källbild och en korall‑destinationsbild, och klonar sedan båda så att du kan jämföra samma tvåsekunders övergång med toning genom svart inaktiverad respektive aktiverad.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-I ett PowerPoint‑bildspel, gå från bild 1 till bild 2. Teal tonar direkt in i coral. Gå sedan från bild 3 till bild 4. Skärmen mörknar kort till nästan svart innan coral‑bilden visas. Båda bilderna behåller sina ursprungliga bakgrundsfärger.
+I ett PowerPoint‑bildspel, gå från bild 1 till bild 2. Den blågröna tonas direkt in i korallen. Gå sedan från bild 3 till bild 4. Skärmen mörknar kort till nästan svart innan korall‑bilden visas. Båda bilderna behåller sina ursprungliga bakgrundsfärger.
 
-Raderna nedan visar ramar från PowerPoint med halvssekunders intervall. Jämför den mellersta ramen i varje rad för att se effekten av inställningen.
+Raderna nedan visar ramar från PowerPoint med halvt sekunds intervall. Jämför den mittersta ramen i varje rad för att se effekten av inställningen.
 
-![PowerPoint‑uppspelning med ThroughBlack inaktiverad (topp) och aktiverad (botten). Endast raden längst ner passerar genom nästan svart.](reveal-through-black.png)
+![PowerPoint‑uppspelning med ThroughBlack inaktiverad (toppen) och aktiverad (botten). Endast den nedre raden passerar genom nästan svart.](reveal-through-black.png)
 
 ## **Lägg till avancerad bildövergång**
 
-Du kan konfigurera hur länge en bild visas på skärmen och om ett musklick vidarebefordrar bildspelet. Följande metoder styr detta beteende:
+Du kan konfigurera hur länge en bild visas på skärmen och om ett musklick avancerar bildspelet. Följande metoder styr detta beteende:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) tillåter betraktaren att gå vidare genom att klicka med musen.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) aktiverar automatisk vidaregång.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) anger fördröjningen innan automatisk vidaregång, i millisekunder.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) tillåter tittaren att gå vidare genom att klicka med musen.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) aktiverar automatisk avancerings.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) specificerar fördröjningen innan automatisk vidaregång, i millisekunder.
 
-Aktivera både klick‑ och tidsbaserad vidaregång så att betraktaren kan gå vidare med ett klick eller vänta på timern. För att använda endast timern, anropa [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) med `false`. Fördröjningen styr när bildspelet går vidare; den anger inte varaktigheten för den visuella övergångseffekten.
+Aktivera både klick‑ och tidsbaserad avancerings för att låta tittaren gå vidare med ett klick eller vänta på timern. För att bara använda timern, anropa [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) med `false`. Fördröjningen styr när bildspelet går vidare; den sätter inte varaktigheten för den visuella övergångseffekten.
 
-Detta exempel tilldelar olika effekter till de tre första bilderna och aktiverar automatisk vidaregång efter 3, 5 respektive 7 sekunder. Mus‑klick kan också gå vidare på dessa bilder. Använd en `input.pptx`‑fil med minst tre bilder.
+Detta exempel tilldelar olika effekter till de tre första bilderna och aktiverar automatisk avancerning efter 3, 5 respektive 7 sekunder. Mus‑klick kan också gå vidare dessa bilder. Använd en `input.pptx`‑fil med minst tre bilder.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-För att kontrollera om tidsbaserad vidaregång är aktiverad, anropa [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). En lagrad fördröjning ensam indikerar inte att timern är aktiv.
+För att kontrollera om tidsbaserad avancerning är aktiverad, anropa [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). En lagrad fördröjning ensam indikerar inte att timern är aktiv.
 
-Nästa exempel öppnar filen som sparades ovan, rapporterar varje aktiverad timer och inaktiverar automatisk vidaregång för bilder med en fördröjning större än två sekunder. Det aktiverar mus‑klick för dessa bilder och sparar de uppdaterade inställningarna.
+Det följande exemplet öppnar filen som sparades ovan, rapporterar varje aktiverad timer och inaktiverar automatisk avancerning för bilder med en fördröjning större än två sekunder. Det aktiverar mus‑klick för dessa bilder och sparar de uppdaterade inställningarna.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -311,27 +368,28 @@ presentation->Save(u"adjusted-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Kontrollera övergångstider exakt**
+## **Styr övergångstiming exakt**
 
 Använd [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) för att ange den exakta längden på en övergångseffekt i millisekunder. Bildens [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/)‑metod exponerar dessa inställningar via [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
 
 | Metod | Syfte |
 | --- | --- |
-| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Ställer in varaktigheten för själva övergångseffekten, i millisekunder. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Ställer in fördröjningen innan bilden avancerar automatiskt, i millisekunder. Anropa [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) med `true` för att aktivera denna timer. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Väljer en fördefinierad hastighetskategori från [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium eller Fast. Den används när ingen exakt varaktighet anges. |
+| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Sätter varaktigheten för själva övergångseffekten, i millisekunder. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Ställer in fördröjningen innan bilden automatiskt avancerar, i millisekunder. Anropa [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) med `true` för att aktivera timern. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Väljer en fördefinierad hastighetskategori från [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium eller Fast. Används när ingen exakt varaktighet specificeras. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) påverkar endast övergångseffekten; den bestämmer inte hur länge bilden förblir synlig. Konfigurera den automatiska fördröjningen separat. När ingen explicit varaktighet har ställts in, bestämmer Aspose.Slides effektens varaktighet utifrån övergångstypen och värdet som returneras av [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) styr endast övergångseffekten; den bestämmer inte hur länge bilden förblir synlig. Konfigurera fördröjningen för automatisk avancerning separat. När ingen explicit varaktighet är satt, bestämmer Aspose.Slides effektens varaktighet utifrån övergångstypen och värdet som returneras av [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separata staplar identifierar 750 ms övergångsvaraktighet och 5 000 ms automatisk fördröjningsinställning.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separata staplar identifierar 750‑ms övergångstid och 5 000‑ms automatisk avanceringsinställning.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*The shared example gives each slide a 750‑ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
+*Det delade exemplet ger varje bild en 750‑ms Fade‑övergång och aktiverar separat automatisk avancerning vid 5 000 ms. Övergångens varaktighet styr effekten; avanceringen styr när bilden lämnas. Dessa staplar är schematiska inställningar, inte en uppmätt kombinerad tidslinje.*
+
 <!-- visual-explanation:slide-transition:end -->
 
-### **Tillämpa samma varaktighet på varje bild**
+### **Använd samma varaktighet på varje bild**
 
-För ett jämnt tempo, använd samma effekt och exakta varaktighet på varje bild. Detta exempel läser in `input.pptx`, väljer Fade från [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), och ger varje övergång en varaktighet på 750 millisekunder. Det aktiverar separat automatisk vidaregång efter 5 000 millisekunder och inaktiverar vidaregång med musklick, och sparar sedan resultatet som PPTX.
+För ett jämnt tempo, använd samma effekt och exakt varaktighet på varje bild. Detta exempel läser in `input.pptx`, väljer Fade från [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), och ger varje övergång en varaktighet på 750 millisekunder. Det aktiverar separat automatisk avancerning efter 5 000 millisekunder och inaktiverar avancerning via musklick, och sparar sedan resultatet som PPTX.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -354,7 +412,7 @@ for (auto&& slide : presentation->get_Slides())
     transition->set_Type(TransitionType::Fade);
     transition->set_Duration(750);
 
-    // Konfigurera automatisk vidaregång oberoende av effektens varaktighet.
+    // Konfigurera automatisk avancering oberoende av effektens varaktighet.
     transition->set_AdvanceAfter(true);
     transition->set_AdvanceAfterTime(5000);
     transition->set_AdvanceOnClick(false);
@@ -367,7 +425,7 @@ presentation->Dispose();
 
 ### **Ange olika varaktigheter för enskilda bilder**
 
-Olika bilder kan använda olika effektvaraktigheter. Till exempel, använd en kort övergång för en titelsida och en längre övergång för en sektionsintroduktion. Detta exempel ställer in 500 millisekunder för den första bilden och 1 200 millisekunder för den andra. Använd en `input.pptx`‑fil med minst två bilder.
+Olika bilder kan ha olika varaktigheter för effekterna. Till exempel, använd en kort övergång för en titelsida och en längre övergång för en sektion‑introduktion. Detta exempel sätter 500 millisekunder för den första bilden och 1 200 millisekunder för den andra. Använd en `input.pptx`‑fil med minst två bilder.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -407,13 +465,13 @@ presentation->Dispose();
 
 ### **Koordinera övergångar med animerad output**
 
-När du förbereder en [animated GIF](/slides/sv/cpp/convert-powerpoint-to-animated-gif/), en [HTML5 presentation](/slides/sv/cpp/export-to-html5/) eller en [video](/slides/sv/cpp/convert-powerpoint-to-video/), ange exakta övergångsvaraktigheter innan export för att matcha det avsedda tempot. Till exempel, använd en 600‑millisekunders toning mellan scener och justera varje bilds fördröjning för vidaregång separat för att ge tid för dess berättelse eller innehåll.
+När du förbereder en [animated GIF](/slides/sv/cpp/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/sv/cpp/export-to-html5/), eller [video](/slides/sv/cpp/convert-powerpoint-to-video/), ange exakta övergångsvaraktigheter före export för att matcha önskat tempo. Till exempel, använd en 600‑millisekunders fade mellan scener, och justera varje bilds avanceringsfördröjning separat för att ge tid åt dess berättarröst eller innehåll.
 
-För GIF och video, samordna utdata‑ramfrekvensen med effektens varaktighet: 600 millisekunder motsvarar 18 bilder vid 30 bilder per sekund. I HTML5, aktivera animerade övergångar i exportinställningarna. Kontrollera det valda exportformatets stödda effekter och tidsalternativ, och förhandsgranska utdata för att bekräfta synkronisering.
+För GIF och video, koordinera utmatningsramfrekvensen med effektens varaktighet: 600 millisekunder motsvarar 18 bildrutor vid 30 fps. I HTML5, aktivera animerade övergångar i exportinställningarna. Kontrollera det valda exportformatets stödda effekter och timing‑alternativ, och förhandsgranska utdata för att bekräfta synkronisering.
 
 ### **Läs en befintlig övergångsvaraktighet**
 
-Anropa [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) innan du ändrar övergången för att avgöra om ett explicit värde lagrats. Ett värde på `-1` betyder att ingen explicit varaktighet har satts; ett icke‑negativt värde anger den lagrade varaktigheten i millisekunder. Det ej satta värdet är inte den beräknade uppspelningsvaraktigheten: Aspose.Slides använder övergångstypen och värdet som returneras av [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) för att bestämma den varaktigheten. Att ställa in en övergångstyp kan initiera en varaktighet, så inspektera först de ursprungliga inställningarna.
+Anropa [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) innan du ändrar övergången för att avgöra om ett explicit värde är lagrat. Ett värde på `-1` betyder att ingen explicit varaktighet är satt; ett icke‑negativt värde anger den lagrade varaktigheten i millisekunder. Det odefinierade värdet är inte den beräknade uppspelningsvaraktigheten: Aspose.Slides använder övergångstypen och värdet som returneras av [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) för att bestämma den varaktigheten. Att sätta en övergångstyp kan initiera en varaktighet, så inspektera de ursprungliga inställningarna först.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -449,9 +507,9 @@ presentation->Dispose();
 
 ## **Morph‑övergång**
 
-Morph‑övergången animerar förändringar mellan objekt på på varandra följande bilder. För att skapa en enkel Morph‑effekt, klona en bild, flytta eller ändra storlek på ett objekt på klonen, och tillämpa Morph‑övergången på den andra bilden. Detta ger övergången motsvarande objekt att animera mellan sina ursprungliga och modifierade tillstånd.
+Morph‑övergången animerar förändringar mellan objekt på på varandra följande bilder. För att skapa en enkel Morph‑effekt, klona en bild, flytta eller ändra storlek på ett objekt på klonen, och applicera Morph‑övergången på den andra bilden. Detta ger övergången motsvarande objekt att animera mellan deras ursprungliga och modifierade tillstånd.
 
-Följande exempel skapar en bild med en textrame, klonar bilden och ändrar ramens position och storlek på klonen. Det väljer sedan Morph från uppräkningen [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) för den andra bilden. Öppna den sparade filen i en presentationsvisare som stöder Morph för att se effekten under ett bildspel.
+Följande exempel skapar en bild med en textramtangulär, klonar bilden och ändrar rektangelns position och storlek på klonen. Den väljer sedan Morph från uppräkningen [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) för den andra bilden. Öppna den sparade filen i en presentationsvisare som stöder Morph för att se effekten under ett bildspel.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,13 +551,13 @@ presentation->Dispose();
 
 ## **Morph‑övergångstyper**
 
-Uppräkningen [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) styr hur Morph matchar och animera innehåll:
+Uppräkningen [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) styr hur Morph matchar och animerar innehåll:
 
 - [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) behandlar varje form som ett helt objekt.
 - [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animera text genom att matcha ord där det är möjligt.
 - [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animera text genom att matcha tecken där det är möjligt.
 
-Anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med Morph innan du får åtkomst till [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Värdet ger då gränssnittet [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), vars [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/)‑metod väljer matchningsläget.
+Anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med Morph innan du får värdet via [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Värdet ger sedan gränssnittet [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), vars metod [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) väljer matchningsläget.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -547,9 +605,9 @@ presentation->Dispose();
 
 ## **Ställ in övergångseffekter**
 
-Vissa övergångar exponerar ytterligare alternativ, såsom riktning eller om effekten startar från en svart skärm. Tillgängliga alternativ beror på den valda övergångstypen. Ställ in typen först, och använd sedan det lämpliga gränssnittet som returneras av [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
+Vissa övergångar exponerar ytterligare alternativ, såsom riktning eller om effekten startar från en svart skärm. Tillgängliga alternativ beror på den valda övergångstypen. Sätt typen först, och använd sedan det lämpliga gränssnitt som returneras av [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
 
-Följande exempel tillämpar en Cut‑övergång på den första bilden av `input.pptx`. Det anropar [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) med `true` via [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) så att övergången startar från en svart skärm.
+Följande exempel applicerar en Cut‑övergång på den första bilden i `input.pptx`. Det anropar [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) med `true` via [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) så att övergången startar från en svart skärm.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -588,18 +646,18 @@ presentation->Dispose();
 
 ## **FAQ**
 
-**Kan jag kontrollera uppspelningshastigheten för en bildövergång?**
+**Kan jag styra uppspelningshastigheten för en bildövergång?**
 
-Ja. Föredra [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) när du behöver en exakt effektvaraktighet i millisekunder. Använd [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) när en fördefinierad [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/)‑kategori—Slow, Medium eller Fast—räcker och ingen explicit varaktighet är satt. Dessa inställningar styr övergångseffekten oberoende av den automatiska vidaregångens fördröjning.
+Ja. Föredra [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) när du behöver en exakt effektvaraktighet i millisekunder. Använd [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) när en fördefinierad [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/)‑kategori—Slow, Medium eller Fast—räcker och ingen explicit varaktighet är angiven. Dessa inställningar styr övergångseffekten oberoende av den automatiska avanceringsfördröjningen.
 
-**Kan jag bifoga ljud till en övergång och låta det loopa?**
+**Kan jag bifoga ljud till en övergång och få det att loopa?**
 
-Ja. Tilldela inbäddat ljud med [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), anropa [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) med StartSound från uppräkningen [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), och aktivera looping med [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Ljudet loopar tills nästa ljudevent i bildspelet.
+Ja. Tilldela inbäddat ljud med [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), anropa [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) med StartSound från uppräkningen [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), och aktivera looping med [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Ljudet loopar tills nästa ljudhändelse i bildspelet.
 
-**Vad är det snabbaste sättet att tillämpa samma övergång på varje bild?**
+**Vad är det snabbaste sättet att applicera samma övergång på varje bild?**
 
-Loopa igenom samlingen som returneras av presentationens [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/)‑metod och anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med samma värde för varje bilds övergång. Ställ in eventuell timing och effektalternativ i samma loop för att hålla beteendet konsekvent över alla bilder.
+Iterera genom samlingen som returneras av presentationens [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/)‑metod och anropa [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) med samma värde för varje bilds övergång. Sätt eventuella timing‑ och effektalternativ i samma loop för att hålla beteendet konsekvent över alla bilder.
 
 **Hur kan jag kontrollera vilken övergång som för närvarande är inställd på en bild?**
 
-Anropa [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) på den övergång som returneras av bildens [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/)‑metod. Den returnerar ett värde från uppräkningen [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None betyder att ingen övergångseffekt är tillämpad.
+Anropa [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) på övergången som returneras av bildens [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/)‑metod. Den returnerar ett värde från uppräkningen [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None betyder att ingen övergångseffekt är applicerad.

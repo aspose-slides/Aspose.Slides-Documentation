@@ -18,15 +18,15 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "ใช้การเปลี่ยนสไลด์, กำหนดค่าการเลื่อนสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ Androidผ่าน Java."
+description: "ใช้การเปลี่ยนสไลด์, ตั้งค่าการดำเนินสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ Android ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-การเปลี่ยนภาพสไลด์จะควบคุมวิธีที่สไลด์ปรากฏระหว่างการแสดงสไลด์โชว์ ด้วย Aspose.Slides for Android via Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสำหรับแต่ละสไลด์ ตั้งค่าการเปลี่ยนโดยคลิกเมาส์หรือโดยการตั้งเวลา และปรับตัวเลือกที่เฉพาะเจาะจงกับเอฟเฟกต์นี้ บทความนี้ใช้ตัวอย่าง Java เพื่อใช้การเปลี่ยน, ตั้งระยะเวลาการเปลี่ยนที่แน่นอน, จัดการเวลาแสดงสไลด์, และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX อีกด้วย
+การเปลี่ยนสไลด์ควบคุมว่าภาพสไลด์จะแสดงอย่างไรระหว่างการนำเสนอด้วย Aspose.Slides for Android via Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสำหรับแต่ละสไลด์ กำหนดการดำเนินการโดยการคลิกเมาส์หรือด้วยตัวจับเวลา และปรับตัวเลือกเฉพาะของเอฟเฟกต์ได้ บทความนี้ใช้ตัวอย่าง Java เพื่อใช้การเปลี่ยน ตั้งค่าระยะเวลาเปลี่ยนที่แน่นอน จัดการเวลาแสดงสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX
 
 ## **เพิ่มการเปลี่ยนสไลด์**
 
-เพื่อใช้การเปลี่ยน โหลดงานนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) แล้วเข้าถึงการตั้งค่าการเปลี่ยนของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--). ใช้ [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) พร้อมค่าจากการนิยาม [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) จากนั้นบันทึกงานนำเสนอ
+เพื่อใช้การเปลี่ยน, โหลดการนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--). ใช้ [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) กับค่าจากการนับ [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) แล้วบันทึกการนำเสนอ
 
 ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Circle กับสไลด์แรกและการเปลี่ยน Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
@@ -48,11 +48,11 @@ try {
 }
 ```
 
-## **การเปลี่ยนแบบล้อ**
+## **การเปลี่ยน Wheel**
 
-เมธอด [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) ของ [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) ควบคุมจำนวนส่วนรัศมีที่เปิดเผยสไลด์ปลายทาง ตั้งประเภทการเปลี่ยนของสไลด์เป็น Wheel จาก [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) โดยใช้ [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) ผ่าน [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/)
+เมธอด [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) ของ [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) ควบคุมจำนวนส่วนรัศมีที่เผยสไลด์ปลายทาง ตั้งค่าประเภทการเปลี่ยนของสไลด์เป็น Wheel จาก [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) โดยใช้ [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) เป็น [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/)
 
-ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่: สไลด์สีดำตามด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์ปลายทางใช้จำนวน spoke 1 และ 8 พร้อมความเร็วเดียวกันตั้งโดย [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) และระยะเวลาที่กำหนดไว้เป็น 8,000 มิลลิวินาทีโดยใช้ [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-)
+ตัวอย่างสร้างสไลด์คู่ที่เหมือนกันสองคู่: สไลด์สีดำตามด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์ปลายทางใช้จำนวน spoke 1 และ 8 โดยกำหนดความเร็วเดียวกันผ่าน [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) และระยะเวลา 8,000 มิลลิวินาทีผ่าน [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อให้ง่ายต่อการสังเกต
 
 ```java
 import android.graphics.Color;
@@ -95,11 +95,50 @@ try {
 }
 ```
 
-เปิดงานนำเสนอผลลัพธ์ใน PowerPoint แล้วรันสไลด์โชว์ เลื่อนจากสไลด์ 1 ไปยังสไลด์ 2 แล้วจากสไลด์ 3 ไปยังสไลด์ 4 ในการเล่นของ PowerPoint จำนวน spoke 1 ที่ตรวจสอบแล้วจะเปิดเผยสไลด์ด้วยการสวิงตามเข็มนาฬิกาหนึ่งรอบ; จำนวน 8 ที่ตรวจสอบแล้วจะเปิดเผยด้วยส่วนรัศมีแปดส่วนพร้อมกัน เนื้อหาและเวลาการเปลี่ยนของสไลด์ปลายทางเหมือนกัน ดังนั้นความแตกต่างคือจำนวนส่วนที่เปิดเผย
+เปิดการนำเสนอผลลัพธ์ใน PowerPoint และเริ่มการนำเสนอ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 จากสไลด์ 3 ไปสไลด์ 4 ในการเล่น PowerPoint จำนวน spoke 1 ที่ยืนยันจะแสดงสไลด์ด้วยการกวาดตามเข็มนาฬิกาหนึ่งรอบ; จำนวน 8 จะเปิดเผยด้วยส่วนรัศมีแปดส่วนพร้อมกัน เนื้อหาและเวลาการเปลี่ยนของสไลด์ปลายทางเหมือนกัน ดังนั้นความแตกต่างอยู่ที่จำนวนส่วนเปิดเผย
+
+## **ตั้งค่าทิศทาง Flythrough และการกระเด้ง**
+
+บนสไลด์ปลายทางเรียก [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ด้วย `TransitionType.Flythrough` ก่อนแคสผลลัพธ์ของ [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) ไปเป็น [IFlyThroughTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/). ประเภทที่เลือกกำหนดว่าตัวเลือกใดพร้อมใช้งาน ส่ง `In` หรือ `Out` จาก [TransitionInOutDirectionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitioninoutdirectiontype/) ไปที่ [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setDirection-int-) เพื่อเลือกทิศทางการเคลื่อนที่ ส่ง `true` ไปที่ [setBounce](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) เพื่อเพิ่มการกระเด้งให้กับการเคลื่อนที่
+
+ตัวอย่างสร้างสไลด์ที่มีสี่เหลี่ยมและสไลด์ที่มีวงกลม แล้วทำสำเนาคู่ทั้งสอง การเปลี่ยนทั้งสองใช้ทิศทางเข้าภายในและมีอายุสองวินาที มีเพียงสไลด์ที่สองที่มีการกระเด้ง
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+เปิด `flythrough.pptx` ใน PowerPoint และกด **F5** เพื่อเริ่มการนำเสนอ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการเคลื่อนที่โดยไม่มีการกระเด้ง จากสไลด์ 3 ไปสไลด์ 4 เพื่อดูการกระเด้ง ภาพสไลด์นิ่งแสดงเฉพาะรูปร่างที่อยู่พัก
+
+![การเล่น PowerPoint ข้างเคียงของการเปลี่ยน Flythrough เข้าโดยไม่มีการกระเด้งที่ด้านซ้ายและมีการกระเด้งที่ด้านขวา.](flythrough-bounce.gif)
 
 ## **การจางผ่านสีดำด้วยการเปลี่ยน Reveal**
 
-ตั้งประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) บนการตั้งค่า [IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/) ตัวอย่างนี้สร้างสไลด์ต้นฉบับสีฟ้าครามและสไลด์ปลายทางสีโค랄 แล้วทำการโคลนทั้งสอง คู่แต่ละคู่ใช้การเปลี่ยน Reveal ความยาวสองวินาที เพียงคู่ที่สองเท่านั้นที่จางผ่านสีดำ
+ตั้งค่าประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) บนการตั้งค่า [IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/) ตัวอย่างสร้างสไลด์ต้นทางสีเทาอ่อนและสไลด์ปลายทางสีปะการัง แล้วทำสำเนาทั้งสอง คู่แต่ละคู่ใช้การเปลี่ยน Reveal สองวินาที เพียงคู่ที่สองจะแสดงการจางผ่านสีดำ
 
 ```java
 import android.graphics.Color;
@@ -143,23 +182,23 @@ try {
 }
 ```
 
-เปิดงานนำเสนอที่บันทึกใน PowerPoint แล้วเริ่มสไลด์โชว์ เลื่อนจากสไลด์ 1 ไปยังสไลด์ 2 เพื่อดูสีฟ้าครามจางเข้ากับสีโค랄โดยตรง จากนั้นเลื่อนจากสไลด์ 3 ไปยังสไลด์ 4 หน้าจอจะมืดลงชั่วขณะจนเกือบสีดำก่อนที่สไลด์โค랄จะปรากฏ สไลด์ทั้งสองยังคงสีพื้นหลังเดิมอยู่
+เปิดการนำเสนอที่บันทึกใน PowerPoint และเริ่มการนำเสนอ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูสีเทาอ่อนจางโดยตรงไปยังสีปะการัง จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะมืดลงสั้น ๆ ใกล้สีดำก่อนที่สไลด์สีปะการังจะปรากฏ สไลด์ทั้งสองคงสีพื้นหลังดั้งเดิม
 
-แถวด้านล่างแสดงเฟรมจาก PowerPoint ที่หัวครึ่งวินาที เปรียบเทียบเฟรมกลางในแต่ละแถวเพื่อดูเอฟเฟกต์
+แถวด้านล่างแสดงเฟรมจาก PowerPoint ทุกครึ่งวินาที เปรียบเทียบเฟรมกลางในแต่ละแถวเพื่อดูเอฟเฟกต์
 
-![PowerPoint playback with the fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![การเล่น PowerPoint กับการจางผ่านสีดำที่ปิด (บน) และเปิด (ล่าง). เฉพาะแถวล่างเท่านั้นที่ผ่านสีดำใกล้เคียง.](reveal-through-black.png)
 
 ## **เพิ่มการเปลี่ยนสไลด์ขั้นสูง**
 
-คุณสามารถกำหนดระยะเวลาที่สไลด์คงอยู่บนหน้าจอและว่าจะให้การคลิกเมาส์เลื่อนสไลด์โชว์หรือไม่ เมธอดต่อไปนี้ควบคุมพฤติกรรมนี้:
+คุณสามารถกำหนดว่าสไลด์จะอยู่บนหน้าจอนานเท่าใดและว่าการคลิกเมาส์จะทำให้การนำเสนอดำเนินต่อหรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมดังกล่าว:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ให้ผู้ชมสามารถเลื่อนต่อด้วยการคลิกเมาส์
-- [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เปิดใช้งานการเลื่อนอัตโนมัติ
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) ระบุเวลาหน่วงก่อนการเลื่อนอัตโนมัติ (มิลลิวินาที)
+- [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ให้ผู้ชมสามารถดำเนินการต่อด้วยการคลิกเมาส์
+- [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เปิดการดำเนินการอัตโนมัติ
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) ระบุเวลาหน่วงก่อนการดำเนินการอัตโนมัติเป็นมิลลิวินาที
 
-เปิดใช้งานทั้งการคลิกและการเลื่อนตามเวลาเพื่อให้ผู้ชมเลือกได้ว่าจะคลิกหรือรอเวลา หากต้องการใช้เฉพาะตัวจับเวลา ให้ส่งค่า `false` ไปที่ [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ค่าหน่วงควบคุมเมื่อสไลด์โชว์เลื่อนต่อ ไม่ได้กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนภาพ
+เปิดใช้งานทั้งการคลิกและการดำเนินการตามเวลาเพื่อให้ผู้ชมสามารถดำเนินต่อด้วยการคลิกหรือรอให้ตัวจับเวลากำหนดได้ หากต้องการใช้เพียงตัวจับเวลา ให้ส่ง `false` ไปที่ [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). เวลาหน่วงควบคุมว่าเมื่อไหร่การนำเสนอจะดำเนินต่อ; ไม่ได้ตั้งค่าระยะเวลาเอฟเฟกต์การเปลี่ยน
 
-ตัวอย่างนี้กำหนดเอฟเฟกต์ต่าง ๆ ให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัติหลัง 3, 5, และ 7 วินาที ตามลำดับ การคลิกเมาส์ก็สามารถเลื่อนสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
+ตัวอย่างนี้กำหนดเอฟเฟกต์ต่าง ๆ ให้กับสไลด์สามสไลด์แรกและเปิดการดำเนินการอัตโนมัติหลังจาก 3, 5, และ 7 วินาทีตามลำดับ การคลิกเมาส์ก็สามารถดำเนินสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
 
 ```java
 import com.aspose.slides.*;
@@ -194,9 +233,9 @@ try {
 }
 ```
 
-เพื่อตรวจสอบว่าการเลื่อนตามเวลาถูกเปิดใช้หรือไม่ ให้เรียก [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) ค่าหน่วงที่เก็บไว้เพียงอย่างเดียวไม่ได้หมายความว่าไทม์เมอร์ทำงาน
+เพื่อตรวจสอบว่าการดำเนินการตามเวลาถูกเปิดหรือไม่ เรียก [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) ค่าหน่วงที่เก็บไว้เพียงอย่างเดียวไม่ได้บ่งบอกว่าตัวจับเวลากำลังทำงาน
 
-ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานไทม์เมอร์ที่เปิดใช้งานแต่ละอัน และปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีค่าหน่วงมากกว่าสองวินาที พร้อมเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นแล้วบันทึกการตั้งค่าใหม่
+ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานตัวจับเวลาแต่ละอันที่เปิดอยู่ และปิดการดำเนินการอัตโนมัติสำหรับสไลด์ที่มีหน่วงเวลามากกว่าสองวินาที เปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าอัปเดต
 
 ```java
 import com.aspose.slides.*;
@@ -224,25 +263,25 @@ try {
 
 ## **ควบคุมระยะเวลาการเปลี่ยนอย่างแม่นยำ**
 
-ใช้ [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อระบุความยาวที่แน่นอนของเอฟเฟกต์การเปลี่ยน (มิลลิวินาที) เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/):
+ใช้ [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อระบุความยาวของเอฟเฟกต์การเปลี่ยนเป็นมิลลิวินาที เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์เผยให้เข้าถึงการตั้งค่าเหล่านี้ผ่าน [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/):
 
-| Method | Purpose |
+| เมธอด | วัตถุประสงค์ |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) | ตั้งระยะเวลาของเอฟเฟกต์การเปลี่ยนเอง (มิลลิวินาที) |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | ตั้งค่าหน่วงเวลาก่อนที่สไลด์จะเลื่อนต่อโดยอัตโนมัติ (มิลลิวินาที) ส่งค่า `true` ไปที่ [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เพื่อเปิดใช้ไทม์เมอร์นี้ |
-| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | เลือกหมวดความเร็วที่กำหนดไว้จาก [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) : Slow, Medium, หรือ Fast ใช้เมื่อไม่ได้ระบุระยะเวลาที่แน่นอน |
+| [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) | กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเองเป็นมิลลิวินาที |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | กำหนดเวลาหน่วงก่อนสไลด์ดำเนินต่ออัตโนมัติเป็นมิลลิวินาที ส่ง `true` ไปที่ [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เพื่อเปิดตัวจับเวลา |
+| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/): Slow, Medium, หรือ Fast ใช้เมื่อไม่ได้กำหนดระยะเวลาที่แน่นอน |
 
-[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) ควบคุมเพียงเอฟเฟกต์การเปลี่ยน ไม่ได้กำหนดระยะเวลาที่สไลด์คงอยู่บนหน้าจอ การตั้งค่าหน่วงเวลาอัตโนมัติควรทำแยกต่างหาก หากไม่ได้ตั้งค่าระยะเวลาชัดเจน Aspose.Slides จะกำหนดระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าที่ได้จาก [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--)  
+[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน; ไม่ได้กำหนดระยะเวลาที่สไลด์คงแสดง ควบคุมเวลาหน่วงการดำเนินการอัตโนมัติแยกต่างหาก เมื่อไม่มีการกำหนดระยะเวลาโดยตรง Aspose.Slides จะกำหนดระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าของ [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) 
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![แถบแยกแสดงระยะเวลาเปลี่ยน 750 ms และการดำเนินการอัตโนมัติ 5,000 ms. แถบเหล่านี้เป็นการตั้งค่าเชิงสคีมา ไม่ใช่ไทม์ไลน์ที่วัดรวม.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
+*ตัวอย่างร่วมให้แต่ละสไลด์มีการเปลี่ยน Fade ระยะ 750 ms และเปิดการดำเนินการอัตโนมัติที่ 5,000 ms การระยะเวลาเปลี่ยนควบคุมเอฟเฟกต์; การดำเนินการควบคุมว่าเมื่อไหร่จะออกจากสไลด์ แถบเหล่านี้เป็นการตั้งค่าเชิงสคีมา ไม่ใช่ไทม์ไลน์ที่วัดรวม*
 <!-- visual-explanation:slide-transition:end -->
 
-### **กำหนดระยะเวลาเดียวกันให้ทุกสไลด์**
+### **ใช้ระยะเวลาเดียวกันกับทุกสไลด์**
 
-สำหรับการจังหวะที่สม่ำเสมอ ให้ใช้เอฟเฟกต์และระยะเวลาที่เท่ากันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) และกำหนดระยะเวลาแต่ละการเปลี่ยนเป็น 750 มิลลิวินาที เปิดการเลื่อนอัตโนมัติหลัง 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยคลิกเมาส์ แล้วบันทึกผลเป็น PPTX
+เพื่อความสม่ำเสมอ ใช้เอฟเฟกต์และระยะเวลาที่แน่นอนเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) และให้แต่ละการเปลี่ยนระยะเวลา 750 ms เปิดการดำเนินการอัตโนมัติหลัง 5,000 ms และปิดการดำเนินการโดยคลิกเมาส์ แล้วบันทึกผลเป็น PPTX
 
 ```java
 import com.aspose.slides.*;
@@ -254,7 +293,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // กำหนดการเลื่อนไปอัตโนมัติโดยอิสระจากระยะเวลาเอฟเฟกต์
+        // กำหนดการดำเนินการอัตโนมัติอย่างอิสระจากระยะเวลาของเอฟเฟกต์
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -266,9 +305,9 @@ try {
 }
 ```
 
-### **ตั้งระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
+### **ตั้งค่าระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
 
-สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่แตกต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับสไลด์แนะนำส่วน ตัวอย่างนี้ตั้ง 500 มิลลิวินาทีสำหรับสไลด์แรกและ 1,200 มิลลิวินาทีสำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่ต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับสไลด์แนะนำส่วน ตัวอย่างนี้ตั้งค่า 500 ms สำหรับสไลด์แรกและ 1,200 ms สำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```java
 import com.aspose.slides.*;
@@ -293,15 +332,15 @@ try {
 }
 ```
 
-### **ประสานการเปลี่ยนกับผลลัพธ์แอนิเมชัน**
+### **ประสานการเปลี่ยนกับผลลัพธ์แบบเคลื่อนไหว**
 
-เมื่อเตรียม [animated GIF](/slides/th/androidjava/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/androidjava/export-to-html5/), หรือ [video](/slides/th/androidjava/convert-powerpoint-to-video/) ให้ตั้งระยะเวลาการเปลี่ยนที่แน่นอนก่อนส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 มิลลิวินาทีระหว่างฉากและปรับค่าหน่วงเวลาการเลื่อนของแต่ละสไลด์แยกกันเพื่อให้มีเวลาในการบรรยายหรือเนื้อหา
+เมื่อต้องการแปลงเป็น [animated GIF](/slides/th/androidjava/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/androidjava/export-to-html5/), หรือ [video](/slides/th/androidjava/convert-powerpoint-to-video/), ให้ตั้งค่าระยะเวลาเปลี่ยนที่แน่นอนไปก่อนการส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 ms ระหว่างฉาก และปรับเวลาหน่วงการดำเนินการของแต่ละสไลด์แยกต่างหากเพื่อให้มีเวลาสำหรับการบรรยายหรือเนื้อหา
 
-สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 มิลลิวินาทีเทียบเท่ากับ 18 เฟรมที่ 30 เฟรมต่อวินาที ใน HTML5 ให้เปิดการเปลี่ยนแอนิเมชันในตั้งค่าเอ็กซ์พอร์ต ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาในรูปแบบเอ็กซ์พอร์ตที่เลือกและดูตัวอย่างผลลัพธ์เพื่อยืนยันความสอดคล้อง
+สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 ms ตรงกับ 18 เฟรมที่ 30 เฟรมต่อวินาที ใน HTML5 ให้เปิดการเปลี่ยนแบบเคลื่อนไหวในการตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาที่รองรับของรูปแบบส่งออกที่เลือก และดูตัวอย่างผลลัพธ์เพื่อยืนยันความตรงกัน
 
-### **อ่านระยะเวลาการเปลี่ยนที่มีอยู่**
+### **อ่านระยะเวลาเปลี่ยนที่มีอยู่**
 
-เรียก [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) ก่อนแก้ไขการเปลี่ยนเพื่อดูว่ามีค่าที่ระบุไว้หรือไม่ ค่า `-1` หมายถึงไม่มีการกำหนดระยะเวลาชัดเจน; ค่าที่เป็นบวกหรือศูนย์เป็นระยะเวลาที่เก็บไว้ (มิลลิวินาที) ค่าที่ไม่ได้ตั้งนี้ไม่ใช่ระยะเวลาการเล่นที่คำนวณได้: Aspose.Slides จะใช้ประเภทการเปลี่ยนและค่าที่ได้จาก [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) เพื่อกำหนดระยะเวลานั้น การตั้งค่าประเภทการเปลี่ยนอาจเริ่มต้นระยะเวลาได้ ดังนั้นควรตรวจสอบการตั้งค่าเดิมก่อน
+เรียก [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) ก่อนแก้ไขการเปลี่ยนเพื่อดูว่ามีค่าที่กำหนดไว้หรือไม่ ค่า `-1` หมายถึงไม่มีการกำหนดระยะเวลาโดยตรง; ค่าที่เป็นศูนย์หรือบวกบ่งบอกระยะเวลาที่เก็บไว้เป็นมิลลิวินาที ค่าที่ไม่กำหนดไม่ได้เป็นระยะเวลาการเล่นที่คำนวณ: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่าของ [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) เพื่อกำหนดระยะเวลานั้น การตั้งค่าประเภทการเปลี่ยนอาจกำหนดระยะเวลาโดยอัตโนมัติ ดังนั้นควรตรวจสอบการตั้งค่าเดิมก่อน
 
 ```java
 import com.aspose.slides.*;
@@ -325,9 +364,9 @@ try {
 
 ## **การเปลี่ยน Morph**
 
-การเปลี่ยน Morph ทำแอนิเมชันการเปลี่ยนแปลงระหว่างวัตถุบนสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟกต์ Morph อย่างง่าย ให้โคลนสไลด์ แล้วย้ายหรือปรับขนาดวัตถุบนสไลด์โคลน แล้วใส่การเปลี่ยน Morph กับสไลด์ที่สอง วิธีนี้ทำให้วัตถุที่ตรงกันถูกแอนิเมชันระหว่างสถานะเดิมและที่แก้ไข
+การเปลี่ยน Morph ทำให้การเปลี่ยนแปลงระหว่างวัตถุในสไลด์ต่อเนื่องแสดงเป็นแอนิเมชัน เพื่อสร้างเอฟเฟกต์ Morph ง่าย ๆ ให้ทำสำเนาสไลด์ ย้ายหรือปรับขนาดวัตถุในสำเนา แล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง ซึ่งจะทำให้วัตถุที่จับคู่กันเคลื่อนที่จากสถานะเดิมไปยังสถานะที่แก้ไข
 
-ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ โคลนสไลด์นั้นแล้วเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสไลด์โคลน จากนั้นเลือก Morph จากการนิยาม [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกในโปรแกรมแสดงสไลด์ที่รองรับ Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
+ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ คลอนสไลด์ แล้วเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสำเนา จากนั้นเลือก Morph จากการนับ [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกในโปรแกรมดูการนำเสนอที่รองรับ Morph เพื่อดูเอฟเฟกต์ระหว่างการนำเสนอ
 
 ```java
 import com.aspose.slides.*;
@@ -355,15 +394,15 @@ try {
 
 ## **ประเภทการเปลี่ยน Morph**
 
-การนิยาม [TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph ทำการจับคู่และแอนิเมชันเนื้อหา:
+การนับ [TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และเคลื่อนไหวเนื้อหา:
 
-- [ByObject](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByObject) ถือแต่ละรูปร่างเป็นวัตถุครบรูป
-- [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) แอนิเมชันข้อความโดยจับคู่คำเมื่อทำได้
-- [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) แอนิเมชันข้อความโดยจับคู่อักษรเมื่อทำได้
+- [ByObject](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByObject) ถือแต่ละรูปร่างเป็นวัตถุทั้งหมด
+- [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) เคลื่อนไหวข้อความโดยจับคู่คำที่เป็นไปได้
+- [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) เคลื่อนไหวข้อความโดยจับคู่อักขระที่เป็นไปได้
 
-ใช้ [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) ค่าที่ได้ให้เข้าถึงอินเทอร์เฟซ [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) เลือกโหมดการจับคู่
+ใช้ [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) ค่าที่ได้จะให้อินเทอร์เฟซ [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) จะเลือกโหมดการจับคู่
 
-ตัวอย่างนี้เปิดงานนำเสนอที่สร้างในส่วนก่อนหน้าและกำหนดสไลด์ที่สองให้ใช้การแอนิเมชัน Morph ตามคำ
+ตัวอย่างนี้เปิดการนำเสนอที่สร้างในส่วนก่อนหน้าและตั้งค่าสไลด์ที่สองให้ใช้การเคลื่อนไหว Morph ตามคำ
 
 ```java
 import com.aspose.slides.*;
@@ -392,9 +431,9 @@ try {
 
 ## **ตั้งค่าเอฟเฟกต์การเปลี่ยน**
 
-บางการเปลี่ยนมีตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าจะเริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ตั้งประเภทก่อน แล้วใช้อินเทอร์เฟซที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--)
+บางการเปลี่ยนเปิดตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ตั้งค่าประเภทก่อนแล้วใช้อินเทอร์เฟซที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--)
 
-ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` โดยเรียก [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) ผ่าน [IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
+ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` เรียก [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) ผ่าน [IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
 
 ```java
 import com.aspose.slides.*;
@@ -421,16 +460,16 @@ try {
 
 **ฉันสามารถควบคุมความเร็วการเล่นของการเปลี่ยนสไลด์ได้หรือไม่?**
 
-ได้. ให้ใช้ [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) เมื่อคุณต้องการระบุระยะเวลาเอฟเฟกต์อย่างแม่นยำ (มิลลิวินาที) หรือใช้ [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) เมื่อหมวดความเร็วที่กำหนดไว้จาก [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) (Slow, Medium, Fast) เพียงพอและไม่มีการกำหนดระยะเวลาที่ชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนโดยอิสระจากหน่วงเวลาเลื่อนอัตโนมัติ
+ใช่. แนะนำให้ใช้ [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แน่นอนเป็นมิลลิวินาที ใช้ [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) เมื่อหมวดความเร็วที่กำหนดไว้ล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) (Slow, Medium, Fast) เพียงพอและไม่มีการกำหนดระยะเวลาที่ชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนโดยอิสระจากเวลาหน่วงการดำเนินการอัตโนมัติ
 
-**ฉันสามารถแนบเสียงไปกับการเปลี่ยนและทำให้มันวนซ้ำได้หรือไม่?**
+**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้วนซ้ำได้หรือไม่?**
 
-ได้. ให้กำหนดเสียงที่ฝังด้วย [setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) ส่งค่า `StartSound` จากการนิยาม [TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) ไปที่ [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-) และเปิดใช้งาน [setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) ด้วยค่า `true` เสียงจะวนซ้ำจนกว่าจะมีเหตุการณ์เสียงถัดไปในสไลด์โชว์
+ใช่. กำหนดเสียงที่ฝังด้วย [setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), ส่งค่า StartSound จากการนับ [TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) ไปที่ [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-), และเปิด [setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) ด้วย `true` เสียงจะวนซ้ำจนกว่าจะมีเหตุการณ์เสียงถัดไปในการนำเสนอ
 
 **วิธีที่เร็วที่สุดในการใช้การเปลี่ยนเดียวกันกับทุกสไลด์คืออะไร?**
 
-วนลูปผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) ของงานนำเสนอ แล้วเรียก [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ด้วยค่าที่เหมือนกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟกต์ภายในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันทั่วทั้งสไลด์
+วนผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) ของการนำเสนอและเรียก [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) ด้วยค่าที่เดียวกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันทั่วสไลด์
 
-**ฉันจะตรวจสอบว่าการเปลี่ยนใดถูกตั้งไว้ในสไลด์ปัจจุบันได้อย่างไร?**
+**ฉันจะตรวจสอบว่าการเปลี่ยนใดกำลังตั้งอยู่บนสไลด์ได้อย่างไร?**
 
-เรียก [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) บนผลลัพธ์ของ [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์ จะได้ค่าจากการนิยาม [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) ค่า `None` หมายถึงไม่มีการใส่เอฟเฟกต์การเปลี่ยนใด ๆ.
+เรียก [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) บนผลลัพธ์ของ [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์ จะได้ค่าจากการนับ [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) ; None หมายถึงไม่มีการใช้เอฟเฟกต์การเปลี่ยนใด ๆ

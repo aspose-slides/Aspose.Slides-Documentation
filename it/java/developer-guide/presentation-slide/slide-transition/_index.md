@@ -1,5 +1,5 @@
 ---
-title: Gestire le transizioni delle diapositive nelle presentazioni usando Java
+title: Gestire le transizioni delle diapositive nelle presentazioni con Java
 linktitle: Transizione diapositiva
 type: docs
 weight: 80
@@ -7,9 +7,9 @@ url: /it/java/slide-transition/
 keywords:
 - transizione diapositiva
 - aggiungi transizione diapositiva
-- applica transizione diapositiva
+- applicare transizione diapositiva
 - transizione diapositiva avanzata
-- transizione morph
+- transizione Morph
 - tipo di transizione
 - effetto di transizione
 - PowerPoint
@@ -17,17 +17,17 @@ keywords:
 - presentazione
 - Java
 - Aspose.Slides
-description: "Applica transizioni delle diapositive, configura l’avanzamento automatico delle diapositive e personalizza Morph e altri effetti di transizione con Aspose.Slides per Java."
+description: "Applica le transizioni delle diapositive, configura l'avanzamento automatico delle diapositive e personalizza Morph e altri effetti di transizione con Aspose.Slides per Java."
 ---
 ## **Panoramica**
 
-Le transizioni delle diapositive controllano come le diapositive appaiono durante una presentazione. Con Aspose.Slides per Java, è possibile scegliere un effetto di transizione per ogni diapositiva, configurare l’avanzamento tramite clic del mouse o timer e regolare le opzioni specifiche di un effetto. Questo articolo utilizza esempi Java per applicare le transizioni, impostare durate esatte delle transizioni, gestire il timing delle diapositive e creare una transizione Morph tra due diapositive. Gli esempi mostrano anche come salvare le impostazioni in un file PPTX.
+Le transizioni delle diapositive controllano come le diapositive appaiono durante una presentazione. Con Aspose.Slides per Java, è possibile scegliere un effetto di transizione per ogni diapositiva, configurare l'avanzamento tramite clic del mouse o timer e regolare le opzioni specifiche di un effetto. Questo articolo utilizza esempi Java per applicare transizioni, impostare durate di transizione precise, gestire il tempo della diapositiva e creare una transizione Morph tra due diapositive. Gli esempi mostrano anche come salvare le impostazioni in un file PPTX.
 
-## **Aggiungere una transizione diapositive**
+## **Aggiungere una transizione alla diapositiva**
 
-Per applicare una transizione, caricare una presentazione con la classe [Presentazione](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) e accedere alle impostazioni di transizione della diapositiva tramite [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Usare [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) con un valore dell’enumerazione [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), quindi salvare la presentazione.
+Per applicare una transizione, carica una presentazione con la classe [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) e accedi alle impostazioni di transizione della diapositiva tramite [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Usa [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) con un valore dell'enumerazione [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), quindi salva la presentazione.
 
-L’esempio seguente applica una transizione Circle alla prima diapositiva e una transizione Comb alla seconda. Utilizzare un file `input.pptx` con almeno due diapositive.
+L'esempio seguente applica una transizione Circle alla prima diapositiva e una transizione Comb alla seconda. Usa un file `input.pptx` con almeno due diapositive.
 
 ```java
 import com.aspose.slides.*;
@@ -49,9 +49,9 @@ try {
 
 ## **Transizione Wheel**
 
-Il metodo [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) dell’interfaccia [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) controlla il numero di settori radiali che rivelano la diapositiva di destinazione. Impostare il tipo di transizione della diapositiva su Wheel tramite [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) usando [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) prima di accedere a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) come [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/).
+Il metodo [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) dell'interfaccia [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) controlla il numero di settori radiali che rivelano la diapositiva di destinazione. Imposta il tipo di transizione della diapositiva su Wheel tramite [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) usando [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) prima di accedere a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) come [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/).
 
-Questo esempio crea due coppie identiche di diapositive: una diapositiva nera seguita da una diapositiva con un rettangolo oro. Le diapositive di destinazione usano conteggi di raggi pari a 1 e 8, con la stessa velocità impostata tramite [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) e una durata esplicita di 8.000 millisecondi impostata tramite [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) per rendere la differenza facile da osservare.
+Questo esempio crea due coppie identiche di diapositive: una diapositiva nera seguita da una diapositiva con un rettangolo dorato. Le diapositive di destinazione utilizzano conteggi di raggi pari a 1 e 8, con la stessa velocità impostata tramite [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) e una durata esplicita di 8.000 millisecondi impostata tramite [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) per rendere la differenza facile da osservare.
 
 ```java
 import java.awt.Color;
@@ -94,11 +94,50 @@ try {
 }
 ```
 
-Aprire la presentazione di output in PowerPoint ed avviare la presentazione. Passare dalla diapositiva 1 alla diapositiva 2, quindi dalla diapositiva 3 alla diapositiva 4. Durante la riproduzione in PowerPoint, il conteggio dei raggi verificato di 1 rivela la diapositiva con una rotazione oraria; il conteggio verificato di 8 la rivela mediante otto settori radiali simultaneamente. Il contenuto di destinazione e il timing della transizione sono identici, quindi la differenza è il numero di settori di rivelazione.
+Apri la presentazione di output in PowerPoint ed esegui la presentazione. Avanza dalla diapositiva 1 alla 2, quindi dalla 3 alla 4. Nella riproduzione di PowerPoint, il conteggio dei raggi verificato di 1 rivela la diapositiva con una singola scansione in senso orario; il conteggio verificato di 8 la rivela attraverso otto settori radiali simultaneamente. Il contenuto di destinazione e il tempo di transizione sono identici, quindi la differenza è il numero di settori di rivelazione.
 
-## **Sfumatura attraverso il nero con la transizione Reveal**
+## **Impostare la direzione Flythrough e il rimbalzo**
 
-Impostare il tipo di transizione della diapositiva di destinazione su Reveal, quindi chiamare [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) sulle impostazioni della sua [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/). L’esempio crea una diapositiva sorgente teal e una diapositiva di destinazione coral, quindi clona entrambe. Ogni coppia utilizza la stessa transizione Reveal di due secondi. Solo la seconda coppia sfuma attraverso il nero.
+Nella diapositiva di destinazione, chiama [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) con `TransitionType.Flythrough` prima di eseguire il cast del risultato di [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) a [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/). Il tipo selezionato determina quali impostazioni sono disponibili. Passa `In` o `Out` da [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) a [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) per scegliere la direzione del movimento. Passa `true` a [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) per aggiungere un rimbalzo al movimento.
+
+L'esempio crea una diapositiva con un rettangolo e una diapositiva con un cerchio, quindi clona la coppia. Entrambe le transizioni usano la direzione verso l'interno e durano due secondi. Solo la seconda ha un rimbalzo.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Apri `flythrough.pptx` in PowerPoint e premi **F5** per avviare la presentazione. Avanza dalla diapositiva 1 alla 2 per vedere il movimento senza rimbalzo, quindi dalla 3 alla 4 per vederlo con rimbalzo. Le immagini statiche delle diapositive mostrano solo le forme a riposo.
+
+![Riproduzione affiancata in PowerPoint della transizione Flythrough verso l'interno senza rimbalzo a sinistra e con rimbalzo a destra.](flythrough-bounce.gif)
+
+## **Fade Through Black con la transizione Reveal**
+
+Imposta il tipo di transizione della diapositiva di destinazione su Reveal, quindi chiama [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) sulle relative impostazioni [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/). L'esempio crea una diapositiva sorgente color teal e una diapositiva di destinazione color corallo, quindi clona entrambe. Ogni coppia utilizza la stessa transizione Reveal di due secondi. Solo la seconda coppia sfuma attraverso il nero.
 
 ```java
 import java.awt.Color;
@@ -142,23 +181,23 @@ try {
 }
 ```
 
-Aprire la presentazione salvata in PowerPoint e avviare la presentazione. Passare dalla diapositiva 1 alla diapositiva 2 per vedere il teal sfumare direttamente nel coral. Poi passare dalla diapositiva 3 alla diapositiva 4. Lo schermo si oscura brevemente quasi fino al nero prima che la diapositiva coral appaia. Entrambe le diapositive mantengono i loro colori di sfondo originali.
+Apri la presentazione salvata in PowerPoint e avvia la presentazione. Avanza dalla diapositiva 1 alla 2 per vedere il teal sfumare direttamente nel corallo. Quindi avanza dalla diapositiva 3 alla 4. Lo schermo si scurisce momentaneamente quasi al nero prima che la diapositiva corallo appaia. Entrambe le diapositive mantengono i loro colori di sfondo originali.
 
-Le righe sotto mostrano i fotogrammi di PowerPoint a intervalli di mezzo secondo. Confrontare il fotogramma centrale di ogni riga per vedere l’effetto.
+Le righe sottostanti mostrano fotogrammi di PowerPoint a intervalli di mezzo secondo. Confronta il fotogramma centrale in ogni riga per vedere l'effetto.
 
-![PowerPoint playback with the fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![Riproduzione in PowerPoint con il fade through black disabilitato (in alto) e abilitato (in basso). Solo la riga inferiore attraversa il quasi nero.](reveal-through-black.png)
 
-## **Aggiungere transizione diapositive avanzata**
+## **Aggiungere una transizione avanzata alla diapositiva**
 
-È possibile configurare per quanto tempo una diapositiva rimane sullo schermo e se un clic del mouse fa avanzare la presentazione. I seguenti metodi controllano questo comportamento:
+È possibile configurare per quanto tempo una diapositiva rimane sullo schermo e se un clic del mouse avanza la presentazione. I metodi seguenti controllano questo comportamento:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) consente allo spettatore di avanzare cliccando il mouse.
-- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) abilita l’avanzamento automatico.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) specifica il ritardo prima dell’avanzamento automatico, in millisecondi.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) consente allo spettatore di avanzare facendo clic con il mouse.
+- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) abilita l'avanzamento automatico.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) specifica il ritardo prima dell'avanzamento automatico, in millisecondi.
 
-Abilitare sia l’avanzamento tramite clic che quello temporizzato per permettere allo spettatore di proseguire con un clic o attendere il timer. Per usare solo il timer, passare `false` a [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Il ritardo controlla quando la presentazione avanza; non imposta la durata dell’effetto di transizione visiva.
+Abilita sia l'avanzamento con clic sia quello a tempo per consentire allo spettatore di procedere con un clic o attendere il timer. Per utilizzare solo il timer, passa `false` a [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Il ritardo controlla quando la presentazione avanza; non imposta la durata dell'effetto di transizione visivo.
 
-Questo esempio assegna effetti diversi alle prime tre diapositive e abilita l’avanzamento automatico dopo 3, 5 e 7 secondi, rispettivamente. I clic del mouse possono anche avanzare queste diapositive. Utilizzare un file `input.pptx` con almeno tre diapositive.
+Questo esempio assegna effetti diversi alle prime tre diapositive e abilita l'avanzamento automatico dopo 3, 5 e 7 secondi, rispettivamente. I clic del mouse possono anche avanzare queste diapositive. Usa un file `input.pptx` con almeno tre diapositive.
 
 ```java
 import com.aspose.slides.*;
@@ -193,9 +232,9 @@ try {
 }
 ```
 
-Per verificare se l’avanzamento temporizzato è abilitato, chiamare [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Un ritardo memorizzato da solo non indica che il timer sia attivo.
+Per verificare se l'avanzamento a tempo è abilitato, chiama [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Un ritardo memorizzato da solo non indica che il timer sia attivo.
 
-L’esempio successivo apre il file salvato sopra, segnala ogni timer abilitato e disabilita l’avanzamento automatico per le diapositive con un ritardo superiore a due secondi. Abilita i clic del mouse per quelle diapositive e salva le impostazioni aggiornate.
+L'esempio successivo apre il file salvato sopra, segnala ogni timer abilitato e disabilita l'avanzamento automatico per le diapositive con un ritardo superiore a due secondi. Abilita i clic del mouse per quelle diapositive e salva le impostazioni aggiornate.
 
 ```java
 import com.aspose.slides.*;
@@ -221,27 +260,27 @@ try {
 }
 ```
 
-## **Controllare con precisione il timing della transizione**
+## **Controllare con precisione il tempo della transizione**
 
-Utilizzare [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) per specificare la durata esatta di un effetto di transizione in millisecondi. Il metodo [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) della diapositiva espone queste impostazioni tramite l’interfaccia [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
+Usa [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) per specificare la lunghezza esatta di un effetto di transizione in millisecondi. Il metodo [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) della diapositiva espone queste impostazioni tramite [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
 
 | Metodo | Scopo |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Imposta la durata dell’effetto di transizione stesso, in millisecondi. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Imposta il ritardo prima che la diapositiva avanzi automaticamente, in millisecondi. Passare `true` a [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) per attivare questo timer. |
-| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Seleziona una categoria di velocità predefinita da [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium o Fast. Viene usata quando non è specificata una durata esplicita. |
+| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Imposta la durata dell'effetto di transizione stesso, in millisecondi. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Imposta il ritardo prima che la diapositiva avanzi automaticamente, in millisecondi. Passa `true` a [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) per attivare questo timer. |
+| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Seleziona una categoria di velocità predefinita da [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium o Fast. Viene usata quando non è specificata una durata esatta. |
 
-[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) controlla solo l’effetto di transizione; non determina per quanto tempo la diapositiva rimane visibile. Configurare separatamente il ritardo di avanzamento automatico. Quando non è impostata alcuna durata esplicita, Aspose.Slides determina la durata dell’effetto dal tipo di transizione e dal valore di [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--).
+[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) controlla solo l'effetto di transizione; non determina per quanto tempo la diapositiva rimane visibile. Configura separatamente il ritardo di avanzamento automatico. Quando non è impostata una durata esplicita, Aspose.Slides determina la durata dell'effetto dal tipo di transizione e dal valore di [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Barre separate identificano la durata della transizione di 750 ms e l’impostazione di avanzamento automatico di 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Barre separate identificano la durata della transizione di 750 ms e l'impostazione di avanzamento automatico di 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*L’esempio condiviso assegna a ogni diapositiva una transizione Fade di 750 ms e abilita separatamente l’avanzamento automatico a 5 000 ms. La durata della transizione controlla l’effetto; l’avanzamento controlla quando lasciare la diapositiva. Queste barre rappresentano impostazioni schematiche, non una timeline combinata misurata.*
+*L'esempio condiviso assegna a ogni diapositiva una transizione Fade di 750 ms e abilita separatamente l'avanzamento automatico a 5 000 ms. La durata della transizione controlla l'effetto; l'avanzamento controlla quando lasciare la diapositiva. Queste barre sono impostazioni schematiche, non una timeline combinata misurata.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Applicare la stessa durata a tutte le diapositive**
 
-Per un ritmo coerente, applicare lo stesso effetto e la stessa durata esatta a tutte le diapositive. Questo esempio carica `input.pptx`, seleziona Fade da [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) e assegna a ogni transizione una durata di 750 millisecondi. Abilita separatamente l’avanzamento automatico dopo 5 000 millisecondi e disabilita l’avanzamento tramite clic del mouse, quindi salva il risultato in PPTX.
+Per una cadenza costante, applica lo stesso effetto e la stessa durata esatta a ogni diapositiva. Questo esempio carica `input.pptx`, seleziona Fade da [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) e assegna a ogni transizione una durata di 750 millisecondi. Abilita separatamente l'avanzamento automatico dopo 5 000 millisecondi e disabilita l'avanzamento tramite clic del mouse, quindi salva il risultato come PPTX.
 
 ```java
 import com.aspose.slides.*;
@@ -267,7 +306,7 @@ try {
 
 ### **Impostare durate diverse per diapositive individuali**
 
-Diapositive diverse possono utilizzare durate di effetto diverse. Ad esempio, usare una transizione breve per una diapositiva titolo e una transizione più lunga per l’introduzione di una sezione. Questo esempio imposta 500 ms per la prima diapositiva e 1 200 ms per la seconda. Utilizzare un file `input.pptx` con almeno due diapositive.
+Diapositive diverse possono utilizzare durate di effetto differenti. Ad esempio, usa una transizione breve per una diapositiva titolo e una più lunga per l'introduzione di una sezione. Questo esempio imposta 500 ms per la prima diapositiva e 1 200 ms per la seconda. Usa un file `input.pptx` con almeno due diapositive.
 
 ```java
 import com.aspose.slides.*;
@@ -294,13 +333,13 @@ try {
 
 ### **Coordinare le transizioni con output animato**
 
-Quando si prepara un [GIF animato](/slides/it/java/convert-powerpoint-to-animated-gif/), una [presentazione HTML5](/slides/it/java/export-to-html5/) o un [video](/slides/it/java/convert-powerpoint-to-video/), impostare durate di transizione esatte prima dell’esportazione per corrispondere al ritmo desiderato. Ad esempio, usare una dissolvenza di 600 ms tra le scene e regolare separatamente il ritardo di avanzamento di ciascuna diapositiva per consentire il tempo della narrazione o del contenuto.
+Quando si prepara una [GIF animata](/slides/it/java/convert-powerpoint-to-animated-gif/), una [presentazione HTML5](/slides/it/java/export-to-html5/) o un [video](/slides/it/java/convert-powerpoint-to-video/), imposta durate di transizione esatte prima dell'esportazione per corrispondere al ritmo previsto. Ad esempio, usa una dissolvenza di 600 ms tra le scene e regola separatamente il ritardo di avanzamento di ciascuna diapositiva per consentire la narrazione o il contenuto.
 
-Per GIF e video, coordinare il frame rate di output con la durata dell’effetto: 600 ms corrispondono a 18 fotogrammi a 30 fps. In HTML5, abilitare le transizioni animate nelle impostazioni di esportazione. Verificare gli effetti e le opzioni di timing supportati dal formato di esportazione scelto e visualizzare un’anteprima per confermare la sincronizzazione.
+Per GIF e video, coordinare la frequenza dei fotogrammi di output con la durata dell'effetto: 600 ms corrispondono a 18 fotogrammi a 30 fps. In HTML5, abilita le transizioni animate nelle impostazioni di esportazione. Controlla gli effetti e le opzioni di temporizzazione supportati dal formato di esportazione scelto e visualizza l'anteprima per confermare la sincronizzazione.
 
-### **Leggere una durata di transizione esistente**
+### **Leggere la durata di una transizione esistente**
 
-Chiamare [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) prima di modificare la transizione per determinare se è memorizzato un valore esplicito. Un valore `-1` indica che non è impostata alcuna durata esplicita; un valore non negativo specifica la durata memorizzata in millisecondi. Il valore non impostato non è la durata di riproduzione calcolata: Aspose.Slides utilizza il tipo di transizione e il valore di [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) per determinare tale durata. Impostare un tipo di transizione può inizializzare una durata, quindi è consigliabile ispezionare prima le impostazioni originali.
+Chiama [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) prima di modificare la transizione per determinare se è memorizzato un valore esplicito. Un valore di `-1` indica che non è impostata alcuna durata esplicita; un valore non negativo specifica la durata memorizzata in millisecondi. Il valore non impostato non è la durata di riproduzione calcolata: Aspose.Slides utilizza il tipo di transizione e il valore di [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) per determinare tale durata. Impostare un tipo di transizione può inizializzare una durata, quindi ispeziona prima le impostazioni originali.
 
 ```java
 import com.aspose.slides.*;
@@ -324,9 +363,9 @@ try {
 
 ## **Transizione Morph**
 
-La transizione Morph anima le modifiche tra oggetti su diapositive consecutive. Per creare un semplice effetto Morph, clonare una diapositiva, spostare o ridimensionare un oggetto nella copia e applicare la transizione Morph alla seconda diapositiva. Questo fornisce agli oggetti corrispondenti la possibilità di animarsi tra lo stato originale e quello modificato.
+La transizione Morph anima le modifiche tra oggetti su diapositive consecutive. Per creare un semplice effetto Morph, clona una diapositiva, sposta o ridimensiona un oggetto nella copia e applica la transizione Morph alla seconda diapositiva. Questo fornisce agli oggetti corrispondenti la possibilità di animarsi tra stato originale e modificato.
 
-L’esempio seguente crea una diapositiva con un rettangolo di testo, clona la diapositiva e cambia la posizione e le dimensioni del rettangolo nella copia. Quindi seleziona Morph dall’enumerazione [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) per la seconda diapositiva. Aprire il file salvato in un visualizzatore di presentazioni che supporta Morph per vedere l’effetto durante la presentazione.
+L'esempio seguente crea una diapositiva con un rettangolo di testo, clona la diapositiva e cambia posizione e dimensione del rettangolo nella copia. Quindi seleziona Morph dall'enumerazione [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) per la seconda diapositiva. Apri il file salvato in un visualizzatore di presentazioni che supporta Morph per vedere l'effetto durante la presentazione.
 
 ```java
 import com.aspose.slides.*;
@@ -354,15 +393,15 @@ try {
 
 ## **Tipi di transizione Morph**
 
-L’enumerazione [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) controlla come Morph associa e anima il contenuto:
+L'enumerazione [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) controlla come Morph corrisponde e anima il contenuto:
 
-- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) tratta ogni forma come un singolo oggetto.
-- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) anima il testo associando le parole dove possibile.
-- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) anima il testo associando i caratteri dove possibile.
+- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) tratta ogni forma come un unico oggetto.
+- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) anima il testo corrispondendo parole dove possibile.
+- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) anima il testo corrispondendo caratteri dove possibile.
 
-Usare [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) per selezionare Morph prima di accedere a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--). Il valore restituisce quindi l’interfaccia [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/), il cui metodo [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) seleziona la modalità di associazione.
+Usa [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) per selezionare Morph prima di accedere a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--). Il valore restituisce quindi l'interfaccia [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/), il cui metodo [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) seleziona la modalità di corrispondenza.
 
-Questo esempio apre la presentazione creata nella sezione precedente e configura la seconda diapositiva per utilizzare l’animazione Morph basata su parole.
+Questo esempio apre la presentazione creata nella sezione precedente e configura la seconda diapositiva per utilizzare l'animazione Morph basata su parole.
 
 ```java
 import com.aspose.slides.*;
@@ -389,11 +428,11 @@ try {
 }
 ```
 
-## **Impostare effetti di transizione**
+## **Impostare gli effetti di transizione**
 
-Alcune transizioni espongono opzioni aggiuntive, come la direzione o se l’effetto inizia da uno schermo nero. Le opzioni disponibili dipendono dalla transizione selezionata con [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-). Impostare prima il tipo, poi usare l’interfaccia appropriata ottenuta da [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--).
+Alcune transizioni espongono opzioni aggiuntive, come la direzione o se l'effetto inizia da uno schermo nero. Le opzioni disponibili dipendono dalla transizione selezionata con [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-). Imposta prima il tipo, quindi usa l'interfaccia appropriata ottenuta da [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--).
 
-L’esempio seguente applica una transizione Cut alla prima diapositiva di `input.pptx`. Chiama [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) tramite [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) affinché la transizione inizi da uno schermo nero.
+L'esempio seguente applica una transizione Cut alla prima diapositiva di `input.pptx`. Chiama [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) tramite [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) affinché la transizione inizi da uno schermo nero.
 
 ```java
 import com.aspose.slides.*;
@@ -420,16 +459,16 @@ try {
 
 **Posso controllare la velocità di riproduzione di una transizione di diapositiva?**
 
-Sì. Preferire [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) quando è necessaria una durata esatta dell’effetto in millisecondi. Usare [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) quando è sufficiente una categoria predefinita di [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium o Fast, e non è impostata una durata esplicita. Queste impostazioni controllano l’effetto di transizione indipendentemente dal ritardo di avanzamento automatico.
+Sì. Preferisci [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) quando necessiti di una durata dell'effetto esatta in millisecondi. Usa [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) quando è sufficiente una categoria predefinita di [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) — Slow, Medium o Fast — e non è impostata una durata esplicita. Queste impostazioni controllano l'effetto di transizione indipendentemente dal ritardo di avanzamento automatico.
 
-**Posso associare audio a una transizione e farlo ripetere in loop?**
+**Posso allegare audio a una transizione e farlo ripetere in loop?**
 
-Sì. Assegnare audio incorporato con [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), passare StartSound dall’enumerazione [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) a [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), e abilitare [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) con `true`. L’audio si ripete fino al prossimo evento sonoro nella presentazione.
+Sì. Assegna audio incorporato con [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), passa `StartSound` dall'enumerazione [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) a [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), e abilita [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) con `true`. L'audio si ripete fino al prossimo evento sonoro nella presentazione.
 
-**Qual è il modo più veloce per applicare la stessa transizione a tutte le diapositive?**
+**Qual è il modo più rapido per applicare la stessa transizione a tutte le diapositive?**
 
-Iterare sulla collezione [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) della presentazione e chiamare [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) con lo stesso valore per la transizione di ciascuna diapositiva. Impostare eventuali opzioni di timing ed effetto nello stesso ciclo per mantenere un comportamento coerente su tutte le diapositive.
+Scorri la collezione [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) della presentazione e chiama [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) con lo stesso valore per la transizione di ciascuna diapositiva. Imposta eventuali opzioni di temporizzazione ed effetto nello stesso ciclo per mantenere un comportamento coerente su tutte le diapositive.
 
 **Come posso verificare quale transizione è attualmente impostata su una diapositiva?**
 
-Chiamare [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) sul risultato di [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) della diapositiva. Restituisce un valore dell’enumerazione [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); None indica che non è stata applicata alcuna transizione.
+Chiama [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) sul risultato di [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) della diapositiva. Restituisce un valore dell'enumerazione [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); None indica che nessun effetto di transizione è applicato.

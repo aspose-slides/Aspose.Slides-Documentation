@@ -1,34 +1,34 @@
 ---
-title: Android でプレゼンテーションのスライド トランジションを管理する
-linktitle: スライド トランジション
+title: Android でのプレゼンテーションのスライド遷移の管理
+linktitle: スライド遷移
 type: docs
 weight: 80
 url: /ja/androidjava/slide-transition/
 keywords:
-- スライド トランジション
-- スライド トランジションの追加
-- スライド トランジションの適用
-- 高度なスライド トランジション
-- モーフ トランジション
-- トランジション タイプ
-- トランジション 効果
+- スライド遷移
+- スライド遷移の追加
+- スライド遷移の適用
+- 高度なスライド遷移
+- モーフ遷移
+- 遷移タイプ
+- 遷移効果
 - PowerPoint
 - OpenDocument
 - プレゼンテーション
 - Android
 - Java
 - Aspose.Slides
-description: "スライド トランジションを適用し、自動スライド進行を構成し、Aspose.Slides for Android via Java でモーフやその他のトランジション効果をカスタマイズします。"
+description: "Aspose.Slides for Android via Java を使用してスライド遷移を適用し、自動スライド進行を構成し、Morph やその他の遷移効果をカスタマイズします。"
 ---
 ## **概要**
 
-スライドトランジションは、スライドショー中にスライドが表示される方法を制御します。Aspose.Slides for Android via Java を使用すると、各スライドに対してトランジション効果を選択し、マウスクリックまたはタイマーによる進行を設定し、効果固有のオプションを調整できます。この記事では、Java のサンプルを使用してトランジションを適用し、正確なトランジション時間を設定し、スライドのタイミングを管理し、2 つのスライド間で Morph トランジションを作成する方法を示します。また、設定を PPTX ファイルに保存する方法も示しています。
+スライド遷移はスライドショー中にスライドがどのように表示されるかを制御します。Aspose.Slides for Android via Java を使用すると、各スライドに遷移効果を選択し、マウスクリックまたはタイマーによる進行を設定し、効果固有のオプションを調整できます。この記事では、Java のサンプルを使用して遷移を適用し、正確な遷移時間を設定し、スライドのタイミングを管理し、2 つのスライド間で Morph 遷移を作成する方法を示します。サンプルは設定を PPTX ファイルに保存する方法も示しています。
 
-## **スライド トランジションの追加**
+## **スライド遷移の追加**
 
-トランジションを適用するには、[Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) クラスでプレゼンテーションをロードし、[getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) を介してスライドのトランジション設定にアクセスします。[TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) 列挙体の値を使用して [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) を呼び出し、最後にプレゼンテーションを保存します。
+遷移を適用するには、[Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) クラスでプレゼンテーションを読み込み、[getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) でスライドの遷移設定にアクセスします。[setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) に [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) 列挙体から値を指定し、プレゼンテーションを保存します。
 
-次の例は、最初のスライドに Circle トランジションを、2 番目のスライドに Comb トランジションを適用します。スライドが少なくとも 2 枚ある `input.pptx` ファイルを使用してください。
+次の例は、最初のスライドに Circle 遷移を、2 番目のスライドに Comb 遷移を適用します。`input.pptx` ファイルは少なくとも 2 枚のスライドが必要です。
 
 ```java
 import com.aspose.slides.*;
@@ -48,11 +48,11 @@ try {
 }
 ```
 
-## **ホイール トランジション**
+## **ホイール遷移**
 
-[IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) の [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) メソッドは、対象スライドを表示する放射状セクタの数を制御します。[TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) から Wheel を選択して [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) でスライドのトランジションタイプを設定し、[IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) として [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) にアクセスします。
+[IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) の [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) メソッドは、目的スライドを表示する放射状セクタの数を制御します。まず [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) から Wheel を選び、[setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) でスライドの遷移タイプを設定し、続いて [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) を [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) として取得します。
 
-この例では、黒いスライドと金色の長方形があるスライドの 2 つの同一ペアを作成します。対象スライドはスポーク数を 1 と 8 に設定し、[setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) で同じ速度を設定し、[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) で 8,000 ミリ秒の明示的な期間を設定して違いが分かりやすくしています。
+この例は、黒いスライドと金色の矩形スライドの 2 組を作成します。目的スライドはそれぞれスポーク数 1 と 8 を使用し、同じ速度を [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) で設定し、[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) で 8,000 ミリ秒の明示的な期間を設定して差異が分かりやすくしています。
 
 ```java
 import android.graphics.Color;
@@ -95,11 +95,50 @@ try {
 }
 ```
 
-PowerPoint で出力プレゼンテーションを開き、スライドショーを実行します。スライド 1 からスライド 2、続いてスライド 3 からスライド 4 に進めます。PowerPoint の再生では、スポーク数が 1 の場合は時計回りに 1 回のスイープでスライドが表示され、8 の場合は 8 つの放射状セクタが同時に表示されます。対象コンテンツとトランジションのタイミングは同一なので、違いは表示セクタの数だけです。
+出力されたプレゼンテーションを PowerPoint で開き、スライドショーを実行します。スライド 1 から 2、続いてスライド 3 から 4 に進めます。PowerPoint の再生では、スポーク数 1 の場合は時計回りに 1 回のスイープでスライドが表示され、スポーク数 8 の場合は同時に 8 つの放射状セクタで表示されます。目的コンテンツと遷移のタイミングは同一なので、違いは表示セクタの数だけです。
 
-## **リビール トランジションによる黒フェード**
+## **フライトスルー方向とバウンスの設定**
 
-対象スライドのトランジションタイプを Reveal に設定し、[IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/) の設定で [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) を呼び出します。この例では、ティール色の元スライドとコーラル色の対象スライドを作成し、両方をクローンします。各ペアは同じ 2 秒の Reveal トランジションを使用し、2 番目のペアだけが黒を通してフェードします。
+目的スライドで [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) に `TransitionType.Flythrough` を指定し、[getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) の結果を [IFlyThroughTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/) にキャストします。選択したタイプに応じて利用できる設定が決まります。[TransitionInOutDirectionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitioninoutdirectiontype/) から `In` または `Out` を [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setDirection-int-) に渡して移動方向を決め、[setBounce](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) に `true` を渡すとバウンスが追加されます。
+
+例では、矩形スライドと円スライドを作成し、ペアを複製します。両方の遷移は内部方向で、長さは 2 秒です。2 番目のペアだけがバウンス付きです。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+`flythrough.pptx` を PowerPoint で開き **F5** キーでスライドショーを開始します。スライド 1 から 2 に進めるとバウンスなしの動きを、スライド 3 から 4 に進めるとバウンス付きの動きを確認できます。静止画像は形状が静止しているだけです。
+
+![左側がバウンスなし、右側がバウンスありの内部フライトスルー遷移の PowerPoint 再生](flythrough-bounce.gif)
+
+## **Reveal 遷移でのブラックフェード**
+
+目的スライドの遷移タイプを Reveal に設定し、[IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/) の設定で [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) を呼び出します。例では、ティールの元スライドとコーラルの目的スライドを作成し、両方を複製します。各ペアは同じ 2 秒の Reveal 遷移を使用し、2 番目のペアだけがブラックフェードを行います。
 
 ```java
 import android.graphics.Color;
@@ -143,25 +182,23 @@ try {
 }
 ```
 
-保存したプレゼンテーションを PowerPoint で開き、スライドショーを開始します。スライド 1 からスライド 2 に進めると、ティールがコーラルに直接フェードするのが確認できます。その後、スライド 3 からスライド 4 に進めると、画面が一瞬ほぼ黒くなってからコーラルスライドが表示されます。どちらのスライドも元の背景色を保持しています。
+保存されたプレゼンテーションを PowerPoint で開き、スライドショーを開始します。スライド 1 → 2 ではティールが直接コーラルにフェードします。続いてスライド 3 → 4 へ進めると、画面が一瞬ほぼ黒くなってからコーラルが表示されます。両方のスライドは元の背景色を保持します。
 
-以下の行は、PowerPoint のフレームを 0.5 秒間隔で示しています。各行の中央フレームを比較して効果を確認してください。
+下の行は 0.5 秒間隔でキャプチャしたフレームです。各行の中央フレームを比較して効果を確認してください。
 
-![別々のバーが 750 ミリ秒のトランジション期間と 5,000 ミリ秒の自動進行設定を示しています。](reveal-through-black.png)
+![上段がブラックフェード無効、下段が有効の PowerPoint 再生。下段のみがほぼ黒を通過します](reveal-through-black.png)
 
-*この共有例では、各スライドに 750 ミリ秒の Fade トランジションを設定し、別途 5,000 ミリ秒で自動進行を有効にしています。トランジション期間は効果を制御し、進行はスライドを離れるタイミングを制御します。これらのバーは概念的な設定であり、測定された統合タイムラインではありません。*
+## **高度なスライド遷移の追加**
 
-## **高度なスライドトランジションの追加**
+スライドが画面に表示される時間やマウスクリックでスライドショーを進めるかどうかを設定できます。以下のメソッドでこの動作を制御します。
 
-スライドが画面に表示される時間や、マウスクリックでスライドショーを進めるかどうかを設定できます。以下のメソッドがこの動作を制御します：
+- [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) はマウスクリックで進められるようにします。
+- [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) は自動進行を有効にします。
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) は自動進行までの遅延時間（ミリ秒）を指定します。
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ビューアがマウスクリックで進めることを許可します。
-- [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) 自動的に進行できるようにします。
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) 自動進行までの遅延をミリ秒単位で指定します。
+クリックとタイマーの両方を有効にすると、クリックでもタイマーでもスライドを進められます。タイマーだけを使用する場合は [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) に `false` を渡します。遅延はスライドショーが進むタイミングを決めるもので、視覚的な遷移効果の長さは設定しません。
 
-クリックとタイマーの両方の進行を有効にすると、ビューアはクリックで進めるか、タイマー待ちで進めることができます。タイマーのみ使用する場合は、[setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) に `false` を渡します。遅延はスライドショーが進むタイミングを制御し、ビジュアルトランジション効果の期間は設定しません。
-
-この例では、最初の 3 枚のスライドに異なる効果を割り当て、それぞれ 3 秒、5 秒、7 秒後に自動進行を有効にしています。マウスクリックでもこれらのスライドを進めることができます。スライドが少なくとも 3 枚ある `input.pptx` ファイルを使用してください。
+この例は最初の 3 スライドに異なる効果を割り当て、3、5、7 秒後に自動進行するように設定します。マウスクリックでもこれらのスライドは進められます。`input.pptx` は少なくとも 3 枚のスライドが必要です。
 
 ```java
 import com.aspose.slides.*;
@@ -196,9 +233,9 @@ try {
 }
 ```
 
-タイマー進行が有効か確認するには、[getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) を呼び出します。保存された遅延だけではタイマーがアクティブであることを示しません。
+タイマー進行が有効かチェックするには [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) を呼びます。遅延が保存されているだけではタイマーがアクティブであることを意味しません。
 
-次の例では、上記で保存したファイルを開き、各有効なタイマーを報告し、遅延が 2 秒を超えるスライドの自動進行を無効にします。それらのスライドではマウスクリックを有効にし、更新された設定を保存します。
+次の例は上記で保存したファイルを開き、各スライドのタイマーが有効か報告し、2 秒以上の遅延が設定されたスライドの自動進行を無効にし、代わりにクリック進行を有効にして設定を保存します。
 
 ```java
 import com.aspose.slides.*;
@@ -224,27 +261,27 @@ try {
 }
 ```
 
-## **トランジションタイミングの正確な制御**
+## **遷移タイミングを正確に制御する**
 
-[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) を使用して、トランジション効果の正確な長さ（ミリ秒）を指定します。スライドの [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) メソッドは、[ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/) を通じてこれらの設定を公開します。
+[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) を使用して遷移効果の正確な長さ（ミリ秒）を指定します。スライドの [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) メソッドを通じて、これらの設定は [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/) で取得できます。
 
-| メソッド | 目的 |
+| Method | Purpose |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) | トランジション効果そのものの継続時間をミリ秒で設定します。 |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | スライドが自動的に進むまでの遅延をミリ秒で設定します。`true` を [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) に渡すとこのタイマーが有効になります。 |
-| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) から事前定義された速度カテゴリ（Slow、Medium、Fast）を選択します。正確な期間が指定されていない場合に使用されます。 |
+| [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) | 遷移効果そのものの長さ（ミリ秒）を設定します。 |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | スライドが自動的に進むまでの遅延時間（ミリ秒）を設定します。タイマーを有効にするには [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) に `true` を渡します。 |
+| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) の列挙体から速度カテゴリ（Slow、Medium、Fast）を選択します。正確な期間が指定されていない場合に使用されます。 |
 
-[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) はトランジション効果のみを制御し、スライドが表示される時間は決定しません。自動進行の遅延は別途設定してください。明示的な期間が設定されていない場合、Aspose.Slides はトランジションタイプと [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) の値から効果の期間を決定します。
+[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) は遷移効果だけを制御し、スライドが画面に表示され続ける時間は決定しません。自動進行の遅延は別途設定します。明示的な期間が設定されていない場合、Aspose.Slides は遷移タイプと [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) の値から効果の長さを算出します。
 
 <!-- visual-explanation:slide-transition:start -->
-[![別々のバーが 750 ミリ秒のトランジション期間と 5,000 ミリ秒の自動進行設定を示しています。](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![750 ms の遷移期間と 5 000 ms の自動進行設定を示す個別のバー。](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*この共有例では、各スライドに 750 ミリ秒の Fade トランジションを設定し、別途 5,000 ミリ秒で自動進行を有効にしています。トランジション期間は効果を制御し、進行はスライドを離れるタイミングを制御します。これらのバーは概念的な設定であり、測定された統合タイムラインではありません。*
+*この例は各スライドに 750 ms の Fade 遷移を設定し、別途自動進行を 5 000 ms 後に有効にしています。遷移期間は効果を制御し、進行はスライドを離れるタイミングを制御します。これらのバーは実測タイムラインではなく概念的な設定を示しています。*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **すべてのスライドに同じ期間を適用する**
 
-一定のペースを保つため、すべてのスライドに同じ効果と正確な期間を適用します。この例では `input.pptx` をロードし、[TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) から Fade を選択し、各トランジションに 750 ミリ秒の期間を設定します。また、5,000 ミリ秒後に自動進行を有効にし、マウスクリックでの進行を無効にして、結果を PPTX として保存します。
+一定のリズムを保つために、すべてのスライドに同じ効果と正確な期間を適用します。この例は `input.pptx` を読み込み、[TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) から Fade を選択し、各遷移に 750 ミリ秒の期間を設定します。自動進行は 5 000 ミリ秒後に有効にし、マウスクリックによる進行は無効にして PPTX として保存します。
 
 ```java
 import com.aspose.slides.*;
@@ -256,7 +293,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // 効果の期間とは別に自動進行を設定します。
+        // エフェクトの期間とは独立して自動進行を設定します。
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -268,9 +305,9 @@ try {
 }
 ```
 
-### **個々のスライドに異なる期間を設定する**
+### **スライドごとに異なる期間を設定する**
 
-スライドごとに異なる効果期間を使用できます。例えば、タイトルスライドには短いトランジション、セクションの導入には長いトランジションを使用します。この例では、最初のスライドに 500 ミリ秒、2 番目のスライドに 1,200 ミリ秒を設定します。スライドが少なくとも 2 枚ある `input.pptx` ファイルを使用してください。
+スライドごとに異なる効果期間を設定できます。例として、タイトルスライドには短い遷移、セクション導入スライドには長い遷移を使用します。この例は最初のスライドに 500 ミリ秒、2 番目のスライドに 1 200 ミリ秒の期間を設定します。`input.pptx` は少なくとも 2 枚のスライドが必要です。
 
 ```java
 import com.aspose.slides.*;
@@ -295,15 +332,15 @@ try {
 }
 ```
 
-### **アニメーション出力とトランジションを調整する**
+### **アニメーション出力と遷移を連携させる**
 
-アニメーションGIF([animated GIF](/slides/ja/androidjava/convert-powerpoint-to-animated-gif/))、HTML5 プレゼンテーション([HTML5 presentation](/slides/ja/androidjava/export-to-html5/))、またはビデオ([video](/slides/ja/androidjava/convert-powerpoint-to-video/)) を作成する際は、エクスポート前に正確なトランジション期間を設定して意図したペースに合わせます。例えば、シーン間に 600 ミリ秒のフェードを使用し、各スライドの進行遅延を個別に調整してナレーションやコンテンツの時間を確保します。
+[animated GIF](/slides/ja/androidjava/convert-powerpoint-to-animated-gif/) や [HTML5 プレゼンテーション](/slides/ja/androidjava/export-to-html5/)、[ビデオ](/slides/ja/androidjava/convert-powerpoint-to-video/) を作成する際は、エクスポート前に正確な遷移期間を設定して意図したリズムに合わせます。例として、シーン間に 600 ミリ秒のフェードを使用し、各スライドの進行遅延はナレーションやコンテンツに合わせて個別に調整します。
 
-GIF とビデオの場合、出力フレームレートを効果期間と合わせます：600 ミリ秒は 30 フレーム/秒で 18 フレームに相当します。HTML5 では、エクスポート設定でアニメーション トランジションを有効にします。選択したエクスポート形式がサポートする効果やタイミングオプションを確認し、出力をプレビューして同期を確認してください。
+GIF とビデオの場合は、フレームレートと効果期間を合わせます。600 ミリ秒は 30 fps で 18 フレームに相当します。HTML5 ではエクスポート設定でアニメーション遷移を有効にします。使用するエクスポート形式がサポートする効果とタイミングオプションを確認し、出力をプレビューして同期を確認してください。
 
-### **既存のトランジション期間を読む**
+### **既存の遷移期間を読み取る**
 
-トランジションを変更する前に [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) を呼び出し、明示的な値が保存されているか確認します。値が `-1` の場合は明示的な期間が設定されていないことを意味し、0 以上の値はミリ秒単位で保存された期間を示します。未設定の値は計算された再生期間ではありません。Aspose.Slides はトランジションタイプと [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) の値を使用して期間を決定します。トランジションタイプを設定すると期間が初期化されることがあるため、まず元の設定を確認してください。
+遷移を変更する前に [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) を呼び出して、明示的な値が保存されているか確認します。`-1` は明示的な期間が設定されていないことを示し、0 以上の値はミリ秒単位の保存期間を示します。未設定の値は再生時に計算された期間ではなく、Aspose.Slides は遷移タイプと [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) の値から期間を算出します。遷移タイプを設定すると期間が初期化されることがあるため、元の設定をまず確認してください。
 
 ```java
 import com.aspose.slides.*;
@@ -325,11 +362,11 @@ try {
 }
 ```
 
-## **Morph トランジション**
+## **Morph 遷移**
 
-Morph トランジションは、連続するスライド間のオブジェクトの変化をアニメーション化します。シンプルな Morph 効果を作成するには、スライドをクローンし、クローン上のオブジェクトを移動またはサイズ変更し、2 番目のスライドに Morph トランジションを適用します。これにより、対応するオブジェクトが元の状態と変更後の状態の間でアニメーションします。
+Morph 遷移は連続するスライド間のオブジェクト変更をアニメーション化します。シンプルな Morph 効果を作成するには、スライドを複製し、複製スライド上のオブジェクトを移動またはサイズ変更し、2 番目のスライドに Morph 遷移を適用します。これにより、元の状態と変更後の状態の間で対応するオブジェクトがアニメーションします。
 
-次の例では、テキスト長方形を含むスライドを作成し、スライドをクローンしてクローン上の長方形の位置とサイズを変更します。その後、2 番目のスライドの [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) 列挙体から Morph を選択します。Morph をサポートするプレゼンテーションビューアで保存されたファイルを開くと、スライドショー中に効果が確認できます。
+以下の例はテキスト矩形を含むスライドを作成し、スライドを複製して複製上の矩形の位置とサイズを変更します。その後、2 番目のスライドの [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) 列挙体から Morph を選択します。Morph をサポートするプレゼンテーションビューアで保存ファイルを開くと、スライドショー中に効果を確認できます。
 
 ```java
 import com.aspose.slides.*;
@@ -355,15 +392,17 @@ try {
 }
 ```
 
-## **Morph トランジションのタイプ**
+## **Morph 遷移タイプ**
 
-[TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) 列挙体は、Morph がコンテンツをどのように一致させてアニメーション化するかを制御します：
+[TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) 列挙体は Morph がコンテンツを一致させアニメーション化する方法を制御します。
 
-- [ByObject](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByObject) 各シェイプを全体オブジェクトとして扱います。
-- [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) 可能な場合、単語を一致させてテキストをアニメーション化します。
-- [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) 可能な場合、文字を一致させてテキストをアニメーション化します。
+- [ByObject](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByObject) は各シェイプを全体のオブジェクトとして扱います。
+- [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) は可能な限り単語単位でテキストを一致させてアニメーションします。
+- [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) は可能な限り文字単位でテキストを一致させてアニメーションします。
 
-[setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) を使用して [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) にアクセスする前に Morph を選択します。その値は [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/) インタフェースを提供し、[setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) メソッドでマッチングモードを選択します。
+Morph を選択するには、[setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) で Morph を設定し、[getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) で取得した値を [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/) インターフェイスにキャストします。その後、[setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) メソッドで一致モードを選択します。
+
+この例は前節で作成したプレゼンテーションを開き、2 番目のスライドで単語ベースの Morph アニメーションを設定します。
 
 ```java
 import com.aspose.slides.*;
@@ -390,11 +429,11 @@ try {
 }
 ```
 
-## **トランジション効果の設定**
+## **遷移効果の設定**
 
-いくつかのトランジションは、方向や効果が黒画面から開始するかどうかなど、追加オプションを提供します。利用可能なオプションは、[setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) で選択したトランジションに依存します。まずタイプを設定し、次に [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) から適切なインタフェースを使用します。
+一部の遷移は方向や黒画面から開始するかどうかなど、追加オプションを提供します。利用できるオプションは [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) で選択した遷移に依存します。まずタイプを設定し、続いて [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) から取得した適切なインターフェイスを使用します。
 
-次の例では、`input.pptx` の最初のスライドに Cut トランジションを適用します。[IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) を介して [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) を呼び出し、トランジションが黒画面から開始するようにします。
+以下の例は `input.pptx` の最初のスライドに Cut 遷移を適用します。[IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) を介して [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) を呼び出し、遷移を黒画面から開始するようにします。
 
 ```java
 import com.aspose.slides.*;
@@ -417,20 +456,20 @@ try {
 }
 ```
 
-## **よくある質問**
+## **FAQ**
 
-**スライドトランジションの再生速度を制御できますか？**
+**スライド遷移の再生速度を制御できますか？**
 
-はい。ミリ秒単位で正確な効果期間が必要な場合は、[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) を使用してください。事前定義された [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) カテゴリ（Slow、Medium、Fast）で十分で明示的な期間を設定しない場合は、[setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) を使用します。これらの設定は自動進行遅延とは独立してトランジション効果を制御します。
+はい。ミリ秒単位で正確な効果時間が必要な場合は [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) を使用してください。事前定義された [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) カテゴリ（Slow、Medium、Fast）で十分な場合は、明示的な期間が設定されていないときに [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) を使用します。これらの設定は自動進行遅延とは独立して遷移効果を制御します。
 
-**トランジションに音声を添付してループさせることはできますか？**
+**遷移にオーディオを添付してループさせることはできますか？**
 
-はい。[setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) で埋め込み音声を割り当て、[TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) 列挙体から StartSound を [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-) に渡し、[setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) を `true` に設定して有効化します。音声はスライドショー内の次のサウンドイベントが発生するまでループ再生されます。
+はい。[setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) で埋め込みオーディオを割り当て、[TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) 列挙体の StartSound を [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-) に渡し、[setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) に `true` を設定します。オーディオは次のサウンドイベントが発生するまでループします。
 
-**すべてのスライドに同じトランジションを適用する最速の方法は何ですか？**
+**すべてのスライドに同じ遷移を適用する最速の方法は？**
 
-プレゼンテーションの [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) コレクションをループし、各スライドのトランジションに同じ値で [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) を呼び出します。同じループ内でタイミングや効果オプションも設定すれば、すべてのスライドで動作が一貫します。
+プレゼンテーションの [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) コレクションをループし、各スライドの遷移に対して同じ値で [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) を呼び出します。同じループ内でタイミングや効果オプションも設定すると、スライド全体で動作が一貫します。
 
-**スライドに現在設定されているトランジションを確認する方法は？**
+**スライドに現在設定されている遷移を確認するには？**
 
-スライドの [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) の結果に対して [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) を呼び出します。これにより、[TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) 列挙体の値が返ります。None はトランジション効果が適用されていないことを意味します。
+スライドの [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) の結果に対して [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) を呼び出します。戻り値は [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) 列挙体の値で、None は遷移効果が適用されていないことを示します。

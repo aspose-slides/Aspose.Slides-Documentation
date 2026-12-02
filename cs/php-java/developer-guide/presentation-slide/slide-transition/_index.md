@@ -6,8 +6,8 @@ weight: 80
 url: /cs/php-java/slide-transition/
 keywords:
 - přechod snímku
-- přidat přechod snímku
-- aplikovat přechod snímku
+- přidání přechodu snímku
+- použití přechodu snímku
 - pokročilý přechod snímku
 - Morph přechod
 - typ přechodu
@@ -17,17 +17,17 @@ keywords:
 - prezentace
 - PHP
 - Aspose.Slides
-description: "Aplikujte přechody snímků, nakonfigurujte automatické posunování snímků a přizpůsobte Morph a další efekty přechodů pomocí Aspose.Slides pro PHP přes Java."
+description: "Použijte přechody snímků, nakonfigurujte automatické posunování snímků a přizpůsobte Morph a další efekty přechodů pomocí Aspose.Slides pro PHP přes Java."
 ---
 ## **Přehled**
 
-Přechody snímků řídí, jak se snímky zobrazují během promítání. S Aspose.Slides pro PHP přes Java můžete pro každý snímek vybrat efekt přechodu, nakonfigurovat postupování kliknutím myši nebo časovačem a upravit možnosti specifické pro daný efekt. Tento článek používá příklady v PHP k aplikaci přechodů, nastavení přesných trvání přechodů, správě časování snímků a vytvoření přechodu Morph mezi dvěma snímky. Příklady také ukazují, jak uložit nastavení do souboru PPTX.
+Přechody snímků řídí, jak se snímky zobrazují během prezentace. S Aspose.Slides pro PHP přes Java můžete pro každý snímek zvolit efekt přechodu, nakonfigurovat postup pomocí kliknutí myší nebo časovače a upravit možnosti specifické pro daný efekt. Tento článek používá příklady v PHP k aplikaci přechodů, nastavení přesných délek přechodů, správě časování snímků a vytvoření Morph přechodu mezi dvěma snímky. Příklady také ukazují, jak uložit nastavení do souboru PPTX.
 
-## **Přidat přechod snímku**
+## **Přidání přechodu snímku**
 
-Pro aplikaci přechodu načtěte prezentaci pomocí třídy [Prezentace](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) a přistupte k nastavení přechodu snímku prostřednictvím [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition). Použijte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) s hodnotou z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), poté prezentaci uložte.
+Pro aplikaci přechodu načtěte prezentaci pomocí třídy [Prezentace](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) a přistupte k nastavením přechodu snímku přes [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition). Použijte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) s hodnotou z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), poté prezentaci uložte.
 
-Následující příklad aplikuje přechod Circle na první snímek a přechod Comb na druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
+Následující příklad použije přechod Circle na první snímek a přechod Comb na druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
 
 ```php
 use aspose\slides\Presentation;
@@ -49,11 +49,11 @@ try {
 }
 ```
 
-## **Přechod kola**
+## **Kolečkový přechod**
 
-Metoda [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) určuje, kolik radiálních sektorů odhalí cílový snímek. Použijte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) a vyberte Wheel z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), pak zavolejte [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) pro přístup k nastavením [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/).
+Metoda [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) určuje, kolik radiálních sektorů odhalí cílový snímek. Použijte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) k výběru Wheel z [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), pak zavolejte [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) a přistupte k nastavením [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/).
 
-Příklad vytvoří dva stejné páry snímků. Každý pár začíná černým snímkem a končí snímkem pokrytým zlatým obdélníkem. Snímek 2 používá jeden paprsek a snímek 4 osm. Oba přechody mají stejnou pomalou rychlost nastavenou pomocí [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) a explicitní trvání 8 000 ms nastavené pomocí [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration).
+Příklad vytvoří dva identické páry snímků. Každý pár začíná černým snímkem a končí snímkem zakrytým zlatým obdélníkem. Snímek 2 používá jeden paprsek a snímek 4 osm. Oba přechody používají stejnou pomalou rychlost, nastavenou pomocí [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), a explicitní dobu trvání 8 000 ms, nastavenou pomocí [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration).
 
 ```php
 use aspose\slides\BackgroundType;
@@ -103,11 +103,54 @@ try {
 }
 ```
 
-Otevřete uloženou prezentaci v PowerPointu a spusťte promítání. Pokračujte ze snímku 1 na snímek 2 a uvidíte jednosměrný hodinový otáčivý tah. Pak pokračujte ze snímku 3 na snímek 4 a uvidíte osm radiálních sektorů, které současně odhalí stejný obdélník.
+Otevřete uloženou prezentaci v PowerPointu a spusťte prezentaci. Přecházejte ze snímku 1 na snímek 2 a uvidíte jednorázové otáčení po směru hodinových ručiček. Poté přejděte ze snímku 3 na snímek 4 a uvidíte osm radiálních sektorů, které současně odhalí stejný obdélník.
 
-## **Zesvětlení skrz černou s přechodem Reveal**
+## **Nastavení směru Flythrough a odrazu**
 
-Nastavte typ přechodu cílového snímku na Reveal a poté zavolejte [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) na jeho nastavení [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/). Příklad vytvoří azurový zdrojový snímek a korálový cílový snímek, poté oba naklonuje. Každý pár používá stejný dvousekundový přechod Reveal. Pouze druhý pár přechází skrz černou.
+Na cílovém snímku zavolejte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) s `TransitionType::Flythrough` před zavoláním [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) k přístupu k nastavení [FlyThroughTransition](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/). Vybraný typ určuje, která nastavení jsou dostupná. Předávejte `In` nebo `Out` z [TransitionInOutDirectionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitioninoutdirectiontype/) do [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setDirection) a zvolte směr pohybu. Předávejte `true` do [setBounce](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setBounce) a přidejte odraz do pohybu.
+
+Příklad vytvoří snímek s obdélníkem a snímek s kruhem, poté klonuje tento pár. Oba přechody používají dovnitř směřující směr a trvají dvě sekundy. Pouze druhý má odraz.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\TransitionInOutDirectionType;
+use aspose\slides\TransitionType;
+
+$presentation = new Presentation();
+try {
+    $source = $presentation->getSlides()->get_Item(0);
+    $destination = $presentation->getSlides()->addEmptySlide($source->getLayoutSlide());
+    $source->getShapes()->addAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+    $destination->getShapes()->addAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+    $presentation->getSlides()->addClone($source);
+    $destinationWithBounce = $presentation->getSlides()->addClone($destination);
+
+    foreach ([$destination, $destinationWithBounce] as $slide) {
+        $transition = $slide->getSlideShowTransition();
+        $transition->setType(TransitionType::Flythrough);
+        $transition->setDuration(2000);
+
+        $flythrough = $transition->getValue();
+        $flythrough->setDirection(TransitionInOutDirectionType::In);
+        $flythrough->setBounce($slide === $destinationWithBounce);
+    }
+
+    $presentation->save("flythrough.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Otevřete `flythrough.pptx` v PowerPointu a stiskněte **F5** pro spuštění prezentace. Přecházejte ze snímku 1 na snímek 2 a uvidíte pohyb bez odrazu, poté ze snímku 3 na snímek 4 a uvidíte pohyb s odrazem. Statické snímky zobrazují pouze tvary v klidu.
+
+![Postranní přehrávání PowerPointu ukazuje vnitřní Flythrough přechod bez odrazu vlevo a s odrazem vpravo.](flythrough-bounce.gif)
+
+## **Prolínání přes černou s přechodem Reveal**
+
+Nastavte typ přechodu cílového snímku na Reveal a poté zavolejte [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) na jeho nastavení [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/). Příklad vytvoří tyrkysový zdrojový snímek a korálový cílový snímek, poté oba klonuje. Každý pár používá stejný dvousekundový Reveal přechod. Pouze druhý pár prolíná přes černou.
 
 ```php
 use aspose\slides\BackgroundType;
@@ -154,23 +197,23 @@ try {
 }
 ```
 
-Otevřete uloženou prezentaci v PowerPointu a spusťte promítání. Pokračujte ze snímku 1 na snímek 2 a uvidíte, jak azurová barva přechází přímo do korálové. Pak pokračujte ze snímku 3 na snímek 4. Obrazovka se na okamžik stmaví téměř na černou, než se objeví korálový snímek. Oba snímky si zachovávají původní barvy pozadí.
+Otevřete uloženou prezentaci v PowerPointu a spusťte prezentaci. Přecházejte ze snímku 1 na snímek 2 a uvidíte tyrkysový přechod přímo do korálového. Pak přejděte ze snímku 3 na snímek 4. Obrazovka se na okamžik ztmaví téměř na černou, než se objeví korálový snímek. Oba snímky si zachovají své původní barvy pozadí.
 
-Řádky níže ukazují snímky z PowerPointu v půlsekundových intervalech. Porovnejte střední snímek v každém řádku, abyste viděli efekt.
+Řádky níže ukazují snímky z PowerPointu po půlsekundových intervalech. Porovnejte střední snímek v každém řádku, abyste viděli efekt.
 
-![PowerPoint playback with fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![Přehrávání PowerPointu s vypnutým prolínáním přes černou (nahoře) a se zapnutým (dole). Pouze spodní řádek prolíná přes téměř černou.](reveal-through-black.png)
 
-## **Přidat pokročilý přechod snímku**
+## **Přidání pokročilého přechodu snímku**
 
-Můžete nakonfigurovat, jak dlouho snímek zůstane na obrazovce a zda kliknutí myší posune promítání dál. Následující metody řídí toto chování:
+Můžete nakonfigurovat, jak dlouho snímek zůstane na obrazovce a zda kliknutí myší posune prezentaci dál. Následující metody řídí toto chování:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) umožňuje divákovi posunout kliknutím myši.
-- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) povoluje automatické posunování.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) určuje zpoždění před automatickým posunem v milisekundách.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) umožňuje uživateli postupovat kliknutím myši.
+- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) aktivuje automatické postoupení.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) určuje prodlevu před automatickým posunutím v milisekundách.
 
-Povolte jak klikání, tak časované posunování, aby divák mohl pokračovat kliknutím nebo počkat na časovač. Pro použití pouze časovače předejte `false` metodě [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Zpoždění řídí, kdy se promítání posune; nenastavuje trvání vizuálního efektu přechodu.
+Povolte obě možnosti – kliknutí i časované – aby uživatel mohl pokračovat kliknutím nebo počkat na časovač. Pro použití jen časovače předejte `false` do [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Prodleva řídí, kdy se prezentace posune; nenastavuje dobu trvání vizuálního efektu přechodu.
 
-Tento příklad přiřadí různé efekty prvním třem snímkům a povolí automatické posunování po 3, 5 a 7 sekundách. Kliknutí myší mohou také posunout tyto snímky. Použijte soubor `input.pptx` s alespoň třemi snímky.
+Tento příklad přiřadí různé efekty prvním třem snímkům a povolí automatické posunutí po 3, 5 a 7 sekundách. Kliknutí myší mohou také tyto snímky posunout. Použijte soubor `input.pptx` s alespoň třemi snímky.
 
 ```php
 use aspose\slides\Presentation;
@@ -207,9 +250,9 @@ try {
 }
 ```
 
-Chcete-li zjistit, zda je časované posunování povoleno, zavolejte [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Uložené zpoždění samo o sobě neznamená, že je časovač aktivní.
+Pro kontrolu, zda je časované posunutí povoleno, zavolejte [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Uložená prodleva sama o sobě neznamená, že je časovač aktivní.
 
-Další příklad otevře výše uložený soubor, zaznamená každý povolený časovač a zakáže automatické posunování pro snímky se zpožděním delším než dvě sekundy. Pro tyto snímky povolí klikání myší a uloží aktualizovaná nastavení.
+Následující příklad otevře výše uložený soubor, nahlásí každý povolený časovač a zakáže automatické posunutí pro snímky s prodlevou delší než dvě sekundy. Pro tyto snímky povolí kliknutí myší a uloží aktualizovaná nastavení.
 
 ```php
 use aspose\slides\Presentation;
@@ -237,27 +280,27 @@ try {
 }
 ```
 
-## **Přesně řídit časování přechodu**
+## **Přesné řízení časování přechodu**
 
-Použijte [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) k určení přesné délky efektu přechodu v milisekundách. Metoda [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) snímku odhaluje tato nastavení prostřednictvím třídy [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
+Použijte [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) k určení přesné délky efektu přechodu v milisekundách. Metoda [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) snímku zpřístupňuje tato nastavení přes [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
 
 | Metoda | Účel |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | Nastaví trvání samotného efektu přechodu v milisekundách. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Nastaví zpoždění před automatickým posunem snímku v milisekundách. Před aktivací tohoto časovače zavolejte [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) s hodnotou `true`. |
-| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | Vybere předdefinovanou kategorii rychlosti z výčtu [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium nebo Fast. Používá se, pokud není zadáno explicitní trvání. |
+| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | Nastaví dobu trvání samotného efektu přechodu v milisekundách. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Nastaví prodlevu před automatickým posunutím snímku v milisekundách. Předejte `true` do [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) pro aktivaci tohoto časovače. |
+| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | Vybere předdefinovanou rychlostní kategorii z [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium nebo Fast. Používá se, když není zadána explicitní doba trvání. |
 
-[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) řídí pouze efekt přechodu; neurčuje, jak dlouho snímek zůstává viditelný. Automatické zpoždění posunu nastavte oddělěně. Když není nastaveno explicitní trvání, Aspose.Slides určuje trvání efektu z typu přechodu a hodnoty [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed).
+[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) řídí jen efekt přechodu; neurčuje, jak dlouho snímek zůstane viditelný. Automatickou prodlevu posunutí nastavte odděleně. Když není nastavená explicitní doba, Aspose.Slides určí dobu trvání na základě typu přechodu a hodnoty [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Oddělené pruhy identifikují 750 ms dobu trvání přechodu a 5 000 ms nastavení automatického posunutí.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Sdílený příklad dává každému snímku 750 ms přechod Fade a samostatně povoluje automatické posunování po 5 000 ms. Délka přechodu řídí efekt; posun určuje, kdy snímek opustit. Tyto pruhy jsou schematické nastavení, ne měřený kombinovaný časový plán.*
+*Ukázkový příklad přiřazuje každému snímku 750 ms Fade přechod a samostatně povoluje automatické posunutí po 5 000 ms. Délka přechodu řídí efekt; posunutí řídí, kdy snímek opustit. Tyto pruhy jsou schematické nastavení, ne měřená kombinovaná časová osa.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Použít stejnou délku na každém snímku**
+### **Použití stejné délky na všechny snímky**
 
-Pro konzistentní tempo aplikujte stejný efekt a přesnou délku na všechny snímky. Tento příklad načte `input.pptx`, vybere Fade z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) a nastaví každému přechodu trvání 750 ms. Samostatně povolí automatické posunování po 5 000 ms a zakáže posunování kliknutím myši, poté výsledek uloží jako PPTX.
+Pro konzistentní tempo použijte stejný efekt a přesnou dobu trvání na všech snímcích. Tento příklad načte `input.pptx`, vybere Fade z [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) a přiřadí každému přechodu dobu 750 ms. Samostatně povolí automatické posunutí po 5 000 ms a zakáže posunutí kliknutím myši, poté výsledek uloží jako PPTX.
 
 ```php
 use aspose\slides\Presentation;
@@ -272,7 +315,7 @@ try {
         $transition->setType(TransitionType::Fade);
         $transition->setDuration(750);
 
-        // Nakonfigurujte automatické posunování nezávisle na délce efektu.
+        // Nastavte automatické posunování nezávisle na délce efektu.
         $transition->setAdvanceAfter(true);
         $transition->setAdvanceAfterTime(5000);
         $transition->setAdvanceOnClick(false);
@@ -284,9 +327,9 @@ try {
 }
 ```
 
-### **Nastavit různé délky pro jednotlivé snímky**
+### **Nastavení různých délek pro jednotlivé snímky**
 
-Různé snímky mohou mít různé délky efektu. Například použijte rychlý přechod pro úvodní snímek a delší přechod pro úvod sekce. Tento příklad nastaví 500 ms pro první snímek a 1 200 ms pro druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
+Různé snímky mohou mít různé délky efektu. Například použijte krátký přechod pro úvodní snímek a delší přechod pro úvod kapitoly. Tento příklad nastaví 500 ms pro první snímek a 1 200 ms pro druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
 
 ```php
 use aspose\slides\Presentation;
@@ -313,15 +356,15 @@ try {
 }
 ```
 
-### **Koordinovat přechody s animovaným výstupem**
+### **Koordinace přechodů s animovaným výstupem**
 
-Při přípravě [animated GIF](/slides/cs/php-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/cs/php-java/export-to-html5/) nebo [video](/slides/cs/php-java/convert-powerpoint-to-video/), nastavte přesné trvání přechodů před exportem, aby odpovídalo zamýšlenému tempu. Například použijte 600 ms fade mezi scénami a upravte zpoždění posunu každého snímku samostatně, aby bylo dostatek času na jeho výklad nebo obsah.
+Při přípravě [animovaného GIF](/slides/cs/php-java/convert-powerpoint-to-animated-gif/), [HTML5 prezentace](/slides/cs/php-java/export-to-html5/) nebo [videa](/slides/cs/php-java/convert-powerpoint-to-video/) nastavte přesné délky přechodů před exportem, aby odpovídaly zamýšlenému tempu. Například použijte 600 ms fade mezi scénami a upravte každou prodlevu posunutí samostatně, aby byl čas na vyprávění nebo obsah.
 
-Pro GIF a video koordinujte rychlost snímků výstupu s délkou efektu: 600 ms odpovídá 18 snímkům při 30 fps. V HTML5 povolte animované přechody v nastavení exportu. Zkontrolujte, jaké efekty a časové možnosti podporuje vybraný exportní formát, a předběžně si výstup prohlédněte, abyste potvrdili synchronizaci.
+Pro GIF a video koordinujte snímkovou frekvenci výstupu s délkou efektu: 600 ms odpovídá 18 snímkům při 30 fps. V HTML5 povolte animované přechody v nastavení exportu. Zkontrolujte podporované efekty a časové možnosti daného formátu a náhledně ověřte synchronizaci.
 
-### **Přečíst existující trvání přechodu**
+### **Čtení existující délky přechodu**
 
-Zavolejte [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) před úpravou přechodu, abyste zjistili, zda je uložena explicitní hodnota. Hodnota `-1` znamená, že není nastaveno žádné explicitní trvání; ne­záporná hodnota udává uložené trvání v milisekundách. Nenastavená hodnota není vypočítaná doba přehrávání: Aspose.Slides používá typ přechodu a hodnotu [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) k určení této doby. Nastavení typu přechodu může inicializovat trvání, takže nejprve prozkoumejte původní nastavení.
+Před úpravou přechodu zavolejte [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) a zjistěte, zda je uložena explicitní hodnota. Hodnota `-1` znamená, že není nastavená explicitní délka; ne‑záporná hodnota určuje uloženou dobu v milisekundách. Nezadaná hodnota není vypočtená doba přehrávání: Aspose.Slides používá typ přechodu a hodnotu [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) k určení této doby. Nastavení typu přechodu může inicializovat délku, proto nejprve prověřte původní nastavení.
 
 ```php
 use aspose\slides\Presentation;
@@ -346,9 +389,9 @@ try {
 
 ## **Morph přechod**
 
-Přechod Morph animuje změny mezi objekty na po sobě jdoucích snímcích. Pro vytvoření jednoduchého efektu Morph naklonujte snímek, přesuňte nebo změňte velikost objektu na klonu a na druhý snímek aplikujte přechod Morph. To poskytne odpovídající objekty, které se animují mezi svými původními a upravenými stavy.
+Morph přechod animuje změny mezi objekty na po sobě jdoucích snímcích. Pro vytvoření jednoduchého Morph efektu klonujte snímek, na klonu posuňte nebo změňte velikost objektu a na druhém snímku použijte Morph přechod. To poskytne přechodu odpovídající objekty k animaci mezi původním a upraveným stavem.
 
-Následující příklad vytvoří snímek s textovým obdélníkem, naklonuje snímek a změní pozici a velikost obdélníku na klonu. Poté pro druhý snímek vybere Morph z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/). Otevřete uložený soubor v prohlížeči prezentací, který podporuje Morph, a během promítání uvidíte efekt.
+Následující příklad vytvoří snímek s textovým obdélníkem, klonuje ho a změní pozici a velikost obdélníku na klonu. Poté pro druhý snímek vybere Morph z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/). Otevřete uložený soubor v prohlížeči prezentací, který podporuje Morph, a podívejte se na efekt během prezentace.
 
 ```php
 use aspose\slides\Presentation;
@@ -379,15 +422,15 @@ try {
 
 ## **Typy Morph přechodu**
 
-Výčet [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) určuje, jak Morph přiřazuje a animuje obsah:
+Výčet [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) určuje, jak Morph porovnává a animuje obsah:
 
 - [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) zachází s každým tvarem jako s celým objektem.
-- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) animuje text přiřazením slov, kde je to možné.
-- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) animuje text přiřazením znaků, kde je to možné.
+- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) animuje text porovnáváním slov, kde je to možné.
+- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) animuje text porovnáváním znaků, kde je to možné.
 
-Použijte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) k výběru Morph před přístupem k [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). Hodnota pak poskytne objekt [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/), jehož metoda [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) vybírá režim přiřazení.
+Použijte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) k výběru Morph před přístupem k [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). Získaná hodnota pak poskytuje objekt [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/), jehož metoda [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) volí režim porovnání.
 
-Tento příklad otevře prezentaci vytvořenou v předchozí sekci a nakonfiguruje druhý snímek k použití animace Morph založené na slovech.
+Tento příklad otevře prezentaci vytvořenou v předchozí sekci a nakonfiguruje druhý snímek k použití slovního Morph animování.
 
 ```php
 use aspose\slides\Presentation;
@@ -416,11 +459,11 @@ try {
 }
 ```
 
-## **Nastavit efekty přechodu**
+## **Nastavení efektů přechodu**
 
-Některé přechody odhalují další možnosti, například směr nebo zda efekt začíná od černé obrazovky. Dostupné možnosti závisí na přechodu vybraném pomocí [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). Nejprve nastavte typ, pak použijte odpovídající objekt přechodu z [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
+Některé přechody odhalují další možnosti, jako je směr nebo jestli efekt začíná z černé obrazovky. Dostupné možnosti závisí na přechodu vybraném pomocí [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). Nejprve nastavte typ, pak použijte odpovídající objekt přechodu z [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
 
-Následující příklad použije přechod Cut na první snímek `input.pptx`. Zavolá [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) přes třídu [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/), aby přechod začínal z černé obrazovky.
+Následující příklad použije Cut přechod na první snímek `input.pptx`. Zavolá [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) přes [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/), aby přechod začal z černé obrazovky.
 
 ```php
 use aspose\slides\Presentation;
@@ -444,20 +487,20 @@ try {
 }
 ```
 
-## **Často kladené otázky**
+## **Často kladené dotazy**
 
 **Mohu řídit rychlost přehrávání přechodu snímku?**
 
-Ano. Použijte [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration), když potřebujete přesnou dobu efektu v milisekundách. Použijte [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), když stačí předdefinovaná kategorie [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) – Slow, Medium nebo Fast – a není nastaveno explicitní trvání. Tato nastavení řídí efekt přechodu nezávisle na zpoždění automatického posunu.
+Ano. Upřednostněte [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration), když potřebujete přesnou dobu efektu v milisekundách. Použijte [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), když stačí předdefinovaná kategorie [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) – Slow, Medium nebo Fast – a není nastavená explicitní doba. Tato nastavení řídí efekt přechodu nezávisle na prodlevě automatického posunutí.
 
 **Mohu k přechodu přiřadit zvuk a nechat jej smyčkovat?**
 
-Ano. Přidejte vložený zvuk pomocí [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), předávejte `StartSound` z výčtu [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) metodě [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) a povolte [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) s hodnotou `true`. Zvuk se bude opakovat, dokud nenastane další zvuková událost v promítání.
+Ano. Přiřaďte vložený zvuk pomocí [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), předávejte `StartSound` z výčtu [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) do [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) a povolte [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) s `true`. Zvuk bude smyčkovat až do dalšího zvukového události v prezentaci.
 
 **Jaký je nejrychlejší způsob, jak aplikovat stejný přechod na všechny snímky?**
 
-Projděte kolekci [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) prezentace a pro každý snímek zavolejte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) se stejnou hodnotou. V tomtéž cyklu nastavte časování a možnosti efektu, aby chování zůstalo konzistentní napříč snímky.
+Procházejte kolekci [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) prezentace a pro každý snímek zavolejte [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) se stejnou hodnotou. V téže smyčce nastavte jakékoliv časování a možnosti efektu, aby chování bylo konzistentní napříč snímky.
 
-**Jak zjistit, který přechod je aktuálně nastaven na snímku?**
+**Jak mohu zjistit, který přechod je aktuálně nastaven na snímku?**
 
-Zavolejte [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) na výsledek [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) snímku. Vrátí hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); None znamená, že žádný efekt přechodu není aplikován.
+Zavolejte [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) na výsledek [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) snímku. Vrátí hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); None znamená, že není aplikován žádný přechod.

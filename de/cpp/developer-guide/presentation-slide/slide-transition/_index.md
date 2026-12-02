@@ -8,7 +8,7 @@ keywords:
 - Folienübergang
 - Folienübergang hinzufügen
 - Folienübergang anwenden
-- erweiterter Folienübergang
+- Erweiterter Folienübergang
 - Morph-Übergang
 - Übergangstyp
 - Übergangseffekt
@@ -17,17 +17,17 @@ keywords:
 - Präsentation
 - C++
 - Aspose.Slides
-description: "Fügen Sie Folienübergänge hinzu, konfigurieren Sie das automatische Vorwärtsblättern von Folien und passen Sie Morph- und andere Übergangseffekte mit Aspose.Slides für C++ an."
+description: "Folienübergänge anwenden, automatisches Voranschreiten der Folien konfigurieren und Morph sowie andere Übergangseffekte mit Aspose.Slides für C++ anpassen."
 ---
 ## **Übersicht**
 
-Folienübergänge steuern, wie Folien während einer Bildschirmpräsentation erscheinen. Mit Aspose.Slides für C++ können Sie für jede Folie einen Übergangseffekt auswählen, den Fortschritt per Mausklick oder Timer konfigurieren und optionsspezifische Einstellungen für einen Effekt anpassen. Dieser Artikel verwendet C++‑Beispiele, um Übergänge anzuwenden, exakte Übergangsdauern festzulegen, die Folienzeit zu verwalten und einen Morph‑Übergang zwischen zwei Folien zu erstellen. Die Beispiele zeigen außerdem, wie die Einstellungen in einer PPTX‑Datei gespeichert werden.
+Folienübergänge steuern, wie Folien während einer Bildschirmpräsentation angezeigt werden. Mit Aspose.Slides für C++ können Sie für jede Folie einen Übergangseffekt auswählen, den Fortschritt per Mausklick oder Timer konfigurieren und optionsspezifische Einstellungen für einen Effekt anpassen. Dieser Artikel verwendet C++‑Beispiele, um Übergänge anzuwenden, genaue Übergangsdauern festzulegen, die Folienzeit zu verwalten und einen Morph‑Übergang zwischen zwei Folien zu erstellen. Die Beispiele zeigen zudem, wie die Einstellungen in einer PPTX‑Datei gespeichert werden.
 
 ## **Folienübergang hinzufügen**
 
-Um einen Übergang anzuwenden, laden Sie eine Präsentation mit der [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/)‑Klasse und greifen über [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) auf die Übergangseinstellungen einer Folie zu. Rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit einem Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) auf und speichern Sie anschließend die Präsentation.
+Um einen Übergang anzuwenden, laden Sie eine Präsentation mit der [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/)‑Klasse und greifen Sie über [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) auf die Übergangseinstellungen einer Folie zu. Rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit einem Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) auf und speichern Sie anschließend die Präsentation.
 
-Das folgende Beispiel wendet einen Circle‑Übergang auf die erste Folie und einen Comb‑Übergang auf die zweite an. Verwenden Sie eine Datei `input.pptx` mit mindestens zwei Folien.
+Das folgende Beispiel wendet auf die erste Folie einen Kreis‑Übergang und auf die zweite einen Kamm‑Übergang an. Verwenden Sie eine Datei `input.pptx` mit mindestens zwei Folien.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -62,9 +62,9 @@ presentation->Dispose();
 
 ## **Rad‑Übergang**
 
-Die Methode [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) von [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) steuert die Anzahl der radialen Sektoren, die die Ziel‑Folien enthüllen. Rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit Wheel aus [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) auf, bevor Sie [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) als [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) zugreifen.
+Die Methode [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) von [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) steuert die Anzahl radialer Sektoren, die die Ziel‑Folient anzeigen. Rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit **Wheel** aus [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) auf, bevor Sie [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) als [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) abrufen.
 
-Dieses Beispiel erstellt zwei identische Folienpaare: eine schwarze Folie, gefolgt von einer Folie mit einem goldenen Rechteck. Die Ziel‑Folien verwenden Rad‑Zählungen von 1 bzw. 8, mit derselben über [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) festgelegten Geschwindigkeit und einer expliziten Dauer von 8 000 Millisekunden über [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), um den Unterschied leicht zu erkennen.
+Dieses Beispiel erzeugt zwei identische Folienpaare: eine schwarze Folie, gefolgt von einer Folie mit einem goldenen Rechteck. Die Ziel‑Folien verwenden Rad‑Anzahlen von 1 bzw. 8, dieselbe Geschwindigkeit über [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) und eine explizite Dauer von 8 000 Millisekunden über [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), um den Unterschied deutlich zu machen.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Öffnen Sie die Ausgabepäsentation in PowerPoint und starten Sie die Bildschirmpräsentation. Wechseln Sie von Folie 1 zu Folie 2 und dann von Folie 3 zu Folie 4. In der PowerPoint‑Wiedergabe enthüllt die bestätigte Rad‑Anzahl von 1 die Folie mit einer einzigen Drehbewegung im Uhrzeigersinn; die bestätigte Anzahl von 8 enthüllt sie durch acht radiale Sektoren gleichzeitig. Inhalt und Übergangszeit der Ziel‑Folien sind identisch, sodass sich nur die Anzahl der Enthüllungssektoren unterscheidet.
+Öffnen Sie die Ausgabedatei in PowerPoint und starten Sie die Bildschirmpräsentation. Wechseln Sie von Folie 1 zu Folie 2 und von Folie 3 zu Folie 4. In PowerPoint wird bei einer Rad‑Anzahl von 1 die Folie mit einem einzelnen, im Uhrzeigersinn verlaufenden Scan sichtbar; bei einer Anzahl von 8 wird sie gleichzeitig über acht radiale Sektoren enthüllt. Inhalt und Übergangszeit der Ziel‑Folien sind identisch, nur die Anzahl der Enthüllungs‑Sektoren unterscheidet sich.
 
-## **Ausblenden durch Schwarz mit dem Reveal‑Übergang**
+## **Flythrough‑Richtung und Bounce festlegen**
 
-Setzen Sie den Übergangstyp der Ziel‑Folien auf Reveal und rufen Sie dann [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) über die Schnittstelle [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) auf. Das Beispiel erstellt eine teal‑Quellfolie und eine coral‑Zielfolie und klont beide, sodass Sie denselben zweisekündigen Übergang mit deaktiviertem bzw. aktiviertem Ausblenden durch Schwarz vergleichen können.
+Rufen Sie auf der Ziel‑Folienseite [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit `TransitionType::Flythrough` auf, bevor Sie den von [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) zurückgegebenen Wert als [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/) verwenden. Der gewählte Typ bestimmt, welche Einstellungen verfügbar sind. Rufen Sie [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) mit `In` oder `Out` aus [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) auf, um die Bewegungsrichtung zu wählen. Rufen Sie [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) mit `true` auf, um dem Vorgang einen Sprung (Bounce) hinzuzufügen.
+
+Das Beispiel erzeugt eine Folie mit einem Rechteck und eine Folie mit einem Kreis und klont dann das Paar. Beide Übergänge nutzen die innere Richtung und dauern zwei Sekunden. Nur der zweite hat einen Sprung.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Öffnen Sie `flythrough.pptx` in PowerPoint und drücken Sie **F5**, um die Bildschirmpräsentation zu starten. Wechseln Sie von Folie 1 zu Folie 2, um die Bewegung ohne Sprung zu sehen, dann von Folie 3 zu Folie 4, um die Version mit Sprung zu sehen. Statische Folienbilder zeigen nur die ruhenden Formen.
+
+![Nebeneinander dargestellte PowerPoint‑Wiedergabe des inneren Flythrough‑Übergangs ohne Sprung links und mit Sprung rechts.](flythrough-bounce.gif)
+
+## **Fade Through Black mit dem Reveal‑Übergang**
+
+Setzen Sie den Übergangstyp der Ziel‑Folien auf **Reveal** und rufen Sie anschließend [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) auf dem Interface [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) auf. Das Beispiel erstellt eine türkisfarbene Quell‑Folien und eine korallfarbene Ziel‑Folien, klont beide und ermöglicht so den Vergleich des identischen zweisekündigen Übergangs mit deaktiviertem bzw. aktiviertem Durchblenden durch Schwarz.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-In einer PowerPoint‑Bildschirmpräsentation wechseln Sie von Folie 1 zu Folie 2. Teal blendet direkt in Coral über. Dann wechseln Sie von Folie 3 zu Folie 4. Der Bildschirm wird kurz fast schwarz, bevor die Coral‑Folie erscheint. Beide Folien behalten ihre ursprünglichen Hintergrundfarben bei.
+In einer PowerPoint‑Bildschirmpräsentation wechseln Sie von Folie 1 zu Folie 2. Türkis blendet direkt in Koralle über. Dann wechseln Sie von Folie 3 zu Folie 4. Der Bildschirm verdunkelt kurz fast bis Schwarz, bevor die Koralle‑Folien erscheint. Beide Folien behalten ihre ursprünglichen Hintergrundfarben bei.
 
-Die nachfolgenden Zeilen zeigen Bildausschnitte aus PowerPoint in Halbstunden‑Intervallen. Vergleichen Sie den mittleren Bildausschnitt jeder Zeile, um die Wirkung der Einstellung zu sehen.
+Die nachfolgenden Zeilen zeigen Frames aus PowerPoint im Abstand von halben Sekunden. Vergleichen Sie das mittlere Bild in jeder Zeile, um den Effekt der Einstellung zu sehen.
 
-![PowerPoint‑Wiedergabe mit deaktiviertem ThroughBlack (oben) und aktiviertem (unten). Nur die untere Zeile geht fast schwarz vorbei.](reveal-through-black.png)
+![PowerPoint‑Wiedergabe mit deaktiviertem (oben) und aktiviertem (unten) ThroughBlack. Nur die untere Zeile geht durch fast Schwarz.](reveal-through-black.png)
 
 ## **Erweiterten Folienübergang hinzufügen**
 
-Sie können konfigurieren, wie lange eine Folie auf dem Bildschirm bleibt und ob ein Mausklick die Präsentation weiterleitet. Die folgenden Methoden steuern dieses Verhalten:
+Sie können festlegen, wie lange eine Folie sichtbar bleibt und ob ein Mausklick die Präsentation voranbringt. Die folgenden Methoden steuern dieses Verhalten:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) erlaubt dem Betrachter, durch Mausklick weiterzugehen.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) aktiviert das automatische Weiterblättern.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) gibt die Verzögerung vor dem automatischen Weiterblättern in Millisekunden an.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) ermöglicht dem Betrachter, per Mausklick weiterzuschalten.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) aktiviert das automatische Voranschreiten.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) legt die Verzögerung vor dem automatischen Voranschreiten in Millisekunden fest.
 
-Aktivieren Sie sowohl Klick‑ als auch zeitgesteuertes Weiterblättern, damit der Betrachter entweder per Klick weitermachen oder auf den Timer warten kann. Um nur den Timer zu verwenden, rufen Sie [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) mit `false` auf. Die Verzögerung bestimmt, wann die Präsentation weitergeht; sie legt nicht die Dauer des visuellen Übergangseffekts fest.
+Aktivieren Sie sowohl Klick‑ als auch Timer‑Fortschritt, damit der Betrachter entweder per Klick weitergeht oder auf den Timer wartet. Um nur den Timer zu nutzen, rufen Sie [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) mit `false` auf. Die Verzögerung steuert, wann die Präsentation weitergeht; sie legt nicht die Dauer des visuellen Übergangseffekts fest.
 
-Dieses Beispiel weist den ersten drei Folien unterschiedliche Effekte zu und aktiviert das automatische Weiterblättern nach 3, 5 bzw. 7 Sekunden. Mausklicks können diese Folien ebenfalls weiterleiten. Verwenden Sie eine Datei `input.pptx` mit mindestens drei Folien.
+Dieses Beispiel weist den ersten drei Folien unterschiedliche Effekte zu und aktiviert das automatische Voranschreiten nach 3, 5 bzw. 7 Sekunden. Mausklicks können diese Folien ebenfalls voranbringen. Verwenden Sie eine Datei `input.pptx` mit mindestens drei Folien.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-Um zu prüfen, ob das zeitgesteuerte Weiterblättern aktiviert ist, rufen Sie [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) auf. Eine gespeicherte Verzögerung allein weist nicht darauf hin, dass der Timer aktiv ist.
+Um zu prüfen, ob der Timer aktiviert ist, rufen Sie [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) auf. Ein gespeicherter Verzögerungswert allein zeigt nicht an, dass der Timer aktiv ist.
 
-Das nächste Beispiel öffnet die oben gespeicherte Datei, meldet jeden aktivierten Timer und deaktiviert das automatische Weiterblättern für Folien mit einer Verzögerung von mehr als zwei Sekunden. Es aktiviert Mausklicks für diese Folien und speichert die aktualisierten Einstellungen.
+Im nächsten Beispiel wird die zuvor gespeicherte Datei geöffnet, jeder aktivierte Timer gemeldet und das automatische Voranschreiten für Folien mit einer Verzögerung von mehr als zwei Sekunden deaktiviert. Für diese Folien wird der Mausklick aktiviert und die geänderten Einstellungen werden gespeichert.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -311,27 +368,27 @@ presentation->Save(u"adjusted-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Übergangszeit präzise steuern**
+## **Übergangszeit genau steuern**
 
-Verwenden Sie [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), um die genaue Länge eines Übergangseffekts in Millisekunden anzugeben. Die Folie‑Methode [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) stellt diese Einstellungen über [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) bereit:
+Verwenden Sie [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), um die genaue Länge eines Übergangseffekts in Millisekunden festzulegen. Die Methode [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) der Folie stellt diese Einstellungen über [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) bereit:
 
 | Methode | Zweck |
 | --- | --- |
-| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Legt die Dauer des Übergangseffekts selbst in Millisekunden fest. |
+| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Legt die Dauer des eigentlichen Übergangseffekts in Millisekunden fest. |
 | [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Legt die Verzögerung fest, bevor die Folie automatisch weitergeht, in Millisekunden. Rufen Sie [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) mit `true` auf, um diesen Timer zu aktivieren. |
 | [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Wählt eine vordefinierte Geschwindigkeitskategorie aus [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium oder Fast. Sie wird verwendet, wenn keine exakte Dauer angegeben ist. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) steuert nur den Übergangseffekt; sie bestimmt nicht, wie lange die Folie sichtbar bleibt. Konfigurieren Sie die Verzögerung des automatischen Weiterblätterns separat. Wenn keine explizite Dauer festgelegt ist, bestimmt Aspose.Slides die Effektdauer anhand des Übergangstyps und des von [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) zurückgegebenen Werts.
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) steuert nur den Übergangseffekt; sie bestimmt nicht, wie lange die Folie sichtbar bleibt. Die Verzögerung für das automatische Voranschreiten muss separat konfiguriert werden. Wenn keine explizite Dauer festgelegt ist, ermittelt Aspose.Slides die Effektdauer aus dem Übergangstyp und dem von [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) zurückgegebenen Wert.
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate Balken kennzeichnen die 750‑ms‑Übergangsdauer und die 5.000‑ms‑automatische Fortschritts‑Einstellung.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Getrennte Balken zeigen die 750‑ms‑Übergangsdauer und die 5 000‑ms‑automatische Voranschritts‑Einstellung.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Das gemeinsame Beispiel gibt jeder Folie einen 750‑ms‑Fade‑Übergang und aktiviert separat das automatische Weiterblättern nach 5.000 ms. Die Übergangsdauer steuert den Effekt; das Weiterblättern bestimmt, wann die Folie verlassen wird. Diese Balken sind schematische Einstellungen, keine gemessene kombinierte Zeitleiste.*
+*Das Beispiel weist jeder Folie einen 750‑ms‑Fade‑Übergang zu und aktiviert separat das automatische Voranschreiten nach 5 000 ms. Die Übergangsdauer steuert den Effekt; das Voranschreiten bestimmt, wann die Folie verlassen wird. Diese Balken stellen schematische Einstellungen dar, keinen gemessenen kombinierten Zeitverlauf.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Gleiche Dauer auf jede Folie anwenden**
+### **Die gleiche Dauer auf alle Folien anwenden**
 
-Für ein einheitliches Tempo wenden Sie denselben Effekt und dieselbe exakte Dauer auf jede Folie an. Dieses Beispiel lädt `input.pptx`, wählt Fade aus [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) und gibt jedem Übergang eine Dauer von 750 Millisekunden. Es aktiviert separat das automatische Weiterblättern nach 5.000 Millisekunden und deaktiviert das Weiterblättern per Mausklick, dann speichert es das Ergebnis als PPTX.
+Für ein gleichmäßiges Tempo wenden Sie denselben Effekt und dieselbe exakte Dauer auf jede Folie an. Dieses Beispiel lädt `input.pptx`, wählt **Fade** aus [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) und gibt jedem Übergang eine Dauer von 750 Millisekunden. Es aktiviert separat das automatische Voranschreiten nach 5 000 Millisekunden und deaktiviert den Mausklick‑Fortschritt, bevor das Ergebnis als PPTX gespeichert wird.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -354,7 +411,7 @@ for (auto&& slide : presentation->get_Slides())
     transition->set_Type(TransitionType::Fade);
     transition->set_Duration(750);
 
-    // Automatisches Vorwärtsblättern unabhängig von der Effektdauer konfigurieren.
+    // Automatisches Voranschreiten unabhängig von der Effekt-Dauer konfigurieren.
     transition->set_AdvanceAfter(true);
     transition->set_AdvanceAfterTime(5000);
     transition->set_AdvanceOnClick(false);
@@ -367,7 +424,7 @@ presentation->Dispose();
 
 ### **Unterschiedliche Dauern für einzelne Folien festlegen**
 
-Verschiedene Folien können unterschiedliche Effektdauern verwenden. Beispielsweise einen kurzen Übergang für eine Titelfolie und einen längeren für eine Abschnittseinführung. Dieses Beispiel legt 500 Millisekunden für die erste Folie und 1.200 Millisekunden für die zweite fest. Verwenden Sie eine Datei `input.pptx` mit mindestens zwei Folien.
+Verschiedene Folien können unterschiedliche Effektdauern verwenden. Beispielsweise ein kurzer Übergang für die Titelfolie und ein längerer für die Kapiteleinleitung. Dieses Beispiel setzt 500 Millisekunden für die erste Folie und 1 200 Millisekunden für die zweite. Verwenden Sie eine Datei `input.pptx` mit mindestens zwei Folien.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -407,13 +464,13 @@ presentation->Dispose();
 
 ### **Übergänge mit animierter Ausgabe koordinieren**
 
-Beim Erstellen eines [animated GIF](/slides/de/cpp/convert-powerpoint-to-animated-gif/), einer [HTML5‑Präsentation](/slides/de/cpp/export-to-html5/) oder eines [Videos](/slides/de/cpp/convert-powerpoint-to-video/) sollten Sie vor dem Export exakte Übergangsdauern festlegen, um das gewünschte Tempo zu treffen. Verwenden Sie beispielsweise ein 600‑Millisekunden‑Fade zwischen Szenen und passen Sie die Weiterleitungs‑Verzögerung jeder Folie separat an, um Zeit für deren Erzählung oder Inhalt zu lassen.
+Beim Erstellen eines [animierten GIF](/slides/de/cpp/convert-powerpoint-to-animated-gif/), einer [HTML5‑Präsentation](/slides/de/cpp/export-to-html5/) oder eines [Videos](/slides/de/cpp/convert-powerpoint-to-video/) sollten Sie vor dem Export genaue Übergangsdauern festlegen, um das gewünschte Timing zu erreichen. Verwenden Sie zum Beispiel ein 600‑ms‑Fade zwischen Szenen und passen Sie jede Folien‑Fortschrittsverzögerung separat an, um Zeit für die jeweilige Erzählung oder den Inhalt zu lassen.
 
-Für GIF und Video koordinieren Sie die Ausgabebildrate mit der Effektdauer: 600 Millisekunden entsprechen 18 Frames bei 30 Frames pro Sekunde. In HTML5 aktivieren Sie animierte Übergänge in den Exporteinstellungen. Prüfen Sie die unterstützten Effekte und Timing‑Optionen des gewählten Exportformats und prüfen Sie die Ausgabe, um die Synchronisation zu bestätigen.
+Für GIF und Video koordinieren Sie die Ausgaberate mit der Effektdauer: 600 ms entsprechen 18 Bildern bei 30 fps. In HTML5 aktivieren Sie animierte Übergänge in den Exporteinstellungen. Prüfen Sie die vom gewählten Exportformat unterstützten Effekte und Timing‑Optionen und testen Sie die Ausgabe, um die Synchronisation zu bestätigen.
 
-### **Vorhandene Übergangsdauer auslesen**
+### **Bestehende Übergangsdauer auslesen**
 
-Rufen Sie [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) auf, bevor Sie den Übergang ändern, um festzustellen, ob ein expliziter Wert gespeichert ist. Ein Wert von `-1` bedeutet, dass keine explizite Dauer festgelegt wurde; ein nicht‑negativer Wert gibt die gespeicherte Dauer in Millisekunden an. Der nicht gesetzte Wert ist nicht die berechnete Wiedergabedauer: Aspose.Slides verwendet den Übergangstyp und den von [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) zurückgegebenen Wert, um diese Dauer zu bestimmen. Das Festlegen eines Übergangstyps kann eine Dauer initialisieren, daher sollten Sie zuerst die ursprünglichen Einstellungen prüfen.
+Rufen Sie [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) auf, bevor Sie den Übergang ändern, um zu ermitteln, ob ein expliziter Wert gespeichert ist. Ein Wert von `-1` bedeutet, dass keine explizite Dauer festgelegt ist; ein nicht‑negativer Wert gibt die gespeicherte Dauer in Millisekunden an. Der nicht gesetzte Wert ist nicht die berechnete Wiedergabedauer: Aspose.Slides verwendet den Übergangstyp und den von [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) zurückgegebenen Wert, um diese Dauer zu bestimmen. Das Setzen eines Übergangstyps kann eine Dauer initialisieren, daher sollten Sie die ursprünglichen Einstellungen zuerst prüfen.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -449,9 +506,9 @@ presentation->Dispose();
 
 ## **Morph‑Übergang**
 
-Der Morph‑Übergang animiert Änderungen zwischen Objekten auf aufeinanderfolgenden Folien. Um einen einfachen Morph‑Effekt zu erzeugen, klonen Sie eine Folie, verschieben oder skalieren ein Objekt auf dem Klon und wenden den Morph‑Übergang auf die zweite Folie an. Dadurch erhält der Übergang die entsprechenden Objekte, die zwischen ihrem ursprünglichen und geänderten Zustand animiert werden.
+Der Morph‑Übergang animiert Änderungen zwischen Objekten auf aufeinanderfolgenden Folien. Um einen einfachen Morph‑Effekt zu erstellen, klonen Sie eine Folie, verschieben oder ändern die Größe eines Objekts auf dem Klon und wenden den Morph‑Übergang auf die zweite Folie an. Dadurch erhält der Übergang die entsprechenden Objekte zum Animieren zwischen Original‑ und geändertem Zustand.
 
-Das folgende Beispiel erstellt eine Folie mit einem Text‑Rechteck, klont die Folie und ändert die Position und Größe des Rechtecks auf dem Klon. Anschließend wählt es Morph aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) für die zweite Folie. Öffnen Sie die gespeicherte Datei in einem Präsentations‑Viewer, der Morph unterstützt, um den Effekt während einer Bildschirmpräsentation zu sehen.
+Im folgenden Beispiel wird eine Folie mit einem Text‑Rechteck erstellt, die Folie geklont und die Position sowie Größe des Rechtecks auf dem Klon geändert. Anschließend wird für die zweite Folie **Morph** aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) ausgewählt. Öffnen Sie die gespeicherte Datei in einem Präsentations‑Viewer, der Morph unterstützt, um den Effekt während einer Bildschirmpräsentation zu sehen.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,13 +550,15 @@ presentation->Dispose();
 
 ## **Morph‑Übergangstypen**
 
-Die Aufzählung [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) steuert, wie Morph Inhalte abgleicht und animiert:
+Die Aufzählung [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) bestimmt, wie Morph Inhalte abgleicht und animiert:
 
-- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) behandelt jede Form als ein ganzes Objekt.
+- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) behandelt jede Form als ganzes Objekt.
 - [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animiert Text, indem nach Möglichkeit Wörter abgeglichen werden.
 - [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animiert Text, indem nach Möglichkeit Zeichen abgeglichen werden.
 
-Rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit Morph auf, bevor Sie [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) aufrufen. Der zurückgegebene Wert liefert dann die Schnittstelle [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), deren Methode [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) den Abgleichmodus auswählt.
+Rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit **Morph** auf, bevor Sie [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) abrufen. Der zurückgegebene Wert liefert das Interface [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), dessen Methode [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) den Abgleich‑Modus auswählt.
+
+Dieses Beispiel öffnet die im vorherigen Abschnitt erstellte Präsentation und konfiguriert die zweite Folie zur Wort‑basierten Morph‑Animation.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -547,9 +606,9 @@ presentation->Dispose();
 
 ## **Übergangseffekte festlegen**
 
-Einige Übergänge bieten zusätzliche Optionen, wie Richtung oder ob der Effekt von einem schwarzen Bildschirm startet. Die verfügbaren Optionen hängen vom gewählten Übergangstyp ab. Legen Sie zunächst den Typ fest und verwenden Sie dann die passende Schnittstelle, die von [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) zurückgegeben wird.
+Einige Übergänge bieten zusätzliche Optionen, etwa Richtung oder ob der Effekt von einem schwarzen Bildschirm startet. Die verfügbaren Optionen hängen vom gewählten Übergangstyp ab. Setzen Sie zunächst den Typ und verwenden Sie anschließend das passende Interface, das von [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) zurückgegeben wird.
 
-Das folgende Beispiel wendet einen Cut‑Übergang auf die erste Folie von `input.pptx` an. Es ruft über [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) mit `true` auf, damit der Übergang von einem schwarzen Bildschirm startet.
+Das folgende Beispiel wendet einen **Cut**‑Übergang auf die erste Folie von `input.pptx` an. Es ruft über [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) mit `true` auf, sodass der Übergang von einem schwarzen Bildschirm startet.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -590,16 +649,16 @@ presentation->Dispose();
 
 **Kann ich die Wiedergabegeschwindigkeit eines Folienübergangs steuern?**
 
-Ja. Verwenden Sie bevorzugt [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), wenn Sie eine exakte Effektdauer in Millisekunden benötigen. Nutzen Sie [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/), wenn eine vordefinierte [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/)‑Kategorie – Slow, Medium oder Fast – ausreicht und keine explizite Dauer festgelegt ist. Diese Einstellungen steuern den Übergangseffekt unabhängig von der Verzögerung des automatischen Weiterblätterns.
+Ja. Verwenden Sie vorzugsweise [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), wenn Sie eine exakte Effektdauer in Millisekunden benötigen. Nutzen Sie [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/), wenn eine vordefinierte Kategorie aus [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) – Slow, Medium oder Fast – ausreicht und keine explizite Dauer gesetzt ist. Diese Einstellungen steuern den Übergangseffekt unabhängig von der automatischen Voranschritts‑Verzögerung.
 
-**Kann ich einer Übergangsanimation Audio anhängen und es wiederholen lassen?**
+**Kann ich einer Transition Audio hinzufügen und es wiederholen lassen?**
 
-Ja. Weisen Sie eingebettetes Audio mit [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) zu, rufen Sie [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) mit StartSound aus der Aufzählung [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) auf und aktivieren Sie das Wiederholen mit [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Das Audio wird wiederholt, bis das nächste Sound‑Ereignis in der Präsentation eintritt.
+Ja. Weisen Sie eingebettetes Audio mit [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) zu, rufen Sie [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) mit **StartSound** aus der Aufzählung [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) auf und aktivieren Sie das Wiederholen mit [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Das Audio wiederholt sich, bis das nächste Sound‑Ereignis in der Präsentation eintritt.
 
-**Was ist der schnellste Weg, denselben Übergang auf jede Folie anzuwenden?**
+**Was ist der schnellste Weg, denselben Übergang auf alle Folien anzuwenden?**
 
-Durchlaufen Sie die von der Präsentation zurückgegebene Sammlung über [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) und rufen Sie für jeden Folienübergang [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit demselben Wert auf. Legen Sie Timing‑ und Effektoptionen im selben Durchlauf fest, um das Verhalten über alle Folien hinweg konsistent zu halten.
+Durchlaufen Sie die von der Präsentation über [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) zurückgegebene Sammlung und rufen Sie [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) mit demselben Wert für jede Folie auf. Setzen Sie Timing‑ und Effektoptionen im selben Schleifendurchlauf, um das Verhalten über alle Folien hinweg konsistent zu halten.
 
 **Wie kann ich prüfen, welcher Übergang aktuell für eine Folie eingestellt ist?**
 
-Rufen Sie [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) auf dem von der Folie über [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) zurückgegebenen Übergang auf. Es liefert einen Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None bedeutet, dass kein Übergangseffekt angewendet wird.
+Rufen Sie [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) auf dem Übergang auf, den Sie über [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) der Folie erhalten. Der Rückgabewert stammt aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); **None** bedeutet, dass kein Übergangseffekt angewendet wurde.

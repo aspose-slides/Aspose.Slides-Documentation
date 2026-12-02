@@ -1,5 +1,5 @@
 ---
-title: مدیریت انتقال اسلایدها در ارائه‌ها با استفاده از C++
+title: مدیریت انتقال‌های اسلاید در ارائه‌ها با استفاده از C++
 linktitle: انتقال اسلاید
 type: docs
 weight: 80
@@ -8,7 +8,7 @@ keywords:
 - انتقال اسلاید
 - افزودن انتقال اسلاید
 - اعمال انتقال اسلاید
-- انتقال پیشرفته اسلاید
+- انتقال اسلاید پیشرفته
 - انتقال مورف
 - نوع انتقال
 - اثر انتقال
@@ -17,17 +17,17 @@ keywords:
 - ارائه
 - C++
 - Aspose.Slides
-description: "اعمال انتقال اسلایدها، پیکربندی پیشرفت خودکار اسلایدها، و سفارشی‌سازی Morph و دیگر اثرات انتقال با Aspose.Slides برای C++."
+description: "انتقال‌های اسلاید را اعمال کنید، پیشبرد خودکار اسلایدها را پیکربندی کنید و اثرات Morph و سایر اثرات انتقال را با Aspose.Slides برای C++ سفارشی کنید."
 ---
-## **مرور کلی**
+## **بررسی کلی**
 
-انتقال اسلایدها مشخص می‌کند که اسلایدها در طول نمایش اسلایدها چگونه ظاهر شوند. با Aspose.Slides for C++ می‌توانید برای هر اسلاید یک اثر انتقال انتخاب کنید، پیشرفت را با کلیک ماوس یا زمان‌سنج تنظیم کنید و گزینه‌های خاص یک اثر را تنظیم کنید. این مقاله از مثال‌های C++ برای اعمال انتقال‌ها، تنظیم مدت زمان دقیق انتقال، مدیریت زمان اسلاید و ایجاد انتقال Morph بین دو اسلاید استفاده می‌کند. مثال‌ها همچنین نشان می‌دهند چگونه تنظیمات را به یک فایل PPTX ذخیره کنید.
+انتقال‌های اسلاید کنترل می‌کنند که اسلایدها در حین نمایش اسلایدها چگونه ظاهر شوند. با Aspose.Slides برای C++، می‌توانید برای هر اسلاید یک اثر انتقال انتخاب کنید، پیشبرد را با کلیک ماوس یا زمان‌سنج تنظیم کنید و گزینه‌های خاص یک اثر را تنظیم نمایید. این مقاله از مثال‌های C++ برای اعمال انتقال‌ها، تنظیم دقیق مدت زمان انتقال، مدیریت زمان‌بندی اسلاید و ایجاد یک انتقال Morph بین دو اسلاید استفاده می‌کند. مثال‌ها همچنین نشان می‌دهند که چگونه تنظیمات را در یک فایل PPTX ذخیره کنید.
 
 ## **افزودن انتقال اسلاید**
 
-برای اعمال یک انتقال، یک ارائه را با کلاس [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) بارگذاری کنید و تنظیمات انتقال یک اسلاید را از طریق [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) دریافت کنید. سپس با صدا زدن [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) مقدار مورد نظر از شمارش [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) را تنظیم کنید و ارائه را ذخیره نمایید.
+برای اعمال یک انتقال، یک ارائه را با کلاس [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) بارگذاری کنید و تنظیمات انتقال یک اسلاید را از طریق [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) دسترسی پیدا کنید. با استفاده از [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) مقدار با یکی از مقادیر enum [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) را تنظیم کنید، سپس ارائه را ذخیره کنید.
 
-مثال زیر یک انتقال Circle را به اسلاید اول و یک انتقال Comb را به اسلاید دوم اعمال می‌کند. از فایلی به نام `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
+مثال زیر یک انتقال Circle را به اسلاید اول و یک انتقال Comb را به اسلاید دوم اعمال می‌کند. از فایلی با نام `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -62,9 +62,9 @@ presentation->Dispose();
 
 ## **انتقال Wheel**
 
-متد [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) در [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) تعداد بخش‌های شعاعی که اسلاید مقصد را آشکار می‌کنند، کنترل می‌کند. قبل از دسترسی به [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) به عنوان [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/)، [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با مقدار Wheel از [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) صدا بزنید.
+متد [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) از [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) تعداد بخش‌های شعاعی که اسلاید مقصد را ظاهر می‌کند، کنترل می‌کند. قبل از دسترسی به [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) به عنوان [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/)، متد [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با مقدار Wheel از [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) فراخوانی کنید.
 
-این مثال دو جفت اسلاید یکسان ایجاد می‌کند: یک اسلاید مشکی به دنبال اسلایدی با یک مستطیل طلایی. اسلایدهای مقصد شمارش شعاعی ۱ و ۸ دارند، با سرعت یکسانی که از طریق [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) تنظیم شده و با مدت زمان صریح ۸۰۰۰ میلی‌ثانیه از طریق [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) تنظیم می‌شود تا تفاوت به‌راحتی قابل مشاهده باشد.
+این مثال دو جفت اسلاید یکسان ایجاد می‌کند: یک اسلاید سیاه که بعد از آن اسلایدی با یک مستطیل طلایی می‌آید. اسلایدهای مقصد از تعداد قطب‌های 1 و 8 استفاده می‌کنند، با سرعت یکسانی که از طریق [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) تنظیم شده و مدت زمان صریح 8 000 میلی‌ثانیه که از طریق [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) تنظیم شده است تا تفاوت به راحتی قابل مشاهده باشد.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-پرزنتیشن خروجی را در PowerPoint باز کنید و نمایش اسلایدها را اجرا کنید. از اسلاید ۱ به اسلاید ۲ پیش بروید، سپس از اسلاید ۳ به اسلاید ۴. در پخش PowerPoint، شمارش شعاعی ۱ اسلاید را با یک جاروب ساعت‌گرد واحد نشان می‌دهد؛ شمارش ۸ اسلاید را همزمان با هشت بخش شعاعی نشان می‌دهد. محتوا و زمان‌بندی انتقال مقصد یکسان هستند، پس تفاوت تنها در تعداد بخش‌های نمایان است.
+پیشنمایش خروجی را در PowerPoint باز کنید و نمایش اسلاید را اجرا کنید. از اسلاید 1 به اسلاید 2 پیش بروید، سپس از اسلاید 3 به اسلاید 4. در پخش PowerPoint، تعداد قطب‌های تأییدشده 1 اسلاید را با یک حرکت ساعت‌گرد نشان می‌دهد؛ تعداد قطب‌های 8 آن را همزمان از طریق هشت بخش شعاعی نشان می‌دهد. محتوا و زمان‌بندی اسلایدهای مقصد یکسان هستند، بنابراین تفاوت فقط در تعداد بخش‌های نمایش است.
 
-## **محو شدن به‌صورت سیاه با انتقال Reveal**
+## **تنظیم جهت Flythrough و Bounce**
 
-نوع انتقال اسلاید مقصد را به Reveal تنظیم کنید، سپس روی رابط [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) متد [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) را صدا بزنید. مثال یک اسلاید مبدا به رنگ سبز دریایی و یک اسلاید مقصد به رنگ مرجانی ایجاد می‌کند، سپس هر دو را کلون می‌کند تا همان انتقال دو‑ثانیه‌ای را با فعال/غیرفعال بودن "محو شدن به‌صورت سیاه" مقایسه کنید.
+در اسلاید مقصد، قبل از دسترسی به مقداری که توسط [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) به عنوان [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/) برگردانده می‌شود، [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با `TransitionType::Flythrough` فراخوانی کنید. نوع انتخابی مشخص می‌کند کدام تنظیمات در دسترس هستند. با استفاده از [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) مقدار `In` یا `Out` از [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) را برای انتخاب جهت حرکت تنظیم کنید. با [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) مقدار `true` را برای افزودن bounce به حرکت تنظیم کنید.
+
+مثال یک اسلاید با مستطیل و یک اسلاید با دایره ایجاد می‌کند، سپس جفت را کپی می‌گیرد. هر دو انتقال جهت به سمت داخل دارند و مدت زمان دو ثانیه است. فقط اسلاید دوم bounce دارد.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+فایل `flythrough.pptx` را در PowerPoint باز کنید و **F5** را فشار دهید تا نمایش اسلاید شروع شود. از اسلاید 1 به اسلاید 2 پیش بروید تا حرکت بدون bounce را ببینید، سپس از اسلاید 3 به اسلاید 4 بروید تا با bounce مشاهده کنید. تصاویر ثابت فقط شکل‌های ایستاده را نشان می‌دهند.
+
+![نمایش همزمان PowerPoint از انتقال Flythrough به سمت داخل بدون bounce در سمت چپ و با bounce در سمت راست.](flythrough-bounce.gif)
+
+## **محو شدن از طریق سیاه با انتقال Reveal**
+
+نوع انتقال اسلاید مقصد را به Reveal تنظیم کنید، سپس روی رابط [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) متد [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) را فراخوانی کنید. مثال یک اسلاید منبع به رنگ فیروزه‌ای و یک اسلاید مقصد به رنگ مرجانی ایجاد می‌کند، سپس هر دو را کپی می‌کند تا بتوانید همان انتقال دو ثانیه‌ای را با ThroughBlack غیرفعال و فعال مقایسه کنید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-در یک نمایش PowerPoint، از اسلاید ۱ به اسلاید ۲ پیش بروید. سبز دریایی به‌صورت مستقیم به مرجانی محو می‌شود. سپس از اسلاید ۳ به اسلاید ۴ پیش بروید. صفحه کوتاهً تقریباً سیاه می‌شود قبل از این که اسلاید مرجانی ظاهر شود. هر دو اسلاید رنگ پس‌زمینه اصلی خود را حفظ می‌کنند.
+در یک نمایش اسلاید PowerPoint، از اسلاید 1 به اسلاید 2 پیش بروید. فیروزه‌ای مستقیم به مارجان تبدیل می‌شود. سپس از اسلاید 3 به اسلاید 4 پیش بروید. صفحه به‌طور مختصر تاریک می‌شود تا تقریباً سیاه شود و سپس اسلاید مارجان ظاهر می‌شود. هر دو اسلاید رنگ پس‌زمینه اصلی خود را حفظ می‌کنند.
 
-ردیف‌های زیر فریم‌هایی از PowerPoint با فاصله نیم ثانیه نشان می‌دهند. برای دیدن تأثیر تنظیم، فریم میانی هر ردیف را با هم مقایسه کنید.
+در ردیف‌های زیر فریم‌هایی با فاصله نیم ثانیه‌ای از PowerPoint نشان داده شده است. برای مشاهده تأثیر تنظیم، فریم میانی هر ردیف را با هم مقایسه کنید.
 
-![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![پخش PowerPoint با ThroughBlack غیرفعال (بالا) و فعال (پایین). فقط ردیف پایین از طریق تقریباً سیاه عبور می‌کند.](reveal-through-black.png)
 
 ## **افزودن انتقال اسلاید پیشرفته**
 
-می‌توانید مدت زمان باقی‌ماندن اسلاید روی صفحه و این که آیا کلیک ماوس نمایش اسلایدها را پیش می‌برد یا نه، پیکربندی کنید. متدهای زیر این رفتار را کنترل می‌کنند:
+می‌توانید مدت زمان حضور اسلاید روی صفحه و اینکه آیا کلیک ماوس پیشبرد نمایش اسلاید را انجام می‌دهد یا نه را پیکربندی کنید. متدهای زیر این رفتار را کنترل می‌کنند:
 
 - [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) اجازه می‌دهد بیننده با کلیک ماوس پیش برود.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) پیشرفت خودکار را فعال می‌کند.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) تاخیر قبل از پیشرفت خودکار را بر حسب میلی‌ثانیه تعیین می‌کند.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) پیشبرد خودکار را فعال می‌کند.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) تاخیر قبل از پیشبرد خودکار را بر حسب میلی‌ثانیه مشخص می‌کند.
 
-هر دو پیشرفت کلیک و زمان‌دار را فعال کنید تا بیننده بتواند با کلیک یا انتظار برای زمان‌سنج ادامه دهد. برای استفاده فقط از زمان‌سنج، [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) را با `false` صدا بزنید. تاخیر زمان‌بندی زمان پیشرفت نمایش اسلاید را کنترل می‌کند؛ این مقدار مدت زمان اثر انتقالی بصری را تعیین نمی‌کند.
+هر دو پیشبرد کلیک و زمان‌دار را فعال کنید تا بیننده یا با کلیک یا پس از زمان‌سنج بتواند ادامه دهد. برای استفاده فقط از زمان‌سنج، [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) را با `false` صدا بزنید. تاخیر زمان پیشبرد را کنترل می‌کند؛ مدت زمان اثر بصری را تنظیم نمی‌کند.
 
-این مثال اثرهای مختلف را به سه اسلاید اول اختصاص می‌دهد و پیشرفت خودکار را پس از ۳، ۵ و ۷ ثانیه به ترتیب فعال می‌کند. کلیک ماوس نیز می‌تواند این اسلایدها را پیش ببرد. از فایلی به نام `input.pptx` که حداقل سه اسلاید دارد استفاده کنید.
+این مثال اثرهای مختلفی را به سه اسلاید اول اختصاص می‌دهد و پیشبرد خودکار را پس از 3، 5 و 7 ثانیه به ترتیب فعال می‌کند. کلیک‌های ماوس نیز می‌توانند این اسلایدها را پیش ببرند. از فایلی با نام `input.pptx` که حداقل سه اسلاید دارد استفاده کنید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-برای بررسی اینکه آیا پیشرفت زمان‌دار فعال است یا نه، [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) را صدا بزنید. تنها وجود یک تاخیر ذخیره شده نشان‌دهنده فعال بودن تایمر نیست.
+برای بررسی اینکه پیشبرد زمان‌دار فعال است یا نه، [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) را فراخوانی کنید. تنها داشتن مقدار تاخیر نشانگر فعال بودن تایمر نیست.
 
-مثال بعدی فایل ذخیره‌شده در بالا را باز می‌کند، هر تایمر فعال را گزارش می‌دهد و پیشرفت خودکار را برای اسلایدهایی که تاخیر بیش از دو ثانیه دارند غیرفعال می‌کند. برای این اسلایدها کلیک ماوس را فعال می‌کند و تنظیمات به‌روز شده را ذخیره می‌نماید.
+مثال بعدی فایلی که در بالا ذخیره شد را باز می‌کند، هر تایمر فعال را گزارش می‌دهد و پیشبرد خودکار را برای اسلایدهایی که تاخیر بیش از دو ثانیه دارند غیرفعال می‌کند. برای آن اسلایدها کلیک ماوس را فعال می‌کند و تنظیمات به‌روز شده را ذخیره می‌نماید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -313,25 +370,25 @@ presentation->Dispose();
 
 ## **کنترل دقیق زمان‌بندی انتقال**
 
-از [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) برای مشخص کردن طول دقیق یک اثر انتقال بر حسب میلی‌ثانیه استفاده کنید. متد [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) اسلاید این تنظیمات را از طریق [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) در دسترس می‌گذارد:
+از [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) برای مشخص کردن طول دقیق یک اثر انتقال به میلی‌ثانیه استفاده کنید. متد [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) اسلاید این تنظیمات را از طریق [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) در دسترس می‌گذارد:
 
 | متد | هدف |
 | --- | --- |
 | [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | مدت زمان خود اثر انتقال را بر حسب میلی‌ثانیه تنظیم می‌کند. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | تاخیر پیشرفت خودکار اسلاید را بر حسب میلی‌ثانیه تنظیم می‌کند. برای فعال‌سازی این تایمر، [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) را با `true` صدا بزنید. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | یک دسته سرعت پیش‌تعریف شده از [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) (Slow، Medium یا Fast) را انتخاب می‌کند. زمانی که مدت زمان صریحی مشخص نشده باشد، استفاده می‌شود. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | تاخیر قبل از پیشبرد خودکار اسلاید را بر حسب میلی‌ثانیه تنظیم می‌کند. برای فعال‌سازی این تایمر، [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) را با `true` صدا بزنید. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | یک دسته سرعت از پیش تعریف‌شده از [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) (Slow, Medium, Fast) انتخاب می‌کند. زمانی استفاده می‌شود که مدت زمان صریحی تعیین نشده باشد. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) فقط بر اثر انتقال تأثیر می‌گذارد؛ این مقدار زمان باقی‌ماندن اسلاید روی صفحه را تعیین نمی‌کند. تاخیر پیشرفت خودکار را جداگانه پیکربندی کنید. وقتی هیچ مدت زمان صریحی تنظیم نشود، Aspose.Slides مدت زمان اثر را از نوع انتقال و مقدار بازگردانده‌شده توسط [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) محاسبه می‌کند.
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) فقط بر اثر انتقال تأثیر می‌گذارد؛ مدت زمان نمایش اسلاید را تعیین نمی‌کند. تاخیر پیشبرد خودکار را به‌صورت جداگانه تنظیم کنید. وقتی مدت زمان صریح تنظیم نشده باشد، Aspose.Slides مدت زمان اثر را بر اساس نوع انتقال و مقدار برگشتی از [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) محاسبه می‌کند.
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![نوارهای جداگانه مدت زمان 750 ms انتقال و 5 000 ms پیشبرد خودکار را نشان می‌دهند.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
+*مثال مشترک هر اسلاید را با یک انتقال Fade به مدت 750 ms می‌دهد و پیشبرد خودکار را پس از 5 000 ms فعال می‌کند. مدت زمان انتقال فقط اثر را کنترل می‌کند؛ پیشبرد زمان خروج از اسلاید را. این نوارها تنظیمات شماتیک هستند، نه یک زمان‌سنج ترکیبی اندازه‌گیری‌شده.*  
 <!-- visual-explanation:slide-transition:end -->
 
-### **اعمال همان مدت زمان به همه اسلایدها**
+### **اعمال همان مدت زمان بر تمام اسلایدها**
 
-برای حفظ سرعت ثابت، همان اثر و مدت زمان دقیق را به همه اسلایدها اعمال کنید. این مثال `input.pptx` را بارگذاری می‌کند، Fade را از [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) انتخاب می‌کند و به هر انتقال مدت ۷۵۰ میلی‌ثانیه می‌دهد. پیشرفت خودکار را پس از ۵۰۰۰ میلی‌ثانیه فعال می‌سازد و پیشرفت با کلیک ماوس را غیرفعال می‌کند، سپس نتیجه را به صورت PPTX ذخیره می‌کند.
+برای حفظ نرخ یکنواخت، همان اثر و همان مدت زمان دقیق را بر تمام اسلایدها اعمال کنید. این مثال `input.pptx` را بارگذاری می‌کند، Fade را از [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) انتخاب می‌کند و هر انتقال را به مدت 750 میلی‌ثانیه تنظیم می‌کند. پیشبرد خودکار را پس از 5 000 میلی‌ثانیه فعال می‌کند و پیشبرد با کلیک ماوس را غیرفعال می‌سازد، سپس نتیجه را به صورت PPTX ذخیره می‌کند.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -354,7 +411,7 @@ for (auto&& slide : presentation->get_Slides())
     transition->set_Type(TransitionType::Fade);
     transition->set_Duration(750);
 
-    // پیکربندی پیشرفت خودکار به‌صورت مستقل از مدت زمان اثر.
+    // پیکربندی پیشبرد خودکار به‌صورت مستقل از مدت زمان اثر.
     transition->set_AdvanceAfter(true);
     transition->set_AdvanceAfterTime(5000);
     transition->set_AdvanceOnClick(false);
@@ -367,7 +424,7 @@ presentation->Dispose();
 
 ### **تنظیم مدت زمان‌های متفاوت برای اسلایدهای جداگانه**
 
-اسلایدهای مختلف می‌توانند مدت زمان اثرهای متفاوتی داشته باشند. برای مثال، برای اسلاید عنوان یک انتقال کوتاه و برای اسلاید معرفی بخش یک انتقال طولانی‌تر استفاده کنید. این مثال ۵۰۰ میلی‌ثانیه برای اسلاید اول و ۱۲۰۰ میلی‌ثانیه برای اسلاید دوم تنظیم می‌کند. از فایلی به نام `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
+اسلایدهای مختلف می‌توانند مدت زمان اثر متفاوتی داشته باشند. برای مثال، برای اسلاید عنوان یک انتقال کوتاه و برای معرفی بخش یک انتقال طولانی‌تر استفاده کنید. این مثال 500 میلی‌ثانیه برای اولین اسلاید و 1 200 میلی‌ثانیه برای دومین اسلاید تنظیم می‌کند. از فایلی با نام `input.pptx` که حداقل دو اسلاید دارد استفاده کنید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -407,13 +464,13 @@ presentation->Dispose();
 
 ### **هماهنگی انتقال‌ها با خروجی انیمیشنی**
 
-هنگام آماده‌سازی یک [animated GIF](/slides/fa/cpp/convert-powerpoint-to-animated-gif/)، [HTML5 presentation](/slides/fa/cpp/export-to-html5/)، یا [video](/slides/fa/cpp/convert-powerpoint-to-video/)، مدت زمان دقیق انتقال‌ها را قبل از خروجی تنظیم کنید تا با سرعت موردنظر هم‑ساز باشد. برای مثال، یک محو شدن ۶۰۰ میلی‌ثانیه‌ای بین صحنه‌ها استفاده کنید و تاخیر پیشرفت هر اسلاید را جداگانه تنظیم کنید تا زمان کافی برای روایت یا محتوا وجود داشته باشد.
+هنگام آماده‌سازی یک [animated GIF](/slides/fa/cpp/convert-powerpoint-to-animated-gif/)، یک [HTML5 presentation](/slides/fa/cpp/export-to-html5/)، یا یک [video](/slides/fa/cpp/convert-powerpoint-to-video/)، قبل از خروجی‌گیری مدت زمان دقیق انتقال‌ها را تنظیم کنید تا با سرعت موردنظر هم‌زمان باشد. برای مثال، یک فید 600 میلی‌ثانیه‌ای بین صحنه‌ها استفاده کنید و تاخیر پیشبرد هر اسلاید را به‌صورت جداگانه تنظیم کنید تا زمان کافی برای روایت یا محتوا فراهم شود.
 
-برای GIF و ویدیو، نرخ فریم خروجی را با مدت زمان اثر هماهنگ کنید: ۶۰۰ میلی‌ثانیه برابر است با ۱۸ فریم در ۳۰ فریم بر ثانیه. در HTML5، انتقال‌های انیمیشنی را در تنظیمات خروجی فعال کنید. گزینه‌های اثر و زمان‌بندی پشتیبانی‌شده توسط فرمت خروجی انتخابی را بررسی کنید و خروجی را پیش‌نمایش کنید تا هم‌زمانی را تأیید کنید.
+برای GIF و ویدئو، نرخ فریم خروجی را با مدت زمان اثر هماهنگ کنید: 600 میلی‌ثانیه معادل 18 فریم با سرعت 30 فریم در ثانیه است. در HTML5، انتقال‌های انیمیشنی را در تنظیمات خروجی فعال کنید. فرمت خروجی موردنظر را برای پشتیبانی اثرها و گزینه‌های زمان‌بندی بررسی کنید و پیش‌نمایش خروجی را برای تایید هماهنگی انجام دهید.
 
 ### **خواندن مدت زمان انتقال موجود**
 
-قبل از تغییر انتقال، [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) را صدا بزنید تا ببینید آیا مقدار صریحی ذخیره شده است یا نه. مقدار `-1` به این معنی است که هیچ مدت زمان صریحی تنظیم نشده؛ مقدار غیر منفی مدت زمان ذخیره‌شده را بر حسب میلی‌ثانیه نشان می‌دهد. این مقدار تنظیم نشده برابر با طول زمان پخش محاسبه‌شده نیست؛ Aspose.Slides نوع انتقال و مقدار بازگردانده‌شده توسط [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) را برای تعیین آن استفاده می‌کند. تنظیم نوع انتقال می‌تواند مدت زمان اولیه‌ای را ایجاد کند، بنابراین ابتدا تنظیمات اصلی را بررسی کنید.
+قبل از تغییر انتقال، [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) را فراخوانی کنید تا ببینید آیا مقدار صریحی ذخیره شده است یا نه. مقدار `-1` به این معناست که هیچ مدت زمان صریحی تنظیم نشده؛ مقدار غیرمنفی مدت زمان ذخیره‌شده به میلی‌ثانیه را نشان می‌دهد. این مقدار تنظیم نشده، مدت زمان پخش محاسبه‌شده نیست: Aspose.Slides بر اساس نوع انتقال و مقدار برگشتی از [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) آن را محاسبه می‌کند. تنظیم نوع انتقال می‌تواند یک مدت زمان اولیه ایجاد کند، بنابراین ابتدا تنظیمات اصلی را بررسی کنید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -449,9 +506,9 @@ presentation->Dispose();
 
 ## **انتقال Morph**
 
-انتقال Morph تغییرات بین اشیاء روی اسلایدهای متوالی را انیمیت می‌کند. برای ایجاد یک اثر Morph ساده، یک اسلاید را کلون کنید، شیء‌ای را در کلون جابه‌جا یا تغییر اندازه دهید و انتقال Morph را برای اسلاید دوم اعمال کنید. این کار اشیاء متناظر را برای انیمیشن بین حالت اولیه و تغییر یافته فراهم می‌سازد.
+انتقال Morph تغییرات بین اشیاء روی اسلایدهای متوالی را انیمیشن می‌کند. برای ایجاد یک اثر ساده Morph، یک اسلاید را کپی کنید، یک شیء را در کپی جابه‌جا یا اندازه‌ی آن را تغییر دهید و انتقال Morph را به اسلاید دوم اعمال کنید. این کار به اشیاء متناظر اجازه می‌دهد بین حالت اصلی و تغییر یافته انیمیشن شوند.
 
-مثال زیر یک اسلاید با یک مستطیل متنی ایجاد می‌کند، اسلاید را کلون می‌کند و موقعیت و اندازه مستطیل را در کلون تغییر می‌دهد. سپس برای اسلاید دوم از [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) مقدار Morph را انتخاب می‌کند. فایل ذخیره‌شده را در یک مرورگر ارائه‌ای که Morph را پشتیبانی می‌کند باز کنید تا اثر را در طول نمایش اسلایدها ببینید.
+مثال زیر یک اسلاید با یک مستطیل متنی ایجاد می‌کند، اسلاید را کپی می‌کند و موقعیت و اندازه مستطیل را در کپی تغییر می‌دهد. سپس برای اسلاید دوم Morph را از enum [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) انتخاب می‌کند. فایل ذخیره‌شده را در یک نمایش‌کننده‌ای که Morph را پشتیبانی می‌کند باز کنید تا اثر را در طول نمایش اسلاید مشاهده کنید.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,15 +550,15 @@ presentation->Dispose();
 
 ## **انواع انتقال Morph**
 
-شمارش [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) نحوهٔ مطابقت و انیمیشن محتوا را تعیین می‌کند:
+enum [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) نحوهٔ مطابقت و انیمیشن محتوا را کنترل می‌کند:
 
-- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) هر شکل را به‌عنوان یک شیء کلی در نظر می‌گیرد.
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) متن را با مطابقت کلمات (در صورت امکان) انیمیت می‌کند.
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) متن را با مطابقت حروف (در صورت امکان) انیمیت می‌کند.
+- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) هر شکل را به‌عنوان یک شیء کامل در نظر می‌گیرد.
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) متن را با مطابقت کلمات (در صورت امکان) انیمیشن می‌کند.
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) متن را با مطابقت کاراکترها (در صورت امکان) انیمیشن می‌کند.
 
-قبل از دسترسی به [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/)، [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با مقدار Morph صدا بزنید. سپس مقدار بازگردانده شده اینترفیس [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/) را فراهم می‌کند که متد [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) حالت مطابقت را انتخاب می‌کند.
+[set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با Morph فراخوانی کنید قبل از دسترسی به [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). سپس مقدار برگردانده شده رابط [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/) را فراهم می‌کند که متد [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) حالت مطابقت را انتخاب می‌کند.
 
-این مثال ارائه‌ای که در بخش قبل ایجاد شد را باز می‌کند و اسلاید دوم را برای انیمیشن Morph بر پایهٔ کلمه تنظیم می‌نماید.
+این مثال ارائه‌ای که در بخش قبلی ایجاد شد را باز می‌کند و اسلاید دوم را برای استفاده از انیمیشن Morph مبتنی بر کلمه تنظیم می‌کند.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -547,11 +604,11 @@ else
 presentation->Dispose();
 ```
 
-## **تنظیم افکت‌های انتقال**
+## **تنظیم اثرات انتقال**
 
-برخی از انتقال‌ها گزینه‌های اضافی مانند جهت یا این که اثر از صفحهٔ سیاه شروع شود را در اختیار می‌گذارند. گزینه‌های موجود به نوع انتقال انتخاب‌شده بستگی دارد. ابتدا نوع را تنظیم کنید، سپس از اینترفیس مناسب که توسط [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) بازگردانده می‌شود، استفاده کنید.
+برخی از انتقال‌ها گزینه‌های اضافی مانند جهت یا اینکه اثر از یک صفحه سیاه آغاز شود را ارائه می‌دهند. گزینه‌های موجود به نوع انتقال انتخاب‌شده وابسته‌اند. ابتدا نوع را تنظیم کنید، سپس از رابط مناسب که توسط [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) برگردانده می‌شود استفاده کنید.
 
-مثال زیر یک انتقال Cut را به اسلاید اول `input.pptx` اعمال می‌کند. از [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) با مقدار `true` از طریق [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) استفاده می‌کند تا انتقال از صفحهٔ سیاه آغاز شود.
+مثال زیر یک انتقال Cut را به اولین اسلاید `input.pptx` اعمال می‌کند. از طریق [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) متد [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) را با `true` فراخوانی می‌کند تا انتقال از یک صفحهٔ سیاه آغاز شود.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -588,20 +645,20 @@ else
 presentation->Dispose();
 ```
 
-## **سوالات متداول**
+## **FAQ**
 
 **آیا می‌توانم سرعت پخش یک انتقال اسلاید را کنترل کنم؟**
 
-بله. زمانی که به یک مدت زمان دقیق اثر به میلی‌ثانیه نیاز دارید، از [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) استفاده کنید. وقتی یک دستهٔ پیش‌تعریف شده از [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) (Slow، Medium یا Fast) کافی است و مقدار صریحی تنظیم نمی‌شود، از [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) استفاده کنید. این تنظیمات اثر انتقال را مستقل از تاخیر پیشرفت خودکار کنترل می‌کنند.
+بله. وقتی به مدت دقیق اثر به میلی‌ثانیه نیاز دارید، از [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) استفاده کنید. وقتی یک دسته سرعت پیش‌تعریف‌شده از [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) (Slow, Medium, Fast) کافی است و مدت زمان صریحی تنظیم نشده، از [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) استفاده کنید. این تنظیمات اثر انتقال را به‌صورت مستقل از تاخیر پیشبرد خودکار کنترل می‌کنند.
 
-**آیا می‌توانم صدا به یک انتقال اضافه کنم و آن را به‑صورت حلقه اجرا کنم؟**
+**آیا می‌توانم صدا را به انتقال اضافه کنم و آن را حلقه‌دار کنم؟**
 
-بله. صداهای تعبیه‌شده را با [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) تخصیص دهید، سپس [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) را با مقدار StartSound از شمارش [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) صدا بزنید و با [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/) حلقه‌گذاری کنید. صدا تا وقوع رویداد صوتی بعدی در نمایش اسلاید ادامه می‌یابد.
+بله. با [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) صدای جاسازی‌شده را اختصاص دهید، [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) را با مقدار StartSound از enum [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) صدا فعال کنید و با [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/) حلقه‌گذاری را فعال کنید. صدا تا رخداد صوتی بعدی در نمایش اسلایدها تکرار می‌شود.
 
-**سریع‌ترین راه برای اعمال همان انتقال به همه اسلایدها چیست؟**
+**سریع‌ترین روش برای اعمال همان انتقال به همه اسلایدها چیست؟**
 
-در مجموعه‌ای که توسط متد [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) ارائه بازگردانده می‌شود، حلقه بزنید و برای هر اسلاید [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با همان مقدار صدا بزنید. هر تنظیم زمان و اثر را در همان حلقه اعمال کنید تا رفتار بین اسلایدها یکسان بماند.
+در حلقه‌ای که مجموعه بازگردانده‌شده توسط متد [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) ارائه را می‌پیماید، برای هر اسلاید [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) را با همان مقدار فراخوانی کنید. هر تنظیم زمان و اثر را در همان حلقه تنظیم کنید تا رفتار در تمام اسلایدها یکسان بماند.
 
-**چگونه می‌توانم بررسی کنم که در حال حاضر چه انتقالی بر روی یک اسلاید تنظیم شده است؟**
+**چگونه می‌توانم بررسی کنم که در حال حاضر کدام انتقال بر روی یک اسلاید تنظیم شده است؟**
 
-متد [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) را بر روی شیء انتقالی که توسط [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) اسلاید برگردانده می‌شود، صدا بزنید. این متد یک مقدار از شمارش [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) برمی‌گرداند؛ مقدار None به این معنی است که هیچ اثر انتقالی اعمال نشده است.
+روی انتقالی که از متد [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) اسلاید برگردانده می‌شود، [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) را فراخوانی کنید. این متد یک مقدار از enum [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) برمی‌گرداند؛ مقدار None به این معناست که هیچ اثر انتقالی اعمال نشده است.

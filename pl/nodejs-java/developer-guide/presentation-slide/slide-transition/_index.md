@@ -9,7 +9,7 @@ keywords:
 - dodaj przejście slajdu
 - zastosuj przejście slajdu
 - zaawansowane przejście slajdu
-- przejście Morph
+- przejście morph
 - typ przejścia
 - efekt przejścia
 - PowerPoint
@@ -18,15 +18,15 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Zastosuj przejścia slajdów, skonfiguruj automatyczne przechodzenie slajdów i dostosuj Morph oraz inne efekty przejść przy użyciu Aspose.Slides dla Node.js za pośrednictwem języka Java."
+description: "Zastosuj przejścia slajdów, skonfiguruj automatyczne przechodzenie slajdów oraz dostosuj Morph i inne efekty przejść za pomocą Aspose.Slides dla Node.js via Java."
 ---
 ## **Przegląd**
 
-Przejścia slajdów kontrolują, jak slajdy pojawiają się podczas pokazu slajdów. Dzięki Aspose.Slides dla Node.js za pośrednictwem języka Java możesz wybrać efekt przejścia dla każdego slajdu, skonfigurować przechodzenie po kliknięciu myszy lub timerze oraz dostosować opcje specyficzne dla danego efektu. Ten artykuł używa przykładów JavaScript do stosowania przejść, ustawiania dokładnych czasów trwania przejść, zarządzania czasem slajdu oraz tworzenia przejścia Morph między dwoma slajdami. Przykłady również pokazują, jak zapisać ustawienia do pliku PPTX.
+Przejścia slajdów kontrolują sposób, w jaki slajdy pojawiają się podczas pokazu. Dzięki Aspose.Slides for Node.js via Java możesz wybrać efekt przejścia dla każdego slajdu, skonfigurować przechodzenie po kliknięciu myszy lub automatycznie po określonym czasie oraz dostosować opcje specyficzne dla danego efektu. W tym artykule użyto przykładów w JavaScript, aby zastosować przejścia, ustawić dokładne czasy trwania przejść, zarządzać czasem wyświetlania slajdu oraz utworzyć przejście Morph między dwoma slajdami. Przykłady pokazują także, jak zapisać ustawienia do pliku PPTX.
 
 ## **Dodaj przejście slajdu**
 
-Aby zastosować przejście, załaduj prezentację przy użyciu klasy [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) i uzyskaj dostęp do ustawień przejścia slajdu poprzez [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition). Użyj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) z wartością z wyliczenia [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/), a następnie zapisz prezentację.
+Aby zastosować przejście, wczytaj prezentację przy użyciu klasy [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) i uzyskaj dostęp do ustawień przejścia slajdu poprzez [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition). Użyj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) z wartością z wyliczenia [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/), a następnie zapisz prezentację.
 
 Poniższy przykład stosuje przejście Circle do pierwszego slajdu i przejście Comb do drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
 
@@ -48,11 +48,11 @@ try {
 }
 ```
 
-## **Przejście kołowe**
+## **Przejście koła**
 
-Metoda [setSpokes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/#setSpokes) klasy [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/) steruje liczbą sektorów promieniowych, które odsłaniają slajd docelowy. Ustaw typ przejścia slajdu na Wheel z [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) używając [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) przed uzyskaniem [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue) jako [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/).
+Metoda [setSpokes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/#setSpokes) klasy [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/) kontroluje liczbę promieniowych sektorów odsłaniających docelowy slajd. Ustaw typ przejścia slajdu na Wheel z [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) przy pomocy [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) przed dostępem do [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue) jako [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/).
 
-Ten przykład tworzy dwie identyczne pary slajdów: czarny slajd, po którym następuje slajd ze złotym prostokątem. Slajdy docelowe używają liczby promieni 1 i 8, przy tej samej prędkości ustawionej za pomocą [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) oraz wyraźnego czasu trwania 8 000 milisekund ustawionego przez [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration), aby różnicę było łatwo zauważyć.
+Ten przykład tworzy dwie identyczne pary slajdów: czarny slajd, po którym następuje slajd ze złotym prostokątem. Docelowe slajdy używają liczby promieni 1 i 8, przy tej samej prędkości ustawionej przez [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) oraz z wyraźnym czasem trwania 8 000 ms ustawionym przez [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration), aby różnicę było łatwo zauważyć.
 
 ```javascript
 const java = require("java");
@@ -96,11 +96,50 @@ try {
 }
 ```
 
-Otwórz wyjściową prezentację w programie PowerPoint i uruchom pokaz slajdów. Przejdź od slajdu 1 do slajdu 2, a następnie od slajdu 3 do slajdu 4. W odtwarzaniu w PowerPoint zweryfikowana liczba promieni 1 odsłania slajd jednym ruchem zgodnym z ruchem wskazówek zegara; zweryfikowana liczba 8 odsłania go za pomocą ośmiu sektorów promieniowych jednocześnie. Zawartość docelowa i czas przejścia są identyczne, więc różnica polega na liczbie sektorów odsłaniania.
+Otwórz wynikową prezentację w programie PowerPoint i uruchom pokaz slajdów. Przejdź od slajdu 1 do slajdu 2, a następnie od slajdu 3 do slajdu 4. W odtwarzaniu PowerPoint, zweryfikowana liczba promieni 1 odsłania slajd jednym ruchem zgodnie z ruchem wskazówek zegara; zweryfikowana liczba 8 odsłania go poprzez osiem promieni jednocześnie. Zawartość docelowa i czas przejścia są identyczne, więc różnica polega jedynie na liczbie sektorów odsłaniających.
 
-## **Zanikanie przez czarny ekran przy przejściu Reveal**
+## **Ustaw kierunek Flythrough i odbicie**
 
-Ustaw typ przejścia docelowego slajdu na Reveal, a następnie wywołaj [setThroughBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/#setThroughBlack) w jego ustawieniach [RevealTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/). Ten przykład tworzy źródłowy slajd w kolorze teal i docelowy slajd w kolorze koralowym, a następnie klonuje oba. Każda para używa tego samego dwusekundowego przejścia Reveal. Tylko druga para zanika przez czarny ekran.
+Na docelowym slajdzie wywołaj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) z wartością `slides.TransitionType.Flythrough` przed użyciem [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue) w celu uzyskania ustawień [FlyThroughTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/flythroughtransition/). Wybrany typ określa dostępne opcje. Przekaż `In` lub `Out` z [TransitionInOutDirectionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitioninoutdirectiontype/) do [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/flythroughtransition/#setDirection), aby wybrać kierunek ruchu. Przekaż `true` do [setBounce](https://reference.aspose.com/slides/nodejs-java/aspose.slides/flythroughtransition/#setBounce), aby dodać odbicie ruchu.
+
+Przykład tworzy slajd z prostokątem i slajd z kołem, a następnie klonuje parę. Oba przejścia używają kierunku do wnętrza i trwają dwie sekundy. Tylko drugie posiada odbicie.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
+try {
+    const source = presentation.getSlides().get_Item(0);
+    const destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(slides.ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(slides.ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    const destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (const slide of [destination, destinationWithBounce]) {
+        const transition = slide.getSlideShowTransition();
+        transition.setType(slides.TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        const flythrough = transition.getValue();
+        flythrough.setDirection(slides.TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide === destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Otwórz `flythrough.pptx` w programie PowerPoint i naciśnij **F5**, aby rozpocząć pokaz slajdów. Przejdź od slajdu 1 do slajdu 2, aby zobaczyć ruch bez odbicia, a następnie od slajdu 3 do slajdu 4, aby zobaczyć go z odbiciem. Statyczne obrazy slajdów pokazują jedynie kształty w spoczynku.
+
+![Pokaz PowerPoint obok siebie: przejście Flythrough w kierunku do wnętrza bez odbicia po lewej i z odbiciem po prawej.](flythrough-bounce.gif)
+
+## **Zanikanie przez czarny ekran z przejściem Reveal**
+
+Ustaw typ przejścia docelowego slajdu na Reveal, a następnie wywołaj [setThroughBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/#setThroughBlack) na jego ustawieniach [RevealTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/). Ten przykład tworzy niebieskozielony slajd źródłowy i koralowy slajd docelowy, a następnie klonuje oba. Każda para używa tego samego dwusekundowego przejścia Reveal. Tylko druga para zanika przez czarny ekran.
 
 ```javascript
 const java = require("java");
@@ -144,23 +183,23 @@ try {
 }
 ```
 
-Otwórz zapisaną prezentację w programie PowerPoint i rozpocznij pokaz slajdów. Przejdź od slajdu 1 do slajdu 2, aby zobaczyć, jak teal płynnie przechodzi w koralowy. Następnie przejdź od slajdu 3 do slajdu 4. Ekran krótko przyciemnia się do prawie czarnego, zanim pojawi się slajd koralowy. Oba slajdy zachowują swoje pierwotne kolory tła.
+Otwórz zapisaną prezentację w programie PowerPoint i rozpocznij pokaz slajdów. Przejdź od slajdu 1 do slajdu 2, aby zobaczyć bezpośrednie przejście z niebieskozielonego na koralowy. Następnie przejdź od slajdu 3 do slajdu 4. Ekran na chwilę przyciemnia się prawie do czerni, po czym pojawia się slajd koralowy. Oba slajdy zachowują swoje pierwotne kolory tła.
 
-Poniższe wiersze pokazują klatki z PowerPoint w odstępach pół sekundy. Porównaj środkową klatkę w każdym wierszu, aby zobaczyć efekt.
+Poniższe wiersze pokazują klatki z PowerPointu w odstępie pół sekundy. Porównaj środkową klatkę w każdym wierszu, aby zobaczyć efekt.
 
-![Odtwarzanie w PowerPoint z wyłączonym zanikiem przez czarny (góra) i włączonym (dół). Tylko dolny wiersz przechodzi przez prawie czarny.](reveal-through-black.png)
+![Odtwarzanie PowerPoint z wyłączonym (góra) i włączonym (dół) zanikiem przez czarny ekran. Tylko dolny wiersz przechodzi przez prawie czarny ekran.](reveal-through-black.png)
 
 ## **Dodaj zaawansowane przejście slajdu**
 
-Możesz skonfigurować, jak długo slajd pozostaje na ekranie oraz czy przejście pokazu slajdów odbywa się po kliknięciu myszy. Następujące metody kontrolują to zachowanie:
+Możesz skonfigurować, jak długo slajd pozostaje na ekranie oraz czy przejście następuje po kliknięciu myszy. Poniższe metody kontrolują to zachowanie:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) umożliwia widzowi przejście po kliknięciu myszy.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) umożliwia widzowi przechodzenie po kliknięciu myszy.
 - [setAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfter) włącza automatyczne przechodzenie.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) określa opóźnienie przed automatycznym przejściem, w milisekundach.
 
-Włącz zarówno przejście po kliknięciu, jak i timera, aby widz mógł przejść po kliknięciu lub poczekać na timer. Aby używać tylko timera, przekaż `false` do [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Opóźnienie kontroluje, kiedy pokaz slajdów przechodzi dalej; nie ustawia ono czasu trwania wizualnego efektu przejścia.
+Włącz oba rodzaje przejść, aby widz mógł przejść po kliknięciu lub poczekać na timer. Aby używać wyłącznie timera, przekaż `false` do [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Opóźnienie określa, kiedy pokaz slajdów przechodzi dalej; nie ustawia ono czasu trwania samego efektu wizualnego.
 
-Ten przykład przypisuje różne efekty do pierwszych trzech slajdów i włącza automatyczne przejście po 3, 5 i 7 sekundach, odpowiednio. Kliknięcia myszy również mogą przechodzić te slajdy. Użyj pliku `input.pptx` zawierającego co najmniej trzy slajdy.
+Ten przykład przypisuje różne efekty do pierwszych trzech slajdów i włącza automatyczne przejście po 3, 5 i 7 sekundach odpowiednio. Kliknięcia myszy również mogą przechodzić te slajdy. Użyj pliku `input.pptx` zawierającego co najmniej trzy slajdy.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -197,7 +236,7 @@ try {
 
 Aby sprawdzić, czy automatyczne przejście jest włączone, wywołaj [getAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Sam zapisany czas opóźnienia nie oznacza, że timer jest aktywny.
 
-Kolejny przykład otwiera wcześniej zapisany plik, raportuje każdy włączony timer i wyłącza automatyczne przejście dla slajdów z opóźnieniem większym niż dwie sekundy. Włącza kliknięcia myszy dla tych slajdów i zapisuje zaktualizowane ustawienia.
+Następny przykład otwiera powyżej zapisany plik, raportuje każdy włączony timer i wyłącza automatyczne przejście dla slajdów z opóźnieniem większym niż dwie sekundy. Włącza kliknięcia myszy dla tych slajdów i zapisuje zaktualizowane ustawienia.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -224,27 +263,27 @@ try {
 }
 ```
 
-## **Precyzyjna kontrola czasu przejścia**
+## **Precyzyjne sterowanie czasem przejścia**
 
 Użyj [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration), aby określić dokładną długość efektu przejścia w milisekundach. Metoda [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu udostępnia te ustawienia poprzez [SlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/):
 
 | Metoda | Cel |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) | Ustawia czas trwania samego efektu przejścia, w milisekundach. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Ustawia opóźnienie przed automatycznym przejściem slajdu, w milisekundach. Przekaż `true` do [setAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfter), aby aktywować ten timer. |
-| [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) | Wybiera predefiniowaną kategorię prędkości z [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/): Slow, Medium lub Fast. Jest używana, gdy nie określono dokładnego czasu trwania. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Ustawia opóźnienie przed automatycznym przejściem slajdu, w milisekundach. Przekaż `true` do [setAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfter), aby aktywować timer. |
+| [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) | Wybiera jedną z predefiniowanych kategorii prędkości z [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/): Slow, Medium lub Fast. Używana, gdy nie podano dokładnego czasu trwania. |
 
-[setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) kontroluje tylko efekt przejścia; nie określa, jak długo slajd pozostaje widoczny. Skonfiguruj osobno opóźnienie automatycznego przejścia. Gdy nie ustawiono wyraźnego czasu trwania, Aspose.Slides określa czas trwania efektu na podstawie typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed).
+[setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) kontroluje wyłącznie efekt przejścia; nie określa, jak długo slajd pozostaje widoczny. Opóźnienie automatycznego przejścia konfiguruje się osobno. Gdy nie ustawiono explicite czasu trwania, Aspose.Slides określa go na podstawie typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Oddzielne słupki wskazują 750‑ms czas trwania przejścia oraz 5 000‑ms ustawienie automatycznego przejścia.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Udostępniony przykład nadaje każdemu slajdu przejście Fade trwające 750 ms i oddzielnie włącza automatyczne przejście po 5 000 ms. Czas trwania przejścia kontroluje efekt; przejście kontroluje, kiedy opuścić slajd. Te paski są schematycznymi ustawieniami, a nie zmierzoną łączną oś czasu.*
+*Udostępniony przykład nadaje każdemu slajdowi 750‑ms przejście Fade i osobno włącza automatyczne przejście po 5 000 ms. Czas trwania przejścia kontroluje efekt; przejście określa, kiedy opuścić slajd. Te słupki to schematyczne ustawienia, nie zmierzona łączna oś czasu.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Zastosuj ten sam czas trwania dla każdego slajdu**
 
-Aby uzyskać jednolite tempo, zastosuj ten sam efekt i dokładny czas trwania dla każdego slajdu. Ten przykład ładuje `input.pptx`, wybiera Fade z [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) i ustawia każdemu przejściu czas trwania 750 milisekund. Oddzielnie włącza automatyczne przejście po 5 000 milisekundach i wyłącza przejście po kliknięciu myszy, a następnie zapisuje wynik jako PPTX.
+Aby zapewnić spójną dynamikę, zastosuj ten sam efekt i dokładny czas trwania do każdego slajdu. Ten przykład wczytuje `input.pptx`, wybiera Fade z [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/), a każdemu przejściu nadaje czas trwania 750 ms. Oddzielnie włącza automatyczne przejście po 5 000 ms i wyłącza przejście po kliknięciu myszy, po czym zapisuje wynik jako PPTX.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -271,7 +310,7 @@ try {
 
 ### **Ustaw różne czasy trwania dla poszczególnych slajdów**
 
-Różne slajdy mogą mieć różne czasy trwania efektu. Na przykład, użyj krótkiego przejścia dla slajdu tytułowego i dłuższego przejścia dla wprowadzenia sekcji. Ten przykład ustawia 500 milisekund dla pierwszego slajdu i 1 200 milisekund dla drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
+Różne slajdy mogą używać różnych czasów trwania efektów. Na przykład użyj krótkiego przejścia dla slajdu tytułowego i dłuższego przejścia dla wprowadzenia sekcji. Ten przykład ustawia 500 ms dla pierwszego slajdu i 1 200 ms dla drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -296,15 +335,15 @@ try {
 }
 ```
 
-### **Skoordynuj przejścia z animowanym wyjściem**
+### **Koordynuj przejścia z animowanym wyjściem**
 
-Przy przygotowywaniu [animowanego GIF](/slides/pl/nodejs-java/convert-powerpoint-to-animated-gif/), [prezentacji HTML5](/slides/pl/nodejs-java/export-to-html5/) lub [wideo](/slides/pl/nodejs-java/convert-powerpoint-to-video/), ustaw dokładne czasy trwania przejść przed eksportem, aby dopasować je do zamierzonego tempa. Na przykład, użyj zanikania trwającego 600 milisekund pomiędzy scenami i osobno dostosuj opóźnienie przejścia każdego slajdu, aby pozostawić czas na narrację lub treść.
+Podczas przygotowywania [animated GIF](/slides/pl/nodejs-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/pl/nodejs-java/export-to-html5/) lub [video](/slides/pl/nodejs-java/convert-powerpoint-to-video/), ustaw dokładne czasy trwania przejść przed eksportem, aby dopasować je do zamierzonego tempa. Na przykład użyj 600‑ms zanikania między scenami i osobno dopasuj opóźnienie przejścia każdego slajdu, aby umożliwić narrację lub zawartość.
 
-W przypadku GIF i wideo, skoordynuj częstotliwość klatek wyjściowych z czasem trwania efektu: 600 milisekund odpowiada 18 klatkom przy 30 klatkach na sekundę. W HTML5 włącz animowane przejścia w ustawieniach eksportu. Sprawdź, jakie efekty i opcje timingowe obsługuje wybrany format eksportu oraz podglądnij wynik, aby potwierdzić synchronizację.
+Dla GIF‑a i wideo, skoordynuj liczbę klatek na sekundę z czasem trwania efektu: 600 ms to 18 klatek przy 30 fps. W HTML5 włącz animowane przejścia w ustawieniach eksportu. Sprawdź, które efekty i opcje czasowe obsługuje wybrany format eksportu oraz podejrzyj wynik, aby potwierdzić synchronizację.
 
 ### **Odczytaj istniejący czas trwania przejścia**
 
-Wywołaj [getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getDuration) przed modyfikacją przejścia, aby określić, czy przechowywana jest explicite wartość. Wartość `-1` oznacza, że nie ustawiono jawnego czasu trwania; wartość nieujemna określa przechowywany czas trwania w milisekundach. Nieustawiona wartość nie jest obliczonym czasem odtwarzania: Aspose.Slides używa typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed) do określenia tego czasu. Ustawienie typu przejścia może zainicjować czas trwania, więc najpierw sprawdź oryginalne ustawienia.
+Wywołaj [getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getDuration) przed modyfikacją przejścia, aby sprawdzić, czy przechowywana jest explicite wartość. Wartość `-1` oznacza, że nie ustawiono explicite czasu trwania; nieujemna wartość określa przechowywany czas w milisekundach. Nieustawiona wartość nie jest obliczonym czasem odtwarzania: Aspose.Slides używa typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed), aby określić ten czas. Ustawienie typu przejścia może zainicjować czas trwania, dlatego najpierw sprawdź oryginalne ustawienia.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -329,9 +368,9 @@ try {
 
 ## **Przejście Morph**
 
-Przejście Morph animuje zmiany między obiektami na kolejnych slajdach. Aby stworzyć prosty efekt Morph, sklonuj slajd, przesuń lub zmień rozmiar obiektu w klonie i zastosuj przejście Morph do drugiego slajdu. Daje to przejściu odpowiednie obiekty do animacji pomiędzy ich pierwotnym a zmodyfikowanym stanem.
+Przejście Morph animuje zmiany między obiektami na kolejnych slajdach. Aby utworzyć prosty efekt Morph, sklonuj slajd, przesuń lub zmień rozmiar obiektu na klonie i zastosuj przejście Morph do drugiego slajdu. Dzięki temu przejście animuje odpowiadające sobie obiekty pomiędzy ich pierwotnym a zmodyfikowanym stanem.
 
-Poniższy przykład tworzy slajd z prostokątem tekstowym, klonuje slajd i zmienia położenie oraz rozmiar prostokąta w klonie. Następnie wybiera Morph z wyliczenia [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) dla drugiego slajdu. Otwórz zapisany plik w przeglądarce prezentacji obsługującej Morph, aby zobaczyć efekt podczas pokazu slajdów.
+Poniższy przykład tworzy slajd z prostokątem tekstowym, klonuje go i zmienia położenie oraz rozmiar prostokąta na klonie. Następnie wybiera Morph z wyliczenia [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) dla drugiego slajdu. Otwórz zapisany plik w przeglądarce prezentacji obsługującej Morph, aby zobaczyć efekt w trakcie pokazu slajdów.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -357,15 +396,17 @@ try {
 }
 ```
 
-## **Typy przejścia Morph**
+## **Typy przejść Morph**
 
-Wyliczenie [TransitionMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/) kontroluje, w jaki sposób Morph dopasowuje i animuje zawartość:
+Wyliczenie [TransitionMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/) określa, w jaki sposób Morph dopasowuje i animuje zawartość:
 
 - [ByObject](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByObject) traktuje każdy kształt jako całość.
-- [ByWord](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByWord) animuje tekst, dopasowując słowa, jeśli to możliwe.
-- [ByChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByChar) animuje tekst, dopasowując znaki, jeśli to możliwe.
+- [ByWord](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByWord) animuje tekst, dopasowując słowa tam, gdzie to możliwe.
+- [ByChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByChar) animuje tekst, dopasowując znaki tam, gdzie to możliwe.
 
-Użyj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType), aby wybrać Morph przed uzyskaniem [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue). Następnie wartość zwraca obiekt [MorphTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/), którego metoda [setMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/#setMorphType) wybiera tryb dopasowania.
+Użyj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) aby wybrać Morph przed dostępem do [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue). Wynik dostarcza obiekt [MorphTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/), którego metoda [setMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/#setMorphType) wybiera tryb dopasowania.
+
+Ten przykład otwiera prezentację utworzoną w poprzedniej sekcji i konfiguruje drugi slajd, aby używał animacji Morph opartej na słowach.
 
 ```javascript
 const java = require("java");
@@ -392,11 +433,11 @@ try {
 }
 ```
 
-## **Ustaw efekty przejść**
+## **Ustaw efekty przejścia**
 
-Niektóre przejścia udostępniają dodatkowe opcje, takie jak kierunek lub czy efekt zaczyna się od czarnego ekranu. Dostępne opcje zależą od przejścia wybranego za pomocą [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType). Najpierw ustaw typ, a następnie użyj odpowiedniego obiektu przejścia z [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue).
+Niektóre przejścia udostępniają dodatkowe opcje, takie jak kierunek lub czy efekt rozpoczyna się od czarnego ekranu. Dostępne opcje zależą od przejścia wybranego przy pomocy [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType). Najpierw ustaw typ, a następnie użyj odpowiedniego obiektu przejścia z [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue).
 
-Poniższy przykład stosuje przejście Cut do pierwszego slajdu `input.pptx`. Wywołuje [setFromBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/#setFromBlack) za pośrednictwem [OptionalBlackTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/), aby przejście zaczynało się od czarnego ekranu.
+Poniższy przykład stosuje przejście Cut do pierwszego slajdu pliku `input.pptx`. Wywołuje [setFromBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/#setFromBlack) poprzez [OptionalBlackTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/), aby przejście rozpoczynało się od czarnego ekranu.
 
 ```javascript
 const java = require("java");
@@ -421,18 +462,18 @@ try {
 
 ## **FAQ**
 
-**Czy mogę kontrolować szybkość odtwarzania przejścia slajdu?**
+**Czy mogę kontrolować prędkość odtwarzania przejścia slajdu?**
 
-Tak. Preferuj [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration), gdy potrzebujesz dokładnego czasu trwania efektu w milisekundach. Użyj [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed), gdy wystarczy predefiniowana kategoria [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/) — Slow, Medium lub Fast — i nie jest ustawiony jawny czas trwania. Te ustawienia kontrolują efekt przejścia niezależnie od opóźnienia automatycznego przejścia.
+Tak. Preferuj [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration), gdy potrzebny jest dokładny czas efektu w milisekundach. Użyj [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed), gdy wystarczy kategoria [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/): Slow, Medium lub Fast, a nie jest ustawiony explicite czas trwania. Te ustawienia kontrolują efekt przejścia niezależnie od opóźnienia automatycznego przejścia.
 
-**Czy mogę dodać dźwięk do przejścia i sprawić, aby się powtarzał?**
+**Czy mogę dołączyć dźwięk do przejścia i sprawić, by się powtarzał?**
 
-Tak. Przypisz wbudowany dźwięk za pomocą [setSound](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSound), przekaż StartSound z wyliczenia [TransitionSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionsoundmode/) do [setSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundMode) i włącz [setSoundLoop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundLoop) ustawiając `true`. Dźwięk będzie powtarzany aż do kolejnego zdarzenia dźwiękowego w pokazie slajdów.
+Tak. Przypisz osadzony dźwięk przy pomocy [setSound](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSound), przekaż `StartSound` z wyliczenia [TransitionSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionsoundmode/) do [setSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundMode) i włącz [setSoundLoop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundLoop) z wartością `true`. Dźwięk będzie powtarzany aż do następnego zdarzenia dźwiękowego w pokazie slajdów.
 
-**Jaki jest najszybszy sposób zastosowania tego samego przejścia do każdego slajdu?**
+**Jaki jest najszybszy sposób, aby zastosować to samo przejście do każdego slajdu?**
 
-Iteruj po kolekcji [getSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getSlides) prezentacji i wywołaj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) z tą samą wartością dla przejścia każdego slajdu. Ustaw wszystkie opcje timingowe i efektu w tej samej pętli, aby zachować spójne zachowanie we wszystkich slajdach.
+Iteruj kolekcję [getSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getSlides) prezentacji i wywołaj [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) z tą samą wartością dla przejścia każdego slajdu. Ustaw wszelkie opcje czasu i efektu w tej samej pętli, aby zachować spójne zachowanie we wszystkich slajdach.
 
-**Jak mogę sprawdzić, które przejście jest aktualnie ustawione na slajdzie?**
+**Jak sprawdzić, które przejście jest aktualnie ustawione na slajdzie?**
 
-Wywołaj [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getType) na wyniku [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu. Zwraca on wartość z wyliczenia [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/); None oznacza, że żadne przejście nie jest zastosowane.
+Wywołaj [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getType) na wyniku [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu. Zwróci wartość z wyliczenia [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/); `None` oznacza, że żadne przejście nie jest zastosowane.

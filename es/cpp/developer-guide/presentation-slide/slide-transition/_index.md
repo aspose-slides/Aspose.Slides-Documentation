@@ -17,17 +17,17 @@ keywords:
 - presentación
 - C++
 - Aspose.Slides
-description: "Aplicar transiciones de diapositivas, configurar el avance automático de diapositivas y personalizar Morph y otros efectos de transición con Aspose.Slides para C++."
+description: "Aplicar transiciones de diapositiva, configurar el avance automático de diapositivas y personalizar Morph y otros efectos de transición con Aspose.Slides para C++."
 ---
-## **Visión general**
+## **Descripción general**
 
-Las transiciones de diapositiva controlan cómo aparecen las diapositivas durante una presentación. Con Aspose.Slides para C++, puede elegir un efecto de transición para cada diapositiva, configurar el avance mediante clic del ratón o temporizador, y ajustar opciones específicas de un efecto. Este artículo utiliza ejemplos en C++ para aplicar transiciones, establecer duraciones exactas de transición, gestionar el tiempo de la diapositiva y crear una transición Morph entre dos diapositivas. Los ejemplos también muestran cómo guardar la configuración en un archivo PPTX.
+Los transiciones de diapositiva controlan cómo aparecen las diapositivas durante una presentación. Con Aspose.Slides para C++, puede elegir un efecto de transición para cada diapositiva, configurar el avance mediante clic del ratón o temporizador, y ajustar opciones específicas de un efecto. Este artículo utiliza ejemplos en C++ para aplicar transiciones, establecer duraciones exactas de transición, gestionar la sincronización de diapositivas y crear una transición Morph entre dos diapositivas. Los ejemplos también muestran cómo guardar la configuración en un archivo PPTX.
 
 ## **Añadir transición de diapositiva**
 
-Para aplicar una transición, cargue una presentación con la [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) class y acceda a la configuración de transición de una diapositiva mediante [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con un valor de la enumeración [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), luego guarde la presentación.
+Para aplicar una transición, cargue una presentación con la clase [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) y acceda a la configuración de transición de una diapositiva mediante [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con un valor de la enumeración [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), luego guarde la presentación.
 
-El siguiente ejemplo aplica una transición Circle a la primera diapositiva y una transición Comb a la segunda. Use un archivo `input.pptx` con al menos dos diapositivas.
+El ejemplo siguiente aplica una transición Circle a la primera diapositiva y una transición Comb a la segunda. Utilice un archivo `input.pptx` con al menos dos diapositivas.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -60,11 +60,11 @@ else
 presentation->Dispose();
 ```
 
-## **Transición de rueda**
+## **Transición rueda**
 
 El método [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) de [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) controla el número de sectores radiales que revelan la diapositiva de destino. Llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con Wheel de [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) antes de acceder a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) como [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
 
-Este ejemplo crea dos pares idénticos de diapositivas: una diapositiva negra seguida de una diapositiva con un rectángulo dorado. Las diapositivas de destino usan recuentos de radios de 1 y 8, con la misma velocidad establecida mediante [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) y una duración explícita de 8 000 ms establecida mediante [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) para que la diferencia sea fácil de observar.
+Este ejemplo crea dos pares idénticos de diapositivas: una diapositiva negra seguida de una diapositiva con un rectángulo dorado. Las diapositivas de destino utilizan recuentos de radios de 1 y 8, con la misma velocidad establecida mediante [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) y una duración explícita de 8 000 milisegundos establecida mediante [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) para que la diferencia sea fácil de observar.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Abra la presentación de salida en PowerPoint y ejecute la presentación. Avance de la diapositiva 1 a la 2, luego de la 3 a la 4. En la reproducción de PowerPoint, el recuento verificado de 1 radios revela la diapositiva con una barrida horaria; el recuento verificado de 8 la revela mediante ocho sectores radiales simultáneamente. El contenido de destino y el tiempo de transición son idénticos, por lo que la diferencia radica en el número de sectores de revelado.
+Abra la presentación de salida en PowerPoint y ejecute la presentación de diapositivas. Avance de la diapositiva 1 a la 2, luego de la 3 a la 4. En la reproducción de PowerPoint, el recuento de radios verificado de 1 revela la diapositiva con una barrida horaria; el recuento verificado de 8 la revela mediante ocho sectores radiales simultáneamente. El contenido de destino y la sincronización de la transición son idénticos, por lo que la diferencia es el número de sectores de revelado.
 
-## **Desvanecer a través del negro con la transición Reveal**
+## **Establecer dirección y rebote del Flythrough**
 
-Establezca el tipo de transición de la diapositiva de destino a Reveal, luego llame a [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) en la interfaz [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). El ejemplo crea una diapositiva origen de color azul‑turquesa y una diapositiva destino de color coral, luego clona ambas para que pueda comparar la misma transición de dos segundos con la opción ThroughBlack desactivada y activada.
+En la diapositiva de destino, llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con `TransitionType::Flythrough` antes de acceder al valor devuelto por [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) como [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/). El tipo seleccionado determina qué configuraciones están disponibles. Llame a [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) con `In` o `Out` de [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) para elegir la dirección del desplazamiento. Llame a [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) con `true` para añadir un rebote al movimiento.
+
+El ejemplo crea una diapositiva con un rectángulo y una diapositiva con un círculo, luego clona el par. Ambas transiciones usan la dirección hacia dentro y duran dos segundos. Sólo la segunda tiene rebote.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Abra `flythrough.pptx` en PowerPoint y pulse **F5** para iniciar la presentación. Avance de la diapositiva 1 a la 2 para ver el movimiento sin rebote, luego de la diapositiva 3 a la 4 para verlo con rebote. Las imágenes estáticas de las diapositivas muestran sólo las formas en reposo.
+
+![Reproducción lado a lado en PowerPoint de la transición Flythrough hacia dentro sin rebote a la izquierda y con rebote a la derecha.](flythrough-bounce.gif)
+
+## **Fundido a negro con la transición Reveal**
+
+Establezca el tipo de transición de la diapositiva de destino a Reveal, luego llame a [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) en la interfaz [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). El ejemplo crea una diapositiva origen color teal y una diapositiva destino color coral, luego clona ambas para que pueda comparar la misma transición de dos segundos con el fundido a negro desactivado y activado.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-En una presentación de PowerPoint, avance de la diapositiva 1 a la 2. El turquesa se desvanece directamente en coral. Luego avance de la diapositiva 3 a la 4. La pantalla se oscurece brevemente casi hasta negro antes de que aparezca la diapositiva coral. Ambas diapositivas conservan sus colores de fondo originales.
+En una presentación de PowerPoint, avance de la diapositiva 1 a la 2. El teal se funde directamente en coral. Luego avance de la diapositiva 3 a la 4. La pantalla se oscurece brevemente hasta casi negro antes de que aparezca la diapositiva coral. Ambas diapositivas conservan sus colores de fondo originales.
 
 Las filas siguientes muestran fotogramas de PowerPoint a intervalos de medio segundo. Compare el fotograma central de cada fila para ver el efecto de la configuración.
 
-![Reproducción en PowerPoint con ThroughBlack desactivado (arriba) y activado (abajo). Sólo la fila inferior pasa a través de casi negro.](reveal-through-black.png)
+![Reproducción de PowerPoint con ThroughBlack desactivado (arriba) y activado (abajo). Sólo la fila inferior pasa por casi negro.](reveal-through-black.png)
 
 ## **Añadir transición de diapositiva avanzada**
 
 Puede configurar cuánto tiempo permanece una diapositiva en pantalla y si un clic del ratón avanza la presentación. Los siguientes métodos controlan este comportamiento:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) permite al espectador avanzar al hacer clic con el ratón.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) permite al espectador avanzar haciendo clic con el ratón.
 - [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) habilita el avance automático.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) especifica el retardo antes del avance automático, en milisegundos.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) especifica la demora antes del avance automático, en milisegundos.
 
-Habilite tanto el avance por clic como el temporizado para que el espectador pueda pasar con un clic o esperar al temporizador. Para usar solo el temporizador, llame a [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) con `false`. El retardo controla cuándo avanza la presentación; no establece la duración del efecto visual de transición.
+Active tanto el avance por clic como el temporizado para que el espectador pueda avanzar con un clic o esperar al temporizador. Para usar solo el temporizador, llame a [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) con `false`. La demora controla cuándo avanza la presentación; no establece la duración del efecto visual de transición.
 
-Este ejemplo asigna diferentes efectos a las tres primeras diapositivas y habilita el avance automático después de 3, 5 y 7 segundos, respectivamente. Los clics del ratón también pueden avanzar estas diapositivas. Use un archivo `input.pptx` con al menos tres diapositivas.
+Este ejemplo asigna diferentes efectos a las tres primeras diapositivas y habilita el avance automático después de 3, 5 y 7 segundos, respectivamente. Los clics del ratón también pueden avanzar estas diapositivas. Utilice un archivo `input.pptx` con al menos tres diapositivas.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-Para comprobar si el avance temporizado está habilitado, llame a [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Un retardo almacenado por sí solo no indica que el temporizador esté activo.
+Para comprobar si el avance temporizado está habilitado, llame a [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Un retraso almacenado por sí solo no indica que el temporizador esté activo.
 
-El siguiente ejemplo abre el archivo guardado anteriormente, informa de cada temporizador habilitado y deshabilita el avance automático para las diapositivas con un retardo superior a dos segundos. Habilita los clics del ratón para esas diapositivas y guarda la configuración actualizada.
+El siguiente ejemplo abre el archivo guardado arriba, informa de cada temporizador habilitado y deshabilita el avance automático para las diapositivas con un retraso superior a dos segundos. Habilita los clics del ratón para esas diapositivas y guarda la configuración actualizada.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -311,27 +368,27 @@ presentation->Save(u"adjusted-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Controlar el tiempo de transición con precisión**
+## **Controlar la sincronización de la transición con precisión**
 
-Utilice [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) para especificar la longitud exacta de un efecto de transición en milisegundos. El método [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) de la diapositiva expone estas configuraciones a través de [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
+Use [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) para especificar la longitud exacta de un efecto de transición en milisegundos. El método [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) de la diapositiva expone estas configuraciones a través de [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
 
 | Método | Propósito |
 | --- | --- |
 | [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Establece la duración del propio efecto de transición, en milisegundos. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Establece el retardo antes de que la diapositiva avance automáticamente, en milisegundos. Llame a [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) con `true` para activar este temporizador. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Establece la demora antes de que la diapositiva avance automáticamente, en milisegundos. Llame a [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) con `true` para activar este temporizador. |
 | [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Selecciona una categoría de velocidad predefinida de [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium o Fast. Se usa cuando no se especifica una duración exacta. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) controla solo el efecto de transición; no determina cuánto tiempo permanece visible la diapositiva. Configure el retardo de avance automático por separado. Cuando no se establece una duración explícita, Aspose.Slides determina la duración del efecto a partir del tipo de transición y del valor devuelto por [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) controla sólo el efecto de transición; no determina cuánto tiempo permanece visible la diapositiva. Configure la demora del avance automático por separado. Cuando no se establece una duración explícita, Aspose.Slides determina la duración del efecto a partir del tipo de transición y el valor devuelto por [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Barras separadas identifican la duración de la transición de 750 ms y el ajuste de avance automático de 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Barras separadas identifican la duración de 750 ms de la transición y el ajuste de 5 000 ms de avance automático.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*El ejemplo compartido asigna a cada diapositiva una transición Fade de 750 ms y, por separado, habilita el avance automático a los 5 000 ms. La duración de la transición controla el efecto; el avance controla cuándo abandonar la diapositiva. Estas barras son ajustes esquemáticos, no una línea de tiempo combinada medida.*
+*El ejemplo compartido asigna a cada diapositiva una transición Fade de 750 ms y habilita por separado el avance automático a los 5 000 ms. La duración de la transición controla el efecto; el avance controla cuándo salir de la diapositiva. Estas barras son configuraciones esquemáticas, no una línea de tiempo combinada medida.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Aplicar la misma duración a cada diapositiva**
 
-Para un ritmo constante, aplique el mismo efecto y la misma duración exacta a cada diapositiva. Este ejemplo carga `input.pptx`, selecciona Fade de [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) y asigna a cada transición una duración de 750 milisegundos. Habilita por separado el avance automático después de 5 000 milisegundos y deshabilita el avance mediante clic del ratón, luego guarda el resultado como PPTX.
+Para un ritmo constante, aplique el mismo efecto y duración exacta a cada diapositiva. Este ejemplo carga `input.pptx`, selecciona Fade de [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), y asigna a cada transición una duración de 750 milisegundos. Habilita por separado el avance automático después de 5 000 milisegundos y deshabilita el avance mediante clic del ratón, luego guarda el resultado como PPTX.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -365,9 +422,9 @@ presentation->Save(u"precise-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Establecer diferentes duraciones para diapositivas individuales**
+### **Establecer duraciones diferentes para diapositivas individuales**
 
-Diferentes diapositivas pueden usar distintas duraciones de efecto. Por ejemplo, use una transición breve para una diapositiva de título y una más larga para una introducción de sección. Este ejemplo establece 500 ms para la primera diapositiva y 1 200 ms para la segunda. Use un archivo `input.pptx` con al menos dos diapositivas.
+Diferentes diapositivas pueden usar duraciones de efecto distintas. Por ejemplo, use una transición breve para una diapositiva de título y una transición más larga para la introducción de una sección. Este ejemplo establece 500 milisegundos para la primera diapositiva y 1 200 milisegundos para la segunda. Utilice un archivo `input.pptx` con al menos dos diapositivas.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -407,13 +464,13 @@ presentation->Dispose();
 
 ### **Coordinar transiciones con salida animada**
 
-Al preparar un [animated GIF](/slides/es/cpp/convert-powerpoint-to-animated-gif/), una [presentación HTML5](/slides/es/cpp/export-to-html5/) o un [video](/slides/es/cpp/convert-powerpoint-to-video/), establezca duraciones de transición exactas antes de la exportación para que coincidan con el ritmo previsto. Por ejemplo, use un fundido de 600 ms entre escenas y ajuste por separado el retardo de avance de cada diapositiva para permitir tiempo a su narración o contenido.
+Al preparar un [animated GIF](/slides/es/cpp/convert-powerpoint-to-animated-gif/), una [HTML5 presentation](/slides/es/cpp/export-to-html5/), o un [video](/slides/es/cpp/convert-powerpoint-to-video/), establezca duraciones exactas de transición antes de la exportación para que coincidan con el ritmo previsto. Por ejemplo, use un fundido de 600 milisegundos entre escenas y ajuste la demora de avance de cada diapositiva por separado para permitir tiempo a su narración o contenido.
 
-Para GIF y video, coordine la tasa de fotogramas de salida con la duración del efecto: 600 ms corresponden a 18 fotogramas a 30 fps. En HTML5, habilite transiciones animadas en la configuración de exportación. Verifique los efectos y opciones de temporización soportados por el formato de exportación elegido y previsualice la salida para confirmar la sincronización.
+Para GIF y video, coordine la velocidad de fotogramas de salida con la duración del efecto: 600 milisegundos corresponden a 18 fotogramas a 30 fps. En HTML5, habilite transiciones animadas en la configuración de exportación. Compruebe los efectos y opciones de temporización compatibles con el formato de exportación elegido y previsualice la salida para confirmar la sincronización.
 
-### **Leer la duración de una transición existente**
+### **Leer una duración de transición existente**
 
-Llame a [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) antes de modificar la transición para determinar si se almacena un valor explícito. Un valor de `-1` indica que no se ha establecido una duración explícita; un valor no negativo especifica la duración almacenada en milisegundos. El valor no establecido no es la duración de reproducción calculada: Aspose.Slides usa el tipo de transición y el valor devuelto por [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) para determinar esa duración. Establecer un tipo de transición puede inicializar una duración, por lo que primero inspeccione la configuración original.
+Llame a [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) antes de modificar la transición para determinar si se almacena un valor explícito. Un valor de `-1` significa que no se ha establecido una duración explícita; un valor no negativo especifica la duración almacenada en milisegundos. El valor no establecido no es la duración de reproducción calculada: Aspose.Slides usa el tipo de transición y el valor devuelto por [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) para determinar esa duración. Establecer un tipo de transición puede iniciar una duración, así que inspeccione primero la configuración original.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -449,9 +506,9 @@ presentation->Dispose();
 
 ## **Transición Morph**
 
-La transición Morph anima los cambios entre objetos en diapositivas consecutivas. Para crear un efecto Morph sencillo, clone una diapositiva, mueva o redimensione un objeto en el clon y aplique la transición Morph a la segunda diapositiva. Esto permite que los objetos correspondientes animen entre su estado original y modificado.
+La transición Morph anima los cambios entre objetos en diapositivas consecutivas. Para crear un efecto Morph sencillo, clone una diapositiva, mueva o redimensione un objeto en la copia y aplique la transición Morph a la segunda diapositiva. Esto proporciona a la transición los objetos correspondientes para animar entre sus estados original y modificado.
 
-El siguiente ejemplo crea una diapositiva con un rectángulo de texto, clona la diapositiva y cambia la posición y el tamaño del rectángulo en el clon. Luego selecciona Morph de la enumeración [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) para la segunda diapositiva. Abra el archivo guardado en un visor de presentaciones que admita Morph para ver el efecto durante la presentación.
+El ejemplo siguiente crea una diapositiva con un rectángulo de texto, clona la diapositiva y cambia la posición y el tamaño del rectángulo en la copia. Luego selecciona Morph de la enumeración [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) para la segunda diapositiva. Abra el archivo guardado en un visor de presentaciones que admita Morph para ver el efecto durante una presentación.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -461,7 +518,7 @@ El siguiente ejemplo crea una diapositiva con un rectángulo de texto, clona la 
 #include <DOM/IAutoShape.h>
 #include <DOM/IShape.h>
 #include <DOM/IShapeCollection.h>
-#include <DOM/ITextFrame>
+#include <DOM/ITextFrame.h>
 #include <DOM/ShapeType.h>
 #include <DOM/SlideShowTransition/TransitionType.h>
 #include <Export/SaveFormat.h>
@@ -499,7 +556,7 @@ La enumeración [TransitionMorphType](https://reference.aspose.com/slides/cpp/as
 - [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) anima el texto emparejando palabras cuando sea posible.
 - [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) anima el texto emparejando caracteres cuando sea posible.
 
-Llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con Morph antes de acceder a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). El valor proporciona luego la interfaz [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), cuyo método [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) selecciona el modo de emparejamiento.
+Llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con Morph antes de acceder a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). El valor luego proporciona la interfaz [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), cuyo método [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) selecciona el modo de emparejamiento.
 
 Este ejemplo abre la presentación creada en la sección anterior y configura la segunda diapositiva para usar animación Morph basada en palabras.
 
@@ -549,7 +606,7 @@ presentation->Dispose();
 
 ## **Establecer efectos de transición**
 
-Algunas transiciones exponen opciones adicionales, como dirección o si el efecto comienza desde una pantalla negra. Las opciones disponibles dependen del tipo de transición seleccionado. Establezca primero el tipo y luego use la interfaz apropiada devuelta por [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
+Algunas transiciones exponen opciones adicionales, como dirección o si el efecto comienza desde una pantalla negra. Las opciones disponibles dependen del tipo de transición seleccionado. Establezca el tipo primero, luego use la interfaz apropiada devuelta por [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
 
 El siguiente ejemplo aplica una transición Cut a la primera diapositiva de `input.pptx`. Llama a [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) con `true` a través de [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) para que la transición comience desde una pantalla negra.
 
@@ -588,20 +645,20 @@ else
 presentation->Dispose();
 ```
 
-## **Preguntas frecuentes**
+## **FAQ**
 
 **¿Puedo controlar la velocidad de reproducción de una transición de diapositiva?**
 
-Sí. Prefiera [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) cuando necesite una duración exacta del efecto en milisegundos. Use [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) cuando sea suficiente una categoría predefinida de [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium o Fast, y no se haya establecido una duración explícita. Estas configuraciones controlan el efecto de transición independientemente del retardo de avance automático.
+Sí. Prefiera [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) cuando necesite una duración exacta del efecto en milisegundos. Use [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) cuando una categoría predefinida de [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) — Slow, Medium o Fast — sea suficiente y no se haya establecido una duración explícita. Estas configuraciones controlan el efecto de transición independientemente de la demora del avance automático.
 
 **¿Puedo adjuntar audio a una transición y hacer que se repita?**
 
-Sí. Asigne audio incrustado con [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), llame a [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) con StartSound de la enumeración [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), y habilite el bucle con [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). El audio se repite hasta el siguiente evento de sonido en la presentación.
+Sí. Asigne audio incrustado con [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), llame a [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) con StartSound de la enumeración [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), y habilite la repetición con [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). El audio se repite hasta el siguiente evento de sonido en la presentación.
 
-**¿Cuál es la forma más rápida de aplicar la misma transición a todas las diapositivas?**
+**¿Cuál es el método más rápido para aplicar la misma transición a todas las diapositivas?**
 
-Recorra la colección devuelta por el método [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) de la presentación y llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con el mismo valor para la transición de cada diapositiva. Establezca cualquier opción de temporización y efecto en el mismo bucle para mantener el comportamiento consistente en todas las diapositivas.
+Recorra la colección devuelta por el método [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) de la presentación y llame a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) con el mismo valor para cada transición de diapositiva. Establezca cualquier temporización y opciones de efecto en el mismo bucle para mantener el comportamiento coherente entre diapositivas.
 
-**¿Cómo puedo comprobar qué transición está actualmente establecida en una diapositiva?**
+**¿Cómo puedo comprobar qué transición está establecida actualmente en una diapositiva?**
 
-Llame a [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) sobre la transición devuelta por el método [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) de la diapositiva. Devuelve un valor de la enumeración [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None indica que no se ha aplicado ningún efecto de transición.
+Llame a [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) sobre la transición devuelta por el método [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) de la diapositiva. Devuelve un valor de la enumeración [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None significa que no se ha aplicado ningún efecto de transición.

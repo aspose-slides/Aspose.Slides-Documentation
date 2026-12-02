@@ -17,15 +17,15 @@ keywords:
 - prezentace
 - Python
 - Aspose.Slides
-description: "Aplikujte přechody snímků, nakonfigurujte automatické posunování snímků a přizpůsobte Morph a jiné efekty přechodů pomocí Aspose.Slides pro Python prostřednictvím .NET."
+description: "Použijte přechody snímků, nakonfigurujte automatické postupování snímků a upravte Morph a další efekty přechodů pomocí Aspose.Slides pro Python přes .NET."
 ---
 ## **Přehled**
 
-Přechody snímků určují, jak se snímky zobrazují během prezentace. S Aspose.Slides pro Python pomocí .NET můžete pro každý snímek zvolit efekt přechodu, nakonfigurovat postupování kliknutím myši nebo časovačem a upravit možnosti specifické pro daný efekt. Tento článek používá příklady v Pythonu k aplikaci přechodů, nastavení přesných délek trvání přechodu, správě načasování snímků a vytvoření přechodu Morph mezi dvěma snímky. Příklady také ukazují, jak uložit nastavení do souboru PPTX.
+Přechody snímků řídí, jak se snímky zobrazují během prezentace. S knihovnou Aspose.Slides pro Python přes .NET můžete pro každý snímek vybrat efekt přechodu, nastavit postupování kliknutím myši nebo časovačem a upravit možnosti specifické pro daný efekt. Tento článek používá příklady v Pythonu k použití přechodů, nastavení přesných délek přechodů, správě časování snímků a vytvoření přechodu Morph mezi dvěma snímky. Příklady také ukazují, jak uložit nastavení do souboru PPTX.
 
 ## **Přidání přechodu snímku**
 
-Pro aplikaci přechodu načtěte prezentaci pomocí třídy [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) a přistupte k vlastnosti snímku [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/). Nastavte její [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) a poté uložte prezentaci.
+Pro použití přechodu načtěte prezentaci pomocí třídy [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) a přistupte k vlastnosti [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/). Nastavte její [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/). Poté prezentaci uložte.
 
 Následující příklad použije přechod Circle na první snímek a přechod Comb na druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
 
@@ -42,11 +42,11 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least two slides.")
 ```
 
-## **Kolečkový přechod**
+## **Přechod Wheel**
 
-Vlastnost [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) třídy [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) určuje počet radiálních sektorů, které odhalují cílový snímek. Nastavte [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) přechodu snímku na WHEEL z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) před přístupem k [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) jako [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/).
+Vlastnost [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) třídy [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) určuje počet radiálních sektoru, které odhalí cílový snímek. Nastavte přechod snímku [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na WHEEL z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) před tím, než přistoupíte k [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) jako [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/).
 
-Tento příklad vytvoří dva identické páry snímků: černý snímek následovaný snímkem se zlatým obdélníkem. Cílové snímky používají počty paprsků 1 a 8, stejnou [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) a explicitní [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) 8 000 milisekund, aby byl rozdíl snadno pozorovatelný.
+Tento příklad vytvoří dva identické páry snímků: černý snímek následovaný snímkem se zlatým obdélníkem. Cílové snímky používají počet hub 1 a 8, stejnou [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) a explicitní [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) 8 000 ms, aby byl rozdíl snadno pozorovatelný.
 
 ```python
 import aspose.slides as slides
@@ -82,11 +82,45 @@ with slides.Presentation() as presentation:
     presentation.save("wheel-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Otevřete výstupní prezentaci v PowerPointu a spusťte prezentaci. Pokračujte ze snímku 1 na snímek 2 a pak ze snímku 3 na snímek 4. V přehrávání PowerPointu se ověřený počet paprsků 1 projeví jedním pootočením po směru hodinových ručiček; ověřený počet 8 odhalí snímek skrze osm radiálních sektorů najednou. Obsah cílových snímků a časování přechodu jsou identické, rozdíl je v počtu odhalovacích sektorů.
+Otevřete výstupní prezentaci v PowerPointu a spusťte prezentaci. Přesuňte se ze snímku 1 na snímek 2, poté ze snímku 3 na snímek 4. V přehrávání PowerPointu ověřený počet hub 1 odhalí snímek jedním po směru hodinových ručiček; ověřený počet 8 jej odhalí osmi radiálními sektory současně. Obsah cílového snímku a časování přechodu jsou identické, rozdíl je tedy v počtu odhalovacích sektorů.
 
-## **Postupné stmívání černou pomocí přechodu Reveal**
+## **Nastavení směru Flythrough a odrazu**
 
-Nastavte [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) přechodu cílového snímku na Reveal a potom nastavte [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) na objektu [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/). Příklad vytvoří tyrkysový zdrojový snímek a korálový cílový snímek, poté oba páry zduplikuje. Oba páry používají stejný dvousekundový přechod Reveal. Pouze druhý pár přechází černou.
+Na cílovém snímku nastavte přechod [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na [TransitionType.FLYTHROUGH](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) před tím, než přistoupíte k jeho [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) jako [FlyThroughTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/). Zvolený typ určuje, která nastavení jsou k dispozici. Nastavte [direction](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/direction/) na `IN` nebo `OUT` z [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitioninoutdirectiontype/), abyste zvolili směr pohybu. Aktivujte [has_bounce](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/has_bounce/), aby se k pohybu přidal odraz.
+
+Příklad vytvoří snímek s obdélníkem a snímek s kruhem, poté klonuje tento pár. Oba přechody používají vnitřní směr a trvají dvě sekundy. Pouze druhý má odraz.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    source = presentation.slides[0]
+    destination = presentation.slides.add_empty_slide(source.layout_slide)
+    source.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 50, 100, 240, 150)
+    destination.shapes.add_auto_shape(slides.ShapeType.ELLIPSE, 380, 200, 200, 200)
+
+    presentation.slides.add_clone(source)
+    destination_with_bounce = presentation.slides.add_clone(destination)
+
+    for slide, has_bounce in ((destination, False), (destination_with_bounce, True)):
+        transition = slide.slide_show_transition
+        transition.type = slides.slideshow.TransitionType.FLYTHROUGH
+        transition.duration = 2000
+
+        flythrough = transition.value
+        flythrough.direction = slides.slideshow.TransitionInOutDirectionType.IN
+        flythrough.has_bounce = has_bounce
+
+    presentation.save("flythrough.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Otevřete `flythrough.pptx` v PowerPointu a stiskněte **F5** pro spuštění prezentace. Přesuňte se ze snímku 1 na snímek 2 a uvidíte pohyb bez odrazu, poté ze snímku 3 na snímek 4 a uvidíte ho s odrazem. Statické obrázky snímků zobrazují pouze tvary v klidu.
+
+![Vedlejší přehrávání PowerPointu přechodu Flythrough dovnitř bez odrazu vlevo a s odrazem vpravo.](flythrough-bounce.gif)
+
+## **Přechod Fade skrz černou s Reveal přechodem**
+
+Nastavte přechod [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) cílového snímku na Reveal, poté nastavte [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) na vzniklém objektu [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/). Příklad vytvoří tyrkysový výchozí snímek a korálový cílový snímek, poté klonuje tento pár. Oba páry používají stejný dvosekundový Reveal přechod. Pouze druhý pár přechází skrz černou.
 
 ```python
 import aspose.slides as slides
@@ -123,23 +157,23 @@ with slides.Presentation() as presentation:
     presentation.save("reveal-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Otevřete `reveal-transitions.pptx` v PowerPointu a spusťte prezentaci. Pokračujte ze snímku 1 na snímek 2 a uvidíte, jak tyrkys přechází přímo na korál. Pak pokračujte ze snímku 3 na snímek 4. Obrazovka se na okamžik ztlumená k téměř černé, než se objeví korálový snímek. Oba snímky si zachovají původní barvy pozadí.
+Otevřete `reveal-transitions.pptx` v PowerPointu a spusťte prezentaci. Přesuňte se ze snímku 1 na snímek 2 a uvidíte, jak se tyrkysová barva přímo slévá s korálovou. Poté přejděte ze snímku 3 na snímek 4. Obrazovka se krátce ztmaví téměř na černou, než se objeví korálový snímek. Oba snímky zachovávají své původní barvy pozadí.
 
-Řádky níže zobrazují snímky z PowerPointu v půlsekundových intervalech. Porovnejte prostřední snímek v každém řádku, abyste viděli efekt nastavení.
+Níže uvedené řádky ukazují snímky z PowerPointu v půlsekundových intervalech. Porovnejte střední snímek v každém řádku, abyste viděli efekt nastavení.
 
-![Přehrávání v PowerPointu s vypnutým (nahoře) a zapnutým (dole) režimem through_black. Pouze spodní řada prochází téměř černou.](reveal-through-black.png)
+![Přehrávání PowerPointu s vypnutým through_black (nahoře) a zapnutým (dole). Pouze spodní řada prochází téměř černou.](reveal-through-black.png)
 
 ## **Přidání pokročilého přechodu snímku**
 
-Můžete nakonfigurovat, jak dlouho snímek zůstane na obrazovce a zda kliknutí myší posune prezentaci dál. Následující vlastnosti řídí toto chování:
+Můžete nastavit, jak dlouho snímek zůstává na obrazovce a zda kliknutí myší postoupí prezentaci. Následující vlastnosti řídí toto chování:
 
-- [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) umožňuje uživateli posunout prezentaci kliknutím.
-- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) umožňuje automatické posunutí.
-- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) určuje prodlevu před automatickým posunem v milisekundách.
+- [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) umožňuje divákovi postupovat kliknutím myši.
+- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) umožňuje automatické postupování.
+- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) určuje zpoždění před automatickým postupováním v milisekundách.
 
-Povolte jak kliknutí, tak časované posunutí, aby uživatel mohl pokračovat buď kliknutím, nebo čekáním na časovač. Pro použití jen časovače nastavte [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) na `False`. Prodleva řídí, kdy se prezentace posune; nenastavuje délku vizuálního efektu přechodu.
+Aktivujte jak kliknutí, tak časované postupování, aby divák mohl pokračovat kliknutím nebo čekat na časovač. Pokud chcete použít pouze časovač, nastavte [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) na `False`. Zpoždění určuje, kdy se prezentace posune dál; nenastavuje délku vizuálního efektu přechodu.
 
-Tento příklad přiřadí různé efekty prvním třem snímkům a povolí automatické posunutí po 3, 5 a 7 sekundách. Kliknutí myší mohou také posunout tyto snímky. Použijte soubor `input.pptx` s alespoň třemi snímky.
+Tento příklad přiřadí různé efekty k prvním třem snímkům a povolí automatické postupování po 3, 5 a 7 sekundách. Kliknutí myší mohou také posunout tyto snímky. Použijte soubor `input.pptx` s alespoň třemi snímky.
 
 ```python
 import aspose.slides as slides
@@ -169,9 +203,9 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least three slides.")
 ```
 
-Pro ověření, zda je časované posunutí povoleno, přečtěte [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). Uložená prodleva sama o sobě neznamená, že je časovač aktivní.
+Pro kontrolu, zda je časované postupování aktivní, přečtěte [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). Uchovaný časový posun sám o sobě neznamená, že je časovač aktivní.
 
-Další příklad otevře výše uložený soubor, nahlásí každý povolený časovač a zakáže automatické posunutí pro snímky s prodlevou větší než dvě sekundy. Pro tyto snímky povolí kliknutí myší a uloží aktualizovaná nastavení.
+Další příklad otevře výše uložený soubor, nahlásí každý povolený časovač a zakáže automatické postupování pro snímky s prodlevou delší než dvě sekundy. Pro tyto snímky povolí kliknutí myší a uloží aktualizovaná nastavení.
 
 ```python
 import aspose.slides as slides
@@ -190,27 +224,27 @@ with slides.Presentation("advanced-transitions.pptx") as presentation:
     presentation.save("adjusted-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Přesné řízení načasování přechodu**
+## **Přesná kontrola časování přechodu**
 
-Použijte [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) k určení přesné délky trvání efektu přechodu v milisekundách. Vlastnost [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) snímku poskytuje tato nastavení prostřednictvím [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/):
+Použijte [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/), abyste určili přesnou délku efektu přechodu v milisekundách. Vlastnost [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) snímku zpřístupňuje tato nastavení prostřednictvím [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/):
 
-| Property | Účel |
+| Vlastnost | Účel |
 | --- | --- |
-| [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Nastavuje délku trvání samotného efektu přechodu v milisekundách. |
-| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Určuje prodlevu před automatickým posunutím snímku v milisekundách. Pro aktivaci tohoto časovače povolte [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). |
-| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Výběr předdefinované rychlostní kategorie z [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM nebo FAST. Používá se, pokud není zadána přesná délka trvání. |
+| [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Nastavuje dobu trvání samotného efektu přechodu v milisekundách. |
+| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Nastavuje zpoždění před automatickým postupem snímku v milisekundách. Aktivujte [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/), aby se tento časovač spustil. |
+| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Vybere předdefinovanou kategorii rychlosti z [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM nebo FAST. Používá se, když není zadána přesná doba trvání. |
 
-[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) řídí pouze efekt přechodu; neurčuje, jak dlouho snímek zůstane viditelný. Automatickou prodlevu posunutí nastavte odděleně. Když není explicitně nastavená délka, Aspose.Slides určuje dobu trvání efektu z typu přechodu a hodnoty [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/).
+[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) ovládá jen efekt přechodu; neurčuje, jak dlouho snímek zůstává viditelný. Zpoždění automatického postupování nakonfigurujte odděleně. Když není nastavena explicitní doba trvání, Aspose.Slides určuje dobu trvání efektu na základě typu přechodu a hodnoty [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Samostatné pruhy identifikují 750 ms délku trvání přechodu a 5 000 ms nastavení automatického posunutí.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Samostatné pruhy identifikují dobu trvání přechodu 750 ms a nastavení automatického postupování 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*The shared example gives each slide a 750‑ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
+*Ukázkový příklad dává každému snímku Fade přechod o délce 750 ms a samostatně povoluje automatické postupování po 5 000 ms. Délka přechodu řídí efekt; postupování určuje, kdy snímek opustit. Tyto pruhy jsou schematickými nastaveními, nikoli měřeným kombinovaným časovým rozvrhem.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Použít stejnou délku trvání na všechny snímky**
+### **Použít stejnou dobu trvání na každý snímek**
 
-Pro konzistentní tempo použijte stejný efekt a přesnou délku trvání na každý snímek. Tento příklad načte `input.pptx`, vybere Fade z [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) a nastaví každému přechodu délku trvání 750 ms. Samostatně povolí automatické posunutí po 5 000 ms a zakáže posun kliknutím, poté výsledek uloží jako PPTX.
+Pro jednotné tempo použijte stejný efekt a přesnou dobu trvání na každý snímek. Tento příklad načte `input.pptx`, vybere Fade z [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), a nastaví každému přechodu dobu trvání 750 milisekund. Samostatně povolí automatické postupování po 5 000 ms a zakáže postupování kliknutím myši, poté výsledek uloží jako PPTX.
 
 ```python
 import aspose.slides as slides
@@ -221,7 +255,7 @@ with slides.Presentation("input.pptx") as presentation:
         transition.type = slides.slideshow.TransitionType.FADE
         transition.duration = 750
 
-        # Nastavte automatické posunování nezávisle na délce trvání efektu.
+        # Nastavte automatické postupování nezávisle na délce trvání efektu.
         transition.advance_after = True
         transition.advance_after_time = 5000
         transition.advance_on_click = False
@@ -229,9 +263,9 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("precise-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Nastavit různé délky trvání pro jednotlivé snímky**
+### **Nastavit různé doby trvání pro jednotlivé snímky**
 
-Různé snímky mohou mít různé délky trvání efektu. Například krátký přechod pro úvodní snímek a delší přechod pro úvod sekce. Tento příklad nastaví 500 ms pro první snímek a 1 200 ms pro druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
+Různé snímky mohou mít různé doby trvání efektu. Například použijte krátký přechod pro titulní snímek a delší pro úvod sekce. Tento příklad nastaví 500 milisekund pro první snímek a 1 200 milisekund pro druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
 
 ```python
 import aspose.slides as slides
@@ -253,13 +287,13 @@ with slides.Presentation("input.pptx") as presentation:
 
 ### **Koordinovat přechody s animovaným výstupem**
 
-Při přípravě [animated GIF](/slides/cs/python-net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/cs/python-net/export-to-html5/) nebo [video](/slides/cs/python-net/convert-powerpoint-to-video/) nastavte přesné délky trvání přechodů před exportem, aby odpovídaly zamýšlenému tempu. Například použijte 600 ms fade mezi scénami a upravte prodlevu posunu každého snímku samostatně, aby byl dostatek času na hlasový doprovod nebo obsah.
+Při přípravě [animated GIF](/slides/cs/python-net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/cs/python-net/export-to-html5/) nebo [video](/slides/cs/python-net/convert-powerpoint-to-video/) nastavte přesné časy přechodů před exportem, aby odpovídaly požadovanému tempu. Například použijte 600 ms fade mezi scénami a upravte zpoždění postupování každého snímku odděleně, aby byl dostatek času na jeho hlasový doprovod či obsah.
 
-Pro GIF a video koordinujte výstupní snímkovou frekvenci s délkou trvání efektu: 600 ms odpovídá 18 snímkům při 30 fps. V HTML5 povolte animované přechody v nastavení exportu. Zkontrolujte podporované efekty a možnosti načasování daného exportního formátu a náhledně ověřte synchronizaci.
+Pro GIF a video koordinujte výstupní snímkovou frekvenci s délkou efektu: 600 ms odpovídá 18 snímkům při 30 fps. V HTML5 povolte animované přechody v nastavení exportu. Zkontrolujte, jaké efekty a časové možnosti podporuje zvolený formát exportu, a předem si prohlédněte výstup, abyste potvrdili synchronizaci.
 
-### **Načíst existující délku trvání přechodu**
+### **Načíst existující dobu trvání přechodu**
 
-Před úpravou přechodu přečtěte [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/), abyste zjistili, zda je uložena explicitní hodnota. Hodnota `-1` znamená, že žádná explicitní délka není nastavena; ne­záporná hodnota udává uloženou délku v milisekundách. Nezadaná hodnota není vypočtená doba přehrávání: Aspose.Slides určuje délku na základě typu přechodu a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/). Nastavení typu přechodu může inicializovat délku, proto nejprve zkontrolujte původní nastavení.
+Před úpravou přechodu přečtěte [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/), abyste zjistili, zda je uložena explicitní hodnota. Hodnota `-1` znamená, že není nastavena žádná explicitní doba trvání; nezáporná hodnota udává uloženou dobu trvání v milisekundách. Nenastavená hodnota není vypočtená doba přehrávání: Aspose.Slides používá typ přechodu a [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/), aby tuto dobu určila. Nastavení typu přechodu může dobu trvání inicializovat, proto nejprve zkontrolujte původní nastavení.
 
 ```python
 import aspose.slides as slides
@@ -275,11 +309,11 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"Slide {slide.slide_number}: no explicit duration; timing depends on {transition.type} and {transition.speed}.")
 ```
 
-## **Morph přechod**
+## **Přechod Morph**
 
-Přechod Morph animuje změny mezi objekty na po sobě jdoucích snímcích. Pro vytvoření jednoduchého efektu Morph zduplikujte snímek, upravte pozici nebo velikost objektu na duplikátu a použijte přechod Morph na druhý snímek. Tím získáte animaci odpovídajících objektů mezi jejich původním a upraveným stavem.
+Přechod Morph animuje změny mezi objekty na po sobě jdoucích snímcích. Pro vytvoření jednoduchého efektu Morph klonujte snímek, přesuňte nebo změňte velikost objektu na klonu a použijte přechod Morph na druhý snímek. Přechod tak získá odpovídající objekty, které budou animovány mezi původním a upraveným stavem.
 
-Následující příklad vytvoří snímek s textovým obdélníkem, zduplikuje jej a změní pozici a velikost obdélníku na duplikátu. Pak pro druhý snímek vybere Morph z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/). Otevřete uložený soubor v prohlížeči prezentací, který podporuje Morph, a podívejte se na efekt během prezentace.
+Následující příklad vytvoří snímek s textovým obdélníkem, klonuje snímek a změní pozici a velikost obdélníku na klonu. Pak pro druhý snímek vybere Morph z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/). Otevřete uložený soubor v prohlížeči prezentací, který podporuje Morph, a sledujte efekt během prezentace.
 
 ```python
 import aspose.slides as slides
@@ -301,17 +335,15 @@ with slides.Presentation() as presentation:
     presentation.save("morph-transition.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Typy Morph přechodu**
+## **Typy přechodu Morph**
 
-Výčet [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) určuje, jak Morph mapuje a animuje obsah:
+Výčet [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) určuje, jak Morph spáruje a animuje obsah:
 
-- [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) zachází s každým tvarem jako s celým objektem.
-- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animuje text porovnáním slov, kde je to možné.
-- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animuje text porovnáním znaků, kde je to možné.
+- [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) považuje každou tvary za celý objekt.
+- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animuje text spárováním slov, kde je to možné.
+- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animuje text spárováním znaků, kde je to možné.
 
-Nastavte [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) přechodu na Morph před přístupem k jeho [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/). Hodnota pak poskytne objekt [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/), jehož vlastnost [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) vybírá režim mapování.
-
-Tento příklad otevře prezentaci vytvořenou v předchozí sekci a nastaví druhý snímek na animaci Morph založenou na slovech.
+Nastavte přechod [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na Morph před tím, než přistoupíte k jeho [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/). Hodnota pak poskytne objekt [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/), jehož vlastnost [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) vybírá režim párování.
 
 ```python
 import aspose.slides as slides
@@ -333,9 +365,9 @@ with slides.Presentation("morph-transition.pptx") as presentation:
 
 ## **Nastavit efekty přechodu**
 
-Některé přechody nabízejí další možnosti, například směr nebo zda efekt začíná z černé obrazovky. Dostupné možnosti závisí na zvoleném [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/). Nejprve nastavte typ a poté použijte příslušný objekt přechodu získaný z jeho [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/).
+Některé přechody poskytují další možnosti, jako je směr nebo zda efekt začíná od černé obrazovky. Dostupné možnosti závisí na zvoleném přechodu [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/). Nejprve nastavte typ a poté použijte odpovídající objekt přechodu z jeho [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/).
 
-Následující příklad použije přechod Cut na první snímek `input.pptx`. Nastaví [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) prostřednictvím [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/), aby přechod začínal z černé obrazovky.
+Následující příklad použije přechod Cut na první snímek `input.pptx`. Nastaví [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) přes [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/), aby přechod začínal od černé obrazovky.
 
 ```python
 import aspose.slides as slides
@@ -352,20 +384,20 @@ with slides.Presentation("input.pptx") as presentation:
         print("Cut transition options are unavailable.")
 ```
 
-## **Často kladené otázky**
+## **FAQ**
 
 **Mohu řídit rychlost přehrávání přechodu snímku?**
 
-Ano. Upřednostněte [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/), pokud potřebujete přesnou dobu trvání efektu v milisekundách. Použijte [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/), pokud stačí předdefinovaná kategorie [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM nebo FAST, a není nastaven explicitní čas. Tato nastavení řídí efekt přechodu nezávisle na prodlevě automatického posunu.
+Ano. Upřednostněte [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/), pokud potřebujete přesnou dobu trvání efektu v milisekundách. Použijte [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/), když stačí předdefinovaná kategorie [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/) — SLOW, MEDIUM nebo FAST — a není nastavena explicitní doba trvání. Tato nastavení řídí efekt přechodu nezávisle na zpoždění automatického postupování.
 
-**Mohu k přechodu připojit zvuk a nechat jej opakovat?**
+**Mohu k přechodu připojit audio a nechat ho smyčkovat?**
 
-Ano. Přiřaďte vložený zvuk k [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/), nastavte [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/) na START_SOUND z výčtu [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/) a povolte [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/). Zvuk se bude opakovat až do další zvukové události v prezentaci.
+Ano. Přiřaďte vložené audio k [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/), nastavte [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/) na START_SOUND z výčtu [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/), a aktivujte [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/). Audio bude smyčkovat až do dalšího zvukového události v prezentaci.
 
-**Jaký je nejrychlejší způsob, jak aplikovat stejný přechod na všechny snímky?**
+**Jaký je nejrychlejší způsob, jak aplikovat stejný přechod na každý snímek?**
 
-Procházejte kolekci [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) prezentace a nastavte každému snímku přechod [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na stejnou hodnotu. V tomtéž cyklu nastavte jakékoli časování a možnosti efektu, aby chování zůstalo konzistentní napříč snímky.
+Procházejte kolekci [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) prezentace a nastavte každému snímku přechod [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) na stejnou hodnotu. V tomtéž cyklu nastavte i časování a možnosti efektu, aby chování bylo napříč snímky konzistentní.
 
-**Jak mohu zjistit, který přechod je aktuálně nastaven na snímku?**
+**Jak mohu zjistit, který přechod je na snímku aktuálně nastaven?**
 
-Přečtěte si vlastnost [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) z [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) snímku. Vrátí hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/); NONE znamená, že není aplikován žádný přechod.
+Přečtěte vlastnost [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) ze [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) snímku. Vrátí hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/); NONE znamená, že žádný efekt přechodu není aplikován.

@@ -1,15 +1,15 @@
 ---
-title: Zarządzaj przejściami slajdów w prezentacjach przy użyciu PHP
+title: Zarządzanie przejściami slajdów w prezentacjach przy użyciu PHP
 linktitle: Przejście slajdu
 type: docs
 weight: 80
 url: /pl/php-java/slide-transition/
 keywords:
 - przejście slajdu
-- dodaj przejście slajdu
-- zastosuj przejście slajdu
+- dodawanie przejścia slajdu
+- stosowanie przejścia slajdu
 - zaawansowane przejście slajdu
-- przejście Morph
+- przejście morph
 - typ przejścia
 - efekt przejścia
 - PowerPoint
@@ -17,17 +17,17 @@ keywords:
 - prezentacja
 - PHP
 - Aspose.Slides
-description: "Zastosuj przejścia slajdów, skonfiguruj automatyczne przechodzenie slajdów oraz dostosuj Morph i inne efekty przejść przy użyciu Aspose.Slides dla PHP via Java."
+description: "Zastosuj przejścia slajdów, skonfiguruj automatyczne przechodzenie slajdów oraz dostosuj Morph i inne efekty przejść za pomocą Aspose.Slides for PHP via Java."
 ---
 ## **Przegląd**
 
-Przejścia slajdów kontrolują sposób wyświetlania slajdów podczas pokazu slajdów. Dzięki Aspose.Slides for PHP via Java możesz wybrać efekt przejścia dla każdego slajdu, skonfigurować przechodzenie po kliknięciu myszy lub po upływie czasu oraz dostosować opcje specyficzne dla danego efektu. Ten artykuł używa przykładów PHP, aby zastosować przejścia, ustawić dokładne czasy trwania przejść, zarządzać czasem wyświetlania slajdów oraz stworzyć przejście Morph między dwoma slajdami. Przykłady także pokazują, jak zapisać ustawienia do pliku PPTX.
+Przejścia slajdów kontrolują sposób wyświetlania slajdów podczas pokazu slajdów. Dzięki Aspose.Slides for PHP via Java możesz wybrać efekt przejścia dla każdego slajdu, skonfigurować przechodzenie po kliknięciu myszy lub po upływie określonego czasu oraz dostosować opcje specyficzne dla danego efektu. W tym artykule użyto przykładów w PHP, aby zastosować przejścia, ustawić dokładny czas trwania przejścia, zarządzać czasem wyświetlania slajdu oraz utworzyć przejście Morph między dwoma slajdami. Przykłady pokazują także, jak zapisać ustawienia do pliku PPTX.
 
-## **Dodaj przejście slajdu**
+## **Dodawanie przejścia slajdu**
 
-Aby zastosować przejście, wczytaj prezentację przy użyciu klasy [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) i uzyskaj dostęp do ustawień przejścia slajdu za pomocą [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition). Użyj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) z wartością z wyliczenia [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), a następnie zapisz prezentację.
+Aby zastosować przejście, wczytaj prezentację za pomocą klasy [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) i uzyskaj dostęp do ustawień przejścia slajdu poprzez [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition). Użyj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) z wartością z wyliczenia [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), a następnie zapisz prezentację.
 
-Poniższy przykład stosuje przejście Circle na pierwszym slajdzie i przejście Comb na drugim. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
+Poniższy przykład stosuje przejście Circle do pierwszego slajdu i przejście Comb do drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
 
 ```php
 use aspose\slides\Presentation;
@@ -49,11 +49,11 @@ try {
 }
 ```
 
-## **Przejście kołowe**
+## **Przejście kołowe (Wheel Transition)**
 
-Metoda [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) kontroluje, ile promieniowych sektorów odsłania docelowy slajd. Użyj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType), aby wybrać Wheel z [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), a następnie wywołaj [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue), aby uzyskać dostęp do ustawień [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/).
+Metoda [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) określa, ile promieniowych sektorów odsłania docelowy slajd. Użyj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType), aby wybrać Wheel z [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), a następnie wywołaj [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue), aby uzyskać dostęp do ustawień [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/).
 
-Przykład tworzy dwie identyczne pary slajdów. Każda para zaczyna się od czarnego slajdu i kończy slajdem pokrytym złotym prostokątem. Slajd 2 używa jednego promienia, a slajd 4 używa ośmiu. Oba przejścia używają tej samej wolnej prędkości, ustawionej za pomocą [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), oraz wyraźnego czasu trwania 8 000 milisekund, ustawionego za pomocą [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration).
+Przykład tworzy dwie identyczne pary slajdów. Każda para zaczyna się od czarnego slajdu i kończy slajdem pokrytym złotym prostokątem. Slajd 2 używa jednego promienia, a slajd 4 używa ośmiu. Oba przejścia używają tej samej wolnej prędkości, ustawionej za pomocą [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), oraz wyraźnego czasu trwania 8 000 ms, ustawionego za pomocą [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration).
 
 ```php
 use aspose\slides\BackgroundType;
@@ -103,11 +103,54 @@ try {
 }
 ```
 
-Otwórz zapisany plik prezentacji w PowerPoint i uruchom pokaz slajdów. Przejdź z slajdu 1 do slajdu 2, aby zobaczyć pojedynczy, zgodny z ruchem wskazówek zegara, ruch. Następnie przejdź ze slajdu 3 do slajdu 4, aby zobaczyć osiem promieniowych sektorów odsłaniających ten sam prostokąt jednocześnie.
+Otwórz zapisaną prezentację w programie PowerPoint i uruchom pokaz slajdów. Przejdź z slajdu 1 do slajdu 2, aby zobaczyć pojedyncze, zgodne z ruchem wskazówek zegara, przejście. Następnie przejdź z slajdu 3 do slajdu 4, aby zobaczyć osiem promieniowych sektorów odsłaniających prostokąt jednocześnie.
 
-## **Zanikanie przez czarny ekran z przejściem Reveal**
+## **Ustawianie kierunku Flythrough i odbicia (Bounce)**
 
-Ustaw typ przejścia docelowego slajdu na Reveal, a następnie wywołaj [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) w jego ustawieniach [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/). Przykład tworzy niebieskozielony slajd źródłowy i koralowy slajd docelowy, a następnie klonuje oba. Każda para używa tego samego, dwusekundowego przejścia Reveal. Tylko druga para zanika poprzez czarny ekran.
+Na slajdzie docelowym wywołaj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) z `TransitionType::Flythrough` przed wywołaniem [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue), aby uzyskać dostęp do ustawień [FlyThroughTransition](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/). Wybrany typ określa, które ustawienia są dostępne. Przekaż `In` lub `Out` z [TransitionInOutDirectionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitioninoutdirectiontype/) do [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setDirection), aby wybrać kierunek ruchu. Przekaż `true` do [setBounce](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setBounce), aby dodać odbicie do ruchu.
+
+Przykład tworzy slajd z prostokątem i slajd z kołem, a następnie klonuje parę. Oba przejścia używają wewnętrznego kierunku i trwają dwie sekundy. Tylko drugie ma odbicie.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\TransitionInOutDirectionType;
+use aspose\slides\TransitionType;
+
+$presentation = new Presentation();
+try {
+    $source = $presentation->getSlides()->get_Item(0);
+    $destination = $presentation->getSlides()->addEmptySlide($source->getLayoutSlide());
+    $source->getShapes()->addAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+    $destination->getShapes()->addAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+    $presentation->getSlides()->addClone($source);
+    $destinationWithBounce = $presentation->getSlides()->addClone($destination);
+
+    foreach ([$destination, $destinationWithBounce] as $slide) {
+        $transition = $slide->getSlideShowTransition();
+        $transition->setType(TransitionType::Flythrough);
+        $transition->setDuration(2000);
+
+        $flythrough = $transition->getValue();
+        $flythrough->setDirection(TransitionInOutDirectionType::In);
+        $flythrough->setBounce($slide === $destinationWithBounce);
+    }
+
+    $presentation->save("flythrough.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Otwórz `flythrough.pptx` w programie PowerPoint i naciśnij **F5**, aby uruchomić pokaz slajdów. Przejdź z slajdu 1 do slajdu 2, aby zobaczyć ruch bez odbicia, a następnie z slajdu 3 do slajdu 4, aby zobaczyć go z odbiciem. Statyczne obrazy slajdów pokazują jedynie figury w stanie spoczynku.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Zanikanie do czerni z przejściem Reveal**
+
+Ustaw typ przejścia docelowego slajdu na Reveal, a następnie wywołaj [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) na ustawieniach [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/). Przykład tworzy niebieskozielony slajd źródłowy i koralowy slajd docelowy, a następnie klonuje oba. Każda para używa tego samego dwusekundowego przejścia Reveal. Tylko druga para zanika do czerni.
 
 ```php
 use aspose\slides\BackgroundType;
@@ -154,23 +197,23 @@ try {
 }
 ```
 
-Otwórz zapisany plik prezentacji w PowerPoint i uruchom pokaz slajdów. Przejdź ze slajdu 1 do slajdu 2, aby zobaczyć, jak niebieskozielony slajd płynnie przechodzi w koralowy. Następnie przejdź ze slajdu 3 do slajdu 4. Ekran na chwilę ciemnieje prawie do czerni, zanim pojawi się koralowy slajd. Oba slajdy zachowują swoje oryginalne kolory tła.
+Otwórz zapisaną prezentację w programie PowerPoint i uruchom pokaz slajdów. Przejdź z slajdu 1 do slajdu 2, aby zobaczyć, jak niebieskozielony płynnie przechodzi w koralowy. Następnie przejdź z slajdu 3 do slajdu 4. Ekran na chwilę przyciemnia się prawie do czerni, zanim pojawi się slajd koralowy. Oba slajdy zachowują pierwotne kolory tła.
 
-Poniższe wiersze pokazują klatki z PowerPoint w odstępach półsekundowych. Porównaj środkową klatkę w każdym wierszu, aby zobaczyć efekt.
+Wiersze poniżej pokazują klatki z programu PowerPoint w odstępach pół sekundy. Porównaj środkową klatkę w każdym wierszu, aby zobaczyć efekt.
 
-![Odtwarzanie PowerPoint z wyłączonym zanikiem przez czarny (góra) i włączonym (dolny). Tylko dolny wiersz przechodzi przez prawie czarny kolor.](reveal-through-black.png)
+![PowerPoint playback with fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
-## **Dodaj zaawansowane przejście slajdu**
+## **Dodawanie zaawansowanego przejścia slajdu**
 
 Możesz skonfigurować, jak długo slajd pozostaje na ekranie i czy kliknięcie myszy przechodzi do kolejnego slajdu. Następujące metody kontrolują to zachowanie:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) pozwala widzowi przejść dalej po kliknięciu myszy.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) umożliwia widzowi przejście po kliknięciu myszy.
 - [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) włącza automatyczne przechodzenie.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) określa opóźnienie przed automatycznym przejściem, w milisekundach.
 
-Włącz zarówno kliknięcie, jak i automatyczne przejście, aby widz mógł przejść dalej kliknięciem lub poczekać na timer. Aby używać tylko timera, przekaż `false` do [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Opóźnienie kontroluje, kiedy pokaz slajdów przechodzi dalej; nie ustawia ono czasu trwania wizualnego efektu przejścia.
+Włącz oba tryby – kliknięcie i automatyczne – aby widz mógł przejść po kliknięciu lub poczekać na timer. Aby używać tylko timera, przekaż `false` do [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Opóźnienie kontroluje, kiedy pokaz slajdów przechodzi dalej; nie ustawia ono czasu trwania wizualnego efektu przejścia.
 
-Ten przykład przypisuje różne efekty do pierwszych trzech slajdów i włącza automatyczne przechodzenie po 3, 5 i 7 sekundach, odpowiednio. Kliknięcia myszy również mogą przechodzić te slajdy. Użyj pliku `input.pptx` z co najmniej trzema slajdami.
+Ten przykład przypisuje różne efekty do pierwszych trzech slajdów i włącza automatyczne przechodzenie po 3, 5 i 7 sekundach, odpowiednio. Kliknięcia myszy również mogą przechodzić te slajdy. Użyj pliku `input.pptx` zawierającego co najmniej trzy slajdy.
 
 ```php
 use aspose\slides\Presentation;
@@ -207,9 +250,9 @@ try {
 }
 ```
 
-Aby sprawdzić, czy automatyczne przechodzenie jest włączone, wywołaj [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Przechowywane opóźnienie samo w sobie nie wskazuje, że timer jest aktywny.
+Aby sprawdzić, czy automatyczne przechodzenie jest włączone, wywołaj [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Przechowywane samo opóźnienie nie oznacza, że timer jest aktywny.
 
-Następny przykład otwiera powyżej zapisany plik, raportuje każdy włączony timer i wyłącza automatyczne przechodzenie dla slajdów z opóźnieniem większym niż dwie sekundy. Włącza kliknięcia myszy dla tych slajdów i zapisuje zaktualizowane ustawienia.
+Następny przykład otwiera powyżej zapisaną plik, zgłasza każdy włączony timer i wyłącza automatyczne przechodzenie dla slajdów z opóźnieniem większym niż dwie sekundy. Włącza kliknięcia myszy dla tych slajdów i zapisuje zaktualizowane ustawienia.
 
 ```php
 use aspose\slides\Presentation;
@@ -237,27 +280,27 @@ try {
 }
 ```
 
-## **Precyzyjna kontrola czasu przejścia**
+## **Dokładna kontrola czasu przejścia**
 
-Użyj [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration), aby określić dokładną długość efektu przejścia w milisekundach. Metoda [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu udostępnia te ustawienia za pośrednictwem [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
+Użyj [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration), aby określić dokładną długość efektu przejścia w milisekundach. Metoda [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu udostępnia te ustawienia poprzez [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
 
 | Metoda | Cel |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | Ustawia czas trwania samego efektu przejścia, w milisekundach. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Ustawia opóźnienie przed automatycznym przejściem slajdu, w milisekundach. Przekaż `true` do [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter), aby aktywować ten timer. |
-| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | Wybiera predefiniowaną kategorię prędkości z [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium lub Fast. Jest używana, gdy nie określono dokładnego czasu trwania. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Ustawia opóźnienie przed automatycznym przejściem slajdu, w milisekundach. Przekaż `true` do [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter), aby aktywować timer. |
+| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | Wybiera jedną z predefiniowanych kategorii prędkości z [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium lub Fast. Używana, gdy nie podano dokładnego czasu trwania. |
 
-[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) kontroluje tylko efekt przejścia; nie ustala, jak długo slajd pozostaje widoczny. Skonfiguruj oddzielnie opóźnienie automatycznego przechodzenia. Gdy nie ustawiono wyraźnego czasu trwania, Aspose.Slides określa czas trwania efektu na podstawie typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed).
+[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) kontroluje wyłącznie efekt przejścia; nie określa, jak długo slajd pozostaje widoczny. Opóźnienie automatycznego przejścia konfiguruje się osobno. Gdy nie ustawiono wyraźnego czasu trwania, Aspose.Slides określa czas trwania efektu na podstawie typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Oddzielne słupki wskazują czas trwania przejścia 750‑ms i ustawienie automatycznego przechodzenia 5 000‑ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Udostępniony przykład nadaje każdemu slajdowi przejście Fade o czasie 750 ms i oddzielnie włącza automatyczne przejście po 5 000 ms. Czas trwania przejścia kontroluje efekt; przejście kontroluje, kiedy opuścić slajd. Te słupki to schematyczne ustawienia, a nie zmierzona połączona oś czasu.*
+*The shared example gives each slide a 750‑ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Zastosuj ten sam czas trwania dla każdego slajdu**
+### **Zastosowanie tego samego czasu trwania do każdego slajdu**
 
-Aby zapewnić jednolite tempo, zastosuj ten sam efekt i dokładny czas trwania dla każdego slajdu. Ten przykład wczytuje `input.pptx`, wybiera Fade z [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) i nadaje każdemu przejściu czas trwania 750 milisekund. Oddzielnie włącza automatyczne przechodzenie po 5 000 milisekundach i wyłącza przechodzenie po kliknięciu myszy, po czym zapisuje wynik jako PPTX.
+Aby uzyskać jednolitą dynamikę, zastosuj ten sam efekt i dokładny czas trwania do każdego slajdu. Ten przykład wczytuje `input.pptx`, wybiera Fade z [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) i nadaje każdemu przejściu czas trwania 750 ms. Oddzielnie włącza automatyczne przechodzenie po 5 000 ms i wyłącza przechodzenie po kliknięciu myszy, po czym zapisuje wynik jako PPTX.
 
 ```php
 use aspose\slides\Presentation;
@@ -284,9 +327,9 @@ try {
 }
 ```
 
-### **Ustaw różne czasy trwania dla poszczególnych slajdów**
+### **Ustawianie różnych czasów trwania dla poszczególnych slajdów**
 
-Różne slajdy mogą mieć różne czasy trwania efektu. Na przykład użyj krótkiego przejścia dla slajdu tytułowego i dłuższego przejścia dla wprowadzenia sekcji. Ten przykład ustawia 500 milisekund dla pierwszego slajdu i 1 200 milisekund dla drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
+Różne slajdy mogą mieć różne czasy trwania efektu. Na przykład użyj krótkiego przejścia dla slajdu tytułowego i dłuższego dla wprowadzenia sekcji. Ten przykład ustawia 500 ms dla pierwszego slajdu i 1 200 ms dla drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
 
 ```php
 use aspose\slides\Presentation;
@@ -313,15 +356,15 @@ try {
 }
 ```
 
-### **Skoordynuj przejścia z animowanym wyjściem**
+### **Koordynacja przejść z animowanym wyjściem**
 
-Podczas przygotowywania [animated GIF](/slides/pl/php-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/pl/php-java/export-to-html5/) lub [video](/slides/pl/php-java/convert-powerpoint-to-video/), ustaw dokładne czasy trwania przejść przed eksportem, aby dopasować je do zamierzonego tempa. Na przykład użyj przejścia zanikania 600 milisekund między scenami i dostosuj oddzielnie opóźnienie przechodzenia każdego slajdu, aby zapewnić czas na narrację lub treść.
+Przy przygotowywaniu [animated GIF](/slides/pl/php-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/pl/php-java/export-to-html5/), lub [video](/slides/pl/php-java/convert-powerpoint-to-video/), ustaw dokładne czasy trwania przejść przed eksportem, aby dopasować je do zamierzonego tempa. Na przykład użyj 600‑msowego zaniku między scenami i osobno dostosuj opóźnienie przejścia każdego slajdu, aby zapewnić czas na narrację lub zawartość.
 
-Dla GIF i wideo, skoordynuj częstotliwość klatek wyjściowych z czasem trwania efektu: 600 ms odpowiada 18 klatkom przy 30 klatkach na sekundę. W HTML5 włącz animowane przejścia w ustawieniach eksportu. Sprawdź, jakie efekty i opcje synchronizacji obsługuje wybrany format eksportu, i podejrzyj wynik, aby potwierdzić synchronizację.
+Dla GIF‑ów i wideo skoordynuj liczbę klatek na sekundę z czasem trwania efektu: 600 ms odpowiada 18 klatkom przy 30 fps. W HTML5 włącz animowane przejścia w ustawieniach eksportu. Sprawdź, które efekty i opcje czasu są obsługiwane przez wybrany format eksportu i zweryfikuj wyjście, aby potwierdzić synchronizację.
 
-### **Odczytaj istniejący czas trwania przejścia**
+### **Odczyt istniejącego czasu trwania przejścia**
 
-Wywołaj [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) przed modyfikacją przejścia, aby określić, czy zapisano wyraźną wartość. Wartość `-1` oznacza, że nie ustawiono explicitnego czasu trwania; wartość nieujemna określa zapisany czas trwania w milisekundach. Nieustawiona wartość nie jest obliczonym czasem odtwarzania: Aspose.Slides używa typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed), aby określić ten czas. Ustawienie typu przejścia może zainicjować czas trwania, więc najpierw sprawdź pierwotne ustawienia.
+Wywołaj [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) przed modyfikacją przejścia, aby sprawdzić, czy zapisano wyraźną wartość. Wartość `-1` oznacza, że nie ustawiono czasu trwania; nieujemna wartość określa zapisany czas w milisekundach. Nieustawiona wartość nie jest obliczonym czasem odtworzenia: Aspose.Slides używa typu przejścia i wartości [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) do określenia tego czasu. Ustawienie typu przejścia może zainicjować czas trwania, więc najpierw sprawdź oryginalne ustawienia.
 
 ```php
 use aspose\slides\Presentation;
@@ -346,9 +389,9 @@ try {
 
 ## **Przejście Morph**
 
-Przejście Morph animuje zmiany między obiektami na kolejnych slajdach. Aby stworzyć prosty efekt Morph, sklonuj slajd, przemieść lub zmień rozmiar obiektu na klonie i zastosuj przejście Morph do drugiego slajdu. Daje to przejściu odpowiednie obiekty do animacji między ich pierwotnym a zmodyfikowanym stanem.
+Przejście Morph animuje zmiany między obiektami na kolejnych slajdach. Aby utworzyć proste przejście Morph, sklonuj slajd, przesuń lub zmień rozmiar obiektu na klonie i zastosuj przejście Morph do drugiego slajdu. Dzięki temu przejście animuje odpowiadające sobie obiekty między stanem oryginalnym a zmodyfikowanym.
 
-Poniższy przykład tworzy slajd z prostokątem tekstowym, klonuje slajd i zmienia pozycję oraz rozmiar prostokąta na klonie. Następnie wybiera Morph z wyliczenia [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) dla drugiego slajdu. Otwórz zapisany plik w przeglądarce prezentacji obsługującej Morph, aby zobaczyć efekt podczas pokazu slajdów.
+Poniższy przykład tworzy slajd z prostokątem tekstowym, klonuje go i zmienia pozycję oraz rozmiar prostokąta w klonie. Następnie wybiera Morph z wyliczenia [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) dla drugiego slajdu. Otwórz zapisany plik w przeglądarce prezentacji obsługującej Morph, aby zobaczyć efekt w trakcie pokazu.
 
 ```php
 use aspose\slides\Presentation;
@@ -379,13 +422,15 @@ try {
 
 ## **Typy przejścia Morph**
 
-Wyliczenie [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) kontroluje, jak Morph dopasowuje i animuje treść:
+Wyliczenie [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) określa, jak Morph dopasowuje i animuje zawartość:
 
-- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) traktuje każdy kształt jako jeden obiekt.
-- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) animuje tekst, dopasowując słowa, jeśli to możliwe.
-- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) animuje tekst, dopasowując znaki, jeśli to możliwe.
+- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) traktuje każdy kształt jako cały obiekt.
+- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) animuje tekst, dopasowując słowa, gdzie to możliwe.
+- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) animuje tekst, dopasowując znaki, gdzie to możliwe.
 
-Użyj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType), aby wybrać Morph przed dostępem do [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). Uzyskana wartość zwraca obiekt [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/), którego metoda [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) wybiera tryb dopasowania.
+Użyj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType), aby wybrać Morph przed uzyskaniem [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). Uzyskana wartość zwraca obiekt [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/), którego metoda [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) wybiera tryb dopasowania.
+
+Ten przykład otwiera prezentację stworzoną w poprzedniej sekcji i konfiguruje drugi slajd, aby używał animacji Morph opartej na słowach.
 
 ```php
 use aspose\slides\Presentation;
@@ -414,11 +459,11 @@ try {
 }
 ```
 
-## **Ustaw efekty przejścia**
+## **Ustawianie efektów przejścia**
 
-Niektóre przejścia udostępniają dodatkowe opcje, takie jak kierunek lub czy efekt zaczyna się od czarnego ekranu. Dostępne opcje zależą od przejścia wybranego metodą [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). Najpierw ustaw typ, a następnie użyj odpowiedniego obiektu przejścia z [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
+Niektóre przejścia udostępniają dodatkowe opcje, takie jak kierunek lub to, czy efekt zaczyna się od czarnego ekranu. Dostępne opcje zależą od wybranego przejścia za pomocą [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). Najpierw ustaw typ, a następnie użyj odpowiedniego obiektu przejścia z [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
 
-Poniższy przykład stosuje przejście Cut do pierwszego slajdu pliku `input.pptx`. Wywołuje [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) poprzez [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/), aby przejście zaczynało się od czarnego ekranu.
+Poniższy przykład stosuje przejście Cut do pierwszego slajdu `input.pptx`. Wywołuje [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) poprzez [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/), aby przejście zaczynało się od czarnego ekranu.
 
 ```php
 use aspose\slides\Presentation;
@@ -446,16 +491,16 @@ try {
 
 **Czy mogę kontrolować prędkość odtwarzania przejścia slajdu?**
 
-Tak. Preferuj [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration), gdy potrzebny jest dokładny czas trwania efektu w milisekundach. Użyj [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), gdy wystarczy predefiniowana kategoria [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) — Slow, Medium lub Fast — i nie ustawiono explicitnego czasu trwania. Te ustawienia kontrolują efekt przejścia niezależnie od opóźnienia automatycznego przechodzenia.
+Tak. Preferuj [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration), gdy potrzebny jest dokładny czas trwania efektu w milisekundach. Użyj [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), gdy wystarczy predefiniowana kategoria [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium lub Fast, i nie ustawiono wyraźnego czasu trwania. Te ustawienia kontrolują efekt przejścia niezależnie od opóźnienia automatycznego przechodzenia.
 
-**Czy mogę dołączyć dźwięk do przejścia i sprawić, że będzie się powtarzać?**
+**Czy mogę dołączyć dźwięk do przejścia i ustawić jego pętlę?**
 
-Tak. Przypisz wbudowany dźwięk za pomocą [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), przekaż wartość StartSound z wyliczenia [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) do [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) i włącz [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) z wartością `true`. Dźwięk będzie się powtarzał aż do kolejnego zdarzenia dźwiękowego w pokazie slajdów.
+Tak. Przypisz osadzony dźwięk za pomocą [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), przekaż `StartSound` z wyliczenia [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) do [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) i włącz [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) z wartością `true`. Dźwięk będzie się powtarzał aż do kolejnego zdarzenia dźwiękowego w pokazie.
 
 **Jaki jest najszybszy sposób zastosowania tego samego przejścia do każdego slajdu?**
 
-Iteruj przez kolekcję [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) prezentacji i wywołaj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) z tą samą wartością dla przejścia każdego slajdu. Ustaw wszelkie opcje czasu i efektów w tej samej pętli, aby zachować spójne zachowanie we wszystkich slajdach.
+Iteruj kolekcję [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) prezentacji i wywołaj [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) z tą samą wartością dla przejścia każdego slajdu. Ustaw wszelkie opcje czasu i efektu w tej samej pętli, aby zachować spójne zachowanie we wszystkich slajdach.
 
 **Jak mogę sprawdzić, które przejście jest aktualnie ustawione na slajdzie?**
 
-Wywołaj [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) na wyniku [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu. Zwraca wartość z wyliczenia [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); None oznacza, że żadne przejście nie jest zastosowane.
+Wywołaj [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) na wyniku [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) slajdu. Zwróci ona wartość z wyliczenia [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); `None` oznacza, że żadne przejście nie jest zastosowane.

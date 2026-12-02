@@ -1,5 +1,5 @@
 ---
-title: Kelola Transisi Slide pada Presentasi dengan Java
+title: Kelola Transisi Slide dalam Presentasi Menggunakan Java
 linktitle: Transisi Slide
 type: docs
 weight: 80
@@ -9,7 +9,7 @@ keywords:
 - tambahkan transisi slide
 - terapkan transisi slide
 - transisi slide lanjutan
-- transisi morph
+- transisi Morph
 - tipe transisi
 - efek transisi
 - PowerPoint
@@ -17,15 +17,15 @@ keywords:
 - presentasi
 - Java
 - Aspose.Slides
-description: "Terapkan transisi slide, konfigurasikan kemajuan slide otomatis, dan sesuaikan transisi Morph serta efek transisi lainnya dengan Aspose.Slides untuk Java."
+description: "Terapkan transisi slide, konfigurasikan kemajuan slide otomatis, dan sesuaikan Morph serta efek transisi lainnya dengan Aspose.Slides untuk Java."
 ---
-## **Ikhtisar**
+## **Gambaran Umum**
 
-Transisi slide mengontrol bagaimana slide muncul selama pertunjukan slide. Dengan Aspose.Slides for Java, Anda dapat memilih efek transisi untuk setiap slide, mengonfigurasi kemajuan melalui klik mouse atau timer, dan menyesuaikan opsi yang spesifik untuk suatu efek. Artikel ini menggunakan contoh Java untuk menerapkan transisi, mengatur durasi transisi yang tepat, mengelola timing slide, dan membuat transisi Morph antara dua slide. Contoh-contoh tersebut juga menunjukkan cara menyimpan pengaturan ke file PPTX.
+Transisi slide mengontrol bagaimana slide muncul selama pertunjukan slide. Dengan Aspose.Slides for Java, Anda dapat memilih efek transisi untuk setiap slide, mengonfigurasi kemajuan dengan klik mouse atau timer, dan menyesuaikan opsi khusus efek. Artikel ini menggunakan contoh Java untuk menerapkan transisi, mengatur durasi transisi yang tepat, mengelola waktu slide, dan membuat transisi Morph antara dua slide. Contoh-contoh tersebut juga menunjukkan cara menyimpan pengaturan ke file PPTX.
 
 ## **Menambahkan Transisi Slide**
 
-Untuk menerapkan transisi, muat presentasi dengan kelas [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) dan akses pengaturan transisi slide melalui [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Gunakan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) dengan nilai dari enumerasi [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), kemudian simpan presentasi.
+Untuk menerapkan transisi, muat presentasi dengan kelas [Presentasi](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) dan akses pengaturan transisi slide melalui [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Gunakan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) dengan nilai dari enumerasi [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), lalu simpan presentasi.
 
 Contoh berikut menerapkan transisi Circle pada slide pertama dan transisi Comb pada slide kedua. Gunakan file `input.pptx` dengan setidaknya dua slide.
 
@@ -47,11 +47,11 @@ try {
 }
 ```
 
-## **Transisi Roda**
+## **Transisi Wheel**
 
-Metode [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) pada [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) mengontrol jumlah sektor radial yang mengungkap slide tujuan. Atur tipe transisi slide menjadi Wheel dari [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) menggunakan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) sebelum mengakses [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) sebagai [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/).
+Metode [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) dari [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) mengontrol jumlah sektor radial yang mengungkap slide tujuan. Atur jenis transisi slide ke Wheel dari [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) menggunakan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) sebelum mengakses [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) sebagai [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/).
 
-Contoh ini membuat dua pasang slide identik: slide hitam diikuti oleh slide dengan persegi panjang emas. Slide tujuan menggunakan jumlah spoke 1 dan 8, dengan kecepatan yang sama diatur melalui [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) dan durasi eksplisit 8.000 milidetik yang diatur melalui [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) untuk memudahkan pengamatan perbedaannya.
+Contoh ini membuat dua pasang slide yang identik: slide hitam diikuti oleh slide dengan persegi panjang emas. Slide tujuan menggunakan jumlah spoke 1 dan 8, dengan kecepatan yang sama ditetapkan melalui [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) dan durasi eksplisit 8.000 milidetik ditetapkan melalui [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) untuk memudahkan mengamati perbedaannya.
 
 ```java
 import java.awt.Color;
@@ -94,11 +94,50 @@ try {
 }
 ```
 
-Buka presentasi output di PowerPoint dan jalankan pertunjukan slide. Lanjutkan dari slide 1 ke slide 2, lalu dari slide 3 ke slide 4. Pada pemutaran PowerPoint, jumlah spoke yang diverifikasi 1 mengungkap slide dengan satu sapuan searah jarum jam; jumlah 8 mengungkapnya melalui delapan sektor radial secara bersamaan. Konten tujuan dan timing transisi identik, sehingga perbedaannya hanya pada jumlah sektor pengungkapan.
+Buka presentasi keluaran di PowerPoint dan jalankan pertunjukan slide. Majukan dari slide 1 ke slide 2, lalu dari slide 3 ke slide 4. Pada pemutaran PowerPoint, jumlah spoke terverifikasi 1 mengungkap slide dengan satu sapuan searah jarum jam; jumlah 8 mengungkapnya melalui delapan sektor radial secara bersamaan. Konten tujuan dan timing transisi identik, jadi perbedaannya terletak pada jumlah sektor pengungkapan.
+
+## **Atur Arah Flythrough dan Pantulan**
+
+Pada slide tujuan, panggil [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) dengan `TransitionType.Flythrough` sebelum mem-cast hasil [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) ke [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/). Tipe yang dipilih menentukan pengaturan yang tersedia. Berikan `In` atau `Out` dari [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) ke [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) untuk memilih arah pergerakan. Berikan `true` ke [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) untuk menambahkan pantulan pada pergerakan.
+
+Contoh membuat slide dengan persegi panjang dan slide dengan lingkaran, lalu menggandakan pasangan tersebut. Kedua transisi menggunakan arah masuk dan berdurasi dua detik. Hanya yang kedua yang memiliki pantulan.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Buka `flythrough.pptx` di PowerPoint dan tekan **F5** untuk memulai pertunjukan slide. Majukan dari slide 1 ke slide 2 untuk melihat pergerakan tanpa pantulan, lalu dari slide 3 ke slide 4 untuk melihatnya dengan pantulan. Gambar statis slide hanya menampilkan bentuk dalam keadaan diam.
+
+![Pemutaran PowerPoint berdampingan dari transisi Flythrough ke dalam tanpa pantulan di kiri dan dengan pantulan di kanan.](flythrough-bounce.gif)
 
 ## **Fade Through Black dengan Transisi Reveal**
 
-Atur tipe transisi slide tujuan menjadi Reveal, lalu panggil [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) pada pengaturan [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/). Contoh ini membuat slide sumber berwarna teal dan slide tujuan berwarna coral, kemudian menggandakan keduanya. Setiap pasang menggunakan transisi Reveal dua detik yang sama. Hanya pasang kedua yang melakukan fade melalui hitam.
+Atur jenis transisi slide tujuan ke Reveal, lalu panggil [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) pada pengaturan [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/). Contoh membuat slide sumber berwarna teal dan slide tujuan berwarna coral, lalu menggandakannya. Setiap pasangan menggunakan transisi Reveal dua detik yang sama. Hanya pasangan kedua yang melakukan fade melalui warna hitam.
 
 ```java
 import java.awt.Color;
@@ -142,23 +181,23 @@ try {
 }
 ```
 
-Buka presentasi yang disimpan di PowerPoint dan mulai pertunjukan slide. Lanjutkan dari slide 1 ke slide 2 untuk melihat teal memudar langsung ke coral. Kemudian lanjutkan dari slide 3 ke slide 4. Layar singkat menjadi hampir hitam sebelum slide coral muncul. Kedua slide tetap mempertahankan warna latar belakang aslinya.
+Buka presentasi yang disimpan di PowerPoint dan mulai pertunjukan slide. Majukan dari slide 1 ke slide 2 untuk melihat teal fade langsung ke coral. Kemudian majukan dari slide 3 ke slide 4. Layar sesaat menjadi hampir hitam sebelum slide coral muncul. Kedua slide tetap mempertahankan warna latar belakang aslinya.
 
 Baris di bawah ini menampilkan frame PowerPoint pada interval setengah detik. Bandingkan frame tengah di setiap baris untuk melihat efeknya.
 
-![Bar terpisah mengidentifikasi durasi transisi 750 ms dan pengaturan kemajuan otomatis 5.000 ms.](reveal-through-black.png)
+![Pemutaran PowerPoint dengan fade through black dinonaktifkan (atas) dan diaktifkan (bawah). Hanya baris bawah melewati hampir hitam.](reveal-through-black.png)
 
-## **Menambahkan Transisi Slide Tingkat Lanjut**
+## **Menambahkan Transisi Slide Lanjutan**
 
-Anda dapat mengonfigurasi berapa lama sebuah slide tetap di layar dan apakah klik mouse memajukan pertunjukan slide. Metode berikut mengontrol perilaku ini:
+Anda dapat mengonfigurasi berapa lama slide tetap di layar dan apakah klik mouse memajukan pertunjukan slide. Metode berikut mengontrol perilaku ini:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) memungkinkan penonton melanjutkan dengan mengklik mouse.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) memungkinkan penonton maju dengan mengklik mouse.
 - [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) mengaktifkan kemajuan otomatis.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) menentukan penundaan sebelum kemajuan otomatis, dalam milidetik.
 
-Aktifkan kedua kemajuan klik dan terjadwal agar penonton dapat melanjutkan dengan klik atau menunggu timer. Untuk menggunakan hanya timer, berikan `false` ke [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Penundaan mengontrol kapan pertunjukan slide melanjutkan; ini tidak mengatur durasi efek transisi visual.
+Aktifkan kedua kemajuan klik dan berwaktu agar penonton dapat melanjutkan dengan klik atau menunggu timer. Untuk hanya menggunakan timer, berikan `false` ke [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Penundaan mengontrol kapan pertunjukan slide maju; ia tidak menentukan durasi efek transisi visual.
 
-Contoh ini menetapkan efek yang berbeda pada tiga slide pertama dan mengaktifkan kemajuan otomatis setelah 3, 5, dan 7 detik masing‑masing. Klik mouse juga dapat memajukan slide‑slide ini. Gunakan file `input.pptx` dengan setidaknya tiga slide.
+Contoh ini menetapkan efek berbeda pada tiga slide pertama dan mengaktifkan kemajuan otomatis setelah 3, 5, dan 7 detik masing-masing. Klik mouse juga dapat memajukan slide ini. Gunakan file `input.pptx` dengan setidaknya tiga slide.
 
 ```java
 import com.aspose.slides.*;
@@ -193,9 +232,9 @@ try {
 }
 ```
 
-Untuk memeriksa apakah kemajuan terjadwal diaktifkan, panggil [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Penundaan yang tersimpan saja tidak menunjukkan bahwa timer aktif.
+Untuk memeriksa apakah kemajuan berwaktu diaktifkan, panggil [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Penundaan yang tersimpan sendiri tidak menunjukkan bahwa timer aktif.
 
-Contoh berikut membuka file yang disimpan di atas, melaporkan setiap timer yang diaktifkan, dan menonaktifkan kemajuan otomatis untuk slide dengan penundaan lebih dari dua detik. Ia mengaktifkan klik mouse untuk slide‑slide tersebut dan menyimpan pengaturan yang diperbarui.
+Contoh berikut membuka file yang disimpan di atas, melaporkan setiap timer yang diaktifkan, dan menonaktifkan kemajuan otomatis untuk slide dengan penundaan lebih dari dua detik. Ia mengaktifkan klik mouse untuk slide tersebut dan menyimpan pengaturan yang diperbarui.
 
 ```java
 import com.aspose.slides.*;
@@ -221,27 +260,27 @@ try {
 }
 ```
 
-## **Mengontrol Timing Transisi Secara Presisi**
+## **Mengontrol Waktu Transisi Secara Tepat**
 
-Gunakan [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) untuk menentukan panjang tepat efek transisi dalam milidetik. Metode [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) pada slide mengekspor pengaturan ini melalui [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
+Gunakan [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) untuk menentukan panjang tepat efek transisi dalam milidetik. Metode [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) slide mengekspos pengaturan ini melalui [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
 
 | Metode | Tujuan |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Mengatur durasi efek transisi itu sendiri, dalam milidetik. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Mengatur penundaan sebelum slide maju secara otomatis, dalam milidetik. Berikan `true` ke [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) untuk mengaktifkan timer ini. |
-| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Memilih kategori kecepatan terdefinisi dari [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium, atau Fast. Digunakan ketika durasi eksak tidak ditentukan. |
+| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Menetapkan durasi efek transisi itu sendiri, dalam milidetik. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Menetapkan penundaan sebelum slide maju secara otomatis, dalam milidetik. Berikan `true` ke [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) untuk mengaktifkan timer ini. |
+| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Memilih kategori kecepatan yang telah ditentukan dari [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium, atau Fast. Digunakan ketika durasi tepat tidak ditentukan. |
 
-[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) hanya mengontrol efek transisi; tidak menentukan berapa lama slide tetap terlihat. Konfigurasikan penundaan kemajuan otomatis secara terpisah. Ketika tidak ada durasi eksplisit yang ditetapkan, Aspose.Slides menentukan durasi efek dari tipe transisi dan nilai [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--).
+[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) mengontrol hanya efek transisi; ia tidak menentukan berapa lama slide tetap terlihat. Konfigurasikan penundaan kemajuan otomatis secara terpisah. Ketika tidak ada durasi eksplisit, Aspose.Slides menentukan durasi efek dari jenis transisi dan nilai [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Bar terpisah mengidentifikasi durasi transisi 750 ms dan pengaturan kemajuan otomatis 5.000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Bilah terpisah mengidentifikasi durasi transisi 750 ms dan pengaturan kemajuan otomatis 5.000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Contoh bersama memberikan setiap slide transisi Fade 750 ms dan secara terpisah mengaktifkan kemajuan otomatis pada 5.000 ms. Durasi transisi mengontrol efek; kemajuan mengontrol ketika meninggalkan slide. Bar ini adalah pengaturan skematis, bukan timeline gabungan yang terukur.*
+*Contoh bersama memberi setiap slide transisi Fade 750 ms dan secara terpisah mengaktifkan kemajuan otomatis pada 5.000 ms. Durasi transisi mengontrol efek; kemajuan mengontrol kapan meninggalkan slide. Bilah-bilah ini bersifat skematik, bukan timeline gabungan yang diukur.* 
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Terapkan Durasi yang Sama pada Setiap Slide**
 
-Untuk ritme yang konsisten, terapkan efek dan durasi tepat yang sama pada setiap slide. Contoh ini memuat `input.pptx`, memilih Fade dari [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), dan memberikan setiap transisi durasi 750 milidetik. Ia secara terpisah mengaktifkan kemajuan otomatis setelah 5.000 milidetik dan menonaktifkan kemajuan melalui klik mouse, kemudian menyimpan hasilnya sebagai PPTX.
+Untuk kecepatan konsisten, terapkan efek yang sama dan durasi tepat pada setiap slide. Contoh ini memuat `input.pptx`, memilih Fade dari [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), dan memberi setiap transisi durasi 750 milidetik. Ia secara terpisah mengaktifkan kemajuan otomatis setelah 5.000 milidetik dan menonaktifkan kemajuan dengan klik mouse, kemudian menyimpan hasilnya sebagai PPTX.
 
 ```java
 import com.aspose.slides.*;
@@ -265,7 +304,7 @@ try {
 }
 ```
 
-### **Atur Durasi Berbeda untuk Slide Individual**
+### **Atur Durasi Berbeda untuk Slide Individu**
 
 Slide yang berbeda dapat menggunakan durasi efek yang berbeda. Misalnya, gunakan transisi singkat untuk slide judul dan transisi lebih lama untuk pengantar bagian. Contoh ini menetapkan 500 milidetik untuk slide pertama dan 1.200 milidetik untuk slide kedua. Gunakan file `input.pptx` dengan setidaknya dua slide.
 
@@ -294,13 +333,13 @@ try {
 
 ### **Koordinasikan Transisi dengan Output Animasi**
 
-Saat menyiapkan [animated GIF](/slides/id/java/convert-powerpoint-to-animated-gif/), [presentasi HTML5](/slides/id/java/export-to-html5/), atau [video](/slides/id/java/convert-powerpoint-to-video/), atur durasi transisi yang tepat sebelum ekspor untuk mencocokkan kecepatan yang diinginkan. Misalnya, gunakan fade 600 ms antara adegan, dan sesuaikan penundaan kemajuan setiap slide secara terpisah untuk memberi waktu pada narasi atau kontennya.
+Saat menyiapkan [animated GIF](/slides/id/java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/id/java/export-to-html5/), atau [video](/slides/id/java/convert-powerpoint-to-video/), atur durasi transisi yang tepat sebelum mengekspor agar sesuai dengan ritme yang diinginkan. Misalnya, gunakan fade 600 milidetik antara adegan, dan sesuaikan penundaan kemajuan tiap slide secara terpisah untuk memberi waktu narasi atau kontennya.
 
-Untuk GIF dan video, koordinasikan frame rate output dengan durasi efek: 600 ms bersesuaian dengan 18 frame pada 30 fps. Di HTML5, aktifkan transisi animasi dalam pengaturan ekspor. Periksa efek dan opsi timing yang didukung oleh format ekspor yang dipilih, dan pratinjau output untuk memastikan sinkronisasi.
+Untuk GIF dan video, koordinasikan frame rate output dengan durasi efek: 600 milidetik setara dengan 18 frame pada 30 fps. Pada HTML5, aktifkan transisi animasi dalam pengaturan ekspor. Periksa efek dan opsi waktu yang didukung format ekspor yang dipilih, dan pratinjau output untuk memastikan sinkronisasi.
 
 ### **Baca Durasi Transisi yang Ada**
 
-Panggil [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) sebelum memodifikasi transisi untuk menentukan apakah nilai eksplisit tersimpan. Nilai `-1` berarti tidak ada durasi eksplisit yang diatur; nilai non‑negatif menentukan durasi yang tersimpan dalam milidetik. Nilai yang tidak diatur bukan durasi pemutaran yang dihitung: Aspose.Slides menggunakan tipe transisi dan nilai [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) untuk menentukan durasi tersebut. Menetapkan tipe transisi dapat menginisialisasi durasi, jadi periksa pengaturan asli terlebih dahulu.
+Panggil [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) sebelum mengubah transisi untuk menentukan apakah nilai eksplisit disimpan. Nilai `-1` berarti tidak ada durasi eksplisit yang diatur; nilai non-negatif menentukan durasi yang disimpan dalam milidetik. Nilai yang tidak disetel bukan durasi pemutaran yang dihitung: Aspose.Slides menggunakan jenis transisi dan nilai [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) untuk menentukan durasi tersebut. Menetapkan jenis transisi dapat menginisialisasi durasi, jadi periksa pengaturan asli terlebih dahulu.
 
 ```java
 import com.aspose.slides.*;
@@ -324,9 +363,9 @@ try {
 
 ## **Transisi Morph**
 
-Transisi Morph menganimasikan perubahan antar objek pada slide berurutan. Untuk membuat efek Morph sederhana, gandakan sebuah slide, pindahkan atau ubah ukuran objek pada salinan, dan terapkan transisi Morph pada slide kedua. Ini memberi transisi objek‑objek yang bersangkutan untuk dianimasikan antara keadaan asli dan yang dimodifikasi.
+Transisi Morph menganimasikan perubahan antara objek pada slide berurutan. Untuk membuat efek Morph sederhana, gandakan sebuah slide, pindahkan atau ubah ukuran objek pada salinan, dan terapkan transisi Morph pada slide kedua. Ini memberi transisi objek terkait untuk dianimasikan antara keadaan asli dan yang dimodifikasi.
 
-Contoh berikut membuat slide dengan persegi panjang teks, menggandakan slide tersebut, dan mengubah posisi serta ukuran persegi panjang pada salinan. Kemudian ia memilih Morph dari enumerasi [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) untuk slide kedua. Buka file yang disimpan di penampil presentasi yang mendukung Morph untuk melihat efek selama pertunjukan slide.
+Contoh berikut membuat slide dengan persegi panjang teks, menggandakan slide tersebut, dan mengubah posisi serta ukuran persegi panjang pada salinan. Kemudian ia memilih Morph dari enumerasi [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) untuk slide kedua. Buka file yang disimpan dalam penampil presentasi yang mendukung Morph untuk melihat efek selama pertunjukan slide.
 
 ```java
 import com.aspose.slides.*;
@@ -352,15 +391,15 @@ try {
 }
 ```
 
-## **Jenis‑jenis Transisi Morph**
+## **Jenis Transisi Morph**
 
 Enumerasi [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) mengontrol cara Morph mencocokkan dan menganimasikan konten:
 
 - [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) memperlakukan setiap bentuk sebagai satu objek keseluruhan.
-- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) menganimasikan teks dengan mencocokkan kata‑kata bila memungkinkan.
+- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) menganimasikan teks dengan mencocokkan kata bila memungkinkan.
 - [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) menganimasikan teks dengan mencocokkan karakter bila memungkinkan.
 
-Gunakan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) untuk memilih Morph sebelum mengakses [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--). Nilai tersebut kemudian menyediakan antarmuka [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/), yang metode [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-)‑nya memilih mode pencocokan.
+Gunakan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) untuk memilih Morph sebelum mengakses [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--). Nilai tersebut kemudian memberikan antarmuka [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/), yang metode [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-)‑nya memilih mode pencocokan.
 
 Contoh ini membuka presentasi yang dibuat pada bagian sebelumnya dan mengonfigurasi slide kedua untuk menggunakan animasi Morph berbasis kata.
 
@@ -391,7 +430,7 @@ try {
 
 ## **Atur Efek Transisi**
 
-Beberapa transisi menyajikan opsi tambahan, seperti arah atau apakah efek dimulai dari layar hitam. Opsi yang tersedia bergantung pada transisi yang dipilih dengan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-). Atur tipe terlebih dahulu, lalu gunakan antarmuka yang tepat dari [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--).
+Beberapa transisi memperlihatkan opsi tambahan, seperti arah atau apakah efek dimulai dari layar hitam. Opsi yang tersedia bergantung pada transisi yang dipilih dengan [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-). Tetapkan tipe terlebih dahulu, lalu gunakan antarmuka yang sesuai dari [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--).
 
 Contoh berikut menerapkan transisi Cut pada slide pertama `input.pptx`. Ia memanggil [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) melalui [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) sehingga transisi dimulai dari layar hitam.
 
@@ -420,16 +459,16 @@ try {
 
 **Apakah saya dapat mengontrol kecepatan pemutaran transisi slide?**
 
-Ya. Lebih baik gunakan [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) ketika Anda memerlukan durasi efek yang tepat dalam milidetik. Gunakan [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) ketika kategori kecepatan yang telah ditentukan dalam [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/)—Slow, Medium, atau Fast—cukup dan tidak ada durasi eksplisit yang diatur. Pengaturan ini mengontrol efek transisi secara terpisah dari penundaan kemajuan otomatis.
+Ya. Pilih [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) ketika Anda memerlukan durasi efek yang tepat dalam milidetik. Gunakan [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) ketika kategori [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) yang telah ditentukan—Slow, Medium, atau Fast—cukup dan tidak ada durasi eksplisit yang diatur. Pengaturan ini mengontrol efek transisi secara independen dari penundaan kemajuan otomatis.
 
-**Apakah saya dapat melampirkan audio pada transisi dan membuatnya berulang?**
+**Apakah saya dapat melampirkan audio ke transisi dan membuatnya berulang?**
 
-Ya. Tetapkan audio tersemat dengan [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), berikan `StartSound` dari enumerasi [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) ke [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), dan aktifkan [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) dengan `true`. Audio akan berulang hingga terjadi peristiwa suara berikutnya dalam pertunjukan slide.
+Ya. Tetapkan audio tersemat dengan [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), berikan `StartSound` dari enumerasi [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) ke [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), dan aktifkan [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) dengan `true`. Audio akan berulang sampai peristiwa suara berikutnya dalam pertunjukan slide.
 
 **Apa cara tercepat untuk menerapkan transisi yang sama pada setiap slide?**
 
-Iterasi koleksi [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) pada presentasi dan panggil [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) dengan nilai yang sama untuk transisi tiap slide. Atur semua opsi timing dan efek dalam loop yang sama agar perilaku tetap konsisten di seluruh slide.
+Iterasikan koleksi [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) presentasi dan panggil [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) dengan nilai yang sama untuk setiap transisi slide. Tetapkan opsi waktu dan efek apa pun dalam loop yang sama untuk menjaga perilaku konsisten di seluruh slide.
 
-**Bagaimana saya dapat memeriksa transisi apa yang saat ini diterapkan pada sebuah slide?**
+**Bagaimana saya dapat memeriksa transisi mana yang saat ini diterapkan pada slide?**
 
-Panggil [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) pada hasil [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) slide. Ia mengembalikan nilai dari enumerasi [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); None berarti tidak ada efek transisi yang diterapkan.
+Panggil [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) pada hasil [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) slide. Ini mengembalikan nilai dari enumerasi [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); `None` berarti tidak ada efek transisi yang diterapkan.

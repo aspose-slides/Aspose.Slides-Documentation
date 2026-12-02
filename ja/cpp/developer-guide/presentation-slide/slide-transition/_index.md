@@ -1,33 +1,33 @@
 ---
-title: C++ を使用したプレゼンテーションのスライド トランジションの管理
-linktitle: スライド トランジション
+title: C++ を使用したプレゼンテーションのスライド遷移の管理
+linktitle: スライド遷移
 type: docs
 weight: 80
 url: /ja/cpp/slide-transition/
 keywords:
-- スライド トランジション
-- スライド トランジションの追加
-- スライド トランジションの適用
-- 高度なスライド トランジション
-- Morph トランジション
-- トランジション タイプ
-- トランジション 効果
+- スライド遷移
+- スライド遷移の追加
+- スライド遷移の適用
+- 高度なスライド遷移
+- Morph 遷移
+- 遷移タイプ
+- 遷移効果
 - PowerPoint
 - OpenDocument
 - プレゼンテーション
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++ を使用してスライド トランジションを適用し、自動スライド進行を構成し、Morph やその他のトランジション効果をカスタマイズします。"
+description: "Aspose.Slides for C++ を使用してスライド遷移を適用し、自動スライド進行を設定し、Morph やその他の遷移効果をカスタマイズします。"
 ---
 ## **概要**
 
-スライド トランジションは、スライドショー中にスライドが表示される方法を制御します。Aspose.Slides for C++ を使用すると、各スライドにトランジション効果を選択し、マウスクリックまたはタイマーによる進行を設定し、効果固有のオプションを調整できます。この記事では、C++ の例を使用してトランジションを適用し、正確なトランジション期間を設定し、スライドのタイミングを管理し、2 つのスライド間で Morph トランジションを作成します。また、設定を PPTX ファイルに保存する方法も示しています。
+スライド遷移は、スライドショー中にスライドがどのように表示されるかを制御します。Aspose.Slides for C++ を使用すると、各スライドに遷移効果を選択し、マウスクリックまたはタイマーによる進行を設定し、効果固有のオプションを調整できます。この記事では、C++ のサンプルを使って遷移を適用し、正確な遷移時間を設定し、スライドのタイミングを管理し、2 つのスライド間に Morph 遷移を作成する方法を紹介します。サンプルは設定を PPTX ファイルに保存する方法も示しています。
 
-## **スライド トランジションの追加**
+## **スライド遷移の追加**
 
-トランジションを適用するには、[Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) クラスでプレゼンテーションを読み込み、[get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) を介してスライドのトランジション設定にアクセスします。[set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) を [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) 列挙体の値で呼び出し、その後プレゼンテーションを保存します。
+遷移を適用するには、[Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) クラスでプレゼンテーションをロードし、[get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) でスライドの遷移設定にアクセスします。[set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) に [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) 列挙型から値を渡してから、プレゼンテーションを保存します。
 
-次の例は、最初のスライドに Circle トランジションを、2 番目のスライドに Comb トランジションを適用します。2 枚以上のスライドが含まれる `input.pptx` ファイルを使用してください。
+次の例は、最初のスライドに Circle 遷移を、2 番目のスライドに Comb 遷移を適用します。少なくとも 2 枚のスライドが含まれる `input.pptx` ファイルを使用してください。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -60,11 +60,11 @@ else
 presentation->Dispose();
 ```
 
-## **ホイール トランジション**
+## **ホイール遷移**
 
-[set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) メソッドは、[IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) の目的スライドを表示する放射状セクタの数を制御します。[TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) の Wheel を使用して [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) を呼び出し、[IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) として [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) にアクセスする前に行います。
+[IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) の [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) メソッドは、目的スライドを表示する放射状セクタの数を制御します。[TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) から Wheel を選択して [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) を呼び出し、[IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) として [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) にアクセスします。
 
-この例は、黒いスライドと金色の矩形が描かれたスライドの 2 つの同一ペアを作成します。目的スライドはスポーク数を 1 と 8 に設定し、[set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) で同じ速度を設定し、[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) で明示的に 8,000 ミリ秒の期間を設定して違いが観察しやすくしています。
+この例では、黒いスライドと金色の長方形が描かれたスライドの 2 つの同一ペアを作成します。目的スライドはそれぞれ 1 と 8 のスポーク数を使用し、[set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) で同じ速度を設定し、[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) で 8,000 ミリ秒の明示的な期間を設定して違いが分かりやすくしています。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,19 +132,155 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-PowerPoint で出力プレゼンテーションを開き、スライドショーを実行します。スライド 1 からスライド 2、次にスライド 3 からスライド 4 へ進みます。PowerPoint の再生では、スポーク数 1 が確認された場合は時計回りに 1 回のスイープでスライドが表示され、スポーク数 8 が確認された場合は 8 つの放射状セクタが同時に表示されます。目的のコンテンツとトランジションのタイミングは同一なので、違いは表示セクタの数だけです。
+PowerPoint で出力プレゼンテーションを開き、スライドショーを実行します。スライド 1 から 2、次にスライド 3 から 4 に進みます。PowerPoint の再生では、スポーク数 1 の場合は時計回りに 1 回のスイープでスライドが表示され、スポーク数 8 の場合は 8 つの放射セクタが同時に表示されます。目的のコンテンツと遷移タイミングは同一なので、違いは表示セクタの数だけです。
 
-## **高度なスライド トランジションの追加**
+## **Flythrough方向とバウンスの設定**
 
-スライドが画面に表示され続ける時間や、マウスクリックでスライドショーを進めるかどうかを構成できます。以下のメソッドがこの動作を制御します：
+目的スライドで、[set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) に `TransitionType::Flythrough` を指定した後、[IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/) として [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) を取得します。選択したタイプに応じて利用可能な設定が決まります。[set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) に [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) の `In` または `Out` を渡して移動方向を選択し、[set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) に `true` を指定してバウンスを追加します。
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) はマウスクリックで進めることを許可します。
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) は自動的に進行するようにします。
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) は自動的に進行するまでの遅延（ミリ秒）を指定します。
+例では、長方形が描かれたスライドと円が描かれたスライドのペアを作成し、ペアを複製します。両方の遷移は内向き方向で 2 秒間持続し、2 番目のスライドだけがバウンスを持ちます。
 
-クリックとタイマーの両方の進行を有効にすると、クリックで進めるか、タイマーが切れるのを待つかのどちらでもスライドショーを進められます。タイマーのみを使用する場合は、[set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) に `false` を渡して呼び出します。遅延はスライドショーが進むタイミングを制御しますが、視覚的なトランジション効果の期間は設定しません。
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
 
-この例は、最初の 3 枚のスライドに異なる効果を割り当て、3 秒、5 秒、7 秒後に自動的に進むようにします。マウスクリックでもこれらのスライドを進めることができます。3 枚以上のスライドが含まれる `input.pptx` ファイルを使用してください。
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+`flythrough.pptx` を PowerPoint で開き、**F5** キーでスライドショーを開始します。スライド 1 から 2 に進むとバウンスなしの動きを確認でき、スライド 3 から 4 に進むとバウンス付きの動きを確認できます。静止画像は形状が停止した状態だけを示しています。
+
+![左側はバウンスなしの内向き Flythrough 遷移、右側はバウンスありの同じ遷移を示す PowerPoint の再生画面。](flythrough-bounce.gif)
+
+## **Reveal 遷移でブラックフェード**
+
+目的スライドの遷移タイプを Reveal に設定し、[IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) インターフェイスの [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) を呼び出します。例では、ティール色の元スライドとコーラル色の目的スライドを作成し、両方を複製してブラックフェードの有無で同じ 2 秒遷移を比較できるようにしています。
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IBackground.h>
+#include <DOM/BackgroundType.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IPortion.h>
+#include <DOM/IPortionFormat.h>
+#include <DOM/SlideShowTransition/IRevealTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionLeftRightDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionSpeed.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+#include <system/object_ext.h>
+
+using namespace System;
+using namespace System::Drawing;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto styleSlide = [](SharedPtr<ISlide> slide, Color background, const String& label)
+{
+    slide->get_Background()->set_Type(BackgroundType::OwnBackground);
+    auto fill = slide->get_Background()->get_FillFormat();
+    fill->set_FillType(FillType::Solid);
+    fill->get_SolidFillColor()->set_Color(background);
+
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 160, 180, 400, 130);
+    auto textFrame = shape->get_TextFrame();
+    textFrame->set_Text(label);
+    textFrame->get_Paragraph(0)->get_Portion(0)->get_PortionFormat()->set_FontHeight(44);
+};
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddClone(source);
+styleSlide(source, Color::get_Teal(), u"Source");
+styleSlide(destination, Color::get_Coral(), u"Destination");
+presentation->get_Slides()->AddClone(source);
+presentation->get_Slides()->AddClone(destination);
+
+for (auto index : {1, 3})
+{
+    auto transition = presentation->get_Slide(index)->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Reveal);
+    transition->set_Speed(TransitionSpeed::Slow);
+    transition->set_Duration(2000);
+
+    auto reveal = ExplicitCast<IRevealTransition>(transition->get_Value());
+    reveal->set_Direction(TransitionLeftRightDirectionType::Left);
+    reveal->set_ThroughBlack(index == 3);
+}
+
+presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+PowerPoint のスライドショーで、スライド 1 から 2 に進むとティールが直接コーラルにフェードします。次にスライド 3 から 4 に進むと、画面が一瞬ほぼ黒に暗転してからコーラルスライドが表示されます。両スライドとも元の背景色は保持されます。
+
+以下の行は 0.5 秒間隔で取得した PowerPoint のフレームを示しています。各行の中央フレームを比較して設定の効果を確認してください。
+
+![上段は ThroughBlack 無効、下段は有効の PowerPoint 再生画面。下段のみがほぼ黒を通過します。](reveal-through-black.png)
+
+## **高度なスライド遷移の追加**
+
+スライドが画面に表示され続ける時間や、マウスクリックでスライドショーを進めるかどうかを構成できます。以下のメソッドでこの動作を制御します。
+
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) は、クリックで次のスライドへ進めるかを設定します。
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) は、自動進行を有効にします。
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) は、自動進行までの遅延時間（ミリ秒）を指定します。
+
+クリックとタイマーの両方を有効にすれば、クリックで進めても、タイマーが経過すれば自動で進みます。タイマーだけを使用する場合は、[set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) に `false` を渡します。遅延はスライドショーが進むタイミングを決めるもので、視覚的な遷移効果の期間とは別です。
+
+この例は、最初の 3 枚のスライドにそれぞれ異なる効果を割り当て、3 秒、5 秒、7 秒後に自動進行するよう設定します。マウスクリックでもこれらのスライドは進められます。`input.pptx` に少なくとも 3 枚のスライドが必要です。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -192,9 +328,9 @@ else
 presentation->Dispose();
 ```
 
-タイマーによる進行が有効かどうかを確認するには、[get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) を呼び出します。保存された遅延だけではタイマーがアクティブであることを示しません。
+タイマーが有効かどうかを確認するには、[get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) を呼び出します。遅延が保存されているだけでは、タイマーがアクティブかどうかは分かりません。
 
-次の例は、上記で保存したファイルを開き、各有効なタイマーを報告し、遅延が 2 秒を超えるスライドの自動進行を無効にします。そのスライドではマウスクリックを有効にし、更新された設定を保存します。
+次の例は、上記で保存したファイルを開き、各スライドのタイマーが 2 秒を超えている場合は自動進行を無効にし、クリックでの進行を有効にして設定を保存します。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -231,27 +367,27 @@ presentation->Save(u"adjusted-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **トランジション タイミングを正確に制御する**
+## **遷移タイミングを正確に制御**
 
-トランジション効果の正確な長さ（ミリ秒）を指定するには、[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) を使用します。スライドの [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) メソッドは、[ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) を通じてこれらの設定を公開します。
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) を使用して、遷移効果そのものの長さ（ミリ秒）を正確に指定できます。スライドの [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) メソッドは、[ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) を介してこれらの設定を公開します。
 
 | メソッド | 目的 |
 | --- | --- |
-| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | トランジション効果自体の期間をミリ秒で設定します。 |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | スライドが自動的に進むまでの遅延をミリ秒で設定します。タイマーを有効にするには `true` を指定して [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) を呼び出します。 |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | 事前定義された速度カテゴリ（[TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow、Medium、Fast）から選択します。正確な期間が指定されていない場合に使用されます。 |
+| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | 遷移効果自体の期間（ミリ秒）を設定します。 |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | スライドが自動的に進むまでの遅延（ミリ秒）を設定します。タイマーを有効にするには、[set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) に `true` を渡します。 |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) 列挙型の Slow、Medium、Fast のいずれかのカテゴリを選択します。明示的な期間が指定されていない場合に使用されます。 |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) はトランジション効果のみを制御し、スライドが表示され続ける時間は決定しません。自動進行の遅延は別途設定してください。明示的な期間が設定されていない場合、Aspose.Slides はトランジションタイプと [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) が返す値を使用して効果の期間を決定します。
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) は遷移効果のみを制御し、スライドが画面に残る時間は決定しません。自動進行の遅延は別途設定します。明示的な期間が設定されていない場合、Aspose.Slides は遷移タイプと [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) の値から効果期間を算出します。
 
 <!-- visual-explanation:slide-transition:start -->
-[![個別のバーが 750 ms のトランジション期間と 5,000 ms の自動進行設定を示しています。](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![別々のバーが 750 ms の遷移期間と 5 000 ms の自動進行設定を示しています。](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*この共有例では、各スライドに 750 ms の Fade トランジションを設定し、別途 5,000 ms の自動進行を有効にします。トランジション期間は効果を制御し、進行はスライドを離れるタイミングを制御します。これらのバーは概略設定であり、測定された統合タイムラインではありません。*
+*このサンプルは、各スライドに 750 ms のフェード遷移を設定し、同時に 5 000 ms の自動進行を有効にしています。遷移期間は効果を制御し、進行はスライドを離れるタイミングを制御します。これらのバーは実測タイムラインではなく概念的な設定です。*
 <!-- visual-explanation:slide-transition:end -->
 
-### **すべてのスライドに同じ期間を適用する**
+### **すべてのスライドに同じ期間を適用**
 
-一定のペースを保つために、すべてのスライドに同じ効果と正確な期間を適用します。この例は `input.pptx` を読み込み、[TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) から Fade を選択し、各トランジションに 750 ミリ秒の期間を設定します。また、5,000 ミリ秒後の自動進行を別途有効にし、マウスクリックによる進行を無効にしてから、結果を PPTX として保存します。
+一貫したペースを保つために、すべてのスライドに同じ効果と正確な期間を適用します。この例は `input.pptx` を読み込み、[TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) から Fade を選択し、各遷移に 750 ミリ秒の期間を設定します。さらに自動進行を 5 000 ミリ秒後に有効にし、マウスクリックによる進行を無効にして結果を PPTX として保存します。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -274,7 +410,7 @@ for (auto&& slide : presentation->get_Slides())
     transition->set_Type(TransitionType::Fade);
     transition->set_Duration(750);
 
-    // 効果の期間とは独立して自動進行を設定します。
+    // 効果の期間とは別に自動進行を設定します。
     transition->set_AdvanceAfter(true);
     transition->set_AdvanceAfterTime(5000);
     transition->set_AdvanceOnClick(false);
@@ -285,9 +421,9 @@ presentation->Save(u"precise-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **スライドごとに異なる期間を設定する**
+### **スライドごとに異なる期間を設定**
 
-スライドごとに異なる効果期間を使用できます。例えば、タイトルスライドには短いトランジション、セクション導入スライドには長いトランジションを使用します。この例では、最初のスライドに 500 ミリ秒、2 番目のスライドに 1,200 ミリ秒を設定します。2 枚以上のスライドが含まれる `input.pptx` ファイルを使用してください。
+スライドごとに異なる効果期間を使用できます。たとえば、タイトルスライドは短い遷移にし、セクションの導入スライドは長めの遷移にします。この例は、最初のスライドに 500 ミリ秒、2 番目のスライドに 1 200 ミリ秒の期間を設定します。`input.pptx` に少なくとも 2 枚のスライドが必要です。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -325,15 +461,15 @@ else
 presentation->Dispose();
 ```
 
-### **アニメーション出力とトランジションを連携させる**
+### **アニメーション出力と遷移を連携**
 
-[animated GIF](/slides/ja/cpp/convert-powerpoint-to-animated-gif/)、[HTML5 presentation](/slides/ja/cpp/export-to-html5/)、または [video](/slides/ja/cpp/convert-powerpoint-to-video/) を作成する際は、エクスポート前に正確なトランジション期間を設定して意図したペースに合わせます。例えば、シーン間に 600 ミリ秒のフェードを使用し、各スライドの進行遅延を個別に調整してナレーションやコンテンツの時間を確保します。
+[animated GIF](/slides/ja/cpp/convert-powerpoint-to-animated-gif/)、[HTML5 プレゼンテーション](/slides/ja/cpp/export-to-html5/)、または [動画](/slides/ja/cpp/convert-powerpoint-to-video/) を作成する際は、エクスポート前に正確な遷移期間を設定して意図したリズムに合わせます。たとえば、シーン間に 600 ミリ秒のフェードを使用し、各スライドの進行遅延を個別に調整してナレーションやコンテンツの時間を確保します。
 
-GIF およびビデオの場合、出力フレームレートと効果期間を合わせます。600 ミリ秒は 30 fps の場合 18 フレームに相当します。HTML5 では、エクスポート設定でアニメーション トランジションを有効にします。選択したエクスポート形式がサポートする効果とタイミングオプションを確認し、出力をプレビューして同期を確認してください。
+GIF と動画の場合、フレームレートと効果期間を合わせます。600 ミリ秒は 30 fps の場合 18 フレームに相当します。HTML5 ではエクスポート設定でアニメーション遷移を有効にします。選択したエクスポート形式がサポートする効果とタイミングオプションを確認し、プレビューで同期を確認してください。
 
-### **既存のトランジション期間を読み取る**
+### **既存の遷移期間を読み取る**
 
-トランジションを変更する前に [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) を呼び出して、明示的な値が保存されているか確認します。`-1` の値は明示的な期間が設定されていないことを意味し、0 以上の値はミリ秒単位で保存された期間を示します。未設定の値は計算された再生期間ではありません。Aspose.Slides はトランジションタイプと [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) が返す値を使用して期間を決定します。トランジションタイプを設定すると期間が初期化されることがあるため、まず元の設定を調べてください。
+遷移を変更する前に [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) を呼び出して、明示的な値が保存されているか確認します。`-1` は明示的な期間が設定されていないことを意味し、0 以上の値はミリ秒単位の保存期間を示します。未設定の値は計算された再生時間ではありません。Aspose.Slides は遷移タイプと [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) の値から期間を算出します。遷移タイプを変更すると期間が初期化されることがあるため、最初に元の設定を確認してください。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -367,11 +503,11 @@ for (auto&& slide : presentation->get_Slides())
 presentation->Dispose();
 ```
 
-## **Morph トランジション**
+## **Morph 遷移**
 
-Morph トランジションは、連続するスライド間のオブジェクトの変化をアニメーション化します。シンプルな Morph 効果を作成するには、スライドをクローンし、クローン上のオブジェクトを移動またはサイズ変更し、2 番目のスライドに Morph トランジションを適用します。これにより、対応するオブジェクトが元の状態と変更後の状態の間でアニメーションします。
+Morph 遷移は、連続するスライド間でオブジェクトの変更をアニメーション化します。シンプルな Morph 効果を作成するには、スライドをクローンし、クローン上のオブジェクトを移動またはサイズ変更し、2 番目のスライドに Morph 遷移を適用します。これにより、元の状態と変更後の状態の間で対応するオブジェクトがアニメーションします。
 
-次の例は、テキスト矩形を含むスライドを作成し、スライドをクローンして、クローン上の矩形の位置とサイズを変更します。その後、2 番目のスライドの [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) 列挙体から Morph を選択します。Morph をサポートするプレゼンテーションビューアで保存されたファイルを開き、スライドショー中の効果を確認してください。
+以下の例は、テキスト長方形を含むスライドを作成し、スライドをクローンしてクローン上で長方形の位置とサイズを変更します。次に、2 番目のスライドの遷移タイプとして [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) から Morph を選択します。Morph をサポートするプレゼンテーションビューアで保存したファイルを開くと、スライドショー中に効果を確認できます。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -411,17 +547,17 @@ presentation->Save(u"morph-transition.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Morph トランジション タイプ**
+## **Morph 遷移タイプ**
 
-[TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) 列挙体は、Morph がコンテンツをどのようにマッチングしアニメーション化するかを制御します：
+[TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) 列挙型は、Morph がコンテンツを一致させてアニメーション化する方法を制御します。
 
-- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) は各シェイプを全体のオブジェクトとして扱います。
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) は可能な場合、単語単位でテキストをマッチングしてアニメーションします。
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) は可能な場合、文字単位でテキストをマッチングしてアニメーションします。
+- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) は、各シェイプ全体をオブジェクトとして扱います。
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) は、可能な限り単語単位でテキストをアニメーション化します。
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) は、可能な限り文字単位でテキストをアニメーション化します。
 
-[set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) に Morph を指定してから [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) にアクセスします。その値は [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/) インターフェイスを提供し、[set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) メソッドでマッチングモードを選択します。
+[set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) に Morph を設定し、[get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) で取得した [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/) インターフェイスの [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) メソッドで一致モードを選択します。
 
-この例は、前のセクションで作成したプレゼンテーションを開き、2 番目のスライドを単語ベースの Morph アニメーションになるように構成します。
+この例は、前節で作成したプレゼンテーションを開き、2 番目のスライドに単語ベースの Morph アニメーションを設定します。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -467,11 +603,11 @@ else
 presentation->Dispose();
 ```
 
-## **トランジション効果の設定**
+## **遷移効果の設定**
 
-一部のトランジションは、方向や効果が黒画面から開始するかなどの追加オプションを提供します。利用可能なオプションは選択したトランジションタイプに依存します。まずタイプを設定し、次に [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) が返す適切なインターフェイスを使用します。
+一部の遷移は、方向や黒画面から開始するかどうかなど、追加オプションを提供します。利用可能なオプションは選択した遷移タイプに依存します。まずタイプを設定し、次に [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) が返す適切なインターフェイスを使用します。
 
-次の例は、`input.pptx` の最初のスライドに Cut トランジションを適用します。[IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) を介して [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) に `true` を渡し、トランジションを黒画面から開始させます。
+以下の例は、`input.pptx` の最初のスライドに Cut 遷移を適用し、[IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) を介して `true` を渡すことで [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) を呼び出し、遷移を黒画面から開始させます。
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -510,18 +646,18 @@ presentation->Dispose();
 
 ## **FAQ**
 
-**スライド トランジションの再生速度を制御できますか？**
+**スライド遷移の再生速度を制御できますか？**
 
-はい。ミリ秒単位で正確な効果期間が必要な場合は [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) を使用してください。事前定義された速度カテゴリ（[TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow、Medium、Fast）が十分で明示的な期間が設定されていない場合は [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) を使用します。これらの設定は、トランジション効果を自動進行遅延とは独立して制御します。
+はい。ミリ秒単位で正確な効果期間が必要な場合は、[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) を使用してください。事前定義された [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) カテゴリ（Slow、Medium、Fast）で十分で、明示的な期間を設定しない場合は [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) を使用します。これらの設定は自動進行遅延とは独立して遷移効果を制御します。
 
-**トランジションにオーディオを添付し、ループさせることはできますか？**
+**遷移に音声を添付してループさせることはできますか？**
 
-はい。[set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) で埋め込みオーディオを割り当て、[set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) に [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) 列挙体の StartSound を指定し、[set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/) でループを有効にします。オーディオはスライドショーの次のサウンド イベントが発生するまでループ再生されます。
+はい。[set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) で埋め込み音声を割り当て、[TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) 列挙型の `StartSound` を使用して [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) を呼び出し、[set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/) でループを有効にします。音声はスライドショー内の次のサウンドイベントが発生するまでループします。
 
-**すべてのスライドに同じトランジションを適用する最速の方法は何ですか？**
+**すべてのスライドに同じ遷移を適用する最速の方法は？**
 
-プレゼンテーションの [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) メソッドが返すコレクションをループし、各スライドのトランジションに対して同じ値で [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) を呼び出します。同じループ内でタイミングや効果オプションも設定すれば、スライド全体で一貫した動作になります。
+プレゼンテーションの [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) メソッドが返すコレクションをループし、各スライドの遷移に対して同じ値で [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) を呼び出します。同じループ内でタイミングや効果オプションも設定すれば、スライド間で動作を一貫させることができます。
 
-**スライドに現在設定されているトランジションを確認する方法は？**
+**現在のスライドに設定されている遷移を確認するには？**
 
-スライドの [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) メソッドで取得したトランジションに対して [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) を呼び出します。返されるのは [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) 列挙体の値で、None はトランジション効果が設定されていないことを意味します。
+スライドの [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) が返す遷移オブジェクトで [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) を呼び出します。これにより、[TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) 列挙型の値が返ります。`None` は遷移効果が設定されていないことを示します。

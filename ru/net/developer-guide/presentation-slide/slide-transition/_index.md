@@ -1,13 +1,13 @@
 ---
-title: Управление переходами слайдов в презентациях на .NET
+title: Управление переходами слайдов в презентациях в .NET
 linktitle: Переход слайда
 type: docs
 weight: 90
 url: /ru/net/slide-transition/
 keywords:
 - переход слайда
-- добавить переход слайда
-- применить переход слайда
+- добавление перехода слайда
+- применение перехода слайда
 - расширенный переход слайда
 - переход Morph
 - тип перехода
@@ -18,17 +18,17 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Применяйте переходы слайдов, настраивайте автоматическое продвижение слайдов и кастомизируйте Morph и другие эффекты переходов с помощью Aspose.Slides для .NET."
+description: "Применяйте переходы слайдов, настраивайте автоматическое переключение слайдов и кастомизируйте Morph и другие эффекты переходов с Aspose.Slides для .NET."
 ---
 ## **Обзор**
 
-Переходы слайдов определяют, как слайды появляются во время показа. С помощью Aspose.Slides для .NET вы можете выбрать эффект перехода для каждого слайда, настроить переход по щелчку мыши или по таймеру и скорректировать параметры, специфичные для эффекта. В этой статье использованы примеры на C# для применения переходов, установки точных длительностей переходов, управления временем показа слайда и создания перехода Morph между двумя слайдами. Примеры также показывают, как сохранить настройки в файл PPTX.
+Переходы слайдов управляют тем, как слайды отображаются во время показа. С помощью Aspose.Slides для .NET вы можете выбирать эффект перехода для каждого слайда, настраивать переход по щелчку мыши или таймеру и изменять параметры, специфичные для эффекта. В этой статье используются примеры на C# для применения переходов, установки точной длительности переходов, управления таймингом слайдов и создания перехода Morph между двумя слайдами. Примеры также показывают, как сохранять настройки в файл PPTX.
 
-## **Add Slide Transition**
+## **Добавить переход слайда**
 
-Чтобы применить переход, загрузите презентацию с помощью класса [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) и получите доступ к свойству слайда [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/). Установите его [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) значением из перечисления [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/), затем сохраните презентацию.
+Чтобы применить переход, загрузите презентацию с помощью класса [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) и получите свойство слайда [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/). Установите его [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) в значение из перечисления [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/), затем сохраните презентацию.
 
-Следующий пример применяет переход Circle к первому слайду и переход Comb ко второму. Используйте файл `input.pptx` с как минимум двумя слайдами.
+В следующем примере применяется переход Circle к первому слайду и переход Comb ко второму. Используйте файл `input.pptx` как минимум с двумя слайдами.
 
 ```csharp
 using System;
@@ -51,11 +51,11 @@ else
 }
 ```
 
-## **Wheel Transition**
+## **Переход Wheel**
 
-Свойство [Spokes](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/spokes/) интерфейса [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/) управляет числом радиальных секторов, которые раскрывают слайд назначения. Установите [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) слайда в Wheel из [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) перед тем как получить [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) как [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/).
+Свойство [Spokes](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/spokes/) интерфейса [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/) управляет количеством радиальных секторов, которые раскрывают целевой слайд. Установите [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) перехода слайда в Wheel из [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/), прежде чем получить [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) как [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/).
 
-В этом примере создаются две одинаковые пары слайдов: черный слайд, за которым следует слайд с золотым прямоугольником. Слайды назначения используют количество спиц 1 и 8, одинаковый [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) и явный [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) 8000 мс, чтобы различие было легко заметить.
+В этом примере создаются две идентичные пары слайдов: черный слайд, за которым следует слайд с золотым прямоугольником. Целевые слайды используют количество спиц 1 и 8, при том же [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) и явное [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) 8000 миллисекунд, чтобы разница была легко заметна.
 
 ```csharp
 using System.Drawing;
@@ -96,11 +96,50 @@ for (var i = 0; i < spokeCounts.Length; i++)
 presentation.Save("wheel-transitions.pptx", SaveFormat.Pptx);
 ```
 
-Откройте получившуюся презентацию в PowerPoint и запустите показ слайдов. Перейдите со слайда 1 на слайд 2, затем со слайда 3 на слайд 4. При воспроизведении в PowerPoint проверенное значение спиц 1 раскрывает слайд одной вращающейся дугой; значение 8 — одновременно восемью радиальными секторами. Содержимое и время перехода одинаковы, различие только в числе секторов раскрытия.
+Откройте полученную презентацию в PowerPoint и запустите показ слайдов. Перейдите со слайда 1 на слайд 2, затем со слайда 3 на слайд 4. При воспроизведении в PowerPoint проверенное количество спиц 1 раскрывает слайд одним вращением по часовой стрелке; проверенное количество 8 раскрывает его восемью радиальными секторами одновременно. Содержимое целевого слайда и тайминг перехода одинаковы, поэтому различие состоит в количестве раскрывающих секторов.
 
-## **Fade Through Black with the Reveal Transition**
+## **Установить направление Flythrough и отскок**
 
-Установите тип перехода целевого слайда в Reveal, затем с помощью [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) задайте [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/). Пример создаёт бирюзовый исходный слайд и коралловый целевой слайд, после чего клонирует оба, чтобы продемонстрировать один и тот же двухсекундный переход с отключённым и включённым затемнением.
+На целевом слайде установите [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) перехода в `TransitionType.Flythrough` перед получением [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) как [IFlyThroughTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/). Выбранный тип определяет доступные параметры. Установите [Direction](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/direction/) в `In` или `Out` из [TransitionInOutDirectionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitioninoutdirectiontype/), чтобы выбрать направление движения. Включите [HasBounce](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/hasbounce/), чтобы добавить отскок к перемещению.
+
+В примере создаются слайд с прямоугольником и слайд с кругом, после чего пара клонируется. Оба перехода используют внутреннее направление и длятся две секунды. Только второй имеет отскок.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.SlideShow;
+
+using var presentation = new Presentation();
+
+var source = presentation.Slides[0];
+var destination = presentation.Slides.AddEmptySlide(source.LayoutSlide);
+source.Shapes.AddAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+destination.Shapes.AddAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+presentation.Slides.AddClone(source);
+var destinationWithBounce = presentation.Slides.AddClone(destination);
+
+foreach (var slide in new[] { destination, destinationWithBounce })
+{
+    var transition = slide.SlideShowTransition;
+    transition.Type = TransitionType.Flythrough;
+    transition.Duration = 2000;
+    
+    var flythrough = (IFlyThroughTransition)transition.Value;
+    flythrough.Direction = TransitionInOutDirectionType.In;
+    flythrough.HasBounce = slide == destinationWithBounce;
+}
+
+presentation.Save("flythrough.pptx", SaveFormat.Pptx);
+```
+
+Откройте `flythrough.pptx` в PowerPoint и нажмите **F5**, чтобы запустить показ слайдов. Перейдите со слайда 1 на слайд 2, чтобы увидеть перемещение без отскока, затем со слайда 3 на слайд 4, чтобы увидеть его с отскоком. Статические изображения слайдов показывают только неподвижные фигуры.
+
+![Показы PowerPoint рядом: внутренний переход Flythrough без отскока слева и с отскоком справа.](flythrough-bounce.gif)
+
+## **Затухание через черный с переходом Reveal**
+
+Установите тип перехода целевого слайда в Reveal, затем используйте [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) для установки [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/). В примере создаются исходный слайд цвета морской волны и целевой слайд цвета коралла, после чего оба клонируются, чтобы можно было сравнить одинаковый двухсекундный переход с отключённым и включённым затемнением.
 
 ```csharp
 using System.Drawing;
@@ -143,23 +182,23 @@ void StyleSlide(ISlide slide, Color background, string label)
 }
 ```
 
-В показе PowerPoint перейдите со слайда 1 на слайд 2. Бирюза плавно переходит в коралл. Затем перейдите со слайда 3 на слайд 4. Экран кратко затемняется почти до чёрного, после чего появляется коралловый слайд. Оба слайда сохраняют свои исходные цвета фона.
+В показе PowerPoint перейдите со слайда 1 на слайд 2. Цвет морской волны плавно переходит непосредственно в коралл. Затем перейдите со слайда 3 на слайд 4. Экран на мгновение затемняется почти до чёрного перед появлением кораллового слайда. Оба слайда сохраняют свои исходные цвета фона.
 
-Ниже показаны кадры PowerPoint с интервалом полсекунды. Сравните центральный кадр в каждой строке, чтобы увидеть влияние настройки.
+Ниже строки показывают кадры из PowerPoint с полусекундным интервалом. Сравните средний кадр в каждой строке, чтобы увидеть воздействие настройки.
 
 ![Воспроизведение PowerPoint с отключённым ThroughBlack (верх) и включённым (низ). Только нижняя строка проходит через почти чёрный.](reveal-through-black.png)
 
-## **Add Advanced Slide Transition**
+## **Добавить расширенный переход слайда**
 
-Вы можете настроить, как долго слайд остаётся на экране и будет ли переход осуществляться щелчком мыши. Следующие свойства управляют этим поведением:
+Вы можете настроить, как долго слайд остаётся на экране и будет ли щелчок мышью переводить показ. Следующие свойства управляют этим поведением:
 
-- [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) позволяет зрителю переходить по щелчку мыши.
+- [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) позволяет зрителю перейти по щелчку мыши.
 - [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) включает автоматический переход.
-- [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceaftertime/) задаёт задержку перед автоматическим переходом в миллисекундах.
+- [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceaftertime/) задаёт задержку перед автоматическим переходом, в миллисекундах.
 
-Включите оба режима, чтобы зритель мог перейти щелчком или подождать таймер. Чтобы использовать только таймер, установите [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) в `false`. Задержка управляет моментом перехода, но не длительностью визуального эффекта перехода.
+Включите как щелчок, так и таймер, чтобы зритель мог перейти по щелчку или дождаться таймера. Чтобы использовать только таймер, установите [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) в `false`. Задержка управляет моментом перехода, но не определяет длительность визуального эффекта перехода.
 
-В этом примере первым трём слайдам назначаются разные эффекты, а автоматический переход включён через 3, 5 и 7 секунд соответственно. Щелчком мыши также можно перейти к этим слайдам. Используйте файл `input.pptx` с минимум тремя слайдами.
+В этом примере различным слайдам из первых трёх присваиваются разные эффекты и включён автоматический переход через 3, 5 и 7 секунд соответственно. По щелчку мыши также можно перейти к этим слайдам. Используйте файл `input.pptx` как минимум с тремя слайдами.
 
 ```csharp
 using System;
@@ -197,9 +236,9 @@ else
 }
 ```
 
-Чтобы проверить, включён ли автоматический переход, прочитайте [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/). Одна лишь сохранённая задержка не означает, что таймер активен.
+Чтобы проверить, включён ли автоматический переход, прочитайте [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/). Хранение задержки само по себе не указывает, активен ли таймер.
 
-Следующий пример открывает сохранённый выше файл, выводит информацию о каждом включённом таймере и отключает автоматический переход для слайдов с задержкой более двух секунд. Для этих слайдов включаются щелчки мыши, после чего настройки сохраняются.
+В следующем примере открывается сохранённый выше файл, выводятся все включённые таймеры и отключается автоматический переход для слайдов с задержкой более двух секунд. Для этих слайдов включается переход по щелчку мыши, после чего настройки сохраняются.
 
 ```csharp
 using System;
@@ -227,21 +266,21 @@ foreach (var slide in presentation.Slides)
 presentation.Save("adjusted-transitions.pptx", SaveFormat.Pptx);
 ```
 
-## **Control Transition Timing Precisely**
+## **Точно управлять таймингом перехода**
 
-Используйте [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) для указания точной длины эффекта перехода в миллисекундах. Свойство слайда [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) раскрывает эти настройки через интерфейс [ISlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/):
+Используйте [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) для указания точной длительности эффекта перехода в миллисекундах. Свойство [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) слайда раскрывает эти настройки через [ISlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/):
 
-| Property | Purpose |
+| Свойство | Назначение |
 | --- | --- |
-| [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) | Устанавливает длительность самого эффекта перехода в миллисекундах. |
-| [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/advanceaftertime/) | Задает задержку перед автоматическим переходом слайда в миллисекундах. Включите [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) для активации таймера. |
-| [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) | Позволяет выбрать предопределённую категорию скорости из [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/): Slow, Medium или Fast. Используется, когда точная длительность не задана. |
+| [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) | Устанавливает длительность самого эффекта перехода, в миллисекундах. |
+| [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/advanceaftertime/) | Задает задержку перед автоматическим переходом слайда, в миллисекундах. Включите [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) для активации этого таймера. |
+| [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) | Выбирает предопределённую категорию скорости из [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/): Slow, Medium или Fast. Используется, когда точная длительность не указана. |
 
-[Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) контролирует только эффект перехода; он не определяет, как долго слайд остаётся видимым. Задержку автоматического перехода задавайте отдельно. Если явная длительность не указана, Aspose.Slides определяет её исходя из типа перехода и значения [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/).
+[Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) контролирует только эффект перехода; он не определяет, как долго слайд остаётся видимым. Задержку автоматического перехода настраивайте отдельно. Если явная длительность не задана, Aspose.Slides определяет длительность эффекта по типу перехода и значению [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/).
 
-### **Apply the Same Duration to Every Slide**
+### **Применить одинаковую длительность ко всем слайдам**
 
-Для единообразного темпа применяйте один и тот же эффект и точную длительность ко всем слайдам. Пример загружает `input.pptx`, выбирает Fade из [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) и задаёт каждой трансформации длительность 750 мс. Автоматический переход включён через 5000 мс, а переход по щелчку отключён; результат сохраняется как PPTX.
+Для согласованного темпа примените один и тот же эффект и точную длительность ко всем слайдам. В этом примере загружается `input.pptx`, выбирается Fade из [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) и каждой переходу задаётся длительность 750 миллисекунд. Автоматический переход включён через 5 000 мс, а переход по щелчку мыши отключён, после чего результат сохраняется в PPTX.
 
 ```csharp
 using Aspose.Slides;
@@ -265,9 +304,9 @@ foreach (var slide in presentation.Slides)
 presentation.Save("precise-transitions.pptx", SaveFormat.Pptx);
 ```
 
-### **Set Different Durations for Individual Slides**
+### **Установить разные длительности для отдельных слайдов**
 
-Разные слайды могут иметь разные длительности эффектов. Например, короткий переход для титульного слайда и более длительный для введения раздела. Пример задаёт 500 мс для первого слайда и 1200 мс для второго. Используйте `input.pptx` с минимум двумя слайдами.
+Разные слайды могут использовать разные длительности эффектов. Например, используйте короткий переход для титульного слайда и более длительный для введения раздела. В этом примере задаётся 500 мс для первого слайда и 1 200 мс для второго. Используйте файл `input.pptx` как минимум с двумя слайдами.
 
 ```csharp
 using System;
@@ -295,15 +334,15 @@ else
 }
 ```
 
-### **Coordinate Transitions with Animated Output**
+### **Координировать переходы с анимированным выводом**
 
-При подготовке [animated GIF](/slides/ru/net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/ru/net/export-to-html5/) или [video](/slides/ru/net/convert-powerpoint-to-video/) задавайте точные длительности переходов перед экспортом, чтобы соответствовать требуемому темпу. Например, используйте 600‑миллисекундный fade между сценами и отдельно регулируйте задержку перехода каждого слайда, чтобы выделить время для озвучки или контента.
+При подготовке [animated GIF](/slides/ru/net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/ru/net/export-to-html5/) или [video](/slides/ru/net/convert-powerpoint-to-video/) задавайте точные длительности переходов перед экспортом, чтобы они соответствовали задуманному темпу. Например, используйте затухание 600 мс между сценами и отдельно регулируйте задержку перехода каждого слайда, чтобы обеспечить время для озвучки или содержимого.
 
-Для GIF и видео согласуйте частоту кадров с длительностью эффекта: 600 мс ≈ 18 кадров при 30 fps. В HTML5 включите анимированные переходы в настройках экспорта. Проверьте поддерживаемые эффекты и параметры времени выбранного формата и просмотрите результат для подтверждения синхронизации.
+Для GIF и видео согласуйте частоту кадров вывода с длительностью эффекта: 600 мс соответствует 18 кадрам при 30 кадрах в секунду. В HTML5 включите анимированные переходы в настройках экспорта. Проверьте поддерживаемые эффекты и параметры тайминга выбранного формата и предварительно просмотрите результат, чтобы убедиться в синхронизации.
 
-### **Read an Existing Transition Duration**
+### **Прочитать существующую длительность перехода**
 
-Прочитайте [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) перед изменением перехода, чтобы определить, хранится ли явное значение. Значение `-1` означает отсутствие явной длительности; неотрицательное значение задаёт сохранённую длительность в миллисекундах. Это не рассчитанная длительность воспроизведения: Aspose.Slides использует тип перехода и [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) для её вычисления. Установка типа перехода может инициализировать длительность, поэтому сначала проверьте оригинальные настройки.
+Прочитайте [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) до изменения перехода, чтобы определить, хранится ли явное значение. Значение `-1` означает, что явная длительность не задана; неотрицательное значение указывает сохранённую длительность в миллисекундах. Неустановленное значение не является рассчитанной длительностью воспроизведения: Aspose.Slides использует тип перехода и значение [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) для её определения. Установка типа перехода может инициализировать длительность, поэтому сначала проверьте исходные настройки.
 
 ```csharp
 using System;
@@ -327,11 +366,11 @@ foreach (var slide in presentation.Slides)
 }
 ```
 
-## **Morph Transition**
+## **Переход Morph**
 
-Переход Morph анимирует изменения объектов между последовательными слайдами. Чтобы создать простой эффект Morph, клонируйте слайд, переместите или измените размер объекта в копии и примените переход Morph к второму слайду. Это даёт переходу соответствующие объекты для анимации между исходным и изменённым состоянием.
+Переход Morph анимирует изменения между объектами на последовательных слайдах. Чтобы создать простой эффект Morph, клонируйте слайд, переместите или измените размер объекта в копии и примените переход Morph ко второму слайду. Это даёт переходу соответствующие объекты для анимации между их исходным и изменённым состояниями.
 
-Следующий пример создаёт слайд с текстовым прямоугольником, клонирует его и изменяет позицию и размер прямоугольника в копии. Затем для второго слайда выбирает Morph из перечисления [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/). Откройте сохранённый файл в среде просмотра, поддерживающей Morph, чтобы увидеть эффект во время показа.
+В следующем примере создаётся слайд с текстовым прямоугольником, клонируется, а позиция и размер прямоугольника изменяются в копии. Затем для второго слайда выбирается Morph из перечисления [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/). Откройте сохранённый файл в просмотрщике презентаций, поддерживающем Morph, чтобы увидеть эффект во время показа.
 
 ```csharp
 using Aspose.Slides;
@@ -356,17 +395,15 @@ secondSlide.SlideShowTransition.Type = TransitionType.Morph;
 presentation.Save("morph-transition.pptx", SaveFormat.Pptx);
 ```
 
-## **Morph Transition Types**
+## **Типы перехода Morph**
 
-Перечисление [TransitionMorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) определяет, как Morph сопоставляет и анимирует содержимое:
+Перечисление [TransitionMorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) управляет тем, как Morph сопоставляет и анимирует содержимое:
 
-- [ByObject](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) рассматривает каждую форму как один объект.
+- [ByObject](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) рассматривает каждую форму как единый объект.
 - [ByWord](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) анимирует текст, сопоставляя слова, где это возможно.
 - [ByChar](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) анимирует текст, сопоставляя символы, где это возможно.
 
-Установите [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) перехода в Morph перед доступом к его [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/). Затем полученный объект предоставляет интерфейс [IMorphTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/), у которого свойство [MorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/morphtype/) выбирает режим сопоставления.
-
-В этом примере открывается презентация, созданная в предыдущем разделе, и настраивается второй слайд для анимации Morph по словам.
+Установите [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) перехода в Morph перед получением его [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/). Затем значение предоставляет интерфейс [IMorphTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/), чьё свойство [MorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/morphtype/) выбирает режим сопоставления.
 
 ```csharp
 using System;
@@ -398,16 +435,16 @@ else
 ```
 
 <!-- visual-explanation:slide-transition:start -->
-[![Morph matching units shown as a whole shape, individual words, and individual characters.](visual-slide-transition-76bdbee41cb7.svg)](visual-slide-transition-76bdbee41cb7.svg)
+[![Единицы сопоставления Morph показаны как целая форма, отдельные слова и отдельные символы.](visual-slide-transition-76bdbee41cb7.svg)](visual-slide-transition-76bdbee41cb7.svg)
 
-*Morph может сопоставлять целые формы, слова или символы, где это возможно. Эти коробки обозначают единицы сопоставления, а не наблюдаемое движение. В примере для второго слайда выбран режим ByWord.*
+*Morph может сопоставлять целые формы, слова или символы, где это возможно. Эти рамки обозначают сопоставляемые единицы, а не наблюдаемое движение. В примере выбран ByWord на втором слайде.*
 <!-- visual-explanation:slide-transition:end -->
 
-## **Set Transition Effects**
+## **Установить эффекты перехода**
 
-Некоторые переходы раскрывают дополнительные параметры, такие как направление или запуск эффекта с чёрного экрана. Доступные опции зависят от выбранного [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/). Сначала задайте тип, затем используйте соответствующий интерфейс из его [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/).
+Некоторые переходы раскрывают дополнительные параметры, такие как направление или начало эффекта с чёрного экрана. Доступные параметры зависят от выбранного перехода [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/). Сначала установите тип, затем используйте соответствующий интерфейс из его [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/).
 
-Следующий пример применяет переход Cut к первому слайду `input.pptx`. Через [IOptionalBlackTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/) устанавливается [FromBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/fromblack/), чтобы переход начинался с чёрного экрана.
+В следующем примере применяется переход Cut к первому слайду `input.pptx`. Через [IOptionalBlackTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/) устанавливается [FromBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/fromblack/) так, чтобы переход начинался с чёрного экрана.
 
 ```csharp
 using System;
@@ -432,18 +469,18 @@ else
 
 ## **FAQ**
 
-**Можно ли управлять скоростью воспроизведения перехода слайда?**
+**Могу ли я контролировать скорость воспроизведения перехода слайда?**
 
-Да. Предпочтительно использовать [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/), когда требуется точная длительность эффекта в миллисекундах. Используйте [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/), если достаточно предопределённой категории [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/) — Slow, Medium или Fast, и явная длительность не задаётся. Эти настройки контролируют только эффект перехода, независимо от задержки автоматического перехода.
+Да. Предпочитайте [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/), когда нужна точная длительность эффекта в миллисекундах. Используйте [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/), когда достаточно предопределённой категории [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/): Slow, Medium или Fast, и явная длительность не задаётся. Эти настройки управляют эффектом перехода независимо от задержки автоматического перехода.
 
-**Можно ли прикрепить звук к переходу и зациклить его?**
+**Можно ли прикрепить звук к переходу и заставить его зацикливаться?**
 
-Да. Присвойте встроенный звук свойству [Sound](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/sound/), установите [SoundMode](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundmode/) в StartSound из перечисления [TransitionSoundMode](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionsoundmode/), и включите [SoundLoop](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundloop/). Звук будет повторяться до следующего звукового события в показе.
+Да. Назначьте встроенный аудиофайл свойству [Sound](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/sound/), установите [SoundMode](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundmode/) в `StartSound` из перечисления [TransitionSoundMode](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionsoundmode/) и включите [SoundLoop](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundloop/). Звук будет зацикливаться до следующего звукового события в показе.
 
-**Как быстро применить один и тот же переход ко всем слайдам?**
+**Какой самый быстрый способ применить один и тот же переход ко всем слайдам?**
 
-Пройдитесь в цикле по коллекции [Slides](https://reference.aspose.com/slides/net/aspose.slides/presentation/slides/) презентации и для каждого слайда задайте свойству перехода [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) одинаковое значение. В том же цикле задайте любые параметры времени и эффекта, чтобы поведение было одинаковым для всех слайдов.
+Пройдите по коллекции [Slides](https://reference.aspose.com/slides/net/aspose.slides/presentation/slides/) презентации и установите каждому слайду свойству перехода [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) одно и то же значение. При этом в том же цикле задайте любые параметры тайминга и эффекта, чтобы поведение было одинаковым на всех слайдах.
 
 **Как проверить, какой переход установлен на текущем слайде?**
 
-Прочитайте свойство [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) у свойства [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) слайда. Возвращаемое значение принадлежит перечислению [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/); значение None означает, что переход не установлен.
+Прочитайте свойство [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) у [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) слайда. Оно возвращает значение из перечисления [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/); `None` означает, что переход не задан.

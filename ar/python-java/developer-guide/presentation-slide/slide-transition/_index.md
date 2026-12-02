@@ -1,14 +1,14 @@
 ---
 title: إدارة انتقالات الشرائح في العروض التقديمية باستخدام Python عبر Java
-linktitle: انتقال الشريحة
+linktitle: انتقال الشرائح
 type: docs
 weight: 80
 url: /ar/python-java/slide-transition/
 keywords:
 - انتقال الشريحة
-- إضافة انتقال شريحة
-- تطبيق انتقال الشريحة
-- انتقال شريحة متقدم
+- إضافة انتقال الشرائح
+- تطبيق انتقال الشرائح
+- انتقال شرائح متقدم
 - انتقال Morph
 - نوع الانتقال
 - تأثير الانتقال
@@ -18,17 +18,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "تطبيق انتقالات الشرائح، تكوين التقدم التلقائي للشرائح، وتخصيص Morph وتأثيرات الانتقال الأخرى باستخدام Aspose.Slides للغة Python عبر Java."
+description: "تطبيق انتقالات الشرائح، تكوين التقدم التلقائي للشرائح، وتخصيص انتقال Morph وغيره من تأثيرات الانتقال باستخدام Aspose.Slides للغة Python عبر Java."
 ---
 ## **نظرة عامة**
 
-تتحكم انتقالات الشرائح في طريقة ظهور الشرائح أثناء عرض الشرائح. باستخدام Aspose.Slides للغة Python عبر Java، يمكنك اختيار تأثير انتقال لكل شريحة، وتكوين التقدم بالنقر بالفأرة أو المؤقت، وضبط الخيارات الخاصة بكل تأثير. يستخدم هذا المقال أمثلة بلغة Python لتطبيق الانتقالات، وتعيين مدد انتقال دقيقة، وإدارة توقيت الشرائح، وإنشاء انتقال Morph بين شريحتين. تُظهر الأمثلة أيضًا كيفية حفظ الإعدادات في ملف PPTX.
+تتحكم انتقالات الشرائح في طريقة ظهور الشرائح أثناء عرض الشرائح. مع Aspose.Slides for Python via Java، يمكنك اختيار تأثير انتقال لكل شريحة، وتكوين التقدم عن طريق النقر بالفأرة أو المؤقت، وضبط الخيارات الخاصة بتأثير معين. يستخدم هذا المقال أمثلة بلغة Python لتطبيق الانتقالات، وتحديد مدة الانتقال بدقة، وإدارة توقيت الشرائح، وإنشاء انتقال Morph بين شريحتين. كما تُظهر الأمثلة كيفية حفظ الإعدادات في ملف PPTX.
 
 ## **إضافة انتقال للشرائح**
 
-لتطبيق انتقال، قم بتحميل عرض تقديمي باستخدام فئة [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) والوصول إلى إعدادات انتقال الشريحة عبر [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition). استخدم [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) بقيمة من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/)، ثم احفظ العرض التقديمي.
+لتطبيق انتقال، حمّل عرض تقديمي باستخدام الفئة [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) وتوجه إلى إعدادات انتقال الشريحة عبر [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition). استخدم [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) مع قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/)، ثم احفظ العرض التقديمي.
 
-التطبيق التالي يطبق انتقال Circle على الشريحة الأولى وانتقال Comb على الشريحة الثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
+المثال التالي يطبق انتقال Circle على الشريحة الأولى وانتقال Comb على الشريحة الثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
 
 ```python
 import jpype
@@ -52,11 +52,11 @@ finally:
     presentation.dispose()
 ```
 
-## **انتقال العجلة**
+## **انتقال Wheel**
 
-استخدم [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) لاختيار Wheel من [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). ثم استدعِ [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) للوصول إلى إعدادات [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/). تتحكم طريقة [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) في عدد القطاعات الشعاعية التي تكشف الشريحة الوجهة.
+استخدم [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) لاختيار Wheel من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). ثم استدعِ [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) للوصول إلى إعدادات [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/). تتحكم طريقة [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) في عدد القطاعات الشعاعية التي تكشف الشريحة الوجهة.
 
-يقوم المثال بإنشاء زوجين متطابقين من الشرائح. يبدأ كل زوج بشريحة سوداء وينتهي بمستطيل ذهبي يغطي الشريحة بالكامل. تستخدم كل الشرائح الوجهة نفس السرعة البطيئة التي تم ضبطها بـ[setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) ونفس المدة الصريحة 8,000 مللي ثانية التي تم ضبطها بـ[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration). يتغير عدد القطاعات فقط.
+ينشئ المثال زوجين متطابقين من الشرائح. يبدأ كل زوج بشريحة سوداء وينتهي بمستطيل ذهبي ممتد على كامل الشريحة. تستخدم كل الشرائح الوجهة نفس السرعة البطيئة التي تم ضبطها بواسطة [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) والمدة الصريحة 8 000 مللي ثانية التي تم ضبطها عبر [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration). يتغير عدد القطاعات فقط.
 
 ```python
 import jpype
@@ -102,11 +102,55 @@ finally:
     presentation.dispose()
 ```
 
-افتح `wheel-transitions.pptx` في PowerPoint وابدأ عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لتشاهد حركة دورانية واحدة تكشف المستطيل الذهبي. ثم انتقل من الشريحة 3 إلى الشريحة 4 لتشاهد ثماني قطاعات شعاعية تكشف المستطيل نفسه في آن واحد.
+افتح `wheel-transitions.pptx` في PowerPoint وابدأ عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لتلاحظ اكتمال كشبكة واحدة تدور في اتجاه عقارب الساعة وتكشف المستطيل الذهبي. ثم انتقل من الشريحة 3 إلى الشريحة 4 لتلاحظ ثمانية قطاعات شعاعية تكشف المستطيل نفسه في آنٍ واحد.
 
-## **تلاشي من خلال اللون الأسود باستخدام انتقال Reveal**
+## **تعيين اتجاه Flythrough وإضافة ارتداد**
 
-اضبط نوع انتقال الشريحة الوجهة إلى Reveal، ثم استدعِ [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) على إعدادات [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/). ينشئ المثال شريحة مصدر بلون فسيلي وشريحة وجهة بلون مرجاني، ثم يستنسخهما. يستخدم كل زوج نفس انتقال Reveal مدته ثانيتان. فقط الزوج الثاني يتلاشى عبر اللون الأسود.
+على الشريحة الوجهة، استدعِ [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) مع [TransitionType.Flythrough](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/#Flythrough) قبل استدعاء [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) للوصول إلى إعدادات [FlyThroughTransition](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/). يحدد النوع المختار الإعدادات المتاحة. مرّر `In` أو `Out` من تعداد [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitioninoutdirectiontype/) إلى [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setDirection) لاختيار اتجاه الحركة. مرّر `True` إلى [setBounce](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setBounce) لإضافة ارتداد إلى الحركة.
+
+ينشئ المثال شريحة بها مستطيل وشريحة بها دائرة، ثم ينسخ الزوج. كلا الانتقالين يستخدمان الاتجاه الداخلي وتستغرقان ثانيتين. فقط الثانية تحتوي على ارتداد.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, SaveFormat, ShapeType, TransitionInOutDirectionType, TransitionType
+
+presentation = Presentation()
+try:
+    slides = presentation.getSlides()
+    source = slides.get_Item(0)
+    destination = slides.addEmptySlide(source.getLayoutSlide())
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150)
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200)
+
+    slides.addClone(source)
+    destination_with_bounce = slides.addClone(destination)
+
+    for slide in (destination, destination_with_bounce):
+        transition = slide.getSlideShowTransition()
+        transition.setType(TransitionType.Flythrough)
+        transition.setDuration(2000)
+
+        flythrough = transition.getValue()
+        flythrough.setDirection(TransitionInOutDirectionType.In)
+        flythrough.setBounce(slide is destination_with_bounce)
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+افتح `flythrough.pptx` في PowerPoint واضغط **F5** لبدء عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لتلاحظ الحركة بدون ارتداد، ثم من الشريحة 3 إلى الشريحة 4 لتلاحظها مع ارتداد. تُظهر صور الشرائح الثابتة الأشكال في وضعية السكون فقط.
+
+![تشغيل PowerPoint جنبًا إلى جنب لانتقال Flythrough الداخلي بدون ارتداد على اليسار ومع ارتداد على اليمين.](flythrough-bounce.gif)
+
+## **Fade Through Black باستخدام انتقال Reveal**
+
+عيّن نوع انتقال الشريحة الوجهة إلى Reveal، ثم استدعِ [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) على إعدادات [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/). يخلق المثال شريحة مصدر بلون فيروزي وشريحة هدف بلون مرجاني، ثم ينسخهما. يستخدم كل زوج انتقال Reveal لمدة ثانيتين. فقط الزوج الثاني يضيف تلاشي عبر اللون الأسود.
 
 ```python
 import jpype
@@ -155,23 +199,23 @@ finally:
     presentation.dispose()
 ```
 
-افتح `reveal-transitions.pptx` في PowerPoint وابدأ عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لتشاهد الفسيلي يتلاشى مباشرةً إلى المرجاني. ثم انتقل من الشريحة 3 إلى الشريحة 4. سيتظلم الشاشة مؤقتًا إلى اللون الأسود القريب قبل ظهور شريحة المرجاني. تحتفظ كلتا الشريحتين بألوان الخلفية الأصلية.
+افتح `reveal-transitions.pptx` في PowerPoint وابدأ عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لتلاحظ تحول اللون الفيروزي مباشرة إلى اللون المرجاني. ثم انتقل من الشريحة 3 إلى الشريحة 4؛ سيصبح الشاشة مظلمة تقريبًا إلى اللون الأسود قبل ظهور الشريحة المرجانية. تحتفظ كلتا الشريحتين بألوان الخلفية الأصلية.
 
-الصفوف أدناه تُظهر إطارات من PowerPoint بفواصل نصف ثانية. قارن الإطار الأوسط في كل صف لتلاحظ التأثير.
+الصفوف أدناه تُظهر إطارات من PowerPoint على فواصل نصف ثانية. قارن الإطار الأوسط في كل صف لرؤية التأثير.
 
-![تشغيل PowerPoint مع تعطيل تلاشي عبر الأسود (أعلى) وتمكينه (أسفل). الصف السفلي فقط يمر عبر اللون الأسود القريب.](reveal-through-black.png)
+![تشغيل PowerPoint مع تعطيل تلاشي عبر الأسود (أعلى) وتمكينه (أسفل). يمر الصف السفلي عبر اللون الأسود القريب.](reveal-through-black.png)
 
-## **إضافة انتشار شريحة متقدم**
+## **إضافة انتقال متقدم للشرائح**
 
-يمكنك تكوين مدة بقاء الشريحة على الشاشة وما إذا كان النقر بالفأرة سيُقدّم عرض الشرائح. تتحكم الطرق التالية في هذا السلوك:
+يمكنك تكوين مدة بقاء الشريحة على الشاشة وما إذا كان النقر بالفأرة سيؤدي إلى تقدم عرض الشرائح. الطرق التالية تتحكم في هذا السلوك:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) يسمح للمستخدم بالتقدم بالنقر بالفأرة.
-- [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) يفعّل التقدم التلقائي.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) يسمح للمشاهد بالتقدم بالنقر.
+- [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) يمكّن التقدم التلقائي.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) يحدد التأخير قبل التقدم التلقائي، بالمللي ثانية.
 
-فعّل كلا من النقر والتقدم المؤقت لتسمح للمستخدم بالتقدم بالنقر أو الانتظار حتى المؤقت. لاستخدام المؤقت فقط، مرّر `False` إلى [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). يتحكم التأخير في متى يتقدم عرض الشرائح؛ لا يحدد مدة تأثير الانتقال البصري.
+فعّل كل من التقدم بالنقر والتوقيت لتمكين المشاهد من الانتقال بالنقر أو الانتظار حتى انتهاء المؤقت. لاستخدام المؤقت فقط، مرّر `False` إلى [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). يتحكم التأخير في وقت تقدم عرض الشرائح؛ لا يضبط مدة تأثير الانتقال البصري.
 
-يُعيّن هذا المثال تأثيرات مختلفة للشرائح الثلاث الأولى ويُفعّل التقدم التلقائي بعد 3 و 5 و 7 ثوانٍ على التوالي. يمكن للنقرات بالفأرة أيضًا أن تُقدّم هذه الشرائح. استخدم ملف `input.pptx` يحتوي على ثلاث شرائح على الأقل.
+يعين هذا المثال تأثيرات مختلفة للشرائح الثلاث الأولى ويفعل التقدم التلقائي بعد 3، 5، و7 ثوانٍ على التوالي. يمكن للنقر بالفأرة أيضًا تقدم هذه الشرائح. استخدم ملف `input.pptx` يحتوي على ثلاث شرائح على الأقل.
 
 ```python
 import jpype
@@ -210,16 +254,16 @@ finally:
     presentation.dispose()
 ```
 
-للتحقق مما إذا كان التقدم المؤقت مفعّلًا، استدعِ [getAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getAdvanceAfter). التخزين المؤقت للتأخير وحده لا يدل على أنّ المؤقت نشط.
+للتحقق مما إذا كان التقدم الزمني مُفعَّلًا، استدعِ [getAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getAdvanceAfter). مجرد تخزين تأخير لا يُظهر أن المؤقت نشط.
 
-المثال التالي يفتح الملف المحفوظ أعلاه، يردّ كل مؤقت مفعّل، ويعطّل التقدم التلقائي للشرائح التي لديها تأخير أكبر من ثانيتين. يعيد تفعيل النقر بالفأرة لتلك الشرائح ويحفظ الإعدادات المحدثة.
+المثال التالي يفتح الملف المحفوظ أعلاه، يُبلغ عن كل مؤقت مُفعَّل، ويعطل التقدم التلقائي للشرائح التي لديها تأخير أكبر من ثانيتين. يفعّل النقر بالفأرة لتلك الشرائح ويحفظ الإعدادات المحدثة.
 
 ```python
 import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
-    jpage.startJVM()
+    jpype.startJVM()
 
 from asposeslides.api import Presentation, SaveFormat
 
@@ -242,25 +286,25 @@ finally:
 
 ## **التحكم في توقيت الانتقال بدقة**
 
-استخدم [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) لتحديد الطول الدقيق لتأثير الانتقال بالمللي ثانية. تُظهر طريقة [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) للشفرة هذه الإعدادات عبر [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
+استخدم [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) لتحديد الطول الدقيق لتأثير الانتقال بالمللي ثانية. تُظهر طريقة [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) للشرائح هذه الإعدادات عبر فئة [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
 
 | الطريقة | الغرض |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) | يحدّد مدة تأثير الانتقال نفسه، بالمللي ثانية. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | يحدّد التأخير قبل أن تتقدم الشريحة تلقائيًا، بالمللي ثانية. مرّر `True` إلى [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) لتفعيل هذا المؤقت. |
-| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | يختار فئة سرعة مُحددة مسبقًا من تعداد [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow أو Medium أو Fast. يُستَخدم عندما لا تُحدَّد مدة صريحة. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | يحدّد التأخير قبل أن تتقدم الشريحة تلقائيًا، بالمللي ثانية. مرّر `True` إلى [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) لتفعيل المؤقت. |
+| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | يحدد فئة سرعة مسبقة التعريف من تعداد [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow، Medium، أو Fast. يُستخدم عندما لا تُحدّد مدة صريحة. |
 
-يُتحكم [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) فقط في تأثير الانتقال؛ لا يحدّد مدة بقاء الشريحة مرئية. قم بتكوين تأخير التقدم التلقائي بشكل منفصل. عندما لا تُحدَّد مدة صريحة، يحدد Aspose.Slides مدة التأثير بناءً على نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed).
+يتحكم [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) فقط في تأثير الانتقال؛ لا يحدد مدة بقاء الشريحة مرئية. اضبط تأخير التقدم التلقائي بصورة منفصلة. عندما لا تُحدّد مدة صريحة، يحدِّد Aspose.Slides مدة التأثير بناءً على نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
-[![الأشرطة المنفصلة تُظهر مدة الانتقال 750 مللي ثانية وإعداد التقدم التلقائي 5,000 مللي ثانية.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![الأشرطة المنفصلة تحدد مدة الانتقال 750 مللي ثانية وإعداد التقدم التلقائي 5 000 مللي ثانية.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*يعطي المثال المشترك لكل شريحة انتقال Fade مدته 750 مللي ثانية ويفعّل التقدم التلقائي بعد 5,000 مللي ثانية بشكل منفصل. تتحكم مدة الانتقال في التأثير؛ يتحكم التقدم في وقت مغادرة الشريحة. هذه الأشرطة تمثّل إعدادات تخطيطية، ليست مخططًا زمنيًا مُقاسًا مُجمعًا.*
+*يُظهر المثال المشترك كل شريحة بمدة انتقال Fade تبلغ 750 مللي ثانية ويُفعّل التقدم التلقائي بعد 5 000 مللي ثانية بشكل منفصل. تتحكم مدة الانتقال في التأثير؛ يتحكم التقدم في وقت مغادرة الشريحة. هذه الأشرطة هي إعدادات تخطيطية، ليست مخططًا زمنيًا مقاسًا.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **تطبيق نفس المدة على كل شريحة**
 
-لتحقيق وتيرة ثابتة، طبق نفس التأثير والمدة الدقيقة على كل شريحة. يقوم هذا المثال بتحميل `input.pptx`، يختار Fade من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/)، ويعطي كل انتقال مدة 750 مللي ثانية. يُفعّل التقدم التلقائي بعد 5,000 مللي ثانية ويعطل التقدم بالنقر، ثم يحفظ النتيجة كملف PPTX.
+لضمان إيقاع ثابت، طبّق نفس التأثير والمدة الدقيقة على كل شريحة. يحمل هذا المثال `input.pptx`، يختار Fade من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/)، ويعطي كل انتقال مدة 750 مللي ثانية. يفعّل التقدم التلقائي بعد 5 000 مللي ثانية ويعطل التقدم بالنقر، ثم يحفظ النتيجة كملف PPTX.
 
 ```python
 import jpype
@@ -278,7 +322,7 @@ try:
         transition.setType(TransitionType.Fade)
         transition.setDuration(750)
 
-        # ضبط التقدم التلقائي بشكل مستقل عن مدة التأثير.
+        # تكوين التقدم التلقائي بشكل مستقل عن مدة التأثير.
         transition.setAdvanceAfter(True)
         transition.setAdvanceAfterTime(5000)
         transition.setAdvanceOnClick(False)
@@ -288,9 +332,9 @@ finally:
     presentation.dispose()
 ```
 
-### **تعيين مدد مختلفة للشرائح الفردية**
+### **تحديد مدد مختلفة للشرائح الفردية**
 
-يمكن للشرائح المختلفة استخدام مدد تأثير مختلفة. على سبيل المثال، استخدم انتقالًا قصيرًا لشريحة العنوان وانتقالًا أطول لمقدمة القسم. يحدد هذا المثال 500 مللي ثانية للشرائح الأولى و1,200 مللي ثانية للشرائح الثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
+يمكن للشرائح المختلفة أن تستخدم مدد تأثير مختلفة. على سبيل المثال، استخدم انتقالًا قصيرًا لشريحة العنوان وانتقالًا أطول لمقدمة القسم. يحدد هذا المثال 500 مللي ثانية للشفرة الأولى و1 200 مللي ثانية للثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
 
 ```python
 import jpype
@@ -319,15 +363,15 @@ finally:
     presentation.dispose()
 ```
 
-### **تنسيق الانتقالات مع المخرجات المتحركة**
+### **تنسيق الانتقالات مع مخرجات متحركة**
 
-عند إعداد [GIF المتحرك](/slides/ar/python-java/convert-powerpoint-to-animated-gif/) أو [عرض HTML5](/slides/ar/python-java/export-to-html5/) أو [فيديو](/slides/ar/python-java/convert-powerpoint-to-video/)، ضع مدد انتقال دقيقة قبل التصدير لتتناسب مع الوتيرة المقصودة. على سبيل المثال، استخدم تلاشيًا مدته 600 مللي ثانية بين المشاهد، واضبط تأخير تقدم كل شريحة بشكل منفصل للسماح بالوقت لسردها أو محتواها.
+عند إعداد [animated GIF](/slides/ar/python-java/convert-powerpoint-to-animated-gif/)، [HTML5 presentation](/slides/ar/python-java/export-to-html5/)، أو [video](/slides/ar/python-java/convert-powerpoint-to-video/)، حدّد مدد الانتقالات بدقة قبل التصدير لتتناسب مع الإيقاع المقصود. على سبيل المثال، استخدم تلاشيً مدته 600 مللي ثانية بين المشاهد، واضبط تأخير تقدم كل شريحة بشكل منفصل لتوفر الوقت للسرد أو المحتوى.
 
-بالنسبة للـ GIF والفيديو، نسّق معدل الإطارات للمخرجات مع مدة التأثير: 600 مللي ثانية تعادل 18 إطارًا عند 30 إطارًا في الثانية. في HTML5، فعّل الانتقالات المتحركة في إعدادات التصدير. تحقق من التأثيرات وخيارات التوقيت المدعومة من تنسيق التصدير المختار، واعرض المعاينة للتأكد من التزامن.
+بالنسبة للـ GIF والفيديو، نسق معدل إطارات الإخراج مع مدة التأثير: 600 مللي ثانية تُعادل 18 إطارًا بمعدل 30 إطارًا في الثانية. في HTML5، فعّل الانتقالات المتحركة في إعدادات التصدير. تحقق من تأثيرات وتوقيتات الصيغة المُصدَّرة المدعومة، ومعاينة الإخراج للتأكد من التزامن.
 
 ### **قراءة مدة انتقال موجودة**
 
-استدعِ [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) قبل تعديل الانتقال لتحديد ما إذا كانت قيمة صريحة مخزَّنة. القيمة `-1` تعني عدم وجود مدة صريحة؛ القيمة غير السالبة تحدد المدة المخزَّنة بالمللي ثانية. القيمة غير المحددة ليست مدة التشغيل المحسوبة: يستخدم Aspose.Slides نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) لتحديد تلك المدة. قد تُنشئ تعيين نوع الانتقال مدةً مبدئية، لذا تحقق من الإعدادات الأصلية أولًا.
+استدعِ [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) قبل تعديل الانتقال لتحديد ما إذا كانت قيمة صريحة مخزّنة. القيمة `-1` تعني عدم وجود مدة صريحة؛ القيمة غير السالبة تُحدد المدة المخزّنة بالمللي ثانية. القيمة غير المحددة ليست مدة التشغيل المحسوبة: يحدِّد Aspose.Slides مدة الانتقال استنادًا إلى نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed). قد تُنشئ تعيين نوع الانتقال مدة مبدئية، لذا افحص الإعدادات الأصلية أولًا.
 
 ```python
 import jpype
@@ -354,9 +398,9 @@ finally:
 
 ## **انتقال Morph**
 
-يُحرك انتقال Morph التغييرات بين الكائنات على الشرائح المتتالية. لإنشاء تأثير Morph بسيط، استنسخ شريحة، انقل أو عدّل حجم كائن على النسخة، وطبق انتقال Morph على الشريحة الثانية. يمنح ذلك الانتقال الكائنات المقابلة لتُحرك بين حالتها الأصلية والمعدَّلة.
+يُحاكي انتقال Morph التغييرات بين الكائنات على شرائح متتالية. لإنشاء تأثير Morph بسيط، انسخ شريحة، حرّك أو غيّر حجم كائن على النسخة، وطبق انتقال Morph على الشريحة الثانية. يتيح ذلك للانتقال تحريك الكائنات المتطابقة بين حالتها الأصلية والمعدَّلة.
 
-ينشئ المثال التالي شريحة تحتوي على مستطيل نصي، يستنسخ الشريحة، ويغيّر موقع وحجم المستطيل على النسخة. ثمّ يختار Morph من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) للشريحة الثانية. افتح الملف المحفوظ في عارض عروض يدعم Morph لتلاحظ التأثير أثناء عرض الشرائح.
+ينشئ المثال التالي شريحة تحتوي على مستطيل نصي، ينسخ الشريحة، ويغيّر موضع وحجم المستطيل في النسخة. ثم يختار Morph من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) للشفرة الثانية. افتح الملف المحفوظ في عارض عروض يدعم Morph لمشاهدة التأثير أثناء عرض الشرائح.
 
 ```python
 import jpype
@@ -389,15 +433,15 @@ finally:
 
 ## **أنواع انتقال Morph**
 
-يتحكم تعداد [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) في طريقة مطابقة وتحريك المحتوى خلال Morph:
+يُحدد تعداد [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) طريقة مطابقة وتحريك المحتوى في Morph:
 
-- [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) يعامل كل شكل ككائن كامل.
-- [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) يحرك النص بمطابقة الكلمات قدر الإمكان.
-- [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) يحرك النص بمطابقة الأحرف قدر الإمكان.
+- [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) يعتبر كل شكل ككائن كامل.
+- [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) يُحرك النص بمطابقة الكلمات عندما يكون ذلك ممكنًا.
+- [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) يُحرك النص بمطابقة الأحرف عندما يكون ذلك ممكنًا.
 
-استخدم [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) لاختيار Morph قبل الوصول إلى [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue). تكون القيمة عندئذٍ كائنًا من فئة [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/)، وتختار طريقة المطابقة عبر طريقة [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType).
+استخدم [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) لاختيار Morph قبل الوصول إلى [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue). تصبح القيمة حينها مثالًا على فئة [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/)، وتختار طريقة المطابقة عبر طريقة [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType).
 
-يفتح هذا المثال العرض التقديمي الذي أنشئ في القسم السابق ويضبط الشريحة الثانية لاستخدام تحريك Morph على أساس الكلمات.
+يفتح هذا المثال العرض التقديمي الذي تم إنشاؤه في القسم السابق ويُهيئ الشريحة الثانية لاستخدام تحريك Morph قائم على الكلمات.
 
 ```python
 import jpype
@@ -429,9 +473,9 @@ finally:
 
 ## **تعيين تأثيرات الانتقال**
 
-تُظهر بعض الانتقالات خيارات إضافية، مثل الاتجاه أو ما إذا كان يبدأ التأثير من شاشة سوداء. تعتمد الخيارات المتاحة على الانتقال المُختار عبر [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType). اضبط النوع أولًا، ثم استخدم الفئة المناسبة عبر [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue).
+تُظهر بعض الانتقالات خيارات إضافية، مثل الاتجاه أو ما إذا كان التأثير يبدأ من شاشة سوداء. تعتمد الخيارات المتاحة على الانتقال المختار عبر [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType). عيّن النوع أولًا، ثم استخدم الفئة المناسبة من [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue).
 
-يطبق المثال التالي انتقال Cut على الشريحة الأولى من `input.pptx`. يستدعي [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) عبر فئة [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) لجعل الانتقال يبدأ من شاشة سوداء.
+يطبق المثال التالي انتقال Cut على الشريحة الأولى من `input.pptx`. يستدعي [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) عبر فئة [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) لكي يبدأ الانتقال من شاشة سوداء.
 
 ```python
 import jpype
@@ -462,16 +506,16 @@ finally:
 
 **هل يمكنني التحكم في سرعة تشغيل انتقال الشريحة؟**
 
-نعم. يفضَّل استخدام [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) عندما تحتاج إلى مدة تأثير دقيقة بالمللي ثانية. استخدم [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) عندما تكون فئة سرعة مُحدَّدة مسبقًا من [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/)—Slow أو Medium أو Fast—كافية ولا تُحدَّد مدة صريحة. تتحكم هذه الإعدادات في تأثير الانتقال بشكل مستقل عن تأخير التقدم التلقائي.
+نعم. استخدم [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) عندما تحتاج إلى مدة تأثير دقيقة بالمللي ثانية. استخدم [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) عندما تكون فئة سرعة مسبقة التعريف من تعداد [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/)—Slow، Medium، أو Fast—كافية ولا تحتاج إلى مدة صريحة. تتحكم هذه الإعدادات في تأثير الانتقال بشكل مستقل عن تأخير التقدم التلقائي.
 
-**هل يمكنني إرفاق صوت بانتقال وجعله يتكرر؟**
+**هل يمكنني إرفاق صوت بالانتقال وجعله يتكرر؟**
 
-نعم. عيّن صوتًا مضمّنًا عبر [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound)، مرّر `StartSound` من تعداد [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) إلى [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode)، وفعل [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) بالقيمة `True`. يتكرر الصوت حتى حدث صوتي التالي في عرض الشرائح.
+نعم. عيّن صوتًا مضمنًا عبر [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound)، مرّر `StartSound` من تعداد [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) إلى [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode)، وفعل [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) بـ `True`. يتكرر الصوت حتى حدث صوتي آخر في عرض الشرائح.
 
-**ما أسرع طريقة لتطبيق نفس الانتقال على جميع الشرائح؟**
+**ما أسرع طريقة لتطبيق نفس الانتقال على كل شريحة؟**
 
-ا المستخدم حلقة عبر مجموعة [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) في العرض التقديمي واستدعِ [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) بنفس القيمة لكل شريحة. عيّن أي إعدادات توقيت وتأثير داخل نفس الحلقة للحفاظ على سلوك موحد عبر جميع الشرائح.
+قم بتكرار مجموعة الشرائح عبر استدعاء [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) ومن ثم استدعِ [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) بنفس القيمة لكل شريحة. عيّن أي إعدادات توقيت وتأثير في الحلقة نفسها للحفاظ على سلوك متسق عبر الشرائح.
 
-**كيف يمكنني التحقق من الانتقال الحالي المطبق على شريحة؟**
+**كيف يمكنني التحقق من نوع الانتقال المطبَّق حاليًا على شريحة؟**
 
-استدعِ [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) على نتيجة [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) للشريحة. تُعيد قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/)؛ `None_` يعني عدم تطبيق أي تأثير انتقال.
+استدعِ [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) على نتيجة [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) للشفرة. تُرجع قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/)؛ القيمة `None_` تعني عدم تطبيق أي تأثير انتقال.

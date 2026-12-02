@@ -1,5 +1,5 @@
 ---
-title: Verwalten von Folienübergängen in Präsentationen auf Android
+title: Folienübergänge in Präsentationen auf Android verwalten
 linktitle: Folienübergang
 type: docs
 weight: 80
@@ -9,7 +9,7 @@ keywords:
 - Folienübergang hinzufügen
 - Folienübergang anwenden
 - Erweiterter Folienübergang
-- Morph‑Übergang
+- Morph-Übergang
 - Übergangstyp
 - Übergangseffekt
 - PowerPoint
@@ -18,17 +18,17 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Folienübergänge anwenden, das automatische Voranschreiten von Folien konfigurieren und Morph sowie andere Übergangseffekte mit Aspose.Slides für Android via Java anpassen."
+description: "Wenden Sie Folienübergänge an, konfigurieren Sie die automatische Folienweiterleitung und passen Sie Morph und andere Übergangseffekte mit Aspose.Slides für Android via Java an."
 ---
 ## **Übersicht**
 
-Folienübergänge steuern, wie Folien während einer Bildschirmpräsentation angezeigt werden. Mit Aspose.Slides für Android via Java können Sie für jede Folie einen Übergangseffekt auswählen, das Voranschreiten per Mausklick oder Timer konfigurieren und optionsspezifische Einstellungen für einen Effekt anpassen. Dieser Artikel verwendet Java‑Beispiele, um Übergänge anzuwenden, exakte Übergangsdauern festzulegen, Folienzeiten zu verwalten und einen Morph‑Übergang zwischen zwei Folien zu erstellen. Die Beispiele zeigen zudem, wie die Einstellungen in einer PPTX‑Datei gespeichert werden.
+Folienübergänge steuern, wie Folien während einer Bildschirmpräsentation erscheinen. Mit Aspose.Slides für Android via Java können Sie für jede Folie einen Übergangseffekt auswählen, den Fortschritt per Mausklick oder Timer konfigurieren und optionsspezifische Einstellungen anpassen. Dieser Artikel verwendet Java‑Beispiele, um Übergänge anzuwenden, genaue Übergangsdauern festzulegen, die Folienzeit zu verwalten und einen Morph‑Übergang zwischen zwei Folien zu erstellen. Die Beispiele zeigen zudem, wie die Einstellungen in einer PPTX‑Datei gespeichert werden.
 
 ## **Folienübergang hinzufügen**
 
-Um einen Übergang anzuwenden, laden Sie eine Präsentation mit der [Präsentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)‑Klasse und greifen über [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) auf die Übergangseinstellungen der Folie zu. Verwenden Sie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) mit einem Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/), dann speichern Sie die Präsentation.
+Um einen Übergang anzuwenden, laden Sie eine Präsentation mit der [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)‑Klasse und greifen über [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) auf die Übergangseinstellungen der Folie zu. Verwenden Sie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) mit einem Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/), dann speichern Sie die Präsentation.
 
-Im folgenden Beispiel wird ein Kreis‑Übergang auf die erste Folie und ein Kamm‑Übergang auf die zweite Folie angewendet. Verwenden Sie eine `input.pptx`‑Datei mit mindestens zwei Folien.
+Das folgende Beispiel wendet einen Circle‑Übergang auf die erste Folie und einen Comb‑Übergang auf die zweite an. Verwenden Sie eine Datei `input.pptx` mit mindestens zwei Folien.
 
 ```java
 import com.aspose.slides.*;
@@ -48,11 +48,11 @@ try {
 }
 ```
 
-## **Rad‑Übergang**
+## **Wheel‑Übergang**
 
-Die Methode [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) von [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) steuert die Anzahl der radialen Sektoren, die die Ziel‑Folie enthüllen. Setzen Sie den Folien‑Übergangstyp auf Wheel über [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) mithilfe von [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-), bevor Sie über [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) auf [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) zugreifen.
+Die Methode [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) von [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) steuert die Anzahl der radialen Sektoren, die die Ziel‑Folge enthüllen. Setzen Sie den Folien‑Übergangstyp auf Wheel aus [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) mit [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-), bevor Sie über [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) auf [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) zugreifen.
 
-Dieses Beispiel erzeugt zwei identische Folienpaare: eine schwarze Folie, gefolgt von einer Folie mit einem goldenen Rechteck. Die Ziel‑Folien verwenden Rad‑Zahlen von 1 bzw. 8, bei gleicher Geschwindigkeit, die über [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) gesetzt wird, und einer expliziten Dauer von 8 000 Millisekunden, die über [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) festgelegt wird, um den Unterschied leicht erkennbar zu machen.
+Dieses Beispiel erstellt zwei identische Folienpaare: eine schwarze Folie, gefolgt von einer Folie mit einem goldenen Rechteck. Die Ziel‑Folien verwenden Spoke‑Zahlen von 1 bzw. 8, bei gleicher Geschwindigkeit, festgelegt über [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-), und einer expliziten Dauer von 8 000 ms über [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-), um den Unterschied gut sichtbar zu machen.
 
 ```java
 import android.graphics.Color;
@@ -95,11 +95,50 @@ try {
 }
 ```
 
-Öffnen Sie die Ausgabepäsentation in PowerPoint und starten Sie die Bildschirmpräsentation. Blättern Sie von Folie 1 zu Folie 2 und anschließend von Folie 3 zu Folie 4. In der PowerPoint‑Wiedergabe enthüllt die bestätigte Rad‑Zahl 1 die Folie mit einem einzigen, im Uhrzeigersinn verlaufenden Schwung; die bestätigte Zahl 8 enthüllt sie gleichzeitig über acht radiale Sektoren. Der Zielinhalt und die Übergangszeit sind identisch, nur die Anzahl der Enthüllungssektoren unterscheidet sich.
+Öffnen Sie die Ausgabedatei in PowerPoint und starten Sie die Bildschirmpräsentation. Wechseln Sie von Folie 1 zu Folie 2, dann von Folie 3 zu Folie 4. In PowerPoint wird bei Spoke‑Zahl 1 die Folie mit einem einzigen im Uhrzeigersinn verlaufenden Sweep angezeigt; bei Spoke‑Zahl 8 erscheint sie gleichzeitig über acht radiale Sektoren. Inhalt und Timing der Ziel‑Folien sind identisch, nur die Anzahl der Enthüllungs‑Sektoren unterscheidet sich.
 
-## **Durch Schwarz ausblenden mit dem Reveal‑Übergang**
+## **Flythrough‑Richtung und Bounce festlegen**
 
-Setzen Sie den Ziel‑Folien‑Übergangstyp auf Reveal und rufen Sie dann [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) auf den [IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/)-Einstellungen auf. Das Beispiel erzeugt eine teal‑Quellfolie und eine Korallen‑Zielfolie und dupliziert beide. Jedes Paar verwendet denselben zweisekündigen Reveal‑Übergang. Nur das zweite Paar blendet durch Schwarz aus.
+Auf der Ziel‑Folien rufen Sie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) mit `TransitionType.Flythrough` auf, bevor Sie das Ergebnis von [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) zu [IFlyThroughTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/) casten. Der gewählte Typ bestimmt, welche Einstellungen verfügbar sind. Übergeben Sie `In` oder `Out` aus [TransitionInOutDirectionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitioninoutdirectiontype/) an [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setDirection-int-), um die Bewegungsrichtung festzulegen. Übergeben Sie `true` an [setBounce](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setBounce-boolean-), um ein Springen zur Bewegung hinzuzufügen.
+
+Das Beispiel erstellt eine Folie mit einem Rechteck und eine Folie mit einem Kreis, klont dann das Paar. Beide Übergänge verwenden die Eingangsrichtung und dauern zwei Sekunden. Nur der zweite hat ein Bounce.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Öffnen Sie `flythrough.pptx` in PowerPoint und drücken Sie **F5**, um die Bildschirmpräsentation zu starten. Wechseln Sie von Folie 1 zu Folie 2, um die Bewegung ohne Bounce zu sehen, dann von Folie 3 zu Folie 4, um sie mit Bounce zu sehen. Statische Folienbilder zeigen nur die Formen in Ruhe.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Fade Through Black mit dem Reveal‑Übergang**
+
+Setzen Sie den Übergangstyp der Ziel‑Folien auf Reveal und rufen Sie dann [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) auf den [IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/)‑Einstellungen auf. Das Beispiel erstellt eine teal‑Quellfolie und eine coral‑Zielfolie, klont dann beide. Jedes Paar verwendet denselben zweisekündigen Reveal‑Übergang. Nur das zweite Paar blendet über Schwarz ein.
 
 ```java
 import android.graphics.Color;
@@ -143,23 +182,23 @@ try {
 }
 ```
 
-Öffnen Sie die gespeicherte Präsentation in PowerPoint und starten Sie die Bildschirmpräsentation. Blättern Sie von Folie 1 zu Folie 2, um zu sehen, wie teal direkt in Koralle übergeht. Blättern Sie dann von Folie 3 zu Folie 4. Der Bildschirm verdunkelt kurz fast bis Schwarz, bevor die Korallen‑Folien erscheint. Beide Folien behalten ihre ursprünglichen Hintergrundfarben bei.
+Öffnen Sie die gespeicherte Präsentation in PowerPoint und starten Sie die Bildschirmpräsentation. Wechseln Sie von Folie 1 zu Folie 2, um ein direktes Überblenden von teal nach coral zu sehen. Dann wechseln Sie von Folie 3 zu Folie 4. Der Bildschirm verdunkelt kurz auf fast Schwarz, bevor die coral‑Folie erscheint. Beide Folien behalten ihre ursprünglichen Hintergrundfarben.
 
-Die nachfolgenden Zeilen zeigen Bildausschnitte aus PowerPoint in halben Sekundenschritten. Vergleichen Sie das mittlere Bild in jeder Zeile, um den Effekt zu sehen.
+Die Zeilen unten zeigen Frames aus PowerPoint im Abstand von halbem Sekunden. Vergleichen Sie das mittlere Bild jeder Zeile, um den Effekt zu sehen.
 
-![Separate Balken identifizieren die 750‑ms‑Übergangszeit und die 5 000‑ms‑automatische Vorlaufzeit.](reveal-through-black.png)
+![PowerPoint playback with the fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
-## **Erweiterten Folien‑Übergang hinzufügen**
+## **Erweiterten Folienübergang hinzufügen**
 
-Sie können konfigurieren, wie lange eine Folie auf dem Bildschirm bleibt und ob ein Mausklick die Präsentation voranbringt. Die folgenden Methoden steuern dieses Verhalten:
+Sie können festlegen, wie lange eine Folie angezeigt wird und ob ein Mausklick die Präsentation voranbringt. Die folgenden Methoden steuern dieses Verhalten:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ermöglicht dem Betrachter, per Mausklick weiterzugehen.
-- [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) aktiviert das automatische Voranschreiten.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) gibt die Verzögerung vor dem automatischen Voranschreiten in Millisekunden an.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ermöglicht dem Betrachter, per Mausklick weiterzuschalten.
+- [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) aktiviert die automatische Weiterleitung.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) gibt die Verzögerung vor, bevor die automatische Weiterleitung erfolgt, in Millisekunden.
 
-Aktivieren Sie sowohl Klick‑ als auch Timer‑Voranschreiten, damit der Betrachter entweder per Klick weitergehen oder auf den Timer warten kann. Um nur den Timer zu nutzen, übergeben Sie `false` an [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Die Verzögerung steuert, wann die Präsentation voranschreitet; sie legt nicht die Dauer des visuellen Übergangseffekts fest.
+Aktivieren Sie sowohl Klick‑ als auch Zeit‑Weiterleitung, damit der Betrachter entweder per Klick oder nach Ablauf des Timers weitergehen kann. Um ausschließlich den Timer zu nutzen, übergeben Sie `false` an [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Die Verzögerung bestimmt, wann die Präsentation weitergeht; sie legt nicht die Dauer des visuellen Übergangseffekts fest.
 
-Dieses Beispiel weist den ersten drei Folien unterschiedliche Effekte zu und aktiviert das automatische Voranschreiten nach 3, 5 bzw. 7 Sekunden. Mausklicks können diese Folien ebenfalls voranbringen. Verwenden Sie eine `input.pptx`‑Datei mit mindestens drei Folien.
+Dieses Beispiel weist den ersten drei Folien unterschiedliche Effekte zu und aktiviert die automatische Weiterleitung nach 3, 5 bzw. 7 Sekunden. Mausklicks können diese Folien ebenfalls vorwärts schalten. Verwenden Sie eine Datei `input.pptx` mit mindestens drei Folien.
 
 ```java
 import com.aspose.slides.*;
@@ -194,9 +233,9 @@ try {
 }
 ```
 
-Um zu prüfen, ob das zeitgesteuerte Voranschreiten aktiviert ist, rufen Sie [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) auf. Ein gespeicherter Verzögerungswert allein bedeutet nicht, dass der Timer aktiv ist.
+Um zu prüfen, ob die zeitgesteuerte Weiterleitung aktiviert ist, rufen Sie [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) auf. Ein gespeicherter Verzögerungswert allein bedeutet nicht, dass der Timer aktiv ist.
 
-Das nächste Beispiel öffnet die oben gespeicherte Datei, gibt jeden aktivierten Timer aus und deaktiviert das automatische Voranschreiten für Folien mit einer Verzögerung von mehr als zwei Sekunden. Für diese Folien wird das Klicken aktiviert und die geänderten Einstellungen werden gespeichert.
+Das nächste Beispiel öffnet die oben gespeicherte Datei, gibt für jeden aktivierten Timer eine Meldung aus und deaktiviert die automatische Weiterleitung für Folien mit einer Verzögerung von mehr als zwei Sekunden. Für diese Folien wird der Mausklick wieder aktiviert und die aktualisierten Einstellungen werden gespeichert.
 
 ```java
 import com.aspose.slides.*;
@@ -222,27 +261,27 @@ try {
 }
 ```
 
-## **Übergangszeit exakt steuern**
+## **Übergangszeit präzise steuern**
 
-Verwenden Sie [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-), um die genaue Länge eines Übergangseffekts in Millisekunden festzulegen. Die Methode [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) der Folie gibt diese Einstellungen über das Interface [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/) frei:
+Verwenden Sie [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-), um die genaue Länge eines Übergangseffekts in Millisekunden festzulegen. Die Methode [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) der Folie gibt diese Einstellungen über [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/) frei:
 
 | Methode | Zweck |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) | Legt die Dauer des eigentlichen Übergangseffekts in Millisekunden fest. |
 | [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Legt die Verzögerung fest, bevor die Folie automatisch weitergeht, in Millisekunden. Übergeben Sie `true` an [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-), um diesen Timer zu aktivieren. |
-| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Wählt eine vordefinierte Geschwindigkeitskategorie aus [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/): Slow, Medium oder Fast. Sie wird verwendet, wenn keine exakte Dauer angegeben ist. |
+| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Wählt eine vordefinierte Geschwindigkeitskategorie aus [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/): Slow, Medium oder Fast. Sie wird verwendet, wenn keine genaue Dauer angegeben ist. |
 
-[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) steuert ausschließlich den Übergangseffekt; sie bestimmt nicht, wie lange die Folie sichtbar bleibt. Die Verzögerung für das automatische Voranschreiten wird separat konfiguriert. Wenn keine explizite Dauer angegeben ist, ermittelt Aspose.Slides die Effektdauer aus dem Übergangstyp und dem Wert von [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--).
+[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) beeinflusst nur den Übergangseffekt; sie bestimmt nicht, wie lange die Folie sichtbar bleibt. Die automatische Weiterleitungsverzögerung muss separat konfiguriert werden. Wenn keine explizite Dauer gesetzt ist, ermittelt Aspose.Slides die Effektdauer aus dem Übergangstyp und dem Wert von [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate Balken identifizieren die 750‑ms‑Übergangszeit und die 5 000‑ms‑automatische Vorlaufzeit.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Das gemeinsam genutzte Beispiel weist jeder Folie einen 750‑ms‑Fade‑Übergang zu und aktiviert separat das automatische Voranschreiten nach 5 000 ms. Die Übergangsdauer steuert den Effekt; das Voranschreiten bestimmt, wann die Folie verlassen wird. Diese Balken stellen schematische Einstellungen dar, keinen gemessenen kombinierten Zeitablauf.*
+*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Die gleiche Dauer auf jede Folie anwenden**
 
-Für ein gleichmäßiges Tempo wenden Sie denselben Effekt und dieselbe exakte Dauer auf jede Folie an. Dieses Beispiel lädt `input.pptx`, wählt Fade aus [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) und gibt jedem Übergang eine Dauer von 750 Millisekunden. Es aktiviert separat das automatische Voranschreiten nach 5 000 Millisekunden und deaktiviert das Voranschreiten per Mausklick, dann wird das Ergebnis als PPTX gespeichert.
+Für ein gleichmäßiges Tempo wenden Sie denselben Effekt und dieselbe exakte Dauer auf jede Folie an. Dieses Beispiel lädt `input.pptx`, wählt Fade aus [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/), und gibt jedem Übergang eine Dauer von 750 Millisekunden. Es aktiviert separat die automatische Weiterleitung nach 5 000 Millisekunden und deaktiviert die Weiterleitung per Mausklick, dann speichert es das Ergebnis als PPTX.
 
 ```java
 import com.aspose.slides.*;
@@ -254,7 +293,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // Automatisches Voranschreiten unabhängig von der Effektdauer konfigurieren.
+        // Automatische Weiterleitung unabhängig von der Effektdauer konfigurieren.
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -268,7 +307,7 @@ try {
 
 ### **Unterschiedliche Dauern für einzelne Folien festlegen**
 
-Verschiedene Folien können unterschiedliche Effektdauern verwenden. Zum Beispiel können Sie für eine Titelfolie einen kurzen Übergang und für eine Abschnittseinleitung einen längeren verwenden. Dieses Beispiel setzt 500 Millisekunden für die erste Folie und 1 200 Millisekunden für die zweite Folie. Verwenden Sie eine `input.pptx`‑Datei mit mindestens zwei Folien.
+Verschiedene Folien können unterschiedliche Effektdauern besitzen. Beispielsweise kann die Titelfolie einen kurzen Übergang erhalten, während eine Abschnittseinleitung einen längeren nutzt. Dieses Beispiel setzt 500 ms für die erste Folie und 1 200 ms für die zweite. Verwenden Sie eine Datei `input.pptx` mit mindestens zwei Folien.
 
 ```java
 import com.aspose.slides.*;
@@ -295,13 +334,13 @@ try {
 
 ### **Übergänge mit animierter Ausgabe koordinieren**
 
-Wenn Sie ein [animiertes GIF](/slides/de/androidjava/convert-powerpoint-to-animated-gif/), eine [HTML5‑Präsentation](/slides/de/androidjava/export-to-html5/) oder ein [Video](/slides/de/androidjava/convert-powerpoint-to-video/) erstellen, setzen Sie exakte Übergangsdauern vor dem Export, um das gewünschte Tempo zu treffen. Zum Beispiel können Sie einen 600‑Millisekunden‑Fade zwischen Szenen verwenden und für jede Folie die Vorlaufverzögerung separat einstellen, um Zeit für die begleitende Erzählung oder den Inhalt zu lassen.
+Wenn Sie ein [animated GIF](/slides/de/androidjava/convert-powerpoint-to-animated-gif/), eine [HTML5 presentation](/slides/de/androidjava/export-to-html5/) oder ein [video](/slides/de/androidjava/convert-powerpoint-to-video/) erstellen, setzen Sie exakte Übergangsdauern vor dem Export, um das gewünschte Tempo zu treffen. Beispiel: 600 ms‑Fade zwischen Szenen und separate Anpassung der Folien‑Weiterleitungs‑Verzögerung, um Zeit für Sprechertext oder Inhalt zu lassen.
 
-Für GIF und Video sollten Sie die Ausgabebildrate mit der Effektdauer abstimmen: 600 Millisekunden entsprechen 18 Frames bei 30 Frames pro Sekunde. In HTML5 aktivieren Sie animierte Übergänge in den Exporteinstellungen. Prüfen Sie die unterstützten Effekte und Timing‑Optionen des gewählten Exportformats und prüfen Sie die Vorschau, um die Synchronisation zu bestätigen.
+Für GIF und Video koordinieren Sie die Ausgabebildrate mit der Effektdauer: 600 ms entsprechen 18 Frames bei 30 fps. In HTML5 aktivieren Sie animierte Übergänge in den Exporteinstellungen. Prüfen Sie die vom gewählten Exportformat unterstützten Effekte und Timing‑Optionen und betrachten Sie eine Vorschau, um die Synchronisation zu bestätigen.
 
-### **Eine vorhandene Übergangsdauer auslesen**
+### **Bestehende Übergangsdauer auslesen**
 
-Rufen Sie [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) auf, bevor Sie den Übergang ändern, um festzustellen, ob ein expliziter Wert gespeichert ist. Der Wert `-1` bedeutet, dass keine explizite Dauer gesetzt ist; ein nicht‑negativer Wert gibt die gespeicherte Dauer in Millisekunden an. Der nicht gesetzte Wert ist nicht die berechnete Wiedergabedauer: Aspose.Slides ermittelt die Dauer aus dem Übergangstyp und dem Wert von [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--). Das Setzen eines Übergangstyps kann eine Dauer initialisieren, daher sollten Sie zuerst die ursprünglichen Einstellungen prüfen.
+Rufen Sie [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) auf, bevor Sie den Übergang ändern, um festzustellen, ob ein expliziter Wert gespeichert ist. Ein Wert von `-1` bedeutet, dass keine explizite Dauer gesetzt ist; ein nicht‑negativer Wert gibt die gespeicherte Dauer in Millisekunden an. Der nicht gesetzte Wert ist nicht die berechnete Wiedergabedauer: Aspose.Slides ermittelt die Dauer aus dem Übergangstyp und dem Wert von [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--). Das Setzen eines Übergangstyps kann eine Dauer initialisieren, daher sollten Sie zuerst die ursprünglichen Einstellungen prüfen.
 
 ```java
 import com.aspose.slides.*;
@@ -325,9 +364,9 @@ try {
 
 ## **Morph‑Übergang**
 
-Der Morph‑Übergang animiert Änderungen zwischen Objekten auf aufeinander folgenden Folien. Um einen einfachen Morph‑Effekt zu erzeugen, duplizieren Sie eine Folie, verschieben oder skalieren Sie ein Objekt auf der Kopie und wenden den Morph‑Übergang auf die zweite Folie an. Dadurch erhalten die betroffenen Objekte eine Animation von ihrem ursprünglichen in den geänderten Zustand.
+Der Morph‑Übergang animiert Änderungen zwischen Objekten auf aufeinanderfolgenden Folien. Um einen einfachen Morph‑Effekt zu erzeugen, klonen Sie eine Folie, verschieben oder skalieren ein Objekt auf dem Klon und wenden den Morph‑Übergang auf die zweite Folie an. Dadurch erhalten die entsprechenden Objekte einen Animationspfad zwischen ursprünglichem und geändertem Zustand.
 
-Das folgende Beispiel erstellt eine Folie mit einem Text‑Rechteck, dupliziert die Folie und ändert Position und Größe des Rechtecks auf der Kopie. Anschließend wird Morph aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) für die zweite Folie gewählt. Öffnen Sie die gespeicherte Datei in einem Präsentations‑Viewer, der Morph unterstützt, um den Effekt während einer Bildschirmpräsentation zu sehen.
+Das folgende Beispiel erstellt eine Folie mit einem Text‑Rechteck, klont die Folie und ändert Position sowie Größe des Rechtecks auf dem Klon. Anschließend wählt es Morph aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) für die zweite Folie. Öffnen Sie die gespeicherte Datei in einem Präsentationsviewer, der Morph unterstützt, um den Effekt während einer Bildschirmpräsentation zu sehen.
 
 ```java
 import com.aspose.slides.*;
@@ -355,15 +394,15 @@ try {
 
 ## **Morph‑Übergangstypen**
 
-Die Aufzählung [TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) steuert, wie Morph Inhalte abgleicht und animiert:
+Die Aufzählung [TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) bestimmt, wie Morph Inhalte abgleicht und animiert:
 
 - [ByObject](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByObject) behandelt jede Form als ganzes Objekt.
 - [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) animiert Text, indem nach Möglichkeit Wörter abgeglichen werden.
 - [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) animiert Text, indem nach Möglichkeit Zeichen abgeglichen werden.
 
-Verwenden Sie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-), um Morph auszuwählen, bevor Sie über [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) darauf zugreifen. Der zurückgegebene Wert liefert das Interface [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/), dessen Methode [setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) den Abgleichmodus wählt.
+Verwenden Sie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-), um Morph auszuwählen, bevor Sie [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) aufrufen. Der zurückgegebene Wert liefert die Schnittstelle [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/), deren Methode [setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) den Abgleichmodus auswählt.
 
-Dieses Beispiel öffnet die in dem vorherigen Abschnitt erstellte Präsentation und konfiguriert die zweite Folie so, dass die Morph‑Animation auf Wortbasis erfolgt.
+Dieses Beispiel öffnet die in dem vorherigen Abschnitt erstellte Präsentation und konfiguriert die zweite Folie für eine wortbasierte Morph‑Animation.
 
 ```java
 import com.aspose.slides.*;
@@ -392,9 +431,9 @@ try {
 
 ## **Übergangseffekte festlegen**
 
-Einige Übergänge bieten zusätzliche Optionen, z. B. Richtung oder ob der Effekt von einem schwarzen Bildschirm startet. Die verfügbaren Optionen hängen vom mit [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) gewählten Übergang ab. Setzen Sie zuerst den Typ und verwenden Sie dann das passende Interface aus [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--).
+Einige Übergänge bieten zusätzliche Optionen, wie Richtung oder ob der Effekt von einem schwarzen Bildschirm startet. Die verfügbaren Optionen hängen vom mit [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) gewählten Übergang ab. Setzen Sie zuerst den Typ und verwenden Sie anschließend die passende Schnittstelle über [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--).
 
-Das folgende Beispiel wendet einen Cut‑Übergang auf die erste Folie von `input.pptx` an. Es ruft über [IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) die Methode [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) auf, damit der Übergang von einem schwarzen Bildschirm startet.
+Das folgende Beispiel wendet einen Cut‑Übergang auf die erste Folie von `input.pptx` an. Es ruft über [IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) auf, sodass der Übergang von einem schwarzen Bildschirm startet.
 
 ```java
 import com.aspose.slides.*;
@@ -419,18 +458,18 @@ try {
 
 ## **FAQ**
 
-**Kann ich die Wiedergabegeschwindigkeit eines Folien‑Übergangs steuern?**
+**Kann ich die Wiedergabegeschwindigkeit eines Folienübergangs steuern?**
 
-Ja. Verwenden Sie [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-), wenn Sie eine exakte Effektdauer in Millisekunden benötigen. Nutzen Sie [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-), wenn eine vordefinierte Kategorie aus [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) – Slow, Medium oder Fast – ausreicht und keine explizite Dauer gesetzt ist. Diese Einstellungen steuern den Übergangseffekt unabhängig von der automatischen Vorlaufverzögerung.
+Ja. Verwenden Sie bevorzugt [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-), wenn Sie eine genaue Effektdauer in Millisekunden benötigen. Nutzen Sie [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-), wenn eine vordefinierte Kategorie aus [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) (Slow, Medium oder Fast) ausreicht und keine explizite Dauer gesetzt ist. Diese Einstellungen beeinflussen den Übergangseffekt unabhängig von der automatischen Weiterleitungsverzögerung.
 
-**Kann ich einer Transition Audio hinzufügen und es wiederholen lassen?**
+**Kann ich einem Übergang Audio anhängen und es in einer Schleife wiedergeben?**
 
-Ja. Weisen Sie eingebettetes Audio über [setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) zu, übergeben Sie `StartSound` aus der Aufzählung [TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) an [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-), und aktivieren Sie [setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) mit `true`. Das Audio wiederholt sich, bis das nächste Sound‑Ereignis in der Präsentation eintritt.
+Ja. Weisen Sie eingebettetes Audio mit [setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) zu, übergeben Sie `StartSound` aus der Aufzählung [TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) an [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-), und aktivieren Sie [setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) mit `true`. Das Audio wird wiederholt, bis das nächste Sound‑Ereignis in der Präsentation eintritt.
 
-**Was ist der schnellste Weg, denselben Transition‑Effekt auf jede Folie anzuwenden?**
+**Was ist der schnellste Weg, denselben Übergang auf alle Folien anzuwenden?**
 
-Durchlaufen Sie die Sammlung [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) der Präsentation und rufen Sie für jede Folie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) mit demselben Wert auf. Setzen Sie eventuelle Timing‑ und Effektoptionen im selben Durchlauf, um ein konsistentes Verhalten über alle Folien hinweg zu gewährleisten.
+Iterieren Sie über die [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--)‑Sammlung der Präsentation und rufen Sie für jede Folie [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) mit demselben Wert auf. Setzen Sie Timing‑ und Effektoptionen im selben Schleifendurchlauf, um das Verhalten über alle Folien hinweg konsistent zu halten.
 
-**Wie kann ich überprüfen, welcher Transition‑Typ aktuell auf einer Folie eingestellt ist?**
+**Wie kann ich prüfen, welcher Übergang aktuell auf einer Folie eingestellt ist?**
 
-Rufen Sie [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) am Ergebnis von [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) der Folie auf. Es wird ein Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) zurückgegeben; `None` bedeutet, dass kein Transition‑Effekt angewendet ist.
+Rufen Sie [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) auf dem Ergebnis von [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) der Folie auf. Es wird ein Wert aus der Aufzählung [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) zurückgegeben; `None` bedeutet, dass kein Übergangseffekt angewendet ist.
