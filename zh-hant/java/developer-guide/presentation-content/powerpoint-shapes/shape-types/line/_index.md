@@ -3,7 +3,9 @@ title: 在 Java 中向簡報新增線條形狀
 linktitle: 線條
 type: docs
 weight: 50
-url: /zh-hant/java/Line/
+url: /zh-hant/java/line/
+aliases:
+  - /zh-hant/java/Line/
 keywords:
 - 線條
 - 建立線條
@@ -17,98 +19,114 @@ keywords:
 - 簡報
 - Java
 - Aspose.Slides
-description: "學習如何使用 Aspose.Slides for Java 操作 PowerPoint 簡報中的線條格式設定。探索屬性、方法與範例。"
+description: "在 Java 使用 Aspose.Slides for Java 為 PowerPoint 投影片新增水平線條與箭頭。自訂線寬、虛線樣式、顏色與箭頭。"
 ---
 ## **概觀**
 
-Aspose.Slides 允許您以程式方式向 PowerPoint 投影片新增線條形狀。本文說明如何建立簡單的直線以及如何自訂線條使其呈現為箭頭。
+Aspose.Slides for Java 讓您在 PowerPoint 投影片上繪製線條並在 Java 中設定格式。以下範例使用相同的水平線來說明如何設定其位置與長度，以及其筆畫與箭頭如何改變外觀。
 
-您將學會如何在投影片中加入線條形狀、調整其視覺外觀，並儲存更新後的簡報。範例聚焦於實用的線條格式設定，如樣式、寬度、虛線圖案、箭頭選項以及填色。
+## **建立純線**
 
-## **建立純線條**
-
-若要在簡報的選定投影片中加入簡單的純線條，請依照以下步驟操作：
-
-- 建立 [Presentation](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/Presentation) 類別的實例。
-- 使用索引取得投影片的參照。
-- 使用 [IShapeCollection](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/IShapeCollection) 物件所提供的 [addAutoShape](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) 方法，新增 Line 類型的 AutoShape。
-- 將修改後的簡報寫入為 PPTX 檔案。
-
-以下範例中，我們已在簡報的第一張投影片加入一條線條。
+使用 [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) 搭配 [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) 在第一張投影片上繪製線條。該線條從左邊緣起算 50 點、從上緣起算 150 點。寬度為 300 點且高度為 0，因而水平向右延伸。
 
 ```java
-// 實例化代表 PPTX 檔案的 PresentationEx 類別
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 取得第一張投影片
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // 新增類型為 line 的 AutoShape
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // 將 PPTX 寫入磁碟
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
 ## **建立箭頭形狀的線條**
 
-Aspose.Slides for Java 也允許開發人員設定線條的某些屬性，使其更具吸引力。讓我們嘗試設定幾個線條屬性，使其呈現為箭頭。請依照以下步驟執行：
-
-- 建立 [Presentation](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/Presentation) 類別的實例。
-- 使用索引取得投影片的參照。
-- 使用 [IShapeCollection](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/IShapeCollection) 物件所提供的 [addAutoShape](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) 方法，新增 Line 類型的 AutoShape。
-- 將 [Line Style](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/LineStyle) 設為 Aspose.Slides for Java 所提供的樣式之一。
-- 設定線條的寬度。
-- 將線條的 [Dash Style](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/LineDashStyle) 設為 Aspose.Slides for Java 所提供的樣式之一。
-- 設定線條起點的 [Arrow Head Style](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/LineArrowheadStyle) 與 [Length](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/LineArrowheadLength)。
-- 設定線條終點的 [Arrow Head Style](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/LineArrowheadStyle) 與 [Length](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/LineArrowheadLength)。
-- 將修改後的簡報寫入為 PPTX 檔案。
+使用 [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) 來設定線條樣式並獨立設定其端點。在此範例中，左端以短橢圓標示，右端則以長三角形箭頭指向右側。暗紅色筆畫寬度為 10 點，兩條細條之間有一條粗條，且呈現重複的虛線點線圖案。
 
 ```java
-// 實例化代表 PPTX 檔案的 PresentationEx 類別
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 取得第一張投影片
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // 新增類型為 line 的 AutoShape
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // 套用線條的格式設定
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // 將 PPTX 寫入磁碟
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **比較箭頭寬度**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) 設定線條的粗細（以點為單位）。在每個端點，箭頭樣式決定形狀，長度決定沿線的大小，寬度決定橫跨線條的大小。[setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) 與 [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) 均從 [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/) 取得預定義的相對大小：`Narrow`、`Medium` 或 `Wide`。選取每個端點要格式化的可見箭頭樣式。若設定為 `None`，則寬度設定在該端不會產生可見效果。
+
+此範例繪製四條寬度為 6 點、具中等長度三角形箭頭的線條。僅改變箭頭寬度。最後一條線結合了窄的起始箭頭與寬的結束箭頭。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+從上到下，PowerPoint 分別顯示兩個窄箭頭、兩個中等箭頭、兩個寬箭頭，以及左側窄箭頭與右側寬箭頭的組合。
+
+![四條等粗的水平線，具有不同的起始與結束箭頭寬度](arrowhead-widths.png)
+
 ## **常見問題**
 
-**我可以將一般線條轉換為連接線，使其「自動貼齊」形狀嗎？**
+**如何在形狀移動時保持線條與形狀相連？**
 
-不會。一般線條（[AutoShape](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/autoshape/) 類型為 [Line](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/shapetype/)）不會自動變為連接線。若要讓其貼齊形狀，請使用專用的 [Connector](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/connector/) 類型，並使用 [corresponding APIs](/slides/zh-hant/java/connector/) 進行連接。
+使用 [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) 並將其端點[將其端點附加至形狀](/slides/zh-hant/java/connector/)。當形狀移動時，純線會保持在原位。
 
-**如果線條的屬性是從佈景主題繼承而來，且難以確定最終值，我該怎麼辦？**
+**當線條繼承佈景主題設定時，如何讀取 PowerPoint 顯示的線條格式？**
 
-可透過 [ILineFormatEffectiveData](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/ilinefillformateffectivedata/) 介面，閱讀 [實際屬性](/slides/zh-hant/java/shape-effective-properties/)。這些已考慮繼承與佈景主題樣式。
+請閱讀[有效屬性](/slides/zh-hant/java/shape-effective-properties/)。[ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) 為您提供已解析的筆畫設定，而 [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) 為您提供已解析的填充設定。
 
-**我可以將線條鎖定，防止編輯（移動、調整大小）嗎？**
+**我可以防止使用者移動或調整線條大小嗎？**
 
-可以。形狀提供 [lock objects](https://reference.aspose.com/slides/zh-hant/java/com.aspose.slides/autoshape/#getAutoShapeLock--) 讓您 [禁止編輯操作](/slides/zh-hant/java/applying-protection-to-presentation/)。
+可以。使用 [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) 來[鎖定移動、調整大小或兩者](/slides/zh-hant/java/applying-protection-to-presentation/)。

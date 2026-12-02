@@ -1,371 +1,421 @@
 ---
-title: مدیریت OLE در ارائه‌ها با استفاده از JavaScript
+title: مدیریت اشیاء OLE در ارائه‌ها با استفاده از JavaScript
 linktitle: مدیریت OLE
 type: docs
 weight: 40
 url: /fa/nodejs-java/manage-ole/
 keywords:
-- شی OLE
-- پیوند و جاسازی اشیا
+- شیء OLE
+- پیوند و جاسازی شیء
 - افزودن OLE
 - جاسازی OLE
-- افزودن شی
-- جاسازی شی
+- افزودن شیء
+- جاسازی شیء
 - افزودن فایل
 - جاسازی فایل
-- شی پیوندی
+- شیء پیوندی
 - فایل پیوندی
 - تغییر OLE
 - نماد OLE
 - عنوان OLE
 - استخراج OLE
-- استخراج شی
+- استخراج شیء
 - استخراج فایل
-- پاورپوینت
+- PowerPoint
 - ارائه
 - Node.js
-- جاوا اسکریپت
+- JavaScript
 - Aspose.Slides
-description: "بهینه‌سازی مدیریت اشیای OLE در فایل‌های PowerPoint و OpenDocument با Aspose.Slides برای Node.js via Java. به‌صورت یکپارچه OLE را جاسازی، به‌روزرسانی و صادر کنید."
+description: "فایل‌ها را جاسازی کنید، کتاب‌های کار Excel را پیوند دهید، پیش‌نمایش‌های OLE را به‌روز کنید و فایل‌های جاسازی‌شده را از ارائه‌های PowerPoint با Aspose.Slides برای Node.js از طریق Java استخراج کنید."
 ---
 ## **مقدمه**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) به اسلاید PowerPoint اجازه می‌دهد تا شیئی که در برنامه‌ای دیگر ایجاد شده است، مانند نموداری از یک کتاب کار Excel، را شامل شود. یک شیء جاسازی‌شده داده‌های خود را در ارائه ذخیره می‌کند. یک شیء پیوندی به یک فایل خارجی اشاره می‌کند.
 
-OLE (Object Linking & Embedding) یک فناوری مایکروسافت است که اجازه می‌دهد داده‌ها و اشیایی که در یک برنامه ایجاد شده‌اند، از طریق پیوند یا جاسازی در برنامه دیگری قرار گیرند. 
+PowerPoint می‌تواند شیء را به صورت یک نماد نمایش دهد یا پیش‌نمایشی از محتویات آن نشان دهد. با دوبار کلیک کردن روی شیء، هنگامی که برنامه مرتبط در دسترس باشد، برای ویرایش فعال می‌شود. [Aspose.Slides برای Node.js از طریق Java](https://products.aspose.com/slides/nodejs-java/) هر دو شیء جاسازی‌شده و پیوندی را به عنوان یک [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) نشان می‌دهد.
 
-{{% /alert %}} 
+## **افزودن فریم‌های شیء OLE به اسلایدها**
 
-یک نمودار ایجاد شده در MS Excel را در نظر بگیرید. سپس این نمودار داخل یک اسلاید PowerPoint قرار می‌گیرد. آن نمودار Excel به عنوان یک شی OLE درنظر گرفته می‌شود. 
-
-- یک شی OLE ممکن است به صورت یک نماد ظاهر شود. در این صورت، وقتی دو بار روی نماد کلیک می‌کنید، نمودار در برنامه مرتبط (Excel) باز می‌شود، یا از شما خواسته می‌شود تا برنامه‌ای برای باز یا ویرایش شی انتخاب کنید.  
-- یک شی OLE ممکن است محتوای واقعی خود را نمایش دهد، مانند محتوای یک نمودار. در این حالت، نمودار در PowerPoint فعال می‌شود، رابط کاربری نمودار بارگذاری می‌شود و می‌توانید داده‌های نمودار را داخل PowerPoint تغییر دهید.  
-
-[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) به شما امکان می‌دهد اشیاء OLE را به اسلایدها به عنوان فریم‌های شی OLE ([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)) درج کنید.
-
-## **افزودن فریم‌های شی OLE به اسلایدها**
-
-فرض کنید قبلاً یک نمودار در Microsoft Excel ایجاد کرده‌اید و می‌خواهید آن را به عنوان فریم شی OLE در یک اسلاید با استفاده از Aspose.Slides for Node.js via Java جاسازی کنید؛ می‌توانید این کار را به این روش انجام دهید:
-
-1. یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) ایجاد کنید.  
-2. مرجع یک اسلاید را از طریق شاخص آن به دست آورید.  
-3. فایل Excel را به صورت آرایه‌ای از بایت‌ها بخوانید.  
-4. فریم [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) را به اسلاید اضافه کنید که شامل آرایه بایت و سایر اطلاعات درباره شی OLE باشد.  
-5. ارائه تغییر یافته را به‌صورت فایل PPTX بنویسید.  
-
-در مثال زیر، یک نمودار از فایل Excel را به یک اسلاید به‌عنوان فریم شی OLE با استفاده از Aspose.Slides for Node.js via Java اضافه کردیم. **توجه** داشته باشید که سازنده [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo) یک پسوند شی قابل جاسازی را به‌عنوان پارامتر دوم می‌گیرد. این پسوند به PowerPoint امکان می‌دهد نوع فایل را به‌درستی تشخیص داده و برنامه مناسب برای باز کردن این شی OLE را انتخاب کند.
+برای جاسازی یک کتاب کار Excel همراه با نمودار، بایت‌های کتاب کار و پسوند `xlsx` را به [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) پاس دهید. پسوند نوع فایل را شناسایی می‌کند تا PowerPoint بتواند برنامه مرتبط را انتخاب کند. در این مثال، [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) کتاب کار را بر روی اسلاید اول قرار می‌دهد و اندازه فریم را طوری تنظیم می‌کند که اسلاید را پوشش دهد.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-### **افزودن فریم‌های شی OLE پیوندی**
-
-Aspose.Slides for Node.js via Java به شما اجازه می‌دهد یک [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) را بدون جاسازی داده، بلکه فقط با پیوند به فایل اضافه کنید.  
-
-این کد JavaScript نشان می‌دهد چگونه یک [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) را با یک فایل Excel پیوندی به یک اسلاید اضافه کنید:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
-
-// یک فریم شی OLE را با یک فایل Excel پیوندی اضافه کنید.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **دسترسی به فریم‌های شی OLE**
-
-اگر یک شی OLE از پیش در اسلاید جاسازی شده باشد، می‌توانید به سادگی آن را به این روش پیدا یا دسترسی پیدا کنید:
-
-1. یک ارائه را که شامل شی OLE جاسازی شده است، با ایجاد یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) بارگذاری کنید.  
-2. مرجع اسلاید را با استفاده از شاخص آن دریافت کنید.  
-3. به شکل [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) دسترسی پیدا کنید. در مثال ما، از PPTX قبلاً ایجاد شده استفاده کردیم که تنها یک شکل در اولین اسلاید دارد.  
-4. هنگامی که به فریم شی OLE دسترسی پیدا کرد، می‌توانید هر عملیاتی را روی آن انجام دهید.  
-
-در مثال زیر، به فریم شی OLE (یک شی نمودار Excel جاسازی شده در اسلاید) و داده‌های فایل آن دسترسی پیدا می‌شود.
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-const java = require("java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
-
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // دریافت داده‌های فایل جاسازی شده.
-    // دریافت پسوند فایل جاسازی شده.
-    // ...
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **دسترسی به ویژگی‌های فریم شی OLE پیوندی**
+### **افزودن فریم‌های شیء OLE پیوندی**
 
-Aspose.Slides به شما امکان می‌دهد به ویژگی‌های فریم شی OLE پیوندی دسترسی پیدا کنید.  
-
-این کد JavaScript نشان می‌دهد چگونه بررسی کنید آیا شی OLE پیوندی است و سپس مسیر فایل پیوندی را به‌دست آورید:
+بارگذاری پیوندی [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) یک شناسه کلاس OLE و مسیر فایل منبع را می‌گیرد. در اینجا، `Excel.Sheet.12` یک کتاب کار Excel را شناسایی می‌کند. این مثال فریمی به اندازه 200 × 150 پوینت را 20 پوینت از لبه‌های بالا و چپ اسلاید اول قرار می‌دهد. کتاب کار باید به مسیر ذخیره‌شده قابل دسترسی باشد تا PowerPoint بتواند آن را باز کند.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const path = require("path");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **دسترسی به فریم‌های شیء OLE**
+
+از [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) برای خواندن فایل ذخیره‌شده در یک فریم OLE جاسازی‌شده استفاده کنید. این مثال اولین شکل را در اسلاید اول بررسی می‌کند و زمانی که داده‌های جاسازی‌شده موجود باشد، پسوند فایل و شمارش بایت‌ها را چاپ می‌کند.
+
+```javascript
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // بررسی اینکه آیا شی OLE پیوندی است.
-    if (oleFrame.isObjectLink()) {
-        // مسیر کامل فایل پیوندی را چاپ کنید.
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // در صورت وجود، مسیر نسبی فایل پیوندی را چاپ کنید.
-        // فقط ارائه‌های PPT می‌توانند مسیر نسبی را داشته باشند.
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **تغییر داده‌های شی OLE**
+### **دسترسی به ویژگی‌های فریم شیء OLE پیوندی**
+
+برای یک فریم پیوندی، [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) مقدار true برمی‌گرداند و [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) مسیر منبع را شناسایی می‌کند. مثال مسیر ذخیره‌شده را برای اولین شکل در اسلاید اول چاپ می‌کند. یک ارائه PPT همچنین می‌تواند مسیر نسبی را ذخیره کند، که مثال با استفاده از [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) آن را می‌خواند و در صورت وجود چاپ می‌کند.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **تغییر داده‌های شیء OLE**
 
 {{% alert color="info" title="Note" %}}
-
-در این بخش، مثال کد زیر از [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) استفاده می‌کند.  
-
+این مثال از [Aspose.Cells برای Java](https://docs.aspose.com/cells/java/) برای ویرایش کتاب کار جاسازی‌شده استفاده می‌کند. فایل JAR Aspose.Cells را به عنوان `aspose-cells.jar` در پوشه کاری قرار دهید تا مثال بتواند قبل از بارگذاری Aspose.Slides آن را به مسیر جستجوی کلاس اضافه کند.
 {{% /alert %}}
 
-اگر یک شی OLE از پیش در اسلاید جاسازی شده باشد، می‌توانید به سادگی آن شی را دسترسی پیدا کنید و داده‌های آن را به این روش تغییر دهید:
-
-1. یک ارائه را که شامل شی OLE جاسازی شده است، با ایجاد یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) بارگذاری کنید.  
-2. مرجع اسلاید را از طریق شاخص آن به دست آورید.  
-3. به شکل فریم شی OLE دسترسی پیدا کنید. در مثال ما، از PPTX قبلاً ایجاد شده استفاده کردیم که یک شکل در اولین اسلاید دارد.  
-4. هنگامی که به فریم شی OLE دسترسی پیدا کرد، می‌توانید هر عملیاتی را روی آن انجام دهید.  
-5. یک شی `Workbook` ایجاد کنید و به داده‌های OLE دسترسی پیدا کنید.  
-6. `Worksheet` موردنظر را دسترسی پیدا کنید و داده‌ها را اصلاح کنید.  
-7. `Workbook` به‌روز شده را در یک جریان ذخیره کنید.  
-8. داده‌های شی OLE را از جریان تغییر دهید.  
-
-در مثال زیر، به فریم شی OLE (یک شی نمودار Excel جاسازی شده در اسلاید) دسترسی پیدا می‌شود و داده‌های فایل آن برای به‌روزرسانی داده‌های نمودار اصلاح می‌شوند.
+مثال انتظار دارد یک کتاب کار XLSX جاسازی‌شده در اولین شکل اسلاید اول وجود داشته باشد. کتاب کار را از حافظه باز می‌کند، یک برچسب و سه مقدار را در سلول‌های E1:E4 شیت اول می‌نویسد و کتاب کار را دوباره به حافظه با فرمت XLSX ذخیره می‌کند. [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) داده‌های ذخیره‌شده در فریم را جایگزین می‌کند تا سلول‌های ویرایش‌شده هنگام باز شدن کتاب کار جاسازی‌شده در دسترس باشند.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
 const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    var embeddedData = Array.from(oleFrame.getEmbeddedData().getEmbeddedFileData());
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", java.newArray("byte", embeddedData));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // داده‌های شی OLE را به عنوان یک شی Workbook بخوانید.
-    var workbook = java.newInstanceSync("com.aspose.cells.Workbook", oleStream);
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // داده‌های کتاب‌کار را اصلاح کنید.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    var fileOptions = java.newInstanceSync("com.aspose.cells.OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
-
-    // داده‌های شی فریم OLE را تغییر دهید.
-    var newFileData = java.newArray("byte", Array.from(newOleStream.toByteArray()));
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newFileData, oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **جاسازی انواع فایل‌های دیگر در اسلایدها**
+## **جاسازی انواع فایل دیگر در اسلایدها**
 
-علاوه بر نمودارهای Excel، Aspose.Slides for Node.js via Java به شما اجازه می‌دهد انواع دیگر فایل‌ها را به اسلایدها جاسازی کنید. به‌عنوان مثال می‌توانید فایل‌های HTML، PDF و ZIP را به‌عنوان اشیاء درج کنید. وقتی کاربر دو بار روی شی درج‌شده کلیک می‌کند، به‌صورت خودکار در برنامه مربوطه باز می‌شود یا از کاربر خواسته می‌شود برنامه مناسب را برای باز کردن آن انتخاب کند.  
-
-این کد JavaScript نشان می‌دهد چگونه HTML و ZIP را در یک اسلاید جاسازی کنید:
+می‌توانید اسناد HTML، PDF و آرشیوه‌های ZIP را نیز جاسازی کنید. این مثال از [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) برای قرار دادن یک سند HTML و یک آرشیو ZIP در فریم‌های جداگانه در اسلاید اول استفاده می‌کند. با فراخوانی [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) با مقدار `true` هر فایل به صورت یک نماد نمایش داده می‌شود که خواننده می‌تواند با دوبار کلیک آن را در برنامه مرتبط باز کند.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **تنظیم نوع فایل برای اشیاء جاسازی‌شده**
+## **تنظیم انواع فایل برای اشیاء جاسازی‌شده**
 
-هنگام کار با ارائه‌ها، ممکن است نیاز داشته باشید اشیاء OLE قدیمی را با جدیدهایشان جایگزین کنید یا شی OLE پشتیبانی‌نشده‌ای را با یک شی پشتیبانی‌شده عوض کنید. Aspose.Slides for Node.js via Java به شما امکان می‌دهد نوع فایل برای یک شی جاسازی‌شده را تنظیم کنید تا بتوانید داده‌های فریم OLE یا پسوند آن را به‌روزرسانی کنید.  
-
-این کد JavaScript نشان می‌دهد چگونه نوع فایل برای یک شی OLE جاسازی‌شده به `zip` تنظیم شود:
+پسوند در [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) قالب بایت‌های ارائه‌شده را توصیف می‌کند. اگر اولین شکل در اسلاید اول قبلاً یک آرشیو ZIP با پسوند نادرست داشته باشد، از [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) برای اصلاح نوع آن استفاده کنید. مثال پسوند کنونی را چاپ می‌کند و همان بایت‌های آرشیو را با پسوند `zip` ذخیره می‌نماید.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-console.log("Current embedded file extension is:", fileExtension);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-// تغییر نوع فایل به ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **تنظیم تصاویر نماد و عناوین برای اشیاء جاسازی‌شده**
 
-پس از جاسازی یک شی OLE، پیش‌نمایشی متشکل از یک تصویر نماد به‌طور خودکار افزوده می‌شود. این پیش‌نمایش همان چیزی است که کاربران قبل از دسترسی یا باز کردن شی OLE می‌بینند. اگر بخواهید تصویر و متن خاصی را به‌عنوان عناصر پیش‌نمایش استفاده کنید، می‌توانید تصویر نماد و عنوان را با استفاده از Aspose.Slides for Node.js via Java تنظیم کنید.  
-
-این کد JavaScript نشان می‌دهد چگونه تصویر نماد و عنوان را برای یک شی جاسازی‌شده تنظیم کنید:
+برای سفارشی‌سازی نماد یک شیء جاسازی‌شده، یک تصویر از مجموعه تصاویر ارائه از طریق قالب تصویر برگردانده‌شده توسط [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) اختصاص دهید و عنوان را با [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) تنظیم کنید. این مثال از یک تصویر PNG برای اولین شکل در اسلاید اول استفاده می‌کند و با فراخوانی [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) با مقدار `true` نماد و عنوان را نمایش می‌دهد.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// یک تصویر را به منابع ارائه اضافه کنید.
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// یک عنوان و تصویر را برای پیش‌نمایش OLE تنظیم کنید.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **جلوگیری از تغییر اندازه و موقعیت فریم شی OLE**
+## **جلوگیری از تغییر اندازه و جابجایی فریم شیء OLE**
 
-پس از افزودن یک شی OLE پیوندی به اسلاید ارائه، وقتی ارائه را در PowerPoint باز می‌کنید، ممکن است پیامی ببینید که از شما می‌خواهد پیوندها را بروزرسانی کنید. کلیک بر دکمه «Update Links» می‌تواند اندازه و موقعیت فریم شی OLE را تغییر دهد زیرا PowerPoint داده‌ها را از شی OLE پیوندی به‌روز کرده و پیش‌نمایش شی را تازه می‌کند. برای جلوگیری از درخواست PowerPoint برای بروزرسانی داده‌های شی، متد [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) کلاس [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) را با مقدار `false` فراخوانی کنید:
+هنگامی که PowerPoint پیش‌نمایش یک شیء پیوندی را تازه‌سازی می‌کند، فریم ممکن است جابجا یا اندازه‌اش تغییر کند. با فراخوانی [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) با مقدار `false` می‌توانید به‌روزرسانی‌های دستی را برای آن لینک درخواست کنید. مثال این تنظیم را بر روی اولین شکل در اسلاید اول اعمال می‌کند وقتی که این شکل یک فریم OLE پیوندی باشد.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **استخراج فایل‌های جاسازی‌شده**
 
-Aspose.Slides for Node.js via Java به شما اجازه می‌دهد فایل‌های جاسازی‌شده در اسلایدها را به‌عنوان اشیاء OLE به این شکل استخراج کنید:
-
-1. یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) ایجاد کنید که شامل اشیاء OLE مورد نظر برای استخراج باشد.  
-2. از طریق تمام اشکال در ارائه پیمایش کنید و به اشکال [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe) دسترسی پیدا کنید.  
-3. داده‌های فایل‌های جاسازی‌شده را از فریم‌های شی OLE دسترسی پیدا کنید و به دیسک بنویسید.  
-
-این کد JavaScript نشان می‌دهد چگونه فایل‌های جاسازی‌شده در یک اسلاید را به‌عنوان اشیاء OLE استخراج کنید:
+از [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) برای استخراج بایت‌های اصلی و از [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) برای نام‌گذاری خروجی استفاده کنید. این مثال اشکال سطح بالایی در اسلاید اول را اسکن می‌کند، اشیاء پیوندی را نادیده می‌گیرد و هر فایل جاسازی‌شده را در پوشه فعلی می‌نویسد. اندیس شکل فایل‌های دارای همان پسوند را متمایز می‌کند.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
 
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
 
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
     }
-}
 
-presentation.dispose();
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **فهرست اشیاء OLE جاسازی‌شده و پیوندی**
+
+متد [getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) نوع شیء OLE مرتبط با یک برنامه را شناسایی می‌کند. برای مثال، `Word.Document.12` یک سند Word را شناسایی می‌کند. پسوند فایل جاسازی‌شده مقدار جداگانه‌ای است. تنها ProgID نمی‌تواند فرمت یا اعتبار داده‌های ذخیره‌شده را تأیید کند.
+
+مثال تمام اسلایدهای موجود در `sample.pptx` را اسکن می‌کند و با استفاده از [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) به گروه‌های تو در تو می‌پردازد. برای هر [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) شماره اسلاید، [نام شکل](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName)، [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) و ProgID اصلی را چاپ می‌کند. یک ProgID ناآشنا به همان صورت ذخیره‌شده نمایش داده می‌شود. اگر ProgID خالی باشد، ستون آخر خالی می‌ماند. مثال تنها متادیتا را می‌خواند و هیچ فایلی را استخراج، باز یا فعال نمی‌کند.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
+
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **سوالات متداول**
 
-**آیا محتوای OLE هنگام استخراج اسلایدها به PDF/تصاویر رندر می‌شود؟**  
+**چه چیزی هنگام خروجی‌گیری یک شیء OLE به PDF یا تصویر ظاهر می‌شود؟**
 
-آنچه در اسلاید قابل رؤیت است رندر می‌شود — نماد/تصویر جایگزین (پیش‌نمایش). محتوای «زنده» OLE در هنگام رندر اجرا نمی‌شود. در صورت نیاز، تصویر پیش‌نمایش دلخواه خود را تنظیم کنید تا ظاهر مورد انتظار در PDF استخراج‌شده حفظ شود.  
+خروجی نماد یا تصویر پیش‌نمایشی که در اسلاید قابل مشاهده است را نشان می‌دهد. برای کنترل ظاهر آن، پیش‌نمایش سفارشی را پیش از خروجی‌گیری تنظیم کنید. برای شامل کردن فایل جاسازی‌شده به عنوان یک پیوست PDF، [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) را با مقدار `true` فراخوانی کنید. این گزینه به‌طور پیش‌فرض غیرفعال است. نگاه کنید به [حفظ فایل‌های OLE جاسازی‌شده به‌عنوان پیوست‌های PDF](/slides/fa/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-برای حفظ فایل جاسازی‌شده به‌عنوان پیوست PDF، متد [setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) را با مقدار `true` فراخوانی کنید. این گزینه به‌طور پیش‌فرض غیرفعال است. برای مثال و دستورالعمل‌های بررسی پیوست، به [حفظ فایل‌های OLE جاسازی‌شده به عنوان پیوست‌های PDF](/slides/fa/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) مراجعه کنید.  
+**چگونه می‌توانم از تغییرات ناخواسته فریم OLE در PowerPoint جلوگیری کنم؟**
 
-**چگونه می‌توانم یک شی OLE را در اسلاید قفل کنم تا کاربران نتوانند آن را در PowerPoint جابه‌جا/ویرایش کنند؟**  
+[قفل‌های سطح شکل](/slides/fa/nodejs-java/applying-protection-to-presentation/) را اعمال کنید تا اقداماتی مانند جابجایی یا تغییر اندازه فریم محدود شوند.
 
-قفل کردن شکل: Aspose.Slides قفل‌های سطح شکل را فراهم می‌کند. این قفل‌گذاری رمزگذاری نیست، اما به‌طور مؤثری از ویرایش‌ها و جابه‌جایی‌های تصادفی جلوگیری می‌کند.  
+**چرا یک شیء Excel پیوندی هنگام باز کردن ارائه جابه‌جا یا اندازه‌اش تغییر می‌کند؟**
 
-**آیا مسیرهای نسبی برای اشیاء OLE پیوندی در فرمت PPTX حفظ می‌شوند؟**  
+PowerPoint ممکن است پیش‌نمایش را با استفاده از ابعاد بازه کاربرگ پیوندی تازه‌سازی کند. برای حفظ ابعاد ثابت، فریم را به بازه متناسب کنید یا بازه را به فریم ثابت مقیاس‌بندی کنید و پیش‌نمایش متناسبی فراهم کنید. نگاه کنید به [راه‌حل کارآمد برای تغییر اندازه کاربرگ](/slides/fa/nodejs-java/working-solution-for-worksheet-resizing/).
 
-در PPTX، اطلاعات «مسیر نسبی» موجود نیست — فقط مسیر کامل ذخیره می‌شود. مسیرهای نسبی در فرمت قدیمی PPT یافت می‌شوند. برای قابلیت حمل، استفاده از مسیرهای مطلق قابل اطمینان/URIهای در دسترس یا جاسازی را ترجیح دهید.
+**آیا یک ارائه PPTX می‌تواند مسیر نسبی برای یک شیء OLE پیوندی ذخیره کند؟**
+
+مسیر نسبی فقط در قالب قدیمی PPT در دسترس است. برای PPTX از مسیر کامل استفاده کنید که دریافت‌کنندگان بتوانند به آن دسترسی داشته باشند یا فایل را در ارائه جاسازی کنید.

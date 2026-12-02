@@ -1,108 +1,145 @@
 ---
-title: PHP でプレゼンテーションに線形状を追加する
+title: PHPでプレゼンテーションに線形シェイプを追加
 linktitle: 線
 type: docs
 weight: 50
 url: /ja/php-java/line/
 keywords:
 - 線
-- 線の作成
-- 線の追加
+- 線を作成
+- 線を追加
 - 単純な線
-- 線の設定
-- 線のカスタマイズ
+- 線を構成
+- 線をカスタマイズ
 - 破線スタイル
-- 矢印ヘッド
+- 矢じり
 - PowerPoint
 - プレゼンテーション
 - PHP
 - Aspose.Slides
-description: "Aspose.Slides for PHP via Java を使用して、PowerPoint プレゼンテーションの線書式設定を操作する方法を学びます。プロパティ、メソッド、サンプルを確認してください。"
+description: "Aspose.Slides for PHP via Java を使用して、PHP で PowerPoint スライドに水平線と矢印を追加します。線の幅、破線パターン、色、矢じりをカスタマイズできます。"
 ---
+## **概要**
 
-{{% alert color="primary" %}} 
-Aspose.Slides for PHP via Java はスライドにさまざまな形状を追加することをサポートします。このトピックでは、線をスライドに追加することで形状の操作を開始します。Aspose.Slides for PHP via Java を使用すると、単純な線だけでなく、スライド上に装飾的な線も描画できます。
-{{% /alert %}} 
+Aspose.Slides for PHP via Java を使用すると、PowerPoint のスライド上にラインを描画し、PHP で書式設定できます。以下の例では、同じ水平線を使用して、位置と長さの設定方法、およびストロークと矢じりが外観をどのように変えるかを示します。
 
-## **Create a Plain Line**
+## **単純な線の作成**
 
-単純な線をプレゼンテーションの選択したスライドに追加するには、以下の手順に従ってください。
+最初のスライドに線を描画するには、[addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) を [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) と共に使用します。線は左端から 50 ポイント、上端から 150 ポイントの位置から開始します。幅 300 ポイント、高さ 0 に設定すると、右方向に水平に伸びます。
 
-- [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation) クラスのインスタンスを作成します。
-- インデックスを使用してスライドの参照を取得します。
-- [ShapeCollection](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/) オブジェクトが公開する [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) メソッドを使用して、Line タイプの AutoShape を追加します。
-- 変更したプレゼンテーションを書き出して PPTX ファイルにします。
-
-以下の例では、プレゼンテーションの最初のスライドに線を追加しています。
 ```php
-  # PPTX ファイルを表す PresentationEx クラスのインスタンスを作成
-  $pres = new Presentation();
-  try {
-    # 最初のスライドを取得
-    $sld = $pres->getSlides()->get_Item(0);
-    # line タイプの AutoShape を追加
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # PPTX をディスクに保存
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
+## **矢印形状の線の作成**
 
-## **Create an Arrow-Shaped Line**
+線の書式設定と端点の個別設定には [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) を使用します。この例では、左端に短い楕円が、右端に長い三角形の矢じりが配置されています。マルーンの線は太さ 10 ポイントで、2 本の細いストライプの間に太いストライプがあり、破線‑点線のパターンが繰り返されます。
 
-Aspose.Slides for PHP via Java では、線のプロパティを設定して外観をより魅力的にすることも可能です。線を矢印の形にするプロパティをいくつか設定してみましょう。以下の手順に従ってください。
-
-- [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation) クラスのインスタンスを作成します。
-- インデックスを使用してスライドの参照を取得します。
-- [ShapeCollection](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/) オブジェクトが公開する [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) メソッドを使用して、Line タイプの AutoShape を追加します。
-- [Line Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineStyle) を Aspose.Slides for PHP via Java が提供するスタイルのいずれかに設定します。
-- 線の幅を設定します。
-- [Dash Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineDashStyle) を Aspose.Slides for PHP via Java が提供するスタイルのいずれかに設定します。
-- 線の開始点の [Arrow Head Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadStyle) と [Length](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadLength) を設定します。
-- 線の終了点の [Arrow Head Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadStyle) と [Length](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadLength) を設定します。
-- 変更したプレゼンテーションを書き出して PPTX ファイルにします。
 ```php
-  # PPTX ファイルを表す PresentationEx クラスのインスタンスを作成
-  $pres = new Presentation();
-  try {
-    # 最初のスライドを取得
-    $sld = $pres->getSlides()->get_Item(0);
-    # line タイプの AutoShape を追加
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # 線にいくつかの書式設定を適用
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # PPTX をディスクに保存
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
+## **矢じりの幅の比較**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) は線の太さをポイントで設定します。各端では、矢じりのスタイルが形状を決定し、長さが線に沿ったサイズを、幅が線に対する横方向のサイズを設定します。[setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) と [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) はそれぞれ、[LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/) から事前定義された相対サイズ `Narrow`、`Medium`、`Wide` のいずれかを取ります。フォーマットしたい各端に表示可能な矢じりスタイルを選択してください。`None` を使用すると、その端では幅の設定は表示されません。
+
+この例では、長さが中程度の三角形矢じりを持つ 6 ポイントの線を 4 本描画します。矢じりの幅だけが変わります。最後の線は、開始端が狭い矢じりで、終了端が太い矢じりになっています。
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+上から下へと、PowerPoint は2本の狭い矢じり、2本の中程度の矢じり、2本の太い矢じり、そして左側が狭く右側が太い矢じりをそれぞれ表示します。
+
+![開始と終了の矢じりの幅が異なる、同じ太さの水平線が4本](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Can I convert a regular line into a connector so it "snaps" to shapes?**
+**線を形状に接続した状態で移動させるにはどうすればよいですか？**
 
-いいえ。通常の線（[AutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/) の [Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/) タイプ）は自動的にコネクタにはなりません。形状にスナップさせたい場合は、専用の [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) タイプと、接続用の [corresponding APIs](/slides/ja/php-java/connector/) を使用してください。
+[Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) と [形状に端点を接続する](/slides/ja/php-java/connector/) を使用します。形状が移動しても、単純な線はその位置に留まります。
 
-**What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?**
+**線がテーマ設定を継承した場合にPowerPointが表示するライン書式を取得するにはどうすればよいですか？**
 
-`LineFormatEffectiveData`/`LineFillFormatEffectiveData` を使用して [Read the effective properties](/slides/ja/php-java/shape-effective-properties/) を取得してください。これらは継承やテーマスタイルをすでに考慮した最終値を示します。
+まず [有効なプロパティ](/slides/ja/php-java/shape-effective-properties/) を参照してください。ライン書式で [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) を呼び出すと、解決された線の設定を取得でき、その後塗りつぶし書式を読み取って解決された塗りつぶし設定を取得します。
 
-**Can I lock a line against editing (moving, resizing)?**
+**ユーザーが線を移動またはサイズ変更できないようにするには？**
 
-はい。形状は [lock objects](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/getautoshapelock/) を提供しており、編集操作（移動やサイズ変更）を禁止できます。
+はい。[getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) を使用して、[移動、サイズ変更、またはその両方をロック](/slides/ja/php-java/applying-protection-to-presentation/) します。

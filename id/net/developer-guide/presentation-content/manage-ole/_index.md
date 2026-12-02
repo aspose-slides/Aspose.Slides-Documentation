@@ -1,5 +1,5 @@
 ---
-title: Kelola Objek OLE dalam Presentasi di .NET
+title: Kelola OLE Object dalam Presentasi di .NET
 linktitle: Kelola OLE
 type: docs
 weight: 40
@@ -26,341 +26,331 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Optimalkan pengelolaan objek OLE dalam file PowerPoint dan OpenDocument dengan Aspose.Slides untuk .NET. Sematkan, perbarui, dan ekspor konten OLE dengan mulus."
+description: "Sematkan file, tautkan buku kerja Excel, perbarui pratinjau OLE, dan ekstrak file yang disematkan dari presentasi PowerPoint dengan Aspose.Slides untuk .NET."
 ---
 ## **Pendahuluan**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) memungkinkan slide PowerPoint berisi objek yang dibuat di aplikasi lain, seperti diagram dari buku kerja Excel. Objek yang disematkan menyimpan datanya dalam presentasi. Objek yang ditautkan merujuk ke file eksternal.
 
-OLE (Object Linking & Embedding) adalah teknologi Microsoft yang memungkinkan data dan objek yang dibuat di satu aplikasi ditempatkan di aplikasi lain melalui penautan atau penyematan. 
+PowerPoint dapat menampilkan objek sebagai ikon atau menampilkan pratinjau isinya. Mengklik dua kali objek mengaktifkannya untuk penyuntingan ketika aplikasi terkait tersedia. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) merepresentasikan objek yang disematkan dan ditautkan sebagai [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Menambahkan Frame OLE Object ke Slide**
 
-Pertimbangkan sebuah diagram yang dibuat di MS Excel. Diagram tersebut kemudian ditempatkan di dalam slide PowerPoint. Diagram Excel itu dianggap sebagai objek OLE. 
-
-- Sebuah objek OLE dapat muncul sebagai ikon. Dalam hal ini, ketika Anda mengklik ganda ikon, diagram akan dibuka di aplikasi terkait (Excel), atau Anda diminta memilih aplikasi untuk membuka atau mengedit objek. 
-- Sebuah objek OLE dapat menampilkan kontennya yang sebenarnya, seperti isi sebuah diagram. Dalam hal ini, diagram diaktifkan di PowerPoint, antarmuka diagram dimuat, dan Anda dapat memodifikasi data diagram di dalam PowerPoint.
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) memungkinkan Anda menyisipkan OLE Objects ke dalam slide sebagai bingkai objek OLE ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
-
-## **Menambahkan Bingkai Objek OLE ke Slide**
-
-Misalkan Anda sudah membuat sebuah diagram di Microsoft Excel dan ingin menyematkannya dalam slide sebagai bingkai objek OLE menggunakan Aspose.Slides for .NET, Anda dapat melakukannya dengan cara berikut:
-
-1. Buat instance kelas [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).  
-2. Dapatkan referensi slide melalui indeksnya.  
-3. Baca file Excel sebagai array byte.  
-4. Tambahkan [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) ke slide dengan menyertakan array byte dan informasi lain tentang objek OLE.  
-5. Tulis presentasi yang telah dimodifikasi sebagai file PPTX.
-
-Pada contoh di bawah, kami menambahkan sebuah diagram dari file Excel ke slide sebagai [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) menggunakan Aspose.Slides for .NET.  
-**Catatan** bahwa konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) mengambil ekstensi objek yang dapat disematkan sebagai parameter kedua. Ekstensi ini memungkinkan PowerPoint menginterpretasikan tipe file dengan benar dan memilih aplikasi yang tepat untuk membuka objek OLE ini.
-
-```csharp 
-using System.Drawing;
-using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
-
-    // Siapkan data untuk objek OLE.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
-
-    // Tambahkan bingkai objek OLE ke slide.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-### **Menambahkan Bingkai Objek OLE yang Ditautkan**
-
-Aspose.Slides for .NET memungkinkan Anda menambahkan sebuah [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) tanpa menyematkan data tetapi hanya dengan tautan ke file.
-
-Kode C# berikut menunjukkan cara menambahkan sebuah [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) dengan file Excel yang ditautkan ke slide:
-
-```csharp 
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Tambahkan bingkai objek OLE dengan file Excel yang ditautkan.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Mengakses Bingkai Objek OLE**
-
-Jika sebuah objek OLE sudah disematkan dalam slide, Anda dapat dengan mudah menemukannya atau mengaksesnya dengan cara berikut:
-
-1. Muat sebuah presentasi dengan objek OLE yang disematkan dengan membuat instance kelas [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).  
-2. Dapatkan referensi slide dengan menggunakan indeksnya.  
-3. Akses shape [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).  
-   Dalam contoh kami, kami menggunakan PPTX yang sebelumnya dibuat yang hanya memiliki satu shape pada slide pertama. Kami kemudian *cast* objek tersebut menjadi [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Ini adalah bingkai objek OLE yang ingin diakses.  
-4. Setelah bingkai objek OLE diakses, Anda dapat melakukan operasi apa pun padanya.
-
-Pada contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disematkan dalam slide) dan data file-nya diakses.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Dapatkan shape pertama sebagai bingkai objek OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Dapatkan data file yang disematkan.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Dapatkan ekstensi file yang disematkan.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Mengakses Properti Bingkai OLE yang Ditautkan**
-
-Aspose.Slides memungkinkan Anda mengakses properti bingkai objek OLE yang ditautkan.
-
-Kode C# berikut menunjukkan cara memeriksa apakah sebuah objek OLE ditautkan dan kemudian memperoleh jalur ke file yang ditautkan:
+Untuk menyematkan buku kerja Excel dengan diagram, berikan byte buku kerja dan ekstensi `xlsx` ke [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). Ekstensi tersebut mengidentifikasi jenis file sehingga PowerPoint dapat memilih aplikasi yang terkait. Pada contoh ini, [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) menempatkan buku kerja pada slide pertama dan mengatur ukuran frame untuk menutupi slide.
 
 ```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
+
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+### **Menambahkan Frame OLE Object yang Ditautkan**
+
+Overload yang ditautkan dari [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) menerima pengidentifikasi kelas OLE dan jalur ke file sumber. Di sini, `Excel.Sheet.12` mengidentifikasi buku kerja Excel. Contoh menempatkan frame 200 × 150 poin 20 poin dari tepi atas dan kiri slide pertama. Buku kerja harus tetap dapat diakses pada jalur yang disimpan agar PowerPoint dapat membukanya.
+
+```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Mengakses Frame OLE Object**
+
+Gunakan [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) untuk membaca file yang disimpan dalam frame OLE yang disematkan. Contoh ini memeriksa bentuk pertama pada slide pertama dan mencetak ekstensi file serta jumlah byte ketika data yang disematkan tersedia.
+
+```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Dapatkan shape pertama sebagai bingkai objek OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // Periksa apakah objek OLE ditautkan.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Tampilkan jalur lengkap ke file yang ditautkan.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Tampilkan jalur relatif ke file yang ditautkan jika ada.
-        // Hanya presentasi PPT yang dapat berisi jalur relatif.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **Mengakses Properti Frame OLE Object yang Ditautkan**
+
+Untuk frame yang ditautkan, [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) bernilai true dan [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) mengidentifikasi file sumber. Contoh mencetak jalur yang disimpan untuk bentuk pertama pada slide pertama. Presentasi PPT juga dapat menyimpan jalur relatif di [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/), yang dicetak oleh contoh bila tersedia.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
-## **Mengubah Data Objek OLE**
+## **Mengubah Data OLE Object**
 
 {{% alert color="info" title="Note" %}}
-
-Pada bagian ini, contoh kode di bawah menggunakan [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/).
-
+Contoh ini menggunakan [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) untuk menyunting buku kerja yang disematkan.
 {{% /alert %}}
 
-Jika sebuah objek OLE sudah disematkan dalam slide, Anda dapat dengan mudah mengakses objek tersebut dan memodifikasi datanya dengan cara berikut:
+Contoh mengharapkan sebuah buku kerja XLSX yang disematkan pada bentuk pertama di slide pertama. Ia membuka buku kerja dari memori, menulis sebuah label dan tiga nilai ke sel E1:E4 pada lembar kerja pertama, dan menyimpan kembali buku kerja ke memori dalam format XLSX. [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) menggantikan data yang disimpan dalam frame sehingga sel yang disunting tersedia ketika buku kerja yang disematkan dibuka.
 
-1. Muat sebuah presentasi dengan objek OLE yang disematkan dengan membuat instance kelas [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).  
-2. Dapatkan referensi slide melalui indeksnya.  
-3. Akses shape [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).  
-   Dalam contoh kami, kami menggunakan PPTX yang sebelumnya dibuat yang memiliki satu shape pada slide pertama. Kami kemudian *cast* objek tersebut menjadi [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Ini adalah bingkai objek OLE yang ingin diakses.  
-4. Setelah bingkai objek OLE diakses, Anda dapat melakukan operasi apa pun padanya.  
-5. Buat objek `Workbook` dan akses data OLE.  
-6. Akses `Worksheet` yang diinginkan dan ubah datanya.  
-7. Simpan `Workbook` yang diperbarui ke dalam sebuah stream.  
-8. Ganti data objek OLE dari stream tersebut.
-
-Pada contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disematkan dalam slide) diakses, dan data file-nya dimodifikasi untuk memperbarui data diagram.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Dapatkan shape pertama sebagai bingkai objek OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    if (oleFrame != null)
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Menyematkan Jenis File Lain di Slide**
+
+Anda juga dapat menyematkan dokumen HTML, PDF, dan arsip ZIP. Contoh ini menggunakan [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) untuk menempatkan dokumen HTML dan arsip ZIP dalam frame terpisah pada slide pertama. Menetapkan [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) ke `true` menampilkan setiap file sebagai ikon yang dapat diklik dua kali oleh pembaca untuk membuka di aplikasi terkait.
+
+```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
+
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Menetapkan Jenis File untuk Objek yang Disematkan**
+
+Ekstensi dalam [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) menjelaskan format byte yang diberikan. Jika bentuk pertama pada slide pertama sudah berisi arsip ZIP dengan ekstensi yang salah, gunakan [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) untuk memperbaiki tipenya. Contoh mencetak ekstensi saat ini dan menyimpan byte arsip yang sama dengan ekstensi `zip`.
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Menetapkan Gambar Ikon dan Judul untuk Objek yang Disematkan**
+
+Untuk menyesuaikan ikon bagi objek yang disematkan, tetapkan gambar dari koleksi gambar presentasi ke [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) dan atur judul dengan [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/). Contoh menggunakan gambar PNG untuk bentuk pertama pada slide pertama dan mengaktifkan [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) untuk menampilkan ikon dan caption.
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Mencegah Frame OLE Object diubah Ukuran dan Posisinya**
+
+Saat PowerPoint menyegarkan pratinjau objek yang ditautkan, frame dapat bergerak atau berubah ukuran. Atur [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) ke `false` untuk meminta pembaruan manual untuk tautan tersebut. Contoh menerapkan pengaturan ini pada bentuk pertama di slide pertama ketika itu merupakan frame OLE yang ditautkan.
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Ekstrak File yang Disematkan**
+
+Baca [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) untuk mengekstrak byte asli dan [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) untuk memberi nama output. Contoh ini memindai bentuk tingkat atas pada slide pertama, melewati objek yang ditautkan, dan menulis setiap file yang disematkan ke direktori saat ini. Indeks bentuk membedakan file dengan ekstensi yang sama.
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
+{
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
+
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Baca data objek OLE sebagai objek Workbook.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Modifikasi data workbook.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Ubah data objek bingkai OLE.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
     }
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
 }
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
 ```
 
-## **Menyematkan Tipe File Lain ke Slide**
+## **Daftar OLE Object yang Disematkan dan Ditautkan**
 
-Selain diagram Excel, Aspose.Slides for .NET memungkinkan Anda menyematkan tipe file lain ke dalam slide. Misalnya, Anda dapat menyisipkan file HTML, PDF, dan ZIP sebagai objek. Ketika pengguna mengklik ganda objek yang disisipkan, itu secara otomatis terbuka di program terkait, atau pengguna diminta memilih program yang sesuai untuk membukanya.
+Properti [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) mengidentifikasi jenis OLE object yang terkait dengan sebuah aplikasi. Misalnya, `Word.Document.12` mengidentifikasi dokumen Word. Ekstensi file yang disematkan adalah nilai terpisah. ProgID saja tidak dapat mengonfirmasi format atau keabsahan data yang disimpan.
 
-Kode C# berikut menunjukkan cara menyematkan HTML dan ZIP ke dalam slide:
+Contoh memindai setiap slide dalam `sample.pptx` dan mengikuti [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) ke dalam grup bersarang. Untuk setiap [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/), ia mencetak nomor slide, [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/), dan ProgID asli. ProgID yang tidak dikenal muncul sebagaimana disimpan. ProgID kosong meninggalkan kolom terakhir kosong. Contoh hanya membaca metadata, tanpa mengekstrak, membuka, atau mengaktifkan konten OLE.
 
-```c#
+```csharp
+using System;
 using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
 {
-    ISlide slide = presentation.Slides[0];
-
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
-
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    ReportObjects(slide.Shapes, slide.SlideNumber);
 }
-```
 
-## **Mengatur Tipe File untuk Objek yang Disematkan**
-
-Saat bekerja dengan presentasi, Anda mungkin perlu mengganti objek OLE lama dengan yang baru atau mengganti objek OLE yang tidak didukung dengan yang didukung. Aspose.Slides for .NET memungkinkan Anda mengatur tipe file untuk objek yang disematkan, sehingga Anda dapat memperbarui data bingkai OLE atau ekstensi filenya.
-
-Kode C# berikut menunjukkan cara mengatur tipe file untuk objek OLE yang disematkan menjadi `zip`:
-
-```c#
-using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Ubah tipe file menjadi ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Mengatur Gambar Ikon dan Judul untuk Objek yang Disematkan**
-
-Setelah menyematkan sebuah objek OLE, pratinjau berupa gambar ikon ditambahkan secara otomatis. Pratinjau ini adalah apa yang dilihat pengguna sebelum mengakses atau membuka objek OLE. Jika Anda ingin menggunakan gambar dan teks tertentu sebagai elemen dalam pratinjau, Anda dapat mengatur gambar ikon dan judul menggunakan Aspose.Slides for .NET.
-
-Kode C# berikut menunjukkan cara mengatur gambar ikon dan judul untuk objek yang disematkan: 
-
-```c#
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Tambahkan gambar ke sumber daya presentasi.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Atur judul dan gambar untuk pratinjau OLE.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Mencegah Bingkai Objek OLE Diubah Ukuran dan Posisinya**
-
-Setelah Anda menambahkan objek OLE yang ditautkan ke slide presentasi, ketika Anda membuka presentasi di PowerPoint, mungkin akan muncul pesan yang meminta Anda memperbarui tautan. Mengklik tombol "Update Links" dapat mengubah ukuran dan posisi bingkai objek OLE karena PowerPoint memperbarui data dari objek OLE yang ditautkan dan menyegarkan pratinjau objek. Untuk mencegah PowerPoint meminta pembaruan data objek, atur properti `UpdateAutomatic` pada antarmuka [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) menjadi `false`:
-
-```cs
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Pertahankan ukuran dan posisi bingkai objek OLE ketika PowerPoint memperbarui tautan.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Mengekstrak File yang Disematkan**
-
-Aspose.Slides for .NET memungkinkan Anda mengekstrak file yang disematkan dalam slide sebagai objek OLE dengan cara berikut:
-1. Buat instance kelas [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) yang berisi objek OLE yang ingin Anda ekstrak.  
-2. Loop melalui semua shape dalam presentasi dan akses shape [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).  
-3. Akses data file yang disematkan dari bingkai objek OLE dan tulis ke disk.
-
-Kode C# berikut menunjukkan cara mengekstrak file yang disematkan dalam slide sebagai objek OLE:
-
-```c#
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    foreach (var shape in shapes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
-
-        if (oleFrame != null)
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -368,20 +358,14 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **FAQ**
 
-**Apakah konten OLE akan dirender saat mengekspor slide ke PDF/gambar?**
+**Apa yang muncul ketika saya mengekspor OLE object ke PDF atau gambar?**  
+Ekspor menampilkan ikon atau gambar pratinjau yang terlihat pada slide. Untuk mengontrol penampilannya, atur pratinjau khusus sebelum mengekspor. Untuk menyertakan file yang disematkan sebagai lampiran PDF, aktifkan [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/). Opsi ini dinonaktifkan secara default. Lihat [Preserve Embedded OLE Files as PDF Attachments](/slides/id/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Apa yang terlihat pada slide yang dirender—ikon/gambar pengganti (pratinjau). Konten OLE "hidup" tidak dijalankan selama rendering. Jika diperlukan, atur gambar pratinjau Anda sendiri untuk memastikan tampilan yang diharapkan dalam PDF yang diekspor.
+**Bagaimana saya dapat mencegah perubahan tidak sengaja pada frame OLE di PowerPoint?**  
+Terapkan [shape-level locks](/slides/id/net/applying-protection-to-presentation/) untuk membatasi tindakan seperti memindahkan atau mengubah ukuran frame.
 
-Untuk juga mempertahankan file yang disematkan sebagai lampiran PDF, atur [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) ke `true`. Opsi ini dinonaktifkan secara default. Untuk contoh dan petunjuk memeriksa lampiran, lihat [Preserve Embedded OLE Files as PDF Attachments](/slides/id/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Mengapa objek Excel yang ditautkan bergerak atau berubah ukuran ketika saya membuka presentasi?**  
+PowerPoint mungkin menyegarkan pratinjau dengan menggunakan dimensi rentang lembar kerja yang ditautkan. Untuk menjaga dimensi tetap konsisten, sesuaikan frame dengan rentang atau skala rentang ke frame tetap dan sediakan pratinjau yang cocok. Lihat [Working Solution for Worksheet Resizing](/slides/id/net/working-solution-for-worksheet-resizing/).
 
-**Bagaimana cara mengunci objek OLE pada slide sehingga pengguna tidak dapat memindahkan/mengeditnya di PowerPoint?**
-
-Kunci shape: Aspose.Slides menyediakan [shape-level locks](/slides/id/net/applying-protection-to-presentation/). Ini bukan enkripsi, tetapi secara efektif mencegah pengeditan dan pemindahan tidak sengaja.
-
-**Mengapa objek Excel yang ditautkan "melompat" atau berubah ukuran saat saya membuka presentasi?**
-
-PowerPoint mungkin menyegarkan pratinjau OLE yang ditautkan. Untuk tampilan yang stabil, ikuti praktik [Working Solution for Worksheet Resizing](/slides/id/net/working-solution-for-worksheet-resizing/)—baik menyesuaikan bingkai dengan rentang, atau menskalakan rentang ke bingkai tetap dan mengatur gambar pengganti yang sesuai.
-
-**Apakah jalur relatif untuk objek OLE yang ditautkan akan dipertahankan dalam format PPTX?**
-
-Dalam PPTX, informasi "jalur relatif" tidak tersedia—hanya jalur lengkap. Jalur relatif ditemukan di format PPT yang lebih lama. Untuk portabilitas, gunakan jalur absolut yang dapat diandalkan/URI yang dapat diakses atau penyematan.
+**Apakah presentasi PPTX dapat menyimpan jalur relatif untuk OLE object yang ditautkan?**  
+Jalur relatif hanya tersedia dalam format PPT lama. Untuk PPTX, gunakan jalur lengkap yang dapat diakses oleh penerima atau sematkan file dalam presentasi.

@@ -1,110 +1,124 @@
 ---
-title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις στο .NET
+title: Προσθήκη σχημάτων γραμμής σε παρουσιάσεις σε .NET
 linktitle: Γραμμή
 type: docs
 weight: 50
-url: /el/net/Line/
+url: /el/net/line/
+aliases:
+  - /el/net/Line/
 keywords:
 - γραμμή
 - δημιουργία γραμμής
 - προσθήκη γραμμής
 - απλή γραμμή
-- ρύθμιση γραμμής
+- διαμόρφωση γραμμής
 - προσαρμογή γραμμής
-- στυλ διακεκομμένων
-- άκρο βέλους
+- στυλ παύλας
+- άκρη βέλους
 - PowerPoint
 - παρουσίαση
 - .NET
 - C#
 - Aspose.Slides
-description: "Μάθετε πώς να διαχειρίζεστε τη μορφοποίηση γραμμής σε παρουσιάσεις PowerPoint με το Aspose.Slides για .NET. Ανακαλύψτε ιδιότητες, μεθόδους και παραδείγματα."
+description: "Προσθέστε οριζόντιες γραμμές και βέλη σε διαφάνειες PowerPoint σε C# με το Aspose.Slides για .NET. Προσαρμόστε το πλάτος της γραμμής, τα μοτίβα παύλας, τα χρώματα και τις άκρες βέλους."
 ---
 ## **Επισκόπηση**
 
-Το Aspose.Slides σας επιτρέπει να προσθέτετε σχήματα γραμμής σε διαφάνειες PowerPoint προγραμματιστικά. Αυτό το άρθρο δείχνει πώς να δημιουργήσετε μια απλή γραμμή και πώς να προσαρμόσετε μια γραμμή ώστε να εμφανίζεται ως βέλος.
+Το Aspose.Slides for .NET σας επιτρέπει να σχεδιάζετε γραμμές σε διαφάνειες PowerPoint και να τις μορφοποιείτε σε C#. Τα παρακάτω παραδείγματα χρησιμοποιούν την ίδια οριζόντια γραμμή για να δείξουν πώς ρυθμίζεται η θέση και το μήκος της και πώς η γραμμή και οι άκρες βέλους αλλάζουν την εμφάνισή της.
 
-Θα μάθετε πώς να προσθέσετε ένα σχήμα γραμμής σε μια διαφάνεια, να προσαρμόσετε την οπτική της εμφάνιση και να αποθηκεύσετε την ενημερωμένη παρουσίαση. Τα παραδείγματα επικεντρώνονται σε πρακτικές ρυθμίσεις μορφοποίησης γραμμής όπως το στυλ, το πλάτος, το πρότυπο διακεκομμένων, οι επιλογές άκρων βέλους και το χρώμα γεμίσματος.
+## **Δημιουργία μιας απλής γραμμής**
 
-## **Δημιουργία Απλής Γραμμής**
-Για να προσθέσετε μια απλή γραμμή σε μια επιλεγμένη διαφάνεια της παρουσίασης, ακολουθήστε τα παρακάτω βήματα:
+Χρησιμοποιήστε [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) με [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) για να σχεδιάσετε μια γραμμή στην πρώτη διαφάνεια. Η γραμμή ξεκινά 50 σημεία από την αριστερή άκρη και 150 σημεία από την πάνω. Ένα πλάτος 300 σημείων και ύψος μηδέν την κάνουν να εκτείνεται οριζόντια προς τα δεξιά.
 
-- Δημιουργήστε ένα αντικείμενο της κλάσης [Presentation ](https://reference.aspose.com/slides/el/net/aspose.slides/presentation)class.
-- Αποκτήστε την αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [AddAutoShape](https://reference.aspose.com/slides/el/net/aspose.slides/ishapecollection/methods/addautoshape/index) που εκτίθεται από το αντικείμενο Shapes.
-- Γράψτε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-Στο παρακάτω παράδειγμα, προσθέσαμε μια γραμμή στην πρώτη διαφάνεια της παρουσίασης.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
- // Δημιουργία αντικειμένου PresentationEx που αντιπροσωπεύει το αρχείο PPTX
- using (Presentation pres = new Presentation())
- {
-     // Λήψη της πρώτης διαφάνειας
-     ISlide sld = pres.Slides[0];
- 
-     // Προσθήκη autoshape τύπου γραμμής
-     sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
- 
-     // Αποθήκευση του PPTX στο δίσκο
-     pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
- }
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-## **Δημιουργία Γραμμής σε Σχήμα Βέλους**
-Το Aspose.Slides for .NET επιτρέπει επίσης στους προγραμματιστές να ρυθμίσουν ορισμένες ιδιότητες της γραμμής ώστε να φαίνεται πιο ελκυστική. Ας προσπαθήσουμε να ρυθμίσουμε μερικές ιδιότητες της γραμμής ώστε να μοιάζει με βέλος. Ακολουθήστε τα παρακάτω βήματα:
+## **Δημιουργία γραμμής με σχήμα βέλους**
 
-- Δημιουργήστε ένα αντικείμενο της κλάσης [Presentation ](https://reference.aspose.com/slides/el/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/el/aspose.slides/)[](http://www.aspose.com/api/net/slides/el/aspose.slides/).
-- Αποκτήστε την αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο AddAutoShape που εκτίθεται από το αντικείμενο Shapes.
-- Ορίστε το Line Style σε ένα από τα στυλ που προσφέρει το Aspose.Slides for .NET.
-- Ορίστε το Width της γραμμής.
-- Ορίστε το [Dash Style](https://reference.aspose.com/slides/el/net/aspose.slides/linedashstyle) της γραμμής σε ένα από τα στυλ που προσφέρει το Aspose.Slides for .NET.
-- Ορίστε το [Arrow Head Style](https://reference.aspose.com/slides/el/net/aspose.slides/linearrowheadstyle) και το Length του σημείου έναρξης της γραμμής.
-- Ορίστε το Arrow Head Style και το Length του σημείου λήξης της γραμμής.
-- Γράψτε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+Χρησιμοποιήστε [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) για να μορφοποιήσετε τη γραμμή και να ορίσετε τα άκρα της ανεξάρτητα. Σε αυτό το παράδειγμα, ένα μικρό ωοειδές σηματοδοτεί το αριστερό άκρο και μια μακριά τριγωνική άκρη βέλους δείχνει προς τα δεξιά. Η γραμμή σε χρώμα μαρούν είναι 10 σημεία πλάτος, με μια παχιά λωρίδα μεταξύ δύο λεπτών λωρίδων και ένα επαναλαμβανόμενο μοτίβο παύλα‑τελεία.
 
-```c#
- // Δημιουργία αντικειμένου PresentationEx που αντιπροσωπεύει το αρχείο PPTX
-using (Presentation pres = new Presentation())
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
+
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
+
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
+
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
+```
+
+## **Σύγκριση Πλάτους Άκρων Βέλους**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) ορίζει το πάχος της γραμμής σε σημεία. Σε κάθε άκρο, το στυλ της άκρης βέλους καθορίζει το σχήμα, το μήκος ορίζει το μέγεθός της κατά μήκος της γραμμής, και το πλάτος ορίζει το μέγεθός της κατά πλάτος της γραμμής. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) και [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) λαμβάνουν καθορισμένο σχετικό μέγεθος από το [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, ή `Wide`. Επιλέξτε ένα ορατό στυλ άκρης βέλους σε κάθε άκρο που θέλετε να μορφοποιήσετε. Με `None`, η ρύθμιση πλάτους δεν έχει ορατό αποτέλεσμα σε εκείνο το άκρο.
+
+Αυτό το παράδειγμα σχεδιάζει τέσσερις γραμμές 6 σημείου με τριγωνικές άκρες βέλους μεσαίου μήκους. Μόνο το πλάτος των άκρων βέλους αλλάζει. Η τελευταία γραμμή συνδυάζει μια στενή αρχική άκρη βέλους με μια ευρεία τελική άκρη βέλους.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
 {
- 
-    // Λήψη της πρώτης διαφάνειας
-    ISlide sld = pres.Slides[0];
- 
-    // Προσθήκη autoshape τύπου γραμμής
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
- 
-    // Εφαρμογή κάποιων μορφοποιήσεων στη γραμμή
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
- 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
- 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
- 
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
- 
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
- 
-    //Αποθήκευση του PPTX στο δίσκο
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
 }
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
 ```
 
-## **ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ**
+Από πάνω προς τα κάτω, το PowerPoint εμφανίζει δύο στενές άκρες βέλους, δύο μεσαίες άκρες βέλους, δύο ευρείες άκρες βέλους και μια στενή αριστερή άκρη βέλους συνδυασμένη με μια ευρεία δεξιά άκρη βέλους.
 
-**Μπορώ να μετατρέψω μια κανονική γραμμή σε σύνδεσμο ώστε να «προσκολλάται» σε σχήματα;**
+![Τέσσερις οριζόντιες γραμμές ίσου πάχους με διαφορετικά πλάτη αρχικών και τελικών άκρων βέλους](arrowhead-widths.png)
 
-Όχι. Μια κανονική γραμμή (ένα [AutoShape](https://reference.aspose.com/slides/el/net/aspose.slides/autoshape/) τύπου [Line](https://reference.aspose.com/slides/el/net/aspose.slides/shapetype/)) δεν μετατρέπεται αυτόματα σε σύνδεσμο. Για να την προσκαλιάσετε σε σχήματα, χρησιμοποιήστε τον ειδικό τύπο [Connector](https://reference.aspose.com/slides/el/net/aspose.slides/connector/) και τα [αντίστοιχα API](/slides/el/net/connector/) για συνδέσεις.
+## **Συχνές ερωτήσεις**
 
-**Τι πρέπει να κάνω αν οι ιδιότητες μιας γραμμής κληρονομούνται από το θέμα και είναι δύσκολο να προσδιοριστούν οι τελικές τιμές;**
+**Πώς μπορώ να κάνω μια γραμμή να παραμένει προσαρτημένη στα σχήματα όταν αυτά μετακινούνται;**
 
-[Διαβάστε τις αποτελεσματικές ιδιότητες](/slides/el/net/shape-effective-properties/) μέσω των διεπαφών [ILineFormatEffectiveData](https://reference.aspose.com/slides/el/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/el/net/aspose.slides/ilinefillformateffectivedata/) — αυτές λαμβάνουν ήδη υπόψη την κληρονομικότητα και τα στυλ του θέματος.
+Χρησιμοποιήστε ένα [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) και [συνδέστε τα άκρα του στα σχήματα](/slides/el/net/connector/). Μια απλή γραμμή παραμένει στη θέση της όταν τα σχήματα μετακινούνται.
 
-**Μπορώ να κλειδώσω μια γραμμή ενάντια σε επεξεργασία (μετακίνηση, αλλαγή μεγέθους);**
+**Πώς μπορώ να διαβάσω τη μορφοποίηση της γραμμής που εμφανίζει το PowerPoint όταν μια γραμμή κληρονομεί τις ρυθμίσεις θέματος;**
 
-Ναι. Τα σχήματα παρέχουν [αντικείμενα κλειδώματος](https://reference.aspose.com/slides/el/net/aspose.slides/autoshape/autoshapelock/) που σας επιτρέπουν να [απαγορεύσετε τις λειτουργίες επεξεργασίας](/slides/el/net/applying-protection-to-presentation/).
+Διαβάστε τις [εφαρμοστές ιδιότητες](/slides/el/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) σας παρέχει τις επιλυμένες ρυθμίσεις γραμμής, και [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) σας παρέχει τις επιλυμένες ρυθμίσεις γεμίσματος.
+
+**Μπορώ να εμποδίσω τους χρήστες από το να μετακινούν ή να αλλάζουν το μέγεθος μιας γραμμής;**
+
+Ναι. Χρησιμοποιήστε το [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) για να [κλειδώσετε τη μετακίνηση, την αλλαγή μεγέθους ή και τα δύο](/slides/el/net/applying-protection-to-presentation/).

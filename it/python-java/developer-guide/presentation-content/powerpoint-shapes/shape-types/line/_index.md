@@ -12,29 +12,20 @@ keywords:
 - configura linea
 - personalizza linea
 - stile tratteggiato
-- punta freccia
+- punta di freccia
 - PowerPoint
 - presentazione
 - Python
 - Aspose.Slides
-description: "Impara a manipolare la formattazione delle linee nelle presentazioni PowerPoint con Aspose.Slides per Python via Java. Scopri proprietà, metodi ed esempi."
+description: "Aggiungi linee orizzontali e frecce alle diapositive PowerPoint in Python con Aspose.Slides per Python via Java. Personalizza larghezza della linea, pattern di tratteggio, colori e punte di freccia."
 ---
 ## **Panoramica**
 
-Aspose.Slides consente di aggiungere forme di linea alle diapositive PowerPoint in modo programmatico. Questo articolo mostra come creare una semplice linea e come personalizzarla in modo che appaia come una freccia.
+Aspose.Slides for Python via Java ti consente di disegnare linee sulle diapositive PowerPoint e di formattarle in Python. Gli esempi seguenti utilizzano la stessa linea orizzontale per mostrare come viene impostata la sua posizione e lunghezza e come il suo tratto e le punte delle frecce ne cambiano l'aspetto.
 
-Imparerai come aggiungere una forma di linea a una diapositiva, regolare il suo aspetto visivo e salvare la presentazione aggiornata. Gli esempi si concentrano su impostazioni pratiche di formattazione delle linee, come stile, larghezza, tratteggio, opzioni di punta della freccia e colore di riempimento.
+## **Crea una linea semplice**
 
-## **Crea una Linea Semplice**
-
-Per aggiungere una semplice linea alla diapositiva selezionata della presentazione, segui i passaggi seguenti:
-
-- Crea un'istanza della classe [Presentation](https://reference.aspose.com/slides/it/python-java/aspose.slides/presentation/).
-- Ottieni un riferimento a una diapositiva tramite il suo indice.
-- Aggiungi una forma di linea usando il metodo [addAutoShape](https://reference.aspose.com/slides/it/python-java/aspose.slides/shapecollection/#addAutoShape) dell'oggetto [ShapeCollection](https://reference.aspose.com/slides/it/python-java/aspose.slides/shapecollection/).
-- Scrivi la presentazione modificata come file PPTX.
-
-L'esempio seguente aggiunge una linea alla prima diapositiva della presentazione:
+Usa [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) con [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) per disegnare una linea sulla prima diapositiva. La linea inizia a 50 punti dal bordo sinistro e a 150 punti dall'alto. Una larghezza di 300 punti e un'altezza pari a zero la fanno estendere orizzontalmente verso destra.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# Istanzia la classe Presentation che rappresenta il file PPTX.
 presentation = Presentation()
 try:
-    # Ottieni la prima diapositiva.
     slide = presentation.getSlides().get_Item(0)
 
-    # Aggiungi una forma di linea.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # Scrivi il file PPTX su disco.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Crea una Linea a Forma di Freccia**
+## **Crea una linea a forma di freccia**
 
-Aspose.Slides for Python via Java consente inoltre agli sviluppatori di configurare le proprietà della linea per renderla più attraente. Per configurare una linea in modo che assomigli a una freccia, segui i passaggi seguenti:
-
-- Crea un'istanza della classe [Presentation](https://reference.aspose.com/slides/it/python-java/aspose.slides/presentation/).
-- Ottieni un riferimento a una diapositiva tramite il suo indice.
-- Aggiungi una forma di linea usando il metodo [addAutoShape](https://reference.aspose.com/slides/it/python-java/aspose.slides/shapecollection/#addAutoShape) dell'oggetto [ShapeCollection](https://reference.aspose.com/slides/it/python-java/aspose.slides/shapecollection/).
-- Imposta lo [line style](https://reference.aspose.com/slides/it/python-java/aspose.slides/linestyle/) su uno degli stili offerti da Aspose.Slides for Python via Java.
-- Imposta la larghezza della linea.
-- Imposta lo [dash style](https://reference.aspose.com/slides/it/python-java/aspose.slides/linedashstyle/) su uno degli stili offerti da Aspose.Slides for Python via Java.
-- Imposta lo [arrowhead style](https://reference.aspose.com/slides/it/python-java/aspose.slides/linearrowheadstyle/) e la [length](https://reference.aspose.com/slides/it/python-java/aspose.slides/linearrowheadlength/) all'inizio della linea.
-- Imposta lo [arrowhead style](https://reference.aspose.com/slides/it/python-java/aspose.slides/linearrowheadstyle/) e la [length](https://reference.aspose.com/slides/it/python-java/aspose.slides/linearrowheadlength/) alla fine della linea.
-- Scrivi la presentazione modificata come file PPTX.
+Usa [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) per formattare la linea e impostare i suoi estremi indipendentemente. In questo esempio, un piccolo ovale segna l'estremità sinistra e una lunga freccia triangolare punta verso destra. Il tratto color marrone è largo 10 punti, con una striscia spessa tra due strisce sottili e un pattern tratto-punto ripetuto.
 
 ```python
 import jpype
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# Istanzia la classe Presentation che rappresenta il file PPTX.
 presentation = Presentation()
 try:
-    # Ottieni la prima diapositiva.
     slide = presentation.getSlides().get_Item(0)
 
-    # Aggiungi una forma di linea.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Applica la formattazione alla linea.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # Scrivi il file PPTX su disco.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **FAQ**
+## **Confronta le larghezze delle punte delle frecce**
 
-**Posso convertire una linea normale in un connettore così che si "agganci" alle forme?**
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) imposta lo spessore della linea in punti. In ogni estremità, lo stile della freccia determina la forma, la lunghezza ne definisce la dimensione lungo la linea e la larghezza ne definisce la dimensione trasversalmente alla linea. [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) e [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) accettano ciascuno una dimensione relativa predefinita da [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` o `Wide`. Seleziona uno stile di freccia visibile per ciascuna estremità che desideri formattare. Con `None`, l'impostazione della larghezza non ha alcun effetto visibile in quella estremità.
 
-No. Una linea normale (un [AutoShape](https://reference.aspose.com/slides/it/python-java/aspose.slides/autoshape/) di tipo [Line](https://reference.aspose.com/slides/it/python-java/aspose.slides/shapetype/)) non diventa automaticamente un connettore. Per farla agganciare alle forme, utilizza il tipo dedicato [Connector](https://reference.aspose.com/slides/it/python-java/aspose.slides/connector/) e le [API corrispondenti](/slides/it/python-java/connector/) per le connessioni.
+Questo esempio disegna quattro linee da 6 punti con punte di freccia triangolari di lunghezza media. Solo le larghezze delle punte cambiano. L'ultima linea combina una punta di partenza stretta con una punta finale larga.
 
-**Cosa devo fare se le proprietà di una linea sono ereditate dal tema e risulta difficile determinare i valori finali?**
+```python
+import jpype
+import asposeslides
 
-[Leggi le proprietà effective](/slides/it/python-java/shape-effective-properties/) della linea e del suo riempimento—queste tengono già conto dell'ereditarietà e degli stili del tema.
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-**Posso bloccare una linea contro la modifica (spostamento, ridimensionamento)?**
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
 
-Sì. Le forme forniscono [lock objects](https://reference.aspose.com/slides/it/python-java/aspose.slides/autoshape/#getAutoShapeLock) che consentono di [disallow editing operations](/slides/it/python-java/applying-protection-to-presentation/).
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Dall'alto verso il basso, PowerPoint mostra due punte strette, due punte medie, due punte larghe e una punta sinistra stretta accoppiata con una punta destra larga.
+
+![Quattro linee orizzontali di spessore uguale con diverse larghezze delle punte iniziali e finali](arrowhead-widths.png)
+
+## **Domande frequenti**
+
+**Come posso fare in modo che una linea rimanga collegata alle forme quando si spostano?**
+
+Usa un [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) e [collega le sue estremità alle forme](/slides/it/python-java/connector/). Una linea semplice rimane al suo posto quando le forme si spostano.
+
+**Come posso leggere la formattazione della linea che PowerPoint mostra quando una linea eredita le impostazioni del tema?**
+
+Leggi le [proprietà effettive](/slides/it/python-java/shape-effective-properties/). [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) restituisce le impostazioni di tratto risolte, incluse le impostazioni di riempimento effettive.
+
+**Posso impedire agli utenti di spostare o ridimensionare una linea?**
+
+Sì. Usa [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) per [blocca spostamento, ridimensionamento o entrambi](/slides/it/python-java/applying-protection-to-presentation/).

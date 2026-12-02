@@ -1,114 +1,132 @@
 ---
-title: Thêm Hình Dạng Đường Vào Bản Trình Chiếu Trong Java
+title: Thêm hình dạng Đường vào Bản trình chiếu trong Java
 linktitle: Đường
 type: docs
 weight: 50
-url: /vi/java/Line/
+url: /vi/java/line/
+aliases:
+  - /vi/java/Line/
 keywords:
 - đường
 - tạo đường
 - thêm đường
-- đường thẳng
+- đường đơn
 - cấu hình đường
 - tùy chỉnh đường
-- kiểu gạch đứt
+- kiểu gạch
 - đầu mũi tên
 - PowerPoint
 - bản trình chiếu
 - Java
 - Aspose.Slides
-description: "Học cách thao tác định dạng đường trong các bản trình chiếu PowerPoint với Aspose.Slides cho Java. Khám phá các thuộc tính, phương thức và ví dụ."
+description: "Thêm các đường ngang và mũi tên vào các slide PowerPoint trong Java với Aspose.Slides for Java. Tùy chỉnh độ rộng đường, mẫu gạch, màu sắc và đầu mũi tên."
 ---
 ## **Tổng quan**
 
-Aspose.Slides cho phép bạn thêm các hình dạng đường vào các slide PowerPoint một cách lập trình. Bài viết này trình bày cách tạo một đường đơn giản và cách tùy chỉnh đường sao cho nó hiển thị dưới dạng mũi tên.
+Aspose.Slides for Java cho phép bạn vẽ các đường trên các slide PowerPoint và định dạng chúng bằng Java. Các ví dụ dưới đây sử dụng cùng một đường ngang để minh họa cách đặt vị trí và độ dài của nó cũng như cách nét vẽ và đầu mũi tên thay đổi giao diện.
 
-Bạn sẽ học cách thêm một hình dạng đường vào slide, điều chỉnh giao diện hiển thị của nó, và lưu bản trình chiếu đã cập nhật. Các ví dụ tập trung vào các thiết lập định dạng đường thực tế như kiểu, độ rộng, mẫu gạch, tùy chọn đầu mũi tên và màu nền.
+## **Tạo Đường Thẳng Đơn Giản**
 
-## **Tạo một đường thẳng đơn giản**
-
-Để thêm một đường thẳng đơn giản vào slide đã chọn của bản trình chiếu, vui lòng thực hiện các bước sau:
-
-- Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/java/com.aspose.slides/Presentation).
-- Lấy tham chiếu của một slide bằng cách sử dụng chỉ số (Index) của nó.
-- Thêm một AutoShape kiểu Line bằng cách sử dụng phương thức [addAutoShape](https://reference.aspose.com/slides/vi/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) được cung cấp bởi đối tượng [IShapeCollection](https://reference.aspose.com/slides/vi/java/com.aspose.slides/IShapeCollection).
-- Ghi bản trình chiếu đã sửa đổi dưới dạng tệp PPTX.
-
-Trong ví dụ dưới đây, chúng tôi đã thêm một đường vào slide đầu tiên của bản trình chiếu.
+Sử dụng [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) với [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) để vẽ một đường trên slide đầu tiên. Đường bắt đầu cách lề trái 50 điểm và cách mép trên 150 điểm. Chiều rộng 300 điểm và chiều cao bằng không khiến nó kéo dài theo chiều ngang sang bên phải.
 
 ```java
-// Khởi tạo lớp PresentationEx đại diện cho file PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Lấy slide đầu tiên
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Thêm một AutoShape kiểu line
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Ghi PPTX vào đĩa
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Tạo một đường có hình mũi tên**
+## **Tạo Đường Thẳng Dạng Mũi Tên**
 
-Aspose.Slides for Java cũng cho phép các nhà phát triển cấu hình một số thuộc tính của đường để làm cho nó trông hấp dẫn hơn. Hãy thử cấu hình một vài thuộc tính của đường để nó giống như một mũi tên. Vui lòng thực hiện các bước dưới đây để thực hiện:
-
-- Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/java/com.aspose.slides/Presentation).
-- Lấy tham chiếu của một slide bằng cách sử dụng chỉ số (Index) của nó.
-- Thêm một AutoShape kiểu Line bằng cách sử dụng phương thức [addAutoShape](https://reference.aspose.com/slides/vi/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) được cung cấp bởi đối tượng [IShapeCollection](https://reference.aspose.com/slides/vi/java/com.aspose.slides/IShapeCollection).
-- Thiết lập [Line Style](https://reference.aspose.com/slides/vi/java/com.aspose.slides/LineStyle) thành một trong các kiểu được Aspose.Slides for Java cung cấp.
-- Đặt độ rộng (Width) của đường.
-- Thiết lập [Dash Style](https://reference.aspose.com/slides/vi/java/com.aspose.slides/LineDashStyle) của đường thành một trong các kiểu được Aspose.Slides for Java cung cấp.
-- Thiết lập [Arrow Head Style](https://reference.aspose.com/slides/vi/java/com.aspose.slides/LineArrowheadStyle) và [Length](https://reference.aspose.com/slides/vi/java/com.aspose.slides/LineArrowheadLength) của điểm bắt đầu của đường.
-- Thiết lập [Arrow Head Style](https://reference.aspose.com/slides/vi/java/com.aspose.slides/LineArrowheadStyle) và [Length](https://reference.aspose.com/slides/vi/java/com.aspose.slides/LineArrowheadLength) của điểm kết thúc của đường.
-- Ghi bản trình chiếu đã sửa đổi dưới dạng tệp PPTX.
+Sử dụng [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) để định dạng đường và đặt các đầu điểm một cách độc lập. Trong ví dụ này, một hình bầu dục ngắn đánh dấu đầu bên trái và một đầu mũi tên tam giác dài chỉ về phía bên phải. Nét vẽ màu nâu đỏ có độ rộng 10 điểm, với một sọc dày nằm giữa hai sọc mỏng và mẫu gạch-dấu chấm lặp lại.
 
 ```java
-// Khởi tạo lớp PresentationEx đại diện cho tệp PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Lấy slide đầu tiên
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Thêm một AutoShape kiểu line
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Áp dụng một số định dạng cho đường
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Ghi PPTX vào đĩa
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Câu hỏi thường gặp**
+## **So Sánh Độ Rộng Đầu Mũi Tên**
 
-**Tôi có thể chuyển một đường bình thường thành connector để nó "bám" vào các hình dạng không?**
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) đặt độ dày của đường tính bằng điểm. Ở mỗi đầu, kiểu đầu mũi tên xác định hình dạng, độ dài đặt kích thước dọc theo đường, và độ rộng đặt kích thước ngang qua đường. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) và [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) mỗi thứ nhận một kích thước tương đối được định sẵn từ [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, hoặc `Wide`. Chọn một kiểu đầu mũi tên hiển thị ở mỗi đầu mà bạn muốn định dạng. Với `None`, cài đặt độ rộng sẽ không có hiệu ứng nhìn thấy được ở đầu đó.
 
-Không. Một đường bình thường (một [AutoShape](https://reference.aspose.com/slides/vi/java/com.aspose.slides/autoshape/) kiểu [Line](https://reference.aspose.com/slides/vi/java/com.aspose.slides/shapetype/)) không tự động trở thành connector. Để làm cho nó bám vào các hình dạng, hãy sử dụng loại [Connector](https://reference.aspose.com/slides/vi/java/com.aspose.slides/connector/) chuyên dụng và [các API tương ứng](/slides/vi/java/connector/) cho kết nối.
+Ví dụ này vẽ bốn đường có độ dày 6 điểm với đầu mũi tên tam giác độ dài trung bình. Chỉ độ rộng của đầu mũi tên thay đổi. Đường cuối cùng kết hợp một đầu mũi tên bắt đầu hẹp với một đầu mũi tên kết thúc rộng.
 
-**Tôi nên làm gì nếu các thuộc tính của đường được kế thừa từ theme và khó xác định giá trị cuối cùng?**
+```java
+import com.aspose.slides.*;
 
-Bạn có thể [đọc các thuộc tính thực tế](/slides/vi/java/shape-effective-properties/) thông qua các giao diện [ILineFormatEffectiveData](https://reference.aspose.com/slides/vi/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/vi/java/com.aspose.slides/ilinefillformateffectivedata/)—các giao diện này đã tính đến việc kế thừa và các kiểu theme.
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-**Tôi có thể khóa một đường để tránh việc chỉnh sửa (di chuyển, thay đổi kích thước) không?**
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
 
-Có. Các hình dạng cung cấp [đối tượng khóa](https://reference.aspose.com/slides/vi/java/com.aspose.slides/autoshape/#getAutoShapeLock--) cho phép bạn [ngăn chặn các thao tác chỉnh sửa](/slides/vi/java/applying-protection-to-presentation/).
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Từ trên xuống dưới, PowerPoint hiển thị hai đầu mũi tên hẹp, hai đầu mũi tên trung bình, hai đầu mũi tên rộng, và một đầu mũi tên bên trái hẹp kết hợp với một đầu mũi tên bên phải rộng.
+
+![Bốn đường ngang có độ dày đồng đều với độ rộng đầu mũi tên bắt đầu và kết thúc khác nhau](arrowhead-widths.png)
+
+## **FAQ**
+
+**Làm sao để tôi giữ cho một đường thẳng gắn vào các hình dạng khi chúng di chuyển?**
+
+Sử dụng một [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) và [đính các đầu của nó vào các hình dạng](/slides/vi/java/connector/). Một đường thẳng đơn giản sẽ ở yên vị trí khi các hình dạng di chuyển.
+
+**Làm sao tôi có thể đọc định dạng đường mà PowerPoint hiển thị khi một đường thẳng kế thừa cài đặt chủ đề?**
+
+Đọc các [thuộc tính hiệu lực](/slides/vi/java/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) cung cấp cho bạn các cài đặt nét đã được giải quyết, và [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) cung cấp cho bạn các cài đặt tô đầy đã được giải quyết.
+
+**Tôi có thể ngăn người dùng di chuyển hoặc thay đổi kích thước một đường không?**
+
+Có. Sử dụng [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) để [khóa việc di chuyển, thay đổi kích thước, hoặc cả hai](/slides/vi/java/applying-protection-to-presentation/).

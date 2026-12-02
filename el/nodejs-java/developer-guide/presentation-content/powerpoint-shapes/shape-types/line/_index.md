@@ -1,5 +1,5 @@
 ---
-title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις με JavaScript
+title: Προσθήκη Σχημάτων Γραμμών σε Παρουσιάσεις με JavaScript
 linktitle: Γραμμή
 type: docs
 weight: 50
@@ -9,100 +9,125 @@ keywords:
 - δημιουργία γραμμής
 - προσθήκη γραμμής
 - απλή γραμμή
-- διαμόρφωση γραμμής
+- ρύθμιση γραμμής
 - προσαρμογή γραμμής
 - στυλ παύλας
-- άκρο βέλους
+- κεφαλή βέλους
 - PowerPoint
 - παρουσίαση
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Μάθετε πώς να διαχειριστείτε τη μορφοποίηση γραμμών σε παρουσιάσεις PowerPoint με JavaScript και Aspose.Slides για Node.js. Ανακαλύψτε ιδιότητες, μεθόδους και παραδείγματα."
+description: "Προσθέστε οριζόντιες γραμμές και βέλη σε διαφάνειες PowerPoint με JavaScript χρησιμοποιώντας Aspose.Slides για Node.js μέσω Java. Προσαρμόστε το πλάτος της γραμμής, τα μοτίβα παύλας, τα χρώματα και τις κεφαλές βέλους."
 ---
 ## **Επισκόπηση**
 
-Το Aspose.Slides σάς επιτρέπει να προσθέτετε σχήματα γραμμών στις διαφάνειες PowerPoint προγραμματιστικά. Αυτό το άρθρο δείχνει πώς να δημιουργήσετε μια απλή γραμμή και πώς να προσαρμόσετε μια γραμμή ώστε να εμφανίζεται ως βέλος.
-
-Θα μάθετε πώς να προσθέσετε ένα σχήμα γραμμής σε μια διαφάνεια, να προσαρμόσετε την οπτική της εμφάνιση και να αποθηκεύσετε την ενημερωμένη παρουσίαση. Τα παραδείγματα εστιάζουν σε πρακτικές ρυθμίσεις μορφοποίησης γραμμής όπως στυλ, πλάτος, μοτίβο παύλας, επιλογές άκρων βέλους και χρώμα γεμίσματος.
+Το Aspose.Slides for Node.js μέσω Java σας επιτρέπει να σχεδιάζετε γραμμές σε διαφάνειες PowerPoint και να τις μορφοποιείτε στη JavaScript. Τα παρακάτω παραδείγματα χρησιμοποιούν την ίδια οριζόντια γραμμή για να δείξουν πώς ορίζονται η θέση και το μήκος της και πώς το στυλ γραμμής και τα βελάκια αλλάζουν την εμφάνιση της.
 
 ## **Δημιουργία Απλής Γραμμής**
 
-- Δημιουργήστε ένα στιγμιότυπο της κλάσης [Presentation](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/Presentation).
-- Αποκτήστε την αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [addAutoShape](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) που εκτίθεται από το αντικείμενο [ShapeCollection](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/ShapeCollection).
-- Αποθηκεύστε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
-
-Στο παρακάτω παράδειγμα, προσθέσαμε μια γραμμή στην πρώτη διαφάνεια της παρουσίασης.
+Χρησιμοποιήστε [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) με [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) για να σχεδιάσετε μια γραμμή στην πρώτη διαφάνεια. Η γραμμή αρχίζει 50 σημεία από την αριστερή άκρη και 150 σημεία από την κορυφή. Πλάτος 300 σημείων και ύψος μηδέν την κάνουν να επεκτείνεται οριζόντια προς τα δεξιά.
 
 ```javascript
-// Δημιουργήστε ένα στιγμιότυπο της κλάσης PresentationEx που αντιπροσωπεύει το αρχείο PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // Αποκτήστε την πρώτη διαφάνεια
-    var sld = pres.getSlides().get_Item(0);
-    // Προσθέστε ένα AutoShape τύπου γραμμή
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Αποθηκεύστε το PPTX στον δίσκο
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **Δημιουργία Γραμμής σε Σχήμα Βέλους**
+## **Δημιουργία Γραμμής Με Σχήμα Βέλους**
 
-Το Aspose.Slides για Node.js μέσω Java επιτρέπει επίσης στους προγραμματιστές να διαμορφώσουν ορισμένες ιδιότητες της γραμμής ώστε να φαίνεται πιο ελκυστική. Ας προσπαθήσουμε να διαμορφώσουμε μερικές ιδιότητες μιας γραμμής ώστε να μοιάζει με βέλος. Ακολουθήστε τα παρακάτω βήματα:
-
-- Δημιουργήστε ένα στιγμιότυπο της κλάσης [Presentation](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/Presentation).
-- Αποκτήστε την αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [addAutoShape](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) που εκτίθεται από το αντικείμενο [ShapeCollection](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/ShapeCollection).
-- Ορίστε το [Line Style](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/LineStyle) σε ένα από τα στυλ που προσφέρει το Aspose.Slides για Node.js μέσω Java.
-- Ορίστε το Width της γραμμής.
-- Ορίστε το [Dash Style](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/LineDashStyle) της γραμμής σε ένα από τα στυλ που προσφέρει το Aspose.Slides για Node.js μέσω Java.
-- Ορίστε το [Arrow Head Style](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/LineArrowheadStyle) και το [Length](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/LineArrowheadLength) του αρχικού σημείου της γραμμής.
-- Ορίστε το [Arrow Head Style](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/LineArrowheadStyle) και το [Length](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/LineArrowheadLength) του τελικού σημείου της γραμμής.
-- Αποθηκεύστε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+Χρησιμοποιήτε​[getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) για να μορφοποιήσετε τη γραμμή και να ορίσετε τα άκρα της ανεξάρτητα. Σε αυτό το παράδειγμα, ένα μικρό οβάλ σημειώνει το αριστερό άκρο και μια μακριά τριγωνική κεφαλή βέλους δείχνει προς τα δεξιά. Το σκούρο κόκκινο στυλ γραμμής έχει πλάτος 10 σημείων, με μια παχιά λωρίδα μεταξύ δύο λεπτών λωρίδων και ένα επαναλαμβανόμενο μοτίβο παύλα‑κουκκίδα.
 
 ```javascript
-// Δημιουργήστε ένα στιγμιότυπο της κλάσης PresentationEx που αντιπροσωπεύει το αρχείο PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // Αποκτήστε την πρώτη διαφάνεια
-    var sld = pres.getSlides().get_Item(0);
-    // Προσθέστε ένα AutoShape τύπου γραμμή
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Εφαρμόστε κάποιες μορφοποιήσεις στη γραμμή
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // Αποθηκεύστε το PPTX στον δίσκο
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **Σύγκριση Πλάτους Κεφαλών Βελών**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) ορίζει το πάχος της γραμμής σε σημεία. Σε κάθε άκρο, το στυλ της κεφαλής βέλους καθορίζει το σχήμα, το μήκος ορίζει το μέγεθός της κατά μήκος της γραμμής, και το πλάτος ορίζει το μέγεθός της κατά το πλάτος της γραμμής. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) και [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) παίρνουν καθένα προεπιλεγμένο σχετικό μέγεθος από [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Επιλέξτε ένα ορατό στυλ κεφαλής βέλους σε κάθε άκρο που θέλετε να μορφοποιήσετε. Με `None`, η ρύθμιση πλάτους δεν έχει ορατό αποτέλεσμα σε εκείνο το άκρο.
+
+Αυτό το παράδειγμα σχεδιάζει τέσσερις γραμμές 6 σημείων με τριγωνικές κεφαλές βέλους μετρίου μήκους. Μόνο το πλάτος των κεφαλών βέλους αλλάζει. Η τελευταία γραμμή συνδυάζει μια στενή αρχική κεφαλή βέλους με μια ευρεία τελική κεφαλή βέλους.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Από πάνω προς τα κάτω, το PowerPoint εμφανίζει δύο στενές κεφαλές βέλους, δύο μεσαίες κεφαλές βέλους, δύο ευρείες κεφαλές βέλους και μια στενή αριστερή κεφαλή βέλους ζευγαρωμένη με μια ευρεία δεξιά κεφαλή βέλους.
+
+![Τέσσερις οριζόντιες γραμμές ίδιου πάχους με διαφορετικά πλάτη αρχικών και τελικών κεφαλών βέλους](arrowhead-widths.png)
 
 ## **Συχνές Ερωτήσεις**
 
-**Μπορώ να μετατρέψω μια κανονική γραμμή σε σύνδεσμο ώστε να «προσκολλάται» σε σχήματα;**
+**Πώς μπορώ να κάνω μια γραμμή να παραμένει συνδεδεμένη με σχήματα όταν αυτά κινούνται;**
 
-Όχι. Μια κανονική γραμμή (ένα [AutoShape](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/autoshape/) τύπου [Line](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/shapetype/)) δεν μετατρέπεται αυτόματα σε σύνδεσμο. Για να προσκολλάται σε σχήματα, χρησιμοποιήστε τον ειδικό τύπο [Connector](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/connector/) και τις [αντίστοιχες API](/slides/el/nodejs-java/connector/) για συνδέσεις.
+Χρησιμοποιήστε έναν [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) και [συνδέστε τα άκρα της με τα σχήματα](/slides/el/nodejs-java/connector/). Μια απλή γραμμή παραμένει στη θέση της όταν τα σχήματα μετακινούνται.
 
-**Τι πρέπει να κάνω εάν οι ιδιότητες μιας γραμμής κληρονομούνται από το θέμα και είναι δύσκολο να προσδιοριστούν οι τελικές τιμές;**
+**Πώς μπορώ να διαβάσω τη μορφοποίηση της γραμμής που εμφανίζει το PowerPoint όταν η γραμμή κληρονομεί τις ρυθμίσεις θέματος;**
 
-[Διαβάστε τις αποτελεσματικές ιδιότητες](/slides/el/nodejs-java/shape-effective-properties/) μέσω των κλάσεων `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` — αυτά ήδη λαμβάνουν υπόψη την κληρονομικότητα και τα στυλ του θέματος.
+Διαβάστε τις [αποτελεσματικές ιδιότητες](/slides/el/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) σας παρέχει τις επιλυμένες ρυθμίσεις του στυλ γραμμής, και `LineFillFormatEffectiveData` σας παρέχει τις επιλυμένες ρυθμίσεις γεμίσματος.
 
-**Μπορώ να κλειδώσω μια γραμμή ώστε να μην μπορεί να επεξεργαστεί (μετακινηθεί, αλλάξει μέγεθος);**
+**Μπορώ να εμποδίσω τους χρήστες από το να μετακινούν ή να αλλάζουν το μέγεθος μιας γραμμής;**
 
-Ναι. Τα σχήματα παρέχουν [lock objects](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/autoshape/getautoshapelock/) που επιτρέπουν να απαγορεύσετε τις λειτουργίες επεξεργασίας.
+Ναι. Χρησιμοποιήστε το [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) για να [κλειδώσετε τη μετακίνηση, την αλλαγή μεγέθους ή και τα δύο](/slides/el/nodejs-java/applying-protection-to-presentation/).

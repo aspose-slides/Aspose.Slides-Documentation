@@ -1,5 +1,5 @@
 ---
-title: Lijnvormen toevoegen aan presentaties in C++
+title: Voeg lijnvormen toe aan presentaties in C++
 linktitle: Lijn
 type: docs
 weight: 50
@@ -8,60 +8,150 @@ keywords:
 - lijn
 - lijn maken
 - lijn toevoegen
-- gewone lijn
+- eenvoudige lijn
 - lijn configureren
 - lijn aanpassen
-- stippellijnstijl
-- pijlkop
+- streepstijl
+- pijlpunt
 - PowerPoint
 - presentatie
 - C++
 - Aspose.Slides
-description: "Leer hoe u de lijnopmaak in PowerPoint-presentaties kunt bewerken met Aspose.Slides voor C++. Ontdek eigenschappen, methoden en voorbeelden."
+description: "Voeg horizontale lijnen en pijlen toe aan PowerPoint-dia's in C++ met Aspose.Slides for C++. Pas de lijndikte, streep-patronen, kleuren en pijlpuntjes aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides stelt u in staat om lijnvormen aan PowerPoint‑dia’s toe te voegen via code. Dit artikel laat zien hoe u een eenvoudige lijn maakt en hoe u een lijn kunt aanpassen zodat deze als een pijl wordt weergegeven.
-
-U leert hoe u een lijnvorm aan een dia toevoegt, het uiterlijk ervan aanpast en de bijgewerkte presentatie opslaat. De voorbeelden richten zich op praktische lijn‑opmaakinstellingen zoals stijl, breedte, stippellijnpatroon, pijl‑kopopties en vulkleur.
+Aspose.Slides for C++ laat je lijnen tekenen op PowerPoint-dia's en ze formatteren in C++. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de lijnstijl en pijlpuntjes het uiterlijk wijzigen.
 
 ## **Maak een eenvoudige lijn**
-Om een eenvoudige rechte lijn aan een geselecteerde dia van de presentatie toe te voegen, volgt u de onderstaande stappen:
 
-- Maak een instantie van [Presentatieklasse](https://reference.aspose.com/slides/nl/cpp/aspose.slides/presentation/) .
-- Verkrijg de referentie van een dia door gebruik te maken van de Index.
-- Voeg een AutoShape van het type Line toe met de [AddAutoShape](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ishapecollection/addautoshape/) methode van het Shapes‑object.
-- Schrijf de aangepaste presentatie weg als een PPTX‑bestand.
+Gebruik [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) met [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) om een lijn te tekenen op de eerste dia. De lijn begint 50 punten vanaf de linkerrand en 150 punten vanaf de bovenkant. Een breedte van 300 punten en een hoogte van nul zorgt ervoor dat hij horizontaal naar rechts uitstrekt.
 
-In het onderstaande voorbeeld hebben we een lijn toegevoegd aan de eerste dia van de presentatie.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
 ## **Maak een pijlvormige lijn**
-Aspose.Slides voor C++ stelt ontwikkelaars ook in staat om enkele eigenschappen van de lijn te configureren zodat deze aantrekkelijker oogt. Laten we een paar eigenschappen van een lijn instellen zodat deze eruitziet als een pijl. Volg de onderstaande stappen:
 
-- Maak een instantie van [Presentatieklasse](https://reference.aspose.com/slides/nl/cpp/aspose.slides/presentation/) .
-- Verkrijg de referentie van een dia door gebruik te maken van de Index.
-- Voeg een AutoShape van het type Line toe met de AddAutoShape‑methode van het Shapes‑object.
-- Stel de lijnstijl in op een van de stijlen die door Aspose.Slides voor C++ worden aangeboden.
-- Stel de breedte van de lijn in.
-- Stel de [Dash‑style](https://reference.aspose.com/slides/nl/cpp/aspose.slides/linedashstyle/) van de lijn in op een van de door Aspose.Slides voor C++ aangeboden stijlen.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/cpp/aspose.slides/lineformat/) en de lengte van het startpunt van de lijn in.
-- Stel de Arrow Head Style en de lengte van het eindpunt van de lijn in.
-- Schrijf de aangepaste presentatie weg als een PPTX‑bestand.
+Gebruik [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) om de lijn te stijlen en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovaal het linkereinde en wijst een lange driehoekige pijlpunt naar rechts. De bordeauxkleurige lijn is 10 punten breed, met een dikke streep tussen twee dunne strepen en een herhalend streep‑punt‑streep‑patroon.
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
+
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **Vergelijk pijlpuntbreedtes**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de stijl van de pijlpunt de vorm, de lengte zet de grootte langs de lijn, en de breedte bepaalt de grootte over de lijn. [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) en [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) nemen elk een vooraf gedefinieerde relatieve grootte uit [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` of `Wide`. Selecteer een zichtbare pijlpuntstijl aan elk uiteinde dat je wilt formatteren. Met `None` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
+
+Dit voorbeeld tekent vier lijnen van 6 punten met middellange driehoekige pijlpuntjes. Alleen de breedtes van de pijlpuntjes veranderen. De laatste lijn combineert een smalle startpijlpunt met een brede eindpijlpunt.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlpuntjes, twee medium pijlpuntjes, twee brede pijlpuntjes, en een smalle linkerpijlpunt gekoppeld aan een brede rechterpijlpunt.
+
+![Vier horizontale lijnen met gelijke dikte en verschillende start- en eindpijlpuntbreedtes](arrowhead-widths.png)
 
 ## **Veelgestelde vragen**
 
-**Kan ik een gewone lijn omzetten in een connector zodat hij “vastklikt” op vormen?**
+**Hoe kan ik een lijn blijven koppelen aan vormen wanneer ze bewegen?**
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/cpp/aspose.slides/autoshape/) van het type [Line](https://reference.aspose.com/slides/nl/cpp/aspose.slides/shapetype/)) wordt niet automatisch een connector. Gebruik het specifieke [Connector](https://reference.aspose.com/slides/nl/cpp/aspose.slides/connector/)‑type en de [bijbehorende API’s](/slides/nl/cpp/connector/) voor verbindingen.
+Gebruik een [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) en [koppel de eindpunten aan de vormen](/slides/nl/cpp/connector/). Een eenvoudige lijn blijft op zijn plaats wanneer de vormen bewegen.
 
-**Wat moet ik doen als de eigenschappen van een lijn worden geërfd van het thema en het moeilijk is de uiteindelijke waarden te bepalen?**
+**Hoe kan ik de lijnopmaak lezen die PowerPoint weergeeft wanneer een lijn themainstellingen erft?**
 
-[Lees de effectieve eigenschappen](/slides/nl/cpp/shape-effective-properties/) via de interfaces [ILineFormatEffectiveData](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ilinefillformateffectivedata/) – deze houden al rekening met overerving en thema‑stijlen.
+Lees de [effectieve eigenschappen](/slides/nl/cpp/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) geeft je de uiteindelijke lijnstijlinstellingen, en [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) geeft je de uiteindelijke vulinstellingen.
 
-**Kan ik een lijn vergrendelen tegen bewerken (verplaatsen, formaat wijzigen)?**
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of de grootte wijzigen?**
 
-Ja. Shapes bieden [lock‑objecten](https://reference.aspose.com/slides/nl/cpp/aspose.slides/autoshape/get_autoshapelock/) waardoor u [bewerkingsoperaties kunt weigeren](/slides/nl/cpp/applying-protection-to-presentation/).
+Ja. Gebruik [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) om [verplaatsing, groottewijziging of beide](/slides/nl/cpp/applying-protection-to-presentation/) te vergrendelen.

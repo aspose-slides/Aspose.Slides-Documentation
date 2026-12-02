@@ -10,7 +10,7 @@ keywords:
 - 선 추가
 - 일반 선
 - 선 구성
-- 선 사용자 지정
+- 선 사용자 정의
 - 대시 스타일
 - 화살표 머리
 - PowerPoint
@@ -18,93 +18,116 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "JavaScript와 Aspose.Slides for Node.js를 사용하여 PowerPoint 프레젠테이션에서 선 서식을 조작하는 방법을 배웁니다. 속성, 메서드 및 예제를 확인하세요."
+description: "Aspose.Slides for Node.js via Java를 사용하여 JavaScript에서 PowerPoint 슬라이드에 수평 선과 화살표를 추가합니다. 선의 너비, 대시 패턴, 색상 및 화살표 머리를 사용자 정의합니다."
 ---
 ## **개요**
 
-Aspose.Slides를 사용하면 프로그래밍 방식으로 PowerPoint 슬라이드에 선 모양을 추가할 수 있습니다. 이 문서에서는 간단한 선을 만드는 방법과 선을 화살표처럼 보이도록 사용자 정의하는 방법을 보여줍니다.
-
-선 모양을 슬라이드에 추가하고 시각적 모양을 조정하며 업데이트된 프레젠테이션을 저장하는 방법을 배우게 됩니다. 예제에서는 스타일, 너비, 대시 패턴, 화살촉 옵션 및 채우기 색상과 같은 실용적인 선 형식 설정에 중점을 둡니다.
+Aspose.Slides for Node.js via Java를 사용하면 PowerPoint 슬라이드에 선을 그리고 JavaScript로 형식을 지정할 수 있습니다. 아래 예제에서는 동일한 수평선을 사용하여 위치와 길이를 설정하고 선의 획과 화살표 머리 모양이 어떻게 표시를 변경하는지 보여줍니다.
 
 ## **일반 선 만들기**
 
-프레젠테이션의 선택된 슬라이드에 간단한 일반 선을 추가하려면 아래 단계를 따라 주세요:
-
-- [Presentation](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/Presentation) 클래스의 인스턴스를 생성합니다.
-- 슬라이드의 인덱스를 사용하여 슬라이드 참조를 가져옵니다.
-- [ShapeCollection](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/ShapeCollection) 객체가 제공하는 [addAutoShape](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) 메서드를 사용하여 Line 유형의 AutoShape를 추가합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
-
-아래 예제에서는 프레젠테이션의 첫 번째 슬라이드에 선을 추가했습니다.
+Use [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) with [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
 ```javascript
-// PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // 첫 번째 슬라이드를 가져옵니다
-    var sld = pres.getSlides().get_Item(0);
-    // line 유형의 AutoShape를 추가합니다
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // PPTX를 디스크에 저장합니다
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
 ## **화살표 모양 선 만들기**
 
-Node.js용 Java 버전의 Aspose.Slides는 개발자가 선의 일부 속성을 구성하여 더욱 매력적으로 보이게 할 수 있습니다. 선을 화살표처럼 보이게 몇 가지 속성을 구성해 보겠습니다. 아래 단계를 따라 주세요:
-
-- [Presentation](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/Presentation) 클래스의 인스턴스를 생성합니다.
-- 슬라이드의 인덱스를 사용하여 슬라이드 참조를 가져옵니다.
-- [ShapeCollection](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/ShapeCollection) 객체가 제공하는 [addAutoShape](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) 메서드를 사용하여 Line 유형의 AutoShape를 추가합니다.
-- [Line Style](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/LineStyle)을 Aspose.Slides for Node.js via Java에서 제공하는 스타일 중 하나로 설정합니다.
-- 선의 너비를 설정합니다.
-- 선의 [Dash Style](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/LineDashStyle)을 Aspose.Slides for Node.js via Java에서 제공하는 스타일 중 하나로 설정합니다.
-- 선 시작점의 [Arrow Head Style](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/LineArrowheadStyle)와 [Length](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/LineArrowheadLength)를 설정합니다.
-- 선 끝점의 [Arrow Head Style](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/LineArrowheadStyle)와 [Length](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/LineArrowheadLength)를 설정합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+Use [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash-dot pattern.
 
 ```javascript
-// PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // 첫 번째 슬라이드를 가져옵니다
-    var sld = pres.getSlides().get_Item(0);
-    // line 유형의 AutoShape를 추가합니다
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // 선에 일부 서식을 적용합니다
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // PPTX를 디스크에 저장합니다
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **FAQ**
+## **화살표 머리 너비 비교**
 
-**일반 선을 커넥터로 변환하여 도형에 "스냅"되게 할 수 있나요?**
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) and [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Select a visible arrowhead style at each end you want to format. With `None`, the width setting has no visible effect at that end.
 
-아니요. 일반 선([Line](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/shapetype/) 유형의 [AutoShape](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/autoshape/))은 자동으로 커넥터가 되지 않습니다. 도형에 스냅되게 하려면 전용 [Connector](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/connector/) 유형과 연결을 위한 [corresponding APIs](/slides/ko/nodejs-java/connector/)를 사용하십시오.
+This example draws four 6-point lines with medium-length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
 
-**테마에서 상속된 선 속성이라 최종 값을 파악하기 어려운 경우 어떻게 해야 하나요?**
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-`ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` 클래스를 통해 [효과적인 속성 읽기](/slides/ko/nodejs-java/shape-effective-properties/)를 수행하십시오—이 클래스들은 이미 상속 및 테마 스타일을 반영합니다.
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-**선을 편집(이동, 크기 조정)으로부터 잠글 수 있나요?**
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
 
-예. 도형은 편집 작업을 허용하지 않도록 하는 [lock objects](https://reference.aspose.com/slides/ko/nodejs-java/aspose.slides/autoshape/getautoshapelock/)를 제공합니다.
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+From top to bottom, PowerPoint shows two narrow arrowheads, two medium arrowheads, two wide arrowheads, and a narrow left arrowhead paired with a wide right arrowhead.
+
+![같은 두께의 네 개 수평선, 시작 및 끝 화살표 머리 너비가 다름](arrowhead-widths.png)
+
+## **자주 묻는 질문**
+
+**라인이 움직일 때 도형에 연결된 상태를 유지하려면 어떻게 해야 합니까?**
+
+Use a [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) and [끝점을 도형에 연결](/slides/ko/nodejs-java/connector/). A plain line stays in place when the shapes move.
+
+**라인이 테마 설정을 상속할 때 PowerPoint가 표시하는 선 서식을 어떻게 읽을 수 있나요?**
+
+Read the [유효 속성](/slides/ko/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) gives you the resolved stroke settings, and `LineFillFormatEffectiveData` gives you the resolved fill settings.
+
+**사용자가 선을 이동하거나 크기를 조정하지 못하도록 방지할 수 있나요?**
+
+Yes. Use [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) to [이동, 크기 조정 또는 둘 다 잠그기](/slides/ko/nodejs-java/applying-protection-to-presentation/).

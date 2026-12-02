@@ -1,12 +1,12 @@
 ---
-title: 使用 Python 管理演示文稿中的 OLE
+title: 在 Python 中管理演示文稿的 OLE 对象
 linktitle: 管理 OLE
 type: docs
 weight: 40
 url: /zh/python-java/manage-ole/
 keywords:
 - OLE 对象
-- 对象链接与嵌入
+- 对象链接和嵌入
 - 添加 OLE
 - 嵌入 OLE
 - 添加对象
@@ -26,32 +26,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "使用 Aspose.Slides for Python via Java 优化 PowerPoint 和 OpenDocument 文件中的 OLE 对象管理。无缝嵌入、更新和导出 OLE 内容。"
+description: "使用 Aspose.Slides for Python via Java 将文件嵌入、链接 Excel 工作簿、更新 OLE 预览，并从 PowerPoint 演示文稿中提取嵌入的文件。"
 ---
-## **简介**
+## **介绍**
 
-{{% alert color="info" title="Note" %}}
-OLE（对象链接与嵌入）是 Microsoft 的一项技术，允许在一个应用程序中创建的数据和对象通过链接或嵌入的方式放置到另一个应用程序中。
-{{% /alert %}}
+对象链接和嵌入 (OLE) 让 PowerPoint 幻灯片能够包含在其他应用程序中创建的对象，例如来自 Excel 工作簿的图表。嵌入对象将其数据存储在演示文稿中。链接对象则引用外部文件。
 
-考虑在 MS Excel 中创建的图表。该图表随后放置在 PowerPoint 幻灯片中。该 Excel 图表被视为 OLE 对象。
+PowerPoint 可以将对象显示为图标或显示其内容的预览。双击对象可在关联的应用程序可用时激活它进行编辑。[Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) 将嵌入和链接的对象都表示为一个 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)。
 
-- OLE 对象可能以图标形式出现。在这种情况下，双击图标时，图表将在其关联的应用程序（Excel）中打开，或会提示您选择一个应用程序来打开或编辑该对象。
-- OLE 对象可能显示其实际内容，例如图表的内容。在这种情况下，图表在 PowerPoint 中被激活，图表界面加载，您可以在 PowerPoint 中修改图表的数据。
+## **在幻灯片中添加 OLE 对象框**
 
-[Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) 允许您将 OLE 对象插入幻灯片作为 OLE 对象帧 ([OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/))。
-
-## **在幻灯片中添加 OLE 对象帧**
-
-假设您已经在 Microsoft Excel 中创建了图表，并希望使用 Aspose.Slides for Python via Java 将其嵌入到幻灯片中作为 OLE 对象帧，您可以按以下方式操作：
-
-1. 创建一个 [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) 类的实例。
-1. 通过索引获取幻灯片的引用。
-1. 将 Excel 文件读取为字节数组。
-1. 将 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) 添加到幻灯片中，包含字节数组以及 OLE 对象的其他信息。
-1. 将修改后的演示文稿写入为 PPTX 文件。
-
-在下面的示例中，我们使用 Aspose.Slides for Python via Java 将 Excel 文件中的图表添加到幻灯片中作为 OLE 对象帧。**注意**，[OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) 构造函数将可嵌入对象的扩展名作为第二参数。此扩展名允许 PowerPoint 正确解释文件类型并选择正确的应用程序打开此 OLE 对象。
+要嵌入带有图表的 Excel 工作簿，请将工作簿字节和 `xlsx` 扩展名传递给 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/)。扩展名标识文件类型，以便 PowerPoint 能选择关联的应用程序。在本例中，[addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) 将工作簿放置在第一张幻灯片上，并将框的大小设置为覆盖整张幻灯片。
 
 ```python
 from pathlib import Path
@@ -66,15 +51,12 @@ from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
 
 presentation = Presentation()
 try:
-    slide_size = presentation.getSlideSize().getSize()
     slide = presentation.getSlides().get_Item(0)
+    slide_size = presentation.getSlideSize().getSize()
 
-    # 准备 OLE 对象的数据。
     file_data = Path("book.xlsx").read_bytes()
     file_data = jpype.JArray(jpype.JByte)(file_data)
     data_info = OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # 将 OLE 对象帧添加到幻灯片。
     frame_width = jpype.JFloat(slide_size.getWidth())
     frame_height = jpype.JFloat(slide_size.getHeight())
     slide.getShapes().addOleObjectFrame(0, 0, frame_width, frame_height, data_info)
@@ -84,13 +66,13 @@ finally:
     presentation.dispose()
 ```
 
-### **添加链接的 OLE 对象帧**
+### **添加链接的 OLE 对象框**
 
-Aspose.Slides for Python via Java 允许您添加一个带有指向文件链接而非嵌入数据的 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)。
-
-以下 Python 代码展示了如何将带有链接的 Excel 文件的 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) 添加到幻灯片中：
+[addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) 的链接重载接受 OLE 类标识符和源文件路径。此处，`Excel.Sheet.12` 标识 Excel 工作簿。示例在第一张幻灯片上放置一个 200 × 150 点的框，距顶部和左侧各 20 点。工作簿必须保持在存储路径可访问，以便 PowerPoint 打开它。
 
 ```python
+from pathlib import Path
+
 import jpype
 import asposeslides
 
@@ -103,25 +85,17 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    # 添加一个带有链接 Excel 文件的 OLE 对象帧。
-    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **访问 OLE 对象帧**
+## **访问 OLE 对象框**
 
-如果 OLE 对象已嵌入到幻灯片中，您可以通过以下方式轻松查找或访问它：
-
-1. 通过创建 [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) 类的实例加载包含嵌入 OLE 对象的演示文稿。
-2. 通过索引获取幻灯片的引用。
-3. 访问 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) 形状。  
-   在我们的示例中，我们使用了先前创建的仅在第一张幻灯片上有一个形状的 PPTX。随后我们检查该对象是否为 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)。这就是要访问的目标 OLE 对象帧。
-4. 一旦访问到 OLE 对象帧，您即可对其执行任何操作。
-
-在下面的示例中，访问了 OLE 对象帧（嵌入幻灯片的 Excel 图表对象）及其文件数据。
+使用 [getEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getEmbeddedData) 读取嵌入 OLE 框中存储的文件。此示例检查第一张幻灯片上的第一个形状，并在有嵌入数据时打印文件扩展名和字节计数。
 
 ```python
 import jpype
@@ -132,30 +106,34 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def describe_embedded_file(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Embedded file extension: {data.getEmbeddedFileExtension()}, size: {len(file_data)} bytes.")
+
+
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # 获取嵌入文件的数据。
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-        # 获取嵌入文件的扩展名。
-        file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-
-        # ...
+    describe_embedded_file(presentation)
 finally:
     presentation.dispose()
 ```
 
-### **访问链接的 OLE 对象帧属性**
+### **访问链接的 OLE 对象框属性**
 
-Aspose.Slides 允许您访问链接的 OLE 对象帧属性。
-
-以下 Python 代码展示了如何检查 OLE 对象是否为链接以及获取链接文件的路径：
+对于链接的框，[isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) 返回 true，且 [getLinkPathLong](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathLong) 标识源文件。示例打印第一张幻灯片上第一个形状的存储路径。PPT 演示文稿也可以存储相对路径，示例使用 [getLinkPathRelative](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathRelative) 读取并在可用时打印该路径。
 
 ```python
 import jpype
@@ -166,24 +144,24 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def print_link_paths(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    print(f"Linked file: {frame.getLinkPathLong()}")
+    relative_path = frame.getLinkPathRelative()
+    if relative_path:
+        print(f"Relative path: {relative_path}")
+
+
 presentation = Presentation("sample.ppt")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # 检查 OLE 对象是否为链接。
-        if ole_frame.isObjectLink():
-            # 打印链接文件的完整路径。
-            print("OLE object frame is linked to: " + str(ole_frame.getLinkPathLong()))
-
-            # 如果存在，打印链接文件的相对路径。
-            # 仅 PPT 演示文稿可以包含相对路径。
-            relative_path = ole_frame.getLinkPathRelative()
-            if relative_path is not None and not relative_path.isEmpty():
-                print("OLE object frame relative path: " + str(relative_path))
+    print_link_paths(presentation)
 finally:
     presentation.dispose()
 ```
@@ -191,22 +169,10 @@ finally:
 ## **更改 OLE 对象数据**
 
 {{% alert color="info" title="Note" %}}
-在本节中，下面的代码示例使用了 [Aspose.Cells for Python via Java](https://products.aspose.com/cells/python-java/)。
+此示例使用 [Aspose.Cells for Python via Java](https://docs.aspose.com/cells/python-java/) 编辑嵌入的工作簿。
 {{% /alert %}}
 
-如果 OLE 对象已嵌入到幻灯片中，您可以通过以下方式轻松访问该对象并修改其数据：
-
-1. 通过创建 [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) 类的实例加载包含嵌入 OLE 对象的演示文稿。
-2. 通过索引获取幻灯片的引用。
-3. 访问 OLE 对象帧形状。  
-   在我们的示例中，我们使用了先前创建的仅在第一张幻灯片上有一个形状的 PPTX。随后我们检查该对象是否为 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)。这就是要访问的目标 OLE 对象帧。
-4. 一旦访问到 OLE 对象帧，您即可对其执行任何操作。
-5. 创建一个 [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) 对象并访问 OLE 数据。
-6. 访问所需的 [Worksheet](https://reference.aspose.com/cells/python-java/asposecells.api/worksheet/) 并修改数据。
-7. 将更新后的 [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) 保存到流中。
-8. 从流中更改 OLE 对象数据。
-
-在下面的示例中，访问了 OLE 对象帧（嵌入幻灯片的 Excel 图表对象），并修改其文件数据以更新图表数据。
+示例期望在第一张幻灯片的第一个形状中有一个嵌入的 XLSX 工作簿。它从内存中打开工作簿，在第一个工作表的单元格 E1:E4 中写入标签和三个值，然后以 XLSX 格式将工作簿保存回内存。[setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) 替换框中存储的数据，使编辑后的单元格在打开嵌入工作簿时可用。
 
 ```python
 import jpype
@@ -217,51 +183,60 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
-from asposecells.api import Workbook, OoxmlSaveOptions
+from asposecells.api import Workbook
 from asposecells.api import SaveFormat as CellsSaveFormat
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 
-presentation = Presentation("sample.pptx")
-try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
 
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
+def update_workbook(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
 
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-        ole_stream = ByteArrayInputStream(file_data)
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
 
-        # 读取 OLE 对象数据作为 Workbook 对象。
-        workbook = Workbook(ole_stream)
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
 
-        new_ole_stream = ByteArrayOutputStream()
+    extension = data.getEmbeddedFileExtension()
+    if str(extension).lower() not in ("xlsx", ".xlsx"):
+        print("The embedded file is not an XLSX workbook.")
+        return
 
-        # 修改工作簿数据。
+    input_stream = ByteArrayInputStream(file_data)
+    workbook = Workbook(input_stream)
+    try:
         cells = workbook.getWorksheets().get(0).getCells()
-        cells.get(0, 4).putValue("E")
-        cells.get(1, 4).putValue(jpype.JInt(12))
-        cells.get(2, 4).putValue(jpype.JInt(14))
-        cells.get(3, 4).putValue(jpype.JInt(15))
+        cells.get("E1").putValue("E")
+        cells.get("E2").putValue(jpype.JInt(12))
+        cells.get("E3").putValue(jpype.JInt(14))
+        cells.get("E4").putValue(jpype.JInt(15))
 
-        file_options = OoxmlSaveOptions(CellsSaveFormat.XLSX)
-        workbook.save(new_ole_stream, file_options)
-
-        # 更改 OLE 框对象数据。
-        new_file_data = new_ole_stream.toByteArray()
-        new_data = OleEmbeddedDataInfo(new_file_data, ole_frame.getEmbeddedData().getEmbeddedFileExtension())
-        ole_frame.setEmbeddedData(new_data)
+        output_stream = ByteArrayOutputStream()
+        workbook.save(output_stream, CellsSaveFormat.XLSX)
+        updated_bytes = output_stream.toByteArray()
+        updated_data = OleEmbeddedDataInfo(updated_bytes, "xlsx")
+        frame.setEmbeddedData(updated_data)
+    finally:
+        workbook.dispose()
 
     presentation.save("output.pptx", SaveFormat.Pptx)
+
+
+presentation = Presentation("sample.pptx")
+try:
+    update_workbook(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **在幻灯片中嵌入其他文件类型**
 
-除了 Excel 图表外，Aspose.Slides for Python via Java 还允许您将其他类型的文件嵌入到幻灯片中。例如，您可以将 HTML、PDF 和 ZIP 文件插入为对象。当用户双击插入的对象时，它会自动在相应程序中打开，或提示用户选择合适的程序来打开。
-
-以下 Python 代码展示了如何将 HTML 和 ZIP 嵌入到幻灯片中：
+您还可以嵌入 HTML 文档、PDF 和 ZIP 存档。此示例使用 [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) 将 HTML 文档和 ZIP 存档分别放置在第一张幻灯片的不同框中。使用 `True` 调用 [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) 可将每个文件显示为图标，读者可以双击以在关联的应用程序中打开。
 
 ```python
 from pathlib import Path
@@ -269,8 +244,8 @@ from pathlib import Path
 import jpype
 import asposeslides
 
-if not jpime.isJVMStarted():
-    jpime.startJVM()
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
 
@@ -279,16 +254,16 @@ try:
     slide = presentation.getSlides().get_Item(0)
 
     html_data = Path("sample.html").read_bytes()
-    html_data = jpime.JArray(jpime.JByte)(html_data)
+    html_data = jpype.JArray(jpype.JByte)(html_data)
     html_data_info = OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.setObjectIcon(True)
+    html_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
+    html_frame.setObjectIcon(True)
 
     zip_data = Path("sample.zip").read_bytes()
-    zip_data = jpime.JArray(jpime.JByte)(zip_data)
+    zip_data = jpype.JArray(jpype.JByte)(zip_data)
     zip_data_info = OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.setObjectIcon(True)
+    zip_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
+    zip_frame.setObjectIcon(True)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
@@ -297,9 +272,7 @@ finally:
 
 ## **设置嵌入对象的文件类型**
 
-在处理演示文稿时，您可能需要将旧的 OLE 对象替换为新对象，或将不受支持的 OLE 对象替换为受支持的对象。Aspose.Slides for Python via Java 允许您为嵌入对象设置文件类型，从而更新 OLE 框数据或其扩展名。
-
-以下 Python 代码展示了如何将嵌入的 OLE 对象的文件类型设置为 `zip`：
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) 中的扩展名描述提供的字节格式。如果第一张幻灯片上的第一个形状已经包含一个扩展名错误的 ZIP 存档，请使用 [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) 更正其类型。示例打印当前扩展名，并使用 `zip` 扩展名保存相同的存档字节。
 
 ```python
 import jpype
@@ -308,32 +281,40 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
+from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
+
+
+def correct_archive_extension(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Current embedded file extension: {data.getEmbeddedFileExtension()}")
+    archive_data = OleEmbeddedDataInfo(file_data, "zip")
+    frame.setEmbeddedData(archive_data)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-    file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-    print("Current embedded file extension is: " + str(file_extension))
-
-    # 将文件类型更改为 ZIP。
-    data_info = OleEmbeddedDataInfo(file_data, "zip")
-    ole_frame.setEmbeddedData(data_info)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    correct_archive_extension(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **为嵌入对象设置图标图像和标题**
 
-在 OLE 对象嵌入后，会自动添加由图标图像组成的预览。此预览是用户在访问或打开 OLE 对象之前看到的。如果您想在预览中使用特定的图像和文字作为元素，可以使用 Aspose.Slides for Python via Java 设置图标图像和标题。
-
-以下 Python 代码展示了如何为嵌入对象设置图标图像和标题：
+要自定义嵌入对象的图标，请通过 [getSubstitutePictureFormat](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) 返回的图片格式，从演示文稿的图像集合中分配图像，并使用 [setSubstitutePictureTitle](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) 设置标题。示例使用 PNG 图像作为第一张幻灯片上第一个形状的图标，并调用 [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) 与 `True` 以显示图标和标题。
 
 ```python
 from pathlib import Path
@@ -344,31 +325,37 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_workbook_icon(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    image_data = Path("image.png").read_bytes()
+    image_bytes = jpype.JArray(jpype.JByte)(image_data)
+    icon_image = presentation.getImages().addImage(image_bytes)
+    frame.setObjectIcon(True)
+    frame.getSubstitutePictureFormat().getPicture().setImage(icon_image)
+    frame.setSubstitutePictureTitle("Embedded workbook")
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    # 向演示文稿资源添加图像。
-    image_data = Path("image.png").read_bytes()
-    image_data = jpype.JArray(jpype.JByte)(image_data)
-    ole_image = presentation.getImages().addImage(image_data)
-
-    # 为 OLE 预览设置标题和图像。
-    ole_frame.setSubstitutePictureTitle("My title")
-    ole_frame.getSubstitutePictureFormat().getPicture().setImage(ole_image)
-    ole_frame.setObjectIcon(True)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_workbook_icon(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **防止 OLE 对象框被重新调整大小和重新定位**
+## **防止 OLE 对象框被重新大小调整和重新定位**
 
-在向演示文稿幻灯片添加链接的 OLE 对象后，打开 PowerPoint 时，您可能会看到提示更新链接的消息。单击 “Update Links” 按钮可能会改变 OLE 对象框的大小和位置，因为 PowerPoint 会从链接的 OLE 对象更新数据并刷新对象预览。为防止 PowerPoint 提示更新对象数据，请使用 `False` 调用 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) 类的 [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 方法：
+当 PowerPoint 刷新链接对象的预览时，框可能会移动或改变大小。将 [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 与 `False` 结合使用，可请求对该链接进行手动更新。示例在该框为链接 OLE 框时，将此设置应用于第一张幻灯片上的第一个形状。
 
 ```python
 import jpype
@@ -377,29 +364,32 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_manual_updates(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    frame.setUpdateAutomatic(False)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    ole_frame.setUpdateAutomatic(False)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_manual_updates(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **提取嵌入文件**
 
-Aspose.Slides for Python via Java 允许您通过以下方式提取嵌入在幻灯片中的文件作为 OLE 对象：
-
-1. 创建包含您想要提取的 OLE 对象的 [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) 类的实例。
-2. 遍历演示文稿中的所有形状并访问 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) 形状。
-3. 从 OLE 对象框中获取嵌入文件的数据并写入磁盘。
-
-以下 Python 代码展示了如何将幻灯片中嵌入的文件提取为 OLE 对象：
+读取 [getEmbeddedFileData](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) 以提取原始字节，并使用 [getEmbeddedFileExtension](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) 为输出命名。此示例扫描第一张幻灯片的顶层形状，跳过链接对象，并将每个嵌入文件写入当前目录。形状索引用于区分具有相同扩展名的文件。
 
 ```python
 from pathlib import Path
@@ -414,37 +404,79 @@ from asposeslides.api import OleObjectFrame, Presentation
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
 
-    for index in range(slide.getShapes().size()):
-        shape = slide.getShapes().get_Item(index)
+    extracted = 0
+    for index in range(shapes.size()):
+        frame = shapes.get_Item(index)
+        if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+            continue
 
+        data = frame.getEmbeddedData()
+        file_data = data.getEmbeddedFileData() if data is not None else None
+        if file_data is None or len(file_data) == 0:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = data.getEmbeddedFileExtension()
+        suffix = str(extension or "").lstrip(".")
+        file_name = f"OLE_object_{index}" + (f".{suffix}" if suffix else "")
+        Path(file_name).write_bytes(bytes(file_data))
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+finally:
+    presentation.dispose()
+```
+
+## **列出嵌入和链接的 OLE 对象**
+
+[getObjectProgId](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getObjectProgId) 方法标识与应用程序关联的 OLE 对象类型。例如，`Word.Document.12` 标识 Word 文档。嵌入文件的扩展名是另一个值。仅凭 ProgID 无法确认存储数据的格式或有效性。
+
+示例扫描 `sample.pptx` 中的每张幻灯片，并通过 [GroupShape.getShapes](https://reference.aspose.com/slides/python-java/aspose.slides/groupshape/#getShapes) 进入嵌套组。对于每个 [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)，它打印幻灯片编号、[shape name](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getName)、[isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) 和原始 ProgID。陌生的 ProgID 按存储原样显示。空的 ProgID 则使最后一列保持为空。示例仅读取元数据，而不提取、打开或激活 OLE 内容。
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import GroupShape, OleObjectFrame, Presentation
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, OleObjectFrame):
-            ole_frame = shape
+            prog_id = shape.getObjectProgId()
+            print(f"{slide_number} | {shape.getName()} | {shape.isObjectLink()} | {prog_id or ''}")
+        elif isinstance(shape, GroupShape):
+            report_objects(shape.getShapes(), slide_number)
 
-            file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-            file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
 
-            file_path = Path(f"OLE_object_{index}.{str(file_extension).lstrip('.')}")
-            file_path.write_bytes(bytes(file_data))
+presentation = Presentation("sample.pptx")
+try:
+    print("Slide | Shape | IsObjectLink | ObjectProgId")
+    for slide in presentation.getSlides():
+        report_objects(slide.getShapes(), slide.getSlideNumber())
 finally:
     presentation.dispose()
 ```
 
 ## **常见问题**
 
-**在将幻灯片导出为 PDF/图像时，OLE 内容会被渲染吗？**
+**导出 OLE 对象为 PDF 或图像时会出现什么？**
 
-幻灯片上可见的内容会被渲染——即图标/替代图像（预览）。在渲染过程中，不会执行 “实时” OLE 内容。如有需要，请设置您自己的预览图像，以确保导出 PDF 时的预期外观。若要将嵌入的文件也作为 PDF 附件保留，请使用 `True` 调用 [setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData)。此选项默认是关闭的。有关示例和检查附件的说明，请参见 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+导出显示幻灯片上可见的图标或预览图像。要控制其外观，请在导出前设置自定义预览。要将嵌入的文件作为 PDF 附件包含，请使用 [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) 并设为 `True`。此选项默认是禁用的。参见 [保留嵌入的 OLE 文件为 PDF 附件](/slides/zh/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
 
-**如何锁定幻灯片上的 OLE 对象，使用户在 PowerPoint 中无法移动/编辑它？**
+**如何防止在 PowerPoint 中意外更改 OLE 框？**
 
-锁定形状：Aspose.Slides 提供了 [shape-level locks](/slides/zh/python-java/applying-protection-to-presentation/)。这不是加密，但可有效防止意外的编辑和移动。
+应用 [形状级锁定](/slides/zh/python-java/applying-protection-to-presentation/) 可限制移动或调整框大小等操作。
 
-**为什么在打开演示文稿时，链接的 Excel 对象会“跳动”或改变大小？**
+**为什么在打开演示文稿时链接的 Excel 对象会移动或改变大小？**
 
-PowerPoint 可能会刷新链接 OLE 的预览。为获得稳定的外观，请遵循 [Working Solution for Worksheet Resizing](/slides/zh/python-java/working-solution-for-worksheet-resizing/) 的做法——要么将框架适配到范围，要么将范围缩放到固定框架并设置合适的替代图像。
+PowerPoint 可能会使用链接工作表范围的尺寸刷新预览。为保持尺寸一致，请将框适配到范围，或将范围缩放到固定框并提供匹配的预览。参见 [工作表大小调整的解决方案](/slides/zh/python-java/working-solution-for-worksheet-resizing/)。
 
-**在 PPTX 格式中，链接的 OLE 对象的相对路径会被保留吗？**
+**PPTX 演示文稿可以为链接的 OLE 对象存储相对路径吗？**
 
-在 PPTX 中，没有“相对路径”信息——只有完整路径。相对路径仅存在于较旧的 PPT 格式。为实现可移植性，建议使用可靠的绝对路径/可访问的 URI 或进行嵌入。
+相对路径仅在旧的 PPT 格式中可用。对于 PPTX，请使用收件人能够访问的完整路径，或将文件嵌入演示文稿中。

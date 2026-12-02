@@ -1,5 +1,5 @@
 ---
-title: Z​arządzanie OLE w prezentacjach przy użyciu Javy
+title: Zarządzanie obiektami OLE w prezentacjach w Javie
 linktitle: Zarządzaj OLE
 type: docs
 weight: 40
@@ -13,8 +13,8 @@ keywords:
 - osadź obiekt
 - dodaj plik
 - osadź plik
-- powiązany obiekt
-- powiązany plik
+- połączony obiekt
+- połączony plik
 - zmień OLE
 - ikona OLE
 - tytuł OLE
@@ -25,203 +25,197 @@ keywords:
 - prezentacja
 - Java
 - Aspose.Slides
-description: "Optymalizuj zarządzanie obiektami OLE w PowerPoint i plikach OpenDocument przy użyciu Aspose.Slides dla Javy. Osadzaj, aktualizuj i eksportuj zawartość OLE bezproblemowo."
+description: "Osadzaj pliki, łącz skoroszyty Excel, aktualizuj podglądy OLE i wyodrębnij osadzone pliki z prezentacji PowerPoint za pomocą Aspose.Slides for Java."
 ---
 ## **Wprowadzenie**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) umożliwia, aby slajd PowerPoint zawierał obiekt utworzony w innej aplikacji, na przykład wykres z skoroszytu programu Excel. Obiekt osadzony przechowuje swoje dane w prezentacji. Obiekt połączony odwołuje się do zewnętrznego pliku.
 
-OLE (Object Linking & Embedding) to technologia firmy Microsoft, która umożliwia umieszczanie danych i obiektów utworzonych w jednej aplikacji w innej aplikacji poprzez łączenie lub osadzanie. 
-
-{{% /alert %}} 
-
-Rozważmy wykres utworzony w programie MS Excel. Wykres ten jest następnie umieszczany na slajdzie PowerPointa. Ten wykres Excel jest uważany za obiekt OLE. 
-
-- Obiekt OLE może być wyświetlany jako ikona. W takim przypadku, po dwukrotnym kliknięciu ikony, wykres otwiera się w skojarzonej aplikacji (Excel) lub użytkownik zostaje poproszony o wybranie aplikacji do otwarcia lub edycji obiektu.
-- Obiekt OLE może wyświetlać rzeczywistą zawartość, np. zawartość wykresu. W tym przypadku wykres jest aktywowany w PowerPoint, ładuje się interfejs wykresu i można modyfikować dane wykresu bezpośrednio w PowerPoint.
-
-[Aspose.Slides for Java](https://products.aspose.com/slides/java/) umożliwia wstawianie obiektów OLE do slajdów jako ramki obiektów OLE ([OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)).
+PowerPoint może wyświetlać obiekt jako ikonę lub pokazać podgląd jego zawartości. Kliknięcie dwukrotnie obiektu aktywuje go do edycji, gdy dostępna jest powiązana aplikacja. [Aspose.Slides for Java](https://products.aspose.com/slides/java/) reprezentuje zarówno osadzone, jak i połączone obiekty jako [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/).
 
 ## **Dodaj ramki obiektów OLE do slajdów**
 
-Zakładając, że już utworzyłeś wykres w Microsoft Excel i chcesz go osadzić w slajdzie jako ramkę obiektu OLE przy użyciu Aspose.Slides for Java, możesz to zrobić w następujący sposób:
+Aby osadzić skoroszyt Excel z wykresem, przekaż bajty skoroszytu i rozszerzenie `xlsx` do [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/). Rozszerzenie identyfikuje typ pliku, aby PowerPoint mógł wybrać odpowiednią aplikację. W tym przykładzie [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) umieszcza skoroszyt na pierwszym slajdzie i dopasowuje ramkę, aby pokryła cały slajd.
 
-1. Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) .
-1. Pobierz odniesienie do slajdu za pomocą jego indeksu.
-1. Odczytaj plik Excel jako tablicę bajtów.
-1. Dodaj [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) do slajdu, przekazując tablicę bajtów oraz inne informacje o obiekcie OLE.
-1. Zapisz zmodyfikowaną prezentację jako plik PPTX.
-
-W przykładowym kodzie poniżej dodaliśmy wykres z pliku Excel do slajdu jako ramkę obiektu OLE przy użyciu Aspose.Slides for Java. **Uwaga** że konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) przyjmuje rozszerzenie obiektu osadzalnego jako drugi parametr. To rozszerzenie pozwala PowerPointowi prawidłowo zinterpretować typ pliku i wybrać odpowiednią aplikację do otwarcia tego obiektu OLE.
-
-``` java 
+```java
 import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
 import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
+
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **Dodaj połączone ramki obiektów OLE**
+
+Połączona wersja przeciążenia [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) przyjmuje identyfikator klasy OLE oraz ścieżkę do pliku źródłowego. Tutaj `Excel.Sheet.12` identyfikuje skoroszyt Excel. Przykład umieszcza ramkę o wymiarach 200 × 150 punktów 20 punktów od górnej i lewej krawędzi pierwszego slajdu. Skoroszyt musi pozostać dostępny pod zapisaną ścieżką, aby PowerPoint mógł go otworzyć.
+
+```java
+import com.aspose.slides.*;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-// Przygotuj dane dla obiektu OLE.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-// Dodaj ramkę obiektu OLE do slajdu.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-### **Dodaj powiązane ramki obiektów OLE**
+## **Dostęp do ramek obiektów OLE**
 
-Aspose.Slides for Java umożliwia dodanie [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) bez osadzania danych, a jedynie z odwołaniem do pliku.
-
-Poniższy kod Java pokazuje, jak dodać [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) z powiązanym plikiem Excel do slajdu:
+Użyj [getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) aby odczytać plik przechowywany w osadzonej ramce OLE. Ten przykład sprawdza pierwszy kształt na pierwszym slajdzie i wypisuje rozszerzenie pliku oraz liczbę bajtów, gdy dostępne są osadzone dane.
 
 ```java
 import com.aspose.slides.*;
 
-Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// Dodaj ramkę obiektu OLE z połączonym plikiem Excel.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Uzyskaj dostęp do ramek obiektów OLE**
-
-Jeśli obiekt OLE jest już osadzony w slajdzie, możesz go łatwo znaleźć lub uzyskać dostęp w następujący sposób:
-
-1. Załaduj prezentację zawierającą osadzony obiekt OLE, tworząc instancję klasy [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) .
-2. Pobierz odniesienie do slajdu, używając jego indeksu.
-3. Uzyskaj dostęp do kształtu [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame). W naszym przykładzie użyliśmy wcześniej utworzonego pliku PPTX, który ma tylko jeden kształt na pierwszym slajdzie. Następnie *rzutowaliśmy* ten obiekt na [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame). To była pożądana ramka obiektu OLE, do której chcieliśmy uzyskać dostęp.
-4. Po uzyskaniu dostępu do ramki obiektu OLE możesz wykonać na niej dowolną operację.
-
-W przykładzie poniżej ramka obiektu OLE (obiekt wykresu Excel osadzony w slajdzie) oraz jej dane plikowe są dostępne.
-
-``` java 
-import com.aspose.slides.*;
-
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // Pobierz osadzone dane pliku.
-    byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // Pobierz rozszerzenie osadzonego pliku.
-    String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Uzyskaj dostęp do właściwości powiązanej ramki obiektu OLE**
+### **Dostęp do właściwości połączonej ramki obiektu OLE**
 
-Aspose.Slides umożliwia dostęp do właściwości powiązanej ramki obiektu OLE.
-
-Poniższy kod Java pokazuje, jak sprawdzić, czy obiekt OLE jest powiązany, a następnie uzyskać ścieżkę do powiązanego pliku:
+Dla połączonej ramki [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) zwraca true, a [getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) podaje ścieżkę źródłową. Przykład wypisuje zapisaną ścieżkę dla pierwszego kształtu na pierwszym slajdzie. Prezentacja PPT może również przechowywać ścieżkę względną, którą przykład odczytuje za pomocą [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) i wypisuje, gdy jest dostępna.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // Sprawdź, czy obiekt OLE jest powiązany.
-    if (oleFrame.isObjectLink()) {
-        // Wypisz pełną ścieżkę do powiązanego pliku.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // Wypisz względną ścieżkę do powiązanego pliku, jeśli jest dostępna.
-        // Tylko prezentacje PPT mogą zawierać względną ścieżkę.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Zmień dane obiektu OLE**
+## **Zmiana danych obiektu OLE**
 
 {{% alert color="info" title="Note" %}}
 
-W tej sekcji poniższy przykład kodu korzysta z [Aspose.Cells for Java](https://docs.aspose.com/cells/java/).
+Ten przykład używa [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) do edycji osadzonego skoroszytu.
 
 {{% /alert %}}
 
-Jeśli obiekt OLE jest już osadzony w slajdzie, możesz łatwo uzyskać dostęp do tego obiektu i zmodyfikować jego dane w następujący sposób:
+Przykład oczekuje osadzonego skoroszytu XLSX w pierwszym kształcie na pierwszym slajdzie. Otwiera skoroszyt z pamięci, zapisuje etykietę i trzy wartości w komórkach E1:E4 pierwszego arkusza, a następnie zapisuje skoroszyt z powrotem do pamięci w formacie XLSX. [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) zastępuje dane przechowywane w ramce, tak aby edytowane komórki były dostępne po otwarciu osadzonego skoroszytu.
 
-1. Załaduj prezentację zawierającą osadzony obiekt OLE, tworząc instancję klasy [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) .
-2. Pobierz odniesienie do slajdu za pomocą jego indeksu. 
-3. Uzyskaj dostęp do kształtu ramki obiektu OLE. W naszym przykładzie użyliśmy wcześniej utworzonego pliku PPTX, który ma jeden kształt na pierwszym slajdzie. Następnie *rzutowaliśmy* ten obiekt na [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame). To była pożądana ramka obiektu OLE, do której chcieliśmy uzyskać dostęp.
-4. Po uzyskaniu dostępu do ramki obiektu OLE możesz wykonać na niej dowolną operację.
-5. Utwórz obiekt `Workbook` i uzyskaj dostęp do danych OLE.
-6. Uzyskaj dostęp do żądanej `Worksheet` i zmień dane.
-7. Zapisz zaktualizowany `Workbook` w strumieniu.
-8. Zmień dane obiektu OLE ze strumienia.
-
-W przykładzie poniżej ramka obiektu OLE (obiekt wykresu Excel osadzony w slajdzie) jest dostępna, a jej dane plikowe są modyfikowane w celu zaktualizowania danych wykresu.
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // Odczytaj dane obiektu OLE jako obiekt Workbook.
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Modyfikuj dane skoroszytu.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // Zmień dane obiektu ramki OLE.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **Wstaw inne typy plików do slajdów**
+## **Osadzanie innych typów plików w slajdach**
 
-Oprócz wykresów Excel, Aspose.Slides for Java umożliwia osadzanie innych typów plików w slajdach. Na przykład możesz wstawiać pliki HTML, PDF i ZIP jako obiekty. Gdy użytkownik dwukrotnie kliknie wstawiony obiekt, otwiera się automatycznie w odpowiednim programie lub wyświetla się komunikat z prośbą o wybranie odpowiedniego programu.
-
-Poniższy kod Java pokazuje, jak osadzić HTML i ZIP w slajdzie:
+Można również osadzać dokumenty HTML, pliki PDF i archiwa ZIP. Ten przykład używa [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) do umieszczenia dokumentu HTML i archiwum ZIP w osobnych ramkach na pierwszym slajdzie. Wywołanie [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) z parametrem `true` wyświetla każdy plik jako ikonę, którą czytelnik może dwukrotnie kliknąć, aby otworzyć w powiązanej aplikacji.
 
 ```java
 import com.aspose.slides.*;
@@ -229,144 +223,221 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Ustaw typy plików dla osadzonych obiektów**
-
-Podczas pracy z prezentacjami możesz potrzebować zastąpić stare obiekty OLE nowymi lub zamienić nieobsługiwany obiekt OLE na obsługiwany. Aspose.Slides for Java umożliwia ustawienie typu pliku dla osadzonego obiektu, co pozwala zaktualizować dane ramki OLE lub jej rozszerzenie.
-
-Poniższy kod Java pokazuje, jak ustawić typ pliku dla osadzonego obiektu OLE na `zip`:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-System.out.println("Current embedded file extension is: " + fileExtension);
-
-// Change the file type to ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Ustaw obrazy ikon i tytuły dla osadzonych obiektów**
-
-Po osadzeniu obiektu OLE automatycznie dodawany jest podgląd składający się z obrazu ikony. Ten podgląd jest tym, co widzą użytkownicy przed uzyskaniem dostępu lub otwarciem obiektu OLE. Jeśli chcesz użyć konkretnego obrazu i tekstu jako elementów podglądu, możesz ustawić obraz ikony oraz tytuł przy użyciu Aspose.Slides for Java.
-
-Poniższy kod Java pokazuje, jak ustawić obraz ikony i tytuł dla osadzonego obiektu:
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-// Dodaj obraz do zasobów prezentacji.
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
-
-// Ustaw tytuł i obraz dla podglądu OLE.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Zapobiegaj zmianie rozmiaru i położenia ramki obiektu OLE**
-
-Po dodaniu powiązanego obiektu OLE do slajdu prezentacji, po otwarciu prezentacji w PowerPoint może pojawić się komunikat z prośbą o aktualizację łączy. Kliknięcie przycisku „Update Links” może zmienić rozmiar i położenie ramki obiektu OLE, ponieważ PowerPoint aktualizuje dane z powiązanego obiektu OLE i odświeża podgląd obiektu. Aby zapobiec wyświetlaniu monitu o aktualizację danych obiektu, wywołaj metodę [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) interfejsu [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) z wartością `false`:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-oleFrame.setUpdateAutomatic(false);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Wyodrębnij osadzone pliki**
-
-Aspose.Slides for Java umożliwia wyodrębnienie plików osadzonych w slajdach jako obiektów OLE w następujący sposób:
-
-1. Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) zawierającą obiekty OLE, które chcesz wyodrębnić.
-2. Przejdź przez wszystkie kształty w prezentacji i uzyskaj dostęp do kształtów [OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe).
-3. Uzyskaj dostęp do danych osadzonych plików z ramek obiektów OLE i zapisz je na dysku.
-
-Poniższy kod Java pokazuje, jak wyodrębnić pliki osadzone w slajdzie jako obiekty OLE:
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
-
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
-    }
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
+```
 
-presentation.dispose();
+## **Ustawianie typów plików dla osadzonych obiektów**
+
+Rozszerzenie w [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) opisuje format dostarczonych bajtów. Jeśli pierwszy kształt na pierwszym slajdzie już zawiera archiwum ZIP z nieprawidłowym rozszerzeniem, użyj [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) aby poprawić jego typ. Przykład wypisuje bieżące rozszerzenie i zapisuje te same bajty archiwum z rozszerzeniem `zip`.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Ustawianie obrazów ikon i tytułów dla osadzonych obiektów**
+
+Aby dostosować ikonę osadzonego obiektu, przypisz obraz z kolekcji obrazów prezentacji poprzez format obrazu zwrócony przez [getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) i ustaw podpis za pomocą [setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-). Przykład używa obrazu PNG dla pierwszego kształtu na pierwszym slajdzie i wywołuje [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) z parametrem `true`, aby wyświetlić ikonę i podpis.
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Zapobieganie zmianom rozmiaru i położenia ramki obiektu OLE**
+
+Gdy PowerPoint odświeża podgląd połączonego obiektu, ramka może się przesunąć lub zmienić rozmiar. Wywołaj [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) z wartością `false`, aby żądać ręcznych aktualizacji tego łącza. Przykład stosuje to ustawienie do pierwszego kształtu na pierwszym slajdzie, gdy jest to połączona ramka OLE.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Wyodrębnianie osadzonych plików**
+
+Odczytaj [getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) aby wyodrębnić oryginalne bajty oraz [getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) aby określić nazwę wyjściową. Ten przykład przegląda kształty najwyższego poziomu na pierwszym slajdzie, pomija połączone obiekty i zapisuje każdy osadzony plik w bieżącym katalogu. Indeks kształtu rozróżnia pliki o tym samym rozszerzeniu.
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
+
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
+
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
+    }
+
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Lista osadzonych i połączonych obiektów OLE**
+
+Metoda [getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) identyfikuje typ obiektu OLE skojarzony z aplikacją. Na przykład `Word.Document.12` identyfikuje dokument Word. Rozszerzenie pliku osadzonego jest odrębną wartością. Sam ProgID nie może potwierdzić formatu ani poprawności przechowywanych danych.
+
+Przykład przegląda każdy slajd w `sample.pptx` i wchodzi w [IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) w zagnieżdżone grupy. Dla każdego [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) wypisuje numer slajdu, [shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--), [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) oraz oryginalny ProgID. Nieznany ProgID pojawia się w takiej formie, w jakiej jest zapisany. Pusty ProgID pozostawia ostatnią kolumnę pustą. Przykład odczytuje tylko metadane, bez wyodrębniania, otwierania czy aktywowania treści OLE.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
+
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **FAQ**
 
-**Czy zawartość OLE będzie renderowana podczas eksportu slajdów do PDF/obrazów?**
+**Co jest widoczne po wyeksportowaniu obiektu OLE do PDF lub obrazu?**
 
-To, co jest widoczne na slajdzie, jest renderowane — ikona/obraz zastępczy (podgląd). „Żywa” zawartość OLE nie jest wykonywana podczas renderowania. W razie potrzeby ustaw własny obraz podglądu, aby zapewnić oczekiwany wygląd w wyeksportowanym PDF.
+Eksport pokazuje ikonę lub obraz podglądu widoczny na slajdzie. Aby kontrolować jego wygląd, ustaw własny podgląd przed eksportem. Aby dołączyć osadzony plik jako załącznik PDF, wywołaj [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) z wartością `true`. Opcja jest domyślnie wyłączona. Zobacz [Preserve Embedded OLE Files as PDF Attachments](/slides/pl/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Aby także zachować osadzony plik jako załącznik PDF, wywołaj [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) z wartością `true`. Opcja jest domyślnie wyłączona. Przykład i instrukcje sprawdzania załącznika znajdziesz w [Preserve Embedded OLE Files as PDF Attachments](/slides/pl/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Jak mogę zapobiec przypadkowym zmianom ramki OLE w PowerPoint?**
 
-**Jak mogę zablokować obiekt OLE na slajdzie, aby użytkownicy nie mogli go przemieszczać/edytować w PowerPoint?**
+Zastosuj [shape-level locks](/slides/pl/java/applying-protection-to-presentation/), aby ograniczyć działania takie jak przemieszczanie lub zmiana rozmiaru ramki.
 
-Zablokuj kształt: Aspose.Slides udostępnia [shape-level locks](/slides/pl/java/applying-protection-to-presentation/). Nie jest to szyfrowanie, ale skutecznie zapobiega przypadkowym edycjom i przemieszczeniom.
+**Dlaczego połączony obiekt Excel przemieszcza się lub zmienia rozmiar po otwarciu prezentacji?**
 
-**Dlaczego powiązany obiekt Excel „przeskakuje” lub zmienia rozmiar po otwarciu prezentacji?**
+PowerPoint może odświeżać podgląd, używając wymiarów połączonego zakresu arkusza. Aby zachować spójne wymiary, dopasuj ramkę do zakresu lub skaluj zakres do stałej ramki i zapewnij pasujący podgląd. Zobacz [Working Solution for Worksheet Resizing](/slides/pl/java/working-solution-for-worksheet-resizing/).
 
-PowerPoint może odświeżać podgląd powiązanego OLE. Aby uzyskać stabilny wygląd, zastosuj praktyki opisane w [Working Solution for Worksheet Resizing](/slides/pl/java/working-solution-for-worksheet-resizing/) — dopasuj ramkę do zakresu lub skaluj zakres do stałej ramki i ustaw odpowiedni obraz zastępczy.
+**Czy prezentacja PPTX może przechowywać ścieżkę względną dla połączonego obiektu OLE?**
 
-**Czy względne ścieżki do powiązanych obiektów OLE będą zachowane w formacie PPTX?**
-
-W PPTX informacja o „względnej ścieżce” nie jest dostępna — jedynie pełna ścieżka. Względne ścieżki występują w starszym formacie PPT. Dla przenośności lepiej używać niezawodnych ścieżek bezwzględnych/URI dostępnych lub osadzania.
+Ścieżka względna jest dostępna tylko w starszym formacie PPT. Dla PPTX użyj pełnej ścieżki, którą odbiorcy mogą uzyskać, lub osadź plik w prezentacji.

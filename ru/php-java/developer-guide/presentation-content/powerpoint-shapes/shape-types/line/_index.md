@@ -1,5 +1,5 @@
 ---
-title: Добавить линии в презентации в PHP
+title: Добавить линейные фигуры в презентации на PHP
 linktitle: Линия
 type: docs
 weight: 50
@@ -11,100 +11,135 @@ keywords:
 - простая линия
 - настроить линию
 - кастомизировать линию
-- стиль штриха
-- наконечник стрелки
+- стиль пунктирной линии
+- стрелка
 - PowerPoint
 - презентация
 - PHP
 - Aspose.Slides
-description: "Узнайте, как управлять форматированием линий в презентациях PowerPoint с помощью Aspose.Slides for PHP via Java. Откройте свойства, методы и примеры."
+description: "Добавьте горизонтальные линии и стрелки на слайды PowerPoint в PHP с помощью Aspose.Slides for PHP via Java. Настройте ширину линии, шаблоны пунктиров, цвета и наконечники стрелок."
 ---
+## **Обзор**
 
-{{% alert color="primary" %}} 
-
-Aspose.Slides for PHP via Java поддерживает добавление различных видов фигур на слайды. В этой теме мы начнём работу с фигурами, добавляя линии на слайды. С помощью Aspose.Slides for PHP via Java разработчики могут не только создавать простые линии, но и рисовать на слайдах некоторые декоративные линии.
-
-{{% /alert %}} 
+Aspose.Slides for PHP via Java позволяет рисовать линии на слайдах PowerPoint и форматировать их в PHP. Приведённые ниже примеры используют одну и ту же горизонтальную линию, чтобы показать, как задаются её положение и длина, а также как её обводка и наконечники изменяют внешний вид.
 
 ## **Создать простую линию**
 
-Чтобы добавить простую линию на выбранный слайд презентации, выполните следующие шаги:
+Используйте [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) с [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line), чтобы нарисовать линию на первом слайде. Линия начинается на 50 пунктов от левой границы и на 150 пунктов от верхней. Ширина 300 пунктов и высота ноль заставляют её растянуться горизонтально вправо.
 
-- Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation).
-- Получите ссылку на слайд, используя его индекс.
-- Добавьте AutoShape типа Line с помощью метода [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape), предоставляемого объектом [ShapeCollection](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/).
-- Запишите изменённую презентацию в файл PPTX.
-
-В примере, приведённом ниже, мы добавили линию на первый слайд презентации.
 ```php
-  # Создать экземпляр класса PresentationEx, представляющего файл PPTX
-  $pres = new Presentation();
-  try {
-    # Получить первый слайд
-    $sld = $pres->getSlides()->get_Item(0);
-    # Добавить AutoShape типа линия
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Записать PPTX на диск
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
-```
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
 
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
 
 ## **Создать линию со стрелкой**
 
-Aspose.Slides for PHP via Java также позволяет разработчикам настраивать некоторые свойства линии, чтобы она выглядела более привлекательно. Попробуем настроить несколько свойств линии, чтобы она выглядела как стрелка. Выполните нижеуказанные шаги:
+Используйте [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat), чтобы оформить линию и задать её конечные точки независимо. В этом примере короткая овальная метка обозначает левый конец, а длинный треугольный наконечник стрелки указывает вправо. Обводка цвета марауна имеет ширину 10 пунктов, с толстой полосой между двумя тонкими и повторяющимся пунктирно-точечным узором.
 
-- Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation).
-- Получите ссылку на слайд, используя его индекс.
-- Добавьте AutoShape типа Line с помощью метода [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape), предоставляемого объектом [ShapeCollection](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/).
-- Установите [Line Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineStyle) в один из стилей, предлагаемых Aspose.Slides for PHP via Java.
-- Установите ширину линии.
-- Установите [Dash Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineDashStyle) линии в один из стилей, предлагаемых Aspose.Slides for PHP via Java.
-- Установите [Arrow Head Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadStyle) и [Length](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadLength) начальной точки линии.
-- Установите [Arrow Head Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadStyle) и [Length](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadLength) конечной точки линии.
-- Запишите изменённую презентацию в файл PPTX.
 ```php
-  # Создать экземпляр класса PresentationEx, представляющего файл PPTX
-  $pres = new Presentation();
-  try {
-    # Получить первый слайд
-    $sld = $pres->getSlides()->get_Item(0);
-    # Добавить AutoShape типа line
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Применить некоторое форматирование к линии
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # Записать PPTX на диск
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
+## **Сравнить ширины наконечников стрелки**
 
-## **Вопросы и ответы**
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) задаёт толщину линии в пунктах. На каждом конце стиль наконечника определяет форму, длина задаёт его размер вдоль линии, а ширина — размер поперёк линии. [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) и [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) принимают предустановленный относительный размер из [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` или `Wide`. Выберите видимый стиль наконечника для каждого конца, который хотите отформатировать. При `None` настройка ширины не имеет видимого эффекта на этом конце.
 
-**Могу ли я преобразовать обычную линию в соединитель, чтобы она «прилипала» к фигурам?**
+В этом примере рисуются четыре линии толщиной 6 пунктов со средними треугольными наконечниками. Меняются только ширины наконечников. Последняя линия сочетает узкий начальный наконечник с широким конечным наконечником.
 
-Нет. Обычная линия (AutoShape типа [Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/)) автоматически не становится соединителем. Чтобы она «прилипала» к фигурам, используйте тип [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) и соответствующие API [/slides/php-java/connector/](/slides/ru/php-java/connector/) для соединений.
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
 
-**Что делать, если свойства линии унаследованы из темы и трудно определить их конечные значения?**
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
 
-[Читайте эффективные свойства](/slides/ru/php-java/shape-effective-properties/) через `LineFormatEffectiveData`/`LineFillFormatEffectiveData` — они уже учитывают наследование и стили темы.
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
 
-**Могу ли я заблокировать линию от редактирования (перемещения, изменения размера)?**
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
 
-Да. Фигуры предоставляют [lock objects](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/getautoshapelock/), позволяющие запретить операции редактирования.
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Сверху вниз PowerPoint показывает две узких стрелки, две средних стрелки, две широких стрелки и узкий левый наконечник, сочетающийся с широким правым наконечником.
+
+![Четыре горизонтальные линии одинаковой толщины с разными начальными и конечными ширинами наконечников](arrowhead-widths.png)
+
+## **Часто задаваемые вопросы**
+
+**Как заставить линию оставаться прикреплённой к объектам при их перемещении?**
+
+Используйте [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) и [привязать её конечные точки к объектам](/slides/ru/php-java/connector/). Прямая линия остаётся на месте, когда объекты перемещаются.
+
+**Как прочитать форматирование линии, которое PowerPoint отображает, когда линия наследует настройки темы?**
+
+Прочитайте [эффективные свойства](/slides/ru/php-java/shape-effective-properties/). Вызовите [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) у формата линии, чтобы получить разрешённые настройки обводки, затем прочитайте её формат заливки для разрешённых настроек заливки.
+
+**Можно ли запретить пользователям перемещать или изменять размер линии?**
+
+Да. Используйте [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock), чтобы [заблокировать перемещение, изменение размеров или обоих](/slides/ru/php-java/applying-protection-to-presentation/).

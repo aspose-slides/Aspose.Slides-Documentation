@@ -1,5 +1,5 @@
 ---
-title: เพิ่มรูปทรงเส้นลงในงานนำเสนอด้วย JavaScript
+title: เพิ่มรูปทรงเส้นในงานนำเสนอด้วย JavaScript
 linktitle: เส้น
 type: docs
 weight: 50
@@ -11,100 +11,123 @@ keywords:
 - เส้นธรรมดา
 - กำหนดค่าเส้น
 - ปรับแต่งเส้น
-- รูปแบบเส้นจุดประดัก
+- รูปแบบเส้นประ
 - หัวลูกศร
 - PowerPoint
 - งานนำเสนอ
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "เรียนรู้การจัดรูปแบบเส้นในงานนำเสนอ PowerPoint ด้วย JavaScript และ Aspose.Slides สำหรับ Node.js ค้นพบคุณสมบัติ วิธีการ และตัวอย่าง"
+description: "เพิ่มเส้นแนวนอนและลูกศรในสไลด์ PowerPoint ด้วย JavaScript ผ่าน Aspose.Slides for Node.js via Java ปรับความกว้างของเส้น รูปแบบเส้นประ สี และหัวลูกศร"
 ---
 ## **ภาพรวม**
 
-Aspose.Slides ช่วยให้คุณเพิ่มรูปทรงเส้นลงในสไลด์ PowerPoint โดยโปรแกรมมิ่ง บทความนี้แสดงวิธีสร้างเส้นง่าย ๆ และวิธีปรับแต่งเส้นให้แสดงเป็นลูกศร
+Aspose.Slides for Node.js via Java ให้คุณวาดเส้นบนสไลด์ PowerPoint และกำหนดรูปแบบใน JavaScript ตัวอย่างด้านล่างใช้เส้นแนวนอนเดียวกันเพื่อแสดงว่าตำแหน่งและความยาวของเส้นถูกตั้งค่าอย่างไรและเส้นขอบและหัวลูกศรเปลี่ยนลักษณะอย่างไร
 
-คุณจะได้เรียนรู้วิธีเพิ่มรูปทรงเส้นลงในสไลด์ ปรับลักษณะการแสดงผลและบันทึกงานนำเสนอที่อัปเดต ตัวอย่างจะเน้นการตั้งค่าการจัดรูปแบบเส้นเชิงปฏิบัติ เช่น สไตล์ ความกว้าง รูปแบบเส้นขีด ตัวเลือกหัวลูกศร และสีเติม
+## **สร้างเส้นตรงธรรมดา**
 
-## **สร้างเส้นธรรมดา**
-
-เพื่อเพิ่มเส้นธรรมดาแบบง่ายลงในสไลด์ที่เลือกของงานนำเสนอ โปรดทำตามขั้นตอนต่อไปนี้:
-
-- สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/Presentation)
-- ดึงอ้างอิงของสไลด์โดยใช้ Index ของมัน
-- เพิ่ม AutoShape ประเภท Line ด้วยเมธอด [addAutoShape](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) ที่เปิดให้ใช้โดยอ็อบเจกต์ [ShapeCollection](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/ShapeCollection)
-- เขียนงานนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX
-
-ในตัวอย่างด้านล่าง เราได้เพิ่มเส้นลงในสไลด์แรกของงานนำเสนอ
+ใช้ [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) กับ [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) เพื่อวาดเส้นบนสไลด์แรก เส้นเริ่มต้นที่ 50 จุดจากขอบซ้ายและ 150 จุดจากด้านบน ความกว้าง 300 จุดและความสูงศูนย์ทำให้เส้นขยายแนวนอนไปทางขวา
 
 ```javascript
-// สร้างอินสแตนซ์ของคลาส PresentationEx ที่เป็นตัวแทนไฟล์ PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // ดึงสไลด์แรก
-    var sld = pres.getSlides().get_Item(0);
-    // เพิ่ม AutoShape ประเภทเส้น
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // เขียนไฟล์ PPTX ลงดิสก์
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **สร้างเส้นแบบลูกศร**
+## **สร้างเส้นที่มีหัวลูกศร**
 
-Aspose.Slides สำหรับ Node.js ผ่าน Java ยังอนุญาตให้ผู้พัฒนาตั้งค่าบางคุณสมบัติของเส้นเพื่อให้ดูน่าสนใจยิ่งขึ้น ลองตั้งค่าบางคุณสมบัติของเส้นเพื่อให้ดูเหมือนลูกศร โปรดทำตามขั้นตอนต่อไปนี้:
-
-- สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/Presentation)
-- ดึงอ้างอิงของสไลด์โดยใช้ Index ของมัน
-- เพิ่ม AutoShape ประเภท Line ด้วยเมธอด [addAutoShape](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) ที่เปิดให้ใช้โดยอ็อบเจกต์ [ShapeCollection](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/ShapeCollection)
-- ตั้งค่า [Line Style](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/LineStyle) ให้เป็นหนึ่งในสไตล์ที่ Aspose.Slides สำหรับ Node.js ผ่าน Java มีให้
-- ตั้งค่าความกว้างของเส้น
-- ตั้งค่า [Dash Style](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/LineDashStyle) ของเส้นให้เป็นหนึ่งในสไตล์ที่ Aspose.Slides สำหรับ Node.js ผ่าน Java มีให้
-- ตั้งค่า [Arrow Head Style](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/LineArrowheadStyle) และ [Length](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/LineArrowheadLength) ของจุดเริ่มต้นของเส้น
-- ตั้งค่า [Arrow Head Style](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/LineArrowheadStyle) และ [Length](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/LineArrowheadLength) ของจุดสิ้นสุดของเส้น
-- เขียนงานนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX
+ใช้ [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) เพื่อกำหนดรูปแบบของเส้นและตั้งค่าจุดปลายของเส้นแยกกัน ในตัวอย่างนี้ รูปรีสั้นทำเครื่องหมายที่ปลายด้านซ้ายและหัวลูกศรสามเหลี่ยมยาวชี้ไปทางขวา เส้นขอบสีแดงเข้มกว้าง 10 จุด มีแถบหนาหนึ่งแถบระหว่างสองแถบบางและลวดลายจุดขีดต่อเนื่อง
 
 ```javascript
-// สร้างอินสแตนซ์ของคลาส PresentationEx ที่เป็นตัวแทนไฟล์ PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // ดึงสไลด์แรก
-    var sld = pres.getSlides().get_Item(0);
-    // เพิ่ม AutoShape ประเภทเส้น
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // ใช้การจัดรูปแบบบางอย่างบนเส้น
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // เขียนไฟล์ PPTX ลงดิสก์
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **เปรียบเทียบความกว้างของหัวลูกศร**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) กำหนดความหนาของเส้นเป็นหน่วยจุด ที่แต่ละปลายสไตล์หัวลูกศรกำหนดรูปทรง ความยาวกำหนดขนาดตามเส้น และความกว้างกำหนดขนาดข้ามเส้น [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) และ [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) แต่ละฟังก์ชันรับขนาดสัมพัทธ์ที่กำหนดไว้ล่วงหน้าจาก [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, หรือ `Wide` เลือกสไตล์หัวลูกศรที่มองเห็นได้ที่แต่ละปลายที่คุณต้องการกำหนดค่า โดยใช้ `None` ความกว้างจะไม่มีผลต่อปลายนั้น
+
+ตัวอย่างนี้วาดเส้น 4 เส้นที่มีความหนา 6 จุดพร้อมหัวลูกศรสามเหลี่ยมความยาวปานกลาง มีการเปลี่ยนแค่ความกว้างของหัวลูกศรเท่านั้น เส้นสุดท้ายผสานหัวลูกศรเริ่มต้นแบบแคบกับหัวลูกศรสิ้นสุดแบบกว้าง
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+จากบนลงล่าง PowerPoint แสดงหัวลูกศรแคบสองหัว, หัวลูกศรปานกลางสองหัว, หัวลูกศรกว้างสองหัว, และหัวลูกศรด้านซ้ายแบบแคบคู่กับหัวลูกศรด้านขวาแบบกว้าง
+
+![เส้นแนวนอนสี่เส้นที่ความหน่าเท่ากันแต่หัวลูกศรเริ่มต้นและสิ้นสุดมีความกว้างต่างกัน](arrowhead-widths.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถแปลงเส้นธรรมดาเป็นคอนเน็กเตอร์เพื่อให้มัน “ดึง” ไปยังรูปทรงได้หรือไม่?**
+**ฉันจะให้เส้นคงเชื่อมต่อกับรูปร่างเมื่อพวกมันเคลื่อนย้ายได้อย่างไร?**
 
-ไม่ เส้นธรรมดา (เป็น [AutoShape](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/autoshape/) ประเภท [Line](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/shapetype/)) จะไม่กลายเป็นคอนเน็กเตอร์โดยอัตโนมัติ เพื่อให้ดึงไปยังรูปทรง ให้ใช้ประเภท [Connector](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/connector/) เฉพาะและ [API ที่สอดคล้อง](/slides/th/nodejs-java/connector/) สำหรับการเชื่อมต่อ
+ใช้ [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) และ [ผูกจุดปลายเข้ากับรูปร่าง](/slides/th/nodejs-java/connector/). เส้นธรรมดาจะคงที่เมื่อรูปร่างเคลื่อนย้าย
 
-**ฉันควรทำอย่างไรหากคุณสมบัติของเส้นถูกสืบทอดจากธีมและยากที่จะกำหนดค่าที่สุดท้าย?**
+**ฉันจะอ่านการจัดรูปแบบของเส้นที่ PowerPoint แสดงเมื่อเส้นสืบทอดการตั้งค่าธีมได้อย่างไร?**
 
-[อ่านคุณสมบัติที่มีผล](/slides/th/nodejs-java/shape-effective-properties/) ผ่านคลาส `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` — สิ่งเหล่านี้ได้คำนึงถึงการสืบทอดและสไตล์ของธีมแล้ว
+อ่าน [คุณสมบัติที่มีผล](/slides/th/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) ให้การตั้งค่าเส้นขอบที่ประมวลผลแล้ว และ `LineFillFormatEffectiveData` ให้การตั้งค่าสีเติมที่ประมวลผลแล้ว
 
-**ฉันสามารถล็อกเส้นไม่ให้แก้ไข (ย้าย, เปลี่ยนขนาด) ได้หรือไม่?**
+**ฉันสามารถป้องกันไม่ให้ผู้ใช้ย้ายหรือปรับขนาดเส้นได้หรือไม่?**
 
-ได้ Shapes มี [วัตถุล็อก](https://reference.aspose.com/slides/th/nodejs-java/aspose.slides/autoshape/getautoshapelock/) ที่ให้คุณปิดการทำงานแก้ไข
+Yes. ใช้ [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) เพื่อ [ล็อกการเคลื่อนย้าย, การปรับขนาด หรือทั้งสอง](/slides/th/nodejs-java/applying-protection-to-presentation/).

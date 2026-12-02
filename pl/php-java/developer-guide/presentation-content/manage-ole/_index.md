@@ -1,11 +1,11 @@
 ---
-title: Zarządzanie OLE w prezentacjach przy użyciu PHP
-linktitle: Zarządzaj OLE
+title: Zarządzanie obiektami OLE w prezentacjach przy użyciu PHP
+linktitle: Zarządzanie OLE
 type: docs
 weight: 40
 url: /pl/php-java/manage-ole/
 keywords:
-- Obiekt OLE
+- obiekt OLE
 - Łączenie i osadzanie obiektów
 - dodaj OLE
 - osadź OLE
@@ -25,312 +25,433 @@ keywords:
 - prezentacja
 - PHP
 - Aspose.Slides
-description: "Optymalizuj zarządzanie obiektami OLE w plikach PowerPoint i OpenDocument przy użyciu Aspose.Slides dla PHP poprzez Java. Osadzaj, aktualizuj i eksportuj zawartość OLE bezproblemowo."
+description: "Osadzaj pliki, łącz skoroszyty Excel, aktualizuj podglądy OLE i wyodrębniaj osadzone pliki z prezentacji PowerPoint przy użyciu Aspose.Slides for PHP via Java."
 ---
 ## **Wprowadzenie**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) pozwala slajdowi PowerPoint zawierać obiekt utworzony w innej aplikacji, na przykład wykres z skoroszytu Excel. Osadzony obiekt przechowuje swoje dane w prezentacji. Obiekt połączony odnosi się do zewnętrznego pliku.
 
-OLE (Object Linking & Embedding) to technologia firmy Microsoft, która umożliwia umieszczanie danych i obiektów utworzonych w jednej aplikacji w innej aplikacji za pomocą łączenia lub osadzania. 
+PowerPoint może wyświetlać obiekt jako ikonę lub pokazać podgląd jego zawartości. Dwukrotne kliknięcie obiektu aktywuje go do edycji, gdy dostępna jest powiązana aplikacja. [Aspose.Slides for PHP via Java](https://products.aspose.com/slides/php-java/) reprezentuje zarówno osadzone, jak i połączone obiekty jako [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Dodawanie ramek obiektów OLE do slajdów**
 
-Rozważmy wykres utworzony w programie MS Excel. Wykres jest następnie umieszczany na slajdzie PowerPoint. Ten wykres z Excela jest traktowany jako obiekt OLE. 
-
-- Obiekt OLE może pojawić się jako ikona. W takim przypadku, po dwukrotnym kliknięciu ikony, wykres otwiera się w powiązanej aplikacji (Excel), lub zostaniesz poproszony o wybranie aplikacji do otwarcia lub edycji obiektu.
-- Obiekt OLE może wyświetlać swoją rzeczywistą zawartość, taką jak zawartość wykresu. W takim przypadku wykres jest aktywowany w PowerPoint, ładuje się interfejs wykresu i możesz modyfikować dane wykresu w PowerPoint.
-
-[Aspose.Slides for PHP via Java](https://products.aspose.com/slides/php-java/) pozwala wstawiać obiekty OLE do slajdów jako ramki obiektów OLE ([OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/)).
-
-## **Dodaj ramki obiektów OLE do slajdów**
-
-Zakładając, że już utworzyłeś wykres w programie Microsoft Excel i chcesz osadzić go na slajdzie jako ramkę obiektu OLE przy użyciu Aspose.Slides for PHP via Java, możesz zrobić to w ten sposób:
-
-1. Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/).
-1. Uzyskaj odwołanie do slajdu za pomocą jego indeksu.
-1. Odczytaj plik Excel jako tablicę bajtów.
-1. Dodaj [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) do slajdu, zawierającego tablicę bajtów i inne informacje o obiekcie OLE.
-1. Zapisz zmodyfikowaną prezentację jako plik PPTX.
-
-W poniższym przykładzie dodaliśmy wykres z pliku Excel do slajdu jako ramkę obiektu OLE przy użyciu Aspose.Slides for PHP via Java. **Uwaga** że konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/) przyjmuje rozszerzenie obiektu, które ma być osadzone, jako drugi parametr. To rozszerzenie pozwala PowerPoint prawidłowo interpretować typ pliku i wybrać odpowiednią aplikację do otwarcia tego obiektu OLE.
+Aby osadzić skoroszyt Excel z wykresem, przekaż bajty skoroszytu i rozszerzenie `xlsx` do [OleEmbeddedDataInfo](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/). Rozszerzenie identyfikuje typ pliku, aby PowerPoint mógł wybrać odpowiednią aplikację. W tym przykładzie, [addOleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addOleObjectFrame) umieszcza skoroszyt na pierwszym slajdzie i dopasowuje rozmiar ramki, aby pokryła slajd.
 
 ```php
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation();
-$slideSize = $presentation->getSlideSize()->getSize();
-$slide = $presentation->getSlides()->get_Item(0);
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+    $slideSize = $presentation->getSlideSize()->getSize();
 
-// Przygotuj dane dla obiektu OLE.
-$fileData = file_get_contents("book.xlsx");
-$dataInfo = new OleEmbeddedDataInfo($fileData, "xlsx");
+    $files = new JavaClass("java.nio.file.Files");
+    $workbookFile = new Java("java.io.File", "book.xlsx");
+    $workbookBytes = $files->readAllBytes($workbookFile->toPath());
+    $data = new OleEmbeddedDataInfo($workbookBytes, "xlsx");
+    $slide->getShapes()->addOleObjectFrame(0, 0, $slideSize->getWidth(), $slideSize->getHeight(), $data);
 
-// Dodaj ramkę obiektu OLE do slajdu.
-$slide->getShapes()->addOleObjectFrame(0, 0, $slideSize->getWidth(), $slideSize->getHeight(), $dataInfo);
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-### **Dodaj połączone ramki obiektów OLE**
+### **Dodawanie połączonych ramek obiektów OLE**
 
-Aspose.Slides for PHP via Java pozwala dodać [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) bez osadzania danych, a jedynie za pomocą linku do pliku.
-
-Ten kod PHP pokazuje, jak dodać [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) z połączonym plikiem Excel do slajdu:
+Przeciążona wersja połączona metody [addOleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addOleObjectFrame) przyjmuje identyfikator klasy OLE oraz ścieżkę do pliku źródłowego. Tutaj `Excel.Sheet.12` identyfikuje skoroszyt Excel. Przykład umieszcza ramkę o wymiarach 200 × 150 punktów, 20 punktów od górnej i lewej krawędzi pierwszego slajdu. Skoroszyt musi pozostawać dostępny pod zapisaną ścieżką, aby PowerPoint mógł go otworzyć.
 
 ```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation();
-$slide = $presentation->getSlides()->get_Item(0);
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
 
-// Dodaj ramkę obiektu OLE z połączonym plikiem Excel.
-$slide->getShapes()->addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    $workbookPath = realpath("book.xlsx");
+    if ($workbookPath === false) {
+        echo "Cannot locate book.xlsx." . PHP_EOL;
+        return;
+    }
+    $slide->getShapes()->addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", $workbookPath);
 
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **Dostęp do ramek obiektów OLE**
 
-Jeśli obiekt OLE jest już osadzony w slajdzie, możesz łatwo go znaleźć lub uzyskać dostęp w ten sposób:
-
-1. Załaduj prezentację z osadzonym obiektem OLE, tworząc instancję klasy [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/).
-2. Uzyskaj odwołanie do slajdu, używając jego indeksu.
-3. Uzyskaj dostęp do kształtu [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/). W naszym przykładzie użyliśmy wcześniej utworzonego pliku PPTX, który ma tylko jeden kształt na pierwszym slajdzie.
-4. Po uzyskaniu dostępu do ramki obiektu OLE, możesz wykonać na niej dowolną operację.
-
-W poniższym przykładzie dostęp do ramki obiektu OLE (obiekt wykresu Excel osadzony w slajdzie) oraz jego danych plikowych jest uzyskany.
+Użyj [getEmbeddedData](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getEmbeddedData), aby odczytać plik przechowywany w osadzonej ramce OLE. Ten przykład sprawdza pierwszy kształt na pierwszym slajdzie i wypisuje rozszerzenie pliku oraz liczbę bajtów, gdy dostępne są osadzone dane.
 
 ```php
+use aspose\slides\Presentation;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$shape = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-    $oleFrame = $shape;
-    
-    // Pobierz dane osadzonego pliku.
-    $fileData = $oleFrame->getEmbeddedData()->getEmbeddedFileData();
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
 
-    // Pobierz rozszerzenie osadzonego pliku.
-    $fileExtension = $oleFrame->getEmbeddedData()->getEmbeddedFileExtension();
+    $data = $frame->getEmbeddedData();
+    $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+    $array = new JavaClass("java.lang.reflect.Array");
+    if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+        echo "The frame contains no embedded file data." . PHP_EOL;
+        return;
+    }
 
-    // ...
+    printf("Embedded file extension: %s, size: %d bytes.\n", $data->getEmbeddedFileExtension(), java_values($array->getLength($bytes)));
+} finally {
+    $presentation->dispose();
 }
 ```
 
-### **Uzyskaj dostęp do właściwości połączonej ramki obiektu OLE**
+### **Dostęp do właściwości połączonych ramek obiektów OLE**
 
-Aspose.Slides umożliwia dostęp do właściwości połączonej ramki obiektu OLE.
-
-Ten kod PHP pokazuje, jak sprawdzić, czy obiekt OLE jest połączony, a następnie uzyskać ścieżkę do połączonego pliku:
+Dla połączonej ramki, [isObjectLink](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#isObjectLink) zwraca true, a [getLinkPathLong](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getLinkPathLong) identyfikuje plik źródłowy. Przykład wypisuje zapisaną ścieżkę dla pierwszego kształtu na pierwszym slajdzie. Prezentacja PPT może również przechowywać ścieżkę względną, którą przykład odczytuje za pomocą [getLinkPathRelative](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getLinkPathRelative) i wypisuje, gdy jest dostępna.
 
 ```php
+use aspose\slides\Presentation;
+
 $presentation = new Presentation("sample.ppt");
-$slide = $presentation->getSlides()->get_Item(0);
-$shape = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-    $oleFrame = $shape;
-
-    // Sprawdź, czy obiekt OLE jest połączony.
-    if (java_values($oleFrame->isObjectLink()) != 0) {
-        // Wypisz pełną ścieżkę do połączonego pliku.
-        echo "OLE object frame is linked to: " . $oleFrame->getLinkPathLong() . PHP_EOL;
-
-        // Wypisz względną ścieżkę do połączonego pliku, jeśli istnieje.
-        // Tylko prezentacje PPT mogą zawierać względną ścieżkę.
-        $relativePath = java_values($oleFrame->getLinkPathRelative());
-        if (!is_null($relativePath) && $relativePath !== "") {
-            echo "OLE object frame relative path: " . $oleFrame->getLinkPathRelative() . PHP_EOL;
-        }
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
     }
-}
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || !java_values($frame->isObjectLink())) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
 
-$presentation->dispose();
+    echo "Linked file: " . $frame->getLinkPathLong() . PHP_EOL;
+    $relativePath = java_values($frame->getLinkPathRelative());
+    if ($relativePath !== null && $relativePath !== "") {
+        echo "Relative path: " . $relativePath . PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **Zmień dane obiektu OLE**
+## **Zmiana danych obiektu OLE**
 
 {{% alert color="info" title="Note" %}}
-
-W tej sekcji poniższy przykład kodu używa [Aspose.Cells for PHP via Java](https://docs.aspose.com/cells/php-java/).
-
+Ten przykład używa [Aspose.Cells for PHP via Java](https://docs.aspose.com/cells/php-java/) do edycji osadzonego skoroszytu.
 {{% /alert %}}
 
-1. Załaduj prezentację z osadzonym obiektem OLE, tworząc instancję klasy [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/).
-2. Uzyskaj odwołanie do slajdu przez jego indeks.
-3. Uzyskaj dostęp do kształtu [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/). W naszym przykładzie użyliśmy wcześniej utworzonego pliku PPTX, który ma jeden kształt na pierwszym slajdzie.
-4. Po uzyskaniu dostępu do ramki obiektu OLE, możesz wykonać na niej dowolną operację.
-5. Utwórz obiekt `Workbook` i uzyskaj dostęp do danych OLE.
-6. Uzyskaj dostęp do żądanej `Worksheet` i zmodyfikuj dane.
-7. Zapisz zaktualizowany `Workbook` w strumieniu.
-8. Zmień dane obiektu OLE ze strumienia.
-
-W poniższym przykładzie uzyskuje się dostęp do ramki obiektu OLE (obiekt wykresu Excel osadzony w slajdzie) i modyfikuje jego dane plikowe, aby zaktualizować dane wykresu.
+Przykład oczekuje osadzonego skoroszytu XLSX w pierwszym kształcie na pierwszym slajdzie. Otwiera skoroszyt z pamięci, zapisuje etykietę i trzy wartości w komórkach E1:E4 na pierwszym arkuszu i zapisuje skoroszyt z powrotem do pamięci w formacie XLSX. [setEmbeddedData](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setEmbeddedData) zastępuje dane przechowywane w ramce, aby edytowane komórki były dostępne po otwarciu osadzonego skoroszytu.
 
 ```php
+use aspose\cells\FileFormatType;
+use aspose\cells\Workbook;
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$shape = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-    $oleFrame = $shape;
-
-    $oleStream = new Java("java.io.ByteArrayInputStream", $oleFrame->getEmbeddedData()->getEmbeddedFileData());
-
-    // Odczytaj dane obiektu OLE jako obiekt Workbook.
-    $workbook = new Workbook($oleStream);
-
-    $newOleStream = new Java("java.io.ByteArrayOutputStream");
-
-    // Modyfikuj dane skoroszytu.
-    $workbook->getWorksheets()->get(0)->getCells()->get(0, 4)->putValue("E");
-    $workbook->getWorksheets()->get(0)->getCells()->get(1, 4)->putValue(12);
-    $workbook->getWorksheets()->get(0)->getCells()->get(2, 4)->putValue(14);
-    $workbook->getWorksheets()->get(0)->getCells()->get(3, 4)->putValue(15);
-
-    $fileOptions = new OoxmlSaveOptions(SaveFormat::XLSX);
-    $workbook->save($newOleStream, $fileOptions);
-
-    // Zmień dane obiektu ramki OLE.
-    $newData = new OleEmbeddedDataInfo($newOleStream->toByteArray(), $oleFrame->getEmbeddedData()->getEmbeddedFileExtension());
-    $oleFrame->setEmbeddedData($newData);
-
-    $newOleStream->close();
-    $oleStream->close();
-}
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-## **Osadź inne typy plików w slajdach**
-
-Oprócz wykresów Excel, Aspose.Slides for PHP via Java umożliwia osadzanie innych typów plików w slajdach. Na przykład możesz wstawić pliki HTML, PDF i ZIP jako obiekty. Gdy użytkownik dwukrotnie kliknie wstawiony obiekt, otwiera się on automatycznie w odpowiednim programie, lub użytkownik jest proszony o wybranie odpowiedniego programu do otworzenia go.
-
-Ten kod PHP pokazuje, jak osadzić HTML i ZIP w slajdzie:
-
-```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-
-$htmlData = file_get_contents("sample.html");
-$htmlDataInfo = new OleEmbeddedDataInfo($htmlData, "html");
-$htmlOleFrame = $slide->getShapes()->addOleObjectFrame(150, 120, 50, 50, $htmlDataInfo);
-$htmlOleFrame->setObjectIcon(true);
-
-$zipData = file_get_contents("sample.zip");
-$zipDataInfo = new OleEmbeddedDataInfo($zipData, "zip");
-$zipOleFrame = $slide->getShapes()->addOleObjectFrame(150, 220, 50, 50, $zipDataInfo);
-$zipOleFrame->setObjectIcon(true);
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-## **Ustaw typy plików dla osadzonych obiektów**
-
-Podczas pracy z prezentacjami może zajść potrzeba zamiany starych obiektów OLE na nowe lub zastąpienia nieobsługiwanego obiektu OLE obsługiwanym. Aspose.Slides for PHP via Java umożliwia ustawienie typu pliku dla osadzonego obiektu, co pozwala zaktualizować dane ramki OLE lub jej rozszerzenie.
-
-Ten kod PHP pokazuje, jak ustawić typ pliku dla osadzonego obiektu OLE na `zip`:
-
-```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$oleFrame = $slide->getShapes()->get_Item(0);
-
-$fileExtension = $oleFrame->getEmbeddedData()->getEmbeddedFileExtension();
-$fileData = $oleFrame->getEmbeddedData()->getEmbeddedFileData();
-
-echo "Current embedded file extension is: " . $fileExtension . PHP_EOL;
-
-// Zmień typ pliku na ZIP.
-$oleFrame->setEmbeddedData(new OleEmbeddedDataInfo($fileData, "zip"));
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-## **Ustaw obrazy ikon i tytuły dla osadzonych obiektów**
-
-Po osadzeniu obiektu OLE, automatycznie dodawany jest podgląd składający się z obrazu ikony. Ten podgląd jest tym, co użytkownicy widzą przed dostępem lub otwarciem obiektu OLE. Jeśli chcesz użyć konkretnego obrazu i tekstu jako elementów podglądu, możesz ustawić obraz ikony i tytuł przy użyciu Aspose.Slides for PHP via Java.
-
-Ten kod PHP pokazuje, jak ustawić obraz ikony i tytuł dla osadzonego obiektu:
-
-```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$oleFrame = $slide->getShapes()->get_Item(0);
-
-// Dodaj obraz do zasobów prezentacji.
-$imageData = file_get_contents("image.png");
-$oleImage = $presentation->getImages()->addImage($imageData);
-
-// Ustaw tytuł i obraz dla podglądu OLE.
-$oleFrame->setSubstitutePictureTitle("My title");
-$oleFrame->getSubstitutePictureFormat()->getPicture()->setImage($oleImage);
-$oleFrame->setObjectIcon(true);
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-## **Zapobiegaj zmianie rozmiaru i przemieszczeniu ramki obiektu OLE**
-
-Po dodaniu połączonego obiektu OLE do slajdu prezentacji, przy otwieraniu prezentacji w PowerPoint może pojawić się komunikat z prośbą o zaktualizowanie linków. Kliknięcie przycisku „Update Links” może zmienić rozmiar i pozycję ramki obiektu OLE, ponieważ PowerPoint aktualizuje dane z połączonego obiektu OLE i odświeża podgląd obiektu. Aby zapobiec wyświetlaniu takiego komunikatu, wywołaj metodę [setUpdateAutomatic](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) klasy [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) z wartością `false`:
-
-```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$oleFrame = $slide->getShapes()->get_Item(0);
-
-$oleFrame->setUpdateAutomatic(false);
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-## **Wyodrębnij osadzone pliki**
-
-Aspose.Slides for PHP via Java umożliwia wyodrębnienie plików osadzonych w slajdach jako obiekty OLE w następujący sposób:
-
-1. Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/), zawierającej obiekty OLE, które chcesz wyodrębnić.
-2. Iteruj przez wszystkie kształty w prezentacji i uzyskaj dostęp do kształtów [OLEObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/).
-3. Uzyskaj dostęp do danych osadzonych plików z ramek OLE i zapisz je na dysku.
-
-Ten kod PHP pokazuje, jak wyodrębnić pliki osadzone w slajdzie jako obiekty OLE:
-
-```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-
-$shapeCount = java_values($slide->getShapes()->size());
-for ($index = 0; $index < $shapeCount; $index++) {
-    $shape = $slide->getShapes()->get_Item($index);
-
-    if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-        $oleFrame = $shape;
-
-        $fileData = $oleFrame->getEmbeddedData()->getEmbeddedFileData();
-        $fileExtension = $oleFrame->getEmbeddedData()->getEmbeddedFileExtension();
-
-        $filePath = "OLE_object_" . $index . $fileExtension;
-        file_put_contents($filePath, $fileData);
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
     }
-}
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
 
-$presentation->dispose();
+    $data = $frame->getEmbeddedData();
+    $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+    $array = new JavaClass("java.lang.reflect.Array");
+    if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+        echo "The frame contains no embedded file data." . PHP_EOL;
+        return;
+    }
+
+    $extension = (string) $data->getEmbeddedFileExtension();
+    if (!in_array(strtolower($extension), ["xlsx", ".xlsx"], true)) {
+        echo "The embedded file is not an XLSX workbook." . PHP_EOL;
+        return;
+    }
+
+    $input = new Java("java.io.ByteArrayInputStream", $bytes);
+    $workbook = new Workbook($input);
+    try {
+        $cells = $workbook->getWorksheets()->get(0)->getCells();
+        $cells->get("E1")->putValue("E");
+        $cells->get("E2")->putValue(12);
+        $cells->get("E3")->putValue(14);
+        $cells->get("E4")->putValue(15);
+
+        $output = new Java("java.io.ByteArrayOutputStream");
+        $workbook->save($output, FileFormatType::XLSX);
+        $updatedBytes = $output->toByteArray();
+        $updatedData = new OleEmbeddedDataInfo($updatedBytes, "xlsx");
+        $frame->setEmbeddedData($updatedData);
+    } finally {
+        $workbook->dispose();
+    }
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Osadzanie innych typów plików na slajdach**
+
+Możesz również osadzać dokumenty HTML, pliki PDF i archiwa ZIP. Ten przykład używa [addOleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addOleObjectFrame) do umieszczenia dokumentu HTML i archiwum ZIP w osobnych ramkach na pierwszym slajdzie. Wywołanie [setObjectIcon](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setObjectIcon) z wartością `true` wyświetla każdy plik jako ikonę, którą czytelnik może dwukrotnie kliknąć, aby otworzyć w powiązanej aplikacji.
+
+```php
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+    $files = new JavaClass("java.nio.file.Files");
+
+    $htmlFile = new Java("java.io.File", "sample.html");
+    $htmlBytes = $files->readAllBytes($htmlFile->toPath());
+    $htmlData = new OleEmbeddedDataInfo($htmlBytes, "html");
+    $htmlFrame = $slide->getShapes()->addOleObjectFrame(150, 120, 50, 50, $htmlData);
+    $htmlFrame->setObjectIcon(true);
+
+    $zipFile = new Java("java.io.File", "sample.zip");
+    $zipBytes = $files->readAllBytes($zipFile->toPath());
+    $zipData = new OleEmbeddedDataInfo($zipBytes, "zip");
+    $zipFrame = $slide->getShapes()->addOleObjectFrame(150, 220, 50, 50, $zipData);
+    $zipFrame->setObjectIcon(true);
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Ustawianie typów plików dla osadzonych obiektów**
+
+Rozszerzenie w [OleEmbeddedDataInfo](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/) opisuje format dostarczonych bajtów. Jeśli pierwszy kształt na pierwszym slajdzie już zawiera archiwum ZIP z nieprawidłowym rozszerzeniem, użyj [setEmbeddedData](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setEmbeddedData), aby poprawić jego typ. Przykład wypisuje bieżące rozszerzenie i zapisuje te same bajty archiwum z rozszerzeniem `zip`.
+
+```php
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+
+    $data = $frame->getEmbeddedData();
+    $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+    $array = new JavaClass("java.lang.reflect.Array");
+    if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+        echo "The frame contains no embedded file data." . PHP_EOL;
+        return;
+    }
+
+    echo "Current embedded file extension: " . $data->getEmbeddedFileExtension() . PHP_EOL;
+    $archiveData = new OleEmbeddedDataInfo($bytes, "zip");
+    $frame->setEmbeddedData($archiveData);
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Ustawianie obrazów ikon i tytułów dla osadzonych obiektów**
+
+Aby dostosować ikonę dla osadzonego obiektu, przypisz obraz z kolekcji obrazów prezentacji poprzez format obrazu zwrócony przez [getSubstitutePictureFormat](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat), i ustaw podpis przy pomocy [setSubstitutePictureTitle](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). Przykład używa obrazu PNG dla pierwszego kształtu na pierwszym slajdzie i wywołuje [setObjectIcon](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setObjectIcon) z wartością `true`, aby wyświetlić ikonę i podpis.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+
+    $files = new JavaClass("java.nio.file.Files");
+    $imageFile = new Java("java.io.File", "image.png");
+    $imageBytes = $files->readAllBytes($imageFile->toPath());
+    $iconImage = $presentation->getImages()->addImage($imageBytes);
+    $frame->setObjectIcon(true);
+    $frame->getSubstitutePictureFormat()->getPicture()->setImage($iconImage);
+    $frame->setSubstitutePictureTitle("Embedded workbook");
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Zapobieganie zmianie rozmiaru i położenia ramki obiektu OLE**
+
+Gdy PowerPoint odświeża podgląd połączonego obiektu, ramka może przemieścić się lub zmienić rozmiar. Wywołaj [setUpdateAutomatic](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) z wartością `false`, aby żądać ręcznych aktualizacji dla tego łącza. Przykład stosuje to ustawienie do pierwszego kształtu na pierwszym slajdzie, gdy jest to połączona ramka OLE.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || !java_values($frame->isObjectLink())) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
+
+    $frame->setUpdateAutomatic(false);
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Wydobywanie osadzonych plików**
+
+Użyj [getEmbeddedFileData](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData), aby wyodrębnić oryginalne bajty oraz [getEmbeddedFileExtension](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension), aby nazwać wynik. Ten przykład przegląda kształty najwyższego poziomu na pierwszym slajdzie, pomija połączone obiekty i zapisuje każdy osadzony plik do bieżącego katalogu. Indeks kształtu rozróżnia pliki o tym samym rozszerzeniu.
+
+```php
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $extracted = 0;
+    $shapeCount = java_values($shapes->size());
+    $array = new JavaClass("java.lang.reflect.Array");
+    for ($index = 0; $index < $shapeCount; $index++) {
+        $frame = $shapes->get_Item($index);
+        if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+            continue;
+        }
+
+        $data = $frame->getEmbeddedData();
+        $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+        if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+            printf("Shape %d contains no embedded file data.\n", $index);
+            continue;
+        }
+
+        $extension = (string) java_values($data->getEmbeddedFileExtension());
+        $suffix = ltrim($extension, ".");
+        $fileName = "OLE_object_" . $index . ($suffix === "" ? "" : "." . $suffix);
+        $output = new Java("java.io.FileOutputStream", $fileName);
+        try {
+            $output->write($bytes);
+        } finally {
+            $output->close();
+        }
+        $extracted++;
+    }
+
+    printf("Extracted %d embedded files.\n", $extracted);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Lista osadzonych i połączonych obiektów OLE**
+
+Metoda [getObjectProgId](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getObjectProgId) identyfikuje typ obiektu OLE powiązanego z aplikacją. Na przykład `Word.Document.12` identyfikuje dokument Word. Rozszerzenie pliku osadzonego jest oddzielną wartością. Sam ProgID nie może potwierdzić formatu ani ważności przechowywanych danych.
+
+Przykład przegląda każdy slajd w `sample.pptx` i podąża za [GroupShape::getShapes](https://reference.aspose.com/slides/php-java/aspose.slides/groupshape/#getShapes) w głąb zagnieżdżonych grup. Dla każdej [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/), wypisuje numer slajdu, [shape name](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#isObjectLink), oraz oryginalny ProgID. Nieznany ProgID wyświetlany jest tak, jak jest zapisany. Pusty ProgID pozostawia ostatnią kolumnę pustą. Przykład odczytuje jedynie metadane, bez wydobywania, otwierania lub aktywowania zawartości OLE.
+
+```php
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $reportObjects = function ($shapes, $slideNumber) use (&$reportObjects) {
+        $shapeCount = java_values($shapes->size());
+        for ($i = 0; $i < $shapeCount; $i++) {
+            $shape = $shapes->get_Item($i);
+            if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
+                $progId = java_values($shape->getObjectProgId());
+                $linked = java_values($shape->isObjectLink());
+                printf("%d | %s | %s | %s\n", $slideNumber, $shape->getName(), $linked ? "true" : "false", $progId ?? "");
+            } elseif (java_instanceof($shape, new JavaClass("com.aspose.slides.GroupShape"))) {
+                $reportObjects($shape->getShapes(), $slideNumber);
+            }
+        }
+    };
+
+    echo "Slide | Shape | IsObjectLink | ObjectProgId" . PHP_EOL;
+    $slides = $presentation->getSlides();
+    $slideCount = java_values($slides->size());
+    for ($i = 0; $i < $slideCount; $i++) {
+        $slide = $slides->get_Item($i);
+        $reportObjects($slide->getShapes(), java_values($slide->getSlideNumber()));
+    }
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **FAQ**
 
-**Czy zawartość OLE będzie renderowana przy eksportowaniu slajdów do PDF/obrazów?**
+**Co pojawia się po wyeksportowaniu obiektu OLE do PDF lub obrazu?**
 
-To, co jest widoczne na slajdzie, jest renderowane — ikona/obraz zastępczy (podgląd). „żywa” zawartość OLE nie jest wykonywana podczas renderowania. W razie potrzeby ustaw własny obraz podglądu, aby zapewnić oczekiwany wygląd w wyeksportowanym PDF.  
-Aby także zachować osadzony plik jako załącznik PDF, wywołaj [setIncludeOleData](https://reference.aspose.com/slides/php-java/aspose.slides/pdfoptions/#setIncludeOleData) z wartością `true`. Ta opcja jest domyślnie wyłączona. Przykład i instrukcje sprawdzania załącznika znajdziesz w [Zachowaj osadzone pliki OLE jako załączniki PDF](/slides/pl/php-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Eksport wyświetla ikonę lub obraz podglądu widoczny na slajdzie. Aby kontrolować jego wygląd, ustaw niestandardowy podgląd przed eksportem. Aby dołączyć osadzony plik jako załącznik PDF, wywołaj [PdfOptions::setIncludeOleData](https://reference.aspose.com/slides/php-java/aspose.slides/pdfoptions/#setIncludeOleData) z wartością `true`. Opcja ta jest domyślnie wyłączona. Zobacz [Zachowaj osadzone pliki OLE jako załączniki PDF](/slides/pl/php-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-**Jak mogę zablokować obiekt OLE na slajdzie, aby użytkownicy nie mogli go przemieszczać/edytować w PowerPoint?**
+**Jak mogę zapobiec przypadkowym zmianom ramki OLE w PowerPoint?**
 
-Zablokuj kształt: Aspose.Slides udostępnia blokady na poziomie kształtu. Nie jest to szyfrowanie, ale skutecznie zapobiega przypadkowym edycjom i przemieszczaniu.
+Zastosuj [blokady na poziomie kształtu](/slides/pl/php-java/applying-protection-to-presentation/), aby ograniczyć działania takie jak przemieszczanie lub zmiana rozmiaru ramki.
 
-**Czy względne ścieżki dla połączonych obiektów OLE będą zachowane w formacie PPTX?**
+**Dlaczego połączony obiekt Excel przemieszcza się lub zmienia rozmiar po otwarciu prezentacji?**
 
-W formacie PPTX informacje o „względnej ścieżce” nie są dostępne — tylko pełna ścieżka. Ścieżki względne występują w starszym formacie PPT. Dla przenośności lepiej używać niezawodnych ścieżek bezwzględnych/dostępnych URI lub osadzania.
+PowerPoint może odświeżać podgląd, używając wymiarów zakresu połączonego arkusza. Aby zachować spójne wymiary, dopasuj ramkę do zakresu lub skaluj zakres do stałej ramki i zapewnij pasujący podgląd. Zobacz [Rozwiązanie dotyczące zmiany rozmiaru arkusza](/slides/pl/php-java/working-solution-for-worksheet-resizing/).
+
+**Czy prezentacja PPTX może przechowywać względną ścieżkę dla połączonego obiektu OLE?**
+
+Ścieżka względna jest dostępna tylko w starszym formacie PPT. Dla PPTX użyj pełnej ścieżki, do której odbiorcy mają dostęp, lub osadź plik w prezentacji.

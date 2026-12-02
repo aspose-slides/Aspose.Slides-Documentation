@@ -1,109 +1,147 @@
 ---
-title: PHP에서 프레젠테이션에 선 모양 추가
+title: PHP에서 프레젠테이션에 선 도형을 추가
 linktitle: 선
 type: docs
 weight: 50
-url: /ko/php-java/Line/
+url: /ko/php-java/line/
+aliases:
+  - /ko/php-java/Line/
 keywords:
 - 선
 - 선 만들기
 - 선 추가
 - 일반 선
 - 선 구성
-- 선 사용자 지정
+- 선 사용자 정의
 - 대시 스타일
 - 화살표 머리
 - PowerPoint
 - 프레젠테이션
 - PHP
 - Aspose.Slides
-description: "Aspose.Slides for PHP via Java를 사용하여 PowerPoint 프레젠테이션에서 선 서식을 조작하는 방법을 학습합니다. 속성, 메서드 및 예제를 확인하세요."
+description: "Aspose.Slides for PHP via Java를 사용하여 PHP에서 PowerPoint 슬라이드에 수평선과 화살표를 추가합니다. 선 너비, 대시 패턴, 색상 및 화살표 머리를 사용자 정의할 수 있습니다."
 ---
 ## **개요**
 
-Aspose.Slides를 사용하면 프로그래밍 방식으로 PowerPoint 슬라이드에 선 모양을 추가할 수 있습니다. 이 문서에서는 간단한 선을 만드는 방법과 선을 화살표처럼 표시하도록 사용자 지정하는 방법을 보여줍니다.
-
-슬라이드에 선 모양을 추가하고, 시각적 모양을 조정한 뒤, 업데이트된 프레젠테이션을 저장하는 방법을 배웁니다. 예제에서는 스타일, 너비, 대시 패턴, 화살표 머리 옵션 및 채우기 색상과 같은 실용적인 선 서식 설정에 중점을 둡니다.
+Aspose.Slides for PHP via Java를 사용하면 PHP에서 PowerPoint 슬라이드에 선을 그리고 서식을 지정할 수 있습니다. 아래 예제에서는 동일한 가로선을 사용하여 위치와 길이가 설정되는 방식과 스트로크 및 화살표 머리 모양이 외관을 어떻게 변경하는지 보여줍니다.
 
 ## **일반 선 만들기**
 
-선택한 슬라이드에 간단한 일반 선을 추가하려면 다음 단계를 따르십시오:
-
-- Presentation 클래스의 인스턴스를 생성합니다.([Presentation](https://reference.aspose.com/slides/ko/php-java/aspose.slides/Presentation))
-- 인덱스를 사용하여 슬라이드의 참조를 가져옵니다.
-- ShapeCollection 객체가 제공하는 [addAutoShape](https://reference.aspose.com/slides/ko/php-java/aspose.slides/shapecollection/#addAutoShape) 메서드를 사용하여 Line 유형의 AutoShape를 추가합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
-
-아래 예제에서는 프레젠테이션의 첫 번째 슬라이드에 선을 추가했습니다.
+첫 번째 슬라이드에 선을 그리려면 [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape)와 [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line)을 사용합니다. 선은 왼쪽 가장자리에서 50포인트, 위쪽에서 150포인트 떨어진 지점에서 시작합니다. 너비 300포인트와 높이 0으로 설정하면 오른쪽으로 가로로 뻗게 됩니다.
 
 ```php
-  # PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-  $pres = new Presentation();
-  try {
-    # 첫 번째 슬라이드를 가져옵니다
-    $sld = $pres->getSlides()->get_Item(0);
-    # 라인 유형의 AutoShape를 추가합니다
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # PPTX를 디스크에 저장합니다
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **화살표 모양 선 만들기**
 
-Aspose.Slides for PHP via Java은 개발자가 선의 일부 속성을 구성하여 더 매력적으로 보이게 할 수도 있습니다. 선을 화살표처럼 보이게 몇 가지 속성을 구성해 보겠습니다. 다음 단계를 따르세요:
-
-- Presentation 클래스의 인스턴스를 생성합니다.([Presentation](https://reference.aspose.com/slides/ko/php-java/aspose.slides/Presentation))
-- 인덱스를 사용하여 슬라이드의 참조를 가져옵니다.
-- ShapeCollection 객체가 제공하는 [addAutoShape](https://reference.aspose.com/slides/ko/php-java/aspose.slides/shapecollection/#addAutoShape) 메서드를 사용하여 Line 유형의 AutoShape를 추가합니다.
-- Aspose.Slides for PHP via Java에서 제공하는 스타일 중 하나로 [Line Style](https://reference.aspose.com/slides/ko/php-java/aspose.slides/LineStyle)을 설정합니다.
-- 선의 너비를 설정합니다.
-- Aspose.Slides for PHP via Java에서 제공하는 스타일 중 하나로 선의 [Dash Style](https://reference.aspose.com/slides/ko/php-java/aspose.slides/LineDashStyle)을 설정합니다.
-- 선의 시작점에 대한 [Arrow Head Style](https://reference.aspose.com/slides/ko/php-java/aspose.slides/LineArrowheadStyle) 및 [Length](https://reference.aspose.com/slides/ko/php-java/aspose.slides/LineArrowheadLength)을 설정합니다.
-- 선의 끝점에 대한 [Arrow Head Style](https://reference.aspose.com/slides/ko/php-java/aspose.slides/LineArrowheadStyle) 및 [Length](https://reference.aspose.com/slides/ko/php-java/aspose.slides/LineArrowheadLength)을 설정합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+[line format](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat)을 사용하여 선의 스타일을 지정하고 끝점을 독립적으로 설정합니다. 이 예제에서는 짧은 타원이 왼쪽 끝을 표시하고 긴 삼각형 화살표 머리가 오른쪽을 향합니다. 다크 레드 스트로크는 10포인트 두께이며, 얇은 두 줄 사이에 두꺼운 줄이 있고 점선‑대시 패턴이 반복됩니다.
 
 ```php
-  # PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-  $pres = new Presentation();
-  try {
-    # 첫 번째 슬라이드를 가져옵니다
-    $sld = $pres->getSlides()->get_Item(0);
-    # 라인 유형의 AutoShape를 추가합니다
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # 라인에 일부 서식을 적용합니다
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # PPTX를 디스크에 저장합니다
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **FAQ**
+## **화살표 머리 폭 비교**
 
-**일반 선을 커넥터로 변환하여 도형에 “스냅”되게 할 수 있나요?**
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth)은 선의 두께를 포인트 단위로 설정합니다. 각 끝에서는 화살표 머리 스타일이 모양을 결정하고, length가 선을 따라 길이를, width가 선을 가로질러 크기를 정의합니다. [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth)와 [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth)는 각각 [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/)에 정의된 미리 정해진 상대 크기(`Narrow`, `Medium`, `Wide`) 중 하나를 선택합니다. 각 끝에 표시할 화살표 머리 스타일을 선택하십시오. `None`을 사용하면 해당 끝에서 너비 설정이 보이지 않게 됩니다.
 
-아니요. 일반 선([AutoShape](https://reference.aspose.com/slides/ko/php-java/aspose.slides/autoshape/) 중 [Line](https://reference.aspose.com/slides/ko/php-java/aspose.slides/shapetype/) 유형)은 자동으로 커넥터가 되지 않습니다. 도형에 스냅하도록 하려면 전용 [Connector](https://reference.aspose.com/slides/ko/php-java/aspose.slides/connector/) 유형과 연결을 위한 [corresponding APIs](/slides/ko/php-java/connector/)를 사용하십시오.
+이 예제는 중간 길이의 삼각형 화살표 머리를 가진 6포인트 선 네 개를 그립니다. 화살표 머리의 폭만 변경됩니다. 마지막 선은 좁은 시작 화살표 머리와 넓은 끝 화살표 머리를 조합합니다.
 
-**선의 속성이 테마에서 상속되어 최종 값을 파악하기 어려울 때는 어떻게 해야 하나요?**
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
 
-`LineFormatEffectiveData`/`LineFillFormatEffectiveData`를 통해 [효과적인 속성 읽기](/slides/ko/php-java/shape-effective-properties/)를 수행하십시오. 이러한 데이터는 이미 상속 및 테마 스타일을 고려합니다.
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
 
-**선을 편집(이동, 크기 조정)하지 못하도록 잠글 수 있나요?**
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
 
-예. Shapes는 편집 작업을 금지할 수 있는 [잠금 개체](https://reference.aspose.com/slides/ko/php-java/aspose.slides/autoshape/getautoshapelock/)를 제공합니다.
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+위에서 아래로, PowerPoint는 두 개의 좁은 화살표 머리, 두 개의 중간 화살표 머리, 두 개의 넓은 화살표 머리, 그리고 왼쪽에 좁고 오른쪽에 넓은 화살표 머리를 표시합니다.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
+
+## **자주 묻는 질문**
+
+**선이 이동할 때 도형에 계속 부착되게 하려면 어떻게 해야 하나요?**
+
+[Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/)를 사용하고 [그 끝점을 도형에 부착](/slides/ko/php-java/connector/)합니다. 일반 선은 도형이 이동해도 제자리에 유지됩니다.
+
+**테마 설정을 상속한 선의 서식을 PowerPoint가 표시하는 방식을 어떻게 읽을 수 있나요?**
+
+[effective properties](/slides/ko/php-java/shape-effective-properties/)를 읽으십시오. 선 형식에서 [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective)를 호출하여 해결된 스트로크 설정을 읽고, 그 다음 해결된 채우기 설정을 위해 fill format을 읽습니다.
+
+**사용자가 선을 이동하거나 크기를 조정하지 못하도록 차단할 수 있나요?**
+
+예. [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock)을 사용하여 [이동, 크기 조정 또는 둘 다를 잠금](/slides/ko/php-java/applying-protection-to-presentation/)합니다.

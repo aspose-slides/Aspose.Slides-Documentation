@@ -1,5 +1,5 @@
 ---
-title: OLE in Präsentationen mit JavaScript verwalten
+title: Verwalten von OLE-Objekten in Präsentationen mit JavaScript
 linktitle: OLE verwalten
 type: docs
 weight: 40
@@ -13,8 +13,8 @@ keywords:
 - Objekt einbetten
 - Datei hinzufügen
 - Datei einbetten
-- verknüpftes Objekt
-- verknüpfte Datei
+- Verknüpftes Objekt
+- Verknüpfte Datei
 - OLE ändern
 - OLE-Symbol
 - OLE-Titel
@@ -26,350 +26,396 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Optimieren Sie die Verwaltung von OLE-Objekten in PowerPoint- und OpenDocument-Dateien mit Aspose.Slides für Node.js via Java. Betten Sie OLE-Inhalte ein, aktualisieren Sie sie und exportieren Sie sie nahtlos."
+description: "Einbetten von Dateien, Verknüpfen von Excel-Arbeitsmappen, Aktualisieren von OLE-Vorschauen und Extrahieren eingebetteter Dateien aus PowerPoint-Präsentationen mit Aspose.Slides für Node.js via Java."
 ---
-## **Einleitung**
+## **Einführung**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) ermöglicht es, dass eine PowerPoint‑Folie ein in einer anderen Anwendung erstelltes Objekt enthält, z. B. ein Diagramm aus einer Excel‑Arbeitsmappe. Ein eingebettetes Objekt speichert seine Daten in der Präsentation. Ein verknüpftes Objekt verweist auf eine externe Datei.
 
-OLE (Object Linking & Embedding) ist eine Microsoft‑Technologie, die es ermöglicht, Daten und Objekte, die in einer Anwendung erstellt wurden, über Verknüpfung oder Einbettung in einer anderen Anwendung zu platzieren. 
+PowerPoint kann das Objekt als Symbol anzeigen oder eine Vorschau seines Inhalts zeigen. Durch Doppelklicken auf das Objekt wird es zur Bearbeitung aktiviert, sofern die zugehörige Anwendung verfügbar ist. [Aspose.Slides für Node.js via Java](https://products.aspose.com/slides/nodejs-java/) stellt sowohl eingebettete als auch verknüpfte Objekte als ein [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) dar.
 
-{{% /alert %}} 
+## **OLE‑Objekt‑Frames zu Folien hinzufügen**
 
-Betrachten Sie ein in MS Excel erstelltes Diagramm. Das Diagramm wird anschließend in einer PowerPoint‑Folie platziert. Dieses Excel‑Diagramm wird als OLE‑Objekt betrachtet. 
-
-- Ein OLE‑Objekt kann als Symbol angezeigt werden. In diesem Fall wird das Diagramm beim Doppelklick auf das Symbol in der zugehörigen Anwendung (Excel) geöffnet, oder Sie werden aufgefordert, eine Anwendung zum Öffnen oder Bearbeiten des Objekts auszuwählen.
-- Ein OLE‑Objekt kann seine tatsächlichen Inhalte anzeigen, z. B. den Inhalt eines Diagramms. In diesem Fall wird das Diagramm in PowerPoint aktiviert, die Diagrammschnittstelle geladen und Sie können die Diagrammdaten innerhalb von PowerPoint ändern.
-
-[Aspose.Slides für Node.js via Java](https://products.aspose.com/slides/nodejs-java/) ermöglicht das Einfügen von OLE‑Objekten in Folien als OLE‑Objektrahmen ([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)).
-
-## **Hinzufügen von OLE‑Objektrahmen zu Folien**
-
-Angenommen, Sie haben bereits ein Diagramm in Microsoft Excel erstellt und möchten es mit Aspose.Slides für Node.js via Java als OLE‑Objektrahmen in eine Folie einbetten, so geht es:
-
-1. Erstellen Sie eine Instanz der [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) Klasse.
-2. Holen Sie die Referenz einer Folie anhand ihres Index.
-3. Lesen Sie die Excel‑Datei als Byte‑Array.
-4. Fügen Sie das [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) zur Folie hinzu, das das Byte‑Array und weitere Informationen zum OLE‑Objekt enthält.
-5. Schreiben Sie die modifizierte Präsentation als PPTX‑Datei.
-
-Im nachstehenden Beispiel haben wir ein Diagramm aus einer Excel‑Datei als OLE‑Objektrahmen in eine Folie eingefügt, wobei Aspose.Slides für Node.js via Java verwendet wurde.  
-**Hinweis**: Der Konstruktor von [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo) akzeptiert als zweiten Parameter die Erweiterung des einzubettenden Objekts. Diese Erweiterung ermöglicht es PowerPoint, den Dateityp korrekt zu interpretieren und die passende Anwendung zum Öffnen dieses OLE‑Objekts auszuwählen.
+Um eine Excel‑Arbeitsmappe mit einem Diagramm einzubetten, übergeben Sie die Arbeitsmappendaten und die `xlsx`‑Erweiterung an [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/). Die Erweiterung identifiziert den Dateityp, damit PowerPoint die zugehörige Anwendung auswählen kann. In diesem Beispiel fügt [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) die Arbeitsmappe auf der ersten Folie ein und passt die Größe des Rahmens an, um die Folie zu bedecken.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-### **Hinzufügen verknüpfter OLE‑Objektrahmen**
-
-Aspose.Slides für Node.js via Java ermöglicht das Hinzufügen eines [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) ohne Einbetten von Daten, sondern nur mit einem Verweis auf die Datei.
-
-Dieser JavaScript‑Code zeigt, wie Sie ein [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) mit einer verknüpften Excel‑Datei zu einer Folie hinzufügen:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
-
-// Füge einen OLE-Objektrahmen mit einer verknüpften Excel-Datei hinzu.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Zugriff auf OLE‑Objektrahmen**
-
-Wenn ein OLE‑Objekt bereits in einer Folie eingebettet ist, können Sie es auf folgende Weise leicht finden bzw. darauf zugreifen:
-
-1. Laden Sie eine Präsentation mit dem eingebetteten OLE‑Objekt, indem Sie eine Instanz der [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) Klasse erstellen.
-2. Holen Sie die Referenz der Folie mithilfe ihres Index.
-3. Greifen Sie auf die [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)‑Form (Shape) zu. In unserem Beispiel haben wir das zuvor erstellte PPTX verwendet, das nur eine Shape auf der ersten Folie enthält.
-4. Sobald auf den OLE‑Objektrahmen zugegriffen wurde, können Sie beliebige Operationen darauf ausführen.
-
-Im nachstehenden Beispiel wird ein OLE‑Objektrahmen (ein in einer Folie eingebettetes Excel‑Diagramm‑Objekt) sowie dessen Dateidaten abgerufen.
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-const java = require("java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
-
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // Holen Sie die eingebetteten Dateidaten.
-    var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-    // Holen Sie die Erweiterung der eingebetteten Datei.
-    var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-    // ...
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Zugriff auf Eigenschaften verknüpfter OLE‑Objektrahmen**
+### **Verknüpfte OLE‑Objekt‑Frames hinzufügen**
 
-Aspose.Slides ermöglicht den Zugriff auf Eigenschaften verknüpfter OLE‑Objektrahmen.
-
-Dieser JavaScript‑Code zeigt, wie Sie prüfen können, ob ein OLE‑Objekt verknüpft ist, und anschließend den Pfad zur verknüpften Datei ermitteln:
+Die verknüpfte Überladung von [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) nimmt einen OLE‑Klassenbezeichner und den Pfad zur Quelldatei entgegen. Hier identifiziert `Excel.Sheet.12` eine Excel‑Arbeitsmappe. Das Beispiel platziert einen 200 × 150‑Punkt‑Rahmen 20 Punkte vom oberen bzw. linken Rand der ersten Folie. Die Arbeitsmappe muss unter dem gespeicherten Pfad weiterhin zugänglich sein, damit PowerPoint sie öffnen kann.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const path = require("path");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Zugriff auf OLE‑Objekt‑Frames**
+
+Verwenden Sie [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData), um die in einem eingebetteten OLE‑Rahmen gespeicherte Datei zu lesen. Dieses Beispiel prüft die erste Form auf der ersten Folie und gibt die Dateierweiterung sowie die Byte‑Anzahl aus, wenn eingebettete Daten vorhanden sind.
+
+```javascript
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // Überprüfen, ob das OLE-Objekt verknüpft ist.
-    if (oleFrame.isObjectLink()) {
-        // Geben Sie den vollständigen Pfad zur verknüpften Datei aus.
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // Geben Sie den relativen Pfad zur verknüpften Datei aus, falls vorhanden.
-        // Nur PPT-Präsentationen können den relativen Pfad enthalten.
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Ändern von OLE‑Objektdaten**
+### **Eigenschaften verknüpfter OLE‑Objekt‑Frames zugreifen**
 
-{{% alert color="info" title="Note" %}}
+Für einen verknüpften Rahmen gibt [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) true zurück und [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) ermittelt die Quelldatei. Das Beispiel gibt den gespeicherten Pfad für die erste Form auf der ersten Folie aus. Eine PPT‑Präsentation kann zudem einen relativen Pfad speichern, den das Beispiel mit [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) ausliest und bei Vorhandensein ausgibt.
 
-In diesem Abschnitt verwendet das nachstehende Codebeispiel [Aspose.Cells für Java](https://docs.aspose.com/cells/java/).
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **OLE‑Objektdaten ändern**
+
+{{% alert color="info" title="Hinweis" %}}
+Dieses Beispiel verwendet [Aspose.Cells für Java](https://docs.aspose.com/cells/java/), um die eingebettete Arbeitsmappe zu bearbeiten. Legen Sie die Aspose.Cells‑JAR‑Datei im Arbeitsverzeichnis unter dem Namen `aspose-cells.jar` ab, damit das Beispiel sie vor dem Laden von Aspose.Slides zum Klassenpfad hinzufügen kann.
 {{% /alert %}}
 
-Wenn ein OLE‑Objekt bereits in einer Folie eingebettet ist, können Sie das Objekt auf folgende Weise leicht zugreifen und dessen Daten ändern:
-
-1. Laden Sie eine Präsentation mit dem eingebetteten OLE‑Objekt, indem Sie eine Instanz der [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) Klasse erstellen.
-2. Holen Sie die Referenz der Folie über ihren Index.
-3. Greifen Sie auf die OLE‑Objektrahmen‑Shape zu. In unserem Beispiel haben wir das zuvor erstellte PPTX verwendet, das eine Shape auf der ersten Folie enthält.
-4. Sobald auf den OLE‑Objektrahmen zugegriffen wurde, können Sie beliebige Operationen darauf ausführen.
-5. Erstellen Sie ein `Workbook`‑Objekt und greifen Sie auf die OLE‑Daten zu.
-6. Greifen Sie auf das gewünschte `Worksheet` zu und ändern Sie die Daten.
-7. Speichern Sie das aktualisierte `Workbook` in einem Stream.
-8. Ändern Sie die OLE‑Objektdaten aus dem Stream.
-
-Im nachstehenden Beispiel wird ein OLE‑Objektrahmen (ein in einer Folie eingebettetes Excel‑Diagramm‑Objekt) abgerufen, und dessen Dateidaten werden geändert, um die Diagrammdaten zu aktualisieren.
+Das Beispiel erwartet eine eingebettete XLSX‑Arbeitsmappe in der ersten Form auf der ersten Folie. Es öffnet die Arbeitsmappe aus dem Speicher, schreibt ein Beschriftungsfeld und drei Werte in die Zellen E1:E4 des ersten Arbeitsblatts und speichert die Arbeitsmappe wieder im Speicher im XLSX‑Format. [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) ersetzt die im Rahmen gespeicherten Daten, sodass die bearbeiteten Zellen verfügbar sind, wenn die eingebettete Arbeitsmappe geöffnet wird.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
 const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    var embeddedData = Array.from(oleFrame.getEmbeddedData().getEmbeddedFileData());
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", java.newArray("byte", embeddedData));
-
-    // Lese die OLE-Objektdaten als Workbook-Objekt.
-    var workbook = java.newInstanceSync("com.aspose.cells.Workbook", oleStream);
-
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
-
-    // Ändere die Workbook-Daten.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
-
-    var fileOptions = java.newInstanceSync("com.aspose.cells.OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
-
-    // Ändere die OLE-Rahmenobjektdaten.
-    var newFileData = java.newArray("byte", Array.from(newOleStream.toByteArray()));
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newFileData, oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
-}
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Einbetten anderer Dateitypen in Folien**
-
-Neben Excel‑Diagrammen ermöglicht Aspose.Slides für Node.js via Java das Einbetten weiterer Dateitypen in Folien. Beispielsweise können Sie HTML‑, PDF‑ und ZIP‑Dateien als Objekte einfügen. Wenn ein Benutzer das eingefügte Objekt doppelt anklickt, wird es automatisch im entsprechenden Programm geöffnet, oder der Benutzer wird aufgefordert, ein geeignetes Programm zum Öffnen auszuwählen.
-
-Dieser JavaScript‑Code zeigt, wie HTML und ZIP in eine Folie eingebettet werden:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-const fs = require("fs");
-const java = require("java");
-
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
-
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
-
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Festlegen von Dateitypen für eingebettete Objekte**
-
-Bei der Arbeit mit Präsentationen müssen Sie möglicherweise alte OLE‑Objekte durch neue ersetzen oder ein nicht unterstütztes OLE‑Objekt durch ein unterstütztes ersetzen. Aspose.Slides für Node.js via Java ermöglicht das Festlegen des Dateityps für ein eingebettetes Objekt, sodass Sie die OLE‑Rahmendaten oder die Erweiterung aktualisieren können.
-
-Dieser JavaScript‑Code zeigt, wie Sie den Dateityp für ein eingebettetes OLE‑Objekt auf `zip` setzen:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-const java = require("java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
-
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-console.log("Current embedded file extension is:", fileExtension);
-
-// Ändern Sie den Dateityp zu ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Festlegen von Symbolbildern und Titeln für eingebettete Objekte**
-
-Nach dem Einbetten eines OLE‑Objekts wird automatisch eine Vorschau bestehend aus einem Symbolbild hinzugefügt. Diese Vorschau ist das, was Benutzer sehen, bevor sie auf das OLE‑Objekt zugreifen oder es öffnen. Wenn Sie ein bestimmtes Bild und einen Text als Elemente in der Vorschau verwenden möchten, können Sie das Symbolbild und den Titel mit Aspose.Slides für Node.js via Java festlegen.
-
-Dieser JavaScript‑Code zeigt, wie Sie das Symbolbild und den Titel für ein eingebettetes Objekt festlegen:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
-
-// Bild zu den Präsentationsressourcen hinzufügen.
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
-
-// Titel und Bild für die OLE‑Vorschau festlegen.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Verhindern, dass ein OLE‑Objektrahmen in Größe und Position geändert wird**
-
-Nachdem Sie ein verknüpftes OLE‑Objekt zu einer Präsentationsfolie hinzugefügt haben, kann beim Öffnen der Präsentation in PowerPoint eine Meldung erscheinen, die Sie auffordert, die Verknüpfungen zu aktualisieren. Das Klicken auf die Schaltfläche „Update Links“ kann Größe und Position des OLE‑Objektrahmens ändern, da PowerPoint die Daten des verknüpften OLE‑Objekts aktualisiert und die Objektvorschau neu lädt. Um zu verhindern, dass PowerPoint auffordert, die Daten des Objekts zu aktualisieren, rufen Sie die Methode [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) der Klasse [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) mit `false` auf:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
-
-oleFrame.setUpdateAutomatic(false);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Extrahieren eingebetteter Dateien**
-
-Aspose.Slides für Node.js via Java ermöglicht das Extrahieren der in Folien eingebetteten Dateien als OLE‑Objekte auf folgende Weise:
-
-1. Erstellen Sie eine Instanz der [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation)‑Klasse, die die zu extrahierenden OLE‑Objekte enthält.
-2. Durchlaufen Sie alle Shapes in der Präsentation und greifen Sie auf die [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe)‑Shapes zu.
-3. Greifen Sie auf die Daten eingebetteter Dateien aus OLE‑Objektrahmen zu und schreiben Sie sie auf die Festplatte.
-
-Dieser JavaScript‑Code zeigt, wie Sie in einer Folie eingebettete Dateien als OLE‑Objekte extrahieren:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-const fs = require("fs");
-const java = require("java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
-
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
-
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
+
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
+
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Andere Dateitypen in Folien einbetten**
+
+Sie können auch HTML‑Dokumente, PDFs und ZIP‑Archive einbetten. Dieses Beispiel verwendet [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame), um ein HTML‑Document und ein ZIP‑Archiv in separaten Rahmen auf der ersten Folie zu platzieren. Durch Aufrufen von [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) mit `true` wird jede Datei als Symbol angezeigt, das der Leser durch Doppelklicken in einer zugehörigen Anwendung öffnen kann.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
+
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Dateitypen für eingebettete Objekte festlegen**
+
+Die Erweiterung in [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) beschreibt das Format der bereitgestellten Bytes. Wenn die erste Form auf der ersten Folie bereits ein ZIP‑Archiv mit einer falschen Erweiterung enthält, verwenden Sie [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData), um den Typ zu korrigieren. Das Beispiel gibt die aktuelle Erweiterung aus und speichert dieselben Archiv‑Bytes mit der `zip`‑Erweiterung.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Symbolbilder und Titel für eingebettete Objekte festlegen**
+
+Um das Symbol für ein eingebettetes Objekt anzupassen, weisen Sie ein Bild aus der Bildsammlung der Präsentation über das Bildformat zu, das von [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) zurückgegeben wird, und setzen Sie die Beschriftung mit [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). Das Beispiel verwendet ein PNG‑Bild für die erste Form auf der ersten Folie und ruft [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) mit `true` auf, um das Symbol und die Beschriftung anzuzeigen.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Verhindern, dass ein OLE‑Objekt‑Rahmen in Größe und Position geändert wird**
+
+Wenn PowerPoint die Vorschau eines verknüpften Objekts aktualisiert, kann sich der Rahmen verschieben oder die Größe ändern. Rufen Sie [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) mit `false` auf, um manuelle Updates für diese Verknüpfung anzufordern. Das Beispiel wendet diese Einstellung auf die erste Form auf der ersten Folie an, wenn es sich um einen verknüpften OLE‑Rahmen handelt.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Eingebettete Dateien extrahieren**
+
+Lesen Sie [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData), um die ursprünglichen Bytes zu extrahieren, und [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension), um den Ausgabename zu bestimmen. Dieses Beispiel durchsucht die Formen der obersten Ebene auf der ersten Folie, überspringt verknüpfte Objekte und schreibt jede eingebettete Datei in das aktuelle Verzeichnis. Der Form‑Index unterscheidet Dateien mit derselben Erweiterung.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
+
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
+
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
+    }
+
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Eingebettete und verknüpfte OLE‑Objekte auflisten**
+
+Die Methode [getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) ermittelt den OLE‑Objekttyp, der einer Anwendung zugeordnet ist. Beispielsweise identifiziert `Word.Document.12` ein Word‑Dokument. Die Erweiterung der eingebetteten Datei ist ein separater Wert. Der ProgID allein kann das Format oder die Gültigkeit der gespeicherten Daten nicht bestätigen.
+
+Das Beispiel durchsucht jede Folie in `sample.pptx` und folgt [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) in verschachtelte Gruppen. Für jedes [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) gibt es die Foliennummer, den [shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) und die ursprüngliche ProgID aus. Ein unbekannter ProgID wird unverändert angezeigt. Ein leerer ProgID lässt die letzte Spalte leer. Das Beispiel liest nur Metadaten, ohne die OLE‑Inhalte zu extrahieren, zu öffnen oder zu aktivieren.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
+
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **FAQ**
 
-**Wird der OLE‑Inhalt beim Exportieren von Folien in PDF/Bilder gerendert?**
+**Was wird angezeigt, wenn ich ein OLE‑Objekt in PDF oder ein Bild exportiere?**
 
-Was auf der Folie sichtbar ist, wird gerendert – das Symbol/Ersatzbild (Vorschau). Der „Live“‑OLE‑Inhalt wird beim Rendern nicht ausgeführt. Falls nötig, setzen Sie ein eigenes Vorschau‑Bild, um das erwartete Aussehen im exportierten PDF sicherzustellen.  
-Um die eingebettete Datei ebenfalls als PDF‑Anhang zu erhalten, rufen Sie [setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) mit `true` auf. Diese Option ist standardmäßig deaktiviert. Ein Beispiel und Anweisungen zum Prüfen des Anhangs finden Sie unter [Preserve Embedded OLE Files as PDF Attachments](/slides/de/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Der Export zeigt das Symbol oder das Vorschau‑Bild an, das auf der Folie sichtbar ist. Um das Erscheinungsbild zu steuern, legen Sie vor dem Export eine benutzerdefinierte Vorschau fest. Um die eingebettete Datei als PDF‑Anlage hinzuzufügen, rufen Sie [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) mit `true` auf. Diese Option ist standardmäßig deaktiviert. Siehe [Einbetten von OLE‑Dateien als PDF‑Anhänge beibehalten](/slides/de/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-**Wie kann ich ein OLE‑Objekt auf einer Folie sperren, sodass Benutzer es in PowerPoint nicht verschieben/bearbeiten können?**
+**Wie kann ich versehentliche Änderungen an einem OLE‑Rahmen in PowerPoint verhindern?**
 
-Sperren Sie das Shape: Aspose.Slides bietet Sperren auf Shape‑Ebene. Dies ist keine Verschlüsselung, verhindert aber effektiv versehentliche Änderungen und Verschiebungen.
+Wenden Sie [Formebenen‑Sperren](/slides/de/nodejs-java/applying-protection-to-presentation/) an, um Aktionen wie das Verschieben oder Ändern der Größe des Rahmens zu beschränken.
 
-**Werden relative Pfade für verknüpfte OLE‑Objekte im PPTX‑Format beibehalten?**
+**Warum verschiebt sich ein verknüpftes Excel‑Objekt oder ändert die Größe, wenn ich die Präsentation öffne?**
 
-In PPTX steht die Information zu „relativen Pfaden“ nicht zur Verfügung – nur der vollständige Pfad. Relative Pfade gibt es im älteren PPT‑Format. Für Portabilität sollten zuverlässige absolute Pfade/erreichbare URIs oder das Einbetten bevorzugt werden.
+PowerPoint kann die Vorschau anhand der Abmessungen des verknüpften Tabellenbereichs aktualisieren. Um die Abmessungen konsistent zu halten, passen Sie den Rahmen an den Bereich an oder skalieren Sie den Bereich auf einen festen Rahmen und stellen Sie eine passende Vorschau bereit. Siehe [Lösungsansatz für Tabellenblatt‑Größenanpassung](/slides/de/nodejs-java/working-solution-for-worksheet-resizing/).
+
+**Kann eine PPTX‑Präsentation einen relativen Pfad für ein verknüpftes OLE‑Objekt speichern?**
+
+Der relative Pfad ist nur im älteren PPT‑Format verfügbar. Für PPTX verwenden Sie einen vollständigen Pfad, auf den Empfänger zugreifen können, oder betten Sie die Datei in die Präsentation ein.

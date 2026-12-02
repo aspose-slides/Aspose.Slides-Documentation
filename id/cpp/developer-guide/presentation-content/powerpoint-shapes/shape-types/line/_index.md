@@ -1,67 +1,157 @@
 ---
-title: Menambahkan Bentuk Garis ke Presentasi di C++
+title: Tambahkan Bentuk Garis ke Presentasi dalam C++
 linktitle: Garis
 type: docs
 weight: 50
 url: /id/cpp/line/
 keywords:
 - garis
-- membuat garis
-- menambahkan garis
+- buat garis
+- tambahkan garis
 - garis biasa
-- mengonfigurasi garis
-- menyesuaikan garis
-- gaya dash
+- konfigurasi garis
+- kustomisasi garis
+- gaya garis putus-putus
 - kepala panah
 - PowerPoint
 - presentasi
 - C++
 - Aspose.Slides
-description: "Pelajari cara memanipulasi format garis dalam presentasi PowerPoint dengan Aspose.Slides untuk C++. Temukan properti, metode, dan contoh."
+description: "Tambahkan garis horizontal dan panah ke slide PowerPoint dalam C++ dengan Aspose.Slides untuk C++. Kustomisasi lebar garis, pola putus-putus, warna, dan kepala panah."
 ---
 ## **Gambaran Umum**
 
-Aspose.Slides memungkinkan Anda menambahkan bentuk garis ke slide PowerPoint secara programatik. Artikel ini menunjukkan cara membuat garis sederhana dan cara menyesuaikan garis agar muncul sebagai panah.
+Aspose.Slides for C++ memungkinkan Anda menggambar garis pada slide PowerPoint dan memformatnya dalam C++. Contoh di bawah ini menggunakan garis horizontal yang sama untuk menunjukkan cara mengatur posisi dan panjangnya serta bagaimana goresan dan kepala panah mengubah tampilannya.
 
-Anda akan belajar cara menambahkan bentuk garis ke slide, mengatur tampilan visualnya, dan menyimpan presentasi yang diperbarui. Contoh berfokus pada pengaturan format garis praktis seperti gaya, lebar, pola dash, opsi kepala panah, dan warna isi.
+## **Buat Garis Sederhana**
 
-## **Buat Garis Biasa**
-Untuk menambahkan garis biasa sederhana ke slide yang dipilih dalam presentasi, ikuti langkah‑langkah berikut:
+Gunakan [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) dengan [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) untuk menggambar garis pada slide pertama. Garis dimulai 50 poin dari tepi kiri dan 150 poin dari atas. Lebar 300 poin dan tinggi nol membuatnya memanjang secara horizontal ke kanan.
 
-- Buat instance dari [kelas Presentation](https://reference.aspose.com/slides/id/cpp/aspose.slides/presentation/).
-- Dapatkan referensi slide dengan menggunakan Index-nya.
-- Tambahkan AutoShape tipe Line menggunakan metode [AddAutoShape](https://reference.aspose.com/slides/id/cpp/aspose.slides/ishapecollection/addautoshape/) yang disediakan oleh objek Shapes.
-- Tulis presentasi yang telah dimodifikasi sebagai file PPTX.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-Pada contoh di bawah ini, kami telah menambahkan garis ke slide pertama presentasi.
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
 ## **Buat Garis Berbentuk Panah**
-Aspose.Slides untuk C++ juga memungkinkan pengembang mengkonfigurasi beberapa properti garis agar tampak lebih menarik. Mari coba konfigurasi beberapa properti garis agar tampak seperti panah. Ikuti langkah‑langkah berikut:
 
-- Buat instance dari [kelas Presentation](https://reference.aspose.com/slides/id/cpp/aspose.slides/presentation/).
-- Dapatkan referensi slide dengan menggunakan Index-nya.
-- Tambahkan AutoShape tipe Line menggunakan metode AddAutoShape yang disediakan oleh objek Shapes.
-- Atur Line Style ke salah satu gaya yang disediakan oleh Aspose.Slides untuk C++.
-- Atur Width garis.
-- Atur [Dash Style](https://reference.aspose.com/slides/id/cpp/aspose.slides/linedashstyle/) garis ke salah satu gaya yang disediakan oleh Aspose.Slides untuk C++.
-- Atur [Arrow Head Style](https://reference.aspose.com/slides/id/cpp/aspose.slides/lineformat/) dan Length titik awal garis.
-- Atur Arrow Head Style dan Length titik akhir garis.
-- Tulis presentasi yang telah dimodifikasi sebagai file PPTX.
+Gunakan [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) untuk memberi gaya pada garis dan mengatur titik ujungnya secara independen. Pada contoh ini, sebuah oval pendek menandai ujung kiri dan sebuah kepala panah segitiga panjang menunjuk ke kanan. Garis berwarna merah marun memiliki lebar 10 poin, dengan garis tebal di antara dua garis tipis serta pola dash-dot berulang.
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
+
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **Bandingkan Lebar Kepala Panah**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) mengatur ketebalan garis dalam poin. Pada setiap ujung, gaya kepala panah menentukan bentuk, panjang menentukan ukurannya sepanjang garis, dan lebar menentukan ukurannya melintang garis. [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) dan [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) masing-masing mengambil ukuran relatif yang telah ditentukan sebelumnya dari [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, atau `Wide`. Pilih gaya kepala panah yang terlihat pada setiap ujung yang ingin Anda format. Dengan `None`, pengaturan lebar tidak berpengaruh secara visual pada ujung tersebut.
+
+Contoh ini menggambar empat garis 6-poin dengan kepala panah segitiga berukuran sedang. Hanya lebar kepala panah yang berubah. Garis terakhir menggabungkan kepala panah awal yang sempit dengan kepala panah akhir yang lebar.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+Dari atas ke bawah, PowerPoint menampilkan dua kepala panah sempit, dua kepala panah sedang, dua kepala panah lebar, serta sebuah kepala panah kiri sempit yang dipasangkan dengan kepala panah kanan lebar.
+
+![Empat garis horizontal dengan ketebalan sama namun lebar kepala panah awal dan akhir yang berbeda](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Apakah saya dapat mengubah garis biasa menjadi connector sehingga ia "menempel" ke bentuk?**
+**Bagaimana cara membuat garis tetap terikat pada bentuk saat mereka bergerak?**
 
-Tidak. Garis biasa (sebuah [AutoShape](https://reference.aspose.com/slides/id/cpp/aspose.slides/autoshape/) tipe [Line](https://reference.aspose.com/slides/id/cpp/aspose.slides/shapetype/)) tidak otomatis menjadi connector. Untuk membuatnya menempel ke bentuk, gunakan tipe [Connector](https://reference.aspose.com/slides/id/cpp/aspose.slides/connector/) khusus dan [API terkait](/slides/id/cpp/connector/) untuk koneksi.
+Gunakan sebuah [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) dan [tempelkan ujungnya ke bentuk](/slides/id/cpp/connector/). Garis sederhana tetap di tempat ketika bentuk bergerak.
 
-**Bagaimana saya harus melakukan jika properti garis diwarisi dari tema dan sulit menentukan nilai akhir?**
+**Bagaimana saya dapat membaca format garis yang ditampilkan PowerPoint ketika sebuah garis mewarisi pengaturan tema?**
 
-[Baca properti efektif](/slides/id/cpp/shape-effective-properties/) melalui antarmuka [ILineFormatEffectiveData](https://reference.aspose.com/slides/id/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/id/cpp/aspose.slides/ilinefillformateffectivedata/) — antarmuka ini sudah memperhitungkan pewarisan dan gaya tema.
+Baca [properti efektif](/slides/id/cpp/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) memberikan pengaturan goresan yang telah diselesaikan, dan [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) memberikan pengaturan isi yang telah diselesaikan.
 
-**Apakah saya dapat mengunci garis agar tidak dapat diedit (dipindahkan, diubah ukurannya)?**
+**Apakah saya dapat mencegah pengguna memindahkan atau mengubah ukuran garis?**
 
-Ya. Shapes menyediakan [objek lock](https://reference.aspose.com/slides/id/cpp/aspose.slides/autoshape/get_autoshapelock/) yang memungkinkan Anda [menolak operasi pengeditan](/slides/id/cpp/applying-protection-to-presentation/).
+Ya. Gunakan [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) untuk [mengunci pergerakan, pengubahan ukuran, atau keduanya](/slides/id/cpp/applying-protection-to-presentation/).

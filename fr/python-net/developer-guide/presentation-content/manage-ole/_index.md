@@ -1,346 +1,325 @@
 ---
-title: Gérer les OLE dans les présentations avec Python
+title: Gérer les objets OLE dans les présentations avec Python
 linktitle: Gérer OLE
 type: docs
 weight: 40
 url: /fr/python-net/manage-ole/
 keywords:
-- Objet OLE
-- Liaison et incorporation d'objets
+- objet OLE
+- liaison et incorporation d'objets
 - ajouter OLE
-- intégrer OLE
-- ajouter un objet
-- intégrer un objet
-- ajouter un fichier
-- intégrer un fichier
+- incorporer OLE
+- ajouter objet
+- incorporer objet
+- ajouter fichier
+- incorporer fichier
 - objet lié
 - fichier lié
 - modifier OLE
 - icône OLE
 - titre OLE
 - extraire OLE
-- extraire un objet
-- extraire un fichier
+- extraire objet
+- extraire fichier
 - PowerPoint
 - présentation
 - Python
 - Aspose.Slides
-description: "Optimisez la gestion des objets OLE dans PowerPoint et les fichiers OpenDocument avec Aspose.Slides pour Python via .NET. Intégrez, mettez à jour et exportez le contenu OLE de manière fluide."
+description: "Incorporez des fichiers, liez des classeurs Excel, mettez à jour les aperçus OLE et extrayez les fichiers incorporés des présentations PowerPoint avec Aspose.Slides for Python via .NET."
 ---
 ## **Introduction**
 
-{{% alert color="info" title="Remarque" %}}
+L'Object Linking and Embedding (OLE) permet à une diapositive PowerPoint de contenir un objet créé dans une autre application, tel qu'un graphique provenant d'un classeur Excel. Un objet incorporé stocke ses données dans la présentation. Un objet lié fait référence à un fichier externe.
 
-**OLE (Object Linking & Embedding)** est une technologie Microsoft qui permet aux donnees et aux objets creés dans une application d'etre lies ou incorporés dans une autre.
+PowerPoint peut afficher l'objet sous forme d'icône ou montrer un aperçu de son contenu. Un double-clic sur l'objet l'active pour la modification lorsque l'application associée est disponible. [Aspose.Slides for Python via .NET](https://products.aspose.com/slides/python-net/) représente les objets incorporés et liés sous la forme d'un [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}}
+## **Ajouter des cadres d'objets OLE aux diapositives**
 
-Par exemple, un graphique creé dans Microsoft Excel et placé sur une diapositive PowerPoint est un objet OLE.
+Pour incorporer un classeur Excel avec un graphique, transmettez les octets du classeur et l'extension `xlsx` à [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/). L'extension identifie le type de fichier afin que PowerPoint puisse sélectionner l'application associée. Dans cet exemple, [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) place le classeur sur la première diapositive et ajuste la taille du cadre pour couvrir la diapositive.
 
-- Un objet OLE peut apparaître sous forme d'icone. Un double-clic sur l'icone ouvre l'objet dans son application associee (par ex., Excel) ou vous invite a choisir une application pour l'ouvrir ou le modifier.
-- Un objet OLE peut afficher son contenu (par exemple, un graphique). Dans ce cas, PowerPoint active l'objet incorpore, charge l'interface du graphique et vous permet de modifier les donnees du graphique directement dans PowerPoint.
+```python
+from pathlib import Path
 
-Aspose.Slides for Python vous permet d'inserer des objets OLE dans les diapos comme des cadres d'objets OLE ([OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)).
-
-## **Ajouter des objets OLE aux diapositives**
-
-Si vous avez deja cree un graphique dans Microsoft Excel et que vous souhaitez l'incorporer dans une diapositive sous forme de cadre d'objet OLE a l'aide d'Aspose.Slides for Python, suivez ces etapes :
-
-1. Creez une instance de la classe [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) .
-1. Obtenez une reference a la diapositive par son indice.
-1. Lisez le fichier Excel dans un tableau d'octets.
-1. Ajoutez un [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) a la diapositive, en fournissant le tableau d'octets et les autres details de l'objet OLE.
-1. Enregistrez la presentation modifiee sous forme de fichier PPTX.
-
-Dans l'exemple ci-dessous, un graphique issu d'un fichier Excel est incorpore dans une diapositive sous forme d'un [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
-
-**Remarque :** Le constructeur [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) prend l'extension de fichier de l'objet incorpore comme second parametre. PowerPoint utilise cette extension pour identifier le type de fichier et selectionner l'application appropriee pour ouvrir l'objet OLE.
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
     slide_size = presentation.slide_size.size
-    slide = presentation.slides[0]
 
-    # Préparer les données pour l'objet OLE.
-    with open("book.xlsx", "rb") as file_stream:
-        file_data = file_stream.read()
-        data_info = slides.dom.ole.OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # Ajouter un cadre d'objet OLE à la diapositive.
-    ole_frame = slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data_info)
+    file_bytes = Path("book.xlsx").read_bytes()
+    data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "xlsx")
+    slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Ajouter des objets OLE lies**
+### **Ajouter des cadres d'objet OLE liés**
 
-Aspose.Slides for Python vous permet d'ajouter un [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) qui cree un lien vers un fichier au lieu d'incorporer ses donnees.
+La surcharge liée de [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) accepte un identifiant de classe OLE et le chemin vers le fichier source. Ici, `Excel.Sheet.12` identifie un classeur Excel. L'exemple place un cadre de 200 × 150 points à 20 points du bord supérieur et du bord gauche de la première diapositive. Le classeur doit rester accessible à l'emplacement enregistré pour que PowerPoint puisse l'ouvrir.
 
-L'exemple Python suivant montre comment ajouter un [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) lie a un fichier Excel sur une diapositive :
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    # Ajouter un cadre d'objet OLE avec un fichier Excel lié.
-    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Acceder aux objets OLE**
+## **Accéder aux cadres d'objet OLE**
 
-Si un objet OLE est deja incorpore dans une diapositive, vous pouvez y acceder comme suit :
+Utilisez [embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/embedded_data/) pour lire le fichier stocké dans un cadre OLE incorporé. Cet exemple examine la première forme sur la première diapositive et affiche l'extension du fichier ainsi que le nombre d'octets lorsque les données incorporées sont disponibles.
 
-1. Chargez la presentation contenant l'objet OLE incorpore en creant une instance de la classe Presentation.
-1. Obtenez une reference a la diapositive par son indice.
-1. Accedez a la forme OleObjectFrame.
-1. Une fois que vous avez le cadre d'objet OLE, effectuez les operations necessaires.
-
-L'exemple ci-dessous accede au cadre d'objet OLE - un graphique Excel incorpore - et recupere ses donnees de fichier. Dans cet exemple, nous utilisons un PPTX contenant une seule forme sur la premiere diapositive.
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # Obtenir les données du fichier incorporé.
-        file_data = ole_frame.embedded_data.embedded_file_data
-
-        # Obtenir l'extension du fichier incorporé.
-        file_extension = ole_frame.embedded_data.embedded_file_extension
-
-        # ...
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Embedded file extension: {data.embedded_file_extension}, size: {len(file_bytes)} bytes.")
 ```
 
-### **Acceder aux proprietes d'un objet OLE lie**
+### **Accéder aux propriétés du cadre d'objet OLE lié**
 
-Aspose.Slides vous permet d'acceder aux proprietes d'un cadre d'objet OLE lie.
+Pour un cadre lié, [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) est `True` et [link_path_long](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_long/) identifie le fichier source. L'exemple affiche le chemin stocké pour la première forme sur la première diapositive. Une présentation PPT peut également stocker un chemin relatif dans [link_path_relative](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_relative/), que l'exemple affiche lorsqu'il est disponible.
 
-L'exemple Python ci-dessous verifie si un objet OLE est lie et, le cas echeant, recupere le chemin du fichier lie :
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.ppt") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # Vérifier si l'objet OLE est lié.
-        if ole_frame.is_object_link:
-            # Afficher le chemin complet du fichier lié.
-            print("OLE object frame is linked to:", ole_frame.link_path_long)
-
-            # Afficher le chemin relatif du fichier lié, si présent.
-            # Seules les présentations .ppt peuvent contenir un chemin relatif.
-            if ole_frame.link_path_relative:
-                print("OLE object frame relative path:", ole_frame.link_path_relative)
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        print(f"Linked file: {frame.link_path_long}")
+        if frame.link_path_relative:
+            print(f"Relative path: {frame.link_path_relative}")
 ```
 
-## **Modifier les donnees d'un objet OLE**
+## **Modifier les données d'objet OLE**
 
-{{% alert color="info" title="Remarque" %}}
-
-Dans cette section, l'exemple de code ci-dessous utilise [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/).
-
+{{% alert color="info" title="Note" %}}
+Cet exemple utilise [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/) pour modifier le classeur incorporé.
 {{% /alert %}}
 
-Si un objet OLE est deja incorpore dans une diapositive, vous pouvez y acceder et modifier ses donnees comme suit :
+L'exemple suppose qu'un classeur XLSX incorporé se trouve dans la première forme de la première diapositive. Il ouvre le classeur depuis la mémoire, écrit une étiquette et trois valeurs dans les cellules E1:E4 de la première feuille, puis enregistre le classeur à nouveau en mémoire au format XLSX. [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) remplace les données stockées dans le cadre afin que les cellules modifiées soient disponibles lorsque le classeur incorporé est ouvert.
 
-1. Chargez la presentation en creant une instance de la classe [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) .
-1. Obtenez la diapositive cible par son indice.
-1. Accedez à la forme [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) .
-1. Une fois que vous avez le cadre d'objet OLE, effectuez les operations requises.
-1. Créez un objet `Workbook` et lisez les donnees OLE.
-1. Ouvrez le `Worksheet` souhaité et modifiez les donnees.
-1. Enregistrez le `Workbook` mis a jour dans un flux.
-1. Remplacez les donnees de l'objet OLE en utilisant ce flux.
+```python
+from io import BytesIO
 
-Dans l'exemple ci-dessous, un cadre d'objet OLE (un graphique Excel incorpore) est accedé et ses donnees de fichier sont modifiees pour mettre a jour le graphique. L'exemple utilise un PPTX prealablement cree contenant une seule forme sur la premiere diapositive.
-
-```py
-import io
-import aspose.slides as slides
 import aspose.cells as cells
+import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        elif (data.embedded_file_extension or "").lstrip(".").lower() != "xlsx":
+            print("The embedded file is not an XLSX workbook.")
+        else:
+            workbook = cells.Workbook(BytesIO(file_bytes))
+            worksheet_cells = workbook.worksheets[0].cells
+            worksheet_cells.get("E1").put_value("E")
+            worksheet_cells.get("E2").put_value(12)
+            worksheet_cells.get("E3").put_value(14)
+            worksheet_cells.get("E4").put_value(15)
 
-        with io.BytesIO(ole_frame.embedded_data.embedded_file_data) as ole_stream:
-            # Lire les données de l'objet OLE en tant qu'objet Workbook.
-            workbook = cells.Workbook(ole_stream)
+            output = BytesIO()
+            workbook.save(output, cells.SaveFormat.XLSX)
+            updated_bytes = output.getvalue()
+            updated_data = slides.dom.ole.OleEmbeddedDataInfo(updated_bytes, "xlsx")
+            frame.set_embedded_data(updated_data)
 
-        with io.BytesIO() as new_ole_stream:
-            # Modifier les données du classeur.
-            workbook.worksheets.get(0).cells.get(0, 4).put_value("E")
-            workbook.worksheets.get(0).cells.get(1, 4).put_value(12)
-            workbook.worksheets.get(0).cells.get(2, 4).put_value(14)
-            workbook.worksheets.get(0).cells.get(3, 4).put_value(15)
-
-            file_options = cells.OoxmlSaveOptions(cells.SaveFormat.XLSX)
-            workbook.save(new_ole_stream, file_options)
-
-            # Modifier les données de l'objet du cadre OLE.
-            new_data = slides.dom.ole.OleEmbeddedDataInfo(new_ole_stream.getvalue(), ole_frame.embedded_data.embedded_file_extension)
-            ole_frame.set_embedded_data(new_data)
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Integrer des fichiers dans les diapositives**
+## **Incorporer d'autres types de fichiers dans les diapositives**
 
-En plus des graphiques Excel, Aspose.Slides for Python vous permet d'incorporer d'autres types de fichiers dans les diapositives. Par exemple, vous pouvez insérer des fichiers HTML, PDF et ZIP en tant qu'objets. Lorsqu'un utilisateur double-clique sur un objet insere, il s'ouvre automatiquement dans l'application associee, ou l'utilisateur est invite a choisir un programme adapte.
+Vous pouvez également incorporer des documents HTML, des PDF et des archives ZIP. Cet exemple utilise [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) pour placer un document HTML et une archive ZIP dans des cadres séparés sur la première diapositive. Définir [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) à `True` affiche chaque fichier sous forme d'icône que le lecteur peut double-cliquer pour ouvrir dans l'application associée.
 
-Ce code Python montre comment integrer des fichiers HTML et ZIP dans une diapositive :
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    with open("sample.html", "rb") as html_stream:
-        html_data = html_stream.read()
+    html_bytes = Path("sample.html").read_bytes()
+    html_data = slides.dom.ole.OleEmbeddedDataInfo(html_bytes, "html")
+    html_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data)
+    html_frame.is_object_icon = True
 
-    html_data_info = slides.dom.ole.OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.is_object_icon = True
-
-    with open("sample.zip", "rb") as zip_stream:
-        zip_data = zip_stream.read()
-
-    zip_data_info = slides.dom.ole.OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.is_object_icon = True
+    zip_bytes = Path("sample.zip").read_bytes()
+    zip_data = slides.dom.ole.OleEmbeddedDataInfo(zip_bytes, "zip")
+    zip_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data)
+    zip_frame.is_object_icon = True
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Definir les types de fichiers pour les objets incorporés**
+## **Définir les types de fichiers pour les objets incorporés**
 
-Lorsque vous travaillez avec des presentations, il peut être necessaire de remplacer d'anciens objets OLE par de nouveaux ou d'echanger un objet OLE non pris en charge contre un objet pris en charge. Aspose.Slides for Python vous permet de definir le type de fichier d'un objet incorpore, ce qui vous permet de mettre a jour les donnees du cadre OLE ou son extension de fichier.
+L'extension dans [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) décrit le format des octets fournis. Si la première forme de la première diapositive contient déjà une archive ZIP avec une extension incorrecte, utilisez [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) pour corriger son type. L'exemple affiche l'extension actuelle et enregistre les mêmes octets d'archive avec l'extension `zip`.
 
-Ce code Python montre comment definir le type de fichier de l'objet OLE incorpore sur `zip` :
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    file_extension = ole_frame.embedded_data.embedded_file_extension
-    file_data = ole_frame.embedded_data.embedded_file_data
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Current embedded file extension: {data.embedded_file_extension}")
+            archive_data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "zip")
+            frame.set_embedded_data(archive_data)
 
-    print(f"Current embedded file extension is: {file_extension}")
-
-    # Modifier le type de fichier en ZIP.
-    ole_frame.set_embedded_data(slides.dom.ole.OleEmbeddedDataInfo(file_data, "zip"))
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Definir les images d'icone et les titres pour les objets incorporés**
+## **Définir les images d'icône et les titres pour les objets incorporés**
 
-Apres avoir intégré un objet OLE, un aperçu sous forme d'icone est ajouté automatiquement. Cet aperçu est ce que les utilisateurs voient avant d'acceder ou d'ouvrir l'objet OLE. Si vous souhaitez utiliser une image et un texte specifiques dans l'aperçu, vous pouvez definir l'image d'icone et le titre a l'aide d'Aspose.Slides for Python.
+Pour personnaliser l'icône d'un objet incorporé, attribuez une image provenant de la collection d'images de la présentation à [substitute_picture_format](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_format/) et définissez la légende avec [substitute_picture_title](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_title/). L'exemple utilise une image PNG pour la première forme de la première diapositive et active [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) pour afficher l'icône et la légende.
 
-Ce code Python montre comment definir l'image d'icone et le titre pour un objet incorpore :
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    # Ajouter une image aux ressources de la présentation.
-    with slides.Images.from_file("image.png") as image:
-        ole_image = presentation.images.add_image(image)
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        image_bytes = Path("image.png").read_bytes()
+        icon_image = presentation.images.add_image(image_bytes)
+        frame.is_object_icon = True
+        frame.substitute_picture_format.picture.image = icon_image
+        frame.substitute_picture_title = "Embedded workbook"
 
-    # Définir un titre et l'image pour l'aperçu OLE.
-    ole_frame.substitute_picture_title = "My title"
-    ole_frame.substitute_picture_format.picture.image = ole_image
-    ole_frame.is_object_icon = True
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Empêcher le redimensionnement et le repositionnement des cadres d'objet OLE**
+## **Empêcher le redimensionnement et le repositionnement d'un cadre d'objet OLE**
 
-Apres avoir ajoute un objet OLE lie a une diapositive, PowerPoint peut vous inviter a mettre a jour les liens a l'ouverture de la presentation. Selectionner "Mettre a jour les liens" peut modifier la taille et la position du cadre d'objet OLE car PowerPoint rafraichit l'aperçu avec les donnees de l'objet lie. Pour empecher PowerPoint de vous demander de mettre a jour les donnees de l'objet, definissez la propriete `update_automatic` de la classe [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) sur `False` :
+Lorsque PowerPoint rafraîchit l'aperçu d'un objet lié, le cadre peut se déplacer ou changer de taille. Définissez [update_automatic](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/update_automatic/) à `False` pour demander des mises à jour manuelles pour ce lien. L'exemple applique ce réglage à la première forme de la première diapositive lorsqu'il s'agit d'un cadre OLE lié.
 
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    ole_frame.update_automatic = False
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        frame.update_automatic = False
 
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Extraire les fichiers incorporés**
+## **Extraire les fichiers incorporés**
 
-Aspose.Slides for Python vous permet d'extraire les fichiers incorporés dans les diapositives en tant qu'objets OLE comme suit :
+Lisez [embedded_file_data](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_data/) pour extraire les octets originaux et [embedded_file_extension](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_extension/) pour nommer la sortie. Cet exemple parcourt les formes de niveau supérieur sur la première diapositive, ignore les objets liés, et écrit chaque fichier incorporé dans le répertoire courant. L'index des formes distingue les fichiers avec la même extension.
 
-1. Créez une instance de la classe [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) contenant les objets OLE que vous souhaitez extraire.
-1. Parcourez toutes les formes de la presentation et localisez les formes OLEObjectFrame.
-1. Recuperez les donnees de fichier incorporees de chaque [OLEObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) et ecrivez-les sur le disque.
+```python
+from pathlib import Path
 
-Le code Python suivant montre comment extraire les fichiers incorporés dans une diapositive en tant qu'objets OLE :
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
+    shapes = presentation.slides[0].shapes
 
-    for index, shape in enumerate(slide.shapes):
+    extracted = 0
+    for index, frame in enumerate(shapes):
+        if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+            continue
+
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = (data.embedded_file_extension or "").lstrip(".")
+        filename = f"OLE_object_{index}.{extension}" if extension else f"OLE_object_{index}"
+        Path(filename).write_bytes(file_bytes)
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+```
+
+## **Lister les objets OLE incorporés et liés**
+
+La propriété [object_prog_id](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/object_prog_id/) identifie le type d'objet OLE associé à une application. Par exemple, `Word.Document.12` identifie un document Word. L'extension du fichier incorporé est une valeur distincte. Le ProgID seul ne peut pas confirmer le format ou la validité des données stockées.
+
+L'exemple parcourt chaque diapositive de `sample.pptx` et suit [GroupShape.shapes](https://reference.aspose.com/slides/python-net/aspose.slides/groupshape/shapes/) dans les groupes imbriqués. Pour chaque [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/), il affiche le numéro de la diapositive, le [shape name](https://reference.aspose.com/slides/python-net/aspose.slides/shape/name/), [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/), et le ProgID d'origine. Un ProgID inconnu apparaît tel qu'il est stocké. Un ProgID vide laisse la dernière colonne vide. L'exemple ne lit que les métadonnées, sans extraire, ouvrir ou activer le contenu OLE.
+
+```python
+import aspose.slides as slides
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, slides.OleObjectFrame):
-            ole_frame = shape
+            print(f"{slide_number} | {shape.name} | {shape.is_object_link} | {shape.object_prog_id or ''}")
+        elif isinstance(shape, slides.GroupShape):
+            report_objects(shape.shapes, slide_number)
 
-            file_data = ole_frame.embedded_data.embedded_file_data
-            file_extension = ole_frame.embedded_data.embedded_file_extension
 
-            file_path = f"OLE_object_{index}{file_extension}"
-            with open(file_path, 'wb') as file_stream:
-                file_stream.write(file_data)
+with slides.Presentation("sample.pptx") as presentation:
+    print("Slide | Shape | is_object_link | object_prog_id")
+    for slide in presentation.slides:
+        report_objects(slide.shapes, slide.slide_number)
 ```
 
 ## **FAQ**
 
-**Le contenu OLE sera-t-il rendu lors de l'exportation des diapositives en PDF/images ?**
+**Que se passe-t-il lorsque j'exporte un objet OLE vers PDF ou une image ?**
 
-Ce qui est visible sur la diapositive est rendu - l'icone/l'image de substitution (aperçu). Le contenu OLE "live" n'est pas execute pendant le rendu. Si necessaire, definissez votre propre image d'aperçu pour garantir l'apparence attendue dans le PDF exporte.
+L'export montre l'icône ou l'image d'aperçu visible sur la diapositive. Pour contrôler son apparence, définissez un aperçu personnalisé avant l'export. Pour inclure le fichier incorporé en tant que pièce jointe PDF, activez [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/). Cette option est désactivée par défaut. Voir [Preserve Embedded OLE Files as PDF Attachments](/slides/fr/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Pour également conserver le fichier incorpore comme piece jointe PDF, definissez [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/) sur `True`. Cette option est desactivee par defaut. Pour un exemple et des instructions pour verifier la piece jointe, voir [Conserver les fichiers OLE incorporés en tant que pièces jointes PDF](/slides/fr/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Comment puis‑je empêcher les modifications accidentelles d'un cadre OLE dans PowerPoint ?**
 
-**Comment verrouiller un objet OLE sur une diapositive afin que les utilisateurs ne puissent pas le deplacer/modifier dans PowerPoint ?**
+Appliquez les [shape-level locks](/slides/fr/python-net/applying-protection-to-presentation/) pour restreindre les actions comme le déplacement ou le redimensionnement du cadre.
 
-Verrouillez la forme : Aspose.Slides fournit des [verrouillages au niveau de la forme](/slides/fr/python-net/applying-protection-to-presentation/). Ce n'est pas du chiffrement, mais cela empeche efficacement les modifications et deplacements accidentels.
+**Pourquoi un objet Excel lié se déplace‑t‑il ou change‑t‑il de taille lorsque j'ouvre la présentation ?**
 
-**Pourquoi un objet Excel lie "saute" ou change de taille lorsque j'ouvre la presentation ?**
+PowerPoint peut rafraîchir l'aperçu en utilisant les dimensions de la plage de la feuille de calcul liée. Pour maintenir des dimensions cohérentes, adaptez le cadre à la plage ou redimensionnez la plage à un cadre fixe et fournissez un aperçu correspondant. Voir [Working Solution for Worksheet Resizing](/slides/fr/python-net/working-solution-for-worksheet-resizing/).
 
-PowerPoint peut rafraichir l'aperçu de l'OLE lie. Pour une apparence stable, suivez les bonnes pratiques de la [Solution fonctionnelle pour le redimensionnement de feuilles de calcul](/slides/fr/python-net/working-solution-for-worksheet-resizing/) - ajustez le cadre à la plage, ou redimensionnez la plage a un cadre fixe et definissez une image de substitution appropriee.
+**Une présentation PPTX peut‑elle stocker un chemin relatif pour un objet OLE lié ?**
 
-**Les chemins relatifs des objets OLE lies seront-ils conserves dans le format PPTX ?**
-
-Dans le format PPTX, les informations de "chemin relatif" ne sont pas disponibles - seul le chemin complet est conserve. Les chemins relatifs se trouvent dans l'ancien format PPT. Pour la portabilite, privilégiez les chemins absolus fiables/URI accessibles ou l'incorporation.
+Le chemin relatif n'est disponible que dans le format PPT ancien. Pour PPTX, utilisez un chemin complet accessible aux destinataires ou incorporez le fichier dans la présentation.

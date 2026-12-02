@@ -1,12 +1,12 @@
 ---
-title: Java ile Sunumlarda OLE Yönetimi
+title: Java'da Sunumlarda OLE Nesnelerini Yönetme
 linktitle: OLE Yönetimi
 type: docs
 weight: 40
 url: /tr/java/manage-ole/
 keywords:
 - OLE nesnesi
-- Nesne Bağlama ve Gömme
+- Nesne Bağlantısı ve Gömme
 - OLE ekle
 - OLE göm
 - nesne ekle
@@ -19,205 +19,201 @@ keywords:
 - OLE simgesi
 - OLE başlığı
 - OLE çıkar
-- nesne çıkar
-- dosya çıkar
+- nesneyi çıkar
+- dosyayı çıkar
 - PowerPoint
 - sunum
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java ile PowerPoint ve OpenDocument dosyalarında OLE nesnesi yönetimini optimize edin. OLE içeriğini sorunsuz bir şekilde gömün, güncelleyin ve dışa aktarın."
+description: "Dosyaları göm, Excel çalışma kitaplarını bağla, OLE ön izlemelerini güncelle ve PowerPoint sunumlarından gömülü dosyaları Aspose.Slides for Java ile çıkar."
 ---
 ## **Giriş**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding), bir Microsoft teknolojisidir ve bir uygulamada oluşturulan veri ve nesnelerin, başka bir uygulamaya bağlama veya gömme yoluyla yerleştirilmesine olanak tanır. 
-{{% /alert %}} 
+Object Linking and Embedding (OLE), bir PowerPoint slaytının başka bir uygulamada oluşturulan bir nesneyi, örneğin bir Excel çalışma kitabındaki bir grafiği, içermesini sağlar. Gömülü bir nesne verilerini sunum içinde depolar. Bağlantılı bir nesne ise harici bir dosyaya başvurur.
 
-MS Excel'de oluşturulan bir grafik düşünün. Grafik daha sonra bir PowerPoint slaytına yerleştirilir. Bu Excel grafiği bir OLE nesnesi olarak kabul edilir. 
-
-- Bir OLE nesnesi bir simge olarak görünebilir. Bu durumda, simgeye çift tıkladığınızda grafik ilişkili uygulamasında (Excel) açılır veya nesneyi açmak/düzenlemek için bir uygulama seçmeniz istenir. 
-- Bir OLE nesnesi, bir grafiğin içeriği gibi gerçek içeriğini gösterebilir. Bu durumda, grafik PowerPoint içinde etkinleştirilir, grafik arayüzü yüklenir ve PowerPoint içinde grafiğin verilerini değiştirebilirsiniz. 
-
-[Aspose.Slides for Java](https://products.aspose.com/slides/java/) OLE Nesnelerini slaytlara OLE nesne çerçeveleri ([OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)) olarak eklemenizi sağlar. 
+PowerPoint, nesneyi bir simge olarak gösterebilir veya içeriğinin önizlemesini sunabilir. Nesneye çift tıklamak, ilişkili uygulama mevcut olduğunda düzenleme için etkinleştirir. [Aspose.Slides for Java](https://products.aspose.com/slides/java/) gömülü ve bağlantılı nesneleri bir [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/) olarak temsil eder.
 
 ## **Slaytlara OLE Nesne Çerçeveleri Ekleme**
 
-Microsoft Excel'de zaten bir grafik oluşturduğunuzu ve bunu Aspose.Slides for Java kullanarak bir slayta OLE nesne çerçevesi olarak gömmek istediğinizi varsayalım, bunu aşağıdaki şekilde yapabilirsiniz:
+Bir Excel çalışma kitabını grafik ile gömmek için, çalışma kitabı baytlarını ve `xlsx` uzantısını [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/)’a iletin. Uzantı, dosya türünü tanımlar, böylece PowerPoint ilişkili uygulamayı seçebilir. Bu örnekte, [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) çalışma kitabını ilk slayta yerleştirir ve çerçeveyi slaytı kaplayacak şekilde boyutlandırır.
 
-1. [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) sınıfının bir örneğini oluşturun. 
-1. İndeksini kullanarak bir slaydın referansını alın. 
-1. Excel dosyasını bir bayt dizisi olarak okuyun. 
-1. [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) nesnesini, bayt dizisini ve OLE nesnesiyle ilgili diğer bilgileri içerecek şekilde slayta ekleyin. 
-1. Değiştirilmiş sunumu bir PPTX dosyası olarak yazın. 
-
-Aşağıdaki örnekte, bir Excel dosyasından bir grafiği Aspose.Slides for Java kullanarak OLE nesne çerçevesi olarak bir slayta ekledik. **Not** [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) yapıcı metodunun ikinci parametre olarak gömülebilir nesne uzantısı aldığını unutmayın. Bu uzantı, PowerPoint'in dosya türünü doğru yorumlamasını ve bu OLE nesnesini açmak için doğru uygulamayı seçmesini sağlar. 
-
-``` java 
+```java
 import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ### **Bağlantılı OLE Nesne Çerçeveleri Ekleme**
 
-Aspose.Slides for Java, verileri gömmeden yalnızca dosyaya bir bağlantı ile bir [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) eklemenize olanak tanır. 
-
-Bu Java kodu, bağlantılı bir Excel dosyası ile bir [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) ekleyerek slayta nasıl ekleyeceğinizi gösterir: 
+Bağlantılı aşırı yüklemesi olan [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) bir OLE sınıf tanımlayıcısı ve kaynak dosyanın yolunu alır. Burada, `Excel.Sheet.12` bir Excel çalışma kitabını tanımlar. Örnek, ilk slaytın üst ve sol kenarlarından 20 puan uzakta, 200 × 150 puanlık bir çerçeve yerleştirir. Çalışma kitabı, PowerPoint'in açabilmesi için depolanan yolda erişilebilir olmalıdır.
 
 ```java
 import com.aspose.slides.*;
+import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-// Bağlantılı bir Excel dosyasıyla OLE nesne çerçevesi ekle.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **OLE Nesne Çerçevelerine Erişim**
 
-Eğer bir OLE nesnesi zaten bir slayta gömülmüşse, onu aşağıdaki şekilde kolayca bulabilir veya erişebilirsiniz:
+[getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) kullanarak gömülü bir OLE çerçevesinde depolanan dosyayı okuyabilirsiniz. Bu örnek, ilk slayttaki ilk şekli inceler ve gömülü veri mevcut olduğunda dosya uzantısını ve bayt sayısını yazdırır.
 
-1. [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) sınıfının bir örneğini oluşturarak gömülü OLE nesnesine sahip bir sunumu yükleyin. 
-2. İndeksini kullanarak slaydın referansını alın. 
-3. [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) şekline erişin. Örneğimizde, ilk slaytta yalnızca bir şekil bulunan daha önce oluşturulmuş PPTX'i kullandık. Ardından bu nesneyi bir [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame) olarak *cast* ettik. Bu, erişilmek istenen OLE nesne çerçevesiydi. 
-4. OLE nesne çerçevesine erişildikten sonra, üzerinde istediğiniz herhangi bir işlemi gerçekleştirebilirsiniz. 
-
-Aşağıdaki örnekte, bir OLE nesne çerçevesine (bir slayta gömülmüş Excel grafik nesnesi) ve dosya verisine erişilir. 
-
-``` java 
+```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // Gömülü dosya verisini al.
-    byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // Gömülü dosyanın uzantısını al.
-    String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
 ### **Bağlantılı OLE Nesne Çerçevesi Özelliklerine Erişim**
 
-Aspose.Slides, bağlantılı OLE nesne çerçevesi özelliklerine erişmenizi sağlar. 
-
-Bu Java kodu, bir OLE nesnesinin bağlantılı olup olmadığını kontrol etmeyi ve ardından bağlantılı dosyanın yolunu almayı gösterir: 
+Bağlantılı bir çerçeve için, [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) true döner ve [getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) kaynak dosyayı belirler. Örnek, ilk slayttaki ilk şekil için depolanan yolu yazdırır. Bir PPT sunumu ayrıca bir göreceli yol depolayabilir; bu örnek, [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) ile göreceli yolu okur ve mevcut olduğunda yazar.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // OLE nesnesinin bağlantılı olup olmadığını kontrol et.
-    if (oleFrame.isObjectLink()) {
-        // Bağlantılı dosyanın tam yolunu yazdır.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // Var ise, bağlantılı dosyanın göreli yolunu yazdır.
-        // Yalnızca PPT sunumları göreli yolu içerebilir.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **OLE Nesne Verisini Değiştirme**
 
 {{% alert color="info" title="Note" %}}
-Bu bölümde, aşağıdaki kod örneği [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) kullanmaktadır. 
+Bu örnek, gömülü çalışma kitabını düzenlemek için [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) kullanır.
 {{% /alert %}}
 
-Eğer bir OLE nesnesi zaten bir slayta gömülmüşse, onu aşağıdaki şekilde kolayca erişebilir ve verisini değiştirebilirsiniz:
+Örnek, ilk slayttaki ilk şeklin içinde gömülü bir XLSX çalışma kitabı olduğunu varsayar. Çalışma kitabını bellekten açar, ilk çalışma sayfasındaki E1:E4 hücrelerine bir etiket ve üç değer yazar ve çalışma kitabını XLSX formatında belleğe geri kaydeder. [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) çerçevede depolanan verileri değiştirir, böylece gömülü çalışma kitabı açıldığında düzenlenmiş hücreler kullanılabilir.
 
-1. [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) sınıfının bir örneğini oluşturarak gömülü OLE nesnesine sahip bir sunumu yükleyin. 
-2. İndeksini kullanarak slaydın referansını alın. 
-3. OLE nesne çerçevesi şekline erişin. Örneğimizde, ilk slaytta bir şekil bulunan daha önce oluşturulmuş PPTX'i kullandık. Ardından bu nesneyi bir [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame) olarak *cast* ettik. Bu, erişilmek istenen OLE nesne çerçevesiydi. 
-4. OLE nesne çerçevesine erişildikten sonra, üzerinde istediğiniz herhangi bir işlemi gerçekleştirebilirsiniz. 
-5. `Workbook` nesnesi oluşturun ve OLE verisine erişin. 
-6. İstediğiniz `Worksheet`'a erişin ve veriyi düzenleyin. 
-7. Güncellenmiş `Workbook`'ı bir akışta kaydedin. 
-8. Akıştan OLE nesne verisini değiştirin. 
-
-Aşağıdaki örnekte, bir OLE nesne çerçevesine (slayta gömülmüş bir Excel grafik nesnesi) erişilir ve dosya verileri grafik verilerini güncellemek için değiştirilir. 
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // OLE nesnesi verisini Workbook nesnesi olarak okuyun.
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Workbook verisini değiştirin.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // OLE çerçeve nesnesi verisini değiştirin.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
 ## **Diğer Dosya Türlerini Slaytlara Gömme**
 
-Excel grafiklerinin yanı sıra, Aspose.Slides for Java başka dosya türlerini de slaytlara gömebilir. Örneğin, HTML, PDF ve ZIP dosyalarını nesne olarak ekleyebilirsiniz. Kullanıcı eklenen nesneye çift tıkladığında, otomatik olarak ilgili programda açılır veya kullanıcı uygun bir program seçmesi için yönlendirilir. 
-
-Bu Java kodu, HTML ve ZIP'i bir slayta nasıl gömeceğinizi gösterir: 
+HTML belgelerini, PDF'leri ve ZIP arşivlerini de gömebilirsiniz. Bu örnek, bir HTML belgesini ve bir ZIP arşivini ilk slayttaki ayrı çerçevelere yerleştirmek için [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) kullanır. [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-)'ı `true` ile çağırmak, her dosyayı okuyucunun çift tıklayarak ilişkili bir uygulamada açabileceği bir simge olarak gösterir.
 
 ```java
 import com.aspose.slides.*;
@@ -225,52 +221,66 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Gömülü Nesneler İçin Dosya Türlerini Belirleme**
+## **Gömülü Nesneler İçin Dosya Türlerini Ayarlama**
 
-Sunumlarla çalışırken eski OLE nesnelerini yenileriyle değiştirmek ya da desteklenmeyen bir OLE nesnesini desteklenen bir nesneyle değiştirmek isteyebilirsiniz. Aspose.Slides for Java, gömülü bir nesne için dosya türünü ayarlamanıza olanak tanır; bu sayede OLE çerçeve verisini veya uzantısını güncelleyebilirsiniz. 
-
-Bu Java kodu, gömülü bir OLE nesnesinin dosya türünü `zip` olarak nasıl ayarlayacağınızı gösterir: 
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) içindeki uzantı, sağlanan baytların biçimini tanımlar. Eğer ilk slayttaki ilk şekil zaten hatalı bir uzantıya sahip bir ZIP arşivi içeriyorsa, türünü düzeltmek için [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) kullanın. Örnek, mevcut uzantıyı yazdırır ve aynı arşiv baytlarını `zip` uzantısıyla kaydeder.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-System.out.println("Current embedded file extension is: " + fileExtension);
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-// Change the file type to ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Gömülü Nesneler İçin Simge Görüntüleri ve Başlıkları Ayarlama**
+## **Gömülü Nesneler İçin Simge Görüntülerini ve Başlıklarını Ayarlama**
 
-Bir OLE nesnesi gömüldükten sonra, simge görüntüsünden oluşan bir önizleme otomatik olarak eklenir. Bu önizleme, kullanıcıların OLE nesnesine erişmeden veya açmadan önce gördükleri şeydir. Önizlemede belirli bir görüntü ve metin kullanmak isterseniz, Aspose.Slides for Java kullanarak simge görüntüsünü ve başlığı ayarlayabilirsiniz. 
-
-Bu Java kodu, gömülü bir nesne için simge görüntüsü ve başlığı nasıl ayarlayacağınızı gösterir: 
+Gömülü bir nesnenin simgesini özelleştirmek için, [getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) tarafından döndürülen resim formatı aracılığıyla sunumun resim koleksiyonundan bir görsel atayın ve başlığı [setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-) ile ayarlayın. Örnek, ilk slayttaki ilk şekil için bir PNG görseli kullanır ve simgeyi ve başlığı göstermek için [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-)'ı `true` ile çağırır.
 
 ```java
 import com.aspose.slides.*;
@@ -278,91 +288,150 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// Sunuma bir resim ekle.
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// Set a title and the image for the OLE preview.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Bir OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önleme**
 
-Bağlantılı bir OLE nesnesini bir sunum slaytına ekledikten sonra, sunumu PowerPoint'te açtığınızda bağlantıları güncellemeniz istenen bir mesaj görebilirsiniz. "Update Links" düğmesini tıklamak, PowerPoint bağlantılı OLE nesnesinden verileri güncellediği ve nesne önizlemesini yenilediği için OLE nesne çerçevesinin boyutunu ve konumunu değiştirebilir. PowerPoint'in nesnenin verilerini güncelleme sorusunu sormasını önlemek için, [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) arabiriminin [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) metodunu `false` ile çağırın: 
+PowerPoint bir bağlantılı nesnenin ön izlemesini yenilediğinde, çerçeve hareket edebilir veya boyutu değişebilir. Bu bağlantı için manuel güncellemeler talep etmek üzere [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-)'ı `false` ile çağırın. Örnek, bu ayarı, ilk slayttaki ilk şekil bir bağlantılı OLE çerçevesi olduğunda uygular.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Gömülü Dosyaları Çıkarma**
 
-Aspose.Slides for Java, slaytlara OLE nesnesi olarak gömülmüş dosyaları aşağıdaki şekilde çıkarabilmenizi sağlar: 
-
-1. [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) sınıfının bir örneğini oluşturun; bu sınıf çıkaracağınız OLE nesnelerini içerir. 
-2. Sunumdaki tüm şekillerde döngü yapın ve [OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe) şekillerine erişin. 
-3. OLE nesne çerçevelerindeki gömülü dosya verilerine erişin ve diske yazın. 
-
-Bu Java kodu, bir slayta OLE nesnesi olarak gömülmüş dosyaları nasıl çıkaracağınızı gösterir: 
+[getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) okuyarak orijinal baytları çıkarın ve çıktının adını belirlemek için [getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) kullanın. Bu örnek, ilk slayttaki üst düzey şekilleri tarar, bağlantılı nesneleri atlar ve her gömülü dosyayı geçerli dizine yazar. Şekil indeksi, aynı uzantıya sahip dosyaları ayırt eder.
 
 ```java
 import com.aspose.slides.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
 
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
 
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
     }
-}
 
-presentation.dispose();
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **FAQ**
+## **Gömülü ve Bağlantılı OLE Nesnelerini Listeleme**
 
-**Slaytlar PDF/görsellere dışa aktarılırken OLE içeriği işlenecek mi?**
+[getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) yöntemi, bir uygulamayla ilişkili OLE nesne türünü belirler. Örneğin, `Word.Document.12` bir Word belgesini tanımlar. Gömülü dosya uzantısı ayrı bir değerdir. ProgID yalnız başına, depolanan verinin biçimini veya geçerliliğini doğrulamaz.
 
-Slaytta görünen şey render edilir—ikon/değiştirme resmi (önizleme). "Canlı" OLE içeriği render sırasında çalıştırılmaz. Gerekirse, dışa aktarılan PDF'de beklenen görünümü sağlamak için kendi önizleme resminizi ayarlayın.  
+Örnek, `sample.pptx` içindeki her slaytı tarar ve iç içe gruplara girmek için [IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) metodunu izler. Her [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/), slayt numarasını, [shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--), [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) ve orijinal ProgID'yi yazdırır. Tanınmayan bir ProgID depolandığı gibi görünür. Boş bir ProgID son sütunu boş bırakır. Örnek, OLE içeriğini çıkarmadan, açmadan veya etkinleştirmeden yalnızca meta verileri okur.
 
-Gömülü dosyayı bir PDF eki olarak da korumak için, [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) metodunu `true` ile çağırın. Bu seçenek varsayılan olarak devre dışıdır. Bir örnek ve eki kontrol etme talimatları için, [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) bölümüne bakın.  
+```java
+import com.aspose.slides.*;
 
-**Bir OLE nesnesini bir slaytta nasıl kilitlerim ki kullanıcılar PowerPoint'te taşıyamaz veya düzenleyemez?**
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
 
-Şekli kilitleyin: Aspose.Slides, [shape-level locks](/slides/tr/java/applying-protection-to-presentation/) sağlar. Bu şifreleme değildir, ancak yanlışlıkla düzenlemeleri ve hareketi etkili bir şekilde önler.  
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
-**Bağlantılı bir Excel nesnesi, sunumu açtığımda neden "zıplıyor" ya da boyutu değişiyor?**
+## **SSS**
 
-PowerPoint, bağlantılı OLE'nin önizlemesini yenileyebilir. Stabil bir görünüm için, [Working Solution for Worksheet Resizing](/slides/tr/java/working-solution-for-worksheet-resizing/) uygulamalarını izleyin—ya çerçeveyi aralığa uydurun, ya da aralığı sabit bir çerçeveye ölçekleyin ve uygun bir yerine koyma resmi ayarlayın.  
+**OLE nesnesini PDF ya da bir görüntüye dışa aktardığımda ne görünür?**  
+Dışa aktarma, slaytta görünen simgeyi ya da önizleme görüntüsünü gösterir. Görünümünü kontrol etmek için dışa aktarmadan önce özel bir önizleme ayarlayın. Gömülü dosyayı PDF eki olarak eklemek için [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-)’ı `true` ile çağırın. Bu seçenek varsayılan olarak kapalıdır. Bakınız: [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-**Bağlantılı OLE nesneleri için göreli yollar PPTX formatında korunacak mı?**
+**PowerPoint'te bir OLE çerçevesine istem dışı değişiklik yapılmasını nasıl önleyebilirim?**  
+[shape-level locks](/slides/tr/java/applying-protection-to-presentation/) uygulayarak çerçevenin taşınması veya yeniden boyutlandırılması gibi eylemleri kısıtlayabilirsiniz.
 
-PPTX formatında "göreli yol" bilgisi bulunmaz—yalnızca tam yol vardır. Göreli yollar eski PPT formatında bulunur. Taşınabilirlik için güvenilir tam yollar/erişilebilir URI'lar veya gömme tercih edin.
+**Sunumu açtığımda bağlantılı bir Excel nesnesi neden hareket ediyor veya boyutu değişiyor?**  
+PowerPoint, ön izlemeyi bağlantılı çalışma sayfası aralığının boyutlarını kullanarak yenileyebilir. Boyutları tutarlı tutmak için çerçeveyi aralığa göre ayarlayın veya aralığı sabit bir çerçeveye ölçekleyin ve eşleşen bir ön izleme sağlayın. Bakınız: [Working Solution for Worksheet Resizing](/slides/tr/java/working-solution-for-worksheet-resizing/).
+
+**Bir PPTX sunumu, bağlantılı bir OLE nesnesi için göreceli bir yol depolayabilir mi?**  
+Göreceli yol yalnızca eski PPT formatında bulunur. PPTX için, alıcıların erişebileceği tam bir yol kullanın ya da dosyayı sunuma gömün.

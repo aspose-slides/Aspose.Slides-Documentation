@@ -3,112 +3,130 @@ title: Dodaj kształty linii do prezentacji w Javie
 linktitle: Linia
 type: docs
 weight: 50
-url: /pl/java/Line/
+url: /pl/java/line/
+aliases:
+  - /pl/java/Line/
 keywords:
 - linia
-- tworzyć linię
+- utwórz linię
 - dodaj linię
-- linia prosta
-- konfigurować linię
-- dostosować linię
-- styl kreski
-- głowica strzałki
+- prosta linia
+- konfiguruj linię
+- dostosuj linię
+- styl przerywany
+- grot strzałki
 - PowerPoint
 - prezentacja
 - Java
 - Aspose.Slides
-description: "Dowiedz się, jak manipulować formatowaniem linii w prezentacjach PowerPoint przy użyciu Aspose.Slides dla Javy. Odkryj właściwości, metody i przykłady."
+description: "Dodaj poziome linie i strzałki do slajdów PowerPoint w Javie za pomocą Aspose.Slides for Java. Dostosuj szerokość linii, wzory przerywania, kolory i groty strzałek."
 ---
 ## **Przegląd**
 
-Aspose.Slides umożliwia programowe dodawanie kształtów linii do slajdów PowerPoint. Ten artykuł pokazuje, jak utworzyć prostą linię i jak dostosować linię, aby wyglądała jak strzałka.
-
-Nauczysz się, jak dodać kształt linii do slajdu, dostosować jego wygląd oraz zapisać zaktualizowaną prezentację. Przykłady koncentrują się na praktycznych ustawieniach formatowania linii, takich jak styl, szerokość, wzór kreski, opcje końcówek strzałek i kolor wypełnienia.
+Aspose.Slides for Java umożliwia rysowanie linii na slajdach PowerPoint oraz formatowanie ich w języku Java. Poniższe przykłady używają tej samej linii poziomej, aby pokazać, jak ustawia się jej pozycję i długość oraz jak jej obramowanie i groty strzałek zmieniają wygląd.
 
 ## **Utwórz prostą linię**
 
-Aby dodać prostą linię do wybranego slajdu prezentacji, postępuj zgodnie z poniższymi krokami:
-
-- Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/pl/java/com.aspose.slides/Presentation).
-- Uzyskaj odniesienie do slajdu, używając jego indeksu.
-- Dodaj obiekt AutoShape typu Line, używając metody [addAutoShape](https://reference.aspose.com/slides/pl/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) udostępnionej przez obiekt [IShapeCollection](https://reference.aspose.com/slides/pl/java/com.aspose.slides/IShapeCollection).
-- Zapisz zmodyfikowaną prezentację jako plik PPTX.
-
-W poniższym przykładzie dodaliśmy linię do pierwszego slajdu prezentacji.
+Użyj [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) z [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line), aby narysować linię na pierwszym slajdzie. Linia zaczyna się 50 punktów od lewej krawędzi i 150 punktów od góry. Szerokość 300 punktów i wysokość zero sprawiają, że rozciąga się poziomo w prawo.
 
 ```java
-// Utwórz instancję klasy PresentationEx, która reprezentuje plik PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Pobierz pierwszy slajd
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Dodaj AutoShape typu linia
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Zapisz plik PPTX na dysku
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Utwórz linię w kształcie strzałki**
+## **Utwórz linię ze strzałką**
 
-Aspose.Slides for Java umożliwia także programistom konfigurowanie niektórych właściwości linii, aby wyglądała bardziej atrakcyjnie. Spróbujmy skonfigurować kilka właściwości linii, aby przypominała strzałkę. Postępuj zgodnie z poniższymi krokami, aby to zrobić:
-
-- Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/pl/java/com.aspose.slides/Presentation).
-- Uzyskaj odniesienie do slajdu, używając jego indeksu.
-- Dodaj obiekt AutoShape typu Line, używając metody [addAutoShape](https://reference.aspose.com/slides/pl/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) udostępnionej przez obiekt [IShapeCollection](https://reference.aspose.com/slides/pl/java/com.aspose.slides/IShapeCollection).
-- Ustaw [Line Style](https://reference.aspose.com/slides/pl/java/com.aspose.slides/LineStyle) na jeden ze stylów oferowanych przez Aspose.Slides for Java.
-- Ustaw szerokość linii.
-- Ustaw [Dash Style](https://reference.aspose.com/slides/pl/java/com.aspose.slides/LineDashStyle) linii na jeden ze stylów oferowanych przez Aspose.Slides for Java.
-- Ustaw [Arrow Head Style](https://reference.aspose.com/slides/pl/java/com.aspose.slides/LineArrowheadStyle) i [Length](https://reference.aspose.com/slides/pl/java/com.aspose.slides/LineArrowheadLength) punktu początkowego linii.
-- Ustaw [Arrow Head Style](https://reference.aspose.com/slides/pl/java/com.aspose.slides/LineArrowheadStyle) i [Length](https://reference.aspose.com/slides/pl/java/com.aspose.slides/LineArrowheadLength) punktu końcowego linii.
-- Zapisz zmodyfikowaną prezentację jako plik PPTX.
+Użyj [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) do wystylizowania linii i ustawienia jej końcówek niezależnie. W tym przykładzie krótka owalna forma oznacza lewy koniec, a długi trójkątny grot strzałki wskazuje w prawo. Bordowy obrys ma szerokość 10 punktów, z grubą kreską pomiędzy dwiema cienkimi kreskami oraz powtarzającym się wzorem kreska‑kropka.
 
 ```java
-// Utwórz instancję klasy PresentationEx, która reprezentuje plik PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Pobierz pierwszy slajd
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Dodaj AutoShape typu linia
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Zastosuj formatowanie linii
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Zapisz plik PPTX na dysku
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **Porównaj szerokości grotu strzały**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) ustawia grubość linii w punktach. Na każdym końcu styl grotu określa kształt, długość ustawia jego wymiar wzdłuż linii, a szerokość ustawia wymiar w poprzek linii. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) i [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) przyjmują zdefiniowany wcześniej względny rozmiar z [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` lub `Wide`. Wybierz widoczny styl grotu na każdym końcu, który chcesz sformatować. Przy `None` ustawienie szerokości nie ma widocznego efektu na tym końcu.
+
+Ten przykład rysuje cztery linie o grubości 6 punktów z trójkątnymi grotami średniej długości. Zmieniane są tylko szerokości grotów. Ostatnia linia łączy wąski grot początkowy z szerokim grotem końcowym.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Od góry do dołu PowerPoint pokazuje dwa wąskie groty, dwa średnie groty, dwa szerokie groty oraz wąski grot po lewej stronie sparowany z szerokim grotem po prawej.
+
+![Cztery poziome linie o równej grubości z różnymi szerokościami grotów początkowych i końcowych](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Czy mogę przekonwertować zwykłą linię na łącznik, aby „przyciągała” się do kształtów?**
+**Jak sprawić, aby linia pozostawała przyczepiona do kształtów, gdy są przemieszczane?**
 
-Nie. Zwykła linia (obiekt [AutoShape](https://reference.aspose.com/slides/pl/java/com.aspose.slides/autoshape/) typu [Line](https://reference.aspose.com/slides/pl/java/com.aspose.slides/shapetype/)) nie przekształca się automatycznie w łącznik. Aby przyciągała się do kształtów, użyj dedykowanego typu [Connector](https://reference.aspose.com/slides/pl/java/com.aspose.slides/connector/) oraz [corresponding APIs](/slides/pl/java/connector/) do połączeń.
+Użyj [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) oraz [przytwierdź jej końcówki do kształtów](/slides/pl/java/connector/). Prosta linia pozostaje na miejscu, gdy kształty się poruszają.
 
-**Co zrobić, gdy właściwości linii są dziedziczone z motywu i trudno określić ostateczne wartości?**
+**Jak odczytać formatowanie linii wyświetlane przez PowerPoint, gdy linia dziedziczy ustawienia motywu?**
 
-[Przeczytaj skuteczne właściwości](/slides/pl/java/shape-effective-properties/) poprzez interfejsy [ILineFormatEffectiveData](https://reference.aspose.com/slides/pl/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/pl/java/com.aspose.slides/ilinefillformateffectivedata/) — już uwzględniają one dziedziczenie i style motywu.
+Przeczytaj [właściwości efektywne](/slides/pl/java/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) zwraca rozwiązane ustawienia obramowania, a [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) zwraca rozwiązane ustawienia wypełnienia.
 
-**Czy mogę zablokować linię przed edycją (przemieszczaniem, zmianą rozmiaru)?**
+**Czy mogę uniemożliwić użytkownikom przemieszczanie lub zmianę rozmiaru linii?**
 
-Tak. Kształty udostępniają [lock objects](https://reference.aspose.com/slides/pl/java/com.aspose.slides/autoshape/#getAutoShapeLock--) które pozwalają [zabronić operacji edycji](/slides/pl/java/applying-protection-to-presentation/).
+Tak. Użyj [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) aby [zablokować ruch, zmianę rozmiaru lub oba](/slides/pl/java/applying-protection-to-presentation/).

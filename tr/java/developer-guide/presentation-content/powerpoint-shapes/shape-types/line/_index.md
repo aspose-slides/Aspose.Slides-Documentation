@@ -1,9 +1,11 @@
 ---
-title: Java'da Sunumlara Çizgi Şekilleri Eklemek
+title: Java’da Sunumlara Çizgi Şekilleri Ekleyin
 linktitle: Çizgi
 type: docs
 weight: 50
-url: /tr/java/Line/
+url: /tr/java/line/
+aliases:
+  - /tr/java/Line/
 keywords:
 - çizgi
 - çizgi oluştur
@@ -17,96 +19,114 @@ keywords:
 - sunum
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java ile PowerPoint sunumlarında çizgi biçimlendirmesini nasıl yönetebileceğinizi öğrenin. Özellikleri, yöntemleri ve örnekleri keşfedin."
+description: "Aspose.Slides for Java ile Java’da PowerPoint slaytlarına yatay çizgiler ve oklar ekleyin. Çizgi genişliğini, kesik desenlerini, renklerini ve ok uçlarını özelleştirin."
 ---
 ## **Genel Bakış**
 
-Aspose.Slides, PowerPoint slaytlarına programlı olarak çizgi şekilleri eklemenizi sağlar. Bu makale, basit bir çizgi oluşturmayı ve çizgiyi ok gibi görüncek şekilde özelleştirmeyi gösterir.
+Aspose.Slides for Java, PowerPoint slaytları üzerinde çizgiler çizebilmenizi ve bunları Java’da biçimlendirebilmenizi sağlar. Aşağıdaki örnekler, konumu ve uzunluğu nasıl ayarlanır ve çizgi stili ile ok uçları görünümünü nasıl değiştirir gösteren aynı yatay çizgiyi kullanır.
 
-Bir slayta çizgi şekli eklemeyi, görsel görünümünü ayarlamayı ve güncellenmiş sunumu kaydetmeyi öğreneceksiniz. Örnekler, stil, genişlik, kesikli desen, ok ucu seçenekleri ve dolgu rengi gibi pratik çizgi biçimlendirme ayarlarına odaklanır.
+## **Düz Bir Çizgi Oluştur**
 
-## **Düz Çizgi Oluşturma**
-
-Seçili bir slayta basit bir düz çizgi eklemek için aşağıdaki adımları izleyin:
-
-- Bir [Presentation](https://reference.aspose.com/slides/tr/java/com.aspose.slides/Presentation) sınıfının bir örneğini oluşturun.
-- Bir slaydın referansını, dizinini (Index) kullanarak alın.
-- Bir AutoShape'i Çizgi (Line) türünde eklemek için [IShapeCollection](https://reference.aspose.com/slides/tr/java/com.aspose.slides/IShapeCollection) nesnesi tarafından sunulan [addAutoShape](https://reference.aspose.com/slides/tr/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) yöntemini kullanın.
-- Değiştirilmiş sunumu PPTX dosyası olarak yazın.
+İlk slayta bir çizgi çizmek için [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) metodunu [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) ile kullanın. Çizgi sol kenardan 50 puan, üstten 150 puan uzağa başlar. 300 puan genişlik ve sıfır yükseklik, çizginin yatay olarak sağa uzanmasını sağlar.
 
 ```java
-// PresentationEx sınıfını temsil eden PPTX dosyasını örnekleyin
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // İlk slaytı alın
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // türü line olan bir AutoShape ekleyin
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // PPTX'i diske yazdırın
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Ok Şeklinde Çizgi Oluşturma**
+## **Ok Şeklinde Çizgi Oluştur**
 
-Aspose.Slides for Java ayrıca geliştiricilerin bir çizginin görünümünü daha çekici hale getirmek için bazı özelliklerini yapılandırmasına olanak tanır. Çizgiyi bir ok gibi göstermek için birkaç özelliği yapılandıralım. Bunu yapmak için aşağıdaki adımları izleyin:
-
-- Bir [Presentation](https://reference.aspose.com/slides/tr/java/com.aspose.slides/Presentation) sınıfının bir örneğini oluşturun.
-- Bir slaydın referansını, dizinini (Index) kullanarak alın.
-- Bir AutoShape'i Çizgi (Line) türünde eklemek için [IShapeCollection](https://reference.aspose.com/slides/tr/java/com.aspose.slides/IShapeCollection) nesnesi tarafından sunulan [addAutoShape](https://reference.aspose.com/slides/tr/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) yöntemini kullanın.
-- [Line Style](https://reference.aspose.com/slides/tr/java/com.aspose.slides/LineStyle) öğesini, Aspose.Slides for Java tarafından sunulan stillerden birine ayarlayın.
-- Çizginin Genişliğini ayarlayın.
-- Çizginin [Dash Style](https://reference.aspose.com/slides/tr/java/com.aspose.slides/LineDashStyle) öğesini, Aspose.Slides for Java tarafından sunulan stillerden birine ayarlayın.
-- Çizginin başlangıç noktasının [Arrow Head Style](https://reference.aspose.com/slides/tr/java/com.aspose.slides/LineArrowheadStyle) ve [Length](https://reference.aspose.com/slides/tr/java/com.aspose.slides/LineArrowheadLength) öğelerini ayarlayın.
-- Çizginin bitiş noktasının [Arrow Head Style](https://reference.aspose.com/slides/tr/java/com.aspose.slides/LineArrowheadStyle) ve [Length](https://reference.aspose.com/slides/tr/java/com.aspose.slides/LineArrowheadLength) öğelerini ayarlayın.
-- Değiştirilmiş sunumu PPTX dosyası olarak yazın.
+[ getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) metodunu kullanarak çizgiyi biçimlendirin ve uçlarını bağımsız olarak ayarlayın. Bu örnekte, sol ucu kısa bir oval ve sağ ucu uzun bir üçgen ok ucu gösterir. Bordo renkli çizgi 10 puan genişliğinde, iki ince çizgi arasında kalın bir şerit ve tekrarlayan tire‑nokta desenine sahiptir.
 
 ```java
-// PPTX dosyasını temsil eden PresentationEx sınıfını örnekleyin
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // İlk slaytı al
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // line tipinde bir AutoShape ekle
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // çizgi üzerinde bazı biçimlendirmeler uygulayın
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // PPTX'i diske kaydedin
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **Ok Ucu Genişliklerini Karşılaştır**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) metodu, çizginin kalınlığını puan cinsinden ayarlar. Her iki uçta da ok ucu stili şekli belirler, uzunluk çizgi boyunca boyutunu, genişlik ise çizgiye dik genişliğini ayarlar. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) ve [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) metodları, [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/) sınıfından önceden tanımlı göreceli boyutları alır: `Narrow`, `Medium` veya `Wide`. Biçimlendirmek istediğiniz her uçta görünür bir ok ucu stili seçin. `None` seçildiğinde, genişlik ayarı o uçta görünür bir etki yaratmaz.
+
+Bu örnek, orta uzunlukta üçgen ok uçlarıyla dört 6 puanlık çizgi çizer. Sadece ok ucu genişlikleri değişir. Son çizgi, dar bir başlangıç ok ucu ile geniş bir bitiş ok ucunu birleştirir.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Üstten alta, PowerPoint iki dar ok ucu, iki orta ok ucu, iki geniş ok ucu ve dar sol ok ucu ile geniş sağ ok ucunu gösterir.
+
+![Eşit kalınlıkta dört yatay çizgi, farklı başlangıç ve bitiş ok ucu genişlikleriyle](arrowhead-widths.png)
 
 ## **SSS**
 
-**Düzenli bir çizgiyi şekillere "yapışacak" bir bağlayıcıya dönüştürebilir miyim?**
+**Bir çizginin şekiller taşındığında onlara bağlı kalmasını nasıl sağlayabilirim?**
 
-Hayır. Düzenli bir çizgi (türü [Line](https://reference.aspose.com/slides/tr/java/com.aspose.slides/shapetype/) olan bir [AutoShape](https://reference.aspose.com/slides/tr/java/com.aspose.slides/autoshape/)) otomatik olarak bağlayıcı haline gelmez. Şekillere yapışmasını sağlamak için özel [Connector](https://reference.aspose.com/slides/tr/java/com.aspose.slides/connector/) türünü ve bağlantılar için [corresponding APIs](/slides/tr/java/connector/) kullanın.
+Bir [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) kullanın ve [uçlarını şekillere bağla](/slides/tr/java/connector/). Düz bir çizgi, şekiller hareket ettiğinde yerinde kalır.
 
-**Bir çizginin özellikleri temadan miras alındığında ve nihai değerleri belirlemek zor olduğunda ne yapmalıyım?**
+**Bir çizgi tema ayarlarını devraldığında PowerPoint'in gösterdiği çizgi biçimlendirmesini nasıl okuyabilirim?**
 
-[Etkili özellikleri](/slides/tr/java/shape-effective-properties/) [ILineFormatEffectiveData](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ilinefillformateffectivedata/) arabirimleri üzerinden okuyun—bunlar zaten miras ve tema stillerini hesaba katar.
+[etkin özellikler](/slides/tr/java/shape-effective-properties/) okuyun. [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) size çözümlenmiş çizgi ayarlarını, [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) ise çözümlenmiş dolgu ayarlarını verir.
 
-**Bir çizgiyi düzenlemeye (taşımaya, yeniden boyutlandırmaya) karşı kilitleyebilir miyim?**
+**Kullanıcıların bir çizgiyi taşımasını veya yeniden boyutlandırmasını önleyebilir miyim?**
 
-Evet. Şekiller, [lock objects](https://reference.aspose.com/slides/tr/java/com.aspose.slides/autoshape/#getAutoShapeLock--) sağlar ve bu sayede [düzenleme işlemlerini engelleyebilirsiniz](/slides/tr/java/applying-protection-to-presentation/).
+Evet. [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) metodunu kullanarak [taşıma, yeniden boyutlandırma veya her ikisini de kilitle](/slides/tr/java/applying-protection-to-presentation/).

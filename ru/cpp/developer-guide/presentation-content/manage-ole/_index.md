@@ -1,11 +1,11 @@
 ---
-title: Управление OLE в презентациях с использованием C++
+title: Управление OLE‑объектами в презентациях на C++
 linktitle: Управление OLE
 type: docs
 weight: 40
 url: /ru/cpp/manage-ole/
 keywords:
-- OLE‑объект
+- OLE объект
 - Связывание и встраивание объектов
 - добавить OLE
 - встроить OLE
@@ -25,34 +25,17 @@ keywords:
 - презентация
 - C++
 - Aspose.Slides
-description: "Оптимизируйте управление OLE‑объектами в PowerPoint и файлах OpenDocument с помощью Aspose.Slides для C++. Встраивайте, обновляйте и экспортируйте OLE‑содержимое без проблем."
+description: "Встраивание файлов, связывание рабочих книг Excel, обновление превью OLE и извлечение встроенных файлов из презентаций PowerPoint с помощью Aspose.Slides для C++."
 ---
 ## **Введение**
 
-{{% alert color="info" title="Примечание" %}}
+Object Linking and Embedding (OLE) позволяет слайду PowerPoint содержать объект, созданный в другом приложении, например диаграмму из рабочей книги Excel. Встроенный объект хранит свои данные в презентации. Связанный объект ссылается на внешний файл.
 
-OLE (Object Linking & Embedding) — это технология Microsoft, позволяющая размещать данные и объекты, созданные в одном приложении, в другом приложении посредством связывания или встраивания. 
+PowerPoint может отображать объект в виде значка или показывать предварительный просмотр его содержимого. Двойной клик по объекту активирует его для редактирования, когда доступно соответствующее приложение. [Aspose.Slides for C++](https://products.aspose.com/slides/cpp/) представляет как встроенные, так и связанные объекты как [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Добавление OLE‑кадров объектов на слайды**
 
-Рассмотрим диаграмму, созданную в MS Excel. Эта диаграмма помещается в слайд PowerPoint. Такая диаграмма считается OLE‑объектом. 
-
-- OLE‑объект может отображаться в виде значка. В этом случае при двойном щелчке значка диаграмма открывается в соответствующем приложении (Excel) или появляется запрос выбора приложения для открытия или редактирования объекта. 
-- OLE‑объект может показывать своё фактическое содержимое, например содержимое диаграммы. В этом случае диаграмма активируется в PowerPoint, загружается интерфейс диаграммы, и вы можете изменять данные диаграммы непосредственно в PowerPoint.
-
-[Aspose.Slides для C++](https://products.aspose.com/slides/cpp/) позволяет вставлять OLE‑объекты на слайды в виде OLE‑object frames ([OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)).
-
-## **Добавление OLE Object Frames на слайды**
-
-Предположим, что вы уже создали диаграмму в Microsoft Excel и хотите встроить её в слайд как OLE‑object frame с помощью Aspose.Slides для C++. Это можно сделать так:
-
-1. Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/). 
-2. Получите ссылку на слайд по его индексу. 
-3. Прочитайте файл Excel как массив байтов. 
-4. Добавьте [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) на слайд, указав массив байтов и другую информацию об OLE‑объекте. 
-5. Сохраните изменённую презентацию в файл PPTX. 
-
-В примере ниже мы добавили диаграмму из файла Excel на слайд как [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) с помощью Aspose.Slides для C++. **Примечание**: конструктор [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) принимает расширение встраиваемого объекта в качестве второго параметра. Это расширение позволяет PowerPoint правильно определить тип файла и выбрать нужное приложение для открытия данного OLE‑объекта.
+Чтобы встроить рабочую книгу Excel с диаграммой, передайте байты книги и расширение `xlsx` в [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/). Расширение определяет тип файла, чтобы PowerPoint мог выбрать соответствующее приложение. В этом примере [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) помещает книгу на первый слайд и масштабирует кадр, чтобы покрыть слайд.
 
 ```cpp
 #include <DOM/IShapeCollection.h>
@@ -64,6 +47,7 @@ OLE (Object Linking & Embedding) — это технология Microsoft, по
 #include <drawing/size_f.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -74,149 +58,118 @@ auto presentation = MakeObject<Presentation>();
 auto slideSize = presentation->get_SlideSize()->get_Size();
 auto slide = presentation->get_Slide(0);
 
-// Подготовьте данные для OLE‑объекта.
 auto fileData = File::ReadAllBytes(u"book.xlsx");
 auto dataInfo = MakeObject<OleEmbeddedDataInfo>(fileData, u"xlsx");
-
-// Добавьте OLE‑object frame на слайд.
 slide->get_Shapes()->AddOleObjectFrame(0, 0, slideSize.get_Width(), slideSize.get_Height(), dataInfo);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-### **Добавление связанных OLE Object Frames**
+### **Добавление связанных OLE‑кадров объектов**
 
-Aspose.Slides для C++ позволяет добавить [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) без встраивания данных, а только со ссылкой на файл.
-
-Этот код на C++ показывает, как добавить [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) с привязанным файлом Excel на слайд:
+Связанная перегрузка [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) принимает идентификатор класса OLE и путь к исходному файлу. Здесь `Excel.Sheet.12` идентифицирует рабочую книгу Excel. Пример помещает кадр размером 200 × 150 пунктов на расстоянии 20 пунктов от верхнего и левого краёв первого слайда. Рабочая книга должна оставаться доступной по сохранённому пути, чтобы PowerPoint мог её открыть.
 
 ```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <system/io/path.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
+using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-// Добавьте OLE object frame со связанным файлом Excel.
-slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", u"book.xlsx");
+auto workbookPath = Path::GetFullPath(u"book.xlsx");
+slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", workbookPath);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Доступ к OLE Object Frames**
+## **Доступ к OLE‑кадрам объектов**
 
-Если OLE‑объект уже встроен в слайд, его можно легко найти или получить доступ следующим образом:
-
-1. Загрузите презентацию с встроенным OLE‑объектом, создав экземпляр класса [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/). 
-2. Получите ссылку на слайд, используя его индекс. 
-3. Получите форму [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/). В нашем примере мы использовали ранее созданный PPTX, в котором на первом слайде находится единственная форма. Затем мы *привели* этот объект к типу [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/). Это был нужный OLE‑object frame для доступа. 
-4. После получения доступа к OLE‑object frame вы можете выполнять любые операции с ним. 
-
-В примере ниже показан доступ к OLE‑object frame (объект диаграммы Excel, встроенный в слайд) и его файловым данным.
+Используйте [get_EmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_embeddeddata/) для чтения файла, хранящегося во встроенном OLE‑кадре. Этот пример проверяет первую форму на первом слайде и выводит расширение файла и количество байтов, если встроенные данные доступны.
 
 ```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
-{ 
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-    // Получить данные встроенного файла.
-    auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-
-    // Получить расширение встроенного файла.
-    auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-    // ...
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
+
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
+
+std::wcout << L"Embedded file extension: " << data->get_EmbeddedFileExtension() << L", size: " << bytes->get_Length() << L" bytes." << std::endl;
 ```
 
-### **Доступ к свойствам связанных OLE Object Frame**
+### **Доступ к свойствам связанных OLE‑кадров объектов**
 
-Aspose.Slides позволяет получать свойства связанных OLE‑object frame.
-
-Этот код на C++ показывает, как проверить, связан ли OLE‑объект, и получить путь к связанному файлу:
+Для связанного кадра [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/) возвращает `true`, а [get_LinkPathLong](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathlong/) определяет исходный файл. Пример выводит сохранённый путь для первой формы на первом слайде. Презентация PPT также может хранить относительный путь в [get_LinkPathRelative](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathrelative/), который пример выводит, если он доступен.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.ppt");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
 {
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
 
-    // Проверить, связан ли OLE‑объект.
-    if (oleFrame->get_IsObjectLink())
-    {
-        // Вывести полный путь к связанному файлу.
-        std::wcout << L"OLE object frame is linked to: " << oleFrame->get_LinkPathLong() << std::endl;
-
-        // Вывести относительный путь к связанному файлу, если он есть.
-        // Только презентации PPT могут содержать относительный путь.
-        if (!String::IsNullOrEmpty(oleFrame->get_LinkPathRelative()))
-        {
-            std::wcout << L"OLE object frame relative path: " << oleFrame->get_LinkPathRelative() << std::endl;
-        }
-    }
+std::wcout << L"Linked file: " << frame->get_LinkPathLong() << std::endl;
+if (!String::IsNullOrEmpty(frame->get_LinkPathRelative()))
+{
+    std::wcout << L"Relative path: " << frame->get_LinkPathRelative() << std::endl;
 }
 ```
 
-## **Изменение данных OLE Object**
+## **Изменение данных OLE‑объекта**
 
-{{% alert color="info" title="Примечание" %}}
-
-В этом разделе пример кода использует [Aspose.Cells для C++](https://docs.aspose.com/cells/cpp/). 
-
+{{% alert color="info" title="Note" %}}
+Этот пример использует [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/) для редактирования встроенной рабочей книги.
 {{% /alert %}}
 
-Если OLE‑объект уже встроен в слайд, его можно легко получить и изменить его данные следующим образом:
+Пример ожидает встроенную рабочую книгу XLSX в первой форме на первом слайде. Он открывает книгу из памяти, записывает метку и три значения в ячейки E1:E4 первого листа и сохраняет книгу обратно в память в формате XLSX. [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/) заменяет данные, хранящиеся в кадре, чтобы отредактированные ячейки были доступны при открытии встроенной книги.
 
-1. Загрузите презентацию с встроенным OLE‑объектом, создав экземпляр класса [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/). 
-2. Получите ссылку на слайд по его индексу. 
-3. Получите форму [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/). В нашем примере мы использовали ранее созданный PPTX, в котором на первом слайде одна форма. Затем мы *привели* этот объект к типу [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/). Это был нужный OLE‑object frame для доступа. 
-4. После получения доступа к OLE‑object frame вы можете выполнять любые операции с ним. 
-5. Создайте объект `Workbook` и получите доступ к OLE‑данным. 
-6. Получите нужный `Worksheet` и измените данные. 
-7. Сохраните обновлённый `Workbook` в поток. 
-8. Измените данные OLE‑объекта из потока. 
-
-В примере ниже OLE‑object frame (объект диаграммы Excel, встроенный в слайд) получен, и его файловые данные изменены для обновления данных диаграммы.
-
-``` cpp
-#include <DOM/IOleObjectFrame.h>
-#include <DOM/ISlide.h>
-#include <DOM/Presentation.h>
-#include <Export/SaveFormat.h>
-#include <Ole/OleEmbeddedDataInfo.h>
-#include <system/io/memory_stream.h>
-#include <system/smart_ptr.h>
+```cpp
 #include "Aspose.Cells/Cell.h"
 #include "Aspose.Cells/Cells.h"
 #include "Aspose.Cells/Initializer.h"
@@ -227,62 +180,73 @@ if (ObjectExt::Is<IOleObjectFrame>(shape))
 #include "Aspose.Cells/Workbook.h"
 #include "Aspose.Cells/Worksheet.h"
 #include "Aspose.Cells/WorksheetCollection.h"
+#include <DOM/IOleEmbeddedDataInfo.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+#include <vector>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
-using namespace System::IO;
-
-// Aspose.Cells для C++ должен быть запущен перед использованием любых его типов.
-Aspose::Cells::Startup();
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// Получить первую форму как OLE object frame.
-auto oleFrame = AsCast<IOleObjectFrame>(slide->get_Shape(0));
-
-if (oleFrame != nullptr)
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
 {
-    auto oleStream = MakeObject<MemoryStream>(oleFrame->get_EmbeddedData()->get_EmbeddedFileData());
-
-    // Прочитать данные OLE объекта как объект Workbook.
-    auto oleArray = oleStream->ToArray();
-    std::vector<uint8_t> workbookData(oleArray->data().begin(), oleArray->data().end());
-    Aspose::Cells::Workbook workbook(Aspose::Cells::Vector<uint8_t>(workbookData.data(), workbookData.size()));
-
-    // Изменить данные workbook.
-    auto worksheet = workbook.GetWorksheets().Get(0);
-    worksheet.GetCells().Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
-    worksheet.GetCells().Get(1, 4).PutValue(12);
-    worksheet.GetCells().Get(2, 4).PutValue(14);
-    worksheet.GetCells().Get(3, 4).PutValue(15);
-
-    Aspose::Cells::OoxmlSaveOptions fileOptions(Aspose::Cells::SaveFormat::Xlsx);
-    auto newWorkbookData = workbook.Save(fileOptions);
-
-    auto newOleStream = MakeObject<MemoryStream>();
-    newOleStream->Write(
-        MakeArray<uint8_t>(std::vector<uint8_t>(newWorkbookData.GetData(), newWorkbookData.GetData() + newWorkbookData.GetLength())),
-        0, newWorkbookData.GetLength());
-
-    // Изменить данные объекта OLE frame.
-    auto newData = MakeObject<OleEmbeddedDataInfo>(newOleStream->ToArray(), oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension());
-    oleFrame->SetEmbeddedData(newData);
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
 
-presentation->Save(u"output.pptx", SaveFormat::Pptx);
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
+auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+if (!extension.Equals(u"xlsx", StringComparison::OrdinalIgnoreCase))
+{
+    std::cout << "The embedded file is not an XLSX workbook." << std::endl;
+    return;
+}
+
+Aspose::Cells::Startup();
+{
+    Aspose::Cells::Vector<uint8_t> input(bytes->data().data(), bytes->get_Length());
+    Aspose::Cells::Workbook workbook(input);
+    auto cells = workbook.GetWorksheets().Get(0).GetCells();
+    cells.Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
+    cells.Get(1, 4).PutValue(12);
+    cells.Get(2, 4).PutValue(14);
+    cells.Get(3, 4).PutValue(15);
+
+    Aspose::Cells::OoxmlSaveOptions options(Aspose::Cells::SaveFormat::Xlsx);
+    auto output = workbook.Save(options);
+    auto updatedBytes = MakeArray<uint8_t>(std::vector<uint8_t>(output.GetData(), output.GetData() + output.GetLength()));
+    auto updatedData = MakeObject<OleEmbeddedDataInfo>(updatedBytes, u"xlsx");
+    frame->SetEmbeddedData(updatedData);
+}
 Aspose::Cells::Cleanup();
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
-## **Встраивание других типов файлов в слайды**
+## **Встраивание других типов файлов на слайды**
 
-Помимо Excel‑диаграмм, Aspose.Slides для C++ позволяет встраивать в слайды другие типы файлов. Например, можно вставлять HTML, PDF и ZIP‑файлы в виде объектов. При двойном щелчке по вставленному объекту он автоматически открывается в соответствующей программе, либо пользователю предлагается выбрать подходящую программу для его открытия.
+Вы также можете встроить HTML‑документы, PDF и ZIP‑архивы. Этот пример использует [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) для размещения HTML‑документа и ZIP‑архива в отдельных кадрах на первом слайде. Вызов [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/) с параметром `true` отображает каждый файл как значок, по которому пользователь может дважды кликнуть, чтобы открыть его в связанном приложении.
 
-Этот код на C++ показывает, как встроить HTML и ZIP в слайд:
-
-``` cpp
+```cpp
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
@@ -291,6 +255,7 @@ Aspose::Cells::Cleanup();
 #include <Ole/OleEmbeddedDataInfo.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -311,161 +276,232 @@ auto zipOleFrame = slide->get_Shapes()->AddOleObjectFrame(150, 220, 50, 50, zipD
 zipOleFrame->set_IsObjectIcon(true);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Установка типа файлов для встроенных объектов**
+## **Установка типов файлов для встроенных объектов**
 
-При работе с презентациями может потребоваться заменить старые OLE‑объекты новыми или заменить неподдерживаемый OLE‑объект поддерживаемым. Aspose.Slides для C++ позволяет задать тип файла для встроенного объекта, что даёт возможность обновить данные OLE‑рамки или её расширение.
+Расширение в [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) описывает формат предоставленных байтов. Если первая форма на первом слайде уже содержит ZIP‑архив с неправильным расширением, используйте [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/) для исправления его типа. Пример выводит текущее расширение и сохраняет те же байты архива с расширением `zip`.
 
-Этот код на C++ показывает, как задать тип файла для встроенного OLE‑объекта как `zip`:
-
-``` cpp
+```cpp
+#include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
 #include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-std::wcout << L"Current embedded file extension is: " << fileExtension << std::endl;
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
-// Изменить тип файла на ZIP.
-oleFrame->SetEmbeddedData(MakeObject<OleEmbeddedDataInfo>(fileData, u"zip"));
+std::wcout << L"Current embedded file extension: " << data->get_EmbeddedFileExtension() << std::endl;
+auto archiveData = MakeObject<OleEmbeddedDataInfo>(bytes, u"zip");
+frame->SetEmbeddedData(archiveData);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Установка значков и заголовков для встроенных объектов**
+## **Установка изображений значков и заголовков для встроенных объектов**
 
-После встраивания OLE‑объекта автоматически добавляется предварительный просмотр в виде значка. Этот превью‑изображение видят пользователи перед доступом к объекту. Если требуется использовать конкретное изображение и текст в превью, можно задать значок и заголовок с помощью Aspose.Slides для C++.
+Чтобы задать пользовательский значок для встроенного объекта, назначьте изображение из коллекции изображений презентации картинке в формате, возвращаемом [get_SubstitutePictureFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_substitutepictureformat/), и установите подпись с помощью [set_SubstitutePictureTitle](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_substitutepicturetitle/). Пример использует PNG‑изображение для первой формы на первом слайде и вызывает [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/) с параметром `true`, чтобы отобразить значок и подпись.
 
-Этот код на C++ показывает, как задать значок и заголовок для встроенного объекта:
-
-``` cpp
+```cpp
 #include <DOM/IImageCollection.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IPictureFillFormat.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlidesPicture.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// Добавьте изображение в ресурсы презентации.
-auto imageData = File::ReadAllBytes(u"image.png");
-auto oleImage = presentation->get_Images()->AddImage(imageData);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-// Установите заголовок и изображение для предварительного просмотра OLE.
-oleFrame->set_SubstitutePictureTitle(u"My title");
-oleFrame->get_SubstitutePictureFormat()->get_Picture()->set_Image(oleImage);
-oleFrame->set_IsObjectIcon(true);
+auto imageBytes = File::ReadAllBytes(u"image.png");
+auto iconImage = presentation->get_Images()->AddImage(imageBytes);
+frame->set_IsObjectIcon(true);
+frame->get_SubstitutePictureFormat()->get_Picture()->set_Image(iconImage);
+frame->set_SubstitutePictureTitle(u"Embedded workbook");
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Предотвращение изменения размера и перемещения OLE Object Frame**
+## **Предотвращение изменения размера и перемещения OLE‑кадра объекта**
 
-После добавления связанного OLE‑объекта в слайд презентации, при открытии презентации в PowerPoint может появиться сообщение с предложением обновить ссылки. Нажатие кнопки «Update Links» может изменить размер и позицию OLE‑object frame, поскольку PowerPoint обновляет данные из связанного OLE‑объекта и обновляет превью. Чтобы отключить запрос PowerPoint о обновлении данных объекта, вызовите метод [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) интерфейса [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) со значением `false`:
+Когда PowerPoint обновляет предварительный просмотр связанного объекта, кадр может переместиться или изменить размер. Вызовите [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) с параметром `false`, чтобы запросить ручное обновление для этой ссылки. Пример применяет эту настройку к первой форме на первом слайде, если она является связанным OLE‑кадром.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-oleFrame->set_UpdateAutomatic(false);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
+
+frame->set_UpdateAutomatic(false);
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
 ## **Извлечение встроенных файлов**
 
-Aspose.Slides для C++ позволяет извлекать файлы, встроенные в слайды в виде OLE‑объектов, следующим образом:
+Читайте [get_EmbeddedFileData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfiledata/) для извлечения исходных байтов и [get_EmbeddedFileExtension](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfileextension/) для задания имени выходного файла. Этот пример сканирует формы верхнего уровня на первом слайде, пропускает связанные объекты и записывает каждый встроенный файл в текущий каталог. Индекс формы различает файлы с одинаковым расширением.
 
-1. Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/), содержащий OLE‑объекты, которые нужно извлечь. 
-2. Пройдитесь по всем формам в презентации и получите доступ к формам [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/). 
-3. Получите данные встроенных файлов из OLE‑object frame и запишите их на диск. 
-
-Этот код на C++ показывает, как извлечь файлы, встроенные в слайд как OLE‑объекты:
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <iostream>
 #include <system/io/file.h>
-#include <system/object_ext.h>
+#include <system/io/path.h>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-for (int index = 0; index < slide->get_Shapes()->get_Count(); index++)
+auto extracted = 0;
+for (auto index = 0; index < shapes->get_Count(); ++index)
 {
-    auto shape = slide->get_Shape(index);
+    auto frame = AsCast<IOleObjectFrame>(shapes->idx_get(index));
+    if (!frame || frame->get_IsObjectLink())
+        continue;
 
-    if (ObjectExt::Is<IOleObjectFrame>(shape))
-    { 
-        auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-        auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-        auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-        auto fileName = String::Format(u"OLE_object_{0}{1}", index, fileExtension);
-        File::WriteAllBytes(fileName, fileData);
+    auto data = frame->get_EmbeddedData();
+    auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+    if (!bytes || bytes->get_Length() == 0)
+    {
+        std::cout << "Shape " << index << " contains no embedded file data." << std::endl;
+        continue;
     }
+
+    auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+    auto path = Path::ChangeExtension(String::Format(u"OLE_object_{0}", index), extension);
+    File::WriteAllBytes(path, bytes);
+    ++extracted;
 }
 
-presentation->Dispose();
+std::cout << "Extracted " << extracted << " embedded files." << std::endl;
 ```
 
-## **Вопросы и ответы**
+## **Список встроенных и связанных OLE‑объектов**
 
-**Будет ли OLE‑содержание отрисовано при экспорте слайдов в PDF/изображения?**  
+Метод [get_ObjectProgId](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_objectprogid/) определяет тип OLE‑объекта, ассоциированный с приложением. Например, `Word.Document.12` указывает на документ Word. Расширение встроенного файла является отдельным значением. Один лишь ProgID не может подтвердить формат или корректность хранящихся данных.
 
-Отображается то, что видно на слайде — значок/замещающее изображение (превью). «Живое» OLE‑содержание не исполняется во время отрисовки. При необходимости задайте собственное превью‑изображение, чтобы обеспечить ожидаемый вид в экспортированном PDF.  
+Пример сканирует каждый слайд в `sample.pptx` и через [IGroupShape::get_Shapes](https://reference.aspose.com/slides/cpp/aspose.slides/igroupshape/get_shapes/) переходит в вложенные группы. Для каждого [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) выводятся номер слайда, [shape name](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_name/), [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/) и исходный ProgID. Неизвестный ProgID выводится как хранится. Пустой ProgID оставляет последний столбец пустым. Пример читает только метаданные, без извлечения, открытия или активации OLE‑содержимого.
 
-Чтобы также сохранить встроенный файл как вложение PDF, вызовите [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/) со значением `true`. Этот параметр отключён по умолчанию. Пример и инструкции по проверке вложения см. в статье [Preserve Embedded OLE Files as PDF Attachments](/slides/ru/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+```cpp
+#include <DOM/IGroupShape.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/Presentation.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 
-**Как заблокировать OLE‑объект на слайде, чтобы пользователи не могли перемещать/редактировать его в PowerPoint?**  
+using namespace Aspose::Slides;
+using namespace System;
 
-Заблокируйте форму: Aspose.Slides предоставляет [shape-level locks](/slides/ru/cpp/applying-protection-to-presentation/). Это не шифрование, но эффективно предотвращает случайные изменения и перемещение.
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
 
-**Почему связанный объект Excel «скачок» или меняет размер при открытии презентации?**  
+auto reportObjects = [](const auto& self, const SharedPtr<IShapeCollection>& shapes, int slideNumber) -> void
+{
+    for (auto index = 0; index < shapes->get_Count(); ++index)
+    {
+        auto shape = shapes->idx_get(index);
+        if (auto frame = AsCast<IOleObjectFrame>(shape))
+        {
+            std::wcout << slideNumber << L" | " << shape->get_Name() << L" | " << std::boolalpha << frame->get_IsObjectLink() << L" | " << frame->get_ObjectProgId() << std::endl;
+        }
+        else if (auto group = AsCast<IGroupShape>(shape))
+        {
+            self(self, group->get_Shapes(), slideNumber);
+        }
+    }
+};
 
-PowerPoint может обновлять превью связанного OLE. Для стабильного отображения следуйте рекомендациям из [Working Solution for Worksheet Resizing](/slides/ru/cpp/working-solution-for-worksheet-resizing/): либо подгоните рамку под диапазон, либо масштабируйте диапазон до фиксированной рамки и задайте подходящее замещающее изображение.
+std::wcout << L"Slide | Shape | IsObjectLink | ObjectProgId" << std::endl;
+for (auto index = 0; index < presentation->get_Slides()->get_Count(); ++index)
+{
+    auto slide = presentation->get_Slide(index);
+    reportObjects(reportObjects, slide->get_Shapes(), slide->get_SlideNumber());
+}
+```
 
-**Сохранятся ли относительные пути для связанных OLE‑объектов в формате PPTX?**  
+## **FAQ**
 
-В PPTX информация о «относительном пути» недоступна — сохраняется только полный путь. Относительные пути встречаются в старом формате PPT. Для переносимости предпочтительнее использовать надёжные абсолютные пути/доступные URI или встраивание.
+**Что отображается при экспорте OLE‑объекта в PDF или изображение?**
+
+Экспорт показывает значок или предварительный просмотр изображения, видимый на слайде. Чтобы управлять его внешним видом, задайте пользовательский предварительный просмотр перед экспортом. Чтобы включить встроенный файл как вложение PDF, вызовите [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/) с параметром `true`. Эта опция отключена по умолчанию. См. [Preserve Embedded OLE Files as PDF Attachments](/slides/ru/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**Как предотвратить случайные изменения OLE‑кадра в PowerPoint?**
+
+Примените [shape-level locks](/slides/ru/cpp/applying-protection-to-presentation/), чтобы ограничить действия, такие как перемещение или изменение размера кадра.
+
+**Почему связанный объект Excel перемещается или меняет размер при открытии презентации?**
+
+PowerPoint может обновлять предварительный просмотр, используя размеры диапазона связанной таблицы. Чтобы размеры оставались постоянными, подгоните кадр под диапазон либо масштабируйте диапазон до фиксированного кадра и предоставьте соответствующий предварительный просмотр. См. [Working Solution for Worksheet Resizing](/slides/ru/cpp/working-solution-for-worksheet-resizing/).
+
+**Может ли презентация PPTX хранить относительный путь для связанного OLE‑объекта?**
+
+Относительный путь доступен только в старом формате PPT. Для PPTX используйте полный путь, к которому получатели могут получить доступ, или встроите файл в презентацию.

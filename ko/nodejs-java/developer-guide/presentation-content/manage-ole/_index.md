@@ -1,12 +1,12 @@
 ---
-title: JavaScript를 사용한 프레젠테이션 OLE 관리
+title: JavaScript를 사용하여 프레젠테이션에서 OLE 객체 관리
 linktitle: OLE 관리
 type: docs
 weight: 40
 url: /ko/nodejs-java/manage-ole/
 keywords:
 - OLE 객체
-- 객체 연결 및 임베딩
+- 오브젝트 연결 및 임베딩
 - OLE 추가
 - OLE 임베드
 - 객체 추가
@@ -26,340 +26,396 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: Aspose.Slides for Node.js via Java를 사용하여 PowerPoint 및 OpenDocument 파일의 OLE 객체 관리를 최적화합니다. OLE 콘텐츠를 손쉽게 임베드하고, 업데이트하며, 내보낼 수 있습니다.
+description: "Aspose.Slides for Node.js via Java를 사용하여 PowerPoint 프레젠테이션에서 파일을 임베드하고, Excel 통합 문서를 연결하며, OLE 미리 보기를 업데이트하고, 임베드된 파일을 추출합니다."
 ---
 ## **소개**
 
-{{% alert color="info" title="참고" %}}
-OLE (Object Linking & Embedding)은 하나의 애플리케이션에서 만든 데이터와 객체를 링크 또는 임베딩을 통해 다른 애플리케이션에 배치할 수 있게 하는 Microsoft 기술입니다. 
-{{% /alert %}} 
+Object Linking and Embedding (OLE) 은 PowerPoint 슬라이드가 다른 응용 프로그램에서 만든 개체, 예를 들어 Excel 통합 문서의 차트를 포함하도록 합니다. 임베드된 개체는 데이터를 프레젠테이션에 저장하고, 연결된 개체는 외부 파일을 참조합니다.
 
-MS Excel에서 만든 차트를 고려해 보십시오. 차트를 PowerPoint 슬라이드에 배치합니다. 해당 Excel 차트는 OLE 객체로 간주됩니다. 
-
-- OLE 객체는 아이콘으로 표시될 수 있습니다. 이 경우 아이콘을 더블 클릭하면 차트가 연결된 애플리케이션(Excel)에서 열리거나, 객체를 열거나 편집할 애플리케이션 선택을 요청받습니다.
-- OLE 객체는 차트 내용과 같이 실제 내용을 표시할 수 있습니다. 이 경우 차트가 PowerPoint에서 활성화되고 차트 인터페이스가 로드되어 PowerPoint 내에서 차트 데이터를 수정할 수 있습니다.
-
-[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/)은 OLE 객체를 OLE 객체 프레임([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame))으로 슬라이드에 삽입할 수 있게 합니다.
+PowerPoint 는 개체를 아이콘으로 표시하거나 내용 미리 보기를 보여줄 수 있습니다. 개체를 더블 클릭하면 연결된 응용 프로그램이 사용 가능한 경우 편집을 위해 활성화됩니다. [Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) 은 임베드 및 연결된 개체를 모두 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) 로 나타냅니다.
 
 ## **슬라이드에 OLE 객체 프레임 추가**
 
-Microsoft Excel에서 차트를 이미 만든 상태이고 Aspose.Slides for Node.js via Java를 사용하여 OLE 객체 프레임으로 슬라이드에 임베드하려는 경우, 다음과 같이 할 수 있습니다:
-
-1. [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 클래스의 인스턴스를 생성합니다.
-1. 슬라이드의 인덱스를 통해 해당 슬라이드에 대한 참조를 가져옵니다.
-1. Excel 파일을 바이트 배열로 읽습니다.
-1. [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)을 슬라이드에 추가하고 바이트 배열 및 OLE 객체에 대한 기타 정보를 포함합니다.
-1. 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
-
-아래 예제에서는 Excel 파일의 차트를 Aspose.Slides for Node.js via Java를 사용하여 OLE 객체 프레임으로 슬라이드에 추가했습니다. **참고**: [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo) 생성자는 두 번째 매개변수로 임베드 가능한 객체 확장자를 받습니다. 이 확장자는 PowerPoint가 파일 유형을 올바르게 해석하고 해당 OLE 객체를 열 적절한 애플리케이션을 선택하도록 합니다.
+차트가 포함된 Excel 통합 문서를 임베드하려면 통합 문서 바이트와 `xlsx` 확장자를 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) 에 전달합니다. 확장자는 파일 형식을 식별하여 PowerPoint 가 연결된 응용 프로그램을 선택하도록 합니다. 이 예제에서는 [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 이 첫 번째 슬라이드에 통합 문서를 배치하고 프레임 크기를 슬라이드 전체에 맞춥니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-### **링크된 OLE 객체 프레임 추가**
-
-Aspose.Slides for Node.js via Java를 사용하면 데이터를 임베드하지 않고 파일에 대한 링크만으로 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)을 추가할 수 있습니다.
-
-다음 JavaScript 코드는 링크된 Excel 파일을 사용하여 슬라이드에 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)을 추가하는 방법을 보여줍니다:
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
-
-// OLE 객체 프레임을 링크된 Excel 파일과 함께 추가합니다.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **OLE 객체 프레임 접근**
-
-OLE 객체가 이미 슬라이드에 임베드된 경우, 다음과 같이 쉽게 찾거나 접근할 수 있습니다:
-
-1. [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 클래스의 인스턴스를 생성하여 OLE 객체가 임베드된 프레젠테이션을 로드합니다.
-2. 인덱스를 사용하여 슬라이드의 참조를 가져옵니다.
-3. [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) 도형에 접근합니다. 예제에서는 첫 번째 슬라이드에 하나의 도형만 있는 이전에 만든 PPTX를 사용했습니다.
-4. OLE 객체 프레임에 접근하면 원하는 작업을 수행할 수 있습니다.
-
-아래 예제에서는 OLE 객체 프레임(슬라이드에 임베드된 Excel 차트 객체)과 해당 파일 데이터를 접근합니다.
-
-```javascript
-const asposeSlides = require("aspose.slides.via.java");
-const java = require("java");
-
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
-
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // 임베드된 파일 데이터를 가져옵니다.
-    // 임베드된 파일의 확장자를 가져옵니다.
-    // ...
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **링크된 OLE 객체 프레임 속성 접근**
+### **연결된 OLE 객체 프레임 추가**
 
-Aspose.Slides를 사용하면 링크된 OLE 객체 프레임 속성에 접근할 수 있습니다.
-
-다음 JavaScript 코드는 OLE 객체가 링크되어 있는지 확인하고 링크된 파일의 경로를 얻는 방법을 보여줍니다:
+[addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 의 연결된 오버로드는 OLE 클래스 식별자와 원본 파일 경로를 사용합니다. 여기서 `Excel.Sheet.12` 는 Excel 통합 문서를 식별합니다. 예제는 첫 번째 슬라이드의 상단 및 왼쪽 가장자리에서 각각 20포인트 떨어진 위치에 200 × 150포인트 프레임을 배치합니다. PowerPoint 가 열 수 있도록 통합 문서는 저장된 경로에 계속 접근 가능해야 합니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const path = require("path");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **OLE 객체 프레임 액세스**
+
+임베드된 OLE 프레임에 저장된 파일을 읽으려면 [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) 를 사용합니다. 이 예제는 첫 번째 슬라이드의 첫 번째 도형을 검사하고, 임베드된 데이터가 있으면 파일 확장자와 바이트 수를 출력합니다.
+
+```javascript
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // OLE 객체가 연결되어 있는지 확인합니다.
-    if (oleFrame.isObjectLink()) {
-        // 연결된 파일의 전체 경로를 출력합니다.
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // 연결된 파일이 존재하는 경우 상대 경로를 출력합니다.
-        // PPT 프레젠테이션만 상대 경로를 포함할 수 있습니다.
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **연결된 OLE 객체 프레임 속성 액세스**
+
+연결된 프레임의 경우 [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) 이 true 를 반환하고, [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) 이 원본 파일을 식별합니다. 예제는 첫 번째 슬라이드의 첫 번째 도형에 대해 저장된 경로를 출력합니다. PPT 프레젠테이션은 상대 경로도 저장할 수 있으며, 예제는 [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) 로 이를 읽어 사용 가능한 경우 출력합니다.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **OLE 객체 데이터 변경**
 
-{{% alert color="info" title="참고" %}}
-이 섹션에서는 아래 코드 예제가 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/)를 사용합니다.
+{{% alert color="info" title="Note" %}}
+이 예제는 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) 를 사용해 임베드된 통합 문서를 편집합니다. 작업 디렉터리에 `aspose-cells.jar` 파일을 `aspose-cells.jar` 이름으로 배치하면 예제가 클래스를 클래스패스에 추가한 후 Aspose.Slides 를 로드할 수 있습니다.
 {{% /alert %}}
 
-OLE 객체가 이미 슬라이드에 임베드된 경우, 다음과 같이 해당 객체에 접근하고 데이터를 수정할 수 있습니다:
-
-1. [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 클래스의 인스턴스를 생성하여 OLE 객체가 임베드된 프레젠테이션을 로드합니다.
-2. 인덱스를 통해 슬라이드의 참조를 가져옵니다. 
-3. OLE 객체 프레임 도형에 접근합니다. 예제에서는 첫 번째 슬라이드에 하나의 도형만 있는 이전에 만든 PPTX를 사용했습니다.
-4. OLE 객체 프레임에 접근하면 원하는 작업을 수행할 수 있습니다.
-5. `Workbook` 객체를 생성하고 OLE 데이터를 접근합니다.
-6. 원하는 `Worksheet`에 접근하고 데이터를 수정합니다.
-7. 업데이트된 `Workbook`을 스트림에 저장합니다.
-8. 스트림에서 OLE 객체 데이터를 변경합니다.
-
-아래 예제에서는 OLE 객체 프레임(슬라이드에 임베드된 Excel 차트 객체)에 접근하고, 차트 데이터를 업데이트하기 위해 파일 데이터를 수정합니다.
+예제는 첫 번째 슬라이드의 첫 번째 도형에 임베드된 XLSX 통합 문서를 가정합니다. 메모리에서 통합 문서를 열고 첫 번째 워크시트의 셀 E1:E4 에 레이블과 세 값을 기록한 뒤, XLSX 형식으로 다시 메모리에 저장합니다. [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) 은 프레임에 저장된 데이터를 교체하여 편집된 셀을 임베드된 통합 문서를 열 때 사용할 수 있게 합니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
 const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    var embeddedData = Array.from(oleFrame.getEmbeddedData().getEmbeddedFileData());
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", java.newArray("byte", embeddedData));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // OLE 객체 데이터를 Workbook 객체로 읽습니다.
-    var workbook = java.newInstanceSync("com.aspose.cells.Workbook", oleStream);
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // 워크북 데이터를 수정합니다.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    var fileOptions = java.newInstanceSync("com.aspose.cells.OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
-
-    // OLE 프레임 객체 데이터를 변경합니다.
-    var newFileData = java.newArray("byte", Array.from(newOleStream.toByteArray()));
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newFileData, oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
 
 ## **슬라이드에 다른 파일 유형 임베드**
 
-Excel 차트 외에도 Aspose.Slides for Node.js via Java를 사용하면 슬라이드에 다른 유형의 파일을 임베드할 수 있습니다. 예를 들어 HTML, PDF, ZIP 파일을 객체로 삽입할 수 있습니다. 사용자가 삽입된 객체를 더블 클릭하면 해당 프로그램에서 자동으로 열리거나, 적절한 프로그램을 선택하라는 프롬프트가 표시됩니다.
-
-다음 JavaScript 코드는 HTML과 ZIP을 슬라이드에 임베드하는 방법을 보여줍니다:
+HTML 문서, PDF 및 ZIP 압축 파일도 임베드할 수 있습니다. 이 예제는 [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 를 사용해 HTML 문서와 ZIP 압축 파일을 첫 번째 슬라이드의 개별 프레임에 배치합니다. `true` 로 [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) 를 호출하면 각 파일을 아이콘으로 표시하고, 사용자는 아이콘을 더블 클릭하여 연결된 응용 프로그램에서 열 수 있습니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **임베드된 객체의 파일 유형 설정**
 
-프레젠테이션 작업 시, 기존 OLE 객체를 새 것으로 교체하거나 지원되지 않는 OLE 객체를 지원되는 것으로 교체해야 할 수 있습니다. Aspose.Slides for Node.js via Java를 사용하면 임베드된 객체의 파일 유형을 설정하여 OLE 프레임 데이터 또는 확장자를 업데이트할 수 있습니다.
-
-다음 JavaScript 코드는 임베드된 OLE 객체의 파일 유형을 `zip`으로 설정하는 방법을 보여줍니다:
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) 에 지정된 확장자는 제공된 바이트의 형식을 설명합니다. 첫 번째 슬라이드의 첫 번째 도형에 이미 잘못된 확장자를 가진 ZIP 압축 파일이 포함된 경우, [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) 로 유형을 올바르게 수정합니다. 예제는 현재 확장자를 출력하고 동일한 압축 파일 바이트를 `zip` 확장자로 저장합니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-console.log("Current embedded file extension is:", fileExtension);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-// 파일 유형을 ZIP으로 변경합니다.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **임베드된 객체의 아이콘 이미지 및 제목 설정**
 
-OLE 객체를 임베드하면 아이콘 이미지로 구성된 미리보기가 자동으로 추가됩니다. 이 미리보기는 사용자가 OLE 객체에 접근하거나 열기 전에 보는 것입니다. 특정 이미지와 텍스트를 미리보기 요소로 사용하려면 Aspose.Slides for Node.js via Java를 사용하여 아이콘 이미지와 제목을 설정할 수 있습니다.
-
-다음 JavaScript 코드는 임베드된 객체의 아이콘 이미지와 제목을 설정하는 방법을 보여줍니다:
+임베드된 객체의 아이콘을 사용자 지정하려면 [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) 가 반환하는 그림 형식을 통해 프레젠테이션 이미지 컬렉션에서 이미지를 할당하고, [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) 로 캡션을 설정합니다. 예제는 첫 번째 슬라이드의 첫 번째 도형에 PNG 이미지를 사용하고, `true` 로 [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) 를 호출해 아이콘과 캡션을 표시합니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// 프레젠테이션 리소스에 이미지를 추가합니다.
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// OLE 미리보기를 위한 제목과 이미지를 설정합니다.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **OLE 객체 프레임이 크기 조정 및 위치 변경되는 것을 방지**
+## **OLE 객체 프레임이 크기 조정 및 위치 변경되지 않도록 방지**
 
-링크된 OLE 객체를 프레젠테이션 슬라이드에 추가한 후 PowerPoint에서 프레젠테이션을 열면 링크 업데이트를 묻는 메시지가 표시될 수 있습니다. "Update Links" 버튼을 클릭하면 PowerPoint가 링크된 OLE 객체의 데이터를 업데이트하고 객체 미리보기를 새로 고쳐 OLE 객체 프레임의 크기와 위치가 변경될 수 있습니다. PowerPoint가 객체 데이터를 업데이트하라는 프롬프트를 표시하지 않도록 하려면, [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) 클래스의 [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 메서드를 `false`로 호출합니다:
+PowerPoint 가 연결된 개체의 미리 보기를 새로 고칠 때 프레임이 이동하거나 크기가 바뀔 수 있습니다. 해당 링크에 대해 수동 업데이트를 요청하려면 [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 를 `false` 로 설정하십시오. 예제는 첫 번째 슬라이드의 첫 번째 도형이 연결된 OLE 프레임인 경우 이 설정을 적용합니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **임베드된 파일 추출**
 
-다음과 같이 Aspose.Slides for Node.js via Java를 사용하면 슬라이드에 OLE 객체로 임베드된 파일을 추출할 수 있습니다:
-
-1. [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 클래스의 인스턴스를 생성하여 추출하려는 OLE 객체를 포함합니다.
-2. 프레젠테이션의 모든 도형을 순회하며 [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe) 도형에 접근합니다.
-3. OLE 객체 프레임에서 임베드된 파일 데이터를 접근하고 디스크에 기록합니다.
-
-다음 JavaScript 코드는 슬라이드에 OLE 객체로 임베드된 파일을 추출하는 방법을 보여줍니다:
+[getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) 로 원본 바이트를 추출하고, [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) 로 출력 파일 이름에 사용할 확장자를 얻습니다. 이 예제는 첫 번째 슬라이드의 최상위 도형을 스캔하고, 연결된 개체는 건너뛰며, 각 임베드된 파일을 현재 디렉터리에 기록합니다. 도형 인덱스는 동일한 확장자를 가진 파일을 구분합니다.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
 
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
 
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
     }
-}
 
-presentation.dispose();
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **임베드 및 연결된 OLE 객체 목록**
+
+[getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) 메서드는 응용 프로그램에 연결된 OLE 객체 유형을 식별합니다. 예를 들어 `Word.Document.12` 은 Word 문서를 나타냅니다. 임베드된 파일 확장자는 별도의 값으로 제공됩니다. ProgID 만으로는 저장된 데이터의 형식이나 유효성을 확인할 수 없습니다.
+
+예제는 `sample.pptx` 에 있는 모든 슬라이드를 스캔하고 [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) 로 중첩 그룹을 탐색합니다. 각 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) 에 대해 슬라이드 번호, [shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) 여부 및 원본 ProgID 를 출력합니다. 알 수 없는 ProgID 는 그대로 표시되고, 빈 ProgID 는 마지막 열을 비워 둡니다. 예제는 메타데이터만 읽으며 OLE 콘텐츠를 추출, 열기 또는 활성화하지 않습니다.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
+
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **FAQ**
 
-**슬라이드를 PDF/이미지로 내보낼 때 OLE 콘텐츠가 렌더링됩니까?**
+**OLE 객체를 PDF 또는 이미지로 내보낼 때 무엇이 표시됩니까?**
 
-슬라이드에 표시되는 부분이 렌더링됩니다—아이콘/대체 이미지(미리보기)입니다. "실시간" OLE 콘텐츠는 렌더링 중에 실행되지 않습니다. 필요하면 직접 미리보기 이미지를 설정하여 내보낸 PDF에서 기대하는 모습을 보장할 수 있습니다. 임베드된 파일을 PDF 첨부 파일로도 보존하려면 [setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData)를 `true`로 호출합니다. 이 옵션은 기본적으로 비활성화되어 있습니다. 예제와 첨부 파일 확인 방법은 [Preserve Embedded OLE Files as PDF Attachments](/slides/ko/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)를 참조하십시오.
+내보내기에서는 슬라이드에 보이던 아이콘 또는 미리 보기 이미지가 표시됩니다. 표시 방식을 제어하려면 내보내기 전에 사용자 정의 미리 보기를 설정하십시오. 임베드된 파일을 PDF 첨부 파일로 포함하려면 [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) 를 `true` 로 호출합니다. 이 옵션은 기본적으로 비활성화되어 있습니다. 자세한 내용은 [Preserve Embedded OLE Files as PDF Attachments](/slides/ko/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) 를 참고하십시오.
 
-**슬라이드의 OLE 객체를 잠궈 사용자가 PowerPoint에서 이동/편집하지 못하게 하려면 어떻게 해야 하나요?**
+**PowerPoint에서 OLE 프레임이 실수로 변경되는 것을 어떻게 방지할 수 있습니까?**
 
-도형을 잠급니다: Aspose.Slides는 도형 수준의 잠금을 제공합니다. 이는 암호화가 아니지만 실수로 인한 편집 및 이동을 효과적으로 방지합니다.
+[shape-level locks](/slides/ko/nodejs-java/applying-protection-to-presentation/) 을 적용하여 프레임 이동이나 크기 조정과 같은 동작을 제한할 수 있습니다.
 
-**링크된 OLE 객체의 상대 경로가 PPTX 형식에서 보존됩니까?**
+**프레젠테이션을 열 때 연결된 Excel 객체가 이동하거나 크기가 바뀌는 이유는 무엇입니까?**
 
-PPTX에서는 "relative path" 정보가 제공되지 않고 전체 경로만 사용됩니다. 상대 경로는 오래된 PPT 형식에만 존재합니다. 휴대성을 위해 신뢰할 수 있는 절대 경로/접근 가능한 URI 또는 임베드를 사용하는 것이 좋습니다.
+PowerPoint 가 연결된 워크시트 범위의 크기를 사용해 미리 보기를 새로 고칠 수 있습니다. 크기를 일관되게 유지하려면 프레임을 범위에 맞추거나 범위를 고정 프레임에 맞게 스케일링하고 일치하는 미리 보기를 제공하십시오. 자세한 내용은 [Working Solution for Worksheet Resizing](/slides/ko/nodejs-java/working-solution-for-worksheet-resizing/) 를 확인하십시오.
+
+**PPTX 프레젠테이션이 연결된 OLE 객체에 대해 상대 경로를 저장할 수 있습니까?**
+
+상대 경로는 오래된 PPT 형식에서만 사용할 수 있습니다. PPTX에서는 수신자가 접근할 수 있는 전체 경로를 사용하거나 파일을 프레젠테이션에 임베드해야 합니다.

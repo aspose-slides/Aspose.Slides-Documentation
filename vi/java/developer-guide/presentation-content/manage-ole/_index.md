@@ -1,12 +1,12 @@
 ---
-title: Quản lý OLE trong Bản trình bày bằng Java
+title: Quản lý Đối tượng OLE trong Bản trình chiếu bằng Java
 linktitle: Quản lý OLE
 type: docs
 weight: 40
 url: /vi/java/manage-ole/
 keywords:
 - đối tượng OLE
-- Liên kết & Nhúng đối tượng
+- Liên kết và Nhúng Đối tượng
 - thêm OLE
 - nhúng OLE
 - thêm đối tượng
@@ -22,205 +22,198 @@ keywords:
 - trích xuất đối tượng
 - trích xuất tệp
 - PowerPoint
-- bản trình bày
+- bản trình chiếu
 - Java
 - Aspose.Slides
-description: "Tối ưu hóa việc quản lý đối tượng OLE trong PowerPoint và các tệp OpenDocument với Aspose.Slides cho Java. Nhúng, cập nhật và xuất nội dung OLE một cách liền mạch."
+description: "Nhúng tệp, liên kết sách Excel, cập nhật bản xem trước OLE và trích xuất tệp nhúng từ bản trình chiếu PowerPoint bằng Aspose.Slides cho Java."
 ---
 ## **Giới thiệu**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding) là công nghệ của Microsoft cho phép dữ liệu và đối tượng được tạo trong một ứng dụng được đặt vào ứng dụng khác thông qua liên kết hoặc nhúng.
-{{% /alert %}} 
+Object Linking and Embedding (OLE) cho phép một slide PowerPoint chứa một đối tượng được tạo trong ứng dụng khác, chẳng hạn như biểu đồ từ một sách Excel. Đối tượng được nhúng lưu trữ dữ liệu của nó trong bản trình chiếu. Đối tượng liên kết tham chiếu tới một tệp bên ngoài.
 
-Xem xét một biểu đồ được tạo trong MS Excel. Biểu đồ sau đó được đặt vào một slide PowerPoint. Biểu đồ Excel đó được coi là một đối tượng OLE. 
+PowerPoint có thể hiển thị đối tượng dưới dạng biểu tượng hoặc hiển thị bản xem trước nội dung của nó. Nhấp đúp vào đối tượng sẽ kích hoạt chế độ chỉnh sửa khi ứng dụng liên quan có sẵn. [Aspose.Slides cho Java](https://products.aspose.com/slides/java/) đại diện cho cả đối tượng nhúng và liên kết dưới dạng một [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/).
 
-- Đối tượng OLE có thể xuất hiện dưới dạng biểu tượng. Trong trường hợp này, khi bạn nhấp đúp vào biểu tượng, biểu đồ sẽ mở trong ứng dụng liên quan (Excel), hoặc bạn sẽ được yêu cầu chọn một ứng dụng để mở hoặc chỉnh sửa đối tượng.
-- Đối tượng OLE có thể hiển thị nội dung thực tế, chẳng hạn như nội dung của một biểu đồ. Trong trường hợp này, biểu đồ được kích hoạt trong PowerPoint, giao diện biểu đồ tải lên, và bạn có thể sửa đổi dữ liệu của biểu đồ trong PowerPoint.
+## **Thêm Khung Đối tượng OLE vào Slide**
 
-[Aspose.Slides for Java](https://products.aspose.com/slides/java/) cho phép bạn chèn OLE Objects vào các slide dưới dạng khung đối tượng OLE ([OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)).
+Để nhúng một sách Excel có biểu đồ, truyền các byte của sách và phần mở rộng `xlsx` tới [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/). Phần mở rộng xác định loại tệp để PowerPoint có thể chọn ứng dụng tương ứng. Trong ví dụ này, [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) đặt sách trên slide đầu tiên và kích thước khung để phủ toàn bộ slide.
 
-## **Thêm khung đối tượng OLE vào slide**
-
-Giả sử bạn đã tạo một biểu đồ trong Microsoft Excel và muốn nhúng nó vào một slide dưới dạng khung đối tượng OLE bằng Aspose.Slides for Java, bạn có thể thực hiện như sau:
-
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) .
-1. Lấy tham chiếu của slide thông qua chỉ số của nó.
-1. Đọc tệp Excel dưới dạng mảng byte.
-1. Thêm [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) vào slide chứa mảng byte và các thông tin khác về đối tượng OLE.
-1. Ghi bản trình bày đã sửa đổi dưới dạng tệp PPTX.
-
-Trong ví dụ dưới đây, chúng tôi đã thêm một biểu đồ từ tệp Excel vào slide dưới dạng khung đối tượng OLE bằng Aspose.Slides for Java.
-**Lưu ý** rằng bộ tạo [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) nhận một phần mở rộng đối tượng có thể nhúng làm tham số thứ hai. Phần mở rộng này cho phép PowerPoint diễn giải đúng loại tệp và chọn ứng dụng phù hợp để mở đối tượng OLE này.
-
-``` java 
+```java
 import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
 import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
+
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **Thêm Khung Đối tượng OLE Liên kết**
+
+Phiên bản liên kết của [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) nhận một định danh lớp OLE và đường dẫn tới tệp nguồn. Ở đây, `Excel.Sheet.12` xác định một sách Excel. Ví dụ đặt một khung kích thước 200 × 150 điểm, cách mép trên và trái của slide đầu tiên 20 điểm. Sách Excel phải vẫn có thể truy cập được tại đường dẫn đã lưu để PowerPoint mở được.
+
+```java
+import com.aspose.slides.*;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-// Chuẩn bị dữ liệu cho đối tượng OLE.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-// Thêm khung đối tượng OLE vào slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-### **Thêm khung đối tượng OLE liên kết**
+## **Truy cập Khung Đối tượng OLE**
 
-Aspose.Slides for Java cho phép bạn thêm một [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) mà không nhúng dữ liệu mà chỉ có liên kết tới tệp.
-
-Đoạn mã Java dưới đây cho bạn biết cách thêm một [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) với tệp Excel được liên kết vào một slide:
+Sử dụng [getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) để đọc tệp được lưu trong một khung OLE nhúng. ví dụ này kiểm tra hình dạng đầu tiên trên slide đầu tiên và in ra phần mở rộng tệp và số byte khi dữ liệu nhúng có sẵn.
 
 ```java
 import com.aspose.slides.*;
 
-Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// Thêm khung đối tượng OLE với tệp Excel được liên kết.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Truy cập khung đối tượng OLE**
-
-Nếu một đối tượng OLE đã được nhúng trong một slide, bạn có thể dễ dàng tìm hoặc truy cập nó theo cách này:
-
-1. Tải một bản trình bày có đối tượng OLE đã nhúng bằng cách tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) .
-2. Lấy tham chiếu của slide bằng cách sử dụng chỉ số của nó.
-3. Truy cập hình dạng [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame).
-   Trong ví dụ của chúng tôi, chúng tôi đã sử dụng PPTX đã tạo trước có chỉ một hình dạng trên slide đầu tiên. Sau đó chúng tôi *ép kiểu* đối tượng đó thành một [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame). Đây là khung đối tượng OLE mong muốn để truy cập.
-4. Khi đã truy cập được khung đối tượng OLE, bạn có thể thực hiện bất kỳ thao tác nào trên nó.
-
-Trong ví dụ dưới đây, một khung đối tượng OLE (đối tượng biểu đồ Excel nhúng trong slide) và dữ liệu tệp của nó được truy cập.
-
-``` java 
-import com.aspose.slides.*;
-
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // Lấy dữ liệu tệp đã nhúng.
-    byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // Lấy phần mở rộng của tệp đã nhúng.
-    String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Truy cập thuộc tính khung đối tượng OLE liên kết**
+### **Truy cập Thuộc tính Khung Đối tượng OLE Liên kết**
 
-Aspose.Slides cho phép bạn truy cập các thuộc tính của khung đối tượng OLE liên kết.
-
-Đoạn mã Java dưới đây cho bạn biết cách kiểm tra xem một đối tượng OLE có được liên kết không và sau đó lấy đường dẫn tới tệp liên kết:
+Đối với một khung được liên kết, [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) trả về true và [getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) xác định tệp nguồn. Ví dụ in ra đường dẫn đã lưu cho hình dạng đầu tiên trên slide đầu tiên. Một bản trình chiếu PPT cũng có thể lưu đường dẫn tương đối, ví dụ này đọc bằng [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) và in ra khi có.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // Kiểm tra xem đối tượng OLE có được liên kết hay không.
-    if (oleFrame.isObjectLink()) {
-        // In ra đường dẫn đầy đủ tới tệp được liên kết.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // In ra đường dẫn tương đối tới tệp được liên kết nếu có.
-        // Chỉ các bản trình bày PPT mới có thể chứa đường dẫn tương đối.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Thay đổi dữ liệu đối tượng OLE**
+## **Thay đổi Dữ liệu Đối tượng OLE**
 
 {{% alert color="info" title="Note" %}}
-Trong phần này, đoạn mã mẫu dưới đây sử dụng [Aspose.Cells for Java](https://docs.aspose.com/cells/java/).
+Ví dụ này sử dụng [Aspose.Cells cho Java](https://docs.aspose.com/cells/java/) để chỉnh sửa sách Excel được nhúng.
 {{% /alert %}}
 
-Nếu một đối tượng OLE đã được nhúng trong một slide, bạn có thể dễ dàng truy cập đối tượng đó và sửa đổi dữ liệu của nó theo cách này:
+Ví dụ giả sử có một sách XLSX được nhúng trong hình dạng đầu tiên trên slide đầu tiên. Nó mở sách từ bộ nhớ, ghi một nhãn và ba giá trị vào các ô E1:E4 trên bảng tính đầu tiên, và lưu lại sách vào bộ nhớ ở định dạng XLSX. [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) thay thế dữ liệu lưu trong khung để các ô đã chỉnh sửa có sẵn khi sách nhúng được mở.
 
-1. Tải một bản trình bày có đối tượng OLE đã nhúng bằng cách tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) .
-2. Lấy tham chiếu của slide thông qua chỉ số của nó. 
-3. Truy cập hình dạng khung đối tượng OLE.
-   Trong ví dụ của chúng tôi, chúng tôi đã sử dụng PPTX đã tạo trước có một hình dạng trên slide đầu tiên. Sau đó chúng tôi *ép kiểu* đối tượng đó thành một [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame). Đây là khung đối tượng OLE mong muốn để truy cập.
-4. Khi đã truy cập được khung đối tượng OLE, bạn có thể thực hiện bất kỳ thao tác nào trên nó.
-5. Tạo một đối tượng `Workbook` và truy cập dữ liệu OLE.
-6. Truy cập `Worksheet` mong muốn và sửa đổi dữ liệu.
-7. Lưu `Workbook` đã cập nhật vào một luồng.
-8. Thay đổi dữ liệu đối tượng OLE từ luồng.
-
-Trong ví dụ dưới đây, một khung đối tượng OLE (đối tượng biểu đồ Excel nhúng trong slide) được truy cập, và dữ liệu tệp của nó được sửa đổi để cập nhật dữ liệu biểu đồ.
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // Đọc dữ liệu đối tượng OLE dưới dạng đối tượng Workbook.
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Sửa đổi dữ liệu workbook.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // Thay đổi dữ liệu đối tượng khung OLE.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **Nhúng các loại tệp khác vào slide**
+## **Nhúng Các Loại Tệp Khác vào Slide**
 
-Ngoài biểu đồ Excel, Aspose.Slides for Java cho phép bạn nhúng các loại tệp khác vào slide. Ví dụ, bạn có thể chèn tệp HTML, PDF và ZIP làm đối tượng. Khi người dùng nhấp đúp vào đối tượng đã chèn, nó sẽ tự động mở trong chương trình liên quan, hoặc người dùng sẽ được nhắc chọn chương trình phù hợp để mở.
-
-Đoạn mã Java dưới đây cho bạn biết cách nhúng HTML và ZIP vào một slide:
+Bạn cũng có thể nhúng tài liệu HTML, PDF và tệp ZIP. Ví dụ này sử dụng [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) để đặt một tài liệu HTML và một tệp ZIP vào các khung riêng biệt trên slide đầu tiên. Gọi [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) với `true` hiển thị mỗi tệp dưới dạng biểu tượng mà người xem có thể nhấp đúp để mở trong ứng dụng tương ứng.
 
 ```java
 import com.aspose.slides.*;
@@ -228,144 +221,221 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Đặt loại tệp cho các đối tượng đã nhúng**
-
-Khi làm việc với bản trình bày, bạn có thể cần thay thế các đối tượng OLE cũ bằng các đối tượng mới hoặc thay thế một đối tượng OLE không được hỗ trợ bằng một đối tượng được hỗ trợ. Aspose.Slides for Java cho phép bạn đặt loại tệp cho một đối tượng đã nhúng, cho phép bạn cập nhật dữ liệu khung OLE hoặc phần mở rộng của nó.
-
-Đoạn mã Java dưới đây cho bạn biết cách đặt loại tệp cho một đối tượng OLE đã nhúng thành `zip`:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-System.out.println("Current embedded file extension is: " + fileExtension);
-
-// Change the file type to ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Đặt hình ảnh biểu tượng và tiêu đề cho các đối tượng đã nhúng**
-
-Sau khi nhúng một đối tượng OLE, một bản xem trước gồm hình ảnh biểu tượng được thêm tự động. Bản xem trước này là những gì người dùng thấy trước khi truy cập hoặc mở đối tượng OLE. Nếu bạn muốn sử dụng một hình ảnh và văn bản cụ thể làm phần tử trong bản xem trước, bạn có thể đặt hình ảnh biểu tượng và tiêu đề bằng Aspose.Slides for Java.
-
-Đoạn mã Java dưới đây cho bạn biết cách đặt hình ảnh biểu tượng và tiêu đề cho một đối tượng đã nhúng:
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-// Thêm một hình ảnh vào tài nguyên bản trình bày.
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
-
-// Đặt tiêu đề và hình ảnh cho bản xem trước OLE.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Ngăn khung đối tượng OLE bị thay đổi kích thước và vị trí lại**
-
-Sau khi bạn thêm một đối tượng OLE liên kết vào slide bản trình bày, khi mở bản trình bày trong PowerPoint, bạn có thể thấy một thông báo yêu cầu cập nhật liên kết. Nhấn nút "Update Links" có thể thay đổi kích thước và vị trí của khung đối tượng OLE vì PowerPoint cập nhật dữ liệu từ đối tượng OLE liên kết và làm mới bản xem trước của đối tượng. Để ngăn PowerPoint hiển thị lời nhắc cập nhật dữ liệu của đối tượng, gọi phương thức [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) của giao diện [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) với `false`:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-oleFrame.setUpdateAutomatic(false);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Trích xuất tệp đã nhúng**
-
-Aspose.Slides for Java cho phép bạn trích xuất các tệp đã nhúng trong slide dưới dạng đối tượng OLE theo cách này:
-
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) chứa các đối tượng OLE bạn muốn trích xuất.
-2. Duyệt qua tất cả các hình dạng trong bản trình bày và truy cập các hình dạng [OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe).
-3. Truy cập dữ liệu của các tệp đã nhúng từ khung đối tượng OLE và ghi ra đĩa.
-
-Đoạn mã Java dưới đây cho bạn biết cách trích xuất các tệp đã nhúng trong một slide dưới dạng đối tượng OLE:
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
-
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
-    }
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.dispose();
 ```
 
-## **Câu hỏi thường gặp**
+## **Đặt Loại Tệp cho Đối tượng Nhúng**
 
-**Nội dung OLE có được hiển thị khi xuất slide sang PDF/hình ảnh không?**
+Phần mở rộng trong [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) mô tả định dạng của các byte được cung cấp. Nếu hình dạng đầu tiên trên slide đầu tiên đã chứa một tệp ZIP với phần mở rộng sai, hãy sử dụng [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) để sửa loại của nó. Ví dụ in ra phần mở rộng hiện tại và lưu lại cùng các byte archive với phần mở rộng `zip`.
 
-Những gì hiển thị trên slide sẽ được render—biểu tượng/hình ảnh thay thế (bản xem trước). Nội dung OLE "sống" không được thực thi trong quá trình render. Nếu cần, đặt hình ảnh xem trước của riêng bạn để đảm bảo giao diện mong muốn trong PDF đã xuất.
+```java
+import com.aspose.slides.*;
 
-Để cũng giữ lại tệp đã nhúng dưới dạng tệp đính kèm PDF, gọi [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) với `true`. Tùy chọn này mặc định bị tắt. Để xem ví dụ và hướng dẫn kiểm tra tệp đính kèm, xem [Preserve Embedded OLE Files as PDF Attachments](/slides/vi/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-**Làm thế nào để khóa một đối tượng OLE trên slide để người dùng không thể di chuyển/chỉnh sửa nó trong PowerPoint?**
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-Khóa hình dạng: Aspose.Slides cung cấp [shape-level locks](/slides/vi/java/applying-protection-to-presentation/). Đây không phải là mã hóa, nhưng nó ngăn ngừa việc chỉnh sửa và di chuyển ngoài ý muốn.
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-**Tại sao một đối tượng Excel liên kết "nhảy" hoặc thay đổi kích thước khi tôi mở bản trình bày?**
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-PowerPoint có thể làm mới bản xem trước của OLE liên kết. Để có giao diện ổn định, hãy làm theo các thực hành [Working Solution for Worksheet Resizing](/slides/vi/java/working-solution-for-worksheet-resizing/)—hoặc điều chỉnh khung cho phù hợp với phạm vi, hoặc tỉ lệ phạm vi vào một khung cố định và đặt hình ảnh thay thế thích hợp.
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
 
-**Đường dẫn tương đối cho các đối tượng OLE liên kết có được giữ lại trong định dạng PPTX không?**
+## **Đặt Hình Ảnh Biểu Tượng và Tiêu Đề cho Đối tượng Nhúng**
 
-Trong PPTX, thông tin "đường dẫn tương đối" không có—chỉ có đường dẫn đầy đủ. Đường dẫn tương đối chỉ tồn tại trong định dạng PPT cũ. Để di động, nên sử dụng đường dẫn tuyệt đối đáng tin cậy/URI có thể truy cập hoặc nhúng.
+Để tùy chỉnh biểu tượng cho một đối tượng nhúng, gán một hình ảnh từ bộ sưu tập hình ảnh của bản trình chiếu thông qua định dạng ảnh trả về bởi [getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) và đặt tiêu đề bằng [setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-). Ví dụ sử dụng một hình PNG cho hình dạng đầu tiên trên slide đầu tiên và gọi [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) với `true` để hiển thị biểu tượng và tiêu đề.
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Ngăn một Khung Đối tượng OLE bị Thay đổi Kích thước và Vị trí**
+
+Khi PowerPoint làm mới bản xem trước của đối tượng liên kết, khung có thể di chuyển hoặc thay đổi kích thước. Gọi [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) với `false` để yêu cầu cập nhật thủ công cho liên kết đó. Ví dụ áp dụng cài đặt này cho hình dạng đầu tiên trên slide đầu tiên khi nó là một khung OLE liên kết.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Trích xuất Các Tệp Nhúng**
+
+Đọc [getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) để trích xuất các byte nguyên gốc và [getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) để đặt tên cho file đầu ra. Ví dụ này duyệt các hình dạng cấp cao nhất trên slide đầu tiên, bỏ qua các đối tượng liên kết, và ghi mỗi tệp nhúng vào thư mục hiện tại. Chỉ mục hình dạng phân biệt các tệp có cùng phần mở rộng.
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
+
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
+
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
+    }
+
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Liệt kê Các Đối tượng OLE Nhúng và Liên kết**
+
+Phương thức [getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) xác định loại đối tượng OLE liên kết với một ứng dụng. Ví dụ, `Word.Document.12` xác định một tài liệu Word. Phần mở rộng tệp nhúng là một giá trị riêng biệt. ProgID một mình không thể xác nhận định dạng hoặc tính hợp lệ của dữ liệu được lưu.
+
+Ví dụ duyệt mọi slide trong `sample.pptx` và theo [IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) vào các nhóm lồng nhau. Đối với mỗi [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/), nó in ra số slide, [shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--), [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) và ProgID gốc. Một ProgID không quen sẽ hiển thị như đã lưu. ProgID rỗng để lại cột cuối cùng trống. Ví dụ chỉ đọc siêu dữ liệu, không trích xuất, mở hoặc kích hoạt nội dung OLE.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
+
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Câu Hỏi Thường Gặp**
+
+**Điều gì hiển thị khi tôi xuất một đối tượng OLE sang PDF hoặc hình ảnh?**
+
+Kết xuất sẽ hiển thị biểu tượng hoặc hình ảnh xem trước như trên slide. Để kiểm soát cách hiển thị, đặt một bản xem trước tùy chỉnh trước khi xuất. Để bao gồm tệp nhúng dưới dạng tệp đính kèm PDF, gọi [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) với `true`. Tùy chọn này mặc định bị tắt. Xem [Bảo vệ các tệp OLE nhúng dưới dạng tệp đính kèm PDF](/slides/vi/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**Làm thế nào để tôi ngăn chặn việc thay đổi tình cờ một khung OLE trong PowerPoint?**
+
+Áp dụng [khóa cấp hình dạng](/slides/vi/java/applying-protection-to-presentation/) để hạn chế các thao tác như di chuyển hoặc thay đổi kích thước khung.
+
+**Tại sao một đối tượng Excel liên kết lại di chuyển hoặc thay đổi kích thước khi tôi mở bản trình chiếu?**
+
+PowerPoint có thể làm mới bản xem trước dựa trên kích thước của phạm vi bảng tính liên kết. Để giữ kích thước nhất quán, hãy khớp khung với phạm vi hoặc thu phóng phạm vi vào một khung cố định và cung cấp bản xem trước phù hợp. Xem [Giải pháp hoạt động cho việc thay đổi kích thước Worksheet](/slides/vi/java/working-solution-for-worksheet-resizing/).
+
+**Một bản trình chiếu PPTX có thể lưu trữ đường dẫn tương đối cho một đối tượng OLE liên kết không?**
+
+Đường dẫn tương đối chỉ có trong định dạng PPT cũ. Đối với PPTX, hãy sử dụng đường dẫn đầy đủ mà người nhận có thể truy cập hoặc nhúng tệp vào bản trình chiếu.

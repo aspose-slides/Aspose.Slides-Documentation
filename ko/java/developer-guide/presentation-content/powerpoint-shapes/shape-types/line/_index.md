@@ -3,112 +3,130 @@ title: Java에서 프레젠테이션에 선 도형 추가
 linktitle: 선
 type: docs
 weight: 50
-url: /ko/java/Line/
+url: /ko/java/line/
+aliases:
+  - /ko/java/Line/
 keywords:
 - 선
 - 선 만들기
 - 선 추가
 - 일반 선
 - 선 구성
-- 선 맞춤 설정
+- 선 사용자 지정
 - 대시 스타일
-- 화살촉
+- 화살표 머리
 - PowerPoint
 - 프레젠테이션
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java를 사용하여 PowerPoint 프레젠테이션에서 선 서식을 조작하는 방법을 배웁니다. 속성, 메서드 및 예제를 확인하세요."
+description: "Java용 Aspose.Slides를 사용하여 PowerPoint 슬라이드에 수평선과 화살표를 추가합니다. 선 두께, 대시 패턴, 색상 및 화살표 머리를 사용자 지정하세요."
 ---
 ## **개요**
 
-Aspose.Slides를 사용하면 프로그래밍 방식으로 PowerPoint 슬라이드에 선 도형을 추가할 수 있습니다. 이 문서에서는 단순한 선을 만드는 방법과 선을 화살표처럼 보이도록 사용자 지정하는 방법을 보여줍니다.
+Aspose.Slides for Java는 Java에서 PowerPoint 슬라이드에 선을 그리고 형식화할 수 있게 해줍니다. 아래 예제는 동일한 수평선을 사용하여 위치와 길이를 설정하는 방법 및 선의 스트로크와 화살표 머리 모양이 외관을 어떻게 바꾸는지 보여줍니다.
 
-슬라이드에 선 도형을 추가하고, 시각적 모양을 조정하며, 업데이트된 프레젠테이션을 저장하는 방법을 배웁니다. 예제에서는 스타일, 두께, 대시 패턴, 화살촉 옵션 및 채우기 색상과 같은 실용적인 선 서식 설정에 중점을 둡니다.
+## **단순 선 만들기**
 
-## **일반 선 만들기**
-
-프레젠테이션의 선택된 슬라이드에 간단한 일반 선을 추가하려면 아래 단계에 따라 주세요:
-
-- [Presentation](https://reference.aspose.com/slides/ko/java/com.aspose.slides/Presentation) 클래스의 인스턴스를 생성합니다.
-- 인덱스를 사용하여 슬라이드의 참조를 가져옵니다.
-- [IShapeCollection](https://reference.aspose.com/slides/ko/java/com.aspose.slides/IShapeCollection) 객체가 제공하는 [addAutoShape](https://reference.aspose.com/slides/ko/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) 메서드를 사용하여 라인 유형의 AutoShape를 추가합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
-
-아래 예제에서는 프레젠테이션의 첫 번째 슬라이드에 선을 추가했습니다.
+[addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-)을 [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line)과 함께 사용하여 첫 번째 슬라이드에 선을 그립니다. 선은 왼쪽 가장자리에서 50포인트, 위쪽에서 150포인트 떨어진 위치에서 시작합니다. 너비가 300포인트이고 높이가 0이므로 오른쪽으로 수평으로 연장됩니다.
 
 ```java
-// PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 첫 번째 슬라이드를 가져옵니다
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // 라인 유형의 AutoShape를 추가합니다
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // PPTX를 디스크에 저장합니다
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
 ## **화살표 모양 선 만들기**
 
-Aspose.Slides for Java는 개발자가 선의 속성을 구성하여 보다 매력적으로 보이게 할 수도 있습니다. 선을 화살표처럼 보이게 몇 가지 속성을 구성해 보겠습니다. 이를 수행하려면 아래 단계에 따라 주세요:
-
-- [Presentation](https://reference.aspose.com/slides/ko/java/com.aspose.slides/Presentation) 클래스의 인스턴스를 생성합니다.
-- 인덱스를 사용하여 슬라이드의 참조를 가져옵니다.
-- [IShapeCollection](https://reference.aspose.com/slides/ko/java/com.aspose.slides/IShapeCollection) 객체가 제공하는 [addAutoShape](https://reference.aspose.com/slides/ko/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) 메서드를 사용하여 라인 유형의 AutoShape를 추가합니다.
-- [Line Style](https://reference.aspose.com/slides/ko/java/com.aspose.slides/LineStyle)을 Aspose.Slides for Java에서 제공하는 스타일 중 하나로 설정합니다.
-- 선의 두께를 설정합니다.
-- [Dash Style](https://reference.aspose.com/slides/ko/java/com.aspose.slides/LineDashStyle)을 Aspose.Slides for Java에서 제공하는 스타일 중 하나로 설정합니다.
-- 선 시작점의 [Arrow Head Style](https://reference.aspose.com/slides/ko/java/com.aspose.slides/LineArrowheadStyle) 및 [Length](https://reference.aspose.com/slides/ko/java/com.aspose.slides/LineArrowheadLength)를 설정합니다.
-- 선 끝점의 [Arrow Head Style](https://reference.aspose.com/slides/ko/java/com.aspose.slides/LineArrowheadStyle) 및 [Length](https://reference.aspose.com/slides/ko/java/com.aspose.slides/LineArrowheadLength)를 설정합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+[getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--)을 사용하여 선의 스타일을 지정하고 양쪽 끝을 독립적으로 설정합니다. 이 예제에서는 짧은 타원이 왼쪽 끝을 표시하고 긴 삼각형 화살표 머리가 오른쪽을 가리킵니다. 적갈색 스트로크는 10포인트 두께이며, 두 개의 얇은 줄 사이에 굵은 줄이 있고 대시-점 패턴이 반복됩니다.
 
 ```java
-// PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 첫 번째 슬라이드를 가져옵니다
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // 라인 유형의 AutoShape를 추가합니다
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // 라인에 일부 서식을 적용합니다
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // PPTX를 디스크에 저장합니다
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **화살표 머리 두께 비교**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-)은 선의 두께를 포인트 단위로 설정합니다. 각 끝에서 화살표 머리 스타일은 모양을 결정하고, 길이는 선을 따라 크기를 설정하며, 너비는 선을 가로질러 크기를 설정합니다. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-)와 [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-)는 각각 [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/)에서 사전 정의된 상대 크기인 `Narrow`, `Medium`, `Wide` 중 하나를 사용합니다. 형식 지정하려는 각 끝에 표시되는 화살표 머리 스타일을 선택합니다. `None`을 사용하면 해당 끝에서 너비 설정이 보이지 않습니다.
+
+이 예제는 중간 길이 삼각형 화살표 머리를 가진 6포인트 선 네 개를 그립니다. 화살표 머리의 너비만 변경됩니다. 마지막 선은 좁은 시작 화살표 머리와 넓은 끝 화살표 머리를 결합합니다.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+위에서 아래로, PowerPoint는 두 개의 좁은 화살표 머리, 두 개의 중간 화살표 머리, 두 개의 넓은 화살표 머리, 그리고 왼쪽에 좁은 화살표 머리와 오른쪽에 넓은 화살표 머리를 표시합니다.
+
+![시작 및 끝 화살표 머리 두께가 다른 동일 두께의 네 개 수평선](arrowhead-widths.png)
+
 ## **FAQ**
 
-**일반 선을 커넥터로 변환하여 도형에 '스냅'하도록 할 수 있나요?**
+**선이 이동할 때 도형에 연결된 상태를 유지하려면 어떻게 해야 하나요?**
 
-아니요. 일반 선([Line] 유형의 [AutoShape](https://reference.aspose.com/slides/ko/java/com.aspose.slides/autoshape/))은 자동으로 커넥터가 되지 않습니다. 도형에 스냅되도록 하려면 전용 [Connector](https://reference.aspose.com/slides/ko/java/com.aspose.slides/connector/) 유형과 연결을 위한 [corresponding APIs](/slides/ko/java/connector/)를 사용하십시오.
+[Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/)를 사용하고 [그 끝점을 도형에 연결](/slides/ko/java/connector/)을 수행합니다. 단순 선은 도형이 움직여도 제자리에 유지됩니다.
 
-**테마에서 선 속성이 상속되어 최종 값을 파악하기 어려운 경우에는 어떻게 해야 하나요?**
+**선이 테마 설정을 상속받을 때 PowerPoint가 표시하는 선 서식을 어떻게 읽을 수 있나요?**
 
-[유효한 속성 읽기](/slides/ko/java/shape-effective-properties/)를 [ILineFormatEffectiveData](https://reference.aspose.com/slides/ko/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/ko/java/com.aspose.slides/ilinefillformateffectivedata/) 인터페이스를 통해 수행하십시오—이들은 이미 상속 및 테마 스타일을 고려합니다.
+[실제 속성](/slides/ko/java/shape-effective-properties/)을 읽습니다. [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/)는 해석된 스트로크 설정을 제공하고, [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/)는 해석된 채우기 설정을 제공합니다.
 
-**선을 편집(이동, 크기 조정)으로부터 잠글 수 있나요?**
+**사용자가 선을 이동하거나 크기를 조정하지 못하도록 할 수 있나요?**
 
-예. 도형은 [lock objects](https://reference.aspose.com/slides/ko/java/com.aspose.slides/autoshape/#getAutoShapeLock--)를 제공하며 이를 통해 [편집 작업을 허용하지 않도록 할 수 있습니다](/slides/ko/java/applying-protection-to-presentation/).
+예. [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--)를 사용하여 [이동, 크기 조정 또는 둘 다 잠그기](/slides/ko/java/applying-protection-to-presentation/)를 수행합니다.

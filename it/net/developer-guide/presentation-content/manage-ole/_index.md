@@ -1,6 +1,6 @@
 ---
 title: Gestire gli oggetti OLE nelle presentazioni in .NET
-linktitle: Gestisci OLE
+linktitle: Gestire OLE
 type: docs
 weight: 40
 url: /it/net/manage-ole/
@@ -26,341 +26,331 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Ottimizza la gestione degli oggetti OLE in PowerPoint e nei file OpenDocument con Aspose.Slides per .NET. Incorpora, aggiorna ed esporta contenuti OLE senza problemi."
+description: "Incorpora file, collega cartelle di lavoro Excel, aggiorna le anteprime OLE e estrai i file incorporati dalle presentazioni PowerPoint con Aspose.Slides per .NET."
 ---
 ## **Introduzione**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) consente a una diapositiva PowerPoint di contenere un oggetto creato in un'altra applicazione, ad esempio un grafico da una cartella di lavoro Excel. Un oggetto incorporato memorizza i suoi dati nella presentazione. Un oggetto collegato fa riferimento a un file esterno.
 
-OLE (Object Linking & Embedding) è una tecnologia Microsoft che consente di inserire dati e oggetti creati in un'applicazione in un'altra applicazione tramite collegamento o incorporamento. 
+PowerPoint può visualizzare l'oggetto come icona o mostrare un'anteprima del suo contenuto. Un doppio clic sull'oggetto lo attiva per la modifica quando l'applicazione associata è disponibile. [Aspose.Slides per .NET](https://products.aspose.com/slides/net/) rappresenta sia gli oggetti incorporati che quelli collegati come un [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Aggiungere frame OLE alle diapositive**
 
-Considera un grafico creato in MS Excel. Il grafico viene quindi inserito all'interno di una diapositiva PowerPoint. Tale grafico Excel è considerato un oggetto OLE. 
+Per incorporare una cartella di lavoro Excel con un grafico, passare i byte della cartella di lavoro e l'estensione `xlsx` a [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). L'estensione identifica il tipo di file in modo che PowerPoint possa selezionare l'applicazione associata. In questo esempio, [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) posiziona la cartella di lavoro sulla prima diapositiva e dimensiona il frame per coprire la diapositiva.
 
-- Un oggetto OLE può apparire come un'icona. In questo caso, facendo doppio clic sull'icona, il grafico si apre nell'applicazione associata (Excel), oppure ti viene chiesto di selezionare un'applicazione per aprire o modificare l'oggetto. 
-- Un oggetto OLE può mostrare i suoi contenuti effettivi, come i contenuti di un grafico. In questo caso, il grafico viene attivato in PowerPoint, l'interfaccia del grafico si carica e puoi modificare i dati del grafico all'interno di PowerPoint.
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) consente di inserire oggetti OLE nelle diapositive come frame oggetto OLE ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
-
-## **Aggiungere frame oggetto OLE alle diapositive**
-
-Assumendo di aver già creato un grafico in Microsoft Excel e di volerlo incorporare in una diapositiva come frame oggetto OLE usando Aspose.Slides for .NET, puoi farlo in questo modo:
-
-1. Crea un'istanza della classe [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).  
-2. Ottieni un riferimento alla diapositiva tramite il suo indice.  
-3. Leggi il file Excel come array di byte.  
-4. Aggiungi l'[OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) alla diapositiva contenente l'array di byte e altre informazioni sull'oggetto OLE.  
-5. Scrivi la presentazione modificata come file PPTX.  
-
-Nell'esempio seguente, abbiamo aggiunto un grafico da un file Excel a una diapositiva come [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) usando Aspose.Slides for .NET.  **Nota** che il costruttore [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) accetta un'estensione di oggetto incorporabile come secondo parametro. Questa estensione consente a PowerPoint di interpretare correttamente il tipo di file e scegliere l'applicazione appropriata per aprire questo oggetto OLE.
-
-```csharp 
-using System.Drawing;
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // Prepara i dati per l'oggetto OLE.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // Aggiungi il frame oggetto OLE alla diapositiva.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-### **Aggiungere frame oggetto OLE collegati**
+### **Aggiungere frame OLE collegati**
 
-Aspose.Slides for .NET consente di aggiungere un [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) senza incorporare dati ma solo con un collegamento al file.
+Il sovraccarico collegato di [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) accetta un identificatore di classe OLE e il percorso del file di origine. Qui, `Excel.Sheet.12` identifica una cartella di lavoro Excel. L'esempio posiziona un frame di 200 × 150 punti a 20 punti dal bordo superiore e sinistro della prima diapositiva. La cartella di lavoro deve rimanere accessibile al percorso memorizzato affinché PowerPoint possa aprirla.
 
-Questo codice C# mostra come aggiungere un [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) con un file Excel collegato a una diapositiva:
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Aggiungi un frame oggetto OLE con un file Excel collegato.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Accedere ai frame oggetto OLE**
+## **Accedere ai frame OLE**
 
-Se un oggetto OLE è già incorporato in una diapositiva, puoi facilmente trovarlo o accedervi in questo modo:
-
-1. Carica una presentazione con l'oggetto OLE incorporato creando un'istanza della classe [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).  
-2. Ottieni il riferimento della diapositiva usando il suo indice.  
-3. Accedi alla forma [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).  
-   Nel nostro esempio, abbiamo usato il PPTX creato in precedenza che ha una sola forma nella prima diapositiva.  Abbiamo quindi *cast* quell'oggetto come un [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Questo era il frame oggetto OLE desiderato da accedere.  
-4. Una volta acceduto al frame oggetto OLE, puoi eseguire qualsiasi operazione su di esso.  
-
-Nell'esempio seguente, un frame oggetto OLE (un oggetto grafico Excel incorporato in una diapositiva) e i suoi dati file vengono acceduti.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Ottieni la prima forma come frame oggetto OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Ottieni i dati del file incorporato.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Ottieni l'estensione del file incorporato.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Accedere alle proprietà del frame oggetto OLE collegato**
-
-Aspose.Slides consente di accedere alle proprietà del frame oggetto OLE collegato.
-
-Questo codice C# mostra come verificare se un oggetto OLE è collegato e quindi ottenere il percorso del file collegato:
+Usa [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) per leggere il file memorizzato in un frame OLE incorporato. Questo esempio esamina la prima forma nella prima diapositiva e stampa l'estensione del file e il conteggio dei byte quando i dati incorporati sono disponibili.
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Ottieni la prima forma come frame oggetto OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // Verifica se l'oggetto OLE è collegato.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Stampa il percorso completo del file collegato.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Stampa il percorso relativo del file collegato se presente.
-        // Solo le presentazioni PPT possono contenere il percorso relativo.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **Accedere alle proprietà del frame OLE collegato**
+
+Per un frame collegato, [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) è true e [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) identifica il file di origine. L'esempio stampa il percorso memorizzato per la prima forma nella prima diapositiva. Una presentazione PPT può anche memorizzare un percorso relativo in [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/), che l'esempio stampa quando disponibile.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
 ## **Modificare i dati dell'oggetto OLE**
 
 {{% alert color="info" title="Note" %}}
-
-In questa sezione, l'esempio di codice seguente utilizza [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/).
-
+Questo esempio utilizza [Aspose.Cells per .NET](https://docs.aspose.com/cells/net/) per modificare la cartella di lavoro incorporata.
 {{% /alert %}}
 
-Se un oggetto OLE è già incorporato in una diapositiva, puoi facilmente accedere a quell'oggetto e modificarne i dati in questo modo:
+L'esempio si aspetta una cartella di lavoro XLSX incorporata nella prima forma sulla prima diapositiva. Apre la cartella di lavoro dalla memoria, scrive un'etichetta e tre valori nelle celle E1:E4 del primo foglio di lavoro, e salva la cartella di lavoro nuovamente in memoria in formato XLSX. [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) sostituisce i dati memorizzati nel frame in modo che le celle modificate siano disponibili quando la cartella di lavoro incorporata viene aperta.
 
-1. Carica una presentazione con l'oggetto OLE incorporato creando un'istanza della classe [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).  
-2. Ottieni il riferimento della diapositiva tramite il suo indice.  
-3. Accedi alla forma [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).  
-   Nel nostro esempio, abbiamo usato il PPTX creato in precedenza che ha una sola forma nella prima diapositiva. Abbiamo quindi *cast* quell'oggetto come un [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Questo era il frame oggetto OLE desiderato da accedere.  
-4. Una volta acceduto al frame oggetto OLE, puoi eseguire qualsiasi operazione su di esso.  
-5. Crea un oggetto `Workbook` e accedi ai dati OLE.  
-6. Accedi al `Worksheet` desiderato e modifica i dati.  
-7. Salva il `Workbook` aggiornato in uno stream.  
-8. Modifica i dati dell'oggetto OLE dallo stream.  
-
-Nell'esempio seguente, un frame oggetto OLE (un oggetto grafico Excel incorporato in una diapositiva) viene accesso e i suoi dati file vengono modificati per aggiornare i dati del grafico.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // Ottieni la prima forma come frame oggetto OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Leggi i dati dell'oggetto OLE come oggetto Workbook.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Modifica i dati del workbook.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Cambia i dati dell'oggetto frame OLE.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Incorporare altri tipi di file nelle diapositive**
 
-Oltre ai grafici Excel, Aspose.Slides for .NET consente di incorporare altri tipi di file nelle diapositive. Ad esempio, è possibile inserire file HTML, PDF e ZIP come oggetti. Quando un utente fa doppio clic sull'oggetto inserito, questo si apre automaticamente nel programma pertinente, oppure all'utente viene chiesto di selezionare un programma appropriato per aprirlo.
+È possibile incorporare anche documenti HTML, PDF e archivi ZIP. Questo esempio utilizza [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) per posizionare un documento HTML e un archivio ZIP in frame separati sulla prima diapositiva. Impostando [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) su `true` si visualizza ogni file come icona che il lettore può fare doppio clic per aprire nell'applicazione associata.
 
-Questo codice C# mostra come incorporare HTML e ZIP in una diapositiva:
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Impostare i tipi di file per gli oggetti incorporati**
 
-Quando si lavora con le presentazioni, potrebbe essere necessario sostituire vecchi oggetti OLE con nuovi o sostituire un oggetto OLE non supportato con uno supportato. Aspose.Slides for .NET consente di impostare il tipo di file per un oggetto incorporato, permettendo di aggiornare i dati del frame OLE o la sua estensione.
+L'estensione in [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) descrive il formato dei byte forniti. Se la prima forma nella prima diapositiva contiene già un archivio ZIP con un'estensione errata, usa [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) per correggere il suo tipo. L'esempio stampa l'estensione corrente e salva gli stessi byte dell'archivio con l'estensione `zip`.
 
-Questo codice C# mostra come impostare il tipo di file per un oggetto OLE incorporato a `zip`:
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Cambia il tipo di file in ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Impostare immagini icona e titoli per gli oggetti incorporati**
 
-Dopo aver incorporato un oggetto OLE, viene aggiunta automaticamente un'anteprima costituita da un'immagine icona. Questa anteprima è ciò che gli utenti vedono prima di accedere o aprire l'oggetto OLE. Se desideri utilizzare un'immagine e un testo specifici come elementi nell'anteprima, puoi impostare l'immagine icona e il titolo usando Aspose.Slides for .NET.
+Per personalizzare l'icona di un oggetto incorporato, assegna un'immagine dalla raccolta di immagini della presentazione a [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) e imposta la didascalia con [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/). L'esempio utilizza un'immagine PNG per la prima forma nella prima diapositiva e abilita [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) per visualizzare l'icona e la didascalia.
 
-Questo codice C# mostra come impostare l'immagine icona e il titolo per un oggetto incorporato: 
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Aggiungi un'immagine alle risorse della presentazione.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Imposta un titolo e l'immagine per l'anteprima OLE.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Impedire il ridimensionamento e lo spostamento di un frame oggetto OLE**
+## **Impedire il ridimensionamento e lo spostamento di un frame OLE**
 
- Dopo aver aggiunto un oggetto OLE collegato a una diapositiva della presentazione, aprendo la presentazione in PowerPoint potresti vedere un messaggio che ti chiede di aggiornare i collegamenti. Cliccando sul pulsante "Update Links" la dimensione e la posizione del frame oggetto OLE potrebbero cambiare perché PowerPoint aggiorna i dati dall'oggetto OLE collegato e aggiorna l'anteprima dell'oggetto. Per impedire a PowerPoint di chiedere l'aggiornamento dei dati dell'oggetto, imposta la proprietà `UpdateAutomatic` dell'interfaccia [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) su `false`:
+Quando PowerPoint aggiorna l'anteprima di un oggetto collegato, il frame può spostarsi o cambiare dimensione. Imposta [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) su `false` per richiedere aggiornamenti manuali per quel collegamento. L'esempio applica questa impostazione alla prima forma nella prima diapositiva quando è un frame OLE collegato.
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Mantieni la dimensione e la posizione del frame oggetto OLE quando PowerPoint aggiorna il collegamento.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Estrarre file incorporati**
 
-Aspose.Slides for .NET consente di estrarre i file incorporati nelle diapositive come oggetti OLE in questo modo:
+Leggi [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) per estrarre i byte originali e [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) per nominare l'output. Questo esempio scansiona le forme di livello superiore nella prima diapositiva, ignora gli oggetti collegati e scrive ogni file incorporato nella directory corrente. L'indice della forma distingue i file con la stessa estensione.
 
-1. Crea un'istanza della classe [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) che contiene gli oggetti OLE che intendi estrarre.  
-2. Scorri tutte le forme nella presentazione e accedi alle forme [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).  
-3. Accedi ai dati dei file incorporati dai frame oggetto OLE e scrivili su disco.  
-
-Questo codice C# mostra come estrarre i file incorporati in una diapositiva come oggetti OLE:
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
 {
-    ISlide slide = presentation.Slides[0];
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **Elencare gli oggetti OLE incorporati e collegati**
+
+La proprietà [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) identifica il tipo di oggetto OLE associato a un'applicazione. Per esempio, `Word.Document.12` identifica un documento Word. L'estensione del file incorporato è un valore separato. Il ProgID da solo non può confermare il formato o la validità dei dati memorizzati.
+
+L'esempio scansiona ogni diapositiva in `sample.pptx` e segue [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) nei gruppi nidificati. Per ogni [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/), stampa il numero della diapositiva, il [nome della forma](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/), e il ProgID originale. Un ProgID sconosciuto appare così com'è memorizzato. Un ProgID vuoto lascia vuota l'ultima colonna. L'esempio legge solo i metadati, senza estrarre, aprire o attivare il contenuto OLE.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -368,20 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **FAQ**
 
-**Il contenuto OLE verrà renderizzato quando si esportano le diapositive in PDF/immagini?**
+**Cosa appare quando esporti un oggetto OLE in PDF o in un'immagine?**
 
-Ciò che è visibile sulla diapositiva viene renderizzato: l'icona/immagine sostitutiva (anteprima). Il contenuto OLE "live" non viene eseguito durante il rendering. Se necessario, imposta la tua immagine di anteprima per garantire l'aspetto previsto nel PDF esportato.
+L'esportazione mostra l'icona o l'immagine di anteprima visibile sulla diapositiva. Per controllarne l'aspetto, imposta un'anteprima personalizzata prima dell'esportazione. Per includere il file incorporato come allegato PDF, abilita [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/). Questa opzione è disabilitata per impostazione predefinita. Vedi [Preserve Embedded OLE Files as PDF Attachments](/slides/it/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Per preservare anche il file incorporato come allegato PDF, imposta [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) su `true`. Questa opzione è disabilitata per impostazione predefinita. Per un esempio e istruzioni su come verificare l'allegato, vedi [Preservare i file OLE incorporati come allegati PDF](/slides/it/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Come posso impedire modifiche accidentali a un frame OLE in PowerPoint?**
 
-**Come posso bloccare un oggetto OLE su una diapositiva in modo che gli utenti non possano spostarlo/modificarlo in PowerPoint?**
+Applica [blocchi a livello di forma](/slides/it/net/applying-protection-to-presentation/) per limitare azioni come spostare o ridimensionare il frame.
 
-Blocca la forma: Aspose.Slides fornisce [blocchi a livello di forma](/slides/it/net/applying-protection-to-presentation/). Questo non è una crittografia, ma impedisce efficacemente modifiche accidentali e spostamenti.
+**Perché un oggetto Excel collegato si sposta o cambia dimensione quando apro la presentazione?**
 
-**Perché un oggetto Excel collegato "salta" o cambia dimensione quando apro la presentazione?**
+PowerPoint potrebbe aggiornare l'anteprima usando le dimensioni dell'intervallo di foglio di lavoro collegato. Per mantenere le dimensioni coerenti, adatta il frame all'intervallo o scala l'intervallo a un frame fisso e fornisci un'anteprima corrispondente. Vedi [Working Solution for Worksheet Resizing](/slides/it/net/working-solution-for-worksheet-resizing/).
 
-PowerPoint potrebbe aggiornare l'anteprima dell'OLE collegato. Per un aspetto stabile, segui le pratiche di [Soluzione funzionante per il ridimensionamento del foglio di lavoro](/slides/it/net/working-solution-for-worksheet-resizing/) — oppure adatta il frame all'intervallo, oppure scala l'intervallo a un frame fisso e imposta un'immagine sostitutiva appropriata.
+**Una presentazione PPTX può memorizzare un percorso relativo per un oggetto OLE collegato?**
 
-**I percorsi relativi per gli oggetti OLE collegati saranno preservati nel formato PPTX?**
-
-Nel PPTX le informazioni sul "percorso relativo" non sono disponibili—solo il percorso completo. I percorsi relativi si trovano nel formato PPT più vecchio. Per la portabilità, preferisci percorsi assoluti affidabili/URI accessibili o l'incorporamento.
+Il percorso relativo è disponibile solo nel formato PPT più vecchio. Per PPTX, utilizza un percorso completo a cui i destinatari possono accedere o incorpora il file nella presentazione.

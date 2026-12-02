@@ -1,12 +1,12 @@
 ---
-title: Python का उपयोग करके प्रस्तुतियों में OLE प्रबंधित करें
+title: Python में प्रस्तुतियों में OLE ऑब्जेक्ट्स का प्रबंधन
 linktitle: OLE प्रबंधित करें
 type: docs
 weight: 40
 url: /hi/python-java/manage-ole/
 keywords:
 - OLE ऑब्जेक्ट
-- ऑब्जेक्ट लिंकिंग और एम्बेडिंग
+- ऑब्जेक्ट लिंकिंग एवं एम्बेडिंग
 - OLE जोड़ें
 - OLE एम्बेड करें
 - ऑब्जेक्ट जोड़ें
@@ -22,39 +22,21 @@ keywords:
 - ऑब्जेक्ट निकालें
 - फ़ाइल निकालें
 - PowerPoint
-- प्रेज़ेंटेशन
+- प्रस्तुति
 - Python
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java के साथ PowerPoint और OpenDocument फ़ाइलों में OLE ऑब्जेक्ट प्रबंधन को अनुकूलित करें। OLE सामग्री को सहजता से एम्बेड, अपडेट और निर्यात करें।"
+description: "Aspose.Slides for Python via Java के साथ PowerPoint प्रस्तुतियों से फ़ाइलें एम्बेड करें, Excel वर्कबुक लिंक करें, OLE पूर्वावलोकनों को अपडेट करें, और एम्बेडेड फ़ाइलें निकालें।"
 ---
 ## **परिचय**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) PowerPoint स्लाइड को किसी अन्य एप्लीकेशन में निर्मित ऑब्जेक्ट रखने की अनुमति देता है, जैसे कि Excel वर्कबुक का चार्ट। एक एम्बेडेड ऑब्जेक्ट अपना डेटा प्रस्तुति में संग्रहीत करता है। एक लिंक्ड ऑब्जेक्ट बाहरी फ़ाइल को संदर्भित करता है।
 
-OLE (Object Linking & Embedding) माइक्रोसॉफ्ट तकनीक है जो डेटा और ऑब्जेक्ट्स को एक एप्लिकेशन में बनाई गई चीज़ों को लिंकिंग या एम्बेडिंग के ज़रिए दूसरे एप्लिकेशन में रखने की अनुमति देती है।
+PowerPoint ऑब्जेक्ट को आइकन के रूप में दिखा सकता है या उसकी सामग्री का पूर्वावलोकन प्रदर्शित कर सकता है। ऑब्जेक्ट पर डबल‑क्लिक करने से वह संपादन के लिए सक्रिय हो जाता है जब संबद्ध एप्लीकेशन उपलब्ध हो। [Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) represents both embedded and linked objects as an [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
 
-{{% /alert %}}
+## **स्लाइड्स में OLE ऑब्जेक्ट फ्रेम जोड़ें**
 
-MS Excel में बनाई गई एक चार्ट को विचार करें। फिर वह चार्ट PowerPoint स्लाइड के अंदर रखा जाता है। वह Excel चार्ट एक OLE ऑब्जेक्ट माना जाता है।
-
-- एक OLE ऑब्जेक्ट आइकन के रूप में दिखाई दे सकता है। इस स्थिति में, जब आप आइकन पर डबल‑क्लिक करते हैं, तो चार्ट अपनी सम्बद्ध एप्लिकेशन (Excel) में खुल जाता है, या आपसे ऑब्जेक्ट को खोलने या संपादित करने के लिए एप्लिकेशन चुनने को कहा जाता है।
-- एक OLE ऑब्जेक्ट अपने वास्तविक सामग्री, जैसे कि चार्ट की सामग्री, भी प्रदर्शित कर सकता है। इस स्थिति में, चार्ट PowerPoint में सक्रिय हो जाता है, चार्ट इंटरफ़ेस लोड होता है, और आप PowerPoint के भीतर चार्ट डेटा को संशोधित कर सकते हैं।
-
-[Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) आपको OLE ऑब्जेक्ट फ़्रेम ([OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)) के रूप में स्लाइड में OLE ऑब्जेक्ट डालने की अनुमति देता है।
-
-## **स्लाइड्स में OLE ऑब्जेक्ट फ़्रेम जोड़ें**
-
-मान लीजिए आप पहले से ही Microsoft Excel में एक चार्ट बना चुके हैं और Aspose.Slides for Python via Java का उपयोग करके उसे एक OLE ऑब्जेक्ट फ़्रेम के रूप में स्लाइड में एम्बेड करना चाहते हैं, तो आप इसे इस प्रकार कर सकते हैं:
-
-1. एक [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) क्लास का एक इंस्टेंस बनाएं।
-1. इंडेक्स द्वारा एक स्लाइड का रेफ़रेंस प्राप्त करें।
-1. Excel फ़ाइल को बाइट एरे के रूप में पढ़ें।
-1. स्लाइड में बाइट एरे और OLE ऑब्जेक्ट संबंधी अन्य जानकारी के साथ [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) जोड़ें।
-1. संशोधित प्रेज़ेंटेशन को PPTX फ़ाइल के रूप में लिखें।
-
-नीचे के उदाहरण में, हमने Excel फ़ाइल से एक चार्ट को Aspose.Slides for Python via Java का उपयोग करके एक OLE ऑब्जेक्ट फ़्रेम के रूप में स्लाइड में जोड़ा।  
-**नोट** कि [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) कंस्ट्रक्टर दूसरा पैरामीटर के रूप में एम्बेडेबल ऑब्जेक्ट एक्सटेंशन लेता है। यह एक्सटेंशन PowerPoint को फ़ाइल प्रकार को सही ढंग से व्याख्या करने और इस OLE ऑब्जेक्ट को खोलने के लिए सही एप्लिकेशन चुनने की अनुमति देता है।
+किसी चार्ट के साथ Excel वर्कबुक को एम्बेड करने के लिए, वर्कबुक बाइट्स और `xlsx` एक्स्टेंशन को [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) में पास करें। एक्स्टेंशन फ़ाइल प्रकार को पहचानता है जिससे PowerPoint संबंधित एप्लीकेशन चुन सकता है। इस उदाहरण में, [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) वर्कबुक को पहली स्लाइड पर रखता है और फ्रेम का आकार स्लाइड को कवर करने के लिए सेट करता है।
 
 ```python
 from pathlib import Path
@@ -69,15 +51,12 @@ from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
 
 presentation = Presentation()
 try:
-    slide_size = presentation.getSlideSize().getSize()
     slide = presentation.getSlides().get_Item(0)
+    slide_size = presentation.getSlideSize().getSize()
 
-    # OLE ऑब्जेक्ट के लिए डेटा तैयार करें।
     file_data = Path("book.xlsx").read_bytes()
     file_data = jpype.JArray(jpype.JByte)(file_data)
     data_info = OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # स्लाइड में OLE ऑब्जेक्ट फ़्रेम जोड़ें।
     frame_width = jpype.JFloat(slide_size.getWidth())
     frame_height = jpype.JFloat(slide_size.getHeight())
     slide.getShapes().addOleObjectFrame(0, 0, frame_width, frame_height, data_info)
@@ -87,13 +66,13 @@ finally:
     presentation.dispose()
 ```
 
-### **लिंक्ड OLE ऑब्जेक्ट फ़्रेम जोड़ें**
+### **लिंक्ड OLE ऑब्जेक्ट फ्रेम जोड़ें**
 
-Aspose.Slides for Python via Java आपको एम्बेडेड डेटा की बजाय फ़ाइल के लिंक के साथ एक [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) जोड़ने की अनुमति देता है।
-
-यह Python कोड आपको दिखाता है कि कैसे एक लिंक्ड Excel फ़ाइल के साथ [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) को स्लाइड में जोड़ा जाए:
+[addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) का लिंक्ड ओवरलोड OLE क्लास पहचानकर्ता और स्रोत फ़ाइल का पथ लेता है। यहाँ, `Excel.Sheet.12` एक Excel वर्कबुक को पहचानता है। उदाहरण 200 × 150‑पॉइंट फ्रेम को पहली स्लाइड के शीर्ष और बाएँ किनारों से 20 पॉइंट की दूरी पर रखता है। PowerPoint को खोलने के लिए वर्कबुक को संग्रहीत पथ पर सुलभ होना चाहिए।
 
 ```python
+from pathlib import Path
+
 import jpype
 import asposeslides
 
@@ -106,25 +85,17 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    # लिंक्ड Excel फ़ाइल के साथ OLE ऑब्जेक्ट फ़्रेम जोड़ें।
-    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **OLE ऑब्जेक्ट फ़्रेम तक पहुँचें**
+## **OLE ऑब्जेक्ट फ्रेम तक पहुंच**
 
-यदि किसी स्लाइड में OLE ऑब्जेक्ट पहले से एम्बेडेड है, तो आप इसे इस तरह आसानी से खोज या पहुँच सकते हैं:
-
-1. एक [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) क्लास का इंस्टेंस बनाकर एम्बेडेड OLE ऑब्जेक्ट के साथ एक प्रेज़ेंटेशन लोड करें।
-2. इंडेक्स द्वारा स्लाइड का रेफ़रेंस प्राप्त करें।
-3. [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) आकार तक पहुँचें।  
-   हमारे उदाहरण में, हमने पहले बनाए गए PPTX का उपयोग किया जिसमें पहली स्लाइड पर केवल एक शेप है। फिर हमने जाँच किया कि ऑब्जेक्ट एक [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) है। यही वह इच्छित OLE ऑब्जेक्ट फ़्रेम था जिसे एक्सेस किया जाना था।
-4. एक बार OLE ऑब्जेक्ट फ़्रेम तक पहुँच लेने पर, आप उस पर कोई भी संचालन कर सकते हैं।
-
-नीचे के उदाहरण में, एक OLE ऑब्जेक्ट फ़्रेम (स्लाइड में एम्बेडेड Excel चार्ट ऑब्जेक्ट) और उसकी फ़ाइल डेटा तक पहुँच बनाई गई है।
+[ getEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getEmbeddedData) का उपयोग करके एम्बेडेड OLE फ्रेम में संग्रहीत फ़ाइल को पढ़ा जा सकता है। यह उदाहरण पहली स्लाइड पर पहले आकार (shape) का निरीक्षण करता है और जब एम्बेडेड डेटा उपलब्ध हो तो फ़ाइल एक्स्टेंशन और बाइट गिनती को प्रदर्शित करता है।
 
 ```python
 import jpype
@@ -135,33 +106,37 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def describe_embedded_file(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Embedded file extension: {data.getEmbeddedFileExtension()}, size: {len(file_data)} bytes.")
+
+
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # एम्बेडेड फ़ाइल डेटा प्राप्त करें।
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-        # एम्बेडेड फ़ाइल का एक्सटेंशन प्राप्त करें।
-        file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-
-        # ...
+    describe_embedded_file(presentation)
 finally:
     presentation.dispose()
 ```
 
-### **लिंक्ड OLE ऑब्जेक्ट फ़्रेम गुणों तक पहुँचें**
+### **लिंक्ड OLE ऑब्जेक्ट फ्रेम गुणों तक पहुंच**
 
-Aspose.Slides आपको लिंक्ड OLE ऑब्जेक्ट फ़्रेम गुणों तक पहुँचने की अनुमति देता है।
-
-यह Python कोड दिखाता है कि कैसे यह जांचें कि OLE ऑब्जेक्ट लिंक्ड है और फिर लिंक्ड फ़ाइल का पथ प्राप्त करें:
+लिंक्ड फ्रेम के लिए, [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) true लौटाता है और [getLinkPathLong](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathLong) स्रोत फ़ाइल को पहचानता है। उदाहरण पहली स्लाइड पर पहले आकार के लिए संग्रहीत पथ को प्रदर्शित करता है। PPT प्रस्तुति सापेक्ष पथ भी संग्रहीत कर सकती है, जिसे उदाहरण [getLinkPathRelative](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathRelative) के साथ पढ़ता है और उपलब्ध होने पर प्रदर्शित करता है।
 
 ```python
-import jpype
+import jpime
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -169,24 +144,24 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def print_link_paths(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    print(f"Linked file: {frame.getLinkPathLong()}")
+    relative_path = frame.getLinkPathRelative()
+    if relative_path:
+        print(f"Relative path: {relative_path}")
+
+
 presentation = Presentation("sample.ppt")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # जांचें कि OLE ऑब्जेक्ट लिंक्ड है या नहीं।
-        if ole_frame.isObjectLink():
-            # लिंक्ड फ़ाइल का पूर्ण पथ प्रिंट करें।
-            print("OLE object frame is linked to: " + str(ole_frame.getLinkPathLong()))
-
-            # यदि मौजूद हो तो लिंक्ड फ़ाइल का रिलेटिव पथ प्रिंट करें।
-            # केवल PPT प्रेज़ेंटेशन में रिलेटिव पाथ हो सकता है।
-            relative_path = ole_frame.getLinkPathRelative()
-            if relative_path is not None and not relative_path.isEmpty():
-                print("OLE object frame relative path: " + str(relative_path))
+    print_link_paths(presentation)
 finally:
     presentation.dispose()
 ```
@@ -194,24 +169,10 @@ finally:
 ## **OLE ऑब्जेक्ट डेटा बदलें**
 
 {{% alert color="info" title="Note" %}}
-
-इस सेक्शन में, नीचे दिया गया कोड उदाहरण [Aspose.Cells for Python via Java](https://products.aspose.com/cells/python-java/) का उपयोग करता है।
-
+यह उदाहरण एम्बेडेड वर्कबुक को संपादित करने के लिए [Aspose.Cells for Python via Java](https://docs.aspose.com/cells/python-java/) का उपयोग करता है।
 {{% /alert %}}
 
-यदि OLE ऑब्जेक्ट पहले से स्लाइड में एम्बेडेड है, तो आप इस तरह उस ऑब्जेक्ट तक आसानी से पहुँच सकते हैं और उसके डेटा को संशोधित कर सकते हैं:
-
-1. एक [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) क्लास का इंस्टेंस बनाकर एम्बेडेड OLE ऑब्जेक्ट के साथ एक प्रेज़ेंटेशन लोड करें।
-2. इंडेक्स द्वारा स्लाइड का रेफ़रेंस प्राप्त करें।
-3. OLE ऑब्जेक्ट फ़्रेम आकार तक पहुँचें।  
-   हमारे उदाहरण में, हमने पहले बनाए गए PPTX का उपयोग किया जिसमें एक शेप पहली स्लाइड पर है। फिर हमने जाँच किया कि ऑब्जेक्ट एक [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) है। यही वह इच्छित OLE ऑब्जेक्ट फ़्रेम था जिसे एक्सेस किया जाना था।
-4. एक बार OLE ऑब्जेक्ट फ़्रेम तक पहुँच लेने पर, आप उस पर कोई भी संचालन कर सकते हैं।
-5. एक [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) ऑब्जेक्ट बनाएं और OLE डेटा तक पहुँचें।
-6. इच्छित [Worksheet](https://reference.aspose.com/cells/python-java/asposecells.api/worksheet/) तक पहुँचें और डेटा को संशोधित करें।
-7. अपडेटेड [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) को एक स्ट्रिम में सहेजें।
-8. स्ट्रिम से OLE ऑब्जेक्ट डेटा बदलें।
-
-नीचे के उदाहरण में, एक OLE ऑब्जेक्ट फ़्रेम (स्लाइड में एम्बेडेड Excel चार्ट ऑब्जेक्ट) तक पहुँच बनाई गई है, और उसके फ़ाइल डेटा को चार्ट डेटा को अपडेट करने के लिए संशोधित किया गया है।
+उदाहरण पहली स्लाइड पर पहले आकार में एम्बेडेड XLSX वर्कबुक की अपेक्षा करता है। यह वर्कबुक को मेमोरी से खोलता है, पहला लेबल और तीन मान E1:E4 सेल्स में पहले कार्यपत्र पर लिखता है, और फिर वर्कबुक को फिर से मेमोरी में XLSX स्वरूप में सहेजता है। [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) फ्रेम में संग्रहीत डेटा को बदल देता है जिससे संपादित सेल्स एम्बेडेड वर्कबुक के खोलने पर उपलब्ध होते हैं।
 
 ```python
 import jpype
@@ -222,51 +183,60 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
-from asposecells.api import Workbook, OoxmlSaveOptions
+from asposecells.api import Workbook
 from asposecells.api import SaveFormat as CellsSaveFormat
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 
-presentation = Presentation("sample.pptx")
-try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
 
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
+def update_workbook(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
 
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-        ole_stream = ByteArrayInputStream(file_data)
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
 
-        # OLE ऑब्जेक्ट डेटा को एक Workbook ऑब्जेक्ट के रूप में पढ़ें।
-        workbook = Workbook(ole_stream)
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
 
-        new_ole_stream = ByteArrayOutputStream()
+    extension = data.getEmbeddedFileExtension()
+    if str(extension).lower() not in ("xlsx", ".xlsx"):
+        print("The embedded file is not an XLSX workbook.")
+        return
 
-        # workbook डेटा को संशोधित करें।
+    input_stream = ByteArrayInputStream(file_data)
+    workbook = Workbook(input_stream)
+    try:
         cells = workbook.getWorksheets().get(0).getCells()
-        cells.get(0, 4).putValue("E")
-        cells.get(1, 4).putValue(jpype.JInt(12))
-        cells.get(2, 4).putValue(jpype.JInt(14))
-        cells.get(3, 4).putValue(jpype.JInt(15))
+        cells.get("E1").putValue("E")
+        cells.get("E2").putValue(jpype.JInt(12))
+        cells.get("E3").putValue(jpype.JInt(14))
+        cells.get("E4").putValue(jpype.JInt(15))
 
-        file_options = OoxmlSaveOptions(CellsSaveFormat.XLSX)
-        workbook.save(new_ole_stream, file_options)
-
-        # OLE फ़्रेम ऑब्जेक्ट डेटा बदलें।
-        new_file_data = new_ole_stream.toByteArray()
-        new_data = OleEmbeddedDataInfo(new_file_data, ole_frame.getEmbeddedData().getEmbeddedFileExtension())
-        ole_frame.setEmbeddedData(new_data)
+        output_stream = ByteArrayOutputStream()
+        workbook.save(output_stream, CellsSaveFormat.XLSX)
+        updated_bytes = output_stream.toByteArray()
+        updated_data = OleEmbeddedDataInfo(updated_bytes, "xlsx")
+        frame.setEmbeddedData(updated_data)
+    finally:
+        workbook.dispose()
 
     presentation.save("output.pptx", SaveFormat.Pptx)
+
+
+presentation = Presentation("sample.pptx")
+try:
+    update_workbook(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **स्लाइड्स में अन्य फ़ाइल प्रकार एम्बेड करें**
 
-Excel चार्ट के अलावा, Aspose.Slides for Python via Java आपको स्लाइड्स में अन्य प्रकार की फ़ाइलें एम्बेड करने की अनुमति देता है। उदाहरण के लिए, आप HTML, PDF, और ZIP फ़ाइलों को ऑब्जेक्ट के रूप में डाल सकते हैं। जब उपयोगकर्ता डालित ऑब्जेक्ट पर डबल‑क्लिक करता है, तो वह स्वचालित रूप से संबंधित प्रोग्राम में खुल जाता है, या उपयोगकर्ता को इसे खोलने के लिए उपयुक्त प्रोग्राम चुनने का संकेत दिया जाता है।
-
-यह Python कोड आपको दिखाता है कि कैसे HTML और ZIP को स्लाइड में एम्बेड किया जाए:
+आप HTML दस्तावेज़, PDF और ZIP अभिलेख भी एम्बेड कर सकते हैं। यह उदाहरण [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) का उपयोग करके HTML दस्तावेज़ और ZIP अभिलेख को पहली स्लाइड पर अलग‑अलग फ्रेम में रखता है। `True` के साथ [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) को कॉल करने से प्रत्येक फ़ाइल को आइकन के रूप में दर्शाया जाता है, जिसे पाठक डबल‑क्लिक करके संबंधित एप्लीकेशन में खोल सकता है।
 
 ```python
 from pathlib import Path
@@ -286,14 +256,14 @@ try:
     html_data = Path("sample.html").read_bytes()
     html_data = jpype.JArray(jpype.JByte)(html_data)
     html_data_info = OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.setObjectIcon(True)
+    html_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
+    html_frame.setObjectIcon(True)
 
     zip_data = Path("sample.zip").read_bytes()
     zip_data = jpype.JArray(jpype.JByte)(zip_data)
     zip_data_info = OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.setObjectIcon(True)
+    zip_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
+    zip_frame.setObjectIcon(True)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
@@ -302,9 +272,7 @@ finally:
 
 ## **एम्बेडेड ऑब्जेक्ट्स के लिए फ़ाइल प्रकार सेट करें**
 
-प्रेज़ेंटेशन के साथ काम करते समय, आपको पुराने OLE ऑब्जेक्ट्स को नए से बदलना पड़ सकता है या असमर्थित OLE ऑब्जेक्ट को समर्थित से बदलना पड़ सकता है। Aspose.Slides for Python via Java आपको एम्बेडेड ऑब्जेक्ट के लिए फ़ाइल प्रकार सेट करने की अनुमति देता है, जिससे आप OLE फ़्रेम डेटा या उसके एक्सटेंशन को अपडेट कर सकते हैं।
-
-यह Python कोड आपको दिखाता है कि एम्बेडेड OLE ऑब्जेक्ट के फ़ाइल प्रकार को `zip` कैसे सेट किया जाए:
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) में एक्स्टेंशन प्रदान किए गए बाइट्स के स्वरूप का वर्णन करता है। यदि पहली स्लाइड पर पहला आकार पहले से ही गलत एक्स्टेंशन वाले ZIP अभिलेख को रखता है, तो उसके प्रकार को सुधारने के लिए [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) का उपयोग करें। उदाहरण वर्तमान एक्स्टेंशन को प्रदर्शित करता है और वही अभिलेख बाइट्स को `zip` एक्स्टेंशन के साथ सहेजता है।
 
 ```python
 import jpype
@@ -313,32 +281,40 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
+from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
+
+
+def correct_archive_extension(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Current embedded file extension: {data.getEmbeddedFileExtension()}")
+    archive_data = OleEmbeddedDataInfo(file_data, "zip")
+    frame.setEmbeddedData(archive_data)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-    file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-    print("Current embedded file extension is: " + str(file_extension))
-
-    # फ़ाइल प्रकार को ZIP में बदलें।
-    data_info = OleEmbeddedDataInfo(file_data, "zip")
-    ole_frame.setEmbeddedData(data_info)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    correct_archive_extension(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **एम्बेडेड ऑब्जेक्ट्स के लिए आइकन इमेज और शीर्षक सेट करें**
+## **एम्बेडेड ऑब्जेक्ट्स के लिए आइकन चित्र और शीर्षक सेट करें**
 
-एक OLE ऑब्जेक्ट एम्बेड होने के बाद, एक आइकन इमेज से बनी पूर्वावलोकन स्वतः ही जोड़ी जाती है। यह पूर्वावलोकन वह है जो उपयोगकर्ता OLE ऑब्जेक्ट को एक्सेस या खोलने से पहले देखते हैं। यदि आप पूर्वावलोकन में विशिष्ट इमेज और टेक्स्ट को तत्वों के रूप में उपयोग करना चाहते हैं, तो आप Aspose.Slides for Python via Java का उपयोग करके आइकन इमेज और शीर्षक सेट कर सकते हैं।
-
-यह Python कोड आपको दिखाता है कि एम्बेडेड ऑब्जेक्ट के लिए आइकन इमेज और शीर्षक कैसे सेट किया जाए:
+एक एम्बेडेड ऑब्जेक्ट के आइकन को अनुकूलित करने के लिए, प्रस्तुति की इमेज कलेक्शन से एक चित्र को [getSubstitutePictureFormat](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) द्वारा लौटाए गए चित्र स्वरूप के माध्यम से असाइन करें और [setSubstitutePictureTitle](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) के साथ शीर्षक सेट करें। उदाहरण पहली स्लाइड पर पहले आकार के लिए PNG चित्र का उपयोग करता है और `True` के साथ [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) को कॉल करके आइकन और शीर्षक को प्रदर्शित करता है।
 
 ```python
 from pathlib import Path
@@ -346,34 +322,40 @@ from pathlib import Path
 import jpype
 import asposeslides
 
-if not jpime.isJVMStarted():
-    jpime.startJVM()
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_workbook_icon(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    image_data = Path("image.png").read_bytes()
+    image_bytes = jpype.JArray(jpype.JByte)(image_data)
+    icon_image = presentation.getImages().addImage(image_bytes)
+    frame.setObjectIcon(True)
+    frame.getSubstitutePictureFormat().getPicture().setImage(icon_image)
+    frame.setSubstitutePictureTitle("Embedded workbook")
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    # प्रेजेंटेशन संसाधनों में एक छवि जोड़ें।
-    image_data = Path("image.png").read_bytes()
-    image_data = jpime.JArray(jpime.JByte)(image_data)
-    ole_image = presentation.getImages().addImage(image_data)
-
-    # OLE पूर्वावलोकन के लिए शीर्षक और छवि सेट करें।
-    ole_frame.setSubstitutePictureTitle("My title")
-    ole_frame.getSubstitutePictureFormat().getPicture().setImage(ole_image)
-    ole_frame.setObjectIcon(True)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_workbook_icon(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **OLE ऑब्जेक्ट फ़्रेम को रिसाइज़ और रीपोज़िशन से रोकें**
+## **OLE ऑब्जेक्ट फ्रेम को आकार बदलने और स्थान बदलने से रोकें**
 
-जब आप एक लिंक्ड OLE ऑब्जेक्ट को प्रेज़ेंटेशन स्लाइड में जोड़ते हैं, और PowerPoint में प्रेज़ेंटेशन खोलते हैं, तो आपको लिंक अपडेट करने का संदेश मिल सकता है। "Update Links" बटन पर क्लिक करने से OLE ऑब्जेक्ट फ़्रेम का आकार और स्थिति बदल सकती है क्योंकि PowerPoint लिंक्ड OLE ऑब्जेक्ट से डेटा अपडेट करता है और ऑब्जेक्ट पूर्वावलोकन को रीफ़्रेश करता है। PowerPoint को ऑब्जेक्ट डेटा अपडेट करने के लिए प्रॉम्प्ट करने से रोकने हेतु, [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) क्लास के [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) मेथड को `False` के साथ कॉल करें:
+जब PowerPoint लिंक्ड ऑब्जेक्ट का पूर्वावलोकन ताज़ा करता है, तो फ्रेम स्थान बदल सकता है या आकार बदल सकता है। उस लिंक के लिए मैन्युअल अपडेट का अनुरोध करने हेतु [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) को `False` के साथ कॉल करें। यह उदाहरण पहली स्लाइड पर पहले आकार पर यह सेटिंग लागू करता है जब वह एक लिंक्ड OLE फ्रेम होता है।
 
 ```python
 import jpype
@@ -382,29 +364,32 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_manual_updates(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    frame.setUpdateAutomatic(False)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    ole_frame.setUpdateAutomatic(False)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_manual_updates(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **एम्बेडेड फ़ाइलें निकालें**
 
-Aspose.Slides for Python via Java आपको इस प्रकार स्लाइड्स में एम्बेडेड फ़ाइलों को OLE ऑब्जेक्ट्स के रूप में निकालने की अनुमति देता है:
-
-1. [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) क्लास का एक इंस्टेंस बनाएं जिसमें आप निकालने वाले OLE ऑब्जेक्ट्स हों।
-2. प्रेज़ेंटेशन में सभी शेप्स को लूप करके [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) शेप्स तक पहुँचें।
-3. OLE ऑब्जेक्ट फ़्रेम्स से एम्बेडेड फ़ाइलों का डेटा एक्सेस करें और इसे डिस्क पर लिखें।
-
-यह Python कोड आपको दिखाता है कि स्लाइड में एम्बेडेड फ़ाइलों को OLE ऑब्जेक्ट्स के रूप में कैसे निकालें:
+[ getEmbeddedFileData](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) को पढ़कर मूल बाइट्स निकाले जा सकते हैं और [getEmbeddedFileExtension](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) से आउटपुट का नाम निर्धारित किया जा सकता है। यह उदाहरण पहली स्लाइड पर शीर्ष‑स्तरीय आकारों को स्कैन करता है, लिंक्ड ऑब्जेक्ट्स को छोड़ता है, और प्रत्येक एम्बेडेड फ़ाइल को वर्तमान निर्देशिका में लिखता है। आकार (shape) सूचकांक समान एक्स्टेंशन वाली फ़ाइलों को अलग करता है।
 
 ```python
 from pathlib import Path
@@ -419,39 +404,79 @@ from asposeslides.api import OleObjectFrame, Presentation
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
 
-    for index in range(slide.getShapes().size()):
-        shape = slide.getShapes().get_Item(index)
+    extracted = 0
+    for index in range(shapes.size()):
+        frame = shapes.get_Item(index)
+        if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+            continue
 
-        if isinstance(shape, OleObjectFrame):
-            ole_frame = shape
+        data = frame.getEmbeddedData()
+        file_data = data.getEmbeddedFileData() if data is not None else None
+        if file_data is None or len(file_data) == 0:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
 
-            file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-            file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
+        extension = data.getEmbeddedFileExtension()
+        suffix = str(extension or "").lstrip(".")
+        file_name = f"OLE_object_{index}" + (f".{suffix}" if suffix else "")
+        Path(file_name).write_bytes(bytes(file_data))
+        extracted += 1
 
-            file_path = Path(f"OLE_object_{index}.{str(file_extension).lstrip('.')}")
-            file_path.write_bytes(bytes(file_data))
+    print(f"Extracted {extracted} embedded files.")
 finally:
     presentation.dispose()
 ```
 
-## **FAQ**
+## **एम्बेडेड और लिंक्ड OLE ऑब्जेक्ट्स की सूची**
 
-**क्या OLE सामग्री को PDF/चित्रों में निर्यात करते समय रेंडर किया जाएगा?**
+[ getObjectProgId](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getObjectProgId) मेथड एप्लीकेशन से संबद्ध OLE ऑब्जेक्ट प्रकार को पहचानता है। उदाहरण के तौर पर, `Word.Document.12` एक Word दस्तावेज़ को पहचानता है। एम्बेडेड फ़ाइल एक्स्टेंशन एक अलग मान है। केवल ProgID संग्रहित डेटा के स्वरूप या वैधता की पुष्टि नहीं कर सकता।
 
-स्लाइड पर जो दिखता है वह रेंडर किया जाता है—आइकन/प्रतिस्थापन चित्र (पहले का पूर्वावलोकन)। "लाइव" OLE सामग्री रेंडरिंग के दौरान निष्पादित नहीं होती। यदि आवश्यक हो, तो निर्यात किए गए PDF में अपेक्षित दिखावट सुनिश्चित करने के लिए अपना अपना पूर्वावलोकन चित्र सेट करें।
+उदाहरण `sample.pptx` की प्रत्येक स्लाइड को स्कैन करता है और नेस्टेड ग्रुप्स में जाने के लिए [GroupShape.getShapes](https://reference.aspose.com/slides/python-java/aspose.slides/groupshape/#getShapes) को फॉलो करता है। प्रत्येक [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) के लिए यह स्लाइड नंबर, [shape name](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) और मूल ProgID को प्रदर्शित करता है। अपरिचित ProgID जैसा संग्रहीत है वैसा ही दिखता है। खाली ProgID अंतिम कॉलम को खाली छोड़ देता है। उदाहरण केवल मेटाडेटा पढ़ता है, बिना OLE सामग्री को निकालें, खोलें या सक्रिय करें।
 
-एम्बेडेड फ़ाइल को PDF अटैचमेंट के रूप में भी संरक्षित करने के लिए, [setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) को `True` के साथ कॉल करें। यह विकल्प डिफ़ॉल्ट रूप से निष्क्रिय है। एक उदाहरण और अटैचमेंट जांचने के निर्देशों के लिए, देखें [Preserve Embedded OLE Files as PDF Attachments](/slides/hi/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+```python
+import jpype
+import asposeslides
 
-**मैं स्लाइड पर OLE ऑब्जेक्ट को कैसे लॉक कर सकता हूँ ताकि उपयोगकर्ता इसे PowerPoint में स्थानांतरित/संपादित न कर सकें?**
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-शेप को लॉक करें: Aspose.Slides [shape-level locks](/slides/hi/python-java/applying-protection-to-presentation/) प्रदान करता है। यह एन्क्रिप्शन नहीं है, लेकिन यह आकस्मिक संपादन और स्थानांतरित होने से प्रभावी रूप से रोकता है।
+from asposeslides.api import GroupShape, OleObjectFrame, Presentation
 
-**जब मैं प्रेज़ेंटेशन खोलता हूँ तो लिंक्ड Excel ऑब्जेक्ट "जंप" क्यों करता है या आकार बदलता है?**
 
-PowerPoint लिंक्ड OLE का पूर्वावलोकन रीफ़्रेश कर सकता है। स्थिर दिखावट के लिए, [Working Solution for Worksheet Resizing](/slides/hi/python-java/working-solution-for-worksheet-resizing/) के अभ्यासों का पालन करें—या तो फ्रेम को रेंज के अनुसार फिट करें, या रेंज को एक स्थिर फ्रेम में स्केल करें और उपयुक्त प्रतिस्थापन चित्र सेट करें।
+def report_objects(shapes, slide_number):
+    for shape in shapes:
+        if isinstance(shape, OleObjectFrame):
+            prog_id = shape.getObjectProgId()
+            print(f"{slide_number} | {shape.getName()} | {shape.isObjectLink()} | {prog_id or ''}")
+        elif isinstance(shape, GroupShape):
+            report_objects(shape.getShapes(), slide_number)
 
-**क्या लिंक्ड OLE ऑब्जेक्ट्स के रिलेटिव पाथ PPTX फ़ॉर्मेट में संरक्षित रहेंगे?**
 
-PPTX में, "relative path" जानकारी उपलब्ध नहीं होती—केवल पूर्ण पाथ। रिलेटिव पाथ पुराने PPT फ़ॉर्मेट में पाए जाते हैं। पोर्टेबिलिटी के लिए, विश्वसनीय पूर्ण पाथ/एक्सेसिबल URI या एम्बेडिंग को प्राथमिकता दें।
+presentation = Presentation("sample.pptx")
+try:
+    print("Slide | Shape | IsObjectLink | ObjectProgId")
+    for slide in presentation.getSlides():
+        report_objects(slide.getShapes(), slide.getSlideNumber())
+finally:
+    presentation.dispose()
+```
+
+## **अक्सर पूछे जाने वाले प्रश्न**
+
+**जब मैं OLE ऑब्जेक्ट को PDF या इमेज में निर्यात करता हूँ तो क्या दिखता है?**
+
+निर्यात स्लाइड पर दिखाई देने वाले आइकन या पूर्वावलोकन छवि को दर्शाता है। उसकी उपस्थिति को नियंत्रित करने के लिए निर्यात से पहले एक कस्टम पूर्वावलोकन सेट करें। एम्बेडेड फ़ाइल को PDF संलग्नक के रूप में शामिल करने के लिए [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) को `True` के साथ कॉल करें। यह विकल्प डिफ़ॉल्ट रूप से बंद होता है। देखें [Preserve Embedded OLE Files as PDF Attachments](/slides/hi/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)।
+
+**PowerPoint में OLE फ्रेम में आकस्मिक बदलावों को कैसे रोकूँ?**
+
+फ़्रेम को स्थानांतरित या आकार बदलने जैसी क्रियाओं को प्रतिबंधित करने के लिए [shape-level locks](/slides/hi/python-java/applying-protection-to-presentation/) लागू करें।
+
+**जब मैं प्रस्तुति खोलता हूँ तो लिंक्ड Excel ऑब्जेक्ट क्यों स्थानांतरित या आकार बदलता है?**
+
+PowerPoint लिंक्ड वर्कशीट रेंज के आयामों का उपयोग करके पूर्वावलोकन को ताज़ा कर सकता है। आयामों को लगातार रखने के लिए फ्रेम को रेंज के अनुसार फिट करें या रेंज को एक स्थिर फ्रेम में स्केल करें और एक मेल खाता पूर्वावलोकन प्रदान करें। देखें [Working Solution for Worksheet Resizing](/slides/hi/python-java/working-solution-for-worksheet-resizing/)।
+
+**क्या PPTX प्रस्तुति लिंक्ड OLE ऑब्जेक्ट के लिए सापेक्ष पथ संग्रहीत कर सकती है?**
+
+सापेक्ष पथ केवल पुराने PPT स्वरूप में उपलब्ध है। PPTX के लिए पूर्ण पथ उपयोग करें जिसे प्राप्तकर्ता एक्सेस कर सके या फ़ाइल को प्रस्तुति में एम्बेड करें।

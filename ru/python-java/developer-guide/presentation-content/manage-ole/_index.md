@@ -1,12 +1,12 @@
 ---
-title: Управление OLE в презентациях с помощью Python
+title: Управление OLE‑объектами в презентациях на Python
 linktitle: Управление OLE
 type: docs
 weight: 40
 url: /ru/python-java/manage-ole/
 keywords:
 - OLE объект
-- Связывание и внедрение объектов
+- Связывание и встраивание объектов
 - добавить OLE
 - встроить OLE
 - добавить объект
@@ -26,33 +26,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Оптимизируйте управление объектами OLE в PowerPoint и файлах OpenDocument с помощью Aspose.Slides for Python via Java. Встраивайте, обновляйте и экспортируйте содержимое OLE без проблем."
+description: "Встраивание файлов, связывание Excel‑книг, обновление превью OLE и извлечение встроенных файлов из презентаций PowerPoint с помощью Aspose.Slides for Python via Java."
 ---
 ## **Введение**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding) — это технология Microsoft, позволяющая размещать данные и объекты, созданные в одном приложении, в другом приложении с помощью связывания или встраивания.
-{{% /alert %}}
+Object Linking and Embedding (OLE) позволяет слайду PowerPoint содержать объект, созданный в другом приложении, например, диаграмму из книги Excel. Встроенный объект хранит свои данные в презентации. Связанный объект ссылается на внешний файл.
 
-Рассмотрим диаграмму, созданную в MS Excel. Эта диаграмма затем помещается в слайд PowerPoint. Такая диаграмма Excel считается объектом OLE.
+PowerPoint может отображать объект в виде значка или показывать превью его содержимого. Двойной щелчок по объекту активирует его для редактирования, когда доступно связанное приложение. [Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) представляет как встроенные, так и связанные объекты в виде [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
 
-- Объект OLE может отображаться в виде значка. В этом случае при двойном щелчке по значку диаграмма открывается в связанном приложении (Excel) или вам предлагается выбрать приложение для открытия или редактирования объекта.
-- Объект OLE может отображать свои реальные содержимое, например содержимое диаграммы. В этом случае диаграмма активируется в PowerPoint, загружается интерфейс диаграммы, и вы можете изменять данные диаграммы непосредственно в PowerPoint.
+## **Добавление OLE‑кадров объектов на слайды**
 
-[Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) позволяет вставлять объекты OLE в слайды в виде кадров объектов OLE ([OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)).
-
-## **Добавить кадры объектов OLE в слайды**
-
-Предполагая, что вы уже создали диаграмму в Microsoft Excel и хотите внедрить её в слайд в виде кадра объекта OLE с помощью Aspose.Slides for Python via Java, вы можете сделать это следующим образом:
-
-1. Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Получите ссылку на слайд по его индексу.
-3. Прочитайте файл Excel как массив байтов.
-4. Добавьте [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) на слайд, содержащий массив байтов и другую информацию об объекте OLE.
-5. Запишите изменённую презентацию в файл PPTX.
-
-В примере ниже мы добавили диаграмму из файла Excel на слайд в виде кадра объекта OLE с помощью Aspose.Slides for Python via Java.  
-**Примечание**: конструктор [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) принимает расширение внедряемого объекта в качестве второго параметра. Это расширение позволяет PowerPoint корректно определять тип файла и выбирать правильное приложение для открытия этого объекта OLE.
+Чтобы встроить книгу Excel с диаграммой, передайте байты книги и расширение `xlsx` в [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/). Расширение определяет тип файла, чтобы PowerPoint мог выбрать соответствующее приложение. В этом примере [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) размещает книгу на первом слайде и задает размер кадра, покрывающего слайд.
 
 ```python
 from pathlib import Path
@@ -61,23 +45,20 @@ import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
-    jpime.startJVM()
+    jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
 
 presentation = Presentation()
 try:
-    slide_size = presentation.getSlideSize().getSize()
     slide = presentation.getSlides().get_Item(0)
+    slide_size = presentation.getSlideSize().getSize()
 
-    # Подготовьте данные для объекта OLE.
     file_data = Path("book.xlsx").read_bytes()
     file_data = jpype.JArray(jpype.JByte)(file_data)
     data_info = OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # Добавьте кадр объекта OLE на слайд.
-    frame_width = jpime.JFloat(slide_size.getWidth())
-    frame_height = jpime.JFloat(slide_size.getHeight())
+    frame_width = jpype.JFloat(slide_size.getWidth())
+    frame_height = jpype.JFloat(slide_size.getHeight())
     slide.getShapes().addOleObjectFrame(0, 0, frame_width, frame_height, data_info)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
@@ -85,13 +66,13 @@ finally:
     presentation.dispose()
 ```
 
-### **Добавить связанные кадры объектов OLE**
+### **Добавление связанных OLE Object Frames**
 
-Aspose.Slides for Python via Java позволяет добавить [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) , содержащий ссылку на файл, вместо встраиваемых данных.
-
-Этот код на Python показывает, как добавить [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) , содержащий связанный файл Excel, на слайд:
+Связанная перегрузка [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) принимает идентификатор класса OLE и путь к исходному файлу. Здесь `Excel.Sheet.12` идентифицирует книгу Excel. В примере размещается кадр размером 200 × 150 пунктов на расстоянии 20 пунктов от верхнего и левого краев первого слайда. Книга должна оставаться доступной по сохранённому пути, чтобы PowerPoint мог её открыть.
 
 ```python
+from pathlib import Path
+
 import jpype
 import asposeslides
 
@@ -104,24 +85,17 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    # Добавьте кадр объекта OLE со связанным файлом Excel.
-    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Доступ к кадрам объектов OLE**
+## **Доступ к OLE Object Frames**
 
-Если объект OLE уже встроен в слайд, вы можете легко найти или получить к нему доступ следующим образом:
-
-1. Загрузите презентацию с встроенным объектом OLE, создав экземпляр класса [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Получите ссылку на слайд по его индексу.
-3. Получите форму [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). В нашем примере мы использовали ранее созданный PPTX, в котором на первом слайде только одна форма. Затем мы проверили, что объект является [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). Это был нужный кадр объекта OLE для доступа.
-4. После получения доступа к кадру объекта OLE вы можете выполнять любые операции над ним.
-
-В примере ниже получен доступ к кадру объекта OLE (встроенному объекту диаграммы Excel в слайде) и его данным файла.
+Используйте [getEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getEmbeddedData), чтобы считать файл, хранящийся во встроенном OLE‑кадре. В этом примере проверяется первая фигура на первом слайде и выводятся расширение файла и количество байт, когда встроенные данные доступны.
 
 ```python
 import jpype
@@ -131,31 +105,35 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleObjectFrame, Presentation
+
+
+def describe_embedded_file(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Embedded file extension: {data.getEmbeddedFileExtension()}, size: {len(file_data)} bytes.")
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # Получить данные встроенного файла.
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-        # Получить расширение встроенного файла.
-        file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-
-        # ...
+    describe_embedded_file(presentation)
 finally:
     presentation.dispose()
 ```
 
-### **Доступ к свойствам связанного кадра объекта OLE**
+### **Доступ к свойствам связанных OLE Object Frame**
 
-Aspose.Slides позволяет получать свойства связанных кадров объектов OLE.
-
-Этот код на Python показывает, как проверить, связан ли объект OLE, и затем получить путь к связанному файлу:
+Для связанного кадра [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) возвращает true, а [getLinkPathLong](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathLong) определяет исходный файл. Пример выводит сохранённый путь для первой фигуры на первом слайде. Презентация PPT также может хранить относительный путь, который пример считывает с помощью [getLinkPathRelative](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathRelative) и выводит, когда он доступен.
 
 ```python
 import jpype
@@ -166,46 +144,35 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def print_link_paths(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    print(f"Linked file: {frame.getLinkPathLong()}")
+    relative_path = frame.getLinkPathRelative()
+    if relative_path:
+        print(f"Relative path: {relative_path}")
+
+
 presentation = Presentation("sample.ppt")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # Проверить, связан ли объект OLE.
-        if ole_frame.isObjectLink():
-            # Вывести полный путь к связанному файлу.
-            print("OLE object frame is linked to: " + str(ole_frame.getLinkPathLong()))
-
-            # Вывести относительный путь к связанному файлу, если он присутствует.
-            # Только презентации PPT могут содержать относительный путь.
-            relative_path = ole_frame.getLinkPathRelative()
-            if relative_path is not None and not relative_path.isEmpty():
-                print("OLE object frame relative path: " + str(relative_path))
+    print_link_paths(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Изменить данные объекта OLE**
+## **Изменение данных OLE Object**
 
 {{% alert color="info" title="Note" %}}
-В этом разделе приведён пример кода, использующий [Aspose.Cells for Python via Java](https://products.aspose.com/cells/python-java/).
+В этом примере используется [Aspose.Cells for Python via Java](https://docs.aspose.com/cells/python-java/) для редактирования встроенной книги.
 {{% /alert %}}
 
-Если объект OLE уже встроен в слайд, вы можете легко получить к нему доступ и изменить его данные следующим образом:
-
-1. Загрузите презентацию с встроенным объектом OLE, создав экземпляр класса [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Получите ссылку на слайд по его индексу.
-3. Получите форму OLE‑кадра. В нашем примере мы использовали ранее созданный PPTX, в котором на первом слайде одна форма. Затем мы проверили, что объект является [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). Это был нужный кадр объекта OLE для доступа.
-4. После получения доступа к кадру объекта OLE вы можете выполнять любые операции над ним.
-5. Создайте объект [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) и получите доступ к данным OLE.
-6. Получите нужный [Worksheet](https://reference.aspose.com/cells/python-java/asposecells.api/worksheet/) и измените данные.
-7. Сохраните обновлённый [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) в поток.
-8. Измените данные объекта OLE из потока.
-
-В примере ниже получен доступ к кадру объекта OLE (встроенному объекту диаграммы Excel в слайде), и данные его файла изменяются для обновления данных диаграммы.
+Пример ожидает встроенную книгу XLSX в первой фигуре на первом слайде. Он открывает книгу из памяти, записывает метку и три значения в ячейки E1:E4 первого листа и сохраняет книгу обратно в память в формате XLSX. [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) заменяет данные, хранящиеся в кадре, чтобы отредактированные ячейки были доступны при открытии встроенной книги.
 
 ```python
 import jpype
@@ -216,51 +183,60 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
-from asposecells.api import Workbook, OoxmlSaveOptions
+from asposecells.api import Workbook
 from asposecells.api import SaveFormat as CellsSaveFormat
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 
-presentation = Presentation("sample.pptx")
-try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
 
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
+def update_workbook(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
 
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-        ole_stream = ByteArrayInputStream(file_data)
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
 
-        # Прочитать данные OLE‑объекта как объект Workbook.
-        workbook = Workbook(ole_stream)
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
 
-        new_ole_stream = ByteArrayOutputStream()
+    extension = data.getEmbeddedFileExtension()
+    if str(extension).lower() not in ("xlsx", ".xlsx"):
+        print("The embedded file is not an XLSX workbook.")
+        return
 
-        # Изменить данные рабочей книги.
+    input_stream = ByteArrayInputStream(file_data)
+    workbook = Workbook(input_stream)
+    try:
         cells = workbook.getWorksheets().get(0).getCells()
-        cells.get(0, 4).putValue("E")
-        cells.get(1, 4).putValue(jpype.JInt(12))
-        cells.get(2, 4).putValue(jpype.JInt(14))
-        cells.get(3, 4).putValue(jpype.JInt(15))
+        cells.get("E1").putValue("E")
+        cells.get("E2").putValue(jpype.JInt(12))
+        cells.get("E3").putValue(jpype.JInt(14))
+        cells.get("E4").putValue(jpype.JInt(15))
 
-        file_options = OoxmlSaveOptions(CellsSaveFormat.XLSX)
-        workbook.save(new_ole_stream, file_options)
-
-        # Изменить данные объекта OLE‑кадра.
-        new_file_data = new_ole_stream.toByteArray()
-        new_data = OleEmbeddedDataInfo(new_file_data, ole_frame.getEmbeddedData().getEmbeddedFileExtension())
-        ole_frame.setEmbeddedData(new_data)
+        output_stream = ByteArrayOutputStream()
+        workbook.save(output_stream, CellsSaveFormat.XLSX)
+        updated_bytes = output_stream.toByteArray()
+        updated_data = OleEmbeddedDataInfo(updated_bytes, "xlsx")
+        frame.setEmbeddedData(updated_data)
+    finally:
+        workbook.dispose()
 
     presentation.save("output.pptx", SaveFormat.Pptx)
+
+
+presentation = Presentation("sample.pptx")
+try:
+    update_workbook(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **Встраивание других типов файлов в слайды**
 
-Помимо диаграмм Excel, Aspose.Slides for Python via Java позволяет встраивать другие типы файлов в слайды. Например, можно вставлять файлы HTML, PDF и ZIP в виде объектов. Когда пользователь двойным щелчком открывает вставленный объект, он автоматически открывается в соответствующей программе, либо пользователю предлагается выбрать подходящую программу для его открытия.
-
-Этот код на Python показывает, как встроить HTML и ZIP в слайд:
+Вы также можете встраивать HTML‑документы, PDF и ZIP‑архивы. В этом примере используется [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame), чтобы разместить HTML‑документ и ZIP‑архив в отдельных кадрах на первом слайде. Вызов [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) с `True` отображает каждый файл в виде значка, по которому пользователь может двойным щелчком открыть его в соответствующем приложении.
 
 ```python
 from pathlib import Path
@@ -280,25 +256,23 @@ try:
     html_data = Path("sample.html").read_bytes()
     html_data = jpype.JArray(jpype.JByte)(html_data)
     html_data_info = OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.setObjectIcon(True)
+    html_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
+    html_frame.setObjectIcon(True)
 
     zip_data = Path("sample.zip").read_bytes()
     zip_data = jpype.JArray(jpype.JByte)(zip_data)
     zip_data_info = OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.setObjectIcon(True)
+    zip_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
+    zip_frame.setObjectIcon(True)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Установить типы файлов для встроенных объектов**
+## **Установка типов файлов для встроенных объектов**
 
-При работе с презентациями может потребоваться заменить старые объекты OLE новыми или заменить неподдерживаемый объект OLE поддерживаемым. Aspose.Slides for Python via Java позволяет задать тип файла для встроенного объекта, что предоставляет возможность обновить данные кадра OLE или его расширение.
-
-Этот код на Python показывает, как установить тип файла для встроенного объекта OLE как `zip`:
+Расширение в [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) описывает формат переданных байтов. Если первая фигура на первом слайде уже содержит ZIP‑архив с неверным расширением, используйте [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData), чтобы исправить тип. Пример выводит текущее расширение и сохраняет те же байты архива с расширением `zip`.
 
 ```python
 import jpype
@@ -307,32 +281,40 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
+from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
+
+
+def correct_archive_extension(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Current embedded file extension: {data.getEmbeddedFileExtension()}")
+    archive_data = OleEmbeddedDataInfo(file_data, "zip")
+    frame.setEmbeddedData(archive_data)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-    file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-    print("Current embedded file extension is: " + str(file_extension))
-
-    # Изменить тип файла на ZIP.
-    data_info = OleEmbeddedDataInfo(file_data, "zip")
-    ole_frame.setEmbeddedData(data_info)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    correct_archive_extension(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Установить изображения значков и заголовки для встроенных объектов**
+## **Установка изображений значков и заголовков для встроенных объектов**
 
-После встраивания объекта OLE автоматически добавляется предварительный просмотр в виде значка. Этот предварительный просмотр видят пользователи перед доступом к объекту OLE или его открытием. Если вы хотите использовать определённое изображение и текст в качестве элементов предварительного просмотра, вы можете задать изображение значка и заголовок с помощью Aspose.Slides for Python via Java.
-
-Этот код на Python показывает, как задать изображение значка и заголовок для встроенного объекта:
+Чтобы настроить значок для встроенного объекта, назначьте изображение из коллекции изображений презентации через формат рисунка, возвращаемый [getSubstitutePictureFormat](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat), и задайте подпись с помощью [setSubstitutePictureTitle](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). В примере используется PNG‑изображение для первой фигуры на первом слайде и вызывается [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) с `True`, чтобы отобразить значок и подпись.
 
 ```python
 from pathlib import Path
@@ -343,31 +325,37 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_workbook_icon(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    image_data = Path("image.png").read_bytes()
+    image_bytes = jpype.JArray(jpype.JByte)(image_data)
+    icon_image = presentation.getImages().addImage(image_bytes)
+    frame.setObjectIcon(True)
+    frame.getSubstitutePictureFormat().getPicture().setImage(icon_image)
+    frame.setSubstitutePictureTitle("Embedded workbook")
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    # Добавить изображение в ресурсы презентации.
-    image_data = Path("image.png").read_bytes()
-    image_data = jpype.JArray(jpype.JByte)(image_data)
-    ole_image = presentation.getImages().addImage(image_data)
-
-    # Установить заголовок и изображение для предварительного просмотра OLE.
-    ole_frame.setSubstitutePictureTitle("My title")
-    ole_frame.getSubstitutePictureFormat().getPicture().setImage(ole_image)
-    ole_frame.setObjectIcon(True)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_workbook_icon(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Предотвратить изменение размеров и перемещение кадра объекта OLE**
+## **Предотвращение изменения размера и перемещения OLE Object Frame**
 
-После того как вы добавите связанный объект OLE в слайд презентации, при открытии презентации в PowerPoint может появиться сообщение с предложением обновить ссылки. Нажатие кнопки «Update Links» может изменить размер и позицию кадра объекта OLE, поскольку PowerPoint обновляет данные из связанного объекта OLE и обновляет предварительный просмотр. Чтобы отключить запрос PowerPoint об обновлении данных объекта, вызовите метод [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) класса [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) с параметром `False`:
+Когда PowerPoint обновляет превью связанного объекта, кадр может перемещаться или менять размер. Вызовите [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) с `False`, чтобы запросить ручное обновление этой ссылки. Пример применяет эту настройку к первой фигуре на первом слайде, если она является связанным OLE‑кадром.
 
 ```python
 import jpype
@@ -376,29 +364,32 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_manual_updates(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    frame.setUpdateAutomatic(False)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    ole_frame.setUpdateAutomatic(False)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_manual_updates(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **Извлечение встроенных файлов**
 
-Aspose.Slides for Python via Java позволяет извлекать файлы, встроенные в слайды в виде объектов OLE, следующим образом:
-
-1. Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) , содержащий объекты OLE, которые вы хотите извлечь.
-2. Пройдите по всем формам в презентации и получите доступ к формам [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) .
-3. Получите данные встроенных файлов из кадров объектов OLE и запишите их на диск.
-
-Этот код на Python показывает, как извлечь файлы, встроенные в слайд в виде объектов OLE:
+С помощью [getEmbeddedFileData](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) считайте оригинальные байты, а [getEmbeddedFileExtension](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) — получайте расширение для имени выходного файла. В этом примере просматриваются фигуры верхнего уровня на первом слайде, пропускаются связанные объекты и каждый встроенный файл записывается в текущий каталог. Индекс фигуры различает файлы с одинаковым расширением.
 
 ```python
 from pathlib import Path
@@ -413,39 +404,79 @@ from asposeslides.api import OleObjectFrame, Presentation
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
 
-    for index in range(slide.getShapes().size()):
-        shape = slide.getShapes().get_Item(index)
+    extracted = 0
+    for index in range(shapes.size()):
+        frame = shapes.get_Item(index)
+        if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+            continue
 
+        data = frame.getEmbeddedData()
+        file_data = data.getEmbeddedFileData() if data is not None else None
+        if file_data is None or len(file_data) == 0:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = data.getEmbeddedFileExtension()
+        suffix = str(extension or "").lstrip(".")
+        file_name = f"OLE_object_{index}" + (f".{suffix}" if suffix else "")
+        Path(file_name).write_bytes(bytes(file_data))
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+finally:
+    presentation.dispose()
+```
+
+## **Список встроенных и связанных OLE объектов**
+
+Метод [getObjectProgId](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getObjectProgId) определяет тип OLE‑объекта, связанный с приложением. Например, `Word.Document.12` обозначает документ Word. Расширение встроенного файла — отдельное значение. Один только ProgID не может подтвердить формат или корректность хранимых данных.
+
+В примере просматриваются все слайды в `sample.pptx` и с помощью [GroupShape.getShapes](https://reference.aspose.com/slides/python-java/aspose.slides/groupshape/#getShapes) переходятся во вложенные группы. Для каждого [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) выводятся номер слайда, [shape name](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) и оригинальный ProgID. Незнакомый ProgID отображается как сохранённый. Пустой ProgID оставляет последнюю колонку пустой. Пример читает только метаданные, не извлекая, не открывая и не активируя OLE‑содержание.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import GroupShape, OleObjectFrame, Presentation
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, OleObjectFrame):
-            ole_frame = shape
+            prog_id = shape.getObjectProgId()
+            print(f"{slide_number} | {shape.getName()} | {shape.isObjectLink()} | {prog_id or ''}")
+        elif isinstance(shape, GroupShape):
+            report_objects(shape.getShapes(), slide_number)
 
-            file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-            file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
 
-            file_path = Path(f"OLE_object_{index}.{str(file_extension).lstrip('.')}")
-            file_path.write_bytes(bytes(file_data))
+presentation = Presentation("sample.pptx")
+try:
+    print("Slide | Shape | IsObjectLink | ObjectProgId")
+    for slide in presentation.getSlides():
+        report_objects(slide.getShapes(), slide.getSlideNumber())
 finally:
     presentation.dispose()
 ```
 
 ## **FAQ**
 
-**Будет ли содержимое OLE отрисовываться при экспорте слайдов в PDF/изображения?**
+**Что отображается, когда я экспортирую OLE объект в PDF или изображение?**
 
-Отображается то, что видно на слайде — значок/заменяющее изображение (превью). «Живое» содержимое OLE не исполняется во время рендеринга. При необходимости задайте собственное изображение превью, чтобы обеспечить ожидаемый вид в экспортированном PDF.
+Экспорт отображает значок или изображение превью, видимое на слайде. Чтобы контролировать его внешний вид, задайте пользовательское превью перед экспортом. Чтобы включить встроенный файл как вложение PDF, вызовите [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) с `True`. Эта опция по умолчанию отключена. См. [Preserve Embedded OLE Files as PDF Attachments](/slides/ru/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Чтобы также сохранить встроенный файл как вложение PDF, вызовите [setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) с `True`. Эта опция по умолчанию отключена. Пример и инструкции по проверке вложения см. в статье [Preserve Embedded OLE Files as PDF Attachments](/slides/ru/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Как предотвратить случайные изменения OLE кадра в PowerPoint?**
 
-**Как можно заблокировать объект OLE на слайде, чтобы пользователи не могли перемещать/редактировать его в PowerPoint?**
+Примените [shape-level locks](/slides/ru/python-java/applying-protection-to-presentation/), чтобы ограничить действия, такие как перемещение или изменение размера кадра.
 
-Заблокируйте форму: Aspose.Slides предоставляет [shape-level locks](/slides/ru/python-java/applying-protection-to-presentation/). Это не шифрование, но эффективно предотвращает случайные изменения и перемещения.
+**Почему связанный объект Excel перемещается или меняет размер при открытии презентации?**
 
-**Почему связанный объект Excel «перепрыгивает» или меняет размер при открытии презентации?**
+PowerPoint может обновлять превью, используя размеры диапазона связанной таблицы. Чтобы сохранить размеры постоянными, подгоните кадр под диапазон или масштабируйте диапазон до фиксированного кадра и обеспечьте соответствующее превью. См. [Working Solution for Worksheet Resizing](/slides/ru/python-java/working-solution-for-worksheet-resizing/).
 
-PowerPoint может обновлять превью связанного OLE. Чтобы обеспечить стабильный внешний вид, следуйте рекомендациям из [Working Solution for Worksheet Resizing](/slides/ru/python-java/working-solution-for-worksheet-resizing/) — либо подгоните кадр под диапазон, либо масштабируйте диапазон до фиксированного кадра и задайте подходящее заменяющее изображение.
+**Может ли презентация PPTX хранить относительный путь для связанного OLE объекта?**
 
-**Сохранятся ли относительные пути для связанных объектов OLE в формате PPTX?**
-
-В PPTX информация о «относительном пути» недоступна — сохраняется только полный путь. Относительные пути присутствуют в более старом формате PPT. Для переносимости предпочтительно использовать надёжные абсолютные пути/доступные URI или встраивание.
+Относительный путь доступен только в старом формате PPT. Для PPTX используйте полный путь, доступный получателям, или встроите файл в презентацию.

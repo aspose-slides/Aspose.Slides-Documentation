@@ -1,5 +1,5 @@
 ---
-title: Python을 사용한 프레젠테이션에서 선 도형 만들기
+title: Python에서 프레젠테이션에 선 모양 추가
 linktitle: 선
 type: docs
 weight: 50
@@ -14,98 +14,100 @@ keywords:
 - 대시 스타일
 - 화살표 머리
 - PowerPoint
-- OpenDocument
 - 프레젠테이션
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via .NET를 사용하여 PowerPoint 및 OpenDocument 프레젠테이션에서 선 형식을 조작하는 방법을 배웁니다. 속성, 메서드 및 예제를 확인하세요."
+description: "Aspose.Slides for Python via .NET를 사용하여 Python에서 PowerPoint 슬라이드에 가로선과 화살표를 추가합니다. 선 너비, 대시 패턴, 색상 및 화살표 머리를 사용자 정의합니다."
 ---
-## **개요**
+## **Overview**
 
-Aspose.Slides for Python via .NET는 슬라이드에 다양한 종류의 도형을 추가하는 것을 지원합니다. 이 주제에서는 선을 슬라이드에 추가하여 도형 작업을 시작합니다. Aspose.Slides를 사용하면 개발자는 단순 선을 만들 수 있을 뿐만 아니라 멋진 선도 슬라이드에 그릴 수 있습니다.
+Aspose.Slides for Python via .NET를 사용하면 PowerPoint 슬라이드에 선을 그리고 Python에서 형식을 지정할 수 있습니다. 아래 예제는 동일한 가로선을 사용하여 위치와 길이가 어떻게 설정되는지, 그리고 스트로크와 화살표 머리 모양이 모양을 어떻게 바꾸는지 보여줍니다.
 
-## **단순 선 만들기**
+## **Create a Plain Line**
 
-Aspose.Slides를 사용하여 슬라이드에 단순 선을 구분선이나 연결선으로 추가할 수 있습니다. 프레젠테이션에서 선택한 슬라이드에 단순 선을 추가하려면 다음 단계를 따르세요:
+[add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/)와 [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/)을 사용하여 첫 번째 슬라이드에 선을 그립니다. 선은 왼쪽 가장자리에서 50포인트, 위쪽에서 150포인트 떨어진 위치에서 시작합니다. 폭 300포인트와 높이 0을 설정하면 오른쪽으로 가로로 뻗습니다.
 
-1. Presentation 클래스의 인스턴스를 생성합니다.
-2. 인덱스로 슬라이드에 대한 참조를 가져옵니다.
-3. ShapeCollection 객체에서 `add_auto_shape` 메서드를 사용하여 `LINE` 유형의 [AutoShape](https://reference.aspose.com/slides/ko/python-net/aspose.slides/autoshape/)을 추가합니다.
-4. 프레젠테이션을 PPTX 파일로 저장합니다.
-
-아래 예제에서는 프레젠테이션의 첫 슬라이드에 선을 추가합니다.
-
-```py
+```python
 import aspose.slides as slides
 
-# Presentation 클래스를 인스턴스화합니다.
 with slides.Presentation() as presentation:
-
-    # 첫 번째 슬라이드를 가져옵니다.
     slide = presentation.slides[0]
 
-    # LINE 유형의 자동 도형을 추가합니다.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # 프레젠테이션을 PPTX 파일로 저장합니다.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **화살표 모양 선 만들기**
+## **Create an Arrow-Shaped Line**
 
-Aspose.Slides를 사용하면 선 속성을 구성하여 보다 시각적으로 매력적으로 만들 수 있습니다. 아래에서는 선을 화살표처럼 보이게 하기 위해 몇 가지 속성을 구성합니다. 다음 단계를 따르세요:
+[line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/)을 사용하여 선을 스타일링하고 끝점을 독립적으로 설정합니다. 이 예에서는 짧은 타원이 왼쪽 끝을 표시하고 긴 삼각형 화살표 머리가 오른쪽을 가리킵니다. 마룬 색 스트로크는 10포인트 두께이며, 두 얇은 줄 사이에 굵은 줄이 있고 점선‑대시 패턴이 반복됩니다.
 
-1. Presentation 클래스의 인스턴스를 생성합니다.
-2. 인덱스로 슬라이드에 대한 참조를 가져옵니다.
-3. ShapeCollection 객체에서 `add_auto_shape` 메서드를 사용하여 `LINE` 유형의 [AutoShape](https://reference.aspose.com/slides/ko/python-net/aspose.slides/autoshape/)을 추가합니다.
-4. 선 스타일을 설정합니다.
-5. 선 너비를 설정합니다.
-6. 선의 [dash style](https://reference.aspose.com/slides/ko/python-net/aspose.slides/linedashstyle/)을 설정합니다.
-7. 선 시작점에 대한 [arrowhead style](https://reference.aspose.com/slides/ko/python-net/aspose.slides/linearrowheadstyle/)과 길이를 설정합니다.
-8. 선 끝점에 대한 화살표 머리 스타일과 길이를 설정합니다.
-9. 프레젠테이션을 PPTX 파일로 저장합니다.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# PPTX 파일을 나타내는 Presentation 클래스를 인스턴스화합니다.
 with slides.Presentation() as presentation:
-    # 첫 번째 슬라이드를 가져옵니다.
     slide = presentation.slides[0]
 
-    # LINE 유형의 자동 도형을 추가합니다.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # 선에 서식을 적용합니다.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # 프레젠테이션을 PPTX 파일로 저장합니다.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **자주 묻는 질문**
+## **Compare Arrowhead Widths**
 
-**일반 선을 커넥터로 변환하여 도형에 "스냅"되도록 할 수 있나요?**
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/)은 선의 두께를 포인트 단위로 설정합니다. 각 끝에서는 화살표 머리 스타일이 형태를 결정하고, length는 선을 따라 길이를, width는 선을 가로질러 크기를 설정합니다. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/)와 [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/)는 각각 [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/)에서 `NARROW`, `MEDIUM`, `WIDE` 중 사전 정의된 상대 크기를 사용합니다. 각 끝에서 포맷하려는 눈에 보이는 화살표 머리 스타일을 선택하십시오. `NONE`을 사용하면 해당 끝에서 너비 설정이 보이지 않게 됩니다.
 
-아니요. 일반 선([AutoShape](https://reference.aspose.com/slides/ko/python-net/aspose.slides/autoshape/)의 [LINE](https://reference.aspose.com/slides/ko/python-net/aspose.slides/shapetype/))은 자동으로 커넥터가 되지 않습니다. 도형에 스냅되도록 하려면 전용 [Connector](https://reference.aspose.com/slides/ko/python-net/aspose.slides/connector/) 타입과 연결을 위한 [corresponding APIs](/slides/ko/python-net/connector/)를 사용하세요.
+이 예제는 중간 길이 삼각형 화살표 머리를 가진 6포인트 선 네 개를 그립니다. 화살표 머리 너비만 변경됩니다. 마지막 선은 좁은 시작 화살표 머리와 넓은 끝 화살표 머리를 결합합니다.
 
-**테마에서 상속된 선 속성으로 최종 값을 확인하기 어려운 경우 어떻게 해야 하나요?**
+```python
+import aspose.slides as slides
 
-[유효한 속성 읽기](/slides/ko/python-net/shape-effective-properties/)를 [ILineFormatEffectiveData](https://reference.aspose.com/slides/ko/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/ko/python-net/aspose.slides/ilinefillformateffectivedata/) 클래스를 통해 확인하세요—이들은 이미 상속 및 테마 스타일을 고려합니다.
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
 
-**선이 편집(이동, 크기 조정)되지 않도록 잠글 수 있나요?**
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
 
-네. 도형에는 [lock objects](https://reference.aspose.com/slides/ko/python-net/aspose.slides/autoshape/auto_shape_lock/)가 제공되어 [편집 작업을 허용하지 않도록](/slides/ko/python-net/applying-protection-to-presentation/) 할 수 있습니다.
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![두께가 동일하고 시작 및 끝 화살표 머리 너비가 다른 네 개의 가로선](arrowhead-widths.png)
+
+## **FAQ**
+
+**라인을 이동할 때 도형에 계속 연결되게 하려면 어떻게 해야 하나요?**
+
+[Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/)와 [그 끝점을 도형에 연결](/slides/ko/python-net/connector/)을 사용합니다. 일반 선은 도형이 이동해도 제자리에 유지됩니다.
+
+**라인이 테마 설정을 상속받을 때 PowerPoint가 표시하는 라인 서식을 어떻게 읽을 수 있나요?**
+
+[유효 속성](/slides/ko/python-net/shape-effective-properties/)을 읽습니다. [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/)는 해결된 스트로크 설정을 제공하고, [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/)는 해결된 채우기 설정을 제공합니다.
+
+**사용자가 라인을 이동하거나 크기 조정하지 못하게 할 수 있나요?**
+
+예. [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/)를 사용하여 [이동, 크기 조정 또는 모두 잠금](/slides/ko/python-net/applying-protection-to-presentation/)합니다.

@@ -3,7 +3,9 @@ title: .NET에서 프레젠테이션에 선 모양 추가
 linktitle: 선
 type: docs
 weight: 50
-url: /ko/net/Line/
+url: /ko/net/line/
+aliases:
+  - /ko/net/Line/
 keywords:
 - 선
 - 선 만들기
@@ -18,93 +20,102 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET을 사용하여 PowerPoint 프레젠테이션에서 선 서식을 조작하는 방법을 배웁니다. 속성, 메서드 및 예제를 확인하세요."
+description: "Aspose.Slides for .NET을 사용하여 C#에서 PowerPoint 슬라이드에 수평선과 화살표를 추가합니다. 선 너비, 대시 패턴, 색상 및 화살표 머리를 사용자 지정할 수 있습니다."
 ---
 ## **개요**
 
-Aspose.Slides를 사용하면 프로그래밍 방식으로 PowerPoint 슬라이드에 선 모양을 추가할 수 있습니다. 이 문서에서는 간단한 선을 만들고 선을 화살표처럼 보이도록 사용자 정의하는 방법을 보여줍니다.
-
-슬라이드에 선 모양을 추가하고 시각적 모양을 조정한 다음 업데이트된 프레젠테이션을 저장하는 방법을 배웁니다. 예제에서는 스타일, 두께, 대시 패턴, 화살촉 옵션 및 채우기 색상과 같은 실용적인 선 서식 설정에 중점을 둡니다.
+Aspose.Slides for .NET을 사용하면 PowerPoint 슬라이드에 선을 그릴 수 있고 C#에서 서식을 지정할 수 있습니다. 아래 예제는 동일한 수평선을 사용하여 위치와 길이를 설정하는 방법과 스트로크 및 화살표 머리 모양이 외관을 어떻게 바꾸는지 보여줍니다.
 
 ## **일반 선 만들기**
-프레젠테이션의 선택한 슬라이드에 간단한 일반 선을 추가하려면 아래 단계를 따르세요.
 
-- [Presentation ](https://reference.aspose.com/slides/ko/net/aspose.slides/presentation) 클래스의 인스턴스를 생성합니다.
-- 인덱스를 사용하여 슬라이드 참조를 가져옵니다.
-- Shapes 객체가 제공하는 [AddAutoShape](https://reference.aspose.com/slides/ko/net/aspose.slides/ishapecollection/methods/addautoshape/index) 메서드를 사용하여 Line 유형의 AutoShape를 추가합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+첫 번째 슬라이드에 선을 그리려면 [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/)와 [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/)를 사용합니다. 선은 왼쪽 가장자리에서 50포인트, 위쪽에서 150포인트 떨어진 위치에서 시작합니다. 너비가 300포인트이고 높이가 0이면 오른쪽으로 수평으로 확장됩니다.
 
-아래 예제에서는 프레젠테이션의 첫 번째 슬라이드에 선을 추가했습니다.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
-// PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-using (Presentation pres = new Presentation())
-{
-    // 첫 번째 슬라이드를 가져옵니다
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // 라인 유형의 자동 도형을 추가합니다
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    //PPTX를 디스크에 저장합니다
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
 ## **화살표 모양 선 만들기**
-Aspose.Slides for .NET은 개발자가 선의 속성을 구성하여 보다 매력적으로 보이게 할 수 있도록 지원합니다. 선을 화살표처럼 보이게 몇 가지 속성을 구성해 보겠습니다. 아래 단계를 따르세요.
 
-- [Presentation ](https://reference.aspose.com/slides/ko/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/ko/aspose.slides/)[](http://www.aspose.com/api/net/slides/ko/aspose.slides/)의 인스턴스를 생성합니다.
-- 인덱스를 사용하여 슬라이드 참조를 가져옵니다.
-- Shapes 객체가 제공하는 AddAutoShape 메서드를 사용하여 Line 유형의 AutoShape를 추가합니다.
-- Aspose.Slides for .NET에서 제공하는 스타일 중 하나로 Line Style을 설정합니다.
-- 선의 Width를 설정합니다.
-- [Dash Style](https://reference.aspose.com/slides/ko/net/aspose.slides/linedashstyle) 을 Aspose.Slides for .NET에서 제공하는 스타일 중 하나로 설정합니다.
-- [Arrow Head Style](https://reference.aspose.com/slides/ko/net/aspose.slides/linearrowheadstyle) 및 선 시작점의 Length를 설정합니다.
-- 선 끝점의 Arrow Head Style 및 Length를 설정합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+선의 스타일을 지정하고 끝점을 독립적으로 설정하려면 [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/)를 사용합니다. 이 예제에서는 짧은 타원이 왼쪽 끝을 표시하고 긴 삼각형 화살표 머리가 오른쪽을 가리킵니다. 적색 계열 스트로크는 10포인트 두께이며, 두 개의 얇은 선 사이에 굵은 선이 있고 반복되는 대시-점 패턴이 있습니다.
 
-```c#
-// PPTX 파일을 나타내는 PresentationEx 클래스를 인스턴스화합니다
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // 첫 번째 슬라이드를 가져옵니다
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // 라인 유형의 자동 도형을 추가합니다
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // 선에 일부 서식을 적용합니다
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //PPTX를 디스크에 저장합니다
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
-## **FAQ**
+## **화살표 머리 두께 비교**
 
-**일반 선을 커넥터로 변환하여 도형에 “스냅”되도록 할 수 있나요?**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/)은 선의 두께를 포인트 단위로 설정합니다. 각 끝에서 화살표 머리 스타일은 모양을 결정하고, 길이는 선을 따라 크기를 설정하며, 너비는 선을 가로질러 크기를 설정합니다. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/)와 [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/)은 각각 [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/)에서 미리 정의된 상대 크기인 `Narrow`, `Medium`, 또는 `Wide`를 사용합니다. 형식 지정하려는 각 끝에 표시되는 화살표 머리 스타일을 선택하십시오. `None`을 사용하면 해당 끝에서 너비 설정이 보이지 않게 됩니다.
 
-아니요. 일반 선은 ([AutoShape](https://reference.aspose.com/slides/ko/net/aspose.slides/autoshape/) 중 [Line](https://reference.aspose.com/slides/ko/net/aspose.slides/shapetype/) 유형)이며 자동으로 커넥터가 되지 않습니다. 도형에 스냅되게 하려면 전용 [Connector](https://reference.aspose.com/slides/ko/net/aspose.slides/connector/) 유형과 연결을 위한 [corresponding APIs](/slides/ko/net/connector/)를 사용하세요.
+이 예제는 중간 길이의 삼각형 화살표 머리를 가진 6포인트 선 4개를 그립니다. 오직 화살표 머리의 두께만 변경됩니다. 마지막 선은 좁은 시작 화살표 머리와 넓은 끝 화살표 머리를 결합합니다.
 
-**선의 속성이 테마에서 상속되어 최종 값을 파악하기 어려운 경우 어떻게 해야 하나요?**
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-[ILineFormatEffectiveData](https://reference.aspose.com/slides/ko/net/aspose.slides/ilineformateffectivedata/) / [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/ko/net/aspose.slides/ilinefillformateffectivedata/) 인터페이스를 통해 [효과적인 속성](/slides/ko/net/shape-effective-properties/)을 읽으세요—이 인터페이스들은 이미 상속 및 테마 스타일을 반영합니다.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-**선을 편집(이동, 크기 변경)으로부터 잠글 수 있나요?**
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-예. Shapes는 [lock objects](https://reference.aspose.com/slides/ko/net/aspose.slides/autoshape/autoshapelock/) 를 제공하며, 이를 통해 [편집 작업을 금지](/slides/ko/net/applying-protection-to-presentation/)할 수 있습니다.
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+위에서 아래로, PowerPoint는 두 개의 좁은 화살표 머리, 두 개의 중간 화살표 머리, 두 개의 넓은 화살표 머리, 그리고 좁은 왼쪽 화살표 머리와 넓은 오른쪽 화살표 머리를 표시합니다.
+
+![시작 및 끝 화살표 머리 두께가 다른 동일 두께의 네 개 수평선](arrowhead-widths.png)
+
+## **자주 묻는 질문**
+
+**라인이 이동할 때 도형에 계속 붙어 있게 하려면 어떻게 해야 하나요?**  
+라인을 [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/)와 [그 끝점을 도형에 연결](/slides/ko/net/connector/)을 사용합니다. 일반 선은 도형이 이동해도 제자리에 유지됩니다.
+
+**PowerPoint에서 선이 테마 설정을 상속할 때 표시되는 선 서식을 어떻게 읽을 수 있나요?**  
+다음의 [유효 속성](/slides/ko/net/shape-effective-properties/)을 읽습니다. [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) 은 해결된 스트로크 설정을 제공하고, [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) 은 해결된 채우기 설정을 제공합니다.
+
+**사용자가 선을 이동하거나 크기를 조정하지 못하도록 할 수 있나요?**  
+예. [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/)을 사용하여 [이동, 크기 조정 또는 두 가지 모두를 잠그](/slides/ko/net/applying-protection-to-presentation/)합니다.

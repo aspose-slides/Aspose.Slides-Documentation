@@ -1,5 +1,5 @@
 ---
-title: Hantera OLE i presentationer med Python
+title: Hantera OLE-objekt i presentationer med Python
 linktitle: Hantera OLE
 type: docs
 weight: 40
@@ -25,322 +25,301 @@ keywords:
 - presentation
 - Python
 - Aspose.Slides
-description: "Optimera hanteringen av OLE-objekt i PowerPoint- och OpenDocument-filer med Aspose.Slides för Python via .NET. Bädda in, uppdatera och exportera OLE-innehåll sömlöst."
+description: "Bädda in filer, länka Excel-arbetsböcker, uppdatera OLE-förhandsgranskningar och extrahera inbäddade filer från PowerPoint-presentationer med Aspose.Slides för Python via .NET."
 ---
 ## **Introduktion**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) låter en PowerPoint-bild innehålla ett objekt skapat i ett annat program, till exempel ett diagram från en Excel-arbetsbok. Ett inbäddat objekt lagrar sina data i presentationen. Ett länkat objekt hänvisar till en extern fil.
 
-**OLE (Object Linking & Embedding)** är en Microsoft-teknik som låter data och objekt som skapats i en applikation länkas eller bäddas in i en annan.
+PowerPoint kan visa objektet som en ikon eller visa en förhandsgranskning av dess innehåll. Att dubbelklicka på objektet aktiverar det för redigering när det associerade programmet är tillgängligt. [Aspose.Slides för Python via .NET](https://products.aspose.com/slides/python-net/) representerar både inbäddade och länkade objekt som en [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}}
+## **Lägg till OLE-objektramar på bilder**
 
-Till exempel är ett diagram som skapats i Microsoft Excel och placerats på en PowerPoint‑bild ett OLE‑objekt.
+För att bädda in en Excel-arbetsbok med ett diagram, skicka arbetsbokens byte och `xlsx`‑tillägget till [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/). Tillägget identifierar filtypen så att PowerPoint kan välja det associerade programmet. I det här exemplet placerar [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) arbetsboken på den första bilden och storlekar ramen så att den täcker bilden.
 
-- Ett OLE‑objekt kan visas som en ikon. Att dubbelklicka på ikonen öppnar objektet i dess associerade program (t.ex. Excel) eller uppmanar dig att välja ett program för att öppna eller redigera det.
-- Ett OLE‑objekt kan visa sitt innehåll (t.ex. ett diagram). I så fall aktiverar PowerPoint det inbäddade objektet, laddar diagramgränssnittet och låter dig redigera diagrammets data i PowerPoint.
+```python
+from pathlib import Path
 
-Aspose.Slides för Python låter dig infoga OLE‑objekt i bilder som OLE‑objekt‑ramar ([OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)).
-
-## **Lägg till OLE‑objekt på bilder**
-
-Om du redan har skapat ett diagram i Microsoft Excel och vill bädda in det i en bild som en OLE‑objekt‑ram med Aspose.Slides för Python, följ dessa steg:
-
-1. Skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/).
-2. Hämta en referens till bilden med dess index.
-3. Läs in Excel‑filen till en byte‑array.
-4. Lägg till ett [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) på bilden och ange byte‑arrayen samt övriga OLE‑objektdetaljer.
-5. Spara den modifierade presentationen som en PPTX‑fil.
-
-I exempel nedan är ett diagram från en Excel‑fil inbäddat i en bild som ett [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
-
-**Obs:** Konstruktoren för [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) tar den inbäddade objektets filändelse som sin andra parameter. PowerPoint använder denna ändelse för att identifiera filtypen och välja lämpligt program för att öppna OLE‑objektet.
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
     slide_size = presentation.slide_size.size
-    slide = presentation.slides[0]
 
-    # Förbered data för OLE-objektet.
-    with open("book.xlsx", "rb") as file_stream:
-        file_data = file_stream.read()
-        data_info = slides.dom.ole.OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # Lägg till en OLE-objekt-ram på bilden.
-    ole_frame = slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data_info)
+    file_bytes = Path("book.xlsx").read_bytes()
+    data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "xlsx")
+    slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Lägg till länkade OLE‑objekt**
+### **Lägg till länkade OLE-objektramar**
 
-Aspose.Slides för Python låter dig lägga till ett [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) som länkar till en fil istället för att bädda in dess data.
+Den länkade överlagringen av [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) tar en OLE-klassidentifierare och sökvägen till källfilen. Här identifierar `Excel.Sheet.12` en Excel-arbetsbok. Exemplet placerar en ram på 200 × 150‑punkt 20 punkter från bildens övre och vänstra kant på den första bilden. Arbetsboken måste förbli åtkomlig på den lagrade sökvägen för att PowerPoint ska kunna öppna den.
 
-Följande Python‑exempel visar hur man lägger till ett [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) länkat till en Excel‑fil på en bild:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    # Lägg till en OLE-objekt-ram med en länkad Excel-fil.
-    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Åtkomst till OLE‑objekt**
+## **Åtkomst till OLE-objektramar**
 
-Om ett OLE‑objekt redan är inbäddat i en bild kan du komma åt det enligt följande:
+Använd [embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/embedded_data/) för att läsa filen som lagras i en inbäddad OLE-ram. Detta exempel inspekterar den första formen på den första bilden och skriver ut filens tillägg och byteantal när inbäddade data är tillgängliga.
 
-1. Läs in presentationen som innehåller det inbäddade OLE‑objektet genom att skapa en instans av Presentation‑klassen.
-2. Hämta en referens till bilden med dess index.
-3. Åtkomst till OleObjectFrame‑formen.
-4. När du har OLE‑objekt‑ramen utför de nödvändiga operationerna på den.
-
-I exemplet nedan nås OLE‑objekt‑ramen — ett inbäddat Excel‑diagram — och dess fildata hämtas. I detta exempel använder vi en PPTX som har en enda form på den första bilden.
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # Hämta den inbäddade fildatan.
-        file_data = ole_frame.embedded_data.embedded_file_data
-
-        # Hämta filens filändelse.
-        file_extension = ole_frame.embedded_data.embedded_file_extension
-
-        # ...
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Embedded file extension: {data.embedded_file_extension}, size: {len(file_bytes)} bytes.")
 ```
 
-### **Åtkomst till egenskaper för länkade OLE‑objekt**
+### **Åtkomst till egenskaper för länkad OLE-objektram**
 
-Aspose.Slides låter dig komma åt egenskaperna för en länkad OLE‑objekt‑ram.
+För en länkad ram är [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) `True` och [link_path_long](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_long/) identifierar källfilen. Exemplet skriver ut den lagrade sökvägen för den första formen på den första bilden. En PPT-presentation kan också lagra en relativ sökväg i [link_path_relative](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_relative/), vilket exemplet skriver ut när den är tillgänglig.
 
-Python‑exemplet nedan kontrollerar om ett OLE‑objekt är länkat och, om så är fallet, hämtar sökvägen till den länkade filen:
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.ppt") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # Kontrollera om OLE-objektet är länkat.
-        if ole_frame.is_object_link:
-            # Skriv ut den fullständiga sökvägen till den länkade filen.
-            print("OLE object frame is linked to:", ole_frame.link_path_long)
-
-            # Skriv ut den relativa sökvägen till den länkade filen, om den finns.
-            # Endast .ppt-presentationer kan innehålla en relativ sökväg.
-            if ole_frame.link_path_relative:
-                print("OLE object frame relative path:", ole_frame.link_path_relative)
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        print(f"Linked file: {frame.link_path_long}")
+        if frame.link_path_relative:
+            print(f"Relative path: {frame.link_path_relative}")
 ```
 
-## **Ändra OLE‑objektsdata**
+## **Ändra OLE-objektdata**
 
 {{% alert color="info" title="Note" %}}
-
-I det här avsnittet använder kodexemplet nedan [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/).
-
+Det här exemplet använder [Aspose.Cells för Python via .NET](https://docs.aspose.com/cells/python-net/) för att redigera den inbäddade arbetsboken.
 {{% /alert %}}
 
-Om ett OLE‑objekt redan är inbäddat i en bild kan du komma åt det och ändra dess data enligt följande:
+Exemplet förväntar sig en inbäddad XLSX-arbetsbok i den första formen på den första bilden. Det öppnar arbetsboken från minnet, skriver en etikett och tre värden till cellerna E1:E4 på det första kalkylbladet och sparar arbetsboken tillbaka till minnet i XLSX-format. [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) ersätter de data som lagras i ramen så att de redigerade cellerna är tillgängliga när den inbäddade arbetsboken öppnas.
 
-1. Läs in presentationen genom att skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/).
-2. Hämta mål‑bilden med dess index.
-3. Åtkomst till formen [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
-4. När du har OLE‑objekt‑ramen utför de nödvändiga operationerna på den.
-5. Skapa ett `Workbook`‑objekt och läs OLE‑data.
-6. Öppna önskat `Worksheet` och redigera datan.
-7. Spara den uppdaterade `Workbook` till en ström.
-8. Ersätt OLE‑objektets data med hjälp av den strömmen.
+```python
+from io import BytesIO
 
-I exemplet nedan nås en OLE‑objekt‑ram (ett inbäddat Excel‑diagram) och dess fildata ändras för att uppdatera diagrammet. Exemplet använder en tidigare skapad PPTX som innehåller en enda form på den första bilden.
-
-```py
-import io
-import aspose.slides as slides
 import aspose.cells as cells
+import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        elif (data.embedded_file_extension or "").lstrip(".").lower() != "xlsx":
+            print("The embedded file is not an XLSX workbook.")
+        else:
+            workbook = cells.Workbook(BytesIO(file_bytes))
+            worksheet_cells = workbook.worksheets[0].cells
+            worksheet_cells.get("E1").put_value("E")
+            worksheet_cells.get("E2").put_value(12)
+            worksheet_cells.get("E3").put_value(14)
+            worksheet_cells.get("E4").put_value(15)
 
-        with io.BytesIO(ole_frame.embedded_data.embedded_file_data) as ole_stream:
-            # Läs OLE-objektets data som ett Workbook-objekt.
-            workbook = cells.Workbook(ole_stream)
+            output = BytesIO()
+            workbook.save(output, cells.SaveFormat.XLSX)
+            updated_bytes = output.getvalue()
+            updated_data = slides.dom.ole.OleEmbeddedDataInfo(updated_bytes, "xlsx")
+            frame.set_embedded_data(updated_data)
 
-        with io.BytesIO() as new_ole_stream:
-            # Modifiera arbetsbokens data.
-            workbook.worksheets.get(0).cells.get(0, 4).put_value("E")
-            workbook.worksheets.get(0).cells.get(1, 4).put_value(12)
-            workbook.worksheets.get(0).cells.get(2, 4).put_value(14)
-            workbook.worksheets.get(0).cells.get(3, 4).put_value(15)
-
-            file_options = cells.OoxmlSaveOptions(cells.SaveFormat.XLSX)
-            workbook.save(new_ole_stream, file_options)
-
-            # Ändra OLE-ramens objektdatat.
-            new_data = slides.dom.ole.OleEmbeddedDataInfo(new_ole_stream.getvalue(), ole_frame.embedded_data.embedded_file_extension)
-            ole_frame.set_embedded_data(new_data)
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Bädda in filer i bilder**
+## **Bädda in andra filtyper på bilder**
 
-Förutom Excel‑diagram låter Aspose.Slides för Python dig bädda in andra filtyper i bilder. Du kan till exempel infoga HTML‑, PDF‑ och ZIP‑filer som objekt. När en användare dubbelklickar på ett infogat objekt öppnas det automatiskt i det associerade programmet, eller så uppmanas användaren att välja ett lämpligt program.
+Du kan också bädda in HTML-dokument, PDF-filer och ZIP‑arkiv. Detta exempel använder [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) för att placera ett HTML-dokument och ett ZIP‑arkiv i separata ramar på den första bilden. Genom att sätta [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) till `True` visas varje fil som en ikon som läsaren kan dubbelklicka på för att öppna i ett associerat program.
 
-Den här Python‑koden visar hur man bäddar in HTML‑ och ZIP‑filer i en bild:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    with open("sample.html", "rb") as html_stream:
-        html_data = html_stream.read()
+    html_bytes = Path("sample.html").read_bytes()
+    html_data = slides.dom.ole.OleEmbeddedDataInfo(html_bytes, "html")
+    html_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data)
+    html_frame.is_object_icon = True
 
-    html_data_info = slides.dom.ole.OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.is_object_icon = True
-
-    with open("sample.zip", "rb") as zip_stream:
-        zip_data = zip_stream.read()
-
-    zip_data_info = slides.dom.ole.OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.is_object_icon = True
+    zip_bytes = Path("sample.zip").read_bytes()
+    zip_data = slides.dom.ole.OleEmbeddedDataInfo(zip_bytes, "zip")
+    zip_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data)
+    zip_frame.is_object_icon = True
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Ställ in filtyper för inbäddade objekt**
+## **Ange filtyper för inbäddade objekt**
 
-När du arbetar med presentationer kan det vara nödvändigt att ersätta gamla OLE‑objekt med nya eller byta ut ett icke‑stödd OLE‑objekt mot ett stödd. Aspose.Slides för Python låter dig ange filtypen för ett inbäddat objekt, vilket gör att du kan uppdatera OLE‑ramens data eller dess filändelse.
+Tillägget i [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) beskriver formatet för de levererade bytena. Om den första formen på den första bilden redan innehåller ett ZIP‑arkiv med ett felaktigt tillägg, använd [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) för att korrigera dess typ. Exemplet skriver ut det aktuella tillägget och sparar samma arkivbytes med `zip`‑tillägget.
 
-Den här Python‑koden visar hur du ställer in den inbäddade OLE‑objektets filtyp till `zip`:
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    file_extension = ole_frame.embedded_data.embedded_file_extension
-    file_data = ole_frame.embedded_data.embedded_file_data
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Current embedded file extension: {data.embedded_file_extension}")
+            archive_data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "zip")
+            frame.set_embedded_data(archive_data)
 
-    print(f"Current embedded file extension is: {file_extension}")
-
-    # Ändra filtypen till ZIP.
-    ole_frame.set_embedded_data(slides.dom.ole.OleEmbeddedDataInfo(file_data, "zip"))
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Ställ in ikonbilder och titlar för inbäddade objekt**
+## **Ange ikonbilder och titlar för inbäddade objekt**
 
-När du har bäddat in ett OLE‑objekt läggs en ikonbaserad förhandsgranskning till automatiskt. Denna förhandsgranskning är vad användarna ser innan de öppnar eller åtkommer OLE‑objektet. Om du vill använda en specifik bild och text i förhandsgranskningen kan du ange ikonbilden och titeln med Aspose.Slides för Python.
+För att anpassa ikonen för ett inbäddat objekt, tilldela en bild från presentationens bildsamling till [substitute_picture_format](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_format/) och ange rubriken med [substitute_picture_title](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_title/). Exemplet använder en PNG‑bild för den första formen på den första bilden och aktiverar [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) för att visa ikonen och rubriken.
 
-Den här Python‑koden visar hur du anger ikonbilden och titeln för ett inbäddat objekt:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    # Lägg till en bild i presentationens resurser.
-    with slides.Images.from_file("image.png") as image:
-        ole_image = presentation.images.add_image(image)
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        image_bytes = Path("image.png").read_bytes()
+        icon_image = presentation.images.add_image(image_bytes)
+        frame.is_object_icon = True
+        frame.substitute_picture_format.picture.image = icon_image
+        frame.substitute_picture_title = "Embedded workbook"
 
-    # Ange en titel och bilden för OLE‑förhandsvisning.
-    ole_frame.substitute_picture_title = "My title"
-    ole_frame.substitute_picture_format.picture.image = ole_image
-    ole_frame.is_object_icon = True
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Förhindra att OLE‑objekt‑ramar ändras i storlek eller flyttas**
+## **Förhindra att en OLE-objektram ändrar storlek eller flyttas**
 
-När du har lagt till ett länkat OLE‑objekt på en bild kan PowerPoint be dig att uppdatera länkarna när du öppnar presentationen. Att välja Uppdatera länkar kan ändra OLE‑objekt‑ramens storlek och position eftersom PowerPoint uppdaterar förhandsgranskningen med data från det länkade objektet. För att förhindra att PowerPoint ber dig att uppdatera objektets data, sätt egenskapen `update_automatic` för klassen [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) till `False`:
+När PowerPoint uppdaterar en länkad objekts förhandsgranskning kan ramen flyttas eller ändra storlek. Sätt [update_automatic](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/update_automatic/) till `False` för att begära manuella uppdateringar för den länken. Exemplet tillämpar denna inställning på den första formen på den första bilden när den är en länkad OLE-ram.
 
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    ole_frame.update_automatic = False
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        frame.update_automatic = False
 
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
 ## **Extrahera inbäddade filer**
 
-Aspose.Slides för Python låter dig extrahera filer som är inbäddade i bilder som OLE‑objekt på följande sätt:
+Läs [embedded_file_data](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_data/) för att extrahera de ursprungliga bytena och [embedded_file_extension](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_extension/) för att namnge utskriften. Detta exempel skannar top-nivåformerna på den första bilden, hoppar över länkade objekt och skriver varje inbäddad fil till den aktuella katalogen. Formindexet skiljer på filer med samma tillägg.
 
-1. Skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) som innehåller de OLE‑objekt du vill extrahera.
-2. Iterera genom alla former i presentationen och lokalisera OLEObjectFrame‑formerna.
-3. Hämta den inbäddade fildatan från varje [OLEObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) och skriv den till disk.
+```python
+from pathlib import Path
 
-Följande Python‑kod visar hur man extraherar filer som är inbäddade i en bild som OLE‑objekt:
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
+    shapes = presentation.slides[0].shapes
 
-    for index, shape in enumerate(slide.shapes):
+    extracted = 0
+    for index, frame in enumerate(shapes):
+        if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+            continue
+
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = (data.embedded_file_extension or "").lstrip(".")
+        filename = f"OLE_object_{index}.{extension}" if extension else f"OLE_object_{index}"
+        Path(filename).write_bytes(file_bytes)
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+```
+
+## **Lista inbäddade och länkade OLE-objekt**
+
+[object_prog_id](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/object_prog_id/)‑egenskapen identifierar OLE-objekttypen som är associerad med ett program. Till exempel identifierar `Word.Document.12` ett Word‑dokument. Det inbäddade filtillägget är ett separat värde. Enbart ProgID kan inte bekräfta formatet eller giltigheten för de lagrade data.
+
+Exemplet skannar varje bild i `sample.pptx` och följer [GroupShape.shapes](https://reference.aspose.com/slides/python-net/aspose.slides/groupshape/shapes/) in i nästlade grupper. För varje [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/), skriver det ut bildnumret, [shape name](https://reference.aspose.com/slides/python-net/aspose.slides/shape/name/), [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/), och den ursprungliga ProgID. En okänd ProgID visas som lagrad. En tom ProgID lämnar den sista kolumnen tom. Exemplet läser endast metadata, utan att extrahera, öppna eller aktivera OLE‑innehållet.
+
+```python
+import aspose.slides as slides
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, slides.OleObjectFrame):
-            ole_frame = shape
+            print(f"{slide_number} | {shape.name} | {shape.is_object_link} | {shape.object_prog_id or ''}")
+        elif isinstance(shape, slides.GroupShape):
+            report_objects(shape.shapes, slide_number)
 
-            file_data = ole_frame.embedded_data.embedded_file_data
-            file_extension = ole_frame.embedded_data.embedded_file_extension
 
-            file_path = f"OLE_object_{index}{file_extension}"
-            with open(file_path, 'wb') as file_stream:
-                file_stream.write(file_data)
+with slides.Presentation("sample.pptx") as presentation:
+    print("Slide | Shape | is_object_link | object_prog_id")
+    for slide in presentation.slides:
+        report_objects(slide.shapes, slide.slide_number)
 ```
 
 ## **FAQ**
 
-**Kommer OLE‑innehållet att renderas när man exporterar bilder till PDF/bilder?**
+**Vad visas när jag exporterar ett OLE-objekt till PDF eller en bild?**
 
-Det som syns på bilden renderas — ikonen/ersättningsbilden (förhandsgranskning). Det "levande" OLE‑innehållet körs inte under rendering. Vid behov, ställ in en egen förhandsgranskningsbild för att säkerställa det förväntade utseendet i den exporterade PDF‑filen.
+Exporten visar den ikon eller förhandsgranskningsbild som är synlig på bilden. För att kontrollera dess utseende, ange en anpassad förhandsgranskning innan export. För att inkludera den inbäddade filen som en PDF‑bilaga, aktivera [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/). Detta alternativ är inaktiverat som standard. Se [Preserve Embedded OLE Files as PDF Attachments](/slides/sv/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-För att även behålla den inbäddade filen som en PDF‑bilaga, sätt [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/) till `True`. Detta alternativ är inaktiverat som standard. För ett exempel och instruktioner för att kontrollera bilagan, se [Preserve Embedded OLE Files as PDF Attachments](/slides/sv/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Hur kan jag förhindra oavsiktliga förändringar av en OLE-ram i PowerPoint?**
 
-**Hur kan jag låsa ett OLE‑objekt på en bild så att användare inte kan flytta/redigera det i PowerPoint?**
+Applicera [shape-level locks](/slides/sv/python-net/applying-protection-to-presentation/) för att begränsa åtgärder som att flytta eller ändra storlek på ramen.
 
-Lås formen: Aspose.Slides erbjuder [shape-level locks](/slides/sv/python-net/applying-protection-to-presentation/). Detta är ingen kryptering, men det förhindrar effektivt oavsiktliga redigeringar och flyttningar.
+**Varför flyttar ett länkat Excel-objekt sig eller ändrar storlek när jag öppnar presentationen?**
 
-**Varför "hoppar" ett länkat Excel‑objekt eller ändrar storlek när jag öppnar presentationen?**
+PowerPoint kan uppdatera förhandsgranskningen med hjälp av dimensionerna för det länkade kalkylbladsområdet. För att hålla dimensionerna konsekventa, anpassa ramen till området eller skala området till en fast ram och tillhandahålla en matchande förhandsgranskning. Se [Working Solution for Worksheet Resizing](/slides/sv/python-net/working-solution-for-worksheet-resizing/).
 
-PowerPoint kan uppdatera förhandsgranskningen av den länkade OLE:n. För ett stabilt utseende, följ praxis i [Working Solution for Worksheet Resizing](/slides/sv/python-net/working-solution-for-worksheet-resizing/) — antingen anpassa ramen till området, eller skala området till en fast ram och ange en lämplig ersättningsbild.
+**Kan en PPTX‑presentation lagra en relativ sökväg för ett länkat OLE‑objekt?**
 
-**Kommer relativa sökvägar för länkade OLE‑objekt att bevaras i PPTX‑formatet?**
-
-I PPTX finns ingen information om "relativ sökväg" — endast den fullständiga sökvägen. Relativa sökvägar finns i det äldre PPT‑formatet. För portabilitet, föredra pålitliga absoluta sökvägar/tillgängliga URI:er eller inbäddning.
+Den relativa sökvägen är endast tillgänglig i det äldre PPT‑formatet. För PPTX, använd en fullständig sökväg som mottagarna kan nå eller bädda in filen i presentationen.

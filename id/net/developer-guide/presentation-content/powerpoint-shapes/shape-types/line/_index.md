@@ -1,110 +1,124 @@
 ---
-title: Menambahkan Bentuk Garis ke Presentasi di .NET
+title: Tambahkan Bentuk Garis ke Presentasi di .NET
 linktitle: Garis
 type: docs
 weight: 50
-url: /id/net/Line/
+url: /id/net/line/
+aliases:
+  - /id/net/Line/
 keywords:
 - garis
-- membuat garis
-- menambahkan garis
+- buat garis
+- tambahkan garis
 - garis polos
-- mengonfigurasi garis
-- menyesuaikan garis
-- gaya dash
+- konfigurasikan garis
+- sesuaikan garis
+- gaya putus-putus
 - kepala panah
 - PowerPoint
 - presentasi
 - .NET
 - C#
 - Aspose.Slides
-description: "Pelajari cara memanipulasi pemformatan garis dalam presentasi PowerPoint dengan Aspose.Slides untuk .NET. Temukan properti, metode, dan contoh."
+description: "Tambahkan garis horizontal dan panah ke slide PowerPoint dalam C# dengan Aspose.Slides untuk .NET. Sesuaikan lebar garis, pola dash, warna, dan kepala panah."
 ---
-## **Ringkasan**
+## **Ikhtisar**
 
-Aspose.Slides memungkinkan Anda menambahkan bentuk garis ke slide PowerPoint secara programatis. Artikel ini menunjukkan cara membuat garis sederhana dan cara menyesuaikan garis sehingga tampil sebagai panah.
+Aspose.Slides for .NET memungkinkan Anda menggambar garis pada slide PowerPoint dan memformatnya dalam C#. Contoh di bawah menggunakan garis horizontal yang sama untuk menunjukkan bagaimana posisi dan panjangnya ditetapkan serta bagaimana goresan dan kepala panah mengubah tampilannya.
 
-Anda akan mempelajari cara menambahkan bentuk garis ke sebuah slide, menyesuaikan tampilan visualnya, dan menyimpan presentasi yang telah diperbarui. Contoh-contoh berfokus pada pengaturan pemformatan garis praktis seperti gaya, lebar, pola dash, opsi ujung panah, dan warna isi.
+## **Membuat Garis Biasa**
 
-## **Buat Garis Biasa**
-Untuk menambahkan garis polos sederhana ke slide yang dipilih dalam presentasi, ikuti langkah-langkah berikut:
+Gunakan [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) dengan [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) untuk menggambar garis pada slide pertama. Garis tersebut mulai 50 poin dari tepi kiri dan 150 poin dari atas. Lebar 300 poin dan tinggi nol membuatnya memanjang secara horizontal ke kanan.
 
-- Buat instance dari [Presentation](https://reference.aspose.com/slides/id/net/aspose.slides/presentation) kelas.
-- Dapatkan referensi slide dengan menggunakan Index-nya.
-- Tambahkan AutoShape tipe Line menggunakan metode [AddAutoShape](https://reference.aspose.com/slides/id/net/aspose.slides/ishapecollection/methods/addautoshape/index) yang disediakan oleh objek Shapes.
-- Simpan presentasi yang dimodifikasi sebagai file PPTX.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-Pada contoh di bawah ini, kami telah menambahkan garis ke slide pertama presentasi.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
-// Instansiasi kelas PresentationEx yang mewakili file PPTX
-using (Presentation pres = new Presentation())
-{
-    // Dapatkan slide pertama
-    ISlide sld = pres.Slides[0];
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    // Tambahkan autoshape tipe garis
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-    // Tulis PPTX ke Disk
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-## **Buat Garis Berbentuk Panah**
-Aspose.Slides for .NET juga memungkinkan pengembang mengonfigurasi beberapa properti garis agar tampak lebih menarik. Mari kita coba mengonfigurasi beberapa properti garis agar tampak seperti panah. Ikuti langkah-langkah berikut untuk melakukannya:
+## **Membuat Garis Berbentuk Panah**
 
-- Buat instance dari [Presentation](https://reference.aspose.com/slides/id/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/id/aspose.slides/)[](http://www.aspose.com/api/net/slides/id/aspose.slides/).
-- Dapatkan referensi slide dengan menggunakan Index-nya.
-- Tambahkan AutoShape tipe Line menggunakan metode AddAutoShape yang disediakan oleh objek Shapes.
-- Atur Line Style ke salah satu gaya yang disediakan oleh Aspose.Slides for .NET.
-- Atur Width garis.
-- Atur [Dash Style](https://reference.aspose.com/slides/id/net/aspose.slides/linedashstyle) garis ke salah satu gaya yang disediakan oleh Aspose.Slides for .NET.
-- Atur [Arrow Head Style](https://reference.aspose.com/slides/id/net/aspose.slides/linearrowheadstyle) dan Length titik start garis.
-- Atur Arrow Head Style dan Length titik akhir garis.
-- Simpan presentasi yang dimodifikasi sebagai file PPTX.
+Gunakan [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) untuk memberi gaya pada garis dan mengatur titik ujungnya secara terpisah. Pada contoh ini, sebuah oval pendek menandai ujung kiri dan kepala panah segitiga panjang mengarah ke kanan. Goresan berwarna marun memiliki lebar 10 poin, dengan garis tebal di antara dua garis tipis serta pola dash-dot yang berulang.
 
-```c#
-// Instansiasi kelas PresentationEx yang mewakili file PPTX
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // Dapatkan slide pertama
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Tambahkan autoshape tipe garis
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Terapkan beberapa pemformatan pada garis
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    // Tulis PPTX ke Disk
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
+
+## **Bandingkan Lebar Kepala Panah**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) menentukan ketebalan garis dalam poin. Pada setiap ujung, gaya kepala panah menentukan bentuk, panjang menentukan ukurannya sepanjang garis, dan lebar menentukan ukurannya melintang garis. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) dan [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) masing-masing mengambil ukuran relatif yang telah ditentukan dari [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, atau `Wide`. Pilih gaya kepala panah yang terlihat pada setiap ujung yang ingin Anda format. Dengan `None`, pengaturan lebar tidak memberikan efek terlihat pada ujung tersebut.
+
+Contoh ini menggambar empat garis 6 poin dengan kepala panah segitiga berukuran sedang. Hanya lebar kepala panah yang berubah. Garis terakhir menggabungkan kepala panah awal yang sempit dengan kepala panah akhir yang lebar.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+Dari atas ke bawah, PowerPoint menampilkan dua kepala panah sempit, dua kepala panah sedang, dua kepala panah lebar, serta satu kepala panah kiri sempit yang dipasangkan dengan kepala panah kanan lebar.
+
+![Empat garis horizontal dengan ketebalan sama dengan lebar kepala panah awal dan akhir yang berbeda](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Bisakah saya mengonversi garis biasa menjadi konektor sehingga ia "menempel" pada bentuk?**
+**Bagaimana cara membuat garis tetap terhubung ke bentuk saat mereka bergerak?**
 
-Tidak. Garis biasa (sebuah [AutoShape](https://reference.aspose.com/slides/id/net/aspose.slides/autoshape/) tipe [Line](https://reference.aspose.com/slides/id/net/aspose.slides/shapetype/)) tidak otomatis menjadi konektor. Untuk membuatnya menempel pada bentuk, gunakan tipe [Connector](https://reference.aspose.com/slides/id/net/aspose.slides/connector/) khusus dan [corresponding APIs](/slides/id/net/connector/) untuk koneksi.
+Gunakan [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) dan [hubungkan titik ujungnya ke bentuk](/slides/id/net/connector/). Garis biasa tetap pada tempatnya saat bentuk bergerak.
 
-**Apa yang harus saya lakukan jika properti garis diwarisi dari tema dan sulit menentukan nilai akhirnya?**
+**Bagaimana cara membaca pemformatan garis yang ditampilkan PowerPoint ketika garis mewarisi pengaturan tema?**
 
-[Baca properti efektif](/slides/id/net/shape-effective-properties/) melalui antarmuka [ILineFormatEffectiveData](https://reference.aspose.com/slides/id/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/id/net/aspose.slides/ilinefillformateffectivedata/) — antarmuka ini sudah memperhitungkan pewarisan dan gaya tema.
+Baca [effective properties](/slides/id/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) memberikan pengaturan goresan yang sudah diselesaikan, dan [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) memberikan pengaturan isi yang sudah diselesaikan.
 
-**Bisakah saya mengunci garis agar tidak dapat diedit (dipindahkan, diubah ukurannya)?**
+**Apakah saya dapat mencegah pengguna memindahkan atau mengubah ukuran garis?**
 
-Ya. Shapes menyediakan [objek kunci](https://reference.aspose.com/slides/id/net/aspose.slides/autoshape/autoshapelock/) yang memungkinkan Anda [menolak operasi pengeditan](/slides/id/net/applying-protection-to-presentation/).
+Ya. Gunakan [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) untuk [mengunci pergerakan, perubahan ukuran, atau keduanya](/slides/id/net/applying-protection-to-presentation/).

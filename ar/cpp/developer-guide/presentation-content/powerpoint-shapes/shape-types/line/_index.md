@@ -1,5 +1,5 @@
 ---
-title: إضافة أشكال الخط إلى العروض التقديمية بلغة C++
+title: إضافة أشكال الخط إلى العروض التقديمية في C++
 linktitle: خط
 type: docs
 weight: 50
@@ -17,46 +17,141 @@ keywords:
 - عرض تقديمي
 - C++
 - Aspose.Slides
-description: "تعلم كيفية تعديل تنسيق الخط في عروض PowerPoint باستخدام Aspose.Slides للغة C++. اكتشف الخصائص والطرق والأمثلة."
+description: "أضف خطوطًا أفقية وأسهمًا إلى شرائح PowerPoint في C++ باستخدام Aspose.Slides for C++. خصّص عرض الخط وأنماط الشرط والألوان ورؤوس الأسـهم."
 ---
+## **نظرة عامة**
+
+يمكّنك Aspose.Slides for C++ من رسم خطوط على شرائح PowerPoint وتنسيقها في C++. تستخدم الأمثلة أدناه نفس الخط الأفقي لتوضيح كيفية تعيين موضعه وطوله وكيفية تغيير مظهره من خلال الحد ورؤوس السهام.
 
 ## **إنشاء خط عادي**
-لإضافة خط عادي بسيط إلى شريحة محددة في العرض التقديمي، يرجى اتباع الخطوات التالية:
 
-- إنشاء مثيل من [Presentation class](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/).
-- الحصول على مرجع شريحة باستخدام الفهرس الخاص بها.
-- إضافة AutoShape من نوع خط باستخدام طريقة [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) المتاحة من قبل كائن Shapes.
-- حفظ العرض التقديمي المعدل كملف PPTX.
+استخدم [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) مع [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) لرسم خط على الشريحة الأولى. يبدأ الخط على بعد 50 نقطة من الحافة اليسرى و150 نقطة من الأعلى. يجعل العرض البالغ 300 نقطة والارتفاع صفرًا الخط يمتد أفقياً إلى اليمين.
 
-في المثال المرفق أدناه، أضفنا خطًا إلى الشريحة الأولى من العرض التقديمي.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
 ## **إنشاء خط على شكل سهم**
-تتيح Aspose.Slides for C++ للمطورين أيضًا تكوين بعض خصائص الخط لجعله أكثر جاذبية. لنحاول تكوين بعض خصائص الخط لجعله يشبه السهم. يرجى اتباع الخطوات التالية للقيام بذلك:
 
-- إنشاء مثيل من [Presentation class](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/).
-- الحصول على مرجع شريحة باستخدام الفهرس الخاص بها.
-- إضافة AutoShape من نوع خط باستخدام طريقة AddAutoShape المتاحة من كائن Shapes.
-- تعيين نمط الخط إلى أحد الأنماط المتوفرة من Aspose.Slides for C++.
-- تعيين عرض الخط.
-- تعيين [Dash Style](https://reference.aspose.com/slides/cpp/aspose.slides/linedashstyle/) للخط إلى أحد الأنماط المتوفرة من Aspose.Slides for C++.
-- تعيين [Arrow Head Style](https://reference.aspose.com/slides/cpp/aspose.slides/lineformat/) و​​الطول لنقطة البداية للخط.
-- تعيين نمط رأس السهم والطول لنقطة النهاية للخط.
-- حفظ العرض التقديمي المعدل كملف PPTX.
+استخدم [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) لتنسيق الخط وتعيين نقاط نهايته بشكل مستقل. في هذا المثال، يتم وضع بيضاوي قصير عند الطرف الأيسر ورأس سهم مثلثي طويل يشير إلى اليمين. الحد (البني القاتم) عرضه 10 نقاط، مع شريط سميك بين شريطين رفيعين ونمط متكرر من النقاط والشرطة.
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
+
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **قارن عرض رؤوس السهام**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) يحدد سمك الخط بالنقاط. عند كل طرف، يحدد نمط رأس السهم الشكل، وتحدد الطول حجمه على طول الخط، ويحدد العرض حجمه عبر الخط. [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) و [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) يأخذان كل منهما حجمًا نسبيًا مسبقًا من [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`، `Medium` أو `Wide`. اختر نمط رأس سهم مرئي عند كل طرف تريد تنسيقه. باستخدام `None`، لا يؤثر ضبط العرض بشكل مرئي على ذلك الطرف.
+
+يرسم هذا المثال أربعة خطوط بطول 6 نقاط مع رؤوس أسهم مثلثية متوسطة الطول. يتم تعديل عرض رؤوس السهام فقط. يجمع الخط الأخير بين رأس سهم يبدأ ضيقًا ونهاية رأس سهم عريض.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+من أعلى إلى أسفل، يعرض PowerPoint سهمين ذوي رؤوس ضيقة، وسهمين ذوي رؤوس متوسطة، وسهمين ذوي رؤوس عريضة، وسهمًا أيسرًا ضيقًا مرفقًا برأس سهم أيمن عريض.
+
+![أربعة خطوط أفقية بسماكة متساوية مع اختلاف عرض رؤوس السهم في البداية والنهاية](arrowhead-widths.png)
 
 ## **الأسئلة المتكررة**
 
-**هل يمكنني تحويل خط عادي إلى موصل بحيث "يلتقط" الأشكال؟**
+**كيف يمكنني جعل الخط يظل مرتبطًا بالأشكال عندما تتحرك؟**
 
-لا. لا يتحول الخط العادي (‏[AutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/) من النوع [Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/)) تلقائيًا إلى موصل. لجعله يلتقط الأشكال، استخدم النوع المخصص [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) و[APIs المقابلة](/slides/ar/cpp/connector/) للاتصالات.
+استخدم [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) و[attach its endpoints to the shapes](/slides/ar/cpp/connector/). يبقى الخط العادي في مكانه عندما تتحرك الأشكال.
 
-**ماذا أفعل إذا كانت خصائص الخط موروثة من القالب وكان من الصعب تحديد القيم النهائية؟**
+**كيف يمكنني قراءة تنسيق الخط الذي يعرضه PowerPoint عندما يرث الخط إعدادات السمة؟**
 
-[اقرأ الخصائص الفعالة](/slides/ar/cpp/shape-effective-properties/) عبر واجهات [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) — هذه الواجهات تحسب بالفعل الميراث وأنماط القالب.
+اقرأ [الخصائص الفعالة](/slides/ar/cpp/shape-effective-properties/). توفر لك [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) إعدادات الحد المحلولة، وتوفر لك [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) إعدادات التعبئة المحلولة.
 
-**هل يمكنني قفل الخط لمنع التحرير (النقل، تغيير الحجم)؟**
+**هل يمكنني منع المستخدمين من تحريك الخط أو تغيير حجمه؟**
 
-نعم. توفر Shapes كائنات [lock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) التي تسمح لك [بمنع عمليات التحرير](/slides/ar/cpp/applying-protection-to-presentation/).
+نعم. استخدم [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) لـ[قفل الحركة أو تغيير الحجم أو كليهما](/slides/ar/cpp/applying-protection-to-presentation/).

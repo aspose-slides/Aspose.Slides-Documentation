@@ -1,5 +1,5 @@
 ---
-title: 使用 Java 管理簡報中的 OLE
+title: 在 Java 中管理簡報中的 OLE 物件
 linktitle: 管理 OLE
 type: docs
 weight: 40
@@ -9,222 +9,211 @@ keywords:
 - 物件連結與嵌入
 - 新增 OLE
 - 嵌入 OLE
-- 新增 物件
-- 嵌入 物件
-- 新增 檔案
-- 嵌入 檔案
-- 連結 物件
-- 連結 檔案
+- 新增物件
+- 嵌入物件
+- 新增檔案
+- 嵌入檔案
+- 連結物件
+- 連結檔案
 - 變更 OLE
 - OLE 圖示
 - OLE 標題
-- 提取 OLE
-- 提取 物件
-- 提取 檔案
+- 擷取 OLE
+- 擷取物件
+- 擷取檔案
 - PowerPoint
 - 簡報
 - Java
 - Aspose.Slides
-description: "使用 Aspose.Slides for Java 優化在 PowerPoint 與 OpenDocument 檔案中的 OLE 物件管理。無縫嵌入、更新及匯出 OLE 內容。"
+description: "使用 Aspose.Slides for Java 在 PowerPoint 簡報中嵌入檔案、連結 Excel 活頁簿、更新 OLE 預覽，並擷取嵌入的檔案。"
 ---
 ## **簡介**
 
-{{% alert color="info" title="Note" %}}
+物件連結與嵌入 (OLE) 允許 PowerPoint 投影片包含在其他應用程式中建立的物件，例如來自 Excel 活頁簿的圖表。嵌入式物件將其資料儲存在簡報中。連結式物件則參照外部檔案。
 
-OLE（Object Linking & Embedding）是 Microsoft 的一項技術，可讓在一個應用程式中建立的資料與物件，透過連結或嵌入的方式放入另一個應用程式。
+PowerPoint 可以將物件顯示為圖示，或顯示其內容的預覽。雙擊該物件會在相關應用程式可用時啟動其編輯。[Aspose.Slides for Java](https://products.aspose.com/slides/java/) 將嵌入式和連結式物件皆表示為 [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/)。
 
-{{% /alert %}} 
+## **將 OLE 物件框架加入投影片**
 
-想像在 Microsoft Excel 中建立了一個圖表，然後將該圖表放入 PowerPoint 投影片中。此 Excel 圖表即被視為 OLE 物件。
-
-- OLE 物件可能會顯示為圖示。此時，雙擊圖示會在其關聯的應用程式（Excel）中開啟圖表，或會提示您選擇開啟或編輯該物件的應用程式。
-- OLE 物件也可能直接顯示實際內容，例如圖表本身。此時，圖表會在 PowerPoint 中被啟動，介面載入，您可以在 PowerPoint 內修改圖表資料。
-
-[Aspose.Slides for Java](https://products.aspose.com/slides/java/) 允許您將 OLE 物件插入投影片，作為 OLE 物件框架（[OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)）。
-
-## **將 OLE 物件框架新增至投影片**
-
-假設您已在 Microsoft Excel 中建立了圖表，並希望使用 Aspose.Slides for Java 以 OLE 物件框架的方式將其嵌入投影片，可依照下列步驟操作：
-
-1. 建立 [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) 類別的實例。
-1. 透過索引取得投影片的參考。
-1. 將 Excel 檔案讀取為位元組陣列。
-1. 將包含位元組陣列與其他 OLE 物件資訊的 [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) 新增至投影片。
-1. 將修改後的簡報寫入為 PPTX 檔案。
-
-以下範例示範如何使用 Aspose.Slides for Java，將 Excel 檔案中的圖表以 OLE 物件框架的形式新增至投影片。  
-**注意**  [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) 的建構函式接受可嵌入物件的副檔名作為第二個參數。此副檔名可讓 PowerPoint 正確辨識檔案類型，並選擇適當的應用程式開啟此 OLE 物件。
-
-``` java
-import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// Prepare data for the OLE object.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
-
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-### **新增已連結的 OLE 物件框架**
-
-Aspose.Slides for Java 允許您在不嵌入資料的情況下，僅透過檔案連結新增 [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)。
-
-以下 Java 程式碼示範如何在投影片中加入連結至 Excel 檔案的 [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)：
+要嵌入含圖表的 Excel 活頁簿，請將活頁簿的位元組和 `xlsx` 副檔名傳遞給 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/)。副檔名用於辨識檔案類型，以便 PowerPoint 選擇相應的應用程式。在此範例中，[addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) 將活頁簿放置在第一張投影片上，並將框架大小調整為覆蓋整張投影片。
 
 ```java
 import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
 
-// 新增一個連結至 Excel 檔案的 OLE 物件框架。
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **加入連結的 OLE 物件框架**
+
+[addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) 的連結重載接受 OLE 類別識別碼與來源檔案的路徑。在此範例中，`Excel.Sheet.12` 代表 Excel 活頁簿。範例在第一張投影片上放置一個 200 × 150 點的框架，距離上緣與左緣各 20 點。活頁簿必須在儲存的路徑仍可存取，PowerPoint 才能開啟它。
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **存取 OLE 物件框架**
 
-如果投影片已嵌入 OLE 物件，您可以透過以下方式輕鬆找出或存取它：
+使用 [getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) 讀取嵌入式 OLE 框架中儲存的檔案。此範例檢查第一張投影片上的第一個圖形，並在嵌入式資料可用時列印檔案副檔名與位元組數。
 
-1. 以建立 [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) 類別的實例，載入包含已嵌入 OLE 物件的簡報。
-2. 使用索引取得投影片的參考。
-3. 取得 [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) 形狀。  
-   在本範例中，我們使用先前建立的僅在第一張投影片上有一個形狀的 PPTX，然後 *cast* 該物件為 [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame)。這就是要存取的 OLE 物件框架。
-4. 取得 OLE 物件框架後，您即可對其執行任何操作。
-
-以下範例示範如何存取嵌入於投影片中的 OLE 物件框架（Excel 圖表物件）以及其檔案資料。
-
-``` java 
+```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // 取得嵌入檔案資料。
-    byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // 取得嵌入檔案的副檔名。
-    String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **存取已連結 OLE 物件框架屬性**
+### **存取連結的 OLE 物件框架屬性**
 
-Aspose.Slides 允許您存取已連結 OLE 物件框架的屬性。
-
-以下 Java 程式碼示範如何檢查 OLE 物件是否為連結，並取得連結檔案的路徑：
+對於連結的框架，[isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) 會回傳 true，而 [getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) 會取得來源檔案。此範例列印第一張投影片上第一個圖形的儲存路徑。PPT 簡報也可以儲存相對路徑，範例使用 [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) 讀取並在可用時列印。
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // 檢查 OLE 物件是否為連結。
-    if (oleFrame.isObjectLink()) {
-        // 列印連結檔案的完整路徑。
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // 若存在，列印連結檔案的相對路徑。
-        // 只有 PPT 簡報可以包含相對路徑。
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **變更 OLE 物件資料**
 
 {{% alert color="info" title="Note" %}}
-
-本節的程式碼範例使用 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/)。
-
+此範例使用 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) 來編輯嵌入式活頁簿。
 {{% /alert %}}
 
-如果投影片已嵌入 OLE 物件，您可以透過以下方式輕鬆存取該物件並修改其資料：
+此範例假設第一張投影片的第一個圖形中有一個嵌入式 XLSX 活頁簿。它從記憶體中開啟該活頁簿，將標籤與三個值寫入第一個工作表的 E1:E4 儲存格，然後以 XLSX 格式將活頁簿儲存回記憶體。[setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) 會取代框架中儲存的資料，使編輯過的儲存格在開啟嵌入式活頁簿時可用。
 
-1. 以建立 [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) 類別的實例，載入包含已嵌入 OLE 物件的簡報。
-2. 透過索引取得投影片的參考。 
-3. 取得 OLE 物件框架形狀。  
-   在本範例中，我們使用先前建立的僅在第一張投影片上有一個形狀的 PPTX，然後 *cast* 該物件為 [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame)。這就是要存取的 OLE 物件框架。
-4. 取得 OLE 物件框架後，您即可對其執行任何操作。
-5. 建立 `Workbook` 物件並存取 OLE 資料。
-6. 取得所需的 `Worksheet`，並修改資料。
-7. 將更新後的 `Workbook` 儲存至串流。
-8. 從串流變更 OLE 物件資料。
-
-以下範例示範如何存取嵌入於投影片中的 OLE 物件框架（Excel 圖表物件），並修改其檔案資料以更新圖表資料。
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // 以 Workbook 物件讀取 OLE 物件資料。
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // 修改工作簿資料。
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // 變更 OLE 框架物件資料。
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
 ## **在投影片中嵌入其他檔案類型**
 
-除了 Excel 圖表之外，Aspose.Slides for Java 還允許您將其他類型的檔案嵌入投影片。例如，您可以將 HTML、PDF 與 ZIP 檔案作為物件插入。當使用者雙擊插入的物件時，會自動於相關程式開啟，或提示使用者選擇適當的程式開啟。
-
-以下 Java 程式碼示範如何將 HTML 與 ZIP 檔案嵌入投影片：
+您也可以嵌入 HTML 文件、PDF 與 ZIP 壓縮檔。此範例使用 [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) 將 HTML 文件與 ZIP 壓縮檔分別放置在第一張投影片的不同框架中。呼叫 [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) 並傳入 `true`，可將每個檔案顯示為圖示，讓讀者雙擊以在相關應用程式中開啟。
 
 ```java
 import com.aspose.slides.*;
@@ -232,144 +221,221 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **設定嵌入物件的檔案類型**
-
-在處理簡報時，您可能需要將舊的 OLE 物件取代為新的，或將不受支援的 OLE 物件換成受支援的。Aspose.Slides for Java 允許您為嵌入物件設定檔案類型，從而更新 OLE 框架資料或其副檔名。
-
-以下 Java 程式碼示範如何將嵌入的 OLE 物件的檔案類型設定為 `zip`：
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-System.out.println("Current embedded file extension is: " + fileExtension);
-
-// Change the file type to ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **設定嵌入物件的圖示影像與標題**
-
-嵌入 OLE 物件後，系統會自動加入一個圖示影像作為預覽。這是使用者在存取或開啟 OLE 物件前所看到的畫面。如果您想要使用特定的影像與文字作為預覽元素，可透過 Aspose.Slides for Java 設定圖示影像與標題。
-
-以下 Java 程式碼示範如何為嵌入的物件設定圖示影像與標題：
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-// 將影像新增至簡報資源。
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
-
-// Set a title and the image for the OLE preview.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **防止 OLE 物件框架被調整大小與重新定位**
-
-在投影片中加入已連結的 OLE 物件後，開啟 PowerPoint 時可能會看到提示訊息要求更新連結。按下「Update Links」按鈕可能會因 PowerPoint 從連結的 OLE 物件更新資料並重新整理預覽，而導致 OLE 物件框架的大小與位置發生變化。若要防止 PowerPoint 提示更新物件資料，請以 `false` 呼叫 [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) 介面的 [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) 方法：
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-oleFrame.setUpdateAutomatic(false);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **擷取嵌入檔案**
-
-Aspose.Slides for Java 允許您依下列步驟擷取投影片中作為 OLE 物件嵌入的檔案：
-
-1. 建立包含欲擷取之 OLE 物件的 [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) 類別實例。
-2. 迭代簡報中的所有形狀，存取 [OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe) 形狀。
-3. 由 OLE 物件框架取得嵌入檔案的資料，並寫入磁碟。
-
-以下 Java 程式碼示範如何將投影片中以 OLE 物件形式嵌入的檔案擷取出來：
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
-
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
-    }
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.dispose();
 ```
 
-## **FAQ**
+## **設定嵌入式物件的檔案類型**
 
-**匯出投影片為 PDF/影像時，會渲染 OLE 內容嗎？**
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) 中的副檔名描述提供位元組的格式。如果第一張投影片的第一個圖形已含有副檔名不正確的 ZIP 壓縮檔，請使用 [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) 來更正其類型。此範例列印當前的副檔名，並以 `zip` 副檔名儲存相同的壓縮檔位元組。
 
-投影片上可見的部分會被渲染—即圖示/替代影像（預覽）。「即時」的 OLE 內容不會在渲染過程中執行。若需要，請自行設定預覽影像，以確保在匯出 PDF 時呈現預期外觀。
+```java
+import com.aspose.slides.*;
 
-若也想將嵌入的檔案保留為 PDF 附件，請以 `true` 呼叫 [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-)。此選項預設為關閉。相關範例與檢查附件的方法請參考 [保留嵌入 OLE 檔案為 PDF 附件](/slides/zh-hant/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-**如何在投影片上鎖定 OLE 物件，使使用者無法在 PowerPoint 中移動或編輯？**
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-鎖定形狀：Aspose.Slides 提供[形狀層級鎖定](/slides/zh-hant/java/applying-protection-to-presentation/)。這並非加密，但可有效防止意外的編輯與移動。
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-**為什麼在開啟簡報時，已連結的 Excel 物件會「跳動」或改變大小？**
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-PowerPoint 可能會重新整理已連結 OLE 的預覽。若希望外觀穩定，請遵循[工作表調整大小的解決方案](/slides/zh-hant/java/working-solution-for-worksheet-resizing/)——將框架調整為符合範圍，或將範圍縮放至固定框架並設定適當的替代影像。
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
 
-**PPTX 格式會保留已連結 OLE 物件的相對路徑嗎？**
+## **設定嵌入式物件的圖示影像與標題**
 
-在 PPTX 中不會保留「相對路徑」資訊——僅有完整路徑。相對路徑僅在較舊的 PPT 格式中存在。為了可移植性，建議使用可靠的絕對路徑/可存取的 URI 或直接嵌入檔案。
+若要自訂嵌入式物件的圖示，請透過 [getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) 取得的圖片格式，從簡報的圖片集合指派影像，並使用 [setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-) 設定標題。此範例對第一張投影片的第一個圖形使用 PNG 影像，並呼叫 [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) 並傳入 `true`，以顯示圖示與標題。
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **防止 OLE 物件框架被重新調整大小或重新定位**
+
+當 PowerPoint 重新整理連結物件的預覽時，框架可能會移動或改變大小。呼叫 [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) 並傳入 `false`，即可要求對該連結進行手動更新。此範例在第一張投影片的第一個圖形為連結 OLE 框架時套用此設定。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **擷取嵌入式檔案**
+
+使用 [getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) 讀取原始位元組並擷取嵌入式檔案，使用 [getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) 為輸出命名。此範例掃描第一張投影片的頂層圖形，跳過連結的物件，並將每個嵌入式檔案寫入當前目錄。圖形索引用於區分具有相同副檔名的檔案。
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
+
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
+
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
+    }
+
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **列出嵌入式與連結的 OLE 物件**
+
+[getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) 方法可辨識與應用程式相關聯的 OLE 物件類型。例如，`Word.Document.12` 代表 Word 文件。嵌入式檔案的副檔名是另一個值。僅憑 ProgID 無法確認儲存資料的格式或有效性。
+
+此範例掃描 `sample.pptx` 中的每一張投影片，並透過 [IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) 進入巢狀群組。對每個 [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/)，列印投影片編號、[shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--)、[isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) 與原始 ProgID。未知的 ProgID 會以原始儲存的形式顯示。空的 ProgID 則讓最後一欄保持空白。此範例僅讀取中繼資料，未對 OLE 內容進行擷取、開啟或啟動。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
+
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **常見問題**
+
+**當我將 OLE 物件匯出為 PDF 或圖像時，會顯示什麼？**
+
+匯出時會顯示投影片上可見的圖示或預覽影像。若要控制其外觀，請在匯出前設定自訂的預覽。若要將嵌入的檔案作為 PDF 附件包含，請呼叫 [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) 並傳入 `true`。此選項預設為停用。請參閱 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+
+**如何防止在 PowerPoint 中意外更改 OLE 框架？**
+
+套用 [shape-level locks](/slides/zh-hant/java/applying-protection-to-presentation/) 以限制移動或調整框架大小等操作。
+
+**為什麼在開啟簡報時，連結的 Excel 物件會移動或變更大小？**
+
+PowerPoint 可能會使用連結工作表範圍的尺寸來重新整理預覽。為了保持尺寸一致，請將框架調整至符合範圍，或將範圍縮放至固定框架，並提供相符的預覽。請參閱 [Working Solution for Worksheet Resizing](/slides/zh-hant/java/working-solution-for-worksheet-resizing/)。
+
+**PPTX 簡報能否為連結的 OLE 物件儲存相對路徑？**
+
+相對路徑僅在較舊的 PPT 格式中可用。對於 PPTX，請使用收件者可存取的完整路徑，或將檔案嵌入簡報中。

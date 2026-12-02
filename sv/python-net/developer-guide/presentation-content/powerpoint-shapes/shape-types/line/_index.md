@@ -1,5 +1,5 @@
 ---
-title: Skapa linjeformer i presentationer med Python
+title: Lägg till linjeformer i presentationer i Python
 linktitle: Linje
 type: docs
 weight: 50
@@ -7,105 +7,109 @@ url: /sv/python-net/line/
 keywords:
 - linje
 - skapa linje
-- lägga till linje
+- lägg till linje
 - enkel linje
 - konfigurera linje
 - anpassa linje
 - streckstil
 - pilspets
 - PowerPoint
-- OpenDocument
 - presentation
 - Python
 - Aspose.Slides
-description: "Lär dig att manipulera linjeformatering i PowerPoint- och OpenDocument-presentationer med Aspose.Slides för Python via .NET. Upptäck egenskaper, metoder och exempel."
+description: "Lägg till horisontella linjer och pilar i PowerPoint-bilder i Python med Aspose.Slides för Python via .NET. Anpassa linjebredd, streckmönster, färger och pilspetsar."
 ---
 ## **Översikt**
 
-Aspose.Slides för Python via .NET stöder att lägga till olika typer av former på bilderna. I det här avsnittet kommer vi att börja arbeta med former genom att lägga till linjer på bilderna. Med Aspose.Slides kan utvecklare inte bara skapa enkla linjer, utan även några avancerade linjer kan ritas på bilderna.
+Aspose.Slides for Python via .NET låter dig rita linjer på PowerPoint‑bilder och formatera dem i Python. Exemplen nedan använder samma horisontella linje för att visa hur dess position och längd ställs in samt hur dess linjefärg och pilspetsar förändrar dess utseende.
 
-## **Skapa enkla linjer**
+## **Skapa en enkel linje**
 
-Använd Aspose.Slides för att lägga till en enkel linje på en bild som en enkel avgränsare eller anslutning. För att lägga till en enkel linje på en vald bild i en presentation, följ dessa steg:
+Använd [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) med [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) för att rita en linje på den första bilden. Linjen börjar 50 punkter från vänster kant och 150 punkter från toppen. En bredd på 300 punkter och en höjd på noll får den att sträcka sig horisontellt åt höger.
 
-1. Skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/sv/python-net/aspose.slides/presentation/).
-1. Hämta en referens till bilden via index.
-1. Lägg till en [AutoShape](https://reference.aspose.com/slides/sv/python-net/aspose.slides/autoshape/) av typen `LINE` med hjälp av metoden `add_auto_shape` på objektet [ShapeCollection](https://reference.aspose.com/slides/sv/python-net/aspose.slides/shapecollection/).
-1. Spara presentationen som en PPTX-fil.
-
-I exemplet nedan läggs en linje till den första bilden i presentationen.
-
-```py
+```python
 import aspose.slides as slides
 
-# Instansiera Presentation-klassen.
 with slides.Presentation() as presentation:
-
-    # Hämta den första bilden.
     slide = presentation.slides[0]
 
-    # Lägg till en autoshape av typen LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Spara presentationen som en PPTX-fil.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Skapa pilarformade linjer**
+## **Skapa en pilformad linje**
 
-Aspose.Slides låter dig konfigurera linjeegenskaper för att göra dem mer visuellt tilltalande. Nedan konfigurerar vi några egenskaper för en linje så att den ser ut som en pil. Följ dessa steg:
+Använd [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) för att formatera linjen och ställa in dess ändpunkter oberoende av varandra. I detta exempel markerar en kort oval vänster ände och en lång triangulär pilspets pekar åt höger. Den kastanjfärgade linjen är 10 punkter bred, med ett tjockt streck mellan två tunna streck och ett upprepande streck‑punkt‑mönster.
 
-1. Skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/sv/python-net/aspose.slides/presentation/).
-1. Hämta en referens till en bild via index.
-1. Lägg till en [AutoShape](https://reference.aspose.com/slides/sv/python-net/aspose.slides/autoshape/) av typen `LINE` med hjälp av metoden `add_auto_shape` på objektet [ShapeCollection](https://reference.aspose.com/slides/sv/python-net/aspose.slides/shapecollection/).
-1. Ställ in [line style](https://reference.aspose.com/slides/sv/python-net/aspose.slides/linestyle/).
-1. Ställ in linjebredden.
-1. Ange linjens [dash style](https://reference.aspose.com/slides/sv/python-net/aspose.slides/linedashstyle/).
-1. Ange [arrowhead style](https://reference.aspose.com/slides/sv/python-net/aspose.slides/linearrowheadstyle/) och längd för linjens startpunkt.
-1. Ange [arrowhead style](https://reference.aspose.com/slides/sv/python-net/aspose.slides/linearrowheadstyle/) och längd för linjens slutpunkt.
-1. Spara presentationen som en PPTX-fil.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Instansiera Presentation-klassen som representerar PPTX-filen.
 with slides.Presentation() as presentation:
-    # Hämta den första bilden.
     slide = presentation.slides[0]
 
-    # Lägg till en autoshape av typen LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Tillämpa formatering på linjen.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Spara presentationen som en PPTX-fil.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+## **Jämför pilspetsbredd**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) anger linjens tjocklek i punkter. Vid varje ände bestämmer pilspetsstilen formen, längden bestämmer dess storlek längs linjen, och bredden bestämmer dess storlek tvärs över linjen. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) och [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) använder var och en en fördefinierad relativ storlek från [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM` eller `WIDE`. Välj en synlig pilspetsstil för varje ände du vill formatera. Med `NONE` har breddinställningen ingen synlig effekt på den änden.
+
+Detta exempel ritar fyra 6‑punkts linjer med triangulära pilspetsar av medellängd. Endast pilspetsbredden ändras. Den sista linjen kombinerar en smal startpilspets med en bred slutpilspets.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Från topp till botten visar PowerPoint två smala pilspetsar, två medelstora pilspetsar, två breda pilspetsar och en smal vänsterpilspets ihopparad med en bred högerpilspets.
+
+![Fyra horisontella linjer med lika tjocklek men olika start- och slutpilspetsbredd](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kan jag konvertera en vanlig linje till en connector så att den snäpper till former?**
+**Hur kan jag få en linje att förbli fäst vid former när de flyttas?**
 
-Nej. En vanlig linje (en [AutoShape](https://reference.aspose.com/slides/sv/python-net/aspose.slides/autoshape/) av typen [LINE](https://reference.aspose.com/slides/sv/python-net/aspose.slides/shapetype/)) blir inte automatiskt en connector. För att få den att snäppa till former, använd den dedikerade [Connector](https://reference.aspose.com/slides/sv/python-net/aspose.slides/connector/)‑typen och de [motsvarande API:er](/slides/sv/python-net/connector/) för anslutningar.
+Använd en [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) och [attach its endpoints to the shapes](/slides/sv/python-net/connector/). En enkel linje förblir på plats när formerna flyttas.
 
-**Vad ska jag göra om en linjes egenskaper ärvs från temat och det är svårt att bestämma de slutgiltiga värdena?**
+**Hur kan jag läsa linjens formatering som PowerPoint visar när en linje ärver temainställningar?**
 
-[Läs de effektiva egenskaperna](/slides/sv/python-net/shape-effective-properties/) via klasserna [ILineFormatEffectiveData](https://reference.aspose.com/slides/sv/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/sv/python-net/aspose.slides/ilinefillformateffectivedata/) . Dessa tar redan hänsyn till arv och temastilar.
+Läs de [effective properties](/slides/sv/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) ger dig de lösta linjefärginställningarna, och [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) ger dig de lösta fyllnadsinställningarna.
 
-**Kan jag låsa en linje mot redigering (flytt, storleksändring)?**
+**Kan jag förhindra att användare flyttar eller ändrar storlek på en linje?**
 
-Ja. Former tillhandahåller [lock objects](https://reference.aspose.com/slides/sv/python-net/aspose.slides/autoshape/auto_shape_lock/) som låter dig [förbjuda redigeringsoperationer](/slides/sv/python-net/applying-protection-to-presentation/).
+Ja. Använd [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) för att [lock movement, resizing, or both](/slides/sv/python-net/applying-protection-to-presentation/).

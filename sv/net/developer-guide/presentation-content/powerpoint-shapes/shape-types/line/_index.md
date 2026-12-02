@@ -1,115 +1,124 @@
 ---
-title: Lägg till linjeformer i presentationer i .NET
-linktitle: Linje
+title: "Lägg till linjeformer i presentationer i .NET"
+linktitle: "Linje"
 type: docs
 weight: 50
-url: /sv/net/Line/
+url: /sv/net/line/
+aliases:
+  - /sv/net/Line/
 keywords:
-- linje
-- skapa linje
-- lägg till linje
-- enkel linje
-- konfigurera linje
-- anpassa linje
-- streckstil
-- pilspets
-- PowerPoint
-- presentation
-- .NET
-- C#
-- Aspose.Slides
-description: "Lär dig att manipulera linjeformatering i PowerPoint-presentationer med Aspose.Slides för .NET. Upptäck egenskaper, metoder och exempel."
+- "linje"
+- "skapa linje"
+- "lägga till linje"
+- "vanlig linje"
+- "konfigurera linje"
+- "anpassa linje"
+- "streckstil"
+- "pilspets"
+- "PowerPoint"
+- "presentation"
+- ".NET"
+- "C#"
+- "Aspose.Slides"
+description: "Lägg till horisontella linjer och pilar i PowerPoint‑bilder i C# med Aspose.Slides för .NET. Anpassa linjebredd, streckmönster, färger och pilspetsar."
 ---
 ## **Översikt**
 
-Aspose.Slides låter dig lägga till linjeformer i PowerPoint-bilder programmässigt. Den här artikeln visar hur du skapar en enkel linje och hur du anpassar en linje så att den visas som en pil.
-
-Du kommer att lära dig hur du lägger till en linjeform på en bild, justerar dess visuella utseende och sparar den uppdaterade presentationen. Exemplen fokuserar på praktiska linjeformateringsinställningar såsom stil, bredd, streckmönster, pilspetsalternativ och fyllningsfärg.
+Aspose.Slides for .NET låter dig rita linjer på PowerPoint‑bilder och formatera dem i C#. Exemplen nedan använder samma horisontella linje för att visa hur dess position och längd ställs in samt hur dess linjestil och pilspetsar ändrar dess utseende.
 
 ## **Skapa en enkel linje**
 
-För att lägga till en enkel linje på en vald bild i presentationen, följ stegen nedan:
+Använd [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) med [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) för att rita en linje på den första bilden. Linjen börjar 50 punkter från vänster kant och 150 punkter från toppen. En bredd på 300 punkter och en höjd på noll får den att sträcka sig horisontellt åt höger.
 
-- Skapa en instans av [Presentation ](https://reference.aspose.com/slides/sv/net/aspose.slides/presentation)klass.
-- Hämta referensen till en bild genom att använda dess Index.
-- Lägg till en AutoShape av typen Line med hjälp av [AddAutoShape](https://reference.aspose.com/slides/sv/net/aspose.slides/ishapecollection/methods/addautoshape/index)-metoden som exponeras av Shapes-objektet.
-- Skriv den modifierade presentationen som en PPTX-fil.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-I exemplet nedan har vi lagt till en linje på den första bilden i presentationen.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
-// Instansiera PresentationEx-klassen som representerar PPTX-filen
-// Hämta den första bilden
-// Lägg till en autoshape av typen linje
-//Skriv PPTX-filen till disk
-using (Presentation pres = new Presentation())
-{
-    // Get the first slide
-    ISlide sld = pres.Slides[0];
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    // Add an autoshape of type line
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-    //Write the PPTX to Disk
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
 ## **Skapa en pilformad linje**
 
-Aspose.Slides för .NET låter också utvecklare konfigurera vissa egenskaper på linjen för att göra den mer attraktiv. Låt oss försöka konfigurera några egenskaper på en linje så att den ser ut som en pil. Följ stegen nedan för att göra detta:
+Använd [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) för att formatera linjen och sätta dess ändpunkter oberoende av varandra. I detta exempel markerar en kort oval den vänstra änden och en lång triangulär pilspets pekar åt höger. Den kastanjefärgade linjen är 10 punkter bred, med ett tjockt streck mellan två tunna streck och ett upprepande dash‑dot‑mönster.
 
-- Skapa en instans av [Presentation ](https://reference.aspose.com/slides/sv/net/aspose.slides/presentation)klass[](http://www.aspose.com/api/net/slides/sv/aspose.slides/)[](http://www.aspose.com/api/net/slides/sv/aspose.slides/).
-- Hämta referensen till en bild genom att använda dess Index.
-- Lägg till en AutoShape av typen Line med hjälp av AddAutoShape-metoden som exponeras av Shapes-objektet.
-- Ställ in Linjestilen till någon av de stilar som erbjuds av Aspose.Slides för .NET.
-- Ställ in bredden på linjen.
-- Ställ in [Dash Style](https://reference.aspose.com/slides/sv/net/aspose.slides/linedashstyle) för linjen till någon av de stilar som erbjuds av Aspose.Slides för .NET.
-- Ställ in [Arrow Head Style](https://reference.aspose.com/slides/sv/net/aspose.slides/linearrowheadstyle) och längd för startpunkten på linjen.
-- Ställ in Arrow Head Style och längd för slutpunkten på linjen.
-- Skriv den modifierade presentationen som en PPTX-fil.
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
-// Instansiera PresentationEx-klassen som representerar PPTX-filen
-using (Presentation pres = new Presentation())
-{
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Hämta den första bilden
-    ISlide sld = pres.Slides[0];
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Lägg till en autoshape av typen linje
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    // Applicera lite formatering på linjen
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
-
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //Skriv PPTX-filen till disk
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
-## **Vanliga frågor**
+## **Jämför pilspetsens bredd**
 
-**Kan jag konvertera en vanlig linje till en anslutning så att den "snäpper" till former?**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) anger linjens tjocklek i punkter. Vid varje ände bestämmer pilspetsens stil formen, längden sätter dess storlek längs linjen och bredden sätter dess storlek tvärs över linjen. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) och [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) tar var för sig en fördefinierad relativ storlek från [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` eller `Wide`. Välj en synlig pilspetsstil vid varje ände du vill formatera. Med `None` har breddinställningen ingen synlig effekt vid den änden.
 
-Nej. En vanlig linje (en [AutoShape](https://reference.aspose.com/slides/sv/net/aspose.slides/autoshape/) av typen [Line](https://reference.aspose.com/slides/sv/net/aspose.slides/shapetype/)) blir inte automatiskt en anslutning. För att den ska snäppa till former, använd den dedikerade [Connector](https://reference.aspose.com/slides/sv/net/aspose.slides/connector/)-typen och de [corresponding APIs](/slides/sv/net/connector/) för anslutningar.
+Detta exempel ritar fyra 6‑punkts linjer med medium‑långa triangulära pilspetsar. Endast pilspetsens bredd ändras. Den sista linjen kombinerar en smal startpilspets med en bred slutpilspets.
 
-**Vad ska jag göra om en linjes egenskaper ärvs från temat och det är svårt att fastställa de slutgiltiga värdena?**
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-[Read the effective properties](/slides/sv/net/shape-effective-properties/) genom [ILineFormatEffectiveData](https://reference.aspose.com/slides/sv/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/sv/net/aspose.slides/ilinefillformateffectivedata/)-gränssnitten — dessa tar redan hänsyn till arv och temastilar.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-**Kan jag låsa en linje mot redigering (flytt, storleksändring)?**
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-Ja. Former tillhandahåller [lock objects](https://reference.aspose.com/slides/sv/net/aspose.slides/autoshape/autoshapelock/) som låter dig [disallow editing operations](/slides/sv/net/applying-protection-to-presentation/).
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+Från toppen till botten visar PowerPoint två smala pilspetsar, två medelstora pilspetsar, två breda pilspetsar och en smal vänsterpilspets ihopparad med en bred högerpilspets.
+
+![Fyra horisontella linjer med lika tjocklek men olika start‑ och slutpilspetsbredd](arrowhead-widths.png)
+
+## **FAQ**
+
+**Hur kan jag få en linje att förbli fäst vid former när de flyttas?**
+
+Använd en [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) och [attach its endpoints to the shapes](/slides/sv/net/connector/). En enkel linje förblir på plats när formerna flyttas.
+
+**Hur kan jag läsa linjens format som PowerPoint visar när en linje ärver temainställningar?**
+
+Läs de [effective properties](/slides/sv/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) ger dig de lösta linjestilsinställningarna, och [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) ger dig de lösta fyllnadsinställningarna.
+
+**Kan jag förhindra att användare flyttar eller ändrar storlek på en linje?**
+
+Ja. Använd [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) för att [lock movement, resizing, or both](/slides/sv/net/applying-protection-to-presentation/).

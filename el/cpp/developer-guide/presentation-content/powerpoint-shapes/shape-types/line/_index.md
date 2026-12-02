@@ -1,5 +1,5 @@
 ---
-title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις με C++
+title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις C++
 linktitle: Γραμμή
 type: docs
 weight: 50
@@ -9,57 +9,149 @@ keywords:
 - δημιουργία γραμμής
 - προσθήκη γραμμής
 - απλή γραμμή
-- ρύθμιση γραμμής
+- διαμόρφωση γραμμής
 - προσαρμογή γραμμής
-- στυλ παύλας
+- μορφή παύσας
 - κεφαλή βέλους
 - PowerPoint
 - παρουσίαση
 - C++
 - Aspose.Slides
-description: "Μάθετε πώς να διαχειρίζεστε τη μορφοποίηση γραμμών σε παρουσιάσεις PowerPoint με το Aspose.Slides για C++. Ανακαλύψτε ιδιότητες, μεθόδους και παραδείγματα."
+description: "Προσθέστε οριζόντιες γραμμές και βέλη σε διαφάνειες PowerPoint με C++ χρησιμοποιώντας το Aspose.Slides για C++. Προσαρμόστε το πλάτος της γραμμής, τα σχέδια παύσας, τα χρώματα και τις κεφαλές βέλους."
 ---
 ## **Επισκόπηση**
 
-Το Aspose.Slides σάς επιτρέπει να προσθέτετε σχήματα γραμμής σε διαφάνειες PowerPoint προγραμματιστικά. Αυτό το άρθρο δείχνει πώς να δημιουργήσετε μια απλή γραμμή και πώς να προσαρμόσετε μια γραμμή ώστε να εμφανίζεται ως βέλος.
+Aspose.Slides for C++ σάς επιτρέπει να σχεδιάζετε γραμμές σε διαφάνειες PowerPoint και να τις διαμορφώνετε σε C++. Τα παρακάτω παραδείγματα χρησιμοποιούν την ίδια οριζόντια γραμμή για να δείξουν πώς η θέση και το μήκος της ορίζονται και πώς το περίγραμμα και οι κεφαλές βέλους αλλάζουν την εμφάνισή της.
 
-Θα μάθετε πώς να προσθέσετε ένα σχήμα γραμμής σε μια διαφάνεια, να προσαρμόσετε την οπτική εμφάνισή της και να αποθηκεύσετε την ενημερωμένη παρουσίαση. Τα παραδείγματα εστιάζουν σε πρακτικές ρυθμίσεις μορφοποίησης γραμμής όπως στυλ, πλάτος, μοτίβο παύλας, επιλογές άκρου βέλους και χρώμα γεμίσματος.
+## **Δημιουργία απλής γραμμής**
 
-## **Δημιουργία Απλής Γραμμής**
-Για να προσθέσετε μια απλή γραμμή σε μια επιλεγμένη διαφάνεια της παρουσίασης, ακολουθήστε τα παρακάτω βήματα:
+Χρησιμοποιήστε [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) με [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) για να σχεδιάσετε μια γραμμή στην πρώτη διαφάνεια. Η γραμμή αρχίζει 50 σημεία από την αριστερή άκρη και 150 σημεία από το πάνω μέρος. Ένα πλάτος 300 σημείων και ύψος μηδέν την κάνουν να εκτείνεται οριζόντια προς τα δεξιά.
 
-- Δημιουργήστε μια παρουσία της [Presentation class](https://reference.aspose.com/slides/el/cpp/aspose.slides/presentation/).
-- Αποκτήστε την αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [AddAutoShape](https://reference.aspose.com/slides/el/cpp/aspose.slides/ishapecollection/addautoshape/) που παρέχεται από το αντικείμενο Shapes.
-- Αποθηκεύστε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-## **Δημιουργία Γραμμής με Σχήμα Βέλους**
-Το Aspose.Slides για C++ επιτρέπει επίσης στους προγραμματιστές να διαμορφώσουν ορισμένες ιδιότητες της γραμμής ώστε να φαίνεται πιο ελκυστική. Ας προσπαθήσουμε να ρυθμίσουμε μερικές ιδιότητες της γραμμής ώστε να μοιάζει με βέλος. Ακολουθήστε τα παρακάτω βήματα:
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-- Δημιουργήστε μια παρουσία της [Presentation class](https://reference.aspose.com/slides/el/cpp/aspose.slides/presentation/).
-- Αποκτήστε την αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [AddAutoShape](https://reference.aspose.com/slides/el/cpp/aspose.slides/ishapecollection/addautoshape/) που παρέχεται από το αντικείμενο Shapes.
-- Ορίστε το Line Style σε ένα από τα στυλ που προσφέρει το Aspose.Slides για C++.
-- Ορίστε το πλάτος (Width) της γραμμής.
-- Ορίστε το [Dash Style](https://reference.aspose.com/slides/el/cpp/aspose.slides/linedashstyle/) της γραμμής σε ένα από τα στυλ που προσφέρονται από το Aspose.Slides για C++.
-- Ορίστε το [Arrow Head Style](https://reference.aspose.com/slides/el/cpp/aspose.slides/lineformat/) και το μήκος (Length) του αρχικού σημείου της γραμμής.
-- Ορίστε το Arrow Head Style και το Length του τελικού σημείου της γραμμής.
-- Αποθηκεύστε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
-## **Συχνές Ερωτήσεις**
+## **Δημιουργία γραμμής με σχήμα βέλους**
 
-**Μπορώ να μετατρέψω μια κανονική γραμμή σε σύνδεσμο ώστε να «προσαρμόζεται» (snap) σε σχήματα;**
+Χρησιμοποιήστε [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) για να διαμορφώσετε τη γραμμή και να ορίσετε τα άκρα της ανεξάρτητα. Σε αυτό το παράδειγμα, ένα μικρό ωοειδές σήμα το αριστερό άκρο και ένα μακρύ τριγωνικό βέλος δείχνει προς τα δεξιά. Το σκούρο μοβ περίγραμμα είναι 10 σημεία πλάτος, με μια παχύ λωρίδα ανάμεσα σε δύο λεπτές λωρίδες και ένα επαναλαμβανόμενο μοτίβο παύσας‑τελείας.
 
-Όχι. Μια κανονική γραμμή (ένα [AutoShape](https://reference.aspose.com/slides/el/cpp/aspose.slides/autoshape/) τύπου [Line](https://reference.aspose.com/slides/el/cpp/aspose.slides/shapetype/)) δεν μετατρέπεται αυτόματα σε σύνδεσμο. Για να προσαρμόζεται σε σχήματα, χρησιμοποιήστε τον ειδικό τύπο [Connector](https://reference.aspose.com/slides/el/cpp/aspose.slides/connector/) και τις [αντίστοιχες API](/slides/el/cpp/connector/) για συνδέσεις.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
 
-**Τι πρέπει να κάνω αν οι ιδιότητες μιας γραμμής κληρονόμησαν από το θέμα και είναι δύσκολο να προσδιοριστούν οι τελικές τιμές;**
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-[Διαβάστε τις αποτελεσματικές ιδιότητες](/slides/el/cpp/shape-effective-properties/) μέσω των διεπαφών [ILineFormatEffectiveData](https://reference.aspose.com/slides/el/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/el/cpp/aspose.slides/ilinefillformateffectivedata/) , οι οποίες ήδη λαμβάνουν υπόψη την κληρονομικότητα και τα στυλ του θέματος.
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-**Μπορώ να κλειδώσω μια γραμμή ώστε να μην μπορεί να υποβληθεί σε επεξεργασία (μετακίνηση, αλλαγή μεγέθους);**
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
 
-Ναι. Τα σχήματα παρέχουν [αντικείμενα κλειδώματος](https://reference.aspose.com/slides/el/cpp/aspose.slides/autoshape/get_autoshapelock/) που σας επιτρέπουν να [αποτρέψετε λειτουργίες επεξεργασίας](/slides/el/cpp/applying-protection-to-presentation/).
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **Σύγκριση πλάτους κεφαλών βέλους**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) ορίζει το πάχος της γραμμής σε σημεία. Σε κάθε άκρο, το στυλ της κεφαλής βέλους καθορίζει το σχήμα, το μήκος ορίζει το μέγεθός της κατά μήκος της γραμμής και το πλάτος ορίζει το μέγεθός της κατά πλάτος της γραμμής. Τα [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) και [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) λαμβάνουν ένα προκαθορισμένο σχετικό μέγεθος από το [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` ή `Wide`. Επιλέξτε ένα ορατό στυλ κεφαλής βέλους σε κάθε άκρο που θέλετε να διαμορφώσετε. Με `None`, η ρύθμιση του πλάτους δεν έχει ορατό αποτέλεσμα σε εκείνο το άκρο.
+
+Αυτό το παράδειγμα σχεδιάζει τέσσερις γραμμές 6 σημείων με τριγωνικές κεφαλές βέλους μεσαίου μήκους. Μόνο τα πλάτη των κεφαλών βέλους αλλάζουν. Η τελευταία γραμμή συνδυάζει μια στενή αρχική κεφαλή βέλους με μια ευρεία τελική κεφαλή βέλους.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+Από πάνω προς τα κάτω, το PowerPoint εμφανίζει δύο στενές κεφαλές βέλους, δύο μεσαίες κεφαλές βέλους, δύο ευρείες κεφαλές βέλους και μια στενή αριστερή κεφαλή βέλους που συνδυάζεται με μια ευρεία δεξιά κεφαλή βέλους.
+
+![Τέσσερις οριζόντιες γραμμές ίσου πάχους με διαφορετικά πλάτη αρχικών και τελικών κεφαλών βέλους](arrowhead-widths.png)
+
+## **Συχνές ερωτήσεις**
+
+**Πώς μπορώ να κάνω μια γραμμή να παραμένει προσαρτημένη σε σχήματα όταν αυτά μετακινούνται;**
+
+Χρησιμοποιήστε έναν [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) και [συνδέστε τα άκρα του με τα σχήματα](/slides/el/cpp/connector/). Μια απλή γραμμή παραμένει στη θέση της όταν τα σχήματα μετακινούνται.
+
+**Πώς μπορώ να διαβάσω τη μορφοποίηση της γραμμής που εμφανίζει το PowerPoint όταν μια γραμμή κληρονομεί τις ρυθμίσεις θέματος;**
+
+Διαβάστε τις [αποτελεσματικές ιδιότητες](/slides/el/cpp/shape-effective-properties/). Το [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) σας παρέχει τις επιλυμένες ρυθμίσεις περιγράμματος, και το [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) σας παρέχει τις επιλυμένες ρυθμίσεις γεμίσματος.
+
+**Μπορώ να αποτρέψω τους χρήστες από το να μετακινούν ή να αλλάζουν το μέγεθος μιας γραμμής;**
+
+Ναι. Χρησιμοποιήστε [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) για να [κλειδώσετε τη μετακίνηση, την αλλαγή μεγέθους ή και τα δύο](/slides/el/cpp/applying-protection-to-presentation/).

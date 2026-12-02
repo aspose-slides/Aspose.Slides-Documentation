@@ -1,111 +1,124 @@
 ---
-title: Přidání čárových tvarů do prezentací v .NET
+title: Přidání tvarů čar do prezentací v .NET
 linktitle: Čára
 type: docs
 weight: 50
-url: /cs/net/Line/
+url: /cs/net/line/
+aliases:
+  - /cs/net/Line/
 keywords:
 - čára
 - vytvořit čáru
 - přidat čáru
-- obyčejná čára
-- nastavit čáru
+- prostá čára
+- konfigurovat čáru
 - přizpůsobit čáru
-- styl čerchování
-- hlavice šipky
+- styl čáry
+- hrot šipky
 - PowerPoint
 - prezentace
 - .NET
 - C#
 - Aspose.Slides
-description: "Naučte se manipulovat s formátováním čar v PowerPoint prezentacích pomocí Aspose.Slides pro .NET. Objevte vlastnosti, metody a příklady."
+description: "Přidejte vodorovné čáry a šipky do snímků PowerPointu v C# pomocí Aspose.Slides pro .NET. Přizpůsobte šířku čáry, vzory čárek, barvy a hroty šipek."
 ---
-## **Overview**
+## **Přehled**
 
-Aspose.Slides umožňuje programově přidávat čárové tvary do snímků PowerPointu. Tento článek ukazuje, jak vytvořit jednoduchou čáru a jak přizpůsobit čáru tak, aby vypadala jako šipka.
+Aspose.Slides pro .NET vám umožňuje kreslit čáry na snímcích PowerPoint a formátovat je v C#. Níže uvedené příklady používají stejnou vodorovnou čáru k ukázce, jak je nastavena její pozice a délka a jak její tah a hroty šipek mění její vzhled.
 
-Dozvíte se, jak přidat čárový tvar do snímku, upravit jeho vizuální vzhled a uložit aktualizovanou prezentaci. Příklady se zaměřují na praktická nastavení formátování čáry, jako jsou styl, šířka, vzor čerchování, možnosti koncových šipek a barva výplně.
+## **Vytvoření prosté čáry**
 
-## **Create a Plain Line**
-Chcete-li přidat jednoduchou rovnou čáru do vybraného snímku prezentace, postupujte podle následujících kroků:
+Use [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) with [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
-- Vytvořte instanci třídy [Presentation ](https://reference.aspose.com/slides/cs/net/aspose.slides/presentation).
-- Získejte odkaz na snímek pomocí jeho Indexu.
-- Přidejte AutoShape typu Line pomocí [AddAutoShape](https://reference.aspose.com/slides/cs/net/aspose.slides/ishapecollection/methods/addautoshape/index) metody, kterou poskytuje objekt Shapes.
-- Uložte upravenou prezentaci jako soubor PPTX.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-V níže uvedeném příkladu jsme přidali čáru na první snímek prezentace.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-using (Presentation pres = new Presentation())
-{
-    // Získejte první snímek
-    ISlide sld = pres.Slides[0];
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    // Přidejte autoshape typu čára
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-    //Uložte PPTX na disk
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
+## **Vytvoření čáry ve tvaru šipky**
 
-## **Create an Arrow-Shaped Line**
-Aspose.Slides for .NET také umožňuje vývojářům nastavit některé vlastnosti čáry, aby vypadala atraktivněji. Pojďme nakonfigurovat několik vlastností čáry, aby vypadala jako šipka. Postupujte podle následujících kroků:
+Use [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash‑dot pattern.
 
-- Vytvořte instanci třídy [Presentation ](https://reference.aspose.com/slides/cs/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/cs/aspose.slides/)[](http://www.aspose.com/api/net/slides/cs/aspose.slides/).
-- Získejte odkaz na snímek pomocí jeho Indexu.
-- Přidejte AutoShape typu Line pomocí AddAutoShape metody, kterou poskytuje objekt Shapes.
-- Nastavte styl čáry na jeden ze stylů nabízených Aspose.Slides pro .NET.
-- Nastavte šířku čáry.
-- Nastavte [Dash Style](https://reference.aspose.com/slides/cs/net/aspose.slides/linedashstyle) čáry na jeden ze stylů nabízených Aspose.Slides pro .NET.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/net/aspose.slides/linearrowheadstyle) a délku počátečního bodu čáry.
-- Nastavte styl a délku šipky koncového bodu čáry.
-- Uložte upravenou prezentaci jako soubor PPTX.
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-using (Presentation pres = new Presentation())
-{
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Získejte první snímek
-    ISlide sld = pres.Slides[0];
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Přidejte autoshape typu čára
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    // Použijte nějaké formátování na čáru
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
-
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //Uložte PPTX na disk
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
+
+## **Porovnání šířek hrotu šipky**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) and [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Select a visible arrowhead style at each end you want to format. With `None`, the width setting has no visible effect at that end.
+
+This example draws four 6‑point lines with medium‑length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+From top to bottom, PowerPoint shows two narrow arrowheads, two medium arrowheads, two wide arrowheads, and a narrow left arrowhead paired with a wide right arrowhead.
+
+![Čtyři vodorovné čáry stejné tloušťky s různými šířkami počátečních a koncových hrotů šipek](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Can I convert a regular line into a connector so it "snaps" to shapes?**
+**Jak mohu zajistit, aby čára zůstala připojena k objektům, když se pohybují?**
 
-Ne. Běžná čára (AutoShape typu Line) se automaticky nestane spojkou. Pro přichycení k objektům použijte speciální typ [Connector](https://reference.aspose.com/slides/cs/net/aspose.slides/connector/) a [corresponding APIs](/slides/cs/net/connector/) pro připojení.
+Use a [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) and [attach its endpoints to the shapes](/slides/cs/net/connector/). A plain line stays in place when the shapes move.
 
-**What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?**
+**Jak mohu přečíst formátování čáry, které PowerPoint zobrazuje, když čára dědí nastavení motivu?**
 
-[Read the effective properties](/slides/cs/net/shape-effective-properties/) prostřednictvím rozhraní [ILineFormatEffectiveData](https://reference.aspose.com/slides/cs/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cs/net/aspose.slides/ilinefillformateffectivedata/) — tato již zohledňují dědičnost a styly motivu.
+Read the [efektivní vlastnosti](/slides/cs/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) gives you the resolved stroke settings, and [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) gives you the resolved fill settings.
 
-**Can I lock a line against editing (moving, resizing)?**
+**Mohu zabránit uživatelům v přesunu nebo změně velikosti čáry?**
 
-Ano. Tvary poskytují [lock objects](https://reference.aspose.com/slides/cs/net/aspose.slides/autoshape/autoshapelock/), které umožňují [disallow editing operations](/slides/cs/net/applying-protection-to-presentation/).
+Yes. Use [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) to [zablokovat pohyb, změnu velikosti nebo obojí](/slides/cs/net/applying-protection-to-presentation/).

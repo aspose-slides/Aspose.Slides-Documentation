@@ -1,388 +1,370 @@
 ---
-title: จัดการวัตถุ OLE ในงานนำเสนอด้วย .NET
+title: จัดการออบเจ็กต์ OLE ในงานนำเสนอด้วย .NET
 linktitle: จัดการ OLE
 type: docs
 weight: 40
 url: /th/net/manage-ole/
 keywords:
-- วัตถุ OLE
-- การเชื่อมโยงและฝังวัตถุ
+- ออบเจ็กต์ OLE
+- การเชื่อมโยงและฝังออบเจ็กต์
 - เพิ่ม OLE
 - ฝัง OLE
-- เพิ่มวัตถุ
-- ฝังวัตถุ
+- เพิ่มออบเจ็กต์
+- ฝังออบเจ็กต์
 - เพิ่มไฟล์
 - ฝังไฟล์
-- วัตถุที่เชื่อมโยง
+- ออบเจ็กต์ที่เชื่อมโยง
 - ไฟล์ที่เชื่อมโยง
 - เปลี่ยน OLE
 - ไอคอน OLE
 - ชื่อ OLE
 - สกัด OLE
-- สกัดวัตถุ
+- สกัดออบเจ็กต์
 - สกัดไฟล์
 - PowerPoint
 - งานนำเสนอ
 - .NET
 - C#
 - Aspose.Slides
-description: "ปรับแต่งการจัดการวัตถุ OLE ใน PowerPoint และไฟล์ OpenDocument ด้วย Aspose.Slides สำหรับ .NET ฝัง แก้ไข และส่งออกเนื้อหา OLE อย่างไร้รอยต่อ"
+description: "ฝังไฟล์, เชื่อมโยงหนังสือเวิร์กบุ๊ค Excel, อัปเดตตัวอย่าง OLE, และสกัดไฟล์ที่ฝังจากงานนำเสนอ PowerPoint ด้วย Aspose.Slides สำหรับ .NET."
 ---
 ## **บทนำ**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) ทำให้สไลด์ PowerPoint สามารถบรรจุออบเจ็กต์ที่สร้างในแอปพลิเคชันอื่นได้ เช่น แผนภูมิจากหนังสือเวิร์กบุ๊คของ Excel ออบเจ็กต์แบบฝังจะจัดเก็บข้อมูลไว้ในงานนำเสนอ ส่วนออบเจ็กต์แบบเชื่อมโยงจะอ้างอิงไฟล์ภายนอก  
+PowerPoint สามารถแสดงออบเจ็กต์เป็นไอคอนหรือแสดงตัวอย่างของเนื้อหาได้ การคลิกสองครั้งที่ออบเจ็กต์จะเปิดใช้งานเพื่อแก้ไขเมื่อแอปพลิเคชันที่เกี่ยวข้องพร้อมใช้งาน [Aspose.Slides สำหรับ .NET](https://products.aspose.com/slides/net/) แสดงทั้งออบเจ็กต์ที่ฝังและเชื่อมโยงเป็น [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-OLE (Object Linking & Embedding) เป็นเทคโนโลยีของ Microsoft ที่อนุญาตให้ข้อมูลและวัตถุที่สร้างในแอปพลิเคชันหนึ่งถูกวางในแอปพลิเคชันอื่นผ่านการเชื่อมโยงหรือการฝัง  
+## **เพิ่มกรอบออบเจ็กต์ OLE ลงในสไลด์**
 
-{{% /alert %}} 
-
-พิจารณาชาร์ตที่สร้างใน MS Excel แล้ววางลงในสไลด์ PowerPoint ชาร์ต Excel นี้ถือเป็นวัตถุ OLE  
-
-- วัตถุ OLE อาจปรากฏเป็นไอคอน ในกรณีนี้เมื่อคุณคลิกสองครั้งที่ไอคอน ชาร์ตจะเปิดในแอปพลิเคชันที่เกี่ยวข้อง (Excel) หรือระบบจะให้คุณเลือกแอปพลิเคชันเพื่อเปิดหรือแก้ไขวัตถุ  
-- วัตถุ OLE อาจแสดงเนื้อหาแท้จริง เช่น เนื้อหาของชาร์ต ในกรณีนี้ชาร์ตจะถูกเปิดใช้งานใน PowerPoint อินเทอร์เฟซของชาร์ตจะโหลดขึ้นและคุณสามารถแก้ไขข้อมูลของชาร์ตภายใน PowerPoint ได้  
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) อนุญาตให้คุณแทรก OLE Objects ลงในสไลด์เป็นกรอบวัตถุ OLE ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe))
-
-## **เพิ่มกรอบวัตถุ OLE ลงในสไลด์**
-
-สมมติว่าคุณได้สร้างชาร์ตใน Microsoft Excel แล้วต้องการฝังลงในสไลด์เป็นกรอบวัตถุ OLE ด้วย Aspose.Slides for .NET คุณสามารถทำได้ตามนี้:
-
-1. สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation)  
-2. รับอ้างอิงสไลด์ผ่านดัชนีของมัน  
-3. อ่านไฟล์ Excel เป็นอาร์เรย์ไบต์  
-4. เพิ่ม [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) ลงในสไลด์พร้อมอาร์เรย์ไบต์และข้อมูลอื่น ๆ ของวัตถุ OLE  
-5. เขียนงานนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX  
-
-ในตัวอย่างด้านล่าง เราได้เพิ่มชาร์ตจากไฟล์ Excel ลงในสไลด์เป็น [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) ด้วย Aspose.Slides for .NET  
-**Note** ว่า constructor ของ [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) รับส่วนขยายของวัตถุที่ฝังได้เป็นพารามิเตอร์ที่สอง ส่วนขยายนี้ช่วยให้ PowerPoint แปลความหมายประเภทไฟล์ได้อย่างถูกต้องและเลือกแอปพลิเคชันที่เหมาะสมเพื่อเปิดวัตถุ OLE นี้  
+เพื่อฝังหนังสือเวิร์กบุ๊คของ Excel พร้อมแผนภูมิ ให้ส่งไบต์ของหนังสือเวิร์กและส่วนขยาย `xlsx` ไปที่ [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). ส่วนขยายระบุประเภทไฟล์เพื่อให้ PowerPoint เลือกแอปพลิเคชันที่เกี่ยวข้อง ในตัวอย่างนี้ [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) จะวางหนังสือเวิร์กบนสไลด์แรกและปรับขนาดกรอบให้ครอบคลุมสไลด์
 
 ```csharp
-using System.Drawing;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // เตรียมข้อมูลสำหรับวัตถุ OLE.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // เพิ่มกรอบวัตถุ OLE ลงในสไลด์.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-### **เพิ่มกรอบวัตถุ OLE แบบเชื่อมโยง**
+### **เพิ่มกรอบออบเจ็กต์ OLE ที่เชื่อมโยง**
 
-Aspose.Slides for .NET อนุญาตให้คุณเพิ่ม [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) โดยไม่ฝังข้อมูล เพียงเชื่อมโยงไปยังไฟล์เท่านั้น  
+เวอร์ชัน overload ที่เชื่อมโยงของ [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) รับตัวระบุคลาส OLE และเส้นทางไปยังไฟล์ต้นทาง ที่นี่ `Excel.Sheet.12` ระบุหนังสือเวิร์กของ Excel ตัวอย่างจะวางกรอบขนาด 200 × 150 จุด ห่างจากขอบบนและซ้ายของสไลด์แรก 20 จุด หนังสือเวิร์กต้องสามารถเข้าถึงได้ที่เส้นทางที่จัดเก็บไว้เพื่อให้ PowerPoint เปิดได้
 
-โค้ด C# ด้านล่างนี้แสดงวิธีการเพิ่ม [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) ที่เชื่อมโยงไฟล์ Excel ไปยังสไลด์:  
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // เพิ่มกรอบวัตถุ OLE พร้อมไฟล์ Excel ที่เชื่อมโยง.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **เข้าถึงกรอบวัตถุ OLE**
+## **เข้าถึงกรอบออบเจ็กต์ OLE**
 
-หากวัตถุ OLE ถูกฝังอยู่ในสไลด์แล้ว คุณสามารถค้นหาหรือเข้าถึงได้ตามนี้:
-
-1. โหลดงานนำเสนอที่มีวัตถุ OLE ฝังอยู่โดยสร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation)  
-2. รับอ้างอิงสไลด์โดยใช้ดัชนีของมัน  
-3. เข้าถึงรูปร่าง [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)  
-   ในตัวอย่างของเรา เราใช้ไฟล์ PPTX ที่สร้างไว้ก่อนหน้านี้ซึ่งมีรูปร่างเดียวบนสไลด์แรก แล้วเราก็ *cast* วัตถุนั้นเป็น [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe) ซึ่งเป็นกรอบวัตถุ OLE ที่ต้องการเข้าถึง  
-4. เมื่อเข้าถึงกรอบวัตถุ OLE แล้ว คุณสามารถทำการดำเนินการใด ๆ กับมันได้  
-
-ในตัวอย่างด้านล่าง แสดงการเข้าถึงกรอบวัตถุ OLE (วัตถุชาร์ต Excel ที่ฝังในสไลด์) พร้อมข้อมูลไฟล์ของมัน  
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // ดึงรูปร่างแรกเป็นกรอบวัตถุ OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // ดึงข้อมูลไฟล์ที่ฝังอยู่.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // ดึงส่วนขยายของไฟล์ที่ฝังอยู่.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **เข้าถึงคุณสมบัติกรอบวัตถุ OLE ที่เชื่อมโยง**
-
-Aspose.Slides อนุญาตให้คุณเข้าถึงคุณสมบัติกรอบวัตถุ OLE ที่เชื่อมโยง  
-
-โค้ด C# ด้านล่างนี้แสดงวิธีตรวจสอบว่าวัตถุ OLE ถูกเชื่อมโยงหรือไม่ และรับเส้นทางไปยังไฟล์ที่เชื่อมโยง:  
+ใช้ [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) เพื่ออ่านไฟล์ที่จัดเก็บในกรอบ OLE ที่ฝัง ตัวอย่างนี้ตรวจสอบรูปทรงแรกบนสไลด์แรกและพิมพ์ส่วนขยายไฟล์และจำนวนไบต์เมื่อมีข้อมูลฝังอยู่
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Get the first shape as an OLE object frame.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // Check if the OLE object is linked.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Print the full path to the linked file.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Print the relative path to the linked file if present.
-        // Only the PPT presentations can contain the relative path.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **เข้าถึงคุณสมบัติกรอบออบเจ็กต์ OLE ที่เชื่อมโยง**
+
+สำหรับกรอบที่เชื่อมโยง [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) จะเป็น true และ [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) ระบุไฟล์ต้นทาง ตัวอย่างจะพิมพ์เส้นทางที่จัดเก็บไว้สำหรับรูปทรงแรกบนสไลด์แรก PPT ยังสามารถจัดเก็บเส้นทางสัมพัทธ์ใน [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/) ซึ่งตัวอย่างจะแสดงเมื่อมีค่า
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
-## **เปลี่ยนแปลงข้อมูลวัตถุ OLE**
+## **เปลี่ยนข้อมูลออบเจ็กต์ OLE**
 
 {{% alert color="info" title="Note" %}}
-
-ในส่วนนี้ ตัวอย่างโค้ดด้านล่างใช้ [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/)  
-
+ตัวอย่างนี้ใช้ [Aspose.Cells สำหรับ .NET](https://docs.aspose.com/cells/net/) เพื่อแก้ไขหนังสือเวิร์กที่ฝัง
 {{% /alert %}}
 
-หากวัตถุ OLE ถูกฝังอยู่ในสไลด์แล้ว คุณสามารถเข้าถึงและแก้ไขข้อมูลของวัตถุนั้นได้ตามนี้:
+ตัวอย่างนี้คาดว่ามีหนังสือเวิร์ก XLSX ที่ฝังอยู่ในรูปทรงแรกบนสไลด์แรก มันเปิดหนังสือเวิร์กจากหน่วยความจำ เขียนป้ายและค่าสามค่าไปยังเซลล์ E1:E4 บนเวิร์กชีตแรก และบันทึกหนังสือเวิร์กกลับไปยังหน่วยความจำในรูปแบบ XLSX [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) จะทดแทนข้อมูลที่จัดเก็บในกรอบเพื่อให้เซลล์ที่แก้ไขพร้อมใช้งานเมื่อเปิดหนังสือเวิร์กที่ฝัง
 
-1. โหลดงานนำเสนอที่มีวัตถุ OLE ฝังอยู่โดยสร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation)  
-2. รับอ้างอิงสไลด์ผ่านดัชนีของมัน  
-3. เข้าถึงรูปร่าง [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)  
-   ในตัวอย่างของเรา เราใช้ไฟล์ PPTX ที่มีรูปร่างเดียวบนสไลด์แรก จากนั้น *cast* วัตถุนั้นเป็น [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe) เพื่อให้ได้กรอบวัตถุ OLE ที่ต้องการ  
-4. เมื่อเข้าถึงกรอบวัตถุ OLE แล้ว คุณสามารถทำการดำเนินการใด ๆ กับมันได้  
-5. สร้างออบเจกต์ `Workbook` และเข้าถึงข้อมูล OLE  
-6. เข้าถึง `Worksheet` ที่ต้องการและแก้ไขข้อมูล  
-7. บันทึก `Workbook` ที่อัปเดตลงในสตรีม  
-8. แทนที่ข้อมูลวัตถุ OLE ด้วยสตรีมที่แก้ไขแล้ว  
-
-ในตัวอย่างด้านล่าง แสดงการเข้าถึงกรอบวัตถุ OLE (วัตถุชาร์ต Excel ที่ฝังในสไลด์) และปรับเปลี่ยนข้อมูลไฟล์ของมันเพื่ออัปเดตข้อมูลชาร์ต  
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // ดึงรูปร่างแรกเป็นกรอบวัตถุ OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    if (oleFrame != null)
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **ฝังประเภทไฟล์อื่นในสไลด์**
+
+คุณสามารถฝังเอกสาร HTML, PDF และไฟล์ ZIP ได้เช่นกัน ตัวอย่างนี้ใช้ [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) เพื่อวางเอกสาร HTML และไฟล์ ZIP ในกรอบแยกกันบนสไลด์แรก การตั้งค่า [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) เป็น `true` จะแสดงแต่ละไฟล์เป็นไอคอนที่ผู้อ่านสามารถคลิกสองครั้งเพื่อเปิดในแอปพลิเคชันที่เกี่ยวข้อง
+
+```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
+
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **กำหนดประเภทไฟล์สำหรับออบเจ็กต์ที่ฝัง**
+
+ส่วนขยายใน [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) อธิบายรูปแบบของไบต์ที่ให้ หากรูปทรงแรกบนสไลด์แรกมีไฟล์ ZIP ที่มีส่วนขยายไม่ถูกต้อง ให้ใช้ [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) เพื่อแก้ไขประเภท ตัวอย่างจะแสดงส่วนขยายปัจจุบันและบันทึกไบต์ของไฟล์ ZIP เดิมด้วยส่วนขยาย `zip`
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **กำหนดภาพไอคอนและชื่อเรื่องสำหรับออบเจ็กต์ที่ฝัง**
+
+เพื่อกำหนดไอคอนสำหรับออบเจ็กต์ที่ฝัง ให้กำหนดรูปภาพจากคอลเลกชันรูปภาพของงานนำเสนอให้กับ [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) และตั้งคำบรรยายด้วย [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/) ตัวอย่างนี้ใช้รูป PNG สำหรับรูปทรงแรกบนสไลด์แรกและเปิดใช้งาน [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) เพื่อแสดงไอคอนและคำบรรยาย
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **ป้องกันไม่ให้กรอบออบเจ็กต์ OLE ถูกปรับขนาดและย้ายตำแหน่ง**
+
+เมื่อ PowerPoint รีเฟรชตัวอย่างของออบเจ็กต์ที่เชื่อมโยง กรอบอาจย้ายหรือเปลี่ยนขนาด ตั้งค่า [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) เป็น `false` เพื่อขออัปเดตด้วยตนเองสำหรับลิงก์นั้น ตัวอย่างนี้ใช้การตั้งค่านี้กับรูปทรงแรกบนสไลด์แรกเมื่อเป็นกรอบ OLE ที่เชื่อมโยง
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **สกัดไฟล์ที่ฝัง**
+
+อ่าน [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) เพื่อสกัดไบต์ต้นฉบับและ [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) เพื่อกำหนดชื่อไฟล์ผลลัพธ์ ตัวอย่างนี้สแกนรูปทรงระดับบนสุดบนสไลด์แรก ข้ามออบเจ็กต์ที่เชื่อมโยง และเขียนไฟล์ที่ฝังแต่ละไฟล์ลงในไดเรกทอรีปัจจุบัน ดัชนีรูปทรงจะแยกไฟล์ที่มีส่วนขยายเดียวกัน
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
+{
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
+
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // อ่านข้อมูลวัตถุ OLE เป็นออบเจ็กต์ Workbook.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // แก้ไขข้อมูล workbook.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // เปลี่ยนข้อมูลวัตถุกรอบ OLE.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
     }
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
 }
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
 ```
 
-## **ฝังไฟล์ประเภทอื่นลงในสไลด์**
+## **รายการออบเจ็กต์ OLE ที่ฝังและเชื่อมโยง**
 
-นอกจากชาร์ต Excel แล้ว Aspose.Slides for .NET ยังอนุญาตให้คุณฝังไฟล์ประเภทอื่นลงในสไลด์ได้ เช่น HTML, PDF และ ZIP เมื่อผู้ใช้คลิกสองครั้งที่วัตถุที่แทรกไว้ ระบบจะเปิดไฟล์นั้นโดยอัตโนมัติในโปรแกรมที่เกี่ยวข้อง หรือแจ้งให้ผู้ใช้เลือกโปรแกรมที่เหมาะสมเพื่อเปิดไฟล์  
+คุณสมบัติ [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) ระบุประเภทออบเจ็กต์ OLE ที่เชื่อมโยงกับแอปพลิเคชัน ตัวอย่างเช่น `Word.Document.12` ระบุเอกสาร Word ส่วนขยายไฟล์ที่ฝังเป็นค่าที่แยกออกมา ProgID เพียงอย่างเดียวไม่สามารถยืนยันรูปแบบหรือความถูกต้องของข้อมูลที่จัดเก็บได้  
 
-โค้ด C# ด้านล่างนี้แสดงวิธีการฝัง HTML และ ZIP ลงในสไลด์:  
+ตัวอย่างนี้สแกนทุกสไลด์ใน `sample.pptx` และตาม [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) เข้าไปในกลุ่มซ้อนกัน สำหรับแต่ละ [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) จะพิมพ์หมายเลขสไลด์, [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/), และ ProgID ดั้งเดิม ProgID ที่ไม่คุ้นเคยจะแสดงตามที่จัดเก็บ ProgID ที่ว่างจะทำให้คอลัมน์สุดท้ายเป็นค่าว่าง ตัวอย่างอ่านเฉพาะข้อมูลเมตาโดยไม่สกัด, ไม่เปิด, หรือไม่ทำให้เนื้อหา OLE ทำงาน
 
-```c#
+```csharp
+using System;
 using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
 {
-    ISlide slide = presentation.Slides[0];
-
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
-
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    ReportObjects(slide.Shapes, slide.SlideNumber);
 }
-```
 
-## **ตั้งค่าประเภทไฟล์สำหรับวัตถุที่ฝัง**
-
-เมื่อทำงานกับงานนำเสนอ คุณอาจต้องการแทนที่วัตถุ OLE เก่าด้วยวัตถุใหม่ หรือแทนที่วัตถุ OLE ที่ไม่รองรับด้วยวัตถุที่รองรับ Aspose.Slides for .NET อนุญาตให้คุณตั้งค่าประเภทไฟล์สำหรับวัตถุที่ฝัง เพื่ออัปเดตข้อมูลกรอบ OLE หรือส่วนขยายของไฟล์  
-
-โค้ด C# ด้านล่างนี้แสดงวิธีตั้งค่าประเภทไฟล์สำหรับวัตถุ OLE ที่ฝังเป็น `zip`:  
-
-```c#
-using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // เปลี่ยนประเภทไฟล์เป็น ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **ตั้งค่าภาพไอคอนและชื่อเรื่องสำหรับวัตถุที่ฝัง**
-
-หลังจากฝังวัตถุ OLE ระบบจะเพิ่มตัวอย่างพรีวิวที่มีภาพไอคอนโดยอัตโนมัติ ตัวพรีวิวนี้คือสิ่งที่ผู้ใช้เห็นก่อนเข้าถึงหรือเปิดวัตถุ OLE หากคุณต้องการใช้ภาพและข้อความเฉพาะเป็นส่วนประกอบของพรีวิว คุณสามารถตั้งค่าภาพไอคอนและชื่อเรื่องได้ด้วย Aspose.Slides for .NET  
-
-โค้ด C# ด้านล่างนี้แสดงวิธีตั้งค่าภาพไอคอนและชื่อเรื่องสำหรับวัตถุที่ฝัง:  
-
-```c#
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // เพิ่มภาพลงในทรัพยากรของงานนำเสนอ.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // ตั้งชื่อเรื่องและภาพสำหรับพรีวิว OLE.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **ป้องกันการปรับขนาดและตำแหน่งของกรอบวัตถุ OLE**
-
-หลังจากคุณเพิ่มวัตถุ OLE ที่เชื่อมโยงลงในสไลด์เมื่อเปิดงานนำเสนอใน PowerPoint อาจมีข้อความแจ้งให้คุณอัปเดตลิงก์ หากคลิก “Update Links” ขนาดและตำแหน่งของกรอบวัตถุ OLE อาจเปลี่ยนไป เนื่องจาก PowerPoint อัปเดตข้อมูลจากวัตถุ OLE ที่เชื่อมโยงและรีเฟรชพรีวิว เพื่อป้องกันไม่ให้ PowerPoint ขออัปเดตข้อมูลของวัตถุ ให้ตั้งค่าคุณสมบัติ `UpdateAutomatic` ของอินเทอร์เฟซ [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) เป็น `false`:
-
-```cs
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // คงขนาดและตำแหน่งของกรอบวัตถุ OLE เมื่อ PowerPoint อัปเดตลิงก์.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **สกัดไฟล์ที่ฝังอยู่**
-
-Aspose.Slides for .NET อนุญาตให้คุณสกัดไฟล์ที่ฝังอยู่ในสไลด์เป็นวัตถุ OLE ได้ตามนี้:
-
-1. สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) ที่มีวัตถุ OLE ที่ต้องการสกัด  
-2. วนลูปผ่านรูปร่างทั้งหมดในงานนำเสนอและเข้าถึงรูปร่าง [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)  
-3. เข้าถึงข้อมูลของไฟล์ที่ฝังจากกรอบวัตถุ OLE และบันทึกลงดิสก์  
-
-โค้ด C# ด้านล่างนี้แสดงวิธีสกัดไฟล์ที่ฝังอยู่ในสไลด์เป็นวัตถุ OLE:  
-
-```c#
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    foreach (var shape in shapes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
-
-        if (oleFrame != null)
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
 ```
 
-## **คำถามที่พบบ่อย**
+## **FAQ**
 
-**เนื้อหา OLE จะถูกเรนเดอร์เมื่อส่งออกสไลด์เป็น PDF/ภาพหรือไม่?**
+**อะไรจะปรากฏเมื่อฉันส่งออกออบเจ็กต์ OLE เป็น PDF หรือรูปภาพ?**  
+การส่งออกจะแสดงไอคอนหรือภาพตัวอย่างที่มองเห็นบนสไลด์ เพื่อควบคุมลักษณะของมัน ให้ตั้งค่าตัวอย่างแบบกำหนดเองก่อนส่งออก หากต้องการรวมไฟล์ที่ฝังเป็นไฟล์แนบ PDF ให้เปิดใช้งาน [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) ตัวเลือกนี้ปิดใช้งานโดยค่าเริ่มต้น ดูที่ [Preserve Embedded OLE Files as PDF Attachments](/slides/th/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-สิ่งที่มองเห็นบนสไลด์คือไอคอน/ภาพแทน (พรีวิว) เท่านั้น เนื้อหา OLE แบบ “สด” จะไม่ถูกประมวลผลระหว่างการเรนเดอร์ หากต้องการให้แสดงผลตามที่คาดไว้ใน PDF ให้ตั้งค่าภาพพรีวิวของคุณเอง  
+**ฉันจะป้องกันการเปลี่ยนแปลงโดยบังเอิญของกรอบ OLE ใน PowerPoint ได้อย่างไร?**  
+ใช้ [shape-level locks](/slides/th/net/applying-protection-to-presentation/) เพื่อจำกัดการกระทำ เช่น การย้ายหรือปรับขนาดกรอบ
 
-เพื่อให้ไฟล์ที่ฝังยังคงเป็นไฟล์แนบใน PDF ให้ตั้งค่า [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) เป็น `true` ตัวเลือกนี้ปิดโดยค่าเริ่มต้น ดูตัวอย่างและวิธีตรวจสอบไฟล์แนบได้ที่ [Preserve Embedded OLE Files as PDF Attachments](/slides/th/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)
+**ทำไมออบเจ็กต์ Excel ที่เชื่อมโยงถึงย้ายหรือเปลี่ยนขนาดเมื่อฉันเปิดงานนำเสนอ?**  
+PowerPoint อาจรีเฟรชตัวอย่างโดยใช้ขนาดของช่วงใบงานที่เชื่อมโยง เพื่อให้ขนาดคงที่ ให้ปรับกรอบให้พอดีกับช่วงหรือปรับขนาดช่วงให้ตรงกับกรอบคงที่และให้ตัวอย่างที่ตรงกัน ดูที่ [Working Solution for Worksheet Resizing](/slides/th/net/working-solution-for-worksheet-resizing/).
 
-**ฉันจะล็อกวัตถุ OLE บนสไลด์เพื่อไม่ให้ผู้ใช้ย้ายหรือแก้ไขใน PowerPoint ได้อย่างไร?**
-
-ล็อกรูปร่าง: Aspose.Slides มี [shape-level locks](/slides/th/net/applying-protection-to-presentation/) ซึ่งไม่ได้เป็นการเข้ารหัส แต่ช่วยป้องกันการแก้ไขหรือย้ายโดยไม่ได้ตั้งใจ
-
-**ทำไมวัตถุ Excel ที่เชื่อมโยงถึง “กระเด้ง” หรือเปลี่ยนขนาดเมื่อเปิดงานนำเสนอ?**
-
-PowerPoint อาจรีเฟรชพรีวิวของ OLE ที่เชื่อมโยง เพื่อให้แสดงผลคงที่ ควรทำตามแนวทางใน [Working Solution for Worksheet Resizing](/slides/th/net/working-solution-for-worksheet-resizing/) เช่น ปรับกรอบให้พอดีกับช่วงข้อมูล หรือปรับสเกลช่วงให้เข้ากับกรอบคงที่และตั้งค่าภาพแทนที่เหมาะสม
-
-**เส้นทางสัมพันธ์สำหรับวัตถุ OLE ที่เชื่อมโยงจะถูกเก็บรักษาในรูปแบบ PPTX หรือไม่?**
-
-ใน PPTX ไม่มีข้อมูล “เส้นทางสัมพันธ์” — มีเพียงเส้นทางเต็มเท่านั้น เส้นทางสัมพันธ์พบได้ในรูปแบบ PPT เก่า สำหรับความพกพา ควรใช้เส้นทางเต็มที่เชื่อถือได้หรือ URI ที่เข้าถึงได้ หรือฝังไฟล์ไว้โดยตรง  
+**งานนำเสนอ PPTX สามารถจัดเก็บเส้นทางสัมพันธ์สำหรับออบเจ็กต์ OLE ที่เชื่อมโยงได้หรือไม่?**  
+เส้นทางสัมพันธ์มีให้ใช้เฉพาะในรูปแบบ PPT เก่าเท่านั้น สำหรับ PPTX ให้ใช้เส้นทางเต็มที่ผู้รับเข้าถึงได้หรือฝังไฟล์ในงานนำเสนอ

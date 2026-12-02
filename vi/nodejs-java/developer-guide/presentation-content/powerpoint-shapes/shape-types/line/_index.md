@@ -1,5 +1,5 @@
 ---
-title: Thêm Hình dạng Đường vào Bản trình bày trong JavaScript
+title: Thêm các hình đường vào bản trình chiếu trong JavaScript
 linktitle: Đường
 type: docs
 weight: 50
@@ -8,103 +8,126 @@ keywords:
 - đường
 - tạo đường
 - thêm đường
-- đường thẳng đơn
+- đường thẳng
 - cấu hình đường
 - tùy chỉnh đường
 - kiểu gạch
 - đầu mũi tên
 - PowerPoint
-- bản trình bày
+- bản trình chiếu
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Tìm hiểu cách thao tác định dạng đường trong các bản trình bày PowerPoint bằng JavaScript và Aspose.Slides cho Node.js. Khám phá các thuộc tính, phương thức và ví dụ."
+description: "Thêm các đường ngang và mũi tên vào các slide PowerPoint trong JavaScript bằng Aspose.Slides cho Node.js qua Java. Tùy chỉnh độ rộng đường, mẫu gạch, màu sắc và đầu mũi tên."
 ---
 ## **Tổng quan**
 
-Aspose.Slides cho phép bạn thêm các hình dạng đường vào các slide PowerPoint một cách lập trình. Bài viết này cho biết cách tạo một đường đơn giản và cách tùy chỉnh một đường sao cho nó hiển thị dưới dạng mũi tên.
+Aspose.Slides for Node.js via Java cho phép bạn vẽ các đường trên các slide PowerPoint và định dạng chúng bằng JavaScript. Các ví dụ dưới đây sử dụng cùng một đường ngang để hiển thị cách đặt vị trí và độ dài của nó và cách nét vẽ và đầu mũi tên thay đổi giao diện.
 
-Bạn sẽ học cách thêm một hình dạng đường vào slide, điều chỉnh giao diện trực quan của nó và lưu bản trình bày đã cập nhật. Các ví dụ tập trung vào các cài đặt định dạng đường thực tế như kiểu, độ rộng, mẫu gạch, tùy chọn đầu mũi tên và màu nền.
+## **Tạo một Đường Thẳng Đơn Giản**
 
-## **Tạo Đường Thẳng Đơn Giản**
-
-Để thêm một đường thẳng đơn giản vào slide đã chọn của bản trình bày, vui lòng thực hiện các bước sau:
-
-- Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/Presentation).
-- Lấy tham chiếu của một slide bằng cách sử dụng chỉ mục của nó.
-- Thêm một AutoShape loại Line bằng cách sử dụng phương thức [addAutoShape](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) được cung cấp bởi đối tượng [ShapeCollection](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/ShapeCollection).
-- Ghi bản trình bày đã chỉnh sửa dưới dạng tệp PPTX.
-
-Trong ví dụ dưới đây, chúng tôi đã thêm một đường vào slide đầu tiên của bản trình bày.
+Sử dụng [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) với [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) để vẽ một đường trên slide đầu tiên. Đường bắt đầu cách cạnh trái 50 điểm và cách mép trên 150 điểm. Độ rộng 300 điểm và chiều cao bằng không khiến nó kéo dài theo chiều ngang sang phải.
 
 ```javascript
-// Khởi tạo lớp PresentationEx đại diện cho tệp PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // Lấy slide đầu tiên
-    var sld = pres.getSlides().get_Item(0);
-    // Thêm một AutoShape loại đường
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Ghi PPTX ra đĩa
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **Tạo Đường Hình Mũi Tên**
+## **Tạo một Đường Hình Mũi Tên**
 
-Aspose.Slides for Node.js via Java cũng cho phép các nhà phát triển cấu hình một số thuộc tính của đường để làm cho nó trông hấp dẫn hơn. Hãy thử cấu hình một vài thuộc tính của đường để nó trông giống như một mũi tên. Vui lòng thực hiện các bước sau:
-
-- Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/Presentation).
-- Lấy tham chiếu của một slide bằng cách sử dụng chỉ mục của nó.
-- Thêm một AutoShape loại Line bằng cách sử dụng phương thức [addAutoShape](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) được cung cấp bởi đối tượng [ShapeCollection](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/ShapeCollection).
-- Đặt [Line Style](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/LineStyle) thành một trong các kiểu được Aspose.Slides for Node.js via Java cung cấp.
-- Đặt độ rộng của đường.
-- Đặt [Dash Style](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/LineDashStyle) của đường thành một trong các kiểu được Aspose.Slides for Node.js via Java cung cấp.
-- Đặt [Arrow Head Style](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/LineArrowheadStyle) và [Length](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/LineArrowheadLength) của điểm bắt đầu của đường.
-- Đặt [Arrow Head Style](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/LineArrowheadStyle) và [Length](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/LineArrowheadLength) của điểm kết thúc của đường.
-- Ghi bản trình bày đã chỉnh sửa dưới dạng tệp PPTX.
+Sử dụng [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) để tạo kiểu cho đường và đặt các điểm cuối một cách độc lập. Trong ví dụ này, một hình bầu dục ngắn đánh dấu đầu bên trái và một đầu mũi tên tam giác dài chỉ về phía phải. Đường viền màu nâu đỏ rộng 10 điểm, với một sọc dày giữa hai sọc mỏng và mẫu gạch-dấu chấm lặp lại.
 
 ```javascript
-// Khởi tạo lớp PresentationEx đại diện cho tệp PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // Lấy slide đầu tiên
-    var sld = pres.getSlides().get_Item(0);
-    // Thêm một AutoShape loại đường
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Áp dụng một số định dạng cho đường
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // Ghi PPTX ra đĩa
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **So Sánh Độ Rộng Đầu Mũi Tên**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) đặt độ dày của đường tính bằng điểm. Ở mỗi đầu, kiểu đầu mũi tên quyết định hình dạng, độ dài đặt kích thước dọc theo đường, và độ rộng đặt kích thước ngang qua đường. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) và [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) mỗi cái lấy một kích thước tương đối đã định nghĩa trước từ [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, hoặc `Wide`. Chọn một kiểu đầu mũi tên có thể hiển thị ở mỗi đầu mà bạn muốn định dạng. Với `None`, thiết lập độ rộng không có ảnh hưởng hiển thị ở đầu đó.
+
+Ví dụ này vẽ bốn đường 6 điểm với đầu mũi tên tam giác chiều dài trung bình. Chỉ độ rộng của đầu mũi tên thay đổi. Đường cuối cùng kết hợp một đầu mũi tên bắt đầu hẹp với một đầu mũi tên kết thúc rộng.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Từ trên xuống dưới, PowerPoint hiển thị hai đầu mũi tên hẹp, hai đầu mũi tên trung bình, hai đầu mũi tên rộng, và một đầu mũi tên trái hẹp kết hợp với một đầu mũi tên phải rộng.
+
+![Bốn đường ngang có độ dày bằng nhau với các độ rộng đầu mũi tên bắt đầu và kết thúc khác nhau](arrowhead-widths.png)
 
 ## **Câu hỏi thường gặp**
 
-**Tôi có thể chuyển một đường thường thành kết nối để nó "bám" vào các hình dạng không?**
+**Làm sao để một đường vẫn gắn vào các hình khi chúng di chuyển?**
 
-Không. Một đường thường (một [AutoShape](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/autoshape/) loại [Line](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/shapetype/)) không tự động trở thành kết nối. Để làm cho nó bám vào các hình dạng, hãy sử dụng loại [Connector](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/connector/) chuyên dụng và các [corresponding APIs](/slides/vi/nodejs-java/connector/) cho việc kết nối.
+Sử dụng một [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) và [gắn các điểm cuối của nó vào các hình](/slides/vi/nodejs-java/connector/). Một đường thẳng đơn giản sẽ giữ vị trí khi các hình di chuyển.
 
-**Tôi nên làm gì nếu các thuộc tính của một đường được kế thừa từ theme và khó xác định giá trị cuối cùng?**
+**Làm sao tôi có thể đọc định dạng đường mà PowerPoint hiển thị khi một đường thừa kế cài đặt chủ đề?**
 
-[Đọc các thuộc tính hiệu quả](/slides/vi/nodejs-java/shape-effective-properties/) qua các lớp `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` — những lớp này đã tính tới việc kế thừa và các kiểu theme.
+Đọc các [các thuộc tính hiệu quả](/slides/vi/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) cung cấp cho bạn các cài đặt nét vẽ đã được giải quyết, và `LineFillFormatEffectiveData` cung cấp các cài đặt nền đã được giải quyết.
 
-**Tôi có thể khóa một đường để ngăn việc chỉnh sửa (di chuyển, thay đổi kích thước) không?**
+**Tôi có thể ngăn người dùng di chuyển hoặc thay đổi kích thước một đường không?**
 
-Có. Các hình dạng cung cấp [lock objects](https://reference.aspose.com/slides/vi/nodejs-java/aspose.slides/autoshape/getautoshapelock/) cho phép bạn ngăn các thao tác chỉnh sửa.
+Có. Sử dụng [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) để [khóa việc di chuyển, thay đổi kích thước, hoặc cả hai](/slides/vi/nodejs-java/applying-protection-to-presentation/).

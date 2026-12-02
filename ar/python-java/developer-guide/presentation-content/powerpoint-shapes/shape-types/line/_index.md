@@ -9,32 +9,23 @@ keywords:
 - إنشاء خط
 - إضافة خط
 - خط عادي
-- تهيئة خط
+- تكوين خط
 - تخصيص خط
-- نمط الشرط
-- رأس السهم
+- نمط شطري
+- رأس سهم
 - PowerPoint
 - عرض تقديمي
 - Python
 - Aspose.Slides
-description: "تعلم كيفية تعديل تنسيق الخط في عروض PowerPoint التقديمية باستخدام Aspose.Slides لـ Python عبر Java. اكتشف الخصائص والطرق والأمثلة."
+description: "إضافة خطوط أفقية وأسهم إلى شرائح PowerPoint باستخدام Python مع Aspose.Slides for Python عبر Java. تخصيص عرض الخط، أنماط الشطري، الألوان، ورؤوس الأسهم."
 ---
 ## **نظرة عامة**
 
-تسمح لك Aspose.Slides بإضافة أشكال الخط إلى شرائح PowerPoint برمجيًا. يوضح هذا المقال كيفية إنشاء خط بسيط وكيفية تخصيص الخط ليظهر كسهم.
-
-ستتعلم كيفية إضافة شكل خط إلى شريحة، وضبط مظهره البصري، وحفظ العرض التقديمي المحدث. تركز الأمثلة على إعدادات تنسيق الخط العملية مثل النمط، العرض، نمط الشرط، خيارات رأس السهم، ولون التعبئة.
+تتيح لك Aspose.Slides for Python عبر Java رسم خطوط على شرائح PowerPoint وتنسيقها بلغة Python. تستخدم الأمثلة أدناه نفس الخط الأفقي لتوضيح كيفية تحديد موقعه وطوله، وكيفية تغيير شكله عبر الحد ورؤوس السهام.
 
 ## **إنشاء خط عادي**
 
-لإضافة خط بسيط إلى شريحة مختارة من العرض التقديمي، اتبع الخطوات التالية:
-
-- إنشاء كائن من الفئة [Presentation](https://reference.aspose.com/slides/ar/python-java/aspose.slides/presentation/).
-- احصل على مرجع إلى شريحة حسب فهرسها.
-- أضف شكل خط باستخدام الطريقة [addAutoShape](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shapecollection/#addAutoShape) لكائن [ShapeCollection](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shapecollection/).
-- احفظ العرض التقديمي المعدل كملف PPTX.
-
-المثال التالي يضيف خطًا إلى الشريحة الأولى من العرض التقديمي:
+استخدم [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) مع [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) لرسم خط على الشريحة الأولى. يبدأ الخط على بعد 50 نقطة من الحافة اليسرى و150 نقطة من الأعلى. عرض قدره 300 نقطة وارتفاع صفر يجعل الخط يمتد أفقيًا إلى اليمين.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# إنشاء كائن من فئة Presentation التي تمثل ملف PPTX.
 presentation = Presentation()
 try:
-    # احصل على الشريحة الأولى.
     slide = presentation.getSlides().get_Item(0)
 
-    # أضف شكل خط.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # اكتب ملف PPTX إلى القرص.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
 ## **إنشاء خط على شكل سهم**
 
-تسمح Aspose.Slides for Python via Java أيضًا للمطورين بتكوين خصائص الخط لجعل الخط أكثر جاذبية. لتكوين خط يبدو كسهم، اتبع الخطوات التالية:
-
-- إنشاء كائن من الفئة [Presentation](https://reference.aspose.com/slides/ar/python-java/aspose.slides/presentation/).
-- احصل على مرجع إلى شريحة حسب فهرسها.
-- أضف شكل خط باستخدام الطريقة [addAutoShape](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shapecollection/#addAutoShape) لكائن [ShapeCollection](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shapecollection/).
-- حدد [نمط الخط](https://reference.aspose.com/slides/ar/python-java/aspose.slides/linestyle/) إلى أحد الأنماط التي توفرها Aspose.Slides for Python via Java.
-- حدد عرض الخط.
-- حدد [نمط الشرط](https://reference.aspose.com/slides/ar/python-java/aspose.slides/linedashstyle/) إلى أحد الأنماط التي توفرها Aspose.Slides for Python via Java.
-- حدد [نمط رأس السهم](https://reference.aspose.com/slides/ar/python-java/aspose.slides/linearrowheadstyle/) و[الطول](https://reference.aspose.com/slides/ar/python-java/aspose.slides/linearrowheadlength/) في بداية الخط.
-- حدد [نمط رأس السهم](https://reference.aspose.com/slides/ar/python-java/aspose.slides/linearrowheadstyle/) و[الطول](https://reference.aspose.com/slides/ar/python-java/aspose.slides/linearrowheadlength/) في نهاية الخط.
-- احفظ العرض التقديمي المعدل كملف PPTX.
+استخدم [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) لتنسيق الخط وتعيين نقاط نهايته بشكل مستقل. في هذا المثال، يحدد شكل بيضاوي قصير الطرف الأيسر وسهم مثلثي طويل يشير إلى اليمين. الحد لون أحمر غامق بعرض 10 نقاط، مع شريط سميك بين شريطين رفيعين ونمط نقط‑شرطة متكرر.
 
 ```python
 import jpype
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# إنشاء كائن من فئة Presentation التي تمثل ملف PPTX.
 presentation = Presentation()
 try:
-    # احصل على الشريحة الأولى.
     slide = presentation.getSlides().get_Item(0)
 
-    # أضف شكل خط.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # تطبيق تنسيق على الخط.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # كتابة ملف PPTX إلى القرص.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+## **مقارنة عرض رؤوس السهام**
+
+تقوم الدالة [setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) بتعيين سمك الخط بالنقاط. في كل طرف، يحدد نمط رأس السهم الشكل، وتحدد الطول حجمه على طول الخط، بينما يحدد العرض حجمه عبر الخط. تستقبل الدالتان [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) و[setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) حجمًا نسبيًا محددًا مسبقًا من [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`، `Medium` أو `Wide`. اختر نمط رأس سهم مرئي لكل طرف تريد تنسيقه. عند اختيار `None`، لا يكون لإعداد العرض أي تأثير مرئي على ذلك الطرف.
+
+ترسم هذه العينة أربعة خطوط بسمك 6 نقاط مع رؤوس سهام مثلثية متوسطة الطول. تتغير فقط عرض رؤوس السهام. يجمع الخط الأخير رأس سهم بداية ضيق مع رأس سهم نهاية عريض.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+من أعلى إلى أسفل، يعرض PowerPoint رأسين سهميين ضيقين، رأسين متوسطين، رأسين عريضين، ورأس سهم أيسر ضيق مقترن برأس سهم أيمن عريض.
+
+![أربعة خطوط أفقية بسماكة متساوية وعرض مختلف لرؤوس السهام في البداية والنهاية](arrowhead-widths.png)
+
 ## **الأسئلة المتكررة**
 
-**هل يمكنني تحويل خط عادي إلى موصل بحيث "يلتقط" الأشكال؟**
+**كيف يمكنني جعل الخط يظل مرتبطًا بالأشكال عندما تتحرك؟**
 
-لا. الخط العادي (وهو [AutoShape](https://reference.aspose.com/slides/ar/python-java/aspose.slides/autoshape/) من النوع [Line](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shapetype/)) لا يتحول تلقائيًا إلى موصل. لجعله يلتقط الأشكال، استخدم النوع المخصص [Connector](https://reference.aspose.com/slides/ar/python-java/aspose.slides/connector/) والـ[APIs المقابلة](/slides/ar/python-java/connector/) للاتصالات.
+استخدم [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) و[إرفاق نقاط نهايته بالأشكال](/slides/ar/python-java/connector/). يبقى الخط العادي في مكانه عندما تتحرك الأشكال.
 
-**ماذا أفعل إذا كانت خصائص الخط موروثة من السمة ومن الصعب تحديد القيم النهائية؟**
+**كيف يمكنني قراءة تنسيق الخط الذي يعرضه PowerPoint عندما يرث الخط إعدادات النسق؟**
 
-اقرأ [الخصائص الفعلية](/slides/ar/python-java/shape-effective-properties/) للخط وتعبئته — هذه بالفعل تأخذ في الاعتبار الوراثة وأنماط السمة.
+اقرأ [الخصائص الفعّالة](/slides/ar/python-java/shape-effective-properties/). تُعيد الدالة [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) إعدادات الحد المحسوبة، بما في ذلك إعدادات التعبئة الفعّالة.
 
-**هل يمكنني قفل الخط ضد التعديل (النقل، تغيير الحجم)؟**
+**هل يمكنني منع المستخدمين من تحريك أو تغيير حجم الخط؟**
 
-نعم. توفر الأشكال [كائنات القفل](https://reference.aspose.com/slides/ar/python-java/aspose.slides/autoshape/#getAutoShapeLock) التي تسمح لك [بحظر عمليات التعديل](/slides/ar/python-java/applying-protection-to-presentation/).
+نعم. استخدم [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) لـ[قفل التحريك أو تغيير الحجم أو كلاهما](/slides/ar/python-java/applying-protection-to-presentation/).

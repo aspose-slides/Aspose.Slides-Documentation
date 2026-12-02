@@ -1,5 +1,5 @@
 ---
-title: 使用 JavaScript 在演示文稿中管理 OLE
+title: 使用 JavaScript 管理演示文稿中的 OLE 对象
 linktitle: 管理 OLE
 type: docs
 weight: 40
@@ -26,292 +26,396 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "使用 Aspose.Slides for Node.js via Java 优化 PowerPoint 和 OpenDocument 文件中的 OLE 对象管理。无缝嵌入、更新和导出 OLE 内容。"
+description: "使用 Aspose.Slides for Node.js via Java 将文件嵌入、链接 Excel 工作簿、更新 OLE 预览，并从 PowerPoint 演示文稿中提取嵌入的文件。"
 ---
+## **介绍**
 
-{{% alert color="primary" %}} 
-OLE（Object Linking & Embedding）是 Microsoft 技术，允许在一个应用程序中创建的数据和对象通过链接或嵌入放置到另一个应用程序中。 
-{{% /alert %}} 
+对象链接和嵌入 (OLE) 允许 PowerPoint 幻灯片包含在其他应用程序中创建的对象，例如来自 Excel 工作簿的图表。嵌入对象将其数据存储在演示文稿中。链接对象引用外部文件。
 
-考虑一个在 MS Excel 中创建的图表。该图表随后被放置在 PowerPoint 幻灯片中。该 Excel 图表被视为 OLE 对象。 
+PowerPoint 可以将对象显示为图标或显示其内容的预览。双击对象时，在关联的应用程序可用时会激活以进行编辑。[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) 将嵌入和链接的对象都表示为 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/)。
 
-- OLE 对象可能以图标形式出现。在这种情况下，双击图标时，图表会在其关联的应用程序（Excel）中打开，或者系统会提示您选择用于打开或编辑对象的应用程序。 
-- OLE 对象也可能直接显示其实际内容，例如图表的内容。这时，图表在 PowerPoint 中被激活，图表界面加载，您可以在 PowerPoint 中修改图表的数据。 
+## **向幻灯片添加 OLE 对象框**
 
-[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) 允许您将 OLE 对象插入到幻灯片中，作为 OLE 对象框 ([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame))。 
+要嵌入包含图表的 Excel 工作簿，将工作簿字节和 `xlsx` 扩展名传递给 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/)。该扩展名标识文件类型，以便 PowerPoint 可以选择关联的应用程序。在本示例中，[addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 将工作簿放置在第一张幻灯片上，并将框的大小调整为覆盖整张幻灯片。
 
-## **将 OLE 对象框添加到幻灯片**
-
-假设您已经在 Microsoft Excel 中创建了图表，并希望使用 Aspose.Slides for Node.js via Java 将其作为 OLE 对象框嵌入到幻灯片中，您可以按下面的方式操作：
-
-1. 创建一个 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 类的实例。  
-2. 通过索引获取幻灯片的引用。  
-3. 将 Excel 文件读取为字节数组。  
-4. 将包含字节数组和 OLE 对象其他信息的 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) 添加到幻灯片。  
-5. 将修改后的演示文稿写入为 PPTX 文件。  
-
-在下面的示例中，我们使用 Aspose.Slides for Node.js via Java 将 Excel 文件中的图表添加为 OLE 对象框。  
-**注意** [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo) 构造函数接受可嵌入对象的扩展名作为第二个参数。该扩展名使 PowerPoint 能够正确解释文件类型并选择合适的应用程序打开此 OLE 对象。  
 ```javascript
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
-
 
 ### **添加链接的 OLE 对象框**
 
-Aspose.Slides for Node.js via Java 允许您添加一个不嵌入数据、仅包含文件链接的 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)。  
+链接重载的 [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 接受 OLE 类标识符和源文件路径。此处，`Excel.Sheet.12` 标识 Excel 工作簿。示例在第一张幻灯片上放置一个 200 × 150 点的框，距顶部和左侧各 20 点。工作簿必须保持在存储的路径可访问，以便 PowerPoint 打开它。
 
 ```javascript
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const path = require("path");
 
-// 添加一个带有链接的 Excel 文件的 OLE 对象框。
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
-
 
 ## **访问 OLE 对象框**
 
-如果 OLE 对象已经嵌入到幻灯片中，您可以通过以下方式轻松找到或访问它：
+使用 [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) 读取嵌入 OLE 框中存储的文件。此示例检查第一张幻灯片上的第一个形状，并在有嵌入数据时打印文件扩展名和字节计数。
 
-1. 通过创建一个 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 类的实例来加载包含嵌入 OLE 对象的演示文稿。  
-2. 使用索引获取幻灯片的引用。  
-3. 访问 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) 形状。示例中使用的是先前创建的 PPTX，第一张幻灯片上只有一个形状。  
-4. 一旦访问到 OLE 对象框，您可以对其执行任何操作。  
-
-在下面的示例中，访问了一个 OLE 对象框（嵌入在幻灯片中的 Excel 图表对象）及其文件数据。  
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // 获取嵌入的文件数据。
-    // 获取嵌入文件的扩展名。
-    // ...
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
 }
 ```
-
 
 ### **访问链接的 OLE 对象框属性**
 
-Aspose.Slides 允许您访问链接的 OLE 对象框属性。  
+对于链接的框，[isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) 返回 true，且 [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) 标识源文件。示例打印第一张幻灯片上第一个形状的存储路径。PPT 演示文稿还可以存储相对路径，示例使用 [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) 读取并在可用时打印。
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    // 检查 OLE 对象是否为链接。
-    if (oleFrame.isObjectLink()) {
-        // 打印链接文件的完整路径。
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // 打印链接文件的相对路径（如果存在）。
-        // 仅 PPT 演示文稿可以包含相对路径。
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
     }
+
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
 }
-
-presentation.dispose();
 ```
-
 
 ## **更改 OLE 对象数据**
 
-{{% alert color="primary" %}} 
-在本节中，下面的代码示例使用 [Aspose.Cells for Java](/cells/java/)。 
-{{% /alert %}} 
+{{% alert color="info" title="Note" %}}
+此示例使用 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) 编辑嵌入的工作簿。将 Aspose.Cells JAR 放在工作目录中，命名为 `aspose-cells.jar`，以便示例在加载 Aspose.Slides 之前将其添加到类路径。
+{{% /alert %}}
 
-如果 OLE 对象已经嵌入到幻灯片中，您可以通过以下方式轻松访问该对象并修改其数据：
+示例期望在第一张幻灯片的第一个形状中有一个嵌入的 XLSX 工作簿。它从内存中打开工作簿，向第一个工作表的单元格 E1:E4 写入标签和三个数值，并以 XLSX 格式将工作簿保存回内存。[setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) 替换框中存储的数据，使编辑后的单元格在打开嵌入的工作簿时可用。
 
-1. 通过创建一个 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 类的实例来加载包含嵌入 OLE 对象的演示文稿。  
-2. 通过索引获取幻灯片的引用。  
-3. 访问 OLE 对象框形状。示例中使用的是先前创建的 PPTX，第一张幻灯片上只有一个形状。  
-4. 一旦访问到 OLE 对象框，您可以对其执行任何操作。  
-5. 创建一个 `Workbook` 对象并访问 OLE 数据。  
-6. 访问所需的 `Worksheet` 并修改数据。  
-7. 将更新后的 `Workbook` 保存到流中。  
-8. 从流中更改 OLE 对象的数据。  
-
-在下面的示例中，访问了一个 OLE 对象框（嵌入在幻灯片中的 Excel 图表对象），并修改其文件数据以更新图表数据。  
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", oleFrame.getEmbeddedData().getEmbeddedFileData());
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // 将 OLE 对象数据读取为 Workbook 对象。
-    var workbook = java.newInstanceSync("Workbook", oleStream);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    // 修改工作簿数据。
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    var fileOptions = java.newInstanceSync("OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    // 更改 OLE 框对象数据。
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
-
 
 ## **在幻灯片中嵌入其他文件类型**
 
-除了 Excel 图表外，Aspose.Slides for Node.js via Java 还允许您将其他类型的文件嵌入到幻灯片中。例如，您可以插入 HTML、PDF 和 ZIP 文件作为对象。用户双击插入的对象时，它会自动在相应的程序中打开，或提示用户选择合适的程序打开。  
+您还可以嵌入 HTML 文档、PDF 和 ZIP 存档。此示例使用 [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 将 HTML 文档和 ZIP 存档分别放置在第一张幻灯片的不同框中。使用 `true` 调用 [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) 可将每个文件显示为图标，读者可以双击打开关联的应用程序。
 
 ```javascript
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
+## **为嵌入对象设置文件类型**
 
-## **设置嵌入对象的文件类型**
-
-在处理演示文稿时，您可能需要将旧的 OLE 对象替换为新的，或将不受支持的 OLE 对象替换为受支持的对象。Aspose.Slides for Node.js via Java 允许您为嵌入对象设置文件类型，从而更新 OLE 框的数据或其扩展名。  
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) 中的扩展名描述提供字节的格式。如果第一张幻灯片的第一个形状已经包含一个扩展名错误的 ZIP 存档，使用 [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) 可纠正其类型。示例打印当前扩展名，并使用 `zip` 扩展名保存相同的存档字节。
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-console.log("Current embedded file extension is:", fileExtension);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// Change the file type to ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
-
 
 ## **为嵌入对象设置图标图像和标题**
 
-嵌入 OLE 对象后，会自动添加由图标图像组成的预览。该预览是用户在访问或打开 OLE 对象之前看到的内容。如果您想在预览中使用特定的图像和文字，可以使用 Aspose.Slides for Node.js via Java 设置图标图像和标题。  
+要自定义嵌入对象的图标，使用 [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) 返回的图片格式从演示文稿的图像集合中分配图像，并使用 [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) 设置标题。示例对第一张幻灯片的第一个形状使用 PNG 图像，并使用 `true` 调用 [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) 显示图标和标题。
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-// 添加图像到演示文稿资源。
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// 为 OLE 预览设置标题和图像。
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
-```
-
-
-## **防止 OLE 对象框被调整大小和重新定位**
-
-在演示文稿幻灯片中添加链接的 OLE 对象后，打开 PowerPoint 时可能会出现提示更新链接的消息。单击 “Update Links” 按钮可能会改变 OLE 对象框的大小和位置，因为 PowerPoint 会从链接的 OLE 对象更新数据并刷新对象预览。要阻止 PowerPoint 提示更新对象数据，请使用 `setUpdateAutomatic` 方法，将 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) 类的该属性设置为 `false`：  
-```javascript
-oleFrame.setUpdateAutomatic(false);
-```
-
-
-## **提取嵌入的文件**
-
-Aspose.Slides for Node.js via Java 允许您按以下方式提取嵌入在幻灯片中的 OLE 对象文件：
-
-1. 创建包含要提取的 OLE 对象的 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 类实例。  
-2. 遍历演示文稿中的所有形状，访问其中的 [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe) 形状。  
-3. 从 OLE 对象框中获取嵌入文件的数据并写入磁盘。  
-
-```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
-
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
-
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
+## **防止 OLE 对象框被重新调整大小和重新定位**
+
+当 PowerPoint 刷新链接对象的预览时，框可能会移动或改变大小。使用 `false` 调用 [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 可请求手动更新该链接。示例在链接的 OLE 框为第一张幻灯片的第一个形状时应用此设置。
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **提取嵌入文件**
+
+读取 [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) 可提取原始字节，使用 [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) 为输出命名。此示例扫描第一张幻灯片的顶层形状，跳过链接对象，并将每个嵌入文件写入当前目录。形状索引用于区分具有相同扩展名的文件。
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
+
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
+
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
+    }
+
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **列出嵌入和链接的 OLE 对象**
+
+[getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) 方法标识与应用程序关联的 OLE 对象类型。例如，`Word.Document.12` 标识 Word 文档。嵌入文件的扩展名是单独的值。仅凭 ProgID 无法确认存储数据的格式或有效性。
+
+示例扫描 `sample.pptx` 中的每张幻灯片，并使用 [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) 进入嵌套组。对于每个 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/)，它打印幻灯片号、[shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName)、[isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) 和原始 ProgID。未知的 ProgID 原样显示。空的 ProgID 则在最后一列留空。示例仅读取元数据，不提取、打开或激活 OLE 内容。
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
+
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
 ## **常见问题**
 
-**在导出幻灯片为 PDF/图像时，OLE 内容会被渲染吗？**  
-幻灯片上可见的内容会被渲染——即图标/替代图像（预览）。“实时” OLE 内容在渲染过程中不会执行。如有需要，可自行设置预览图像，以确保导出 PDF 时的预期外观。  
+**导出 OLE 对象为 PDF 或图像时会出现什么？**
 
-**如何锁定幻灯片上的 OLE 对象，使用户在 PowerPoint 中无法移动或编辑它？**  
-锁定形状：Aspose.Slides 提供形状级别的锁定功能。这不是加密，但可以有效防止意外编辑和移动。  
+导出显示幻灯片上可见的图标或预览图像。要控制其外观，请在导出前设置自定义预览。要将嵌入文件作为 PDF 附件包含，使用 [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) 并传入 `true`。此选项默认关闭。参见 [将嵌入的 OLE 文件保留为 PDF 附件](/slides/zh/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
 
-**在 PPTX 格式中，链接的 OLE 对象的相对路径会被保留吗？**  
-在 PPTX 中不存在 “相对路径” 信息，仅保存完整路径。相对路径信息仅在旧的 PPT 格式中出现。为实现可移植性，建议使用可靠的绝对路径/可访问的 URI 或直接嵌入对象。
+**如何防止在 PowerPoint 中意外更改 OLE 框？**
+
+应用 [shape-level locks](/slides/zh/nodejs-java/applying-protection-to-presentation/) 可限制移动或调整框大小等操作。
+
+**为什么打开演示文稿时链接的 Excel 对象会移动或改变大小？**
+
+PowerPoint 可能使用链接工作表范围的尺寸刷新预览。为保持尺寸一致，请将框适配到范围，或将范围缩放到固定框并提供匹配的预览。参见 [工作表调整大小的解决方案](/slides/zh/nodejs-java/working-solution-for-worksheet-resizing/)。
+
+**PPTX 演示文稿可以存储链接 OLE 对象的相对路径吗？**
+
+相对路径仅在旧的 PPT 格式中可用。对于 PPTX，请使用收件人可以访问的完整路径，或将文件嵌入到演示文稿中。

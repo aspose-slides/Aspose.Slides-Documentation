@@ -1,345 +1,325 @@
 ---
-title: "إدارة OLE في العروض التقديمية باستخدام Python"
-linktitle: "إدارة OLE"
+title: إدارة كائنات OLE في العروض التقديمية باستخدام Python
+linktitle: إدارة OLE
 type: docs
 weight: 40
 url: /ar/python-net/manage-ole/
 keywords:
-- "كائن OLE"
-- "ربط وتضمين الكائنات"
-- "إضافة OLE"
-- "تضمين OLE"
-- "إضافة كائن"
-- "تضمين كائن"
-- "إضافة ملف"
-- "تضمين ملف"
-- "كائن مرتبط"
-- "ملف مرتبط"
-- "تغيير OLE"
-- "أيقونة OLE"
-- "عنوان OLE"
-- "استخراج OLE"
-- "استخراج كائن"
-- "استخراج ملف"
-- "PowerPoint"
-- "عرض تقديمي"
-- "Python"
-- "Aspose.Slides"
-description: "تحسين إدارة كائنات OLE في ملفات PowerPoint و OpenDocument باستخدام Aspose.Slides للـ Python عبر .NET. قم بتضمين المحتوى وتحديثه وتصديره بسلاسة."
+- كائن OLE
+- ربط وتضمين الكائنات
+- إضافة OLE
+- تضمين OLE
+- إضافة كائن
+- تضمين كائن
+- إضافة ملف
+- تضمين ملف
+- كائن مرتبط
+- ملف مرتبط
+- تعديل OLE
+- أيقونة OLE
+- عنوان OLE
+- استخراج OLE
+- استخراج كائن
+- استخراج ملف
+- PowerPoint
+- عرض تقديمي
+- Python
+- Aspose.Slides
+description: "تضمين الملفات، ربط مصنفات Excel، تحديث معاينات OLE، واستخراج الملفات المضمنة من عروض PowerPoint التقديمية باستخدام Aspose.Slides للـ Python عبر .NET."
 ---
 ## **المقدمة**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) يتيح لشفرة PowerPoint أن تحتوي على كائن تم إنشاؤه في تطبيق آخر، مثل مخطط من مصنف Excel. الكائن المضمن يخزن بياناته في العرض التقديمي. الكائن المرتبط يشير إلى ملف خارجي.
 
-**OLE (Object Linking & Embedding)** هي تقنية من مايكروسوفت تتيح ربط أو تضمين البيانات والكائنات التي تم إنشاؤها في تطبيق واحد داخل تطبيق آخر.
+يمكن لـ PowerPoint عرض الكائن كأيقونة أو إظهار معاينة لمحتوياته. النقر المزدوج على الكائن يُفعّله للتعديل عندما يكون التطبيق المرتبط متاحًا. يمثّل [Aspose.Slides for Python via .NET](https://products.aspose.com/slides/python-net/) كلًا من الكائنات المضمنة والمرتبطة كـ [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}}
+## **إضافة إطارات كائن OLE إلى الشرائح**
 
-على سبيل المثال، المخطط الذي تم إنشاؤه في Microsoft Excel وتم وضعه في شريحة PowerPoint هو كائن OLE.
+لإدراج مصنف Excel يحتوي على مخطط، مرّر بايتات المصنف والامتداد `xlsx` إلى [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/). يحدد الامتداد نوع الملف بحيث يمكن لـ PowerPoint اختيار التطبيق المرتبط. في هذا المثال، تقوم [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) بوضع المصنف على الشريحة الأولى وتحديد حجم الإطار لتغطية الشريحة.
 
-- قد يظهر كائن OLE على شكل أيقونة. يؤدي النقر المزدوج على الأيقونة إلى فتح الكائن في التطبيق المرتبط به (مثال، Excel) أو يطلب منك اختيار تطبيق لفتح الكائن أو تحريره.
-- قد يعرض كائن OLE محتواه (مثال، مخطط). في هذه الحالة، يقوم PowerPoint بتنشيط الكائن المضمن، يحمل واجهة المخطط، ويتيح لك تحرير بيانات المخطط داخل PowerPoint.
+```python
+from pathlib import Path
 
-تتيح لك Aspose.Slides للـ Python إدراج كائنات OLE في الشرائح كإطارات كائن OLE ([OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)).
-
-## **إضافة كائنات OLE إلى الشرائح**
-
-إذا قمت بإنشاء مخطط في Microsoft Excel وتريد تضمينه في شريحة كإطار كائن OLE باستخدام Aspose.Slides للـ Python، فاتبع الخطوات التالية:
-
-1. أنشئ كائنًا من الفئة [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) .
-2. احصل على مرجع إلى الشريحة عن طريق فهرستها.
-3. اقرأ ملف Excel إلى مصفوفة بايت.
-4. أضف [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) إلى الشريحة، مع توفير مصفوفة البايت وتفاصيل أخرى لكائن OLE.
-5. احفظ العرض المعدل كملف PPTX.
-
-في المثال أدناه، يتم تضمين مخطط من ملف Excel في شريحة كـ [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/).
-
-**ملاحظة:** يأخذ المُنشئ [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) امتداد ملف الكائن القابل للتضمين كمعامل ثاني. يستخدم PowerPoint هذا الامتداد لتحديد نوع الملف واختيار التطبيق المناسب لفتح كائن OLE.
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
     slide_size = presentation.slide_size.size
-    slide = presentation.slides[0]
 
-    # إعداد البيانات لكائن OLE.
-    with open("book.xlsx", "rb") as file_stream:
-        file_data = file_stream.read()
-        data_info = slides.dom.ole.OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # إضافة إطار كائن OLE إلى الشريحة.
-    ole_frame = slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data_info)
+    file_bytes = Path("book.xlsx").read_bytes()
+    data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "xlsx")
+    slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **إضافة كائنات OLE المرتبطة**
+### **إضافة إطارات كائن OLE المرتبطة**
 
-تتيح لك Aspose.Slides للـ Python إضافة [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) يرتبط بملف بدلاً من تضمين بياناته.
+الإصدار المرتبط من [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) يأخذ معرف فئة OLE ومسار ملف المصدر. هنا، يحدد `Excel.Sheet.12` مصنف Excel. يضع المثال إطارًا بحجم 200 × 150 نقطة على بعد 20 نقطة من الحواف العلوية واليسرى للشريحة الأولى. يجب أن يبقى المصنف متاحًا في المسار المخزن حتى يتمكن PowerPoint من فتحه.
 
-يوضح المثال التالي بلغة Python كيفية إضافة [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) مرتبط بملف Excel على شريحة:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    # إضافة إطار كائن OLE مع ملف Excel مرتبط.
-    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **الوصول إلى كائنات OLE**
+## **الوصول إلى إطارات كائن OLE**
 
-إذا كان كائن OLE مضمّنًا بالفعل في شريحة، يمكنك الوصول إليه كما يلي:
+استخدم [embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/embedded_data/) لقراءة الملف المخزن في إطار OLE مضمّن. يقوم هذا المثال بفحص الشكل الأول على الشريحة الأولى ويطبع امتداد الملف وعدد البايتات عندما تكون البيانات المضمّنة متاحة.
 
-1. حمّل العرض الذي يحتوي على كائن OLE المضمّن عن طريق إنشاء كائن من الفئة Presentation .
-2. احصل على مرجع إلى الشريحة عبر فهرستها.
-3. الوصول إلى الشكل OleObjectFrame .
-4. بمجرد حصولك على إطار كائن OLE، نفّذ أي عمليات مطلوبة عليه.
-
-النوع التالي يصل إلى إطار كائن OLE — مخطط Excel مضمّن — ويسترجع بيانات ملفه. في هذا المثال، نستخدم ملف PPTX يحتوي على شكل واحد فقط في الشريحة الأولى.
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # الحصول على بيانات الملف المضمّن.
-        file_data = ole_frame.embedded_data.embedded_file_data
-
-        # الحصول على امتداد الملف المضمّن.
-        file_extension = ole_frame.embedded_data.embedded_file_extension
-
-        # ...
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Embedded file extension: {data.embedded_file_extension}, size: {len(file_bytes)} bytes.")
 ```
 
-### **الوصول إلى خصائص كائن OLE المرتبط**
+### **الوصول إلى خصائص إطار كائن OLE المرتبط**
 
-تتيح لك Aspose.Slides الوصول إلى خصائص إطار كائن OLE المرتبط.
+بالنسبة لإطار مرتبط، تكون [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) `True` و[link_path_long](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_long/) تحدد ملف المصدر. يطبع المثال المسار المخزن للشكل الأول على الشريحة الأولى. يمكن للعرض التقديمي PPT أيضًا تخزين مسار نسبي في [link_path_relative](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_relative/)، والذي يطبع المثال عندما يكون متاحًا.
 
-يُظهر المثال التالي بلغة Python كيفية التحقق مما إذا كان كائن OLE مرتبطًا، وإذا كان كذلك، استرجاع مسار الملف المرتبط:
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.ppt") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # تحقق مما إذا كان كائن OLE مرتبطًا.
-        if ole_frame.is_object_link:
-            # طباعة المسار الكامل للملف المرتبط.
-            print("OLE object frame is linked to:", ole_frame.link_path_long)
-
-            # طباعة المسار النسبي للملف المرتبط، إذا كان موجودًا.
-            # يمكن فقط لعروض .ppt أن تحتوي على مسار نسبي.
-            if ole_frame.link_path_relative:
-                print("OLE object frame relative path:", ole_frame.link_path_relative)
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        print(f"Linked file: {frame.link_path_long}")
+        if frame.link_path_relative:
+            print(f"Relative path: {frame.link_path_relative}")
 ```
 
 ## **تغيير بيانات كائن OLE**
 
 {{% alert color="info" title="Note" %}}
-
-في هذا القسم، يستخدم المثال البرمجي أدناه [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/).
-
+يستخدم هذا المثال [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/) لتحرير المصنف المضمّن.
 {{% /alert %}}
 
-إذا كان كائن OLE مضمّنًا بالفعل في شريحة، يمكنك الوصول إليه وتعديل بياناته كما يلي:
+يتوقع المثال وجود مصنف XLSX مضمّن في الشكل الأول على الشريحة الأولى. يفتح المصنف من الذاكرة، يكتب تسمية وثلاث قيم في الخلايا E1:E4 في الورقة الأولى، ويحفظ المصنف مرة أخرى في الذاكرة بصيغة XLSX. تقوم [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) باستبدال البيانات المخزنة في الإطار بحيث تكون الخلايا التي تم تعديلها متاحة عند فتح المصنف المضمّن.
 
-1. حمّل العرض بإنشاء كائن من الفئة [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) .
-2. احصل على الشريحة المستهدفة عبر فهرستها.
-3. الوصول إلى الشكل [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) .
-4. بمجرد حصولك على إطار OLE، نفّذ العمليات المطلوبة عليه.
-5. أنشئ كائن `Workbook` واقرأ بيانات OLE.
-6. افتح الـ `Worksheet` المطلوب وقم بتحرير البيانات.
-7. احفظ الـ `Workbook` المحدث إلى تدفق.
-8. استبدل بيانات كائن OLE باستخدام ذلك التدفق.
+```python
+from io import BytesIO
 
-في المثال أدناه، يتم الوصول إلى إطار كائن OLE (مخطط Excel مضمّن) وتعديل بيانات ملفه لتحديث المخطط. يستخدم العينة ملف PPTX تم إنشاؤه مسبقًا يحتوي على شكل واحد فقط في الشريحة الأولى.
-
-```py
-import io
-import aspose.slides as slides
 import aspose.cells as cells
+import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        elif (data.embedded_file_extension or "").lstrip(".").lower() != "xlsx":
+            print("The embedded file is not an XLSX workbook.")
+        else:
+            workbook = cells.Workbook(BytesIO(file_bytes))
+            worksheet_cells = workbook.worksheets[0].cells
+            worksheet_cells.get("E1").put_value("E")
+            worksheet_cells.get("E2").put_value(12)
+            worksheet_cells.get("E3").put_value(14)
+            worksheet_cells.get("E4").put_value(15)
 
-        with io.BytesIO(ole_frame.embedded_data.embedded_file_data) as ole_stream:
-            # قراءة بيانات كائن OLE ككائن Workbook.
-            workbook = cells.Workbook(ole_stream)
+            output = BytesIO()
+            workbook.save(output, cells.SaveFormat.XLSX)
+            updated_bytes = output.getvalue()
+            updated_data = slides.dom.ole.OleEmbeddedDataInfo(updated_bytes, "xlsx")
+            frame.set_embedded_data(updated_data)
 
-        with io.BytesIO() as new_ole_stream:
-            # تعديل بيانات المصنف.
-            workbook.worksheets.get(0).cells.get(0, 4).put_value("E")
-            workbook.worksheets.get(0).cells.get(1, 4).put_value(12)
-            workbook.worksheets.get(0).cells.get(2, 4).put_value(14)
-            workbook.worksheets.get(0).cells.get(3, 4).put_value(15)
-
-            file_options = cells.OoxmlSaveOptions(cells.SaveFormat.XLSX)
-            workbook.save(new_ole_stream, file_options)
-
-            # تغيير بيانات كائن إطار OLE.
-            new_data = slides.dom.ole.OleEmbeddedDataInfo(new_ole_stream.getvalue(), ole_frame.embedded_data.embedded_file_extension)
-            ole_frame.set_embedded_data(new_data)
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **تضمين ملفات في الشرائح**
+## **إدراج أنواع ملفات أخرى في الشرائح**
 
-بالإضافة إلى مخططات Excel، تتيح لك Aspose.Slides للـ Python تضمين أنواع ملفات أخرى في الشرائح. على سبيل المثال، يمكنك إدراج ملفات HTML و PDF و ZIP ككائنات. عندما ينقر المستخدم مزدوجًا على كائن مُدرج، يفتح تلقائيًا في التطبيق المرتبط، أو يُطلب من المستخدم اختيار برنامج مناسب.
+يمكنك أيضًا إدراج مستندات HTML وملفات PDF وأرشيفات ZIP. يستخدم هذا المثال [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) لوضع مستند HTML وأرشيف ZIP في إطارات منفصلة على الشريحة الأولى. ضبط [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) إلى `True` يعرض كل ملف كأيقونة يمكن للقارئ النقر مزدوجًا عليها لفتحها في تطبيق مرتبط.
 
-يظهر هذا الكود بلغة Python كيفية تضمين ملفات HTML و ZIP في شريحة:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    with open("sample.html", "rb") as html_stream:
-        html_data = html_stream.read()
+    html_bytes = Path("sample.html").read_bytes()
+    html_data = slides.dom.ole.OleEmbeddedDataInfo(html_bytes, "html")
+    html_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data)
+    html_frame.is_object_icon = True
 
-    html_data_info = slides.dom.ole.OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.is_object_icon = True
-
-    with open("sample.zip", "rb") as zip_stream:
-        zip_data = zip_stream.read()
-
-    zip_data_info = slides.dom.ole.OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.is_object_icon = True
+    zip_bytes = Path("sample.zip").read_bytes()
+    zip_data = slides.dom.ole.OleEmbeddedDataInfo(zip_bytes, "zip")
+    zip_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data)
+    zip_frame.is_object_icon = True
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **تعيين نوع الملف للكائنات المضمنة**
+## **تعيين أنواع الملفات للكائنات المضمّنة**
 
-عند العمل على العروض التقديمية، قد تحتاج إلى استبدال كائنات OLE القديمة بأخرى جديدة أو استبدال كائن OLE غير المدعوم بواحد مدعوم. تتيح لك Aspose.Slides للـ Python ضبط نوع ملف الكائن المضمن، مما يسمح لك بتحديث بيانات إطار OLE أو امتداد ملفه.
+يصف الامتداد في [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) تنسيق البايتات المقدمة. إذا كان الشكل الأول على الشريحة الأولى يحتوي بالفعل على أرشيف ZIP بامتداد غير صحيح، استخدم [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) لتصحيح نوعه. يطبع المثال الامتداد الحالي ويحفظ نفس بايتات الأرشيف بامتداد `zip`.
 
-يُظهر هذا الكود بلغة Python كيفية تعيين نوع ملف الكائن OLE المضمن إلى `zip`:
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    file_extension = ole_frame.embedded_data.embedded_file_extension
-    file_data = ole_frame.embedded_data.embedded_file_data
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Current embedded file extension: {data.embedded_file_extension}")
+            archive_data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "zip")
+            frame.set_embedded_data(archive_data)
 
-    print(f"Current embedded file extension is: {file_extension}")
-
-    # تغيير نوع الملف إلى ZIP.
-    ole_frame.set_embedded_data(slides.dom.ole.OleEmbeddedDataInfo(file_data, "zip"))
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **تعيين صور الأيقونات والعناوين للكائنات المضمنة**
+## **تعيين صور الأيقونات والعناوين للكائنات المضمّنة**
 
-بعد تضمين كائن OLE، تُضاف معاينة مبنية على أيقونة تلقائيًا. هذه المعاينة هي ما يراه المستخدمون قبل الوصول إلى كائن OLE أو فتحه. إذا رغبت في استخدام صورة ونص معينين في المعاينة، يمكنك تعيين صورة الأيقونة والعنوان باستخدام Aspose.Slides للـ Python.
+لتخصيص الأيقونة لكائن مضمّن، عيّن صورة من مجموعة صور العرض التقديمي إلى [substitute_picture_format](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_format/) واضبط التسمية التوضيحية باستخدام [substitute_picture_title](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_title/). يستخدم المثال صورة PNG للشكل الأول على الشريحة الأولى ويفعل [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) لعرض الأيقونة والعنوان.
 
-يُظهر هذا الكود بلغة Python كيفية تعيين صورة الأيقونة والعنوان لكائن مضمّن:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    # إضافة صورة إلى موارد العرض التقديمي.
-    with slides.Images.from_file("image.png") as image:
-        ole_image = presentation.images.add_image(image)
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        image_bytes = Path("image.png").read_bytes()
+        icon_image = presentation.images.add_image(image_bytes)
+        frame.is_object_icon = True
+        frame.substitute_picture_format.picture.image = icon_image
+        frame.substitute_picture_title = "Embedded workbook"
 
-    # تحديد عنوان وصورة معاينة OLE.
-    ole_frame.substitute_picture_title = "My title"
-    ole_frame.substitute_picture_format.picture.image = ole_image
-    ole_frame.is_object_icon = True
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **منع تغيير حجم وإعادة تموضع إطارات كائن OLE**
+## **منع إطار كائن OLE من تغيير الحجم وإعادة الموضع**
 
-بعد إضافة كائن OLE مرتبط إلى شريحة، قد يطلب منك PowerPoint تحديث الروابط عند فتح العرض. اختيار تحديث الروابط يمكن أن يغيّر حجم وإسناد إطار كائن OLE لأن PowerPoint يُحدّث المعاينة ببيانات الكائن المرتبط. لمنع PowerPoint من طلب تحديث بيانات الكائن، اضبط الخاصية `update_automatic` للفئة [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) إلى `False`:
+عند تحديث PowerPoint لمعاينة كائن مرتبط، قد يتحرك الإطار أو يتغير حجمه. اضبط [update_automatic](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/update_automatic/) إلى `False` لطلب تحديثات يدوية لهذا الارتباط. يطبق المثال هذا الإعداد على الشكل الأول على الشريحة الأولى عندما يكون إطار OLE مرتبط.
 
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    ole_frame.update_automatic = False
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        frame.update_automatic = False
 
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **استخراج الملفات المضمنة**
+## **استخراج الملفات المضمّنة**
 
-تتيح لك Aspose.Slides للـ Python استخراج الملفات المضمنة في الشرائح ككائنات OLE كما يلي:
+اقرأ [embedded_file_data](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_data/) لاستخراج البايتات الأصلية و[embedded_file_extension](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_extension/) لتسمية الإخراج. يقوم هذا المثال بمسح الأشكال ذات المستوى الأعلى على الشريحة الأولى، يتجنب الكائنات المرتبطة، ويكتب كل ملف مضمّن إلى الدليل الحالي. يميز مؤشر الشكل الملفات التي لها نفس الامتداد.
 
-1. أنشئ كائنًا من الفئة [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) التي تحتوي على كائنات OLE التي تريد استخراجها.
-2. تجول في جميع الأشكال في العرض وحدد أشكال OLEObjectFrame.
-3. استخرج بيانات الملف المضمن من كل [OLEObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) واكتبها إلى القرص.
+```python
+from pathlib import Path
 
-يعرض الكود التالي بلغة Python كيفية استخراج الملفات المضمنة في شريحة ككائنات OLE:
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
+    shapes = presentation.slides[0].shapes
 
-    for index, shape in enumerate(slide.shapes):
+    extracted = 0
+    for index, frame in enumerate(shapes):
+        if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+            continue
+
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = (data.embedded_file_extension or "").lstrip(".")
+        filename = f"OLE_object_{index}.{extension}" if extension else f"OLE_object_{index}"
+        Path(filename).write_bytes(file_bytes)
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+```
+
+## **قائمة الكائنات OLE المضمّنة والمرتبطة**
+
+تُحدِّد خاصية [object_prog_id](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/object_prog_id/) نوع كائن OLE المرتبط بتطبيق. على سبيل المثال، يحدد `Word.Document.12` مستند Word. امتداد الملف المضمّن قيمة منفصلة. لا يمكن لـ ProgID وحده تأكيد تنسيق أو صلاحية البيانات المخزنة.
+
+يُجري المثال مسحًا لكل شريحة في `sample.pptx` ويتبع [GroupShape.shapes](https://reference.aspose.com/slides/python-net/aspose.slides/groupshape/shapes/) إلى المجموعات المتداخلة. لكل [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)، يطبع رقم الشريحة، [shape name](https://reference.aspose.com/slides/python-net/aspose.slides/shape/name/)، [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/)، وProgID الأصلي. يظهر ProgID غير المألوف كما هو مخزن. يترك ProgID الفارغ العمود الأخير فارغًا. يقرأ المثال البيانات الوصفية فقط، دون استخراج أو فتح أو تنشيط محتوى OLE.
+
+```python
+import aspose.slides as slides
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, slides.OleObjectFrame):
-            ole_frame = shape
+            print(f"{slide_number} | {shape.name} | {shape.is_object_link} | {shape.object_prog_id or ''}")
+        elif isinstance(shape, slides.GroupShape):
+            report_objects(shape.shapes, slide_number)
 
-            file_data = ole_frame.embedded_data.embedded_file_data
-            file_extension = ole_frame.embedded_data.embedded_file_extension
 
-            file_path = f"OLE_object_{index}{file_extension}"
-            with open(file_path, 'wb') as file_stream:
-                file_stream.write(file_data)
+with slides.Presentation("sample.pptx") as presentation:
+    print("Slide | Shape | is_object_link | object_prog_id")
+    for slide in presentation.slides:
+        report_objects(slide.shapes, slide.slide_number)
 ```
 
-## **FAQ**
+## **الأسئلة المتكررة**
 
-**هل سيتم عرض محتوى OLE عند تصدير الشرائح إلى PDF/صور؟**
+**ماذا يظهر عندما أقوم بتصدير كائن OLE إلى PDF أو صورة؟**
 
-ما هو مرئي على الشريحة هو ما يُرسم — الأيقونة/الصورة البديلة (المعاينة). لا يتم تنفيذ محتوى OLE "الحي" أثناء التصيير. إذا لزم الأمر، قم بتعيين صورة معاينة خاصة لضمان المظهر المتوقع في PDF المصدّر.  
-للحفاظ أيضًا على الملف المضمن كمرفق PDF، اضبط [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/) إلى `True`. هذا الخيار غير مفعل افتراضيًا. للحصول على مثال وتعليمات للتحقق من المرفق، راجع [حفظ ملفات OLE المضمنة كمرفقات PDF](/slides/ar/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+يعرض التصدير الأيقونة أو صورة المعاينة الظاهرة على الشريحة. للتحكم في مظهرها، قم بتعيين معاينة مخصصة قبل التصدير. لتضمين الملف المضمّن كمرفق PDF، فعل [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/). هذا الخيار معطل بشكل افتراضي. راجع [حفظ ملفات OLE المضمّنة كمرفقات PDF](/slides/ar/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-**كيف يمكنني قفل كائن OLE على شريحة بحيث لا يستطيع المستخدمون تحريكه/تحريره في PowerPoint؟**
+**كيف يمكنني منع التغييرات غير المقصودة لإطار OLE في PowerPoint؟**
 
-قفل الشكل: توفر Aspose.Slides [قفل على مستوى الشكل](/slides/ar/python-net/applying-protection-to-presentation/). هذا ليس تشفيرًا، لكنه يمنع فعليًا التعديلات أو التحركات غير المقصودة.
+طبق [أقفال مستوى الشكل](/slides/ar/python-net/applying-protection-to-presentation/) لتقييد الإجراءات مثل نقل الإطار أو تغيير حجمه.
 
-**لماذا يتحرك كائن Excel المرتبط "ينقُز" أو يتغير حجمه عند فتح العرض؟**
+**لماذا يتحرك كائن Excel المرتبط أو يتغير حجمه عندما أفتح العرض التقديمي؟**
 
-قد يقوم PowerPoint بتحديث معاينة OLE المرتبط. للحصول على مظهر ثابت، اتبع ممارسات [الحل العملي لتغيير حجم ورقة العمل](/slides/ar/python-net/working-solution-for-worksheet-resizing/) — إما ضبط الإطار ليتناسب مع النطاق، أو تعديل مقياس النطاق إلى إطار ثابت وتعيين صورة بديلة مناسبة.
+قد يقوم PowerPoint بتحديث المعاينة باستخدام أبعاد نطاق ورقة العمل المرتبطة. للحفاظ على الأبعاد ثابتة، ضبط الإطار ليتناسب مع النطاق أو تحجيم النطاق إلى إطار ثابت وتوفير معاينة مطابقة. راجع [حل عملي لإعادة ضبط حجم ورقة العمل](/slides/ar/python-net/working-solution-for-worksheet-resizing/).
 
-**هل ستُحافظ صيغ المسارات النسبية لكائنات OLE المرتبطة في تنسيق PPTX؟**
+**هل يمكن للعرض التقديمي PPTX تخزين مسار نسبي لكائن OLE مرتبط؟**
 
-في PPTX، لا تتوفر معلومات "المسار النسبي" — فقط المسار الكامل. تُستخدم المسارات النسبية في تنسيق PPT القديم. لضمان القابلية للنقل، يُنصح باستخدام مسارات مطلقة موثوقة/عناوين URI قابلة للوصول أو التضمين.
+المسار النسبي متاح فقط في تنسيق PPT القديم. بالنسبة لـ PPTX، استخدم مسارًا كاملاً يمكن للمستلمين الوصول إليه أو قم بدمج الملف في العرض التقديمي.

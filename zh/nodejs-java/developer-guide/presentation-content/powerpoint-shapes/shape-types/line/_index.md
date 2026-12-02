@@ -1,5 +1,5 @@
 ---
-title: 在 JavaScript 中向演示文稿添加线形状
+title: 在 JavaScript 中向演示文稿添加线条形状
 linktitle: 线条
 type: docs
 weight: 50
@@ -10,7 +10,7 @@ keywords:
 - 添加线条
 - 普通线条
 - 配置线条
-- 自定义线条
+- 定制线条
 - 虚线样式
 - 箭头
 - PowerPoint
@@ -18,96 +18,116 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "了解如何使用 JavaScript 和 Aspose.Slides for Node.js 在 PowerPoint 演示文稿中操作线条格式。探索属性、方法和示例。"
+description: "使用 Aspose.Slides for Node.js via Java 在 JavaScript 中为 PowerPoint 幻灯片添加水平线和箭头。自定义线宽、虚线模式、颜色和箭头。"
 ---
+## **概述**
 
-{{% alert color="primary" %}} 
-
-Aspose.Slides for Node.js via Java 支持向幻灯片添加各种形状。在本主题中，我们将通过向幻灯片添加线条来开始使用形状。使用 Aspose.Slides for Node.js via Java，开发人员不仅可以创建简单的线条，还可以在幻灯片上绘制一些花式线条。
-
-{{% /alert %}} 
+Aspose.Slides for Node.js via Java 允许您在 PowerPoint 幻灯片上绘制线条并在 JavaScript 中对其进行格式化。以下示例使用相同的水平线来演示如何设置其位置和长度，以及如何通过笔画和箭头改变其外观。
 
 ## **创建普通线条**
 
-要向演示文稿中选定的幻灯片添加一条简单的普通线条，请按以下步骤操作：
-
-- 创建 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 类的实例。
-- 使用索引获取幻灯片的引用。
-- 使用由 [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) 对象公开的 [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) 方法添加 Line 类型的 AutoShape。
-- 将修改后的演示文稿写入 PPTX 文件。
-
-在下面的示例中，我们在演示文稿的第一张幻灯片上添加了一条线。
+使用 [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) 与 [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) 在第一张幻灯片上绘制一条线。该线起始于距离左边缘 50 点、距离顶部 150 点的位置。宽度为 300 点且高度为零，使其水平向右延伸。
 
 ```javascript
-// 实例化表示 PPTX 文件的 PresentationEx 类
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // 获取第一张幻灯片
-    var sld = pres.getSlides().get_Item(0);
-    // 添加类型为 line 的 AutoShape
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // 将 PPTX 写入磁盘
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
+## **创建带箭头的线条**
 
-## **创建箭头形线条**
-
-Aspose.Slides for Node.js via Java 还允许开发人员配置线条的某些属性，使其更具吸引力。让我们尝试配置线条的几个属性，使其看起来像箭头。请按以下步骤操作：
-
-- 创建 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 类的实例。
-- 使用索引获取幻灯片的引用。
-- 使用由 [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) 对象公开的 [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) 方法添加 Line 类型的 AutoShape。
-- 将 [Line Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineStyle) 设置为 Aspose.Slides for Node.js via Java 提供的样式之一。
-- 设置线条的宽度。
-- 将线条的 [Dash Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineDashStyle) 设置为 Aspose.Slides for Node.js via Java 提供的样式之一。
-- 设置线条起点的 [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) 和 [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength)。
-- 设置线条终点的 [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) 和 [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength)。
-- 将修改后的演示文稿写入 PPTX 文件。
+使用 [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) 对线条进行样式设置，并独立设置其端点。在本例中，左端点使用一个短椭圆标记，右端点使用一个长三角形箭头指向右侧。暗红色笔画宽度为 10 点，包含两条细线之间的粗条纹，并使用重复的点划线模式。
 
 ```javascript
-// 实例化表示 PPTX 文件的 PresentationEx 类
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // 获取第一张幻灯片
-    var sld = pres.getSlides().get_Item(0);
-    // 添加类型为 line 的 AutoShape
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // 对线条进行一些格式设置
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // 将 PPTX 写入磁盘
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
+## **比较箭头宽度**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) 设置线条的粗细（以点为单位）。在每一端，箭头样式决定形状，长度决定沿线的大小，宽度决定横跨线条的大小。[setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) 和 [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) 均从 [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/) 获取预定义的相对尺寸：`Narrow`、`Medium` 或 `Wide`。在每一端选择要设置的可见箭头样式。使用 `None` 时，宽度设置在该端不产生可见效果。
+
+本示例绘制了四条 6 点粗的线条，箭头为中等长度的三角形。仅更改箭头宽度。最后一条线将窄的起始箭头与宽的结束箭头组合在一起。
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+从上到下，PowerPoint 显示两个窄箭头、两个中等箭头、两个宽箭头，以及一个左侧窄箭头与右侧宽箭头的组合。
+
+![四条水平线，粗细相同，但起始和结束箭头宽度不同](arrowhead-widths.png)
 
 ## **常见问题**
 
-**我可以将普通线转换为连接器，使其“捕捉”到形状吗？**
+**如何在形状移动时保持线条附着在形状上？**
 
-不。普通线（类型为 [Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/) 的 [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/)）不会自动变为连接器。要使其捕捉到形状，请使用专用的 [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) 类型以及用于连接的 [corresponding APIs](/slides/zh/nodejs-java/connector/)。
+使用 [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) 并将其端点 [将其端点附加到形状](/slides/zh/nodejs-java/connector/)。普通线条在形状移动时保持在原位。
 
-**如果线条属性从主题继承，难以确定最终值，我该怎么办？**
+**当线条继承主题设置时，如何读取 PowerPoint 显示的线条格式？**
 
-通过 `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` 类[读取有效属性](/slides/zh/nodejs-java/shape-effective-properties/)，这些类已经考虑了继承和主题样式。
+读取 [有效属性](/slides/zh/nodejs-java/shape-effective-properties/)。[LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) 为您提供解析后的笔画设置，`LineFillFormatEffectiveData` 为您提供解析后的填充设置。
 
-**我可以锁定线条以防止编辑（移动、调整大小）吗？**
+**我能阻止用户移动或调整线条大小吗？**
 
-可以。形状提供[锁定对象](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/getautoshapelock/)，允许您禁止编辑操作。
+可以。使用 [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) 将其 [锁定移动、调整大小或两者](/slides/zh/nodejs-java/applying-protection-to-presentation/).

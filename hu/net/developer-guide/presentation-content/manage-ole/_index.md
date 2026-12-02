@@ -1,361 +1,356 @@
 ---
-title: OLE objektumok kezelése prezentációkban .NET-ben
+title: OLE objektumok kezelése prezentációkban .NET környezetben
 linktitle: OLE kezelése
 type: docs
 weight: 40
 url: /hu/net/manage-ole/
 keywords:
 - OLE objektum
-- Objektumösszekapcsolás és beágyazás
+- Objektumkapcsolás és beágyazás
 - OLE hozzáadása
 - OLE beágyazása
-- objektum hozzáadása
-- objektum beágyazása
-- fájl hozzáadása
-- fájl beágyazása
-- kapcsolt objektum
-- kapcsolt fájl
+- Objektum hozzáadása
+- Objektum beágyazása
+- Fájl hozzáadása
+- Fájl beágyazása
+- Hivatkozott objektum
+- Hivatkozott fájl
 - OLE módosítása
 - OLE ikon
 - OLE cím
 - OLE kinyerése
-- objektum kinyerése
-- fájl kinyerése
+- Objektum kinyerése
+- Fájl kinyerése
 - PowerPoint
-- prezentáció
+- Prezentáció
 - .NET
 - C#
 - Aspose.Slides
-description: "Optimalizálja az OLE objektumok kezelését PowerPoint és OpenDocument fájlokban az Aspose.Slides for .NET segítségével. Ágyazza be, frissítse és exportálja az OLE tartalmat zökkenőmentesen."
+description: "Fájlok beágyazása, Excel munkafüzetek hivatkozása, OLE előnézetek frissítése, valamint beágyazott fájlok kinyerése PowerPoint prezentációkból az Aspose.Slides for .NET segítségével."
 ---
 ## **Bevezetés**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding) egy Microsoft technológia, amely lehetővé teszi, hogy egy alkalmazásban létrehozott adatokat és objektumokat egy másik alkalmazásba helyezzük el hivatkozás vagy beágyazás segítségével. 
+Az Object Linking and Embedding (OLE) lehetővé teszi, hogy egy PowerPoint-diára egy másik alkalmazásban létrehozott objektum, például egy Excel-munkafüzetből származó diagram kerüljön. A beágyazott objektum az adatokat a prezentációban tárolja. A hivatkozott objektum egy külső fájlra mutat.
 
-A diagramot ezután egy PowerPoint diára helyezik. Ez az Excel diagram OLE objektumnak számít. 
+A PowerPoint megjelenítheti az objektumot ikonjként, vagy megmutathatja annak tartalmának előnézetét. Az objektum duplakattintása aktiválja a szerkesztést, ha a kapcsolódó alkalmazás elérhető. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) represents both embedded and linked objects as an [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-- Egy OLE objektum ikonként jelenhet meg. Ebben az esetben, ha duplán kattint az ikonra, a diagram a hozzá tartozó alkalmazásban (Excel) nyílik meg, vagy felkérik, hogy válasszon egy alkalmazást az objektum megnyitásához vagy szerkesztéséhez. 
-- Egy OLE objektum megjelenítheti tényleges tartalmát, például egy diagram tartalmát. Ebben az esetben a diagram aktiválódik a PowerPointban, a diagram felület betöltődik, és a PowerPointon belül módosíthatja a diagram adatait. 
+## **OLE objektumkeretek hozzáadása a diákhoz**
 
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) lehetővé teszi OLE objektumok beszúrását a diákra OLE objektumkeretekként ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
-{{% /alert %}} 
-
-## **OLE Objektumkeretek Hozzáadása a Diákhoz**
-
-Tételezzük fel, hogy már létrehozott egy diagramot a Microsoft Excelben, és Aspose.Slides for .NET segítségével OLE objektumkeretként szeretné beágyazni egy diára, ezt a módon teheti meg:
-
-1. Hozzon létre egy példányt a [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) osztályból.  
-2. Szerezze meg egy dia hivatkozását az indexe alapján.  
-3. Olvassa be az Excel fájlt bájt tömbként.  
-4. Adja hozzá a [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) elemet a diához, amely tartalmazza a bájt tömböt és egyéb információkat az OLE objektumról.  
-5. Írja ki a módosított prezentációt PPTX fájlként.  
-
-Az alábbi példában egy Excel fájlból származó diagramot adtunk hozzá egy diához [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) formájában az Aspose.Slides for .NET használatával.  
-**Megjegyzés** hogy a [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) konstruktor második paraméterként egy beágyazható objektum kiterjesztést vár. Ez a kiterjesztés lehetővé teszi a PowerPoint számára, hogy helyesen értelmezze a fájltípust és a megfelelő alkalmazást válassza az OLE objektum megnyitásához.
-
-```csharp 
-using System.Drawing;
-using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
-
-    // Készítse elő az OLE objektum adatait.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
-
-    // Adjon hozzá egy OLE objektumkeretet a diához.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-### **Kapcsolt OLE Objektumkeretek Hozzáadása**
-
-Aspose.Slides for .NET lehetővé teszi egy [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) hozzáadását anélkül, hogy adatot ágyazna be, csak a fájlra mutató hivatkozással.
-
-Ez a C# kód megmutatja, hogyan adhatunk hozzá egy [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) elemet egy kapcsolt Excel fájllal egy diához:
-
-```csharp 
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Adjon hozzá egy OLE objektumkeretet egy kapcsolt Excel fájllal.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **OLE Objektumkeretek Elérése**
-
-Ha egy OLE objektum már be van ágyazva egy diára, ezt a módot könnyen megtalálhatja vagy elérheti:
-
-1. Töltsön be egy prezentációt a beágyazott OLE objektummal úgy, hogy létrehoz egy példányt a [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) osztályból.  
-2. Szerezze meg a dia hivatkozását az indexének használatával.  
-3. Érje el a [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) alakzatot. A példánkban a korábban létrehozott PPTX-et használtuk, amelynek az első dián csak egy alakzata van. Ezután *cast*‑oltuk azt az objektumot egy [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe) típusúvá. Ez volt a kívánt OLE objektumkeret, amelyet el kell érni.  
-4. Miután elérte az OLE objektumkeretet, bármilyen műveletet végrehajthat rajta.  
-
-Az alábbi példában egy OLE objektumkeret (egy beágyazott Excel diagram objektum) és annak fájladatait érjük el.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Szerezze meg az első alakzatot OLE objektumkeretként.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Szerezze meg a beágyazott fájl adatokat.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Szerezze meg a beágyazott fájl kiterjesztését.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Kapcsolt OLE Objektumkeret Tulajdonságainak Elérése**
-
-Aspose.Slides lehetővé teszi a kapcsolt OLE objektumkeret tulajdonságainak elérését.
-
-Ez a C# kód megmutatja, hogyan ellenőrizheti, hogy egy OLE objektum kapcsolt-e, és hogyan szerezheti meg a kapcsolt fájl útvonalát:
+Egy diagramot tartalmazó Excel-munkafüzet beágyazásához adja át a munkafüzet bájtjait és az `xlsx` kiterjesztést a [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). A kiterjesztés azonosítja a fájltípust, így a PowerPoint kiválaszthatja a kapcsolódó alkalmazást. Ebben a példában az [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) a munkafüzetet az első diára helyezi, és a keretet úgy méretezi, hogy lefedje a diát.
 
 ```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
+
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+### **Hivatkozott OLE objektumkeretek hozzáadása**
+
+A [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) hivatkozott túlterhelése egy OLE osztályazonosítót és a forrásfájl útvonalát veszi. Itt az `Excel.Sheet.12` egy Excel-munkafüzetet azonosít. A példa egy 200 × 150 pont méretű keretet helyez el, amely 20 pont távolságra van a felső és bal oldalról az első dián. A munkafüzetnek a tárolt útvonalon elérhetőnek kell maradnia, hogy a PowerPoint meg tudja nyitni.
+
+```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **OLE objektumkeretek elérése**
+
+Használja a [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) metódust a beágyazott OLE keretben tárolt fájl beolvasásához. Ez a példa az első dián lévő első alakzatot vizsgálja, és kiírja a fájl kiterjesztését és a bájtok számát, ha beágyazott adat elérhető.
+
+```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Szerezze meg az első alakzatot OLE objektumkeretként.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // Ellenőrizze, hogy az OLE objektum kapcsolt-e.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Írja ki a kapcsolt fájl teljes útvonalát.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Írja ki a kapcsolt fájl relatív útvonalát, ha van.
-        // Csak a PPT prezentációk tartalmazhatják a relatív útvonalat.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **Hivatkozott OLE objektumkeret tulajdonságainak elérése**
+
+Egy hivatkozott keret esetén a [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) értéke igaz, és a [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) azonosítja a forrásfájlt. A példa kiírja az első dián lévő első alakzat tárolt útvonalát. Egy PPT prezentáció relatív útvonalat is tárolhat a [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/) mezőben, amelyet a példa kiír, ha elérhető.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
-## **OLE Objektum Adatainak Módosítása**
+## **OLE objektum adatok módosítása**
 
 {{% alert color="info" title="Note" %}}
-Ebbe a szakaszba a lenti kódpélda a [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) használatát mutatja.
+Ez a példa a [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) használja a beágyazott munkafüzet szerkesztéséhez.
 {{% /alert %}}
 
-Ha egy OLE objektum már be van ágyazva egy diára, ezt a módot könnyen elérheti és módosíthatja az adatait:
+A példa egy beágyazott XLSX munkafüzetet vár az első dián lévő első alakzatban. A munkafüzetet memóriából nyitja meg, egy címkét és három értéket ír az E1:E4 cellákba az első munkalapon, majd visszaírja a munkafüzetet memóriába XLSX formátumban. A [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) felülírja a keretben tárolt adatokat, így a szerkesztett cellák elérhetők a beágyazott munkafüzet megnyitásakor.
 
-1. Töltsön be egy prezentációt a beágyazott OLE objektummal úgy, hogy létrehoz egy példányt a [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) osztályból.  
-2. Szerezze meg a dia hivatkozását az indexe alapján.  
-3. Érje el a [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) alakzatot. A példánkban a korábban létrehozott PPTX-et használtuk, amelynek az első dián egy alakzata van. Ezután *cast*‑oltuk azt az objektumot egy [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe) típusúvá. Ez volt a kívánt OLE objektumkeret, amelyet el kell érni.  
-4. Miután elérte az OLE objektumkeretet, bármilyen műveletet végrehajthat rajta.  
-5. Hozzon létre egy `Workbook` objektumot, és érje el az OLE adatokat.  
-6. Érje el a kívánt `Worksheet`‑ot, és módosítsa az adatokat.  
-7. Mentse az frissített `Workbook`‑ot egy streambe.  
-8. Módosítsa az OLE objektum adatait a streamből.  
-
-Az alábbi példában egy OLE objektumkeret (egy beágyazott Excel diagram) elérhető, és a fájl adatait módosítják a diagram adatainak frissítéséhez.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Szerezze meg az első alakzatot OLE objektumkeretként.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    if (oleFrame != null)
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Más fájltípusok beágyazása a diákba**
+
+HTML dokumentumokat, PDF-eket és ZIP-archívumokat is be lehet ágyazni. Ez a példa a [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) használatával egy HTML dokumentumot és egy ZIP archívumot helyez el külön keretekben az első dián. Az [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) `true` értékre állítása minden fájlt ikonjává alakít, amelyre a felhasználó duplán kattintva megnyithatja a kapcsolódó alkalmazásban.
+
+```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
+
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Beágyazott objektumok fájltípusainak beállítása**
+
+Az [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) kiterjesztése leírja a megadott bájtok formátumát. Ha az első dián lévő első alakzat már tartalmaz egy ZIP archívumot helytelen kiterjesztéssel, használja a [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) metódust a típus javításához. A példa kiírja a jelenlegi kiterjesztést, és ugyanazt az archívumot a `zip` kiterjesztéssel menti.
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Beágyazott objektumok ikonjainak és címeinek beállítása**
+
+A beágyazott objektum ikonjának testreszabásához rendelje a prezentáció képgyűjteményéből egy képet a [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) attribútumhoz, és állítsa be a feliratot a [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/) segítségével. A példa egy PNG képet használ az első dián lévő első alakzathoz, és engedélyezi az [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) beállítást az ikon és felirat megjelenítéséhez.
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Megakadályozni, hogy egy OLE objektumkeret átméreteződjön vagy áthelyeződjön**
+
+Amikor a PowerPoint frissíti egy hivatkozott objektum előnézetét, a keret elmozdulhat vagy mérete megváltozhat. Állítsa az [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) értékét `false`-ra, hogy manuális frissítést kérjen az adott hivatkozáshoz. A példa ezt a beállítást alkalmazza az első dián lévő első alakzatra, ha az egy hivatkozott OLE keret.
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Beágyazott fájlok kinyerése**
+
+Olvassa a [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) adatot az eredeti bájtok kinyeréséhez, és a [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) értékét a kimenet nevének meghatározásához. Ez a példa az első dián lévő felső szintű alakzatokat vizsgálja, kihagyja a hivatkozott objektumokat, és minden beágyazott fájlt a jelenlegi könyvtárba ír. Az alakzat-index megkülönbözteti a ugyanazzal a kiterjesztéssel rendelkező fájlokat.
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
+{
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
+
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Olvassa be az OLE objektum adatokat Workbook objektumként.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Módosítsa a workbook adatait.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Módosítsa az OLE keret objektum adatait.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
     }
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
 }
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
 ```
 
-## **Más Fájl Típusok Beágyazása a Diákba**
+## **Beágyazott és hivatkozott OLE objektumok felsorolása**
 
-Az Excel diagramok mellett az Aspose.Slides for .NET lehetővé teszi más típusú fájlok beágyazását a diákba. Például HTML, PDF és ZIP fájlokat helyezhet be objektumként. Amikor a felhasználó duplán kattint a beillesztett objektumra, az automatikusan megnyílik a megfelelő programban, vagy a felhasználót felkérik, hogy válasszon egy megfelelő programot a megnyitáshoz.
+Az [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) tulajdonság meghatározza az alkalmazáshoz kapcsolódó OLE objektum típusát. Például a `Word.Document.12` egy Word dokumentumot azonosít. A beágyazott fájl kiterjesztése külön érték. A ProgID önmagában nem erősítheti meg a tárolt adat formátumát vagy érvényességét.
 
-Ez a C# kód megmutatja, hogyan ágyazzunk be HTML-t és ZIP-et egy diára:
+A példa a `sample.pptx` minden diáját átvizsgálja, és a [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) segítségével bejárja a beágyazott csoportokat. Minden [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) esetén kiírja a dia számát, a [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/) értékét, az [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) állapotát és az eredeti ProgID-t. Egy ismeretlen ProgID úgy jelenik meg, ahogy tárolva van. Egy üres ProgID az utolsó oszlopot üresen hagyja. A példa csak a metaadatokat olvassa, nem vonja ki, nyitja meg vagy aktiválja az OLE tartalmat.
 
-```c#
+```csharp
+using System;
 using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
 {
-    ISlide slide = presentation.Slides[0];
-
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
-
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    ReportObjects(slide.Shapes, slide.SlideNumber);
 }
-```
 
-## **Beágyazott Objektumok Fájltípusának Beállítása**
-
-Prezentációk kezelése közben előfordulhat, hogy régi OLE objektumokat újakkal kell helyettesíteni, vagy egy nem támogatott OLE objektumot támogatottal. Az Aspose.Slides for .NET lehetővé teszi a beágyazott objektum fájltípusának beállítását, így frissítheti az OLE keret adatait vagy annak kiterjesztését.
-
-Ez a C# kód megmutatja, hogyan állítsa be egy beágyazott OLE objektum fájltípusát `zip`‑re:
-
-```c#
-using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // A fájl típusának módosítása ZIP-re.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Ikon Képek és Címek Beállítása a Beágyazott Objektumokhoz**
-
-OLE objektum beágyazása után automatikusan hozzáadódik egy előnézet, amely egy ikon képből áll. Ez az előnézet az, amit a felhasználók látnak, mielőtt elérnék vagy megnyitnák az OLE objektumot. Ha egy konkrét képet és szöveget szeretne használni az előnézet elemeiként, beállíthatja az ikon képet és a címet az Aspose.Slides for .NET használatával.
-
-Ez a C# kód megmutatja, hogyan állítsa be az ikon képet és a címet egy beágyazott objektumhoz: 
-
-```c#
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Kép hozzáadása a prezentáció erőforrásaihoz.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Cím és kép beállítása az OLE előnézethez.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Az OLE Objektumkeret Méretezésének és Áthelyezésének Megakadályozása**
-
-Miután egy kapcsolt OLE objektumot hozzáad egy prezentációs diához, a PowerPointban történő megnyitáskor megjelenhet egy üzenet, amely a hivatkozások frissítését kéri. Az "Update Links" gombra kattintás megváltoztathatja az OLE objektumkeret méretét és pozícióját, mivel a PowerPoint frissíti a kapcsolt OLE objektum adatait, és frissíti az objektum előnézetét. A PowerPoint felkéréseinek elkerülése érdekében, állítsa a `UpdateAutomatic` tulajdonságot a [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) interfészben `false` értékre:
-
-```cs
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Tartsa meg az OLE objektumkeret méretét és helyzetét, amikor a PowerPoint frissíti a hivatkozást.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Beágyazott Fájlok Kinyerése**
-
-Az Aspose.Slides for .NET lehetővé teszi a diákba beágyazott fájlok OLE objektumként történő kinyerését a következő módon:
-
-1. Hozzon létre egy példányt a [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) osztályból, amely tartalmazza a kinyerni kívánt OLE objektumokat.  
-2. Iteráljon végig a prezentáció összes alakzatán, és érje el a [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) alakzatokat.  
-3. Érje el a beágyazott fájlok adatait az OLE objektumkeretekből, és írja őket lemezre.  
-
-Ez a C# kód megmutatja, hogyan nyerhet ki fájlokat, amelyek OLE objektumként vannak beágyazva egy diában:
-
-```c#
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    foreach (var shape in shapes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
-
-        if (oleFrame != null)
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -363,20 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **FAQ**
 
-**Megjelenik-e az OLE tartalom a diák PDF/képek exportálásakor?**
+**Mi jelenik meg, amikor egy OLE objektumot PDF‑re vagy képre exportálok?**
 
-A dián látható tartalom kerül renderelésre – az ikon/helyettesítő kép (előnézet). Az „élő” OLE tartalom nem kerül végrehajtásra a renderelés során. Szükség esetén állítson be saját előnézeti képet, hogy a várt megjelenést biztosítsa az exportált PDF‑ben.
+Az export a dián látható ikont vagy előnézeti képet jeleníti meg. A megjelenés szabályozásához állítson be egy egyéni előnézetet exportálás előtt. A beágyazott fájl PDF‑mellékletként való belefoglalásához engedélyezze a [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) lehetőséget. Ez az opció alapértelmezés szerint le van tiltva. Lásd a [Beágyazott OLE fájlok megőrzése PDF mellékletként](/slides/hu/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) oldalt.
 
-Az beágyazott fájl PDF mellékletként való megtartásához állítsa a [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) értékét `true`‑ra. Ez az opció alapértelmezés szerint le van tiltva. Egy példáért és az ellenőrzés módjáért lásd a [Preserve Embedded OLE Files as PDF Attachments](/slides/hu/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) oldalt.
+**Hogyan akadályozhatom meg a véletlen módosításokat egy OLE kereten a PowerPointban?**
 
-**Hogyan zárolhatok egy OLE objektumot a dián, hogy a felhasználók ne tudják mozgatni/szerkeszteni a PowerPointban?**
+Alkalmazzon [alakzatszintű zárolásokat](/slides/hu/net/applying-protection-to-presentation/), hogy korlátozza a keret mozgásával vagy átméretezésével kapcsolatos műveleteket.
 
-Zárja le az alakzatot: az Aspose.Slides [alakzat-szintű zárolásokat](/slides/hu/net/applying-protection-to-presentation/) kínál. Ez nem titkosítás, de hatékonyan megakadályozza a véletlen szerkesztéseket és mozgatást.
+**Miért mozdul el vagy változik mérete egy hivatkozott Excel objektumnak, amikor megnyitom a prezentációt?**
 
-**Miért „ugrik” vagy változik mérete egy kapcsolt Excel objektumnak, amikor megnyitom a prezentációt?**
+A PowerPoint frissítheti az előnézetet a hivatkozott munkalap tartomány méretei alapján. A méretek állandó megtartásához igazítsa a keretet a tartományhoz, vagy skálázza a tartományt egy rögzített kerethez, és biztosítson megfelelő előnézetet. Lásd a [Működő megoldás a munkalap átméretezésére](/slides/hu/net/working-solution-for-worksheet-resizing/) oldalt.
 
-A PowerPoint frissítheti a kapcsolt OLE előnézetét. A stabil megjelenés érdekében kövesse a [Working Solution for Worksheet Resizing](/slides/hu/net/working-solution-for-worksheet-resizing/) gyakorlatait – vagy illessze a keretet a tartományhoz, vagy méretezze a tartományt egy fix keretre, és állítson be megfelelő helyettesítő képet.
+**Tárolhat-e egy PPTX prezentáció relatív útvonalat egy hivatkozott OLE objektum számára?**
 
-**Megmaradnak-e a relatív útvonalak a kapcsolt OLE objektumokhoz a PPTX formátumban?**
-
-PPTX‑ben a „relatív útvonal” információ nem érhető el – csak a teljes útvonal. A relatív útvonalak a régebbi PPT formátumban találhatók. A hordozhatóság érdekében részesítsen előnyben megbízható abszolút útvonalakat/elérhető URI‑kat vagy a beágyazást.
+A relatív útvonal csak a régebbi PPT formátumban érhető el. PPTX esetén használjon teljes útvonalat, amelyet a címzettek elérnek, vagy ágyazza be a fájlt a prezentációba.

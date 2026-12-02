@@ -1,109 +1,147 @@
 ---
-title: PHP में प्रस्तुतियों में लाइन शैप जोड़ें
-linktitle: लाइन
+title: PHP में प्रस्तुतियों में रेखा आकार जोड़ें
+linktitle: रेखा
 type: docs
 weight: 50
-url: /hi/php-java/Line/
+url: /hi/php-java/line/
+aliases:
+  - /hi/php-java/Line/
 keywords:
-- लाइन
-- लाइन बनाएं
-- लाइन जोड़ें
-- साधारण लाइन
-- लाइन कॉन्फ़िगर करें
-- लाइन अनुकूलित करें
+- रेखा
+- रेखा बनाएं
+- रेखा जोड़ें
+- साधारण रेखा
+- रेखा कॉन्फ़िगर करें
+- रेखा अनुकूलित करें
 - डैश शैली
-- तीर सिर
+- एरोहेड
 - PowerPoint
 - प्रस्तुति
 - PHP
 - Aspose.Slides
-description: "Aspose.Slides for PHP via Java के साथ PowerPoint प्रस्तुतियों में लाइन फ़ॉर्मेटिंग को नियंत्रित करना सीखें। गुण, विधियाँ और उदाहरणों की खोज करें।"
+description: "Aspose.Slides for PHP via Java का उपयोग करके PHP में PowerPoint स्लाइड्स में क्षैतिज रेखाएँ और तीर जोड़ें। रेखा की चौड़ाई, डैश पैटर्न, रंग और एरोहेड को अनुकूलित करें।"
 ---
-## **सारांश**
+## **अवलोकन**
 
-Aspose.Slides आपको प्रोग्रामेटिक रूप से PowerPoint स्लाइड्स में लाइन शैप जोड़ने की अनुमति देता है। यह लेख दर्शाता है कि कैसे एक सरल लाइन बनाई जा सकती है और लाइन को कैसे अनुकूलित किया जाए ताकि वह तीर जैसा दिखे।
+Aspose.Slides for PHP via Java आपको PowerPoint स्लाइड पर लाइन्स ड्रॉ करने और उन्हें PHP में फ़ॉर्मेट करने की अनुमति देता है। नीचे के उदाहरण एक ही क्षैतिज रेखा का उपयोग करके दर्शाते हैं कि उसकी स्थिति और लंबाई कैसे सेट की जाती है और उसकी स्ट्रोक और एरोहेड्स उसके स्वरूप को कैसे बदलते हैं।
 
-आप सीखेंगे कि स्लाइड में लाइन शैप कैसे जोड़ी जाए, उसकी दृश्य उपस्थिति को कैसे समायोजित किया जाए, और अद्यतन प्रस्तुति को कैसे सहेजा जाए। उदाहरण व्यावहारिक लाइन फ़ॉर्मेटिंग सेटिंग्स जैसे शैली, चौड़ाई, डैश पैटर्न, तीर के सिर के विकल्प, और भरने का रंग पर केंद्रित हैं।
+## **सादा रेखा बनाएं**
 
-## **साधारण लाइन बनाएं**
-
-प्रेजेंटेशन की चयनित स्लाइड में एक साधारण लाइन जोड़ने के लिए, कृपया नीचे दिए गए चरणों का पालन करें:
-
-- Presentation क्लास का एक उदाहरण बनाएं।
-- इंडेक्स का उपयोग करके एक स्लाइड का रेफ़रेंस प्राप्त करें।
-- ShapeCollection ऑब्जेक्ट द्वारा प्रदान किए गए [addAutoShape](https://reference.aspose.com/slides/hi/php-java/aspose.slides/shapecollection/#addAutoShape) मेथड का उपयोग करके लाइन प्रकार का AutoShape जोड़ें।
-- संशोधित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
-
-निचे दिए गए उदाहरण में, हमने प्रस्तुति की पहली स्लाइड में एक लाइन जोड़ी है।
+पहली स्लाइड पर रेखा बनाने के लिए [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) को [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) के साथ उपयोग करें। रेखा बाएँ किनारे से 50 पॉइंट और शीर्ष से 150 पॉइंट की दूरी पर शुरू होती है। 300 पॉइंट की चौड़ाई और शून्य ऊँचाई इसे क्षैतिज रूप से दाएँ की ओर विस्तार देती है।
 
 ```php
-  # PPTX फ़ाइल का प्रतिनिधित्व करने वाली PresentationEx क्लास को बनाएं
-  $pres = new Presentation();
-  try {
-    # पहली स्लाइड प्राप्त करें
-    $sld = $pres->getSlides()->get_Item(0);
-    # लाइन प्रकार का AutoShape जोड़ें
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # PPTX को डिस्क पर लिखें
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **तीर के आकार वाली लाइन बनाएं**
+## **तीर-आकार की रेखा बनाएं**
 
-Aspose.Slides for PHP via Java डेवलपर्स को लाइन की कुछ विशेषताओं को कॉन्फ़िगर करने की सुविधा भी देता है जिससे वह अधिक आकर्षक दिखे। चलिए लाइन की कुछ विशेषताओं को इस तरह कॉन्फ़िगर करते हैं कि वह तीर जैसा दिखे। इसके लिए नीचे दिए चरणों का पालन करें:
-
-- Presentation क्लास का एक उदाहरण बनाएं।
-- इंडेक्स का उपयोग करके एक स्लाइड का रेफ़रेंस प्राप्त करें।
-- ShapeCollection ऑब्जेक्ट द्वारा प्रदान किए गए [addAutoShape](https://reference.aspose.com/slides/hi/php-java/aspose.slides/shapecollection/#addAutoShape) मेथड का उपयोग करके लाइन प्रकार का AutoShape जोड़ें।
-- [Line Style](https://reference.aspose.com/slides/hi/php-java/aspose.slides/LineStyle) को Aspose.Slides for PHP via Java द्वारा प्रदान की गई शैलियों में से एक पर सेट करें।
-- लाइन की चौड़ाई सेट करें।
-- लाइन के [Dash Style](https://reference.aspose.com/slides/hi/php-java/aspose.slides/LineDashStyle) को Aspose.Slides for PHP via Java द्वारा प्रदान की गई शैलियों में से एक पर सेट करें।
-- लाइन के प्रारंभ बिंदु के लिए [Arrow Head Style](https://reference.aspose.com/slides/hi/php-java/aspose.slides/LineArrowheadStyle) और [Length](https://reference.aspose.com/slides/hi/php-java/aspose.slides/LineArrowheadLength) सेट करें।
-- लाइन के अंत बिंदु के लिए [Arrow Head Style](https://reference.aspose.com/slides/hi/php-java/aspose.slides/LineArrowheadStyle) और [Length](https://reference.aspose.com/slides/hi/php-java/aspose.slides/LineArrowheadLength) सेट करें।
-- संशोधित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
+[getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) का उपयोग करके रेखा को स्टाइल करें और इसके समाप्त बिंदुओं को स्वतंत्र रूप से सेट करें। इस उदाहरण में, बाएँ सिरे को एक छोटा अण्डाकार चिह्नित करता है और दाएँ सिरे को एक लंबा त्रिकोणीय तीर‑हेड दर्शाता है। मारून रंग की स्ट्रोक 10 पॉइंट चौड़ी है, जिसमें दो पतली स्ट्राइप्स के बीच एक मोटी स्ट्रिप और दोहराने वाला डैश‑डॉट पैटर्न है।
 
 ```php
-  # PPTX फ़ाइल का प्रतिनिधित्व करने वाली PresentationEx क्लास का उदाहरण बनाएं
-  $pres = new Presentation();
-  try {
-    # पहली स्लाइड प्राप्त करें
-    $sld = $pres->getSlides()->get_Item(0);
-    # लाइन प्रकार का AutoShape जोड़ें
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # लाइन पर कुछ फ़ॉर्मेटिंग लागू करें
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # PPTX को डिस्क पर लिखें
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
+
+## **एरोहेड चौड़ाइयों की तुलना**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) रेखा की मोटाई को पॉइंट में सेट करता है। हर सिरे पर, एरोहेड शैली आकार तय करती है, लंबाई रेखा के साथ उसके आकार को निर्धारित करती है, और चौड़ाई रेखा के पार उसके आकार को निर्धारित करती है। [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) और [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) क्रमशः [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/) से एक पूर्वनिर्धारित सापेक्ष आकार लेते हैं: `Narrow`, `Medium`, या `Wide`। प्रत्येक सिरे पर आप जिस एरोहेड शैली को फ़ॉर्मेट करना चाहते हैं, उसे चुनें। यदि `None` चुना जाता है, तो उस सिरे पर चौड़ाई का सेटिंग कोई दृश्य प्रभाव नहीं डालता।
+
+यह उदाहरण मध्य‑लंबाई वाले त्रिकोणीय एरोहेड्स के साथ चार 6‑पॉइंट रेखाएँ बनाता है। केवल एरोहेड की चौड़ाइयाँ बदलती हैं। अंतिम रेखा में संकीर्ण शुरूआती एरोहेड को विस्तृत समाप्ति एरोहेड के साथ मिला दिया गया है।
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+ऊपर से नीचे तक, PowerPoint दो संकीर्ण एरोहेड, दो मध्यम एरोहेड, दो विस्तृत एरोहेड और एक संकीर्ण बायाँ एरोहेड जो विस्तृत दायाँ एरोहेड के साथ जोड़ा गया दिखाता है।
+
+![विभिन्न प्रारंभ और समाप्ति एरोहेड चौड़ाइयों के साथ समान मोटाई की चार क्षैतिज रेखाएँ](arrowhead-widths.png)
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**क्या मैं सामान्य लाइन को कनेक्टर में बदल सकता हूँ ताकि यह आकृतियों से "स्नैप" हो जाए?**
+**मैं कैसे सुनिश्चित करूँ कि जब आकृतियाँ चलते हैं तो रेखा उनसे जुड़ी रहे?**
 
-नहीं। एक सामान्य लाइन (type [Line] का एक [AutoShape](https://reference.aspose.com/slides/hi/php-java/aspose.slides/autoshape/)) स्वतः कनेक्टर नहीं बनती। इसे आकृतियों से स्नैप करने के लिए समर्पित [Connector](https://reference.aspose.com/slides/hi/php-java/aspose.slides/connector/) प्रकार और कनेक्शनों के लिए [corresponding APIs](/slides/hi/php-java/connector/) का उपयोग करें।
+एक [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) का उपयोग करें और [उसके अंत बिंदुओं को आकृतियों से संलग्न करें](/slides/hi/php-java/connector/). एक साधारण रेखा आकृतियों के चलने पर अपनी जगह बनी रहती है।
 
-**यदि लाइन की विशेषताएँ थीम से विरासत में मिली हों और अंतिम मान निर्धारित करना कठिन हो तो मैं क्या करूँ?**
+**मैं कैसे पढ़ूँ कि जब रेखा थीम सेटिंग्स विरासत में लेती है तो PowerPoint कौन‑सा लाइन फ़ॉर्मेट दिखाता है?**
 
-[असली गुण पढ़ें](/slides/hi/php-java/shape-effective-properties/) `LineFormatEffectiveData`/`LineFillFormatEffectiveData` के माध्यम से — ये पहले से ही विरासत और थीम शैलियों को ध्यान में रखते हैं।
+[प्रभावी गुण](/slides/hi/php-java/shape-effective-properties/) पढ़ें। लाइन फ़ॉर्मेट पर [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) कॉल करके हल किए गए स्ट्रोक सेटिंग्स पढ़ें, फिर हल किए गए फ़िल सेटिंग्स के लिए उसका फ़िल फ़ॉर्मेट पढ़ें।
 
-**क्या मैं लाइन को संपादन (हिलाना, आकार बदलना) से लॉक कर सकता हूँ?**
+**क्या मैं उपयोगकर्ताओं को रेखा को स्थानांतरित या आकार बदलने से रोक सकता हूँ?**
 
-हां। शैप [lock objects](https://reference.aspose.com/slides/hi/php-java/aspose.slides/autoshape/getautoshapelock/) प्रदान करते हैं जो आपको संपादन ऑपरेशनों को प्रतिबंधित करने की अनुमति देते हैं।
+हाँ। [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) का उपयोग करके [गतिविधि, आकार परिवर्तन, या दोनों को लॉक करें](/slides/hi/php-java/applying-protection-to-presentation/).

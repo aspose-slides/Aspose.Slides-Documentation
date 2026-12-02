@@ -8,33 +8,24 @@ keywords:
 - линия
 - создать линию
 - добавить линию
-- обычная линия
+- простая линия
 - настроить линию
 - кастомизировать линию
-- пунктирный стиль
+- стиль пунктирной линии
 - стрелка
 - PowerPoint
 - презентация
 - Python
 - Aspose.Slides
-description: "Узнайте, как управлять форматированием линий в презентациях PowerPoint с помощью Aspose.Slides для Python через Java. Откройте свойства, методы и примеры."
+description: "Добавьте горизонтальные линии и стрелки на слайды PowerPoint в Python с помощью Aspose.Slides for Python via Java. Настраивайте толщину линии, стили пунктиров, цвета и наконечники стрелок."
 ---
 ## **Обзор**
 
-Aspose.Slides позволяет программно добавлять линейные фигуры на слайды PowerPoint. В этой статье показано, как создать простую линию и как настроить линию, чтобы она выглядела как стрелка.
-
-Вы узнаете, как добавить линейную фигуру на слайд, изменить её внешний вид и сохранить обновлённую презентацию. Примеры сосредоточены на практических параметрах форматирования линии, таких как стиль, ширина, пунктирный шаблон, параметры наконечника стрелки и цвет заливки.
+Aspose.Slides for Python via Java позволяет рисовать линии на слайдах PowerPoint и форматировать их в Python. Приведённые ниже примеры используют одну и ту же горизонтальную линию, чтобы продемонстрировать, как задаются её позиция и длина, а также как её обводка и стрелки изменяют внешний вид.
 
 ## **Создать простую линию**
 
-Чтобы добавить простую линию на выбранный слайд презентации, выполните следующие шаги:
-
-- Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/ru/python-java/aspose.slides/presentation/) .
-- Получите ссылку на слайд по его индексу.
-- Добавьте линейную фигуру с помощью метода [addAutoShape](https://reference.aspose.com/slides/ru/python-java/aspose.slides/shapecollection/#addAutoShape) объекта [ShapeCollection](https://reference.aspose.com/slides/ru/python-java/aspose.slides/shapecollection/) .
-- Запишите изменённую презентацию в файл PPTX.
-
-Следующий пример добавляет линию на первый слайд презентации:
+Используйте [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) с [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) для создания линии на первом слайде. Линия начинается на 50 пунктов от левого края и на 150 пунктов от верха. Ширина 300 пунктов и высота ноль заставляют её простираться горизонтально вправо.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# Создайте экземпляр класса Presentation, представляющего файл PPTX.
 presentation = Presentation()
 try:
-    # Получите первый слайд.
     slide = presentation.getSlides().get_Item(0)
 
-    # Добавьте линейную фигуру.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # Запишите файл PPTX на диск.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
 ## **Создать линию со стрелкой**
 
-Aspose.Slides for Python via Java также позволяет разработчикам настраивать свойства линии, чтобы она выглядела более привлекательно. Чтобы настроить линию как стрелку, выполните следующие шаги:
-
-- Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/ru/python-java/aspose.slides/presentation/) .
-- Получите ссылку на слайд по его индексу.
-- Добавьте линейную фигуру с помощью метода [addAutoShape](https://reference.aspose.com/slides/ru/python-java/aspose.slides/shapecollection/#addAutoShape) объекта [ShapeCollection](https://reference.aspose.com/slides/ru/python-java/aspose.slides/shapecollection/) .
-- Установите [line style](https://reference.aspose.com/slides/ru/python-java/aspose.slides/linestyle/) в один из стилей, предлагаемых Aspose.Slides for Python via Java.
-- Установите ширину линии.
-- Установите [dash style](https://reference.aspose.com/slides/ru/python-java/aspose.slides/linedashstyle/) в один из стилей, предлагаемых Aspose.Slides for Python via Java.
-- Установите [arrowhead style](https://reference.aspose.com/slides/ru/python-java/aspose.slides/linearrowheadstyle/) и [length](https://reference.aspose.com/slides/ru/python-java/aspose.slides/linearrowheadlength/) в начале линии.
-- Установите [arrowhead style](https://reference.aspose.com/slides/ru/python-java/aspose.slides/linearrowheadstyle/) и [length](https://reference.aspose.com/slides/ru/python-java/aspose.slides/linearrowheadlength/) в конце линии.
-- Запишите изменённую презентацию в файл PPTX.
+Используйте [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) для стилизации линии и независимого задания её конечных точек. В этом примере короткое овальное обозначение отмечает левый конец, а длинный треугольный наконечник стрелки указывает вправо. Обводка марунового цвета толщиной 10 пунктов, с толстой полосой между двумя тонкими полосами и повторяющимся шаблоном тире-точка.
 
 ```python
 import jpype
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# Создайте экземпляр класса Presentation, представляющего файл PPTX.
 presentation = Presentation()
 try:
-    # Получите первый слайд.
     slide = presentation.getSlides().get_Item(0)
 
-    # Добавьте линейную фигуру.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Примените форматирование к линии.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # Запишите файл PPTX на диск.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+## **Сравнение ширины наконечников стрелок**
+
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) устанавливает толщину линии в пунктах. На каждом конце стиль наконечника определяет форму, длина задаёт его размер вдоль линии, а ширина — его размер поперёк линии. [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) и [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) принимают предопределённый относительный размер из [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` или `Wide`. Выберите видимый стиль наконечника на каждом конце, который хотите отформатировать. При `None` настройка ширины не оказывает видимого эффекта на этом конце.
+
+В этом примере рисуются четыре линии толщиной 6 пунктов с треугольными наконечниками средней длины. Меняется только ширина наконечников. Последняя линия сочетает узкий начальный наконечник с широким конечным наконечником.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Сверху вниз PowerPoint отображает два узких наконечника, два средних наконечника, два широких наконечника и узкий левый наконечник, сочетаемый с широким правым наконечником.
+
+![Четыре горизонтальные линии одинаковой толщины с разными начальными и конечными ширинами наконечников](arrowhead-widths.png)
+
 ## **Вопросы и ответы**
 
-**Можно ли преобразовать обычную линию в соединитель, чтобы она «прилипала» к фигурам?**
+**Как сделать, чтобы линия оставалась прикреплённой к фигурам при их перемещении?**
 
-Нет. Обычная линия (это [AutoShape](https://reference.aspose.com/slides/ru/python-java/aspose.slides/autoshape/) типа [Line](https://reference.aspose.com/slides/ru/python-java/aspose.slides/shapetype/)) не превращается автоматически в соединитель. Чтобы она «прилипала» к фигурам, используйте специализированный тип [Connector](https://reference.aspose.com/slides/ru/python-java/aspose.slides/connector/) и [соответствующие API](/slides/ru/python-java/connector/) для соединений.
+Используйте [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) и [привязать её конечные точки к фигурам](/slides/ru/python-java/connector/). Простая линия остаётся на месте, когда фигуры перемещаются.
 
-**Что делать, если свойства линии наследуются из темы и сложно определить окончательные значения?**
+**Как прочитать форматирование линии, которое отображает PowerPoint, когда линия наследует параметры темы?**
 
-[Прочитайте эффективные свойства](/slides/ru/python-java/shape-effective-properties/) линии и её заливки — они уже учитывают наследование и стили темы.
+Изучите [эффективные свойства](/slides/ru/python-java/shape-effective-properties/). [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) возвращает разрешённые настройки обводки, включая эффективные настройки заливки.
 
-**Можно ли заблокировать линию от редактирования (перемещения, изменения размера)?**
+**Могу ли я запретить пользователям перемещать или изменять размер линии?**
 
-Да. Фигуры предоставляют [объекты блокировки](https://reference.aspose.com/slides/ru/python-java/aspose.slides/autoshape/#getAutoShapeLock), которые позволяют вам [запретить операции редактирования](/slides/ru/python-java/applying-protection-to-presentation/).
+Да. Используйте [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) чтобы [заблокировать перемещение, изменение размера или оба действия](/slides/ru/python-java/applying-protection-to-presentation/).

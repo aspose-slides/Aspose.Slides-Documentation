@@ -1,115 +1,133 @@
 ---
-title: Přidání tvarů čar do prezentací na Androidu
+title: Přidat tvary čar do prezentací na Androidu
 linktitle: Čára
 type: docs
 weight: 50
-url: /cs/androidjava/Line/
+url: /cs/androidjava/line/
+aliases:
+  - /cs/androidjava/Line/
 keywords:
 - čára
 - vytvořit čáru
 - přidat čáru
-- obyčejná čára
+- prostá čára
 - konfigurovat čáru
 - přizpůsobit čáru
-- styl čárkování
-- špička šipky
+- styl čerchování
+- šipka
 - PowerPoint
 - prezentace
 - Android
 - Java
 - Aspose.Slides
-description: "Naučte se manipulovat s formátováním čar v prezentacích PowerPoint pomocí Aspose.Slides pro Android. Objevte vlastnosti, metody a příklady v jazyce Java."
+description: "Přidejte vodorovné čáry a šipky do snímků PowerPoint na Androidu pomocí Aspose.Slides pro Android via Java. Přizpůsobte šířku čáry, vzory čárek, barvy a hlavice šipek."
 ---
 ## **Přehled**
 
-Aspose.Slides vám umožňuje programově přidávat tvary čar do snímků PowerPoint. Tento článek ukazuje, jak vytvořit jednoduchou čáru a jak ji upravit tak, aby vypadala jako šipka.
+Aspose.Slides for Android via Java vám umožňuje kreslit čáry na snímcích PowerPoint a formátovat je v jazyce Java. Níže uvedené příklady používají stejnou vodorovnou čáru k ukázce, jak se nastavuje její poloha a délka a jak její tah a šipky mění její vzhled.
 
-Dozvíte se, jak přidat tvar čáry do snímku, upravit jeho vizuální vzhled a uložit aktualizovanou prezentaci. Příklady se zaměřují na praktická nastavení formátování čáry, jako je styl, šířka, vzor čárkování, možnosti špiček šipky a barva výplně.
+## **Vytvoření prosté čáry**
 
-## **Vytvoření obyčejné čáry**
-
-Chcete‑li do vybraného snímku prezentace přidat jednoduchou obyčejnou čáru, postupujte podle následujících kroků:
-
-- Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/Presentation).
-- Získejte odkaz na snímek pomocí jeho Indexu.
-- Přidejte AutoShape typu Line pomocí metody [addAutoShape](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) vystavené objektu [IShapeCollection](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/IShapeCollection).
-- Zapište upravenou prezentaci jako soubor PPTX.
-
-V níže uvedeném příkladu jsme přidali čáru na první snímek prezentace.
+Použijte [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) s [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) k nakreslení čáry na první snímek. Čára začíná 50 bodů od levého okraje a 150 bodů od horního. Šířka 300 bodů a výška nula ji rozšiřuje vodorovně doprava.
 
 ```java
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Získat první snímek
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Přidejte AutoShape typu line
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Uložte PPTX na disk
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
 ## **Vytvoření čáry ve tvaru šipky**
 
-Aspose.Slides pro Android přes Java také umožňuje vývojářům konfigurovat některé vlastnosti čáry, aby vypadala atraktivněji. Zkusíme nastavit několik vlastností čáry, aby připomínala šipku. Postupujte podle následujících kroků:
-
-- Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/Presentation).
-- Získejte odkaz na snímek pomocí jeho Indexu.
-- Přidejte AutoShape typu Line pomocí metody [addAutoShape](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) vystavené objektu [IShapeCollection](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/IShapeCollection).
-- Nastavte [Line Style](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/LineStyle) na jeden ze stylů nabízených Aspose.Slides pro Android přes Java.
-- Nastavte šířku čáry.
-- Nastavte [Dash Style](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/LineDashStyle) čáry na jeden ze stylů nabízených Aspose.Slides pro Android přes Java.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/LineArrowheadStyle) a [Length](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/LineArrowheadLength) počátečního bodu čáry.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/LineArrowheadStyle) a [Length](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/LineArrowheadLength) koncového bodu čáry.
-- Zapište upravenou prezentaci jako soubor PPTX.
+Použijte [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) k naformátování čáry a nastavení jejích koncových bodů nezávisle. V tomto příkladu krátký ovál označuje levý konec a dlouhá trojúhelníková šipka ukazuje doprava. Červenohnědý tah má šířku 10 bodů, s tlustým pruhom mezi dvěma tenkými pruhy a opakujícím se vzorem tečka‑čára.
 
 ```java
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Získat první snímek
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Přidat AutoShape typu line
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Aplikovat nějaké formátování na čáru
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Uložit PPTX na disk
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **FAQ**
+## **Porovnání šířek hrotů šipek**
 
-**Mohu převést obyčejnou čáru na spojku, aby „zachytila“ tvary?**
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) nastavuje tloušťku čáry v bodech. Na každém konci určuje styl šipky tvar, délka nastavuje její velikost podél čáry a šířka její velikost napříč čárou. [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) a [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) přijímají předdefinovanou relativní velikost z [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` nebo `Wide`. Vyberte viditelný styl šipky na každém konci, který chcete formátovat. Při `None` nastavení šířky nemá na tom konci žádný viditelný efekt.
 
-Ne. Obyčejná čára ( [AutoShape](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/autoshape/) typu [Line](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/shapetype/) ) se automaticky nepromění na spojku. Chcete‑li, aby se přichytávala k tvarům, použijte speciální typ [Connector](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/connector/) a [příslušná API](/slides/cs/androidjava/connector/) pro spojení.
+Tento příklad vykreslí čtyři 6‑bodové čáry s trojúhelníkovými šipkami střední délky. Pouze šířky šipek se mění. Poslední čára kombinuje úzký počáteční hrot se širokým koncovým hrotem.
 
-**Co mám dělat, když jsou vlastnosti čáry zděděny z motivu a obtížně zjistím konečné hodnoty?**
+```java
+import com.aspose.slides.*;
 
-Přečtěte si účinné vlastnosti [/slides/cs/androidjava/shape-effective-properties/](/slides/cs/androidjava/shape-effective-properties/) prostřednictvím rozhraní [ILineFormatEffectiveData](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/ilinefillformateffectivedata/), která již zohledňují dědičnost a styly motivu.
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-**Mohu zamknout čáru proti úpravám (přesouvání, změna velikosti)?**
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
 
-Ano. Tvary poskytují [lock objects](https://reference.aspose.com/slides/cs/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) umožňující zakázat operace úprav.
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Shora dolů PowerPoint ukazuje dvě úzké šipky, dvě střední šipky, dvě široké šipky a úzký levý hrot spárovaný se širokým pravým hrotem.
+
+![Čtyři vodorovné čáry stejné tloušťky s různými šířkami počátečních a koncových hrotů šipek](arrowhead-widths.png)
+
+## **Často kladené dotazy**
+
+**Jak mohu zajistit, aby čára zůstala připojena k objektům při jejich přesunu?**
+
+Použijte [Konektor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) a [připojte její koncové body k objektům](/slides/cs/androidjava/connector/). Prostá čára zůstane na místě, když se objekty přesunou.
+
+**Jak mohu přečíst formátování čáry, které PowerPoint zobrazuje, když čára dědí nastavení motivu?**
+
+Přečtěte si [efektivní vlastnosti](/slides/cs/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) vám poskytuje vyřešená nastavení tahu a [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) vám poskytuje vyřešená nastavení výplně.
+
+**Mohu zabránit uživatelům v přesunu nebo změně velikosti čáry?**
+
+Ano. Použijte [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) k [uzamknout přesun, změnu velikosti nebo obojí](/slides/cs/androidjava/applying-protection-to-presentation/).

@@ -1,335 +1,421 @@
 ---
-title: JavaScript Kullanarak Sunumlarda OLE Yönetimi
-linktitle: OLE Yönetimi
+title: JavaScript Kullanarak Sunumlarda OLE Nesnelerini Yönetme
+linktitle: OLE'yi Yönet
 type: docs
 weight: 40
 url: /tr/nodejs-java/manage-ole/
 keywords:
-- OLE nesnesi
-- Nesne Bağlantısı ve Gömülmesi
-- OLE ekle
-- OLE göm
-- nesne ekle
-- nesne göm
-- dosya ekle
-- dosya göm
-- bağlantılı nesne
-- bağlantılı dosya
-- OLE değiştir
-- OLE simgesi
-- OLE başlığı
-- OLE çıkar
-- nesne çıkar
-- dosya çıkar
-- PowerPoint
-- sunum
-- Node.js
-- JavaScript
-- Aspose.Slides
-description: "Aspose.Slides for Node.js via Java kullanarak PowerPoint ve OpenDocument dosyalarında OLE nesnesi yönetimini optimize edin. OLE içeriğini sorunsuz bir şekilde gömün, güncelleyin ve dışa aktarın."
+  - OLE nesnesi
+  - Nesne Bağlama ve Gömme
+  - OLE ekle
+  - OLE göm
+  - nesne ekle
+  - nesne göm
+  - dosya ekle
+  - dosya göm
+  - bağlı nesne
+  - bağlı dosya
+  - OLE değiştir
+  - OLE simgesi
+  - OLE başlığı
+  - OLE çıkar
+  - nesne çıkar
+  - dosya çıkar
+  - PowerPoint
+  - sunum
+  - Node.js
+  - JavaScript
+  - Aspose.Slides
+description: "Dosyaları göm, Excel çalışma kitaplarını bağla, OLE önizlemelerini güncelle ve Aspose.Slides for Node.js via Java ile PowerPoint sunumlarından gömülü dosyaları çıkar."
 ---
 ## **Giriş**
 
-{{% alert color="primary" %}} 
+Object Linking and Embedding (OLE), bir PowerPoint slaytının başka bir uygulamada oluşturulmuş bir nesneyi, örneğin bir Excel çalışma kitabındaki grafiği, içermesini sağlar. Gömülü bir nesne verilerini sunumda depolar. Bağlı bir nesne ise harici bir dosyaya başvurur.
 
-OLE (Object Linking & Embedding), bir uygulamada oluşturulan veri ve nesnelerin başka bir uygulamaya bağlanma veya gömme yoluyla yerleştirilebilmesini sağlayan bir Microsoft teknolojisidir. 
-
-{{% /alert %}} 
-
-Microsoft Excel'de oluşturulan bir grafiği düşünün. Bu grafik daha sonra bir PowerPoint slaytına yerleştirilir. Bu Excel grafiği bir OLE nesnesi olarak kabul edilir. 
-
-- Bir OLE nesnesi bir simge olarak görünebilir. Bu durumda, simgeye çift tıkladığınızda grafik, ilişkili uygulamasında (Excel) açılır veya nesneyi açmak/düzenlemek için bir uygulama seçmeniz istenir. 
-- Bir OLE nesnesi gerçek içeriğini, örneğin bir grafiğin içeriğini gösterebilir. Bu durumda, grafik PowerPoint içinde etkinleştirilir, grafik arayüzü yüklenir ve grafiğin verilerini PowerPoint içinde değiştirebilirsiniz.
-
-[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/tr/nodejs-java/) OLE nesnelerini slaytlara OLE nesne çerçeveleri ([OleObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/OleObjectFrame)) olarak eklemenizi sağlar.
+PowerPoint, nesneyi bir simge olarak görüntüleyebilir veya içeriğinin önizlemesini gösterebilir. Nesneye çift tıklamak, ilişkili uygulama mevcutsa düzenleme için etkinleştirir. [Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) gömülü ve bağlı nesneleri bir [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) olarak temsil eder.
 
 ## **Slaytlara OLE Nesne Çerçeveleri Ekleme**
 
-Microsoft Excel'de zaten bir grafik oluşturduğunuzu ve bu grafiği Aspose.Slides for Node.js via Java kullanarak bir OLE nesne çerçevesi olarak slayta gömmek istediğinizi varsayalım; bunu şu şekilde yapabilirsiniz:
-
-1. [Presentation](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/Presentation) sınıfının bir örneğini oluşturun. 
-1. Slaytın referansını indeksine göre alın. 
-1. Excel dosyasını bir bayt dizisi olarak okuyun. 
-1. Bayt dizisini ve OLE nesnesiyle ilgili diğer bilgileri içeren [OleObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/OleObjectFrame) öğesini slayta ekleyin. 
-1. Değiştirilmiş sunumu bir PPTX dosyası olarak yazın. 
-
-Aşağıdaki örnekte, bir Excel dosyasındaki grafiği Aspose.Slides for Node.js via Java kullanarak bir OLE nesne çerçevesi olarak slayta ekledik.  
-**Not** ki [OleEmbeddedDataInfo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/OleEmbeddedDataInfo) yapıcı, ikinci parametre olarak gömülebilir nesne uzantısını alır. Bu uzantı, PowerPoint’in dosya türünü doğru şekilde yorumlamasını ve bu OLE nesnesini açmak için doğru uygulamayı seçmesini sağlar.
+Bir grafik içeren bir Excel çalışma kitabını gömmek için, çalışma kitabının baytlarını ve `xlsx` uzantısını [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) yöntemine iletin. Uzantı, dosya türünü belirler ve PowerPoint'in ilgili uygulamayı seçmesini sağlar. Bu örnekte, [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) çalışma kitabını ilk slayta yerleştirir ve çerçeveyi slaytı kaplayacak şekilde boyutlandırır.
 
 ```javascript
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-// OLE nesnesi için veriyi hazırlayın.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// OLE nesne çerçevesini slayta ekleyin.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-### **Bağlantılı OLE Nesne Çerçeveleri Ekleme**
+### **Bağlı OLE Nesne Çerçeveleri Ekleme**
 
-Aspose.Slides for Node.js via Java, veri gömmeden yalnızca dosyaya bir bağlantı ile bir [OleObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/OleObjectFrame) eklemenize izin verir.
-
-Bu JavaScript kodu, bir Excel dosyasına bağlantılı bir [OleObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/OleObjectFrame) eklemenin nasıl yapılacağını gösterir:
+[addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) yönteminin bağlı aşırı yüklemesi bir OLE sınıf tanımlayıcısı ve kaynak dosyanın yolunu alır. Burada, `Excel.Sheet.12` bir Excel çalışma kitabını tanımlar. Örnek, ilk slaytın üst ve sol kenarlarından 20 nokta uzaklıkta 200 × 150 puan bir çerçeve yerleştirir. Çalışma kitabının PowerPoint'in açabilmesi için depolanan yolda erişilebilir olması gerekir.
 
 ```javascript
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const path = require("path");
 
-// Bağlantılı bir Excel dosyasıyla bir OLE nesne çerçevesi ekleyin.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **OLE Nesne Çerçevelerine Erişim**
 
-Eğer bir OLE nesnesi zaten bir slayta gömülmüşse, ona şu şekilde kolayca ulaşabilir veya bulabilirsiniz:
-
-1. Gömülü OLE nesnesi içeren bir sunumu, [Presentation](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/Presentation) sınıfının bir örneğini oluşturarak yükleyin. 
-2. Slaytın referansını indeksini kullanarak alın. 
-3. [OleObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/OleObjectFrame) şekline erişin. Örneğimizde, yalnızca bir şekli olan ilk slaytın önceden oluşturulmuş PPTX dosyasını kullandık. 
-4. OLE nesne çerçevesine eriştikten sonra, üzerinde istediğiniz işlemi yapabilirsiniz. 
-
-Aşağıdaki örnekte, bir OLE nesne çerçevesi (slayta gömülmüş bir Excel grafik nesnesi) ve dosya verileri erişilir.
+Gömülü bir OLE çerçevesinde depolanmış dosyayı okumak için [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) metodunu kullanın. Bu örnek, ilk slayttaki ilk şekli inceler ve gömülü veri mevcut olduğunda dosya uzantısını ve bayt sayısını yazdırır.
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // Gömülü dosya verisini alın.
-    var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    // Gömülü dosyanın uzantısını alın.
-    var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-    // ...
-}
-```
-
-### **Bağlantılı OLE Nesne Çerçevesi Özelliklerine Erişim**
-
-Aspose.Slides, bağlantılı OLE nesne çerçevesi özelliklerine erişmenizi sağlar.
-
-Bu JavaScript kodu, bir OLE nesnesinin bağlantılı olup olmadığını kontrol etmenizi ve ardından bağlantılı dosyanın yolunu almanızı gösterir:
-
-```javascript
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
-
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // OLE nesnesinin bağlantılı olup olmadığını kontrol edin.
-    if (oleFrame.isObjectLink()) {
-        // Bağlantılı dosyanın tam yolunu yazdır.
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // Varsa bağlantılı dosyanın göreli yolunu yazdır.
-        // Yalnızca PPT sunumları göreli yolu içerebilir.
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
+
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **OLE Nesne Verilerini Değiştirme**
+### **Bağlı OLE Nesne Çerçevesi Özelliklerine Erişim**
 
-{{% alert color="primary" %}} 
+Bağlı bir çerçeve için, [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) true döndürür ve [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) kaynak dosyayı tanımlar. Örnek, ilk slayttaki ilk şeklin saklanan yolunu yazdırır. Bir PPT sunumu ayrıca göreceli bir yol depolayabilir; bu yol, örnek tarafından [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) ile okunur ve mevcut olduğunda yazdırılır.
 
-Bu bölümde aşağıdaki kod örneği [Aspose.Cells for Java](/cells/java/) kullanmaktadır.
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **OLE Nesne Verisini Değiştirme**
+
+{{% alert color="info" title="Note" %}}
+Bu örnek, gömülü çalışma kitabını düzenlemek için [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) kullanır. Aspose.Cells JAR dosyasını çalışma dizinine `aspose-cells.jar` adıyla koyun; böylece örnek, Aspose.Slides'i yüklemeden önce sınıf yoluna ekleyebilir.
 {{% /alert %}}
 
-Eğer bir OLE nesnesi zaten bir slayta gömülmüşse, o nesneye kolayca erişebilir ve verilerini şu şekilde değiştirebilirsiniz:
-
-1. Gömülü OLE nesnesi içeren bir sunumu, [Presentation](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/Presentation) sınıfının bir örneğini oluşturarak yükleyin. 
-2. Slaytın referansını indeks üzerinden alın. 
-3. OLE nesne çerçevesi şekline erişin. Örneğimizde, ilk slaytta bir şekli olan önceden oluşturulmuş PPTX dosyasını kullandık. 
-4. OLE nesne çerçevesine eriştikten sonra, üzerinde istediğiniz işlemi yapabilirsiniz. 
-5. Bir `Workbook` nesnesi oluşturun ve OLE verilerine erişin. 
-6. İlgili `Worksheet` i alın ve verileri düzenleyin. 
-7. Güncellenmiş `Workbook` u bir akışa kaydedin. 
-8. OLE nesne verisini akıştan değiştirin. 
-
-Aşağıdaki örnekte, bir OLE nesne çerçevesi (slayta gömülmüş bir Excel grafik nesnesi) erişilir ve dosya verileri grafiğin verilerini güncellemek için değiştirilir.
+Örnek, ilk slayttaki ilk şeklin içinde gömülü bir XLSX çalışma kitabı bekler. Çalışma kitabını bellekten açar, ilk çalışma sayfasındaki E1:E4 hücrelerine bir etiket ve üç değer yazar ve çalışma kitabını XLSX formatında belleğe geri kaydeder. [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) çerçevede depolanan verileri değiştirir, böylece gömülü çalışma kitabı açıldığında düzenlenen hücreler kullanılabilir.
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", oleFrame.getEmbeddedData().getEmbeddedFileData());
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // OLE nesne verisini bir Workbook nesnesi olarak okuyun.
-    var workbook = java.newInstanceSync("Workbook", oleStream);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    // Workbook verisini değiştirin.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    var fileOptions = java.newInstanceSync("OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    // OLE çerçeve nesnesi verisini değiştirin.
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
 
 ## **Diğer Dosya Türlerini Slaytlara Gömme**
 
-Excel grafikleri dışında, Aspose.Slides for Node.js via Java, slaytlara HTML, PDF ve ZIP gibi diğer dosya türlerini nesne olarak gömmeyi de sağlar. Kullanıcı eklenen nesneye çift tıkladığında, ilgili programda otomatik olarak açılır veya kullanıcıdan uygun bir program seçmesi istenir.
-
-Bu JavaScript kodu, bir slayta HTML ve ZIP dosyalarını nasıl gömeceğinizi gösterir:
+Ayrıca HTML belgelerini, PDF'leri ve ZIP arşivlerini gömebilirsiniz. Bu örnek, bir HTML belgesini ve bir ZIP arşivini ilk slaytta ayrı çerçevelere yerleştirmek için [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) kullanır. `true` ile [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) çağrısı her dosyayı bir simge olarak gösterir; okuyucu çift tıklayarak ilgili uygulamada açabilir.
 
 ```javascript
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Gömülü Nesneler İçin Dosya Türlerini Ayarlama**
+## **Gömülü Nesneler için Dosya Türlerini Ayarlama**
 
-Sunumlarla çalışırken, eski OLE nesnelerini yenileriyle değiştirmek veya desteklenmeyen bir OLE nesnesini desteklenen bir nesneyle değiştirmek isteyebilirsiniz. Aspose.Slides for Node.js via Java, gömülü bir nesnenin dosya türünü ayarlamanıza olanak tanır; bu sayede OLE çerçeve verilerini veya uzantısını güncelleyebilirsiniz.
-
-Bu JavaScript kodu, gömülü bir OLE nesnesinin dosya türünü `zip` olarak ayarlamanın nasıl yapılacağını gösterir:
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) içindeki uzantı, sağlanan baytların formatını tanımlar. İlk slayttaki ilk şekil zaten hatalı bir uzantıya sahip bir ZIP arşivi içeriyorsa, türünü düzeltmek için [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) kullanın. Örnek, mevcut uzantıyı yazdırır ve aynı arşiv baytlarını `zip` uzantısıyla kaydeder.
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-console.log("Current embedded file extension is:", fileExtension);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// Change the file type to ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Gömülü Nesneler İçin Simge Görüntüsü ve Başlık Ayarlama**
+## **Gömülü Nesneler için Simge Görüntüleri ve Başlıkları Ayarlama**
 
-Bir OLE nesnesi gömüldükten sonra, otomatik olarak bir simge resmi içeren bir ön izleme eklenir. Bu ön izleme, kullanıcıların OLE nesnesine erişmeden veya açmadan önce gördükleri şeydir. Eğer ön izlemede belirli bir görüntü ve metin kullanmak istiyorsanız, Aspose.Slides for Node.js via Java ile simge görüntüsü ve başlığı ayarlayabilirsiniz.
-
-Bu JavaScript kodu, gömülü bir nesne için simge görüntüsü ve başlık ayarlamanın nasıl yapılacağını gösterir:
+Gömülü bir nesnenin simgesini özelleştirmek için, [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) tarafından döndürülen resim formatı aracılığıyla sunumun resim koleksiyonundan bir görüntü atayın ve başlığı [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) ile ayarlayın. Örnek, ilk slayttaki ilk şekil için bir PNG görüntüsü kullanır ve simgeyi ve başlığı göstermek için `true` ile [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) çağırır.
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-// Sunum kaynaklarına bir resim ekleyin.
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// OLE ön izlemesi için bir başlık ve resmi ayarlayın.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önleme**
+## **Bir OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önleme**
 
-Bir bağlantılı OLE nesnesini bir sunum slaytına ekledikten sonra, PowerPoint’te sunumu açtığınızda bağlantıları güncellemek isteyip istemediğinizi soran bir mesaj görebilirsiniz. “Update Links” (Bağlantıları Güncelle) düğmesine tıkladığınızda, PowerPoint bağlantılı OLE nesnesinin verilerini güncellediği ve nesne ön izlemesini yenilediği için OLE nesne çerçevesinin boyutu ve konumu değişebilir. PowerPoint’in nesne verilerini güncelleme istemesini önlemek için, [OleObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/oleobjectframe/) sınıfının `setUpdateAutomatic` yöntemini `false` değeriyle kullanın:
+PowerPoint bir bağlı nesnenin önizlemesini yenilediğinde, çerçeve hareket edebilir veya boyutu değişebilir. Bu bağlantı için manuel güncellemeler talep etmek üzere [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) yöntemini `false` ile çağırın. Örnek, ilk slayttaki ilk şekil bir bağlı OLE çerçevesi olduğunda bu ayarı uygular.
 
 ```javascript
-oleFrame.setUpdateAutomatic(false);
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Gömülü Dosyaları Çıkarma**
 
-Aspose.Slides for Node.js via Java, slaytlara OLE nesneleri olarak gömülmüş dosyaları şu şekilde çıkarabilir:
-
-1. Çıkarmak istediğiniz OLE nesnelerini içeren bir [Presentation](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/Presentation) sınıfının bir örneğini oluşturun. 
-2. Sunumdaki tüm şekiller üzerinden döngüye girin ve [OLEObjectFrame](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/oleobjectframe) şekillerine erişin. 
-3. Gömülü dosyaların verilerine OLE nesne çerçevelerinden erişin ve diske yazın. 
-
-Bu JavaScript kodu, bir slayta OLE nesneleri olarak gömülmüş dosyaları nasıl çıkaracağınızı gösterir:
+Asıl baytları çıkarmak için [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) okuyun ve çıktının adını belirlemek için [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) kullanın. Bu örnek, ilk slayttaki üst düzey şekilleri tarar, bağlı nesneleri atlar ve her gömülü dosyayı geçerli dizine yazar. Şekil indeksi, aynı uzantıya sahip dosyaları ayırır.
 
 ```javascript
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
 
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
 
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
     }
-}
 
-presentation.dispose();
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Gömülü ve Bağlı OLE Nesnelerini Listeleme**
+
+[getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) yöntemi, bir uygulama ile ilişkili OLE nesne türünü belirler. Örneğin, `Word.Document.12` bir Word belgesini tanımlar. Gömülü dosya uzantısı ayrı bir değerdir. ProgID tek başına depolanmış verinin biçimini veya geçerliliğini doğrulamaz.
+
+Örnek, `sample.pptx` içerisindeki tüm slaytları tarar ve iç içe gruplara girmek için [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) yöntemini izler. Her [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) için slayt numarasını, [shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) ve orijinal ProgID'yi yazdırır. Tanıdık olmayan bir ProgID olduğu gibi görüntülenir. Boş bir ProgID son sütunu boş bırakır. Örnek, OLE içeriğini çıkarmadan, açmadan veya etkinleştirmeden yalnızca meta verileri okur.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
+
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **SSS**
 
-**OLE içeriği PDF/görüntü olarak dışa aktarıldığında render edilecek mi?**
+**Bir OLE nesnesini PDF'ye veya bir görüntüye dışa aktardığımda ne görünür?**
 
-Slaytta görülen şey render edilir – simge/yer tutucu görüntü (ön izleme). “Canlı” OLE içeriği render sırasında çalıştırılmaz. Gerekirse, dışa aktarılan PDF’de beklenen görünümü sağlamak için kendi ön izleme görüntünüzü ayarlayın.
+İhracat, slaytta görünen simgeyi veya önizleme görüntüsünü gösterir. Görünümünü kontrol etmek için dışa aktarmadan önce özel bir önizleme ayarlayın. Gömülü dosyayı PDF eki olarak eklemek için [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) yöntemini `true` ile çağırın. Bu seçenek varsayılan olarak devre dışıdır. Bakınız [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-**OLE nesnesini bir slaytta kilitleyerek kullanıcıların PowerPoint’te hareket ettirmesini/düzenlemesini nasıl engelleyebilirim?**
+**PowerPoint'te bir OLE çerçevesine kazara yapılan değişiklikleri nasıl önleyebilirim?**
 
-Şekli kilitleyin: Aspose.Slides şekil düzeyinde kilitlemeler sağlar. Bu bir şifreleme değildir, ancak tesadüfi düzenleme ve hareketi etkili bir şekilde önler.
+[shape-level locks](/slides/tr/nodejs-java/applying-protection-to-presentation/) uygulayarak çerçeveyi taşıma veya yeniden boyutlandırma gibi eylemleri kısıtlayabilirsiniz.
 
-**Bağlantılı OLE nesneleri için göreli yollar PPTX formatında korunacak mı?**
+**Bağlı bir Excel nesnesi, sunumu açtığımda neden hareket eder veya boyutu değişir?**
 
-PPTX içinde “göreli yol” bilgisi bulunmaz – yalnızca tam yol vardır. Göreli yollar eski PPT formatında bulunur. Taşınabilirlik için güvenilir mutlak yollar/erişilebilir URI’ler veya gömme tercih edin.
+PowerPoint, önizlemeyi bağlı çalışma sayfası aralığının boyutlarını kullanarak yenileyebilir. Boyutların tutarlı kalmasını sağlamak için çerçeveyi aralığa uygun şekilde ayarlayın veya aralığı sabit bir çerçeveye ölçekleyin ve eşleşen bir önizleme sağlayın. Bakınız [Working Solution for Worksheet Resizing](/slides/tr/nodejs-java/working-solution-for-worksheet-resizing/).
+
+**Bir PPTX sunumu, bağlı bir OLE nesnesi için göreceli bir yol depolayabilir mi?**
+
+Göreceli yol yalnızca eski PPT formatında mevcuttur. PPTX için, alıcıların erişebileceği tam bir yol kullanın veya dosyayı sunuma gömün.

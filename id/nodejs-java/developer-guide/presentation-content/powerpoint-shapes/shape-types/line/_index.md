@@ -1,5 +1,5 @@
 ---
-title: Menambahkan Bentuk Garis ke Presentasi dengan JavaScript
+title: Menambahkan Bentuk Garis ke Presentasi dalam JavaScript
 linktitle: Garis
 type: docs
 weight: 50
@@ -8,103 +8,126 @@ keywords:
 - garis
 - membuat garis
 - menambahkan garis
-- garis polos
-- mengkonfigurasi garis
+- garis biasa
+- mengonfigurasi garis
 - menyesuaikan garis
-- gaya garis putus
+- gaya dash
 - kepala panah
 - PowerPoint
 - presentasi
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Pelajari cara memanipulasi format garis dalam presentasi PowerPoint dengan JavaScript dan Aspose.Slides untuk Node.js. Temukan properti, metode, dan contoh."
+description: "Menambahkan garis horizontal dan panah ke slide PowerPoint dalam JavaScript dengan Aspose.Slides untuk Node.js via Java. Sesuaikan lebar garis, pola dash, warna, dan kepala panah."
 ---
-## **Ikhtisar**
+## **Gambaran Umum**
 
-Aspose.Slides memungkinkan Anda menambahkan bentuk garis ke slide PowerPoint secara programatis. Artikel ini menunjukkan cara membuat garis sederhana dan cara menyesuaikan garis sehingga tampil sebagai panah.
+Aspose.Slides for Node.js via Java memungkinkan Anda menggambar garis pada slide PowerPoint dan memformatnya dalam JavaScript. Contoh di bawah ini menggunakan garis horizontal yang sama untuk menunjukkan bagaimana posisi dan panjangnya diatur serta bagaimana goresan dan kepala panah mengubah penampilannya.
 
-Anda akan mempelajari cara menambahkan bentuk garis ke slide, menyesuaikan tampilannya, dan menyimpan presentasi yang diperbarui. Contoh-contoh berfokus pada pengaturan format garis praktis seperti gaya, lebar, pola garis putus, opsi kepala panah, dan warna isi.
+## **Buat Garis Biasa**
 
-## **Buat Garis Polos**
-
-Untuk menambahkan garis polos sederhana ke slide yang dipilih dalam presentasi, silakan ikuti langkah-langkah berikut:
-
-- Buat instance kelas [Presentation](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/Presentation).
-- Dapatkan referensi slide dengan menggunakan Index-nya.
-- Buat AutoShape tipe Line menggunakan metode [addAutoShape](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) yang disediakan oleh objek [ShapeCollection](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/ShapeCollection).
-- Tulis presentasi yang telah dimodifikasi sebagai file PPTX.
-
-Pada contoh di bawah ini, kami telah menambahkan garis ke slide pertama presentasi.
+Gunakan [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) dengan [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) untuk menggambar garis pada slide pertama. Garis dimulai 50 poin dari tepi kiri dan 150 poin dari atas. Lebar 300 poin dan tinggi nol membuatnya memanjang secara horizontal ke kanan.
 
 ```javascript
-// Instansiasi kelas PresentationEx yang merepresentasikan file PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // Ambil slide pertama
-    var sld = pres.getSlides().get_Item(0);
-    // Tambahkan AutoShape bertipe line
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Tulis PPTX ke Disk
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
 ## **Buat Garis Berbentuk Panah**
 
-Aspose.Slides for Node.js via Java juga memungkinkan pengembang mengkonfigurasi beberapa properti garis agar tampak lebih menarik. Mari coba mengkonfigurasi beberapa properti garis agar tampil seperti panah. Silakan ikuti langkah-langkah berikut:
-
-- Buat instance kelas [Presentation](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/Presentation).
-- Dapatkan referensi slide dengan menggunakan Index-nya.
-- Buat AutoShape tipe Line menggunakan metode [addAutoShape](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) yang disediakan oleh objek [ShapeCollection](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/ShapeCollection).
-- Atur [Line Style](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/LineStyle) ke salah satu gaya yang disediakan oleh Aspose.Slides for Node.js via Java.
-- Atur Width garis.
-- Atur [Dash Style](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/LineDashStyle) garis ke salah satu gaya yang ditawarkan oleh Aspose.Slides for Node.js via Java.
-- Atur [Arrow Head Style](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/LineArrowheadStyle) dan [Length](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/LineArrowheadLength) pada titik awal garis.
-- Atur [Arrow Head Style](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/LineArrowheadStyle) dan [Length](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/LineArrowheadLength) pada titik akhir garis.
-- Tulis presentasi yang telah dimodifikasi sebagai file PPTX.
+Gunakan [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) untuk menata gaya garis dan mengatur ujung‑ujungnya secara terpisah. Pada contoh ini, sebuah oval pendek menandai ujung kiri dan kepala panah segitiga panjang menunjuk ke kanan. Goresan berwarna marun berukuran 10 poin, dengan garis tebal di antara dua garis tipis dan pola dash‑dot berulang.
 
 ```javascript
-// Instansiasi kelas PresentationEx yang merepresentasikan file PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // Ambil slide pertama
-    var sld = pres.getSlides().get_Item(0);
-    // Tambahkan AutoShape bertipe line
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Terapkan beberapa format pada garis
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // Tulis PPTX ke Disk
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
+## **Bandingkan Lebar Kepala Panah**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) mengatur ketebalan garis dalam poin. Pada tiap ujung, gaya kepala panah menentukan bentuknya, panjang mengatur ukuran sepanjang garis, dan lebar mengatur ukuran melintang garis. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) dan [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) masing‑masing menerima ukuran relatif yang telah ditentukan dari [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, atau `Wide`. Pilih gaya kepala panah yang terlihat pada tiap ujung yang ingin Anda format. Dengan `None`, pengaturan lebar tidak berpengaruh secara visual pada ujung tersebut.
+
+Contoh ini menggambar empat garis 6‑poin dengan kepala panah segitiga panjang menengah. Hanya lebar kepala panah yang berubah. Garis terakhir menggabungkan kepala panah awal yang sempit dengan kepala panah akhir yang lebar.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Dari atas ke bawah, PowerPoint menampilkan dua kepala panah sempit, dua kepala panah menengah, dua kepala panah lebar, dan sebuah kepala panah kiri sempit dipasangkan dengan kepala panah kanan lebar.
+
+![Empat garis horizontal dengan ketebalan sama dan lebar kepala panah awal serta akhir yang berbeda](arrowhead-widths.png)
+
 ## **FAQ**
 
-**Apakah saya dapat mengubah garis biasa menjadi connector sehingga ia "menempel" pada bentuk?**
+**Bagaimana cara membuat garis tetap terhubung ke bentuk saat mereka bergerak?**
 
-Tidak. Garis biasa (sebuah [AutoShape](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/autoshape/) bertipe [Line](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/shapetype/)) tidak secara otomatis menjadi connector. Untuk membuatnya menempel pada bentuk, gunakan tipe [Connector](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/connector/) khusus dan [API yang sesuai](/slides/id/nodejs-java/connector/) untuk koneksi.
+Gunakan [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) dan [attach its endpoints to the shapes](/slides/id/nodejs-java/connector/). Garis biasa tetap pada tempatnya ketika bentuk‑bentuk bergerak.
 
-**Apa yang harus saya lakukan jika properti garis diwarisi dari tema dan sulit menentukan nilai akhirnya?**
+**Bagaimana cara membaca pemformatan garis yang ditampilkan PowerPoint ketika sebuah garis mewarisi pengaturan tema?**
 
-[Baca properti yang efektif](/slides/id/nodejs-java/shape-effective-properties/) melalui kelas `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData`—kelas ini sudah memperhitungkan warisan dan gaya tema.
+Baca [effective properties](/slides/id/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) memberikan Anda pengaturan goresan yang telah diselesaikan, dan `LineFillFormatEffectiveData` memberikan pengaturan isian yang telah diselesaikan.
 
-**Apakah saya dapat mengunci garis agar tidak dapat diedit (dipindahkan, diubah ukuran)?**
+**Apakah saya dapat mencegah pengguna memindahkan atau mengubah ukuran sebuah garis?**
 
-Ya. Bentuk menyediakan [lock objects](https://reference.aspose.com/slides/id/nodejs-java/aspose.slides/autoshape/getautoshapelock/) yang memungkinkan Anda melarang operasi pengeditan.
+Ya. Gunakan [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) untuk [lock movement, resizing, or both](/slides/id/nodejs-java/applying-protection-to-presentation/).

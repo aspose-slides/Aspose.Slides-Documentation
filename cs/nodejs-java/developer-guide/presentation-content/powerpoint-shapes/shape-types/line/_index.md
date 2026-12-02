@@ -1,5 +1,5 @@
 ---
-title: Přidání tvarů čar do prezentací v JavaScriptu
+title: Přidat tvary čar do prezentací v JavaScriptu
 linktitle: Čára
 type: docs
 weight: 50
@@ -8,103 +8,126 @@ keywords:
 - čára
 - vytvořit čáru
 - přidat čáru
-- prostá čára
+- jednoduchá čára
 - konfigurovat čáru
 - přizpůsobit čáru
-- styl čárkování
+- styl čerchování
 - šipka
 - PowerPoint
 - prezentace
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Naučte se manipulovat s formátováním čar v prezentacích PowerPoint pomocí JavaScriptu a Aspose.Slides pro Node.js. Objevte vlastnosti, metody a příklady."
+description: "Přidejte vodorovné čáry a šipky do snímků PowerPointu v JavaScriptu pomocí Aspose.Slides pro Node.js via Java. Přizpůsobte šířku čáry, vzory čárek, barvy a šipky."
 ---
 ## **Přehled**
 
-Aspose.Slides vám umožňuje programově přidávat tvary čar do snímků PowerPoint. Tento článek ukazuje, jak vytvořit jednoduchou čáru a jak ji přizpůsobit tak, aby vypadala jako šipka.
+Aspose.Slides for Node.js via Java vám umožňuje kreslit čáry na snímcích PowerPointu a formátovat je v JavaScriptu. Níže uvedené příklady používají stejnou vodorovnou čáru k ukázce, jak jsou nastavena její pozice a délka a jak její obrys a šipky mění vzhled.
 
-Dozvíte se, jak přidat tvar čáry do snímku, upravit jeho vizuální podobu a uložit aktualizovanou prezentaci. Příklady se zaměřují na praktická nastavení formátování čáry, jako jsou styl, šířka, vzor čárkování, možnosti šípky a barva výplně.
+## **Vytvořit jednoduchou čáru**
 
-## **Vytvoření prosté čáry**
-
-Chcete-li do vybraného snímku prezentace přidat jednoduchou prostou čáru, postupujte podle níže uvedených kroků:
-
-- Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/Presentation).
-- Získejte referenci na snímek pomocí jeho Indexu.
-- Přidejte AutoShape typu Line pomocí metody [addAutoShape](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) poskytované objektem [ShapeCollection](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/ShapeCollection).
-- Uložte upravenou prezentaci jako soubor PPTX.
-
-V níže uvedeném příkladu jsme přidali čáru na první snímek prezentace.
+Použijte [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) s [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) k vykreslení čáry na první snímek. Čára začíná 50 bodů od levého okraje a 150 bodů od horního okraje. Šířka 300 bodů a výška nula způsobí, že se rozprostře vodorovně doprava.
 
 ```javascript
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // Získejte první snímek
-    var sld = pres.getSlides().get_Item(0);
-    // Přidejte AutoShape typu čáry
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Uložte PPTX na disk
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **Vytvoření čáry ve tvaru šipky**
+## **Vytvořit čáru se šipkou**
 
-Aspose.Slides pro Node.js přes Java také umožňuje vývojářům konfigurovat některé vlastnosti čáry, aby vypadala atraktivněji. Zkusme nakonfigurovat několik vlastností čáry, aby vypadala jako šipka. Postupujte podle níže uvedených kroků:
-
-- Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/Presentation).
-- Získejte referenci na snímek pomocí jeho Indexu.
-- Přidejte AutoShape typu Line pomocí metody [addAutoShape](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) poskytované objektem [ShapeCollection](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/ShapeCollection).
-- Nastavte [Line Style](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/LineStyle) na jeden ze stylů nabízených v Aspose.Slides pro Node.js přes Java.
-- Nastavte šířku čáry.
-- Nastavte [Dash Style](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/LineDashStyle) čáry na jeden ze stylů nabízených v Aspose.Slides pro Node.js přes Java.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/LineArrowheadStyle) a [Length](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/LineArrowheadLength) počátečního bodu čáry.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/LineArrowheadStyle) a [Length](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/LineArrowheadLength) koncového bodu čáry.
-- Uložte upravenou prezentaci jako soubor PPTX.
+Použijte [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) k formátování čáry a nastavení jejích koncových bodů nezávisle. V tomto příkladu krátký ovál označuje levý konec a dlouhý trojúhelníkový hrot šipky ukazuje doprava. Bordó obrys má šířku 10 bodů, s tlustým pruhom mezi dvěma tenkými pruhy a opakujícím se vzorem čerch a tečka.
 
 ```javascript
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // Získejte první snímek
-    var sld = pres.getSlides().get_Item(0);
-    // Přidejte AutoShape typu čáry
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Aplikujte nějaké formátování na čáru
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // Uložte PPTX na disk
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **Porovnat šířky hrotů šipek**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) nastavuje tloušťku čáry v bodech. Na každém konci určuje styl hrotu tvar, délka nastavuje jeho velikost podél čáry a šířka nastavuje jeho velikost napříč čárou. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) a [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) každá přijímá předdefinovanou relativní velikost z [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` nebo `Wide`. Vyberte viditelný styl hrotu šipky na každém konci, který chcete formátovat. S hodnotou `None` nastavení šířky nemá na tom konci žádný viditelný efekt.
+
+Tento příklad vykresluje čtyři 6‑bodové čáry s trojúhelníkovými šipkami střední délky. Pouze šířka hrotů se mění. Poslední čára kombinuje úzký počáteční hrot se širokým koncovým hrotem.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Shora dolů PowerPoint zobrazuje dva úzké hroty šipek, dva střední hroty, dva široké hroty a úzký levý hrot spárovaný s širokým pravým hrotem.
+
+![Čtyři vodorovné čáry stejné tloušťky s různými šířkami počátečních a koncových hrotů šipek](arrowhead-widths.png)
 
 ## **Často kladené otázky**
 
-**Mohu běžnou čáru převést na spojku, aby se „přichytávala“ k objektům?**
+**Jak mohu zajistit, aby čára zůstala připojena k objektům, když se pohybují?**
 
-Ne. Běžná čára ([AutoShape](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/autoshape/) typu [Line](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/shapetype/)) se automaticky nepřemění na spojku. Chcete‑li, aby se přichytávala k objektům, použijte speciální typ [Connector](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/connector/) a [odpovídající API](/slides/cs/nodejs-java/connector/) pro spojení.
+Použijte [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) a [připojit jeho koncové body k objektům](/slides/cs/nodejs-java/connector/). Jednoduchá čára zůstane na místě, když se objekty pohybují.
 
-**Co mám dělat, pokud jsou vlastnosti čáry zděděny z motivu a je obtížné určit konečné hodnoty?**
+**Jak mohu přečíst formátování čáry, které PowerPoint zobrazuje, když čára dědí nastavení motivu?**
 
-[Přečtěte si efektivní vlastnosti](/slides/cs/nodejs-java/shape-effective-properties/) pomocí tříd `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` — ty již zohledňují dědičnost a styly motivu.
+Přečtěte si [efektivní vlastnosti](/slides/cs/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) vám poskytne rozřešená nastavení obrysu a `LineFillFormatEffectiveData` vám poskytne rozřešená nastavení výplně.
 
-**Mohu čáru uzamknout proti úpravám (přesunu, změně velikosti)?**
+**Mohu zabránit uživatelům v přesouvání nebo změně velikosti čáry?**
 
-Ano. Objekty poskytují [lock objects](https://reference.aspose.com/slides/cs/nodejs-java/aspose.slides/autoshape/getautoshapelock/), které umožňují zakázat operace úprav.
+Ano. Použijte [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) k [uzamknout pohyb, změnu velikosti nebo obojí](/slides/cs/nodejs-java/applying-protection-to-presentation/).

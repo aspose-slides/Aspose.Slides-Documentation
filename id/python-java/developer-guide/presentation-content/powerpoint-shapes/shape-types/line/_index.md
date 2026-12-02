@@ -1,40 +1,31 @@
 ---
-title: Tambahkan Bentuk Garis ke Presentasi dalam Python via Java
+title: Menambahkan Bentuk Garis ke Presentasi dalam Python via Java
 linktitle: Garis
 type: docs
 weight: 50
 url: /id/python-java/line/
 keywords:
 - garis
-- buat garis
-- tambahkan garis
-- garis sederhana
-- konfigurasi garis
-- sesuaikan garis
+- membuat garis
+- menambahkan garis
+- garis polos
+- mengonfigurasi garis
+- menyesuaikan garis
 - gaya dash
 - kepala panah
 - PowerPoint
 - presentasi
 - Python
 - Aspose.Slides
-description: "Pelajari cara memanipulasi format garis dalam presentasi PowerPoint dengan Aspose.Slides untuk Python via Java. Temukan properti, metode, dan contoh."
+description: "Menambahkan garis horizontal dan panah ke slide PowerPoint dalam Python dengan Aspose.Slides untuk Python via Java. Menyesuaikan lebar garis, pola dash, warna, dan kepala panah."
 ---
 ## **Ikhtisar**
 
-Aspose.Slides memungkinkan Anda menambahkan bentuk garis ke slide PowerPoint secara programatis. Artikel ini menunjukkan cara membuat garis sederhana dan cara menyesuaikan garis sehingga muncul sebagai panah.
+Aspose.Slides for Python via Java memungkinkan Anda menggambar garis pada slide PowerPoint dan memformatnya dalam Python. Contoh di bawah menggunakan garis horizontal yang sama untuk menunjukkan cara mengatur posisi dan panjangnya serta bagaimana goresan dan kepala panah mengubah penampilannya.
 
-Anda akan belajar cara menambahkan bentuk garis ke slide, menyesuaikan tampilan visualnya, dan menyimpan presentasi yang telah diperbarui. Contoh berfokus pada pengaturan format garis praktis seperti gaya, lebar, pola dash, opsi kepala panah, dan warna isi.
+## **Buat Garis Polos**
 
-## **Buat Garis Sederhana**
-
-Untuk menambahkan garis sederhana ke slide yang dipilih dalam presentasi, ikuti langkah‑langkah berikut:
-
-- Buat instance dari kelas [Presentation](https://reference.aspose.com/slides/id/python-java/aspose.slides/presentation/).
-- Dapatkan referensi ke slide berdasarkan indeksnya.
-- Tambahkan bentuk garis menggunakan metode [addAutoShape](https://reference.aspose.com/slides/id/python-java/aspose.slides/shapecollection/#addAutoShape) dari objek [ShapeCollection](https://reference.aspose.com/slides/id/python-java/aspose.slides/shapecollection/).
-- Tuliskan presentasi yang dimodifikasi sebagai file PPTX.
-
-Contoh berikut menambahkan garis ke slide pertama presentasi:
+Gunakan [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) dengan [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) untuk menggambar garis pada slide pertama. Garis dimulai 50 poin dari tepi kiri dan 150 poin dari atas. Lebar 300 poin dan tinggi nol membuatnya memanjang secara horizontal ke kanan.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# Instansiasi kelas Presentation yang mewakili file PPTX.
 presentation = Presentation()
 try:
-    # Dapatkan slide pertama.
     slide = presentation.getSlides().get_Item(0)
 
-    # Tambahkan bentuk garis.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # Tuliskan file PPTX ke disk.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
 ## **Buat Garis Berbentuk Panah**
 
-Aspose.Slides untuk Python via Java juga memungkinkan pengembang mengonfigurasi properti garis agar tampak lebih menarik. Untuk mengonfigurasi garis agar terlihat seperti panah, ikuti langkah‑langkah berikut:
-
-- Buat instance dari kelas [Presentation](https://reference.aspose.com/slides/id/python-java/aspose.slides/presentation/).
-- Dapatkan referensi ke slide berdasarkan indeksnya.
-- Tambahkan bentuk garis menggunakan metode [addAutoShape](https://reference.aspose.com/slides/id/python-java/aspose.slides/shapecollection/#addAutoShape) dari objek [ShapeCollection](https://reference.aspose.com/slides/id/python-java/aspose.slides/shapecollection/).
-- Atur [line style](https://reference.aspose.com/slides/id/python-java/aspose.slides/linestyle/) ke salah satu gaya yang ditawarkan oleh Aspose.Slides untuk Python via Java.
-- Atur lebar garis.
-- Atur [dash style](https://reference.aspose.com/slides/id/python-java/aspose.slides/linedashstyle/) ke salah satu gaya yang ditawarkan oleh Aspose.Slides untuk Python via Java.
-- Atur [arrowhead style](https://reference.aspose.com/slides/id/python-java/aspose.slides/linearrowheadstyle/) dan [length](https://reference.aspose.com/slides/id/python-java/aspose.slides/linearrowheadlength/) di awal garis.
-- Atur [arrowhead style](https://reference.aspose.com/slides/id/python-java/aspose.slides/linearrowheadstyle/) dan [length](https://reference.aspose.com/slides/id/python-java/aspose.slides/linearrowheadlength/) di akhir garis.
-- Tuliskan presentasi yang dimodifikasi sebagai file PPTX.
+Gunakan [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) untuk memberi gaya pada garis dan mengatur ujungnya secara independen. Pada contoh ini, oval pendek menandai ujung kiri dan kepala panah segitiga panjang mengarah ke kanan. Goresan berwarna marun berukuran 10 poin, dengan stripe tebal di antara dua stripe tipis dan pola dash‑dot berulang.
 
 ```python
 import jpype
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# Instansiasi kelas Presentation yang mewakili file PPTX.
 presentation = Presentation()
 try:
-    # Dapatkan slide pertama.
     slide = presentation.getSlides().get_Item(0)
 
-    # Tambahkan bentuk garis.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Terapkan pemformatan pada garis.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # Tulis file PPTX ke disk.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Tanya Jawab**
+## **Bandingkan Lebar Kepala Panah**
 
-**Apakah saya dapat mengonversi garis biasa menjadi konektor sehingga ia “menempel” pada bentuk?**
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) mengatur ketebalan garis dalam poin. Pada setiap ujung, gaya kepala panah menentukan bentuk, panjang mengatur ukuran sepanjang garis, dan lebar mengatur ukuran melintang garis. [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) dan [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) masing‑masing mengambil ukuran relatif yang telah ditentukan dari [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, atau `Wide`. Pilih gaya kepala panah yang terlihat pada setiap ujung yang ingin Anda format. Dengan `None`, pengaturan lebar tidak berpengaruh terlihat pada ujung tersebut.
 
-Tidak. Garis biasa (sebuah [AutoShape](https://reference.aspose.com/slides/id/python-java/aspose.slides/autoshape/) berjenis [Line](https://reference.aspose.com/slides/id/python-java/aspose.slides/shapetype/)) tidak otomatis menjadi konektor. Untuk membuatnya menempel pada bentuk, gunakan tipe [Connector](https://reference.aspose.com/slides/id/python-java/aspose.slides/connector/) khusus dan [corresponding APIs](/slides/id/python-java/connector/) untuk sambungan.
+Contoh ini menggambar empat garis 6 poin dengan kepala panah segitiga panjang sedang. Hanya lebar kepala panah yang berubah. Garis terakhir menggabungkan kepala panah mulai sempit dengan kepala panah akhir lebar.
 
-**Apa yang harus saya lakukan jika properti garis diwariskan dari tema dan sulit menentukan nilai akhir?**
+```python
+import jpype
+import asposeslides
 
-Baca [Read the effective properties](/slides/id/python-java/shape-effective-properties/) garis dan isinya—ini sudah mempertimbangkan pewarisan dan gaya tema.
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-**Apakah saya dapat mengunci garis agar tidak dapat diedit (dipindahkan, diubah ukuran)?**
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
 
-Ya. Bentuk menyediakan [lock objects] yang memungkinkan Anda [disallow editing operations](/slides/id/python-java/applying-protection-to-presentation/).
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Dari atas ke bawah, PowerPoint menampilkan dua kepala panah sempit, dua kepala panah sedang, dua kepala panah lebar, dan sebuah kepala panah kiri sempit dipasangkan dengan kepala panah kanan lebar.
+
+![Empat garis horizontal dengan ketebalan yang sama namun lebar kepala panah awal dan akhir yang berbeda](arrowhead-widths.png)
+
+## **FAQ**
+
+**Bagaimana cara membuat garis tetap terhubung ke bentuk saat mereka bergerak?**
+
+Gunakan [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) dan [lampirkan ujungnya ke bentuk](/slides/id/python-java/connector/). Garis polos tetap di tempat ketika bentuk bergerak.
+
+**Bagaimana cara membaca pemformatan garis yang ditampilkan PowerPoint ketika garis mewarisi pengaturan tema?**
+
+Baca [properti efektif](/slides/id/python-java/shape-effective-properties/). [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) mengembalikan pengaturan goresan yang telah diselesaikan, termasuk pengaturan isian yang efektif.
+
+**Apakah saya dapat mencegah pengguna memindahkan atau mengubah ukuran garis?**
+
+Ya. Gunakan [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) untuk [mengunci pergerakan, pengubahan ukuran, atau keduanya](/slides/id/python-java/applying-protection-to-presentation/).

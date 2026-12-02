@@ -8,104 +8,126 @@ keywords:
 - خط
 - إنشاء خط
 - إضافة خط
-- خط بسيط
-- تكوين خط
-- تخصيص خط
-- نمط متقطع
+- خط عادي
+- تكوين الخط
+- تخصيص الخط
+- نمط الشرط
 - رأس السهم
 - PowerPoint
 - عرض تقديمي
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "تعلم كيفية تعديل تنسيق الخط في عروض PowerPoint باستخدام JavaScript وAspose.Slides لـ Node.js. اكتشف الخصائص والطرق والأمثلة."
+description: "إضافة خطوط أفقية وأسهم إلى شرائح PowerPoint باستخدام JavaScript مع Aspose.Slides لـ Node.js عبر Java. تخصيص عرض الخط، أنماط الشرط، الألوان، ورؤوس السهام."
 ---
+## **نظرة عامة**
 
-{{% alert color="primary" %}} 
+تمكنك Aspose.Slides لـ Node.js عبر Java من رسم خطوط على شرائح PowerPoint وتنسيقها في JavaScript. تستخدم الأمثلة أدناه نفس الخط الأفقي لتوضيح كيفية ضبط موضعه وطوله وكيفية تغيير مظهره بواسطة حد الخط ورؤوس السهام.
 
-Aspose.Slides for Node.js via Java يدعم إضافة أنواع مختلفة من الأشكال إلى الشرائح. في هذا الموضوع، سنبدأ العمل مع الأشكال عن طريق إضافة خطوط إلى الشرائح. باستخدام Aspose.Slides for Node.js via Java، يمكن للمطورين ليس فقط إنشاء خطوط بسيطة، بل أيضًا رسم خطوط مزخرفة على الشرائح.
+## **إنشاء خط عادي**
 
-{{% /alert %}} 
+استخدم [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) مع [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) لرسم خط على الشريحة الأولى. يبدأ الخط على بعد 50 نقطة من الحافة اليسرى و150 نقطة من الأعلى. يجعل العرض البالغ 300 نقطة والارتفاع صفرًا الخط يمتد أفقياً إلى اليمين.
 
-## **إنشاء خط بسيط**
-
-لإضافة خط بسيط إلى شريحة مختارة من العرض التقديمي، يرجى اتباع الخطوات أدناه:
-
-- إنشاء نسخة من الفئة [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) .
-- الحصول على مرجع الشريحة باستخدام الفهرس الخاص بها.
-- إضافة AutoShape من نوع خط باستخدام الطريقة [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) المعروضة بواسطة كائن [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) .
-- كتابة العرض التقديمي المعدل كملف PPTX.
-
-في المثال المذكور أدناه، أضفنا خطًا إلى الشريحة الأولى من العرض التقديمي.
 ```javascript
-// إنشاء كائن من الفئة PresentationEx التي تمثل ملف PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // الحصول على الشريحة الأولى
-    var sld = pres.getSlides().get_Item(0);
-    // إضافة AutoShape من النوع خط
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // حفظ ملف PPTX إلى القرص
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
-
 
 ## **إنشاء خط على شكل سهم**
 
-Aspose.Slides for Node.js via Java يسمح أيضًا للمطورين بتكوين بعض خصائص الخط لجعله أكثر جاذبية. دعونا نجرب تكوين بعض الخصائص للخط لجعله يبدو كسهم. يرجى اتباع الخطوات أدناه للقيام بذلك:
+استخدم [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) لتنسيق الخط وضبط نقطتي النهاية بشكل مستقل. في هذا المثال، علامة بيضاوية قصيرة تحدد النهاية اليسرى وسهم مثلثي طويل يشير إلى اليمين. الحد اللون القرمزي عرضه 10 نقاط، مع شريط سميك بين شريطيّن رفيعين ونمط متكرر من النقاط المتقطعة.
 
-- إنشاء نسخة من الفئة [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) .
-- الحصول على مرجع الشريحة باستخدام الفهرس الخاص بها.
-- إضافة AutoShape من نوع خط باستخدام الطريقة [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) المعروضة بواسطة كائن [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) .
-- تعيين [Line Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineStyle) إلى أحد الأنماط المتاحة من قبل Aspose.Slides for Node.js via Java.
-- تعيين عرض الخط.
-- تعيين [Dash Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineDashStyle) للخط إلى أحد الأنماط المتاحة من قبل Aspose.Slides for Node.js via Java.
-- تعيين [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) و[Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) لنقطة البداية للخط.
-- تعيين [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) و[Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) لنقطة النهاية للخط.
-- كتابة العرض التقديمي المعدل كملف PPTX.
 ```javascript
-// إنشاء كائن من الفئة PresentationEx التي تمثل ملف PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // الحصول على الشريحة الأولى
-    var sld = pres.getSlides().get_Item(0);
-    // إضافة AutoShape من النوع خط
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // تطبيق بعض التنسيقات على الخط
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // حفظ ملف PPTX إلى القرص
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
+## **مقارنة عرض رؤوس السهام**
 
-## **الأسئلة المتكررة**
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) يحدد سمك الخط بالنقاط. في كل طرف، تحدد نمط رأس السهم الشكل، ويحدد الطول حجمه على طول الخط، ويحدد العرض حجمه عبر الخط. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) و[setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) يأخذان حجمًا نسبيًا مسبقًا من [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`، `Medium`، أو `Wide`. اختر نمط رأس سهم مرئي في كل طرف تريد تنسيقه. باستخدام `None`، لا يؤثر ضبط العرض على ذلك الطرف بشكل مرئي.
 
-**هل يمكنني تحويل خط عادي إلى موصل بحيث "يلتصق" بالأشكال؟**
+هذا المثال يرسم أربعة خطوط بطول 6 نقاط مع رؤوس سهام مثلثية ذات طول متوسط. يتغير عرض رؤوس السهام فقط. يجمع الخط الأخير رأس سهم بدءً ضيقًا مع رأس سهم نهاية عريض.
 
-لا. الخط العادي (‏[AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/) من النوع [Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/)) لا يصبح موصلًا تلقائيًا. لجعله يلتصق بالأشكال، استخدم النوع المخصص [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) والـ[APIs المقابلة](/slides/ar/nodejs-java/connector/) للاتصالات.
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-**ماذا أفعل إذا كانت خصائص الخط مُورّثة من السمة ومن الصعب تحديد القيم النهائية؟**
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-[اقرأ الخصائص الفعّالة](/slides/ar/nodejs-java/shape-effective-properties/) عبر الفئات `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData`—هذه الفئات تأخذ في الاعتبار الوراثة وأنماط السمة بالفعل.
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
 
-**هل يمكنني قفل الخط ضد التحرير (النقل، تغيير الحجم)؟**
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
 
-نعم. توفر الأشكال [كائنات القفل](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/getautoshapelock/) التي تتيح لك منع عمليات التحرير.
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+من الأعلى إلى الأسفل، يعرض PowerPoint سهمين ضيقين، وسهمين متوسطين، وسهمين عريضين، وسهمًا يسارًا ضيقًا مقترنًا بسهم يمين عريض.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
+
+## **الأسئلة الشائعة**
+
+**كيف يمكنني جعل الخط يظل مرتبطًا بالأشكال عندما تتحرك؟**
+
+استخدم [موصل](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) و[ربط نقاطه النهائية بالأشكال](/slides/ar/nodejs-java/connector/). يبقى الخط العادي في مكانه عندما تتحرك الأشكال.
+
+**كيف يمكنني قراءة تنسيق الخط الذي يعرضه PowerPoint عندما يرث الخط إعدادات السمة؟**
+
+اقرأ [الخصائص الفعالة](/slides/ar/nodejs-java/shape-effective-properties/). توفر لك [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) إعدادات الحد المُحَلَّة، وتوفر لك `LineFillFormatEffectiveData` إعدادات التعبئة المُحَلَّة.
+
+**هل يمكنني منع المستخدمين من تحريك الخط أو تغيير حجمه؟**
+
+نعم. استخدم [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) ل[قفل التحريك أو تغيير الحجم أو كليهما](/slides/ar/nodejs-java/applying-protection-to-presentation/).

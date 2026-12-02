@@ -11,100 +11,123 @@ keywords:
 - eenvoudige lijn
 - lijn configureren
 - lijn aanpassen
-- streepjesstijl
-- pijlkop
+- streepstijl
+- pijlpunt
 - PowerPoint
 - presentatie
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Leer hoe u de opmaak van lijnen in PowerPoint-presentaties kan manipuleren met JavaScript en Aspose.Slides voor Node.js. Ontdek eigenschappen, methoden en voorbeelden."
+description: "Voeg horizontale lijnen en pijlen toe aan PowerPoint-dia's in JavaScript met Aspose.Slides voor Node.js via Java. Pas de lijndikte, streeppatronen, kleuren en pijlpuntjes aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides stelt u in staat om lijngrafische vormen toe te voegen aan PowerPoint‑dia's via code. Dit artikel laat zien hoe u een eenvoudige lijn maakt en hoe u een lijn kunt aanpassen zodat deze als een pijl verschijnt.
+Aspose.Slides for Node.js via Java stelt je in staat om lijnen op PowerPoint-dia's te tekenen en ze te formatteren in JavaScript. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de contour en pijlpuntjes het uiterlijk wijzigen.
 
-U leert hoe u een lijngrafische vorm aan een dia toevoegt, het uiterlijk aanpast en de bijgewerkte presentatie opslaat. De voorbeelden richten zich op praktische lijnopmaakinstellingen zoals stijl, breedte, streepjespatroon, pijlhoofdopties en opvulkleur.
+## **Maak een eenvoudige lijn**
 
-## **Eenvoudige lijn maken**
-
-Om een eenvoudige rechte lijn toe te voegen aan een geselecteerde dia van de presentatie, volgt u de onderstaande stappen:
-
-- Maak een instantie van de klasse [Presentation](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/Presentation).
-- Verkrijg de referentie van een dia door gebruik te maken van de Index.
-- Voeg een AutoShape van het type Lijn toe met behulp van de methode [addAutoShape](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) die wordt aangeboden door het object [ShapeCollection](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/ShapeCollection).
-- Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
-
-In het onderstaande voorbeeld hebben we een lijn toegevoegd aan de eerste dia van de presentatie.
+Gebruik [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) met [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) om een lijn op de eerste dia te tekenen. De lijn begint 50 punten vanaf de linkerrand en 150 punten vanaf de bovenkant. Een breedte van 300 punten en een hoogte van nul zorgt ervoor dat deze horizontaal naar rechts reikt.
 
 ```javascript
-// Instantieer de PresentationEx-klasse die het PPTX-bestand vertegenwoordigt
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // Haal de eerste dia op
-    var sld = pres.getSlides().get_Item(0);
-    // Voeg een AutoShape van het type lijn toe
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Schrijf de PPTX naar schijf
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **Lijn met pijlvorm**
+## **Maak een pijlvormige lijn**
 
-Aspose.Slides voor Node.js via Java laat ontwikkelaars ook toe enkele eigenschappen van de lijn te configureren zodat deze er aantrekkelijker uitziet. Laten we een paar eigenschappen van een lijn configureren zodat deze eruitziet als een pijl. Volg de onderstaande stappen om dit te doen:
-
-- Maak een instantie van de klasse [Presentation](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/Presentation).
-- Verkrijg de referentie van een dia door gebruik te maken van de Index.
-- Voeg een AutoShape van het type Lijn toe met behulp van de methode [addAutoShape](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) die wordt aangeboden door het object [ShapeCollection](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/ShapeCollection).
-- Stel de [Line Style](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/LineStyle) in op een van de stijlen die door Aspose.Slides voor Node.js via Java worden aangeboden.
-- Stel de Breedte van de lijn in.
-- Stel de [Dash Style](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/LineDashStyle) van de lijn in op een van de stijlen die door Aspose.Slides voor Node.js via Java worden aangeboden.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/LineArrowheadStyle) en [Length](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/LineArrowheadLength) van het startpunt van de lijn in.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/LineArrowheadStyle) en [Length](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/LineArrowheadLength) van het eindpunt van de lijn in.
-- Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
+Gebruik [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) om de lijn te stijlen en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovaal het linkerdeel en wijst een lange driehoekige pijlpunt naar rechts. De kastanjebruine contour is 10 punten breed, met een dikke streep tussen twee dunne strepen en een herhalend streep-punt-streep-punt patroon.
 
 ```javascript
-// Instantieer de PresentationEx-klasse die het PPTX-bestand vertegenwoordigt
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // Haal de eerste dia op
-    var sld = pres.getSlides().get_Item(0);
-    // Voeg een AutoShape van het type lijn toe
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Pas wat opmaak toe op de lijn
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // Schrijf de PPTX naar schijf
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **Vergelijk de breedtes van pijlpuntjes**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de stijl van de pijlpunt de vorm, de lengte stelt de grootte langs de lijn in en de breedte stelt de grootte over de lijn in. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) en [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) nemen elk een vooraf gedefinieerde relatieve grootte van [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` of `Wide`. Selecteer een zichtbare pijlpuntstijl aan elk uiteinde dat je wilt formatteren. Met `None` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
+
+Dit voorbeeld tekent vier lijnen van 6 punten met middelgrote driehoekige pijlpuntjes. Alleen de breedtes van de pijlpuntjes veranderen. De laatste lijn combineert een smalle startpijlpunt met een brede eindpijlpunt.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlpuntjes, twee middelgrote pijlpuntjes, twee brede pijlpuntjes, en een smalle linker‑pijlpunt naast een brede rechter‑pijlpunt.
+
+![Vier horizontale lijnen van gelijke dikte met verschillende begin- en eindpijlpuntbreedtes](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kan ik een gewone lijn omzetten in een connector zodat deze 'klikt' op vormen?**
+**Hoe kan ik een lijn laten blijven bevestigd aan vormen wanneer ze bewegen?**
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/autoshape/) van het type [Line](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/shapetype/)) wordt niet automatisch een connector. Om de lijn op vormen te laten klikken, gebruikt u het specifieke [Connector](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/connector/) type en de [corresponding APIs](/slides/nl/nodejs-java/connector/) voor verbindingen.
+Gebruik een [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) en [koppel de eindpunten aan de vormen](/slides/nl/nodejs-java/connector/). Een eenvoudige lijn blijft op zijn plaats wanneer de vormen bewegen.
 
-**Wat moet ik doen als de eigenschappen van een lijn worden geërfd van het thema en het moeilijk is de uiteindelijke waarden te bepalen?**
+**Hoe kan ik de lijnopmaak lezen die PowerPoint weergeeft wanneer een lijn themainstellingen erft?**
 
-[Read the effective properties](/slides/nl/nodejs-java/shape-effective-properties/) via de klassen `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData`—deze houden al rekening met overerving en themastijlen.
+Lees de [effective properties](/slides/nl/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) geeft je de opgeloste contourinstellingen, en `LineFillFormatEffectiveData` geeft je de opgeloste vulinstellingen.
 
-**Kan ik een lijn vergrendelen tegen bewerken (verplaatsen, grootte wijzigen)?**
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of van grootte veranderen?**
 
-Ja. Vormen bieden [lock objects](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/autoshape/getautoshapelock/) waarmee u bewerkingsacties kunt verbieden.
+Ja. Gebruik [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) om [verplaatsing, grootteverandering of beide te vergrendelen](/slides/nl/nodejs-java/applying-protection-to-presentation/).

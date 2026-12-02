@@ -1,57 +1,42 @@
 ---
-title: Správa OLE v prezentacích pomocí Pythonu
+title: Správa OLE objektů v prezentacích v Pythonu
 linktitle: Správa OLE
 type: docs
 weight: 40
 url: /cs/python-java/manage-ole/
 keywords:
 - OLE objekt
-- Objektové propojení a vložení
-- přidat OLE
-- vložit OLE
-- přidat objekt
-- vložit objekt
-- přidat soubor
-- vložit soubor
-- propojený objekt
-- propojený soubor
-- změnit OLE
+- Propojení a vkládání objektů
+- Přidat OLE
+- Vložit OLE
+- Přidat objekt
+- Vložit objekt
+- Přidat soubor
+- Vložit soubor
+- Propojený objekt
+- Propojený soubor
+- Změnit OLE
 - OLE ikona
-- OLE titul
-- extrahovat OLE
-- extrahovat objekt
-- extrahovat soubor
+- OLE titulek
+- Extrahovat OLE
+- Extrahovat objekt
+- Extrahovat soubor
 - PowerPoint
 - prezentace
 - Python
 - Java
 - Aspose.Slides
-description: "Optimalizujte správu OLE objektů v souborech PowerPoint a OpenDocument pomocí Aspose.Slides for Python via Java. Vkládejte, aktualizujte a exportujte OLE obsah bez problémů."
+description: "Vkládejte soubory, propojujte sešity Excel, aktualizujte náhledy OLE a extrahujte vložené soubory z prezentací PowerPoint pomocí Aspose.Slides pro Python via Java."
 ---
 ## **Úvod**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding) je technologie Microsoftu, která umožňuje umístit data a objekty vytvořené v jedné aplikaci do jiné aplikace pomocí propojení nebo vložení.
-{{% /alert %}}
+Object Linking and Embedding (OLE) umožňuje snímku PowerPointu obsahovat objekt vytvořený v jiné aplikaci, například graf z sešitu Excel. Vložený objekt ukládá svá data v prezentaci. Propojený objekt odkazuje na externí soubor.
 
-Zvažte graf vytvořený v MS Excel. Tento graf je poté umístěn do snímku PowerPointu. Tento Excel graf je považován za OLE objekt.
+PowerPoint může objekt zobrazit jako ikonu nebo ukázat náhled jeho obsahu. Dvojklik na objekt jej aktivuje pro úpravy, pokud je dostupná příslušná aplikace. [Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) představuje jak vložené, tak propojené objekty jako [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
 
-- OLE objekt se může zobrazovat jako ikona. V takovém případě se po dvojitém kliknutí na ikonu graf otevře v přidružené aplikaci (Excel) nebo budete vyzváni k výběru aplikace pro otevření či úpravu objektu.
-- OLE objekt může zobrazovat svůj skutečný obsah, například obsah grafu. V tomto případě se graf aktivuje v PowerPointu, načte se rozhraní grafu a můžete upravovat data grafu přímo v PowerPointu.
+## **Přidání rámců OLE objektů do snímků**
 
-[Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) umožňuje vkládat OLE objekty do snímků jako OLE objektové rámy ([OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)).
-
-## **Přidání OLE objektových rámců do snímků**
-
-Předpokládejme, že jste již vytvořili graf v Microsoft Excel a chcete jej vložit do snímku jako OLE objektový rámec pomocí Aspose.Slides for Python via Java, můžete tak učinit tímto způsobem:
-
-1. Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Získejte odkaz na snímek podle jeho indexu.
-3. Přečtěte soubor Excel jako pole bajtů.
-4. Přidejte [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) do snímku, který obsahuje pole bajtů a další informace o OLE objektu.
-5. Zapište upravenou prezentaci jako soubor PPTX.
-
-V níže uvedeném příkladu jsme přidali graf ze souboru Excel do snímku jako OLE objektový rámec pomocí Aspose.Slides for Python via Java. **Poznámka** že konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) přijímá rozšíření vkládaného objektu jako svůj druhý parametr. Toto rozšíření umožňuje PowerPointu správně interpretovat typ souboru a zvolit správnou aplikaci pro otevření tohoto OLE objektu.
+Pro vložení sešitu Excel s grafem předávejte bajty sešitu a příponu `xlsx` do [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/). Přípona určuje typ souboru, aby PowerPoint mohl vybrat příslušnou aplikaci. V tomto příkladu [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) umístí sešit na první snímek a nastaví velikost rámce tak, aby pokryl snímek.
 
 ```python
 from pathlib import Path
@@ -66,15 +51,12 @@ from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
 
 presentation = Presentation()
 try:
-    slide_size = presentation.getSlideSize().getSize()
     slide = presentation.getSlides().get_Item(0)
+    slide_size = presentation.getSlideSize().getSize()
 
-    # Připravit data pro OLE objekt.
     file_data = Path("book.xlsx").read_bytes()
     file_data = jpype.JArray(jpype.JByte)(file_data)
     data_info = OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # Přidat OLE objektový rámec do snímku.
     frame_width = jpype.JFloat(slide_size.getWidth())
     frame_height = jpype.JFloat(slide_size.getHeight())
     slide.getShapes().addOleObjectFrame(0, 0, frame_width, frame_height, data_info)
@@ -84,13 +66,13 @@ finally:
     presentation.dispose()
 ```
 
-### **Přidání propojených OLE objektových rámců**
+### **Přidání propojených rámců OLE objektů**
 
-Aspose.Slides for Python via Java umožňuje přidat [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) s odkazem na soubor místo vložených dat.
-
-Tento Python kód ukazuje, jak přidat [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) s propojeným souborem Excel do snímku:
+Propojená verze [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) přijímá identifikátor třídy OLE a cestu ke zdrojovému souboru. Zde `Excel.Sheet.12` identifikuje sešit Excel. Příklad umístí rámec o rozměrech 200 × 150 bodů 20 bodů od horního a levého okraje prvního snímku. Sešit musí zůstat přístupný na uložené cestě, aby jej PowerPoint mohl otevřít.
 
 ```python
+from pathlib import Path
+
 import jpype
 import asposeslides
 
@@ -103,25 +85,17 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    # Přidat OLE objektový rámec s propojeným souborem Excel.
-    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Přístup k OLE objektovým rámcům**
+## **Přístup k rámcům OLE objektů**
 
-Pokud je OLE objekt již vložen do snímku, můžete jej snadno najít nebo získat tímto způsobem:
-
-1. Načtěte prezentaci s vloženým OLE objektem vytvořením instance třídy [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Získejte odkaz na snímek podle jeho indexu.
-3. Získejte přístup k tvaru [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
-   V našem příkladu jsme použili dříve vytvořený PPTX, který má na prvním snímku pouze jeden tvar.  Poté jsme ověřili, že objekt je [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). To byl požadovaný OLE objektový rámec, ke kterému jsme chtěli získat přístup.
-4. Jakmile je OLE objektový rámec získán, můžete na něm provádět libovolné operace.
-
-V níže uvedeném příkladu je získán OLE objektový rámec (objekt grafu Excel vložený do snímku) a jeho souborová data.
+Použijte [getEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getEmbeddedData) pro načtení souboru uloženého ve vloženém OLE rámci. Tento příklad prozkoumá první tvar na prvním snímku a vypíše příponu souboru a počet bajtů, pokud jsou vložená data k dispozici.
 
 ```python
 import jpype
@@ -132,27 +106,34 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def describe_embedded_file(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Embedded file extension: {data.getEmbeddedFileExtension()}, size: {len(file_data)} bytes.")
+
+
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # Získat data vloženého souboru.
-        # Získat příponu vloženého souboru.
-        # ...
-
+    describe_embedded_file(presentation)
 finally:
     presentation.dispose()
 ```
 
-### **Přístup k vlastnostem propojeného OLE objektového rámce**
+### **Přístup k vlastnostem propojeného rámce OLE objektu**
 
-Aspose.Slides umožňuje přístup k vlastnostem propojených OLE objektových rámců.
-
-Tento Python kód ukazuje, jak zkontrolovat, zda je OLE objekt propojen, a poté získat cestu k propojenému souboru:
+Pro propojený rámec [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) vrací true a [getLinkPathLong](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathLong) identifikuje zdrojový soubor. Příklad vypíše uloženou cestu pro první tvar na prvním snímku. Prezentace PPT může také uložit relativní cestu, kterou příklad načte pomocí [getLinkPathRelative](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathRelative) a vypíše, pokud je k dispozici.
 
 ```python
 import jpype
@@ -163,24 +144,24 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def print_link_paths(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    print(f"Linked file: {frame.getLinkPathLong()}")
+    relative_path = frame.getLinkPathRelative()
+    if relative_path:
+        print(f"Relative path: {relative_path}")
+
+
 presentation = Presentation("sample.ppt")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # Zkontrolovat, zda je OLE objekt propojen.
-        if ole_frame.isObjectLink():
-            # Vytisknout úplnou cestu k propojenému souboru.
-            print("OLE object frame is linked to: " + str(ole_frame.getLinkPathLong()))
-
-            # Vytisknout relativní cestu k propojenému souboru, pokud existuje.
-            # Pouze prezentace PPT mohou obsahovat relativní cestu.
-            relative_path = ole_frame.getLinkPathRelative()
-            if relative_path is not None and not relative_path.isEmpty():
-                print("OLE object frame relative path: " + str(relative_path))
+    print_link_paths(presentation)
 finally:
     presentation.dispose()
 ```
@@ -188,22 +169,10 @@ finally:
 ## **Změna dat OLE objektu**
 
 {{% alert color="info" title="Note" %}}
-V této sekci níže uvedený ukázkový kód používá [Aspose.Cells for Python via Java](https://products.aspose.com/cells/python-java/).
+Tento příklad používá [Aspose.Cells for Python via Java](https://docs.aspose.com/cells/python-java/) k úpravě vloženého sešitu.
 {{% /alert %}}
 
-Pokud je OLE objekt již vložen do snímku, můžete k objektu snadno přistupovat a upravit jeho data tímto způsobem:
-
-1. Načtěte prezentaci s vloženým OLE objektem vytvořením instance třídy [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Získejte odkaz na snímek podle jeho indexu.
-3. Získejte přístup k tvaru OLE objektového rámce.
-   V našem příkladu jsme použili dříve vytvořený PPTX, který má na prvním snímku jeden tvar. Poté jsme ověřili, že objekt je [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). To byl požadovaný OLE objektový rámec, ke kterému jsme chtěli získat přístup.
-4. Jakmile je OLE objektový rámec získán, můžete na něm provádět libovolné operace.
-5. Vytvořte objekt [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) a získejte přístup k OLE datům.
-6. Získejte přístup k požadovanému [Worksheet](https://reference.aspose.com/cells/python-java/asposecells.api/worksheet/) a upravte data.
-7. Uložte aktualizovaný [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) do proudu.
-8. Změňte data OLE objektu z proudu.
-
-V níže uvedeném příkladu je získán OLE objektový rámec (objekt grafu Excel vložený do snímku) a jeho souborová data jsou upravena tak, aby aktualizovala data grafu.
+Příklad očekává vložený XLSX sešit v první podobě na prvním snímku. Otevře sešit z paměti, zapíše popisek a tři hodnoty do buněk E1:E4 na prvním listu a uloží sešit zpět do paměti ve formátu XLSX. [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) nahradí data uložená v rámci, takže upravené buňky jsou k dispozici při otevření vloženého sešitu.
 
 ```python
 import jpype
@@ -214,51 +183,60 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
-from asposecells.api import Workbook, OoxmlSaveOptions
+from asposecells.api import Workbook
 from asposecells.api import SaveFormat as CellsSaveFormat
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 
-presentation = Presentation("sample.pptx")
-try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
 
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
+def update_workbook(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
 
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-        ole_stream = ByteArrayInputStream(file_data)
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
 
-        # Načíst data OLE objektu jako objekt Workbook.
-        workbook = Workbook(ole_stream)
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
 
-        new_ole_stream = ByteArrayOutputStream()
+    extension = data.getEmbeddedFileExtension()
+    if str(extension).lower() not in ("xlsx", ".xlsx"):
+        print("The embedded file is not an XLSX workbook.")
+        return
 
-        # Upravit data sešitu.
+    input_stream = ByteArrayInputStream(file_data)
+    workbook = Workbook(input_stream)
+    try:
         cells = workbook.getWorksheets().get(0).getCells()
-        cells.get(0, 4).putValue("E")
-        cells.get(1, 4).putValue(jpype.JInt(12))
-        cells.get(2, 4).putValue(jpype.JInt(14))
-        cells.get(3, 4).putValue(jpype.JInt(15))
+        cells.get("E1").putValue("E")
+        cells.get("E2").putValue(jpype.JInt(12))
+        cells.get("E3").putValue(jpype.JInt(14))
+        cells.get("E4").putValue(jpype.JInt(15))
 
-        file_options = OoxmlSaveOptions(CellsSaveFormat.XLSX)
-        workbook.save(new_ole_stream, file_options)
-
-        # Změnit data objektu OLE rámce.
-        new_file_data = new_ole_stream.toByteArray()
-        new_data = OleEmbeddedDataInfo(new_file_data, ole_frame.getEmbeddedData().getEmbeddedFileExtension())
-        ole_frame.setEmbeddedData(new_data)
+        output_stream = ByteArrayOutputStream()
+        workbook.save(output_stream, CellsSaveFormat.XLSX)
+        updated_bytes = output_stream.toByteArray()
+        updated_data = OleEmbeddedDataInfo(updated_bytes, "xlsx")
+        frame.setEmbeddedData(updated_data)
+    finally:
+        workbook.dispose()
 
     presentation.save("output.pptx", SaveFormat.Pptx)
+
+
+presentation = Presentation("sample.pptx")
+try:
+    update_workbook(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Vkládání jiných typů souborů do snímků**
+## **Vkládání dalších typů souborů do snímků**
 
-Kromě grafů Excel umožňuje Aspose.Slides for Python via Java vkládat do snímků i jiné typy souborů. Například můžete vložit soubory HTML, PDF a ZIP jako objekty. Když uživatel dvakrát klikne na vložený objekt, automaticky se otevře v příslušném programu, nebo je uživatel vyzván k výběru vhodného programu pro jeho otevření.
-
-Tento Python kód ukazuje, jak vložit HTML a ZIP do snímku:
+Můžete také vložit HTML dokumenty, PDF soubory a ZIP archivy. Tento příklad používá [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) k umístění HTML dokumentu a ZIP archivu do samostatných rámců na první snímek. Volání [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) s hodnotou `True` zobrazí každý soubor jako ikonu, na kterou může uživatel dvojkliknout a otevřít v příslušné aplikaci.
 
 ```python
 from pathlib import Path
@@ -278,14 +256,14 @@ try:
     html_data = Path("sample.html").read_bytes()
     html_data = jpype.JArray(jpype.JByte)(html_data)
     html_data_info = OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.setObjectIcon(True)
+    html_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
+    html_frame.setObjectIcon(True)
 
     zip_data = Path("sample.zip").read_bytes()
     zip_data = jpype.JArray(jpype.JByte)(zip_data)
     zip_data_info = OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.setObjectIcon(True)
+    zip_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
+    zip_frame.setObjectIcon(True)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
@@ -294,9 +272,7 @@ finally:
 
 ## **Nastavení typů souborů pro vložené objekty**
 
-Při práci s prezentacemi může být nutné nahradit staré OLE objekty novými nebo nahradit nepodporovaný OLE objekt podporovaným. Aspose.Slides for Python via Java umožňuje nastavit typ souboru pro vložený objekt, což vám umožní aktualizovat data OLE rámce nebo jeho rozšíření.
-
-Tento Python kód ukazuje, jak nastavit typ souboru pro vložený OLE objekt na `zip`:
+Přípona v [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) popisuje formát dodaných bajtů. Pokud první tvar na prvním snímku již obsahuje ZIP archiv s nesprávnou příponou, použijte [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) k opravení jeho typu. Příklad vypíše aktuální příponu a uloží stejné bajty archivu s příponou `zip`.
 
 ```python
 import jpype
@@ -305,32 +281,40 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
+from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
+
+
+def correct_archive_extension(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Current embedded file extension: {data.getEmbeddedFileExtension()}")
+    archive_data = OleEmbeddedDataInfo(file_data, "zip")
+    frame.setEmbeddedData(archive_data)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-    file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-    print("Current embedded file extension is: " + str(file_extension))
-
-    # Změnit typ souboru na ZIP.
-    data_info = OleEmbeddedDataInfo(file_data, "zip")
-    ole_frame.setEmbeddedData(data_info)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    correct_archive_extension(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Nastavení ikon a nadpisů pro vložené objekty**
+## **Nastavení obrázků ikon a titulků pro vložené objekty**
 
-Po vložení OLE objektu se automaticky přidá náhled sestávající z ikony. Tento náhled je to, co uživatelé vidí před přístupem nebo otevřením OLE objektu. Pokud chcete v náhledu použít konkrétní obrázek a text, můžete nastavit ikonu a nadpis pomocí Aspose.Slides for Python via Java.
-
-Tento Python kód ukazuje, jak nastavit obrázek ikony a nadpis pro vložený objekt:
+Pro úpravu ikony vloženého objektu přiřaďte obrázek ze sbírky obrázků prezentace přes formát obrázku vrácený metodou [getSubstitutePictureFormat](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) a nastavte titulek pomocí [setSubstitutePictureTitle](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). Příklad používá PNG obrázek pro první tvar na prvním snímku a volá [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) s hodnotou `True`, aby zobrazil ikonu a titulek.
 
 ```python
 from pathlib import Path
@@ -341,31 +325,37 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_workbook_icon(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    image_data = Path("image.png").read_bytes()
+    image_bytes = jpype.JArray(jpype.JByte)(image_data)
+    icon_image = presentation.getImages().addImage(image_bytes)
+    frame.setObjectIcon(True)
+    frame.getSubstitutePictureFormat().getPicture().setImage(icon_image)
+    frame.setSubstitutePictureTitle("Embedded workbook")
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    # Přidat obrázek do zdrojů prezentace.
-    image_data = Path("image.png").read_bytes()
-    image_data = jpype.JArray(jpype.JByte)(image_data)
-    ole_image = presentation.getImages().addImage(image_data)
-
-    # Nastavit název a obrázek pro OLE náhled.
-    ole_frame.setSubstitutePictureTitle("My title")
-    ole_frame.getSubstitutePictureFormat().getPicture().setImage(ole_image)
-    ole_frame.setObjectIcon(True)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_workbook_icon(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Zabránění změně velikosti a přesunu OLE objektového rámce**
+## **Zabránění změně velikosti a přesunu rámce OLE objektu**
 
-Po přidání propojeného OLE objektu do snímku prezentace se při otevření prezentace v PowerPointu může zobrazit zpráva s výzvou k aktualizaci odkazů. Kliknutím na tlačítko “Update Links” (Aktualizovat odkazy) se může změnit velikost a pozice OLE objektového rámce, protože PowerPoint aktualizuje data z propojeného OLE objektu a obnoví náhled objektu. Aby PowerPoint nevyzýval k aktualizaci dat objektu, zavolejte metodu [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) třídy [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) s hodnotou `False`:
+Když PowerPoint obnoví náhled propojeného objektu, rámec se může přesunout nebo změnit velikost. Zavolejte [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) s hodnotou `False`, abyste požádali o ruční aktualizace pro tento odkaz. Příklad použije toto nastavení na první tvar na prvním snímku, pokud jde o propojený rámec OLE.
 
 ```python
 import jpype
@@ -374,29 +364,32 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_manual_updates(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    frame.setUpdateAutomatic(False)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    ole_frame.setUpdateAutomatic(False)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_manual_updates(presentation)
 finally:
     presentation.dispose()
 ```
 
 ## **Extrahování vložených souborů**
 
-Aspose.Slides for Python via Java umožňuje tímto způsobem extrahovat soubory vložené do snímků jako OLE objekty:
-
-1. Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/), která obsahuje OLE objekty, které chcete extrahovat.
-2. Projděte všechny tvary v prezentaci a získejte přístup k tvarům [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
-3. Získejte data vložených souborů z OLE objektových rámců a zapište je na disk.
-
-Tento Python kód ukazuje, jak extrahovat soubory vložené do snímku jako OLE objekty:
+Přečtěte [getEmbeddedFileData](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) pro extrahování původních bajtů a [getEmbeddedFileExtension](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) pro pojmenování výstupu. Tento příklad prochází tvary nejvyšší úrovně na prvním snímku, přeskočí propojené objekty a zapíše každý vložený soubor do aktuálního adresáře. Index tvaru odlišuje soubory se stejnou příponou.
 
 ```python
 from pathlib import Path
@@ -411,37 +404,79 @@ from asposeslides.api import OleObjectFrame, Presentation
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
 
-    for index in range(slide.getShapes().size()):
-        shape = slide.getShapes().get_Item(index)
+    extracted = 0
+    for index in range(shapes.size()):
+        frame = shapes.get_Item(index)
+        if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+            continue
 
-        if isinstance(shape, OleObjectFrame):
-            ole_frame = shape
+        data = frame.getEmbeddedData()
+        file_data = data.getEmbeddedFileData() if data is not None else None
+        if file_data is None or len(file_data) == 0:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
 
-            file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-            file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
+        extension = data.getEmbeddedFileExtension()
+        suffix = str(extension or "").lstrip(".")
+        file_name = f"OLE_object_{index}" + (f".{suffix}" if suffix else "")
+        Path(file_name).write_bytes(bytes(file_data))
+        extracted += 1
 
-            file_path = Path(f"OLE_object_{index}.{str(file_extension).lstrip('.')}")
-            file_path.write_bytes(bytes(file_data))
+    print(f"Extracted {extracted} embedded files.")
 finally:
     presentation.dispose()
 ```
 
-## **Často kladené otázky**
+## **Seznam vložených a propojených OLE objektů**
 
-**Bude OLE obsah vykreslen při exportu snímků do PDF/obrázků?**
+Metoda [getObjectProgId](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getObjectProgId) určuje typ OLE objektu spojený s aplikací. Například `Word.Document.12` identifikuje dokument Word. Přípona vloženého souboru je samostatná hodnota. ProgID samotné nemůže potvrdit formát nebo platnost uložených dat.
 
-Na snímku se vykreslí to, co je viditelné – ikona/náhradní obrázek (náhled). „Živý“ OLE obsah se během vykreslování nespouští. V případě potřeby nastavte vlastní náhledový obrázek, aby se v exportovaném PDF zobrazoval očekávaný vzhled. Pro zachování vloženého souboru také jako PDF přílohu zavolejte [setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) s hodnotou `True`. Tato volba je ve výchozím nastavení vypnutá. Pro příklad a instrukce, jak zkontrolovat přílohu, viz [Preserve Embedded OLE Files as PDF Attachments](/slides/cs/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Příklad prochází každý snímek v `sample.pptx` a pomocí [GroupShape.getShapes](https://reference.aspose.com/slides/python-java/aspose.slides/groupshape/#getShapes) vstupuje do vnořených skupin. Pro každý [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) vypíše číslo snímku, [shape name](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) a původní ProgID. Neznámý ProgID se zobrazí tak, jak je uložen. Prázdný ProgID nechá poslední sloupec prázdný. Příklad čte pouze metadata, bez extrahování, otevírání nebo aktivace OLE obsahu.
 
-**Jak mohu zamknout OLE objekt na snímku, aby uživatelé nemohli pohybovat nebo jej upravovat v PowerPointu?**
+```python
+import jpype
+import asposeslides
 
-Zamkněte tvar: Aspose.Slides poskytuje [shape-level locks](/slides/cs/python-java/applying-protection-to-presentation/). Nejedná se o šifrování, ale účinně zabraňuje neúmyslným úpravám a přesunutí.
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-**Proč se propojený Excel objekt „přesouvá“ nebo mění velikost, když otevřu prezentaci?**
+from asposeslides.api import GroupShape, OleObjectFrame, Presentation
 
-PowerPoint může obnovením náhledu propojeného OLE objektu způsobit změnu. Pro stabilní vzhled se řiďte postupy v [Working Solution for Worksheet Resizing](/slides/cs/python-java/working-solution-for-worksheet-resizing/) – buď přizpůsobte rámec rozsahu, nebo přizpůsobte rozsah pevně danému rámci a nastavte vhodný náhradní obrázek.
 
-**Zůstanou relativní cesty pro propojené OLE objekty zachovány ve formátu PPTX?**
+def report_objects(shapes, slide_number):
+    for shape in shapes:
+        if isinstance(shape, OleObjectFrame):
+            prog_id = shape.getObjectProgId()
+            print(f"{slide_number} | {shape.getName()} | {shape.isObjectLink()} | {prog_id or ''}")
+        elif isinstance(shape, GroupShape):
+            report_objects(shape.getShapes(), slide_number)
 
-V PPTX není informace o „relativní cestě“ dostupná – pouze úplná cesta. Relativní cesty se vyskytují ve starším formátu PPT. Pro přenositelnost upřednostňujte spolehlivé absolutní cesty/přístupné URI nebo vkládání.
+
+presentation = Presentation("sample.pptx")
+try:
+    print("Slide | Shape | IsObjectLink | ObjectProgId")
+    for slide in presentation.getSlides():
+        report_objects(slide.getShapes(), slide.getSlideNumber())
+finally:
+    presentation.dispose()
+```
+
+## **FAQ**
+
+**Co se zobrazí, když exportuji OLE objekt do PDF nebo obrázku?**
+
+Export zobrazí ikonu nebo náhledový obrázek viditelný na snímku. Chcete‑li řídit jeho vzhled, nastavte vlastní náhled před exportem. Pro zahrnutí vloženého souboru jako přílohy PDF zavolejte [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) s hodnotou `True`. Tato možnost je ve výchozím nastavení vypnutá. Viz [Preserve Embedded OLE Files as PDF Attachments](/slides/cs/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**Jak mohu zabránit náhodným změnám rámce OLE v PowerPointu?**
+
+Použijte [shape-level locks](/slides/cs/python-java/applying-protection-to-presentation/) k omezení akcí, například přesunu nebo změny velikosti rámce.
+
+**Proč se propojený Excel objekt při otevření prezentace přesune nebo změní velikost?**
+
+PowerPoint může aktualizovat náhled pomocí rozměrů propojeného rozsahu listu. Aby rozměry zůstaly konzistentní, přizpůsobte rámec rozsahu nebo škálujte rozsah na pevný rámec a poskytněte odpovídající náhled. Viz [Working Solution for Worksheet Resizing](/slides/cs/python-java/working-solution-for-worksheet-resizing/).
+
+**Může prezentace PPTX uložit relativní cestu pro propojený OLE objekt?**
+
+Relativní cesta je k dispozici pouze ve starším formátu PPT. Pro PPTX použijte úplnou cestu, ke které mají příjemci přístup, nebo vložte soubor do prezentace.

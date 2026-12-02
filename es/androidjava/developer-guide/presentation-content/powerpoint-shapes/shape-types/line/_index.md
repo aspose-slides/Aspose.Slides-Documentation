@@ -11,104 +11,121 @@ keywords:
 - línea simple
 - configurar línea
 - personalizar línea
-- estilo de guión
-- cabeza de flecha
+- estilo de guiones
+- punta de flecha
 - PowerPoint
 - presentación
 - Android
 - Java
 - Aspose.Slides
-description: "Aprenda a manipular el formato de líneas en presentaciones de PowerPoint con Aspose.Slides para Android. Descubra propiedades, métodos y ejemplos en Java."
+description: "Añade líneas horizontales y flechas a diapositivas de PowerPoint en Android con Aspose.Slides for Android a través de Java. Personaliza el ancho de la línea, los patrones de guiones, los colores y las puntas de flecha."
 ---
+## **Resumen**
 
-{{% alert color="primary" %}} 
-Aspose.Slides for Android via Java admite la incorporación de diferentes tipos de formas a las diapositivas. En este tema, comenzaremos a trabajar con formas añadiendo líneas a las diapositivas. Con Aspose.Slides for Android via Java, los desarrolladores pueden no solo crear líneas simples, sino que también pueden dibujar líneas más elaboradas en las diapositivas.
-{{% /alert %}} 
+Aspose.Slides for Android a través de Java le permite dibujar líneas en diapositivas de PowerPoint y darles formato en Java. Los ejemplos siguientes utilizan la misma línea horizontal para mostrar cómo se establecen su posición y longitud y cómo su trazo y sus puntas de flecha cambian su apariencia.
 
 ## **Crear una línea simple**
 
-Para añadir una línea simple a una diapositiva seleccionada de la presentación, siga los pasos a continuación:
+Utilice [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) con [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) para dibujar una línea en la primera diapositiva. La línea comienza a 50 puntos del borde izquierdo y a 150 puntos de la parte superior. Un ancho de 300 puntos y una altura de cero hacen que se extienda horizontalmente hacia la derecha.
 
-- Crear una instancia de la clase [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-- Obtener la referencia de una diapositiva usando su índice.
-- Añadir un AutoShape de tipo Line mediante el método [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) expuesto por el objeto [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection).
-- Guardar la presentación modificada como un archivo PPTX.
-
-En el ejemplo que se muestra a continuación, hemos añadido una línea a la primera diapositiva de la presentación.
 ```java
-// Instanciar la clase PresentationEx que representa el archivo PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Obtener la primera diapositiva
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Añadir un AutoShape de tipo línea
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Guardar el PPTX en disco
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
-
 
 ## **Crear una línea con forma de flecha**
 
-Aspose.Slides for Android via Java también permite a los desarrolladores configurar algunas propiedades de la línea para que resulte más atractiva. Vamos a configurar algunas propiedades de una línea para que tenga forma de flecha. Siga los pasos a continuación:
+Utilice [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) para dar estilo a la línea y establecer sus extremos de forma independiente. En este ejemplo, un óvalo corto marca el extremo izquierdo y una larga punta de flecha triangular apunta a la derecha. El trazo bordo tiene 10 puntos de ancho, con una franja gruesa entre dos franjas finas y un patrón de guión‑punto repetido.
 
-- Crear una instancia de la clase [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-- Obtener la referencia de una diapositiva usando su índice.
-- Añadir un AutoShape de tipo Line mediante el método [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) expuesto por el objeto [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection).
-- Establecer el [Line Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineStyle) a uno de los estilos ofrecidos por Aspose.Slides for Android via Java.
-- Establecer el ancho de la línea.
-- Establecer el [Dash Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineDashStyle) de la línea a uno de los estilos ofrecidos por Aspose.Slides for Android via Java.
-- Establecer el [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) y la [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength) del punto de inicio de la línea.
-- Establecer el [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) y la [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength) del punto final de la línea.
-- Guardar la presentación modificada como un archivo PPTX.
 ```java
-// Instanciar la clase PresentationEx que representa el archivo PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Obtener la primera diapositiva
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Añadir un AutoShape de tipo línea
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Aplicar algo de formato a la línea
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Guardar el PPTX en disco
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Comparar anchos de las cabezas de flecha**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) establece el grosor de la línea en puntos. En cada extremo, el estilo de la punta de flecha determina la forma, la longitud define su tamaño a lo largo de la línea y el ancho define su tamaño transversal. [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) y [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) toman un tamaño relativo predefinido de [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` o `Wide`. Seleccione un estilo de punta de flecha visible en cada extremo que desee formatear. Con `None`, la configuración de ancho no tiene efecto visible en ese extremo.
+
+Este ejemplo dibuja cuatro líneas de 6 puntos con puntas de flecha triangulares de longitud media. Sólo cambian los anchos de las puntas de flecha. La última línea combina una punta de flecha inicial estrecha con una punta de flecha final ancha.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+De arriba a abajo, PowerPoint muestra dos puntas de flecha estrechas, dos puntas de flecha medianas, dos puntas de flecha anchas y una punta de flecha izquierda estrecha emparejada con una punta de flecha derecha ancha.
+
+![Cuatro líneas horizontales de igual grosor con diferentes anchos de punta de flecha al inicio y al final](arrowhead-widths.png)
 
 ## **Preguntas frecuentes**
 
-**¿Puedo convertir una línea normal en un conector para que se "ajuste" a las formas?**
+**¿Cómo puedo hacer que una línea permanezca unida a las formas cuando se mueven?**
 
-No. Una línea normal (un [AutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/) de tipo [Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/)) no se convierte automáticamente en un conector. Para que se ajuste a las formas, utilice el tipo [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) dedicado y las [corresponding APIs](/slides/es/androidjava/connector/) para conexiones.
+Utilice un [Conector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) y [adjuntar sus extremos a las formas](/slides/es/androidjava/connector/). Una línea simple se mantiene en su posición cuando las formas se mueven.
 
-**¿Qué debo hacer si las propiedades de una línea se heredan del tema y resulta difícil determinar los valores finales?**
+**¿Cómo puedo leer el formato de línea que PowerPoint muestra cuando una línea hereda la configuración del tema?**
 
-[Leer las propiedades efectivas](/slides/es/androidjava/shape-effective-properties/) a través de las interfaces [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) —estas ya tienen en cuenta la herencia y los estilos del tema.
+Lea las [propiedades efectivas](/slides/es/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) le proporciona la configuración de trazo resuelta, y [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) le proporciona la configuración de relleno resuelta.
 
-**¿Puedo bloquear una línea contra la edición (mover, redimensionar)?**
+**¿Puedo evitar que los usuarios muevan o redimensionen una línea?**
 
-Sí. Las formas proporcionan [lock objects](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) que le permiten prohibir operaciones de edición.
+Sí. Utilice [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) para [bloquear movimiento, redimensionado o ambos](/slides/es/androidjava/applying-protection-to-presentation/).

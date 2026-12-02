@@ -1,12 +1,12 @@
 ---
-title: C++ Kullanarak Sunumlarda OLE'yi Yönet
-linktitle: OLE'yi Yönet
+title: C++'ta Sunumlarda OLE Nesnelerini Yönetme
+linktitle: OLE Yönetimi
 type: docs
 weight: 40
 url: /tr/cpp/manage-ole/
 keywords:
 - OLE nesnesi
-- Nesne Bağlama ve Gömme
+- Nesne Bağlantısı ve Gömme
 - OLE ekle
 - OLE göm
 - nesne ekle
@@ -25,34 +25,19 @@ keywords:
 - sunum
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++ ile PowerPoint ve OpenDocument dosyalarında OLE nesne yönetimini optimize edin. OLE içeriğini sorunsuz bir şekilde gömün, güncelleyin ve dışa aktarın."
+description: "Aspose.Slides for C++ ile PowerPoint sunumlarından dosyaları göm, Excel çalışma kitaplarını bağla, OLE önizlemelerini güncelle ve gömülü dosyaları çıkar."
 ---
 ## **Giriş**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding), bir uygulamada oluşturulan veri ve nesnelerin başka bir uygulamaya bağlanarak veya gömülerek yerleştirilmesini sağlayan Microsoft teknolojisidir. 
-{{% /alert %}} 
+Object Linking and Embedding (OLE), bir PowerPoint slaytının başka bir uygulamada oluşturulan bir nesneyi içermesini sağlar; örneğin bir Excel çalışma kitabından bir grafik. Gömülü bir nesne verilerini sunumda depolar. Bağlantılı bir nesne ise harici bir dosyaya başvurur.
 
-MS Excel’de oluşturulmuş bir grafiği düşünün. Bu grafik daha sonra bir PowerPoint slaytına yerleştirilir. Bu Excel grafiği bir OLE nesnesi olarak kabul edilir. 
-
-- Bir OLE nesnesi simge olarak görünebilir. Bu durumda, simgeye çift‑tıkladığınızda grafik ilişkili uygulamasında (Excel) açılır veya nesneyi açmak/düzenlemek için bir uygulama seçmeniz istenir. 
-- Bir OLE nesnesi gerçek içeriğini, örneğin bir grafiğin içeriğini gösterebilir. Bu durumda grafik PowerPoint içinde etkinleşir, grafik arabirimi yüklenir ve grafiğin verilerini PowerPoint içinde değiştirebilirsiniz.
-
-[Aspose.Slides for C++](https://products.aspose.com/slides/cpp/) slaytlara OLE nesne çerçeveleri ([OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)) olarak OLE Nesneleri eklemenizi sağlar.
+PowerPoint, nesneyi bir simge olarak gösterebilir veya içeriğinin önizlemesini sunabilir. Nesneye çift tıklamak, ilişkili uygulama mevcut olduğunda düzenleme için etkinleştirir. [Aspose.Slides for C++](https://products.aspose.com/slides/cpp/) gömülü ve bağlantılı nesneleri bir [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) olarak temsil eder.
 
 ## **OLE Nesne Çerçevelerini Slaytlara Ekle**
 
-Microsoft Excel’de zaten bir grafik oluşturduğunuzu ve bu grafiği Aspose.Slides for C++ kullanarak bir OLE nesne çerçevesi olarak slayta gömmek istediğinizi varsayalım; bunu şu şekilde yapabilirsiniz:
+Bir Excel çalışma kitabını grafik ile gömmek için, çalışma kitabı baytlarını ve `xlsx` uzantısını [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) ne geçirin. Uzantı dosya türünü tanımlar, böylece PowerPoint ilgili uygulamayı seçebilir. Bu örnekte, [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) çalışma kitabını ilk slayta yerleştirir ve çerçeveyi slaytı kapsayacak şekilde boyutlandırır.
 
-1. bir [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) sınıfının örneğini oluşturun.  
-2. Slaytın referansını indeksine göre alın.  
-3. Excel dosyasını bir bayt dizisi olarak okuyun.  
-4. Bayt dizisini ve OLE nesnesiyle ilgili diğer bilgileri içeren [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) çerçevesini slayta ekleyin.  
-5. Değiştirilmiş sunumu bir PPTX dosyası olarak kaydedin.  
-
-Aşağıdaki örnekte, bir Excel dosyasından bir grafik ekleyerek bir slayta [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) ekledik. **Not** [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) yapıcı metodunun ikinci parametresi olarak gömülebilir nesne uzantısı alır. Bu uzantı, PowerPoint’in dosya türünü doğru şekilde yorumlamasını ve OLE nesnesini açmak için doğru uygulamayı seçmesini sağlar.
-
-``` cpp
+```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlideSize.h>
@@ -62,6 +47,7 @@ Aşağıdaki örnekte, bir Excel dosyasından bir grafik ekleyerek bir slayta [O
 #include <drawing/size_f.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -72,147 +58,118 @@ auto presentation = MakeObject<Presentation>();
 auto slideSize = presentation->get_SlideSize()->get_Size();
 auto slide = presentation->get_Slide(0);
 
-// Prepare data for the OLE object.
 auto fileData = File::ReadAllBytes(u"book.xlsx");
 auto dataInfo = MakeObject<OleEmbeddedDataInfo>(fileData, u"xlsx");
-
-// Add the OLE object frame to the slide.
 slide->get_Shapes()->AddOleObjectFrame(0, 0, slideSize.get_Width(), slideSize.get_Height(), dataInfo);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
 ### **Bağlantılı OLE Nesne Çerçevelerini Ekle**
 
-Aspose.Slides for C++ bir dosyaya bağlanarak, veri gömmeden bir [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) eklemenizi sağlar.
-
-Bu C++ kodu, bir slayta bağlantılı bir Excel dosyasıyla bir [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) eklemenizi gösterir:
+[AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) nin bağlantılı aşırı yüklemesi bir OLE sınıf tanımlayıcısı ve kaynak dosyanın yolunu alır. Burada, `Excel.Sheet.12` bir Excel çalışma kitabını tanımlar. Örnek, ilk slaytın üst ve sol kenarlarından 20 nokta uzakta 200 × 150 puanlık bir çerçeve yerleştirir. Çalışma kitabının saklanan yolda erişilebilir olması, PowerPoint'in onu açabilmesi için gerekir.
 
 ```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <system/io/path.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
+using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-// Add an OLE object frame with a linked Excel file.
-slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", u"book.xlsx");
+auto workbookPath = Path::GetFullPath(u"book.xlsx");
+slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", workbookPath);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **OLE Nesne Çerçevelerine Erişim**
+## **OLE Nesne Çerçevelerine Erişme**
 
-Bir OLE nesnesi zaten bir slayta gömülmüşse, bu nesneyi aşağıdaki şekilde kolayca bulabilir veya erişebilirsiniz:
+[Gömülü verileri okumak için][get_EmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_embeddeddata/) bu örnek, ilk slayttaki ilk şekli inceler ve gömülü veri mevcut olduğunda dosya uzantısını ve bayt sayısını yazdırır.
 
-1. Gömülü OLE nesnesi içeren bir sunumu, bir [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) sınıfının örneğini oluşturarak yükleyin.  
-2. Slaytın referansını indeksini kullanarak alın.  
-3. [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) şekline erişin. Örneğimizde, yalnızca bir şekli olan ilk slayttaki önceden oluşturulmuş PPTX’i kullandık. Ardından bu nesneyi bir [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) olarak *cast* ettik. Bu, erişilmek istenen OLE nesne çerçevesiydi.  
-4. OLE nesne çerçevesine erişildiğinde, üzerinde istediğiniz işlemi gerçekleştirebilirsiniz.  
-
-Aşağıdaki örnekte bir OLE nesne çerçevesi (slayta gömülmüş bir Excel grafiği) ve dosya verileri erişilmektedir.
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
-{ 
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-    // Gömülü dosya verisini al.
-    auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-
-    // Gömülü dosyanın uzantısını al.
-    auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-    // ...
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
+
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
+
+std::wcout << L"Embedded file extension: " << data->get_EmbeddedFileExtension() << L", size: " << bytes->get_Length() << L" bytes." << std::endl;
 ```
 
-### **Bağlantılı OLE Nesne Çerçevesi Özelliklerine Erişim**
+### **Bağlantılı OLE Nesne Çerçeve Özelliklerine Erişme**
 
-Aspose.Slides, bağlantılı OLE nesne çerçevesi özelliklerine erişmenizi sağlar.
-
-Bu C++ kodu, bir OLE nesnesinin bağlantılı olup olmadığını kontrol etmeyi ve ardından bağlantılı dosyanın yolunu elde etmeyi gösterir:
+Bağlantılı bir çerçeve için, [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/) `true` döndürür ve [get_LinkPathLong](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathlong/) kaynak dosyayı tanımlar. Örnek, ilk slayttaki ilk şeklin saklanan yolunu yazdırır. Bir PPT sunumu ayrıca [get_LinkPathRelative](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathrelative/) içinde göreli bir yol depolayabilir; bu da örnekde mevcut olduğunda yazdırılır.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.ppt");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
 {
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
 
-    // OLE nesnesinin bağlantılı olup olmadığını kontrol edin.
-    if (oleFrame->get_IsObjectLink())
-    {
-        // Bağlantılı dosyanın tam yolunu yazdır.
-        std::wcout << L"OLE object frame is linked to: " << oleFrame->get_LinkPathLong() << std::endl;
-
-        // Varsa bağlantılı dosyanın göreli yolunu yazdır.
-        // Yalnızca PPT sunumları göreli yolu içerebilir.
-        if (!String::IsNullOrEmpty(oleFrame->get_LinkPathRelative()))
-        {
-            std::wcout << L"OLE object frame relative path: " << oleFrame->get_LinkPathRelative() << std::endl;
-        }
-    }
+std::wcout << L"Linked file: " << frame->get_LinkPathLong() << std::endl;
+if (!String::IsNullOrEmpty(frame->get_LinkPathRelative()))
+{
+    std::wcout << L"Relative path: " << frame->get_LinkPathRelative() << std::endl;
 }
 ```
 
-## **OLE Nesne Verilerini Değiştir**
+## **OLE Nesne Verilerini Değiştirme**
 
 {{% alert color="info" title="Note" %}}
-Bu bölümde aşağıdaki kod örneği [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/) kullanmaktadır.
+Bu örnek, gömülü çalışma kitabını düzenlemek için [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/) kullanır.
 {{% /alert %}}
 
-Bir OLE nesnesi zaten bir slayta gömülmüşse, bu nesneye kolayca erişebilir ve verisini şu şekilde değiştirebilirsiniz:
+Örnek, ilk slayttaki ilk şeklin içinde gömülü bir XLSX çalışma kitabı beklentisi içindedir. Çalışma kitabını bellekten açar, ilk çalışma sayfasındaki E1:E4 hücrelerine bir etiket ve üç değer yazar ve çalışma kitabını tekrar bellek içinde XLSX biçiminde kaydeder. [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/) çerçevede depolanan veriyi değiştirir, böylece düzenlenmiş hücreler gömülü çalışma kitabı açıldığında kullanılabilir olur.
 
-1. Gömülü OLE nesnesi içeren bir sunumu, bir [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) sınıfının örneğini oluşturarak yükleyin.  
-2. Slaytın referansını indeksini kullanarak alın.  
-3. [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) şekline erişin. Örneğimizde, ilk slaytta bir şekli olan önceden oluşturulmuş PPTX’i kullandık. Ardından bu nesneyi bir [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) olarak *cast* ettik. Bu, erişilmek istenen OLE nesne çerçevesiydi.  
-4. OLE nesne çerçevesine erişildiğinde, üzerinde istediğiniz işlemi gerçekleştirebilirsiniz.  
-5. bir `Workbook` nesnesi oluşturun ve OLE verisine erişin.  
-6. İstenen `Worksheet`e erişin ve veriyi düzenleyin.  
-7. Güncellenmiş `Workbook`u bir akışta kaydedin.  
-8. OLE nesne verisini akıştan değiştirin.  
-
-Aşağıdaki örnekte bir OLE nesne çerçevesi (slayta gömülmüş bir Excel grafiği) erişilmiş ve dosya verileri, grafik verilerini güncellemek üzere değiştirilmiştir.
-
-``` cpp
-#include <DOM/IOleObjectFrame.h>
-#include <DOM/ISlide.h>
-#include <DOM/Presentation.h>
-#include <Export/SaveFormat.h>
-#include <Ole/OleEmbeddedDataInfo.h>
-#include <system/io/memory_stream.h>
-#include <system/smart_ptr.h>
+```cpp
 #include "Aspose.Cells/Cell.h"
 #include "Aspose.Cells/Cells.h"
 #include "Aspose.Cells/Initializer.h"
@@ -223,62 +180,73 @@ Aşağıdaki örnekte bir OLE nesne çerçevesi (slayta gömülmüş bir Excel g
 #include "Aspose.Cells/Workbook.h"
 #include "Aspose.Cells/Worksheet.h"
 #include "Aspose.Cells/WorksheetCollection.h"
+#include <DOM/IOleEmbeddedDataInfo.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+#include <vector>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
-using namespace System::IO;
-
-// Aspose.Cells for C++ herhangi bir türü kullanılmadan önce başlatılmalıdır.
-Aspose::Cells::Startup();
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// Get the first shape as an OLE object frame.
-auto oleFrame = AsCast<IOleObjectFrame>(slide->get_Shape(0));
-
-if (oleFrame != nullptr)
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
 {
-    auto oleStream = MakeObject<MemoryStream>(oleFrame->get_EmbeddedData()->get_EmbeddedFileData());
-
-    // OLE nesnesi verisini Workbook nesnesi olarak okuyun.
-    auto oleArray = oleStream->ToArray();
-    std::vector<uint8_t> workbookData(oleArray->data().begin(), oleArray->data().end());
-    Aspose::Cells::Workbook workbook(Aspose::Cells::Vector<uint8_t>(workbookData.data(), workbookData.size()));
-
-    // Workbook verisini değiştirin.
-    auto worksheet = workbook.GetWorksheets().Get(0);
-    worksheet.GetCells().Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
-    worksheet.GetCells().Get(1, 4).PutValue(12);
-    worksheet.GetCells().Get(2, 4).PutValue(14);
-    worksheet.GetCells().Get(3, 4).PutValue(15);
-
-    Aspose::Cells::OoxmlSaveOptions fileOptions(Aspose::Cells::SaveFormat::Xlsx);
-    auto newWorkbookData = workbook.Save(fileOptions);
-
-    auto newOleStream = MakeObject<MemoryStream>();
-    newOleStream->Write(
-        MakeArray<uint8_t>(std::vector<uint8_t>(newWorkbookData.GetData(), newWorkbookData.GetData() + newWorkbookData.GetLength())),
-        0, newWorkbookData.GetLength());
-
-    // OLE çerçeve nesnesinin verisini değiştirin.
-    auto newData = MakeObject<OleEmbeddedDataInfo>(newOleStream->ToArray(), oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension());
-    oleFrame->SetEmbeddedData(newData);
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
 
-presentation->Save(u"output.pptx", SaveFormat::Pptx);
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
+auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+if (!extension.Equals(u"xlsx", StringComparison::OrdinalIgnoreCase))
+{
+    std::cout << "The embedded file is not an XLSX workbook." << std::endl;
+    return;
+}
+
+Aspose::Cells::Startup();
+{
+    Aspose::Cells::Vector<uint8_t> input(bytes->data().data(), bytes->get_Length());
+    Aspose::Cells::Workbook workbook(input);
+    auto cells = workbook.GetWorksheets().Get(0).GetCells();
+    cells.Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
+    cells.Get(1, 4).PutValue(12);
+    cells.Get(2, 4).PutValue(14);
+    cells.Get(3, 4).PutValue(15);
+
+    Aspose::Cells::OoxmlSaveOptions options(Aspose::Cells::SaveFormat::Xlsx);
+    auto output = workbook.Save(options);
+    auto updatedBytes = MakeArray<uint8_t>(std::vector<uint8_t>(output.GetData(), output.GetData() + output.GetLength()));
+    auto updatedData = MakeObject<OleEmbeddedDataInfo>(updatedBytes, u"xlsx");
+    frame->SetEmbeddedData(updatedData);
+}
 Aspose::Cells::Cleanup();
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
-## **Diğer Dosya Türlerini Slaytlara Göm**
+## **Diğer Dosya Türlerini Slaytlara Gömme**
 
-Excel grafiklerinin yanı sıra, Aspose.Slides for C++ slaytlara diğer dosya türlerini de gömmenize izin verir. Örneğin HTML, PDF ve ZIP dosyalarını nesne olarak ekleyebilirsiniz. Kullanıcı eklenen nesneye çift‑tıkladığında, ilgili program otomatik olarak açılır veya kullanıcı uygun bir program seçmesi için yönlendirilir.
+HTML belgelerini, PDF dosyalarını ve ZIP arşivlerini de gömebilirsiniz. Bu örnek, bir HTML belgesi ve bir ZIP arşivini ayrı çerçeveler içinde ilk slayta yerleştirmek için [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) kullanır. [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/) yi `true` ile çağırmak, her dosyayı bir simge olarak gösterir; okuyucu çift tıklayarak ilişkili bir uygulamada açabilir.
 
-Bu C++ kodu, bir slayta HTML ve ZIP nasıl gömülür gösterir:
-
-``` cpp
+```cpp
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
@@ -287,6 +255,7 @@ Bu C++ kodu, bir slayta HTML ve ZIP nasıl gömülür gösterir:
 #include <Ole/OleEmbeddedDataInfo.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -307,161 +276,228 @@ auto zipOleFrame = slide->get_Shapes()->AddOleObjectFrame(150, 220, 50, 50, zipD
 zipOleFrame->set_IsObjectIcon(true);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Gömülü Nesneler İçin Dosya Türlerini Ayarla**
+## **Gömülü Nesneler İçin Dosya Türlerini Ayarlama**
 
-Sunumlarla çalışırken eski OLE nesnelerini yenileriyle değiştirmek veya desteklenmeyen bir OLE nesnesini desteklenen bir nesneyle değiştirmek gerekebilir. Aspose.Slides for C++ gömülü bir nesne için dosya türünü ayarlamanıza olanak tanır; bu sayede OLE çerçeve verisini veya uzantısını güncelleyebilirsiniz.
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) deki uzantı, sağlanan baytların biçimini tanımlar. Eğer ilk slayttaki ilk şekil zaten yanlış uzantıya sahip bir ZIP arşivi içeriyorsa, türünü düzeltmek için [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/) yi kullanın. Örnek, mevcut uzantıyı yazdırır ve aynı arşiv baytlarını `zip` uzantısıyla kaydeder.
 
-Bu C++ kodu, gömülü bir OLE nesnesinin dosya türünü `zip` olarak ayarlamayı gösterir:
-
-``` cpp
+```cpp
+#include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
 #include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-std::wcout << L"Current embedded file extension is: " << fileExtension << std::endl;
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
-// Dosya türünü ZIP olarak değiştir.
-oleFrame->SetEmbeddedData(MakeObject<OleEmbeddedDataInfo>(fileData, u"zip"));
+std::wcout << L"Current embedded file extension: " << data->get_EmbeddedFileExtension() << std::endl;
+auto archiveData = MakeObject<OleEmbeddedDataInfo>(bytes, u"zip");
+frame->SetEmbeddedData(archiveData);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Gömülü Nesneler İçin Simge Görüntüleri ve Başlıkları Ayarla**
+## **Gömülü Nesneler İçin Simge Resimlerini ve Başlıklarını Ayarlama**
 
-Bir OLE nesnesi gömüldükten sonra, otomatik olarak bir simge görüntüsü içeren bir ön izleme eklenir. Bu ön izleme, kullanıcıların OLE nesnesine erişmeden veya açmadan önce gördükleri şeydir. Ön izlemede belirli bir görüntü ve metin kullanmak istiyorsanız, Aspose.Slides for C++ ile simge görüntüsünü ve başlığı ayarlayabilirsiniz.
+Gömülü bir nesne için simgeyi özelleştirmek amacıyla, [get_SubstitutePictureFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_substitutepictureformat/) ile dönen biçimde sunumun resim koleksiyonundan bir görsel atayın ve [set_SubstitutePictureTitle](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_substitutepicturetitle/) ile başlığı ayarlayın. Örnek, ilk slayttaki ilk şekil için bir PNG görüntüsü kullanır ve simge ile başlığı göstermek için `true` ile [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/) yi çağırır.
 
-Bu C++ kodu, gömülü bir nesne için simge görüntüsü ve başlığın nasıl ayarlanacağını gösterir: 
-
-``` cpp
+```cpp
 #include <DOM/IImageCollection.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IPictureFillFormat.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlidesPicture.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// Sunum kaynaklarına bir görüntü ekleyin.
-auto imageData = File::ReadAllBytes(u"image.png");
-auto oleImage = presentation->get_Images()->AddImage(imageData);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-// OLE ön izlemesi için bir başlık ve görüntü ayarlayın.
-oleFrame->set_SubstitutePictureTitle(u"My title");
-oleFrame->get_SubstitutePictureFormat()->get_Picture()->set_Image(oleImage);
-oleFrame->set_IsObjectIcon(true);
+auto imageBytes = File::ReadAllBytes(u"image.png");
+auto iconImage = presentation->get_Images()->AddImage(imageBytes);
+frame->set_IsObjectIcon(true);
+frame->get_SubstitutePictureFormat()->get_Picture()->set_Image(iconImage);
+frame->set_SubstitutePictureTitle(u"Embedded workbook");
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Bir OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önle**
+## **Bir OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Konumlandırılmasını Önleme**
 
-Bağlantılı bir OLE nesnesini bir sunum slaytına ekledikten sonra, PowerPoint’te sunumu açtığınızda bağlantıları güncellemek isteyip istemediğinizi soran bir mesaj görebilirsiniz. “Update Links” (Bağlantıları Güncelle) düğmesine tıkladığınızda, PowerPoint bağlantılı OLE nesnesinden verileri günceller ve ön izlemeyi yenilediği için OLE nesne çerçevesinin boyutu ve konumu değişebilir. PowerPoint’in nesnenin verilerini güncelleme istemesini önlemek için, `false` ile [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) metodunu [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) arayüzünden çağırın:
+PowerPoint bir bağlantılı nesnenin önizlemesini yenilediğinde çerçeve hareket edebilir veya boyutu değişebilir. Bu bağlantı için manuel güncellemeler talep etmek amacıyla [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) yi `false` olarak ayarlayın. Örnek, ilk slayttaki ilk şekil bir bağlantılı OLE çerçevesi olduğu durumda bu ayarı uygular.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-oleFrame->set_UpdateAutomatic(false);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
+
+frame->set_UpdateAutomatic(false);
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
-## **Gömülü Dosyaları Çıkar**
+## **Gömülü Dosyaları Çıkarma**
 
-Aspose.Slides for C++ aşağıdaki şekilde slaytlara OLE nesnesi olarak gömülmüş dosyaları çıkarabilir:
+Orijinal baytları çıkarmak için [get_EmbeddedFileData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfiledata/) i okuyun ve çıkış adını belirlemek için [get_EmbeddedFileExtension](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfileextension/) i kullanın. Bu örnek, ilk slayttaki üst‑seviye şekilleri tarar, bağlantılı nesneleri atlar ve her gömülü dosyayı geçerli dizine yazar. Şekil indeksi aynı uzantıya sahip dosyaları ayırır.
 
-1. Çıkarılacak OLE nesnelerini içeren bir [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) sınıfının örneğini oluşturun.  
-2. Sunumdaki tüm şekiller üzerinde döngü oluşturun ve [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) şekillerine erişin.  
-3. Gömülü dosyaların verilerine OLE nesne çerçevelerinden erişin ve diske yazın.  
-
-Bu C++ kodu, bir slayta OLE nesnesi olarak gömülmüş dosyaları nasıl çıkaracağınızı gösterir:
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <iostream>
 #include <system/io/file.h>
-#include <system/object_ext.h>
+#include <system/io/path.h>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-for (int index = 0; index < slide->get_Shapes()->get_Count(); index++)
+auto extracted = 0;
+for (auto index = 0; index < shapes->get_Count(); ++index)
 {
-    auto shape = slide->get_Shape(index);
+    auto frame = AsCast<IOleObjectFrame>(shapes->idx_get(index));
+    if (!frame || frame->get_IsObjectLink())
+        continue;
 
-    if (ObjectExt::Is<IOleObjectFrame>(shape))
-    { 
-        auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-        auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-        auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-        auto fileName = String::Format(u"OLE_object_{0}{1}", index, fileExtension);
-        File::WriteAllBytes(fileName, fileData);
+    auto data = frame->get_EmbeddedData();
+    auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+    if (!bytes || bytes->get_Length() == 0)
+    {
+        std::cout << "Shape " << index << " contains no embedded file data." << std::endl;
+        continue;
     }
+
+    auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+    auto path = Path::ChangeExtension(String::Format(u"OLE_object_{0}", index), extension);
+    File::WriteAllBytes(path, bytes);
+    ++extracted;
 }
 
-presentation->Dispose();
+std::cout << "Extracted " << extracted << " embedded files." << std::endl;
 ```
 
-## **FAQ**
+## **Gömülü ve Bağlantılı OLE Nesnelerini Listeleme**
 
-**OLE içeriği PDF/görüntülere dışa aktarılırken işlenecek mi?**
+[get_ObjectProgId](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_objectprogid/) yöntemi, bir uygulamayla ilişkili OLE nesne tipini tanımlar. Örneğin, `Word.Document.12` bir Word belgesini belirtir. Gömülü dosya uzantısı ayrı bir değerdir. ProgID yalnız başına depolanan verinin formatını veya geçerliliğini doğrulamaz.
 
-Slaytta görülen şey işlenir—simge/yer tutucu görüntüsü (ön izleme). “Canlı” OLE içeriği oluşturma sırasında çalıştırılmaz. Gerekirse, dışa aktarılmış PDF’de beklenen görünümü sağlamak için kendi ön izleme görüntünüzü ayarlayın.
+Örnek, `sample.pptx` içindeki tüm slaytları tarar ve [IGroupShape::get_Shapes](https://reference.aspose.com/slides/cpp/aspose.slides/igroupshape/get_shapes/) ile iç içe gruplara girer. Her [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) için slayt numarasını, [shape name](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_name/), [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/) ve orijinal ProgID’yi yazar. Tanınmayan bir ProgID olduğu gibi saklanır. Boş bir ProgID son sütunu boş bırakır. Örnek yalnızca üst veri okur; OLE içeriğini çıkarmaz, açmaz veya etkinleştirmez.
 
-Gömülü dosyayı PDF eki olarak da korumak için, `true` ile [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/) metodunu çağırın. Bu seçenek varsayılan olarak devre dışıdır. Bir örnek ve ekin kontrolü için, [Gömülü OLE Dosyalarını PDF Ekleri Olarak Koru](/slides/tr/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) bölümüne bakın.
+```cpp
+#include <DOM/IGroupShape.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/Presentation.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 
-**Bir OLE nesnesini slaytta kilitleyerek kullanıcıların PowerPoint’te nesneyi taşımasını/düzenlemesini nasıl engelleyebilirim?**
+using namespace Aspose::Slides;
+using namespace System;
 
-Şekli kilitleyin: Aspose.Slides [şekil düzeyinde kilitler](/slides/tr/cpp/applying-protection-to-presentation/) sağlar. Bu şifreleme değildir, ancak kazara düzenlemeleri ve hareketi etkili bir şekilde önler.
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
 
-**Bağlantılı bir Excel nesnesi, sunumu açtığımda “atlıyor” ya da boyutu değişiyor; neden?**
+auto reportObjects = [](const auto& self, const SharedPtr<IShapeCollection>& shapes, int slideNumber) -> void
+{
+    for (auto index = 0; index < shapes->get_Count(); ++index)
+    {
+        auto shape = shapes->idx_get(index);
+        if (auto frame = AsCast<IOleObjectFrame>(shape))
+        {
+            std::wcout << slideNumber << L" | " << shape->get_Name() << L" | " << std::boolalpha << frame->get_IsObjectLink() << L" | " << frame->get_ObjectProgId() << std::endl;
+        }
+        else if (auto group = AsCast<IGroupShape>(shape))
+        {
+            self(self, group->get_Shapes(), slideNumber);
+        }
+    }
+};
 
-PowerPoint bağlantılı OLE’nin ön izlemesini yenileyebilir. Kararlı bir görünüm için, çerçeveyi aralığa sığdırma ya da aralığı sabit bir çerçeveye ölçeklendirme ve uygun bir yer tutucu görüntüsü ayarlama uygulamalarını izleyin ([Worksheet Resizing için Çalışan Çözüm](/slides/tr/cpp/working-solution-for-worksheet-resizing/)).
+std::wcout << L"Slide | Shape | IsObjectLink | ObjectProgId" << std::endl;
+for (auto index = 0; index < presentation->get_Slides()->get_Count(); ++index)
+{
+    auto slide = presentation->get_Slide(index);
+    reportObjects(reportObjects, slide->get_Shapes(), slide->get_SlideNumber());
+}
+```
 
-**Bağlantılı OLE nesneleri için göreli yollar PPTX formatında korunacak mı?**
+## **SSS**
 
-PPTX içinde “göreli yol” bilgisi bulunmaz—yalnızca tam yol mevcuttur. Göreli yollar, eski PPT formatında bulunur. Taşınabilirlik için güvenilir mutlak yollar/erişilebilir URI’ler veya gömme tercih edin.
+**OLE nesnesini PDF veya görüntü olarak dışa aktardığımda ne görünür?**  
+Dışa aktarım, slaytta görünen simgeyi veya önizleme görüntüsünü gösterir. Görünümünü kontrol etmek için dışa aktarmadan önce özel bir önizleme ayarlayın. Gömülü dosyayı PDF eki olarak eklemek için [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/) yi `true` ile çağırın. Bu seçenek varsayılan olarak devre dışıdır. Bkz. [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**PowerPoint'ta bir OLE çerçevesinde istem dışı değişiklikleri nasıl önleyebilirim?**  
+[shape-level locks](/slides/tr/cpp/applying-protection-to-presentation/) uygulayarak çerçevenin hareket ettirilmesi veya yeniden boyutlandırılması gibi eylemleri kısıtlayın.
+
+**Bir bağlantılı Excel nesnesi, sunumu açtığımda neden hareket eder veya boyutu değişir?**  
+PowerPoint, bağlantılı çalışma sayfası aralığının boyutlarını kullanarak önizlemeyi yenileyebilir. Boyutların tutarlı kalması için çerçeveyi aralığa uydurun ya da aralığı sabit bir çerçeveye ölçekleyin ve uygun bir önizleme sağlayın. Bkz. [Working Solution for Worksheet Resizing](/slides/tr/cpp/working-solution-for-worksheet-resizing/).
+
+**Bir PPTX sunumu, bağlantılı bir OLE nesnesi için göreli bir yol depolayabilir mi?**  
+Göreli yol yalnızca eski PPT biçiminde mevcuttur. PPTX için alıcıların erişebileceği tam bir yol kullanın veya dosyayı sunuma gömün.

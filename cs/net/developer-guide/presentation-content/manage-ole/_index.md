@@ -1,363 +1,356 @@
 ---
-title: Spravovat OLE objekty v prezentacích v .NET
-linktitle: Spravovat OLE
+title: Správa OLE objektů v prezentacích v .NET
+linktitle: Správa OLE
 type: docs
 weight: 40
 url: /cs/net/manage-ole/
 keywords:
-  - OLE objekt
-  - Objektové propojení a vkládání
-  - přidat OLE
-  - vložit OLE
-  - přidat objekt
-  - vložit objekt
-  - přidat soubor
-  - vložit soubor
-  - propojený objekt
-  - propojený soubor
-  - změnit OLE
-  - OLE ikona
-  - OLE název
-  - extrahovat OLE
-  - extrahovat objekt
-  - extrahovat soubor
-  - PowerPoint
-  - prezentace
-  - .NET
-  - C#
-  - Aspose.Slides
-description: "Optimalizujte správu OLE objektů v souborech PowerPoint a OpenDocument pomocí Aspose.Slides pro .NET. Vkládejte, aktualizujte a exportujte OLE obsah hladce."
+- OLE objekt
+- Propojení a vkládání objektů
+- přidat OLE
+- vložit OLE
+- přidat objekt
+- vložit objekt
+- přidat soubor
+- vložit soubor
+- propojený objekt
+- propojený soubor
+- změnit OLE
+- OLE ikona
+- OLE titulek
+- extrahovat OLE
+- extrahovat objekt
+- extrahovat soubor
+- PowerPoint
+- prezentace
+- .NET
+- C#
+- Aspose.Slides
+description: "Vkládejte soubory, propojujte sešity Excel, aktualizujte náhledy OLE a extrahujte vnořené soubory z PowerPoint prezentací pomocí Aspose.Slides pro .NET."
 ---
 ## **Úvod**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding) je technologie Microsoftu, která umožňuje umístit data a objekty vytvořené v jedné aplikaci do jiné aplikace prostřednictvím propojení nebo vložení. 
-{{% /alert %}} 
+Object Linking and Embedding (OLE) umožňuje, aby snímek PowerPointu obsahoval objekt vytvořený v jiné aplikaci, například graf z sešitu Excel. Vnořený objekt ukládá svá data v prezentaci. Propojený objekt odkazuje na externí soubor.
 
-Zvažte graf vytvořený v MS Excel. Tento graf je poté umístěn do snímku PowerPointu. Tento Excel graf je považován za OLE objekt. 
+PowerPoint může objekt zobrazit jako ikonu nebo zobrazit náhled jeho obsahu. Dvojklikem na objekt ho aktivujete pro úpravy, pokud je dostupná příslušná aplikace. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) představuje jak vnořené, tak propojené objekty jako [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-- OLE objekt může být zobrazen jako ikona. V tom případě, když na ikonu dvakrát kliknete, otevře se graf v jeho přidružené aplikaci (Excel), nebo budete vyzváni vybrat aplikaci pro otevření či úpravu objektu. 
-- OLE objekt může zobrazovat svůj skutečný obsah, například obsah grafu. V tomto případě je graf aktivován v PowerPointu, načte se rozhraní grafu a můžete v PowerPointu upravovat data grafu.
+## **Přidání OLE objektových rámců do snímků**
 
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) vám umožňuje vložit OLE objekty do snímků jako OLE rámce objektů ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
-
-## **Přidání OLE rámců objektů do snímků**
-
-Předpokládáme, že jste již vytvořili graf v Microsoft Excel a chcete jej vložit do snímku jako OLE rámec objektu pomocí Aspose.Slides for .NET, můžete to provést takto:
-
-1. Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).
-2. Získejte odkaz na snímek pomocí jeho indexu.
-3. Přečtěte soubor Excel jako pole bajtů.
-4. Přidejte [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) do snímku s polem bajtů a dalším informacemi o OLE objektu.
-5. Zapište upravenou prezentaci jako soubor PPTX.
-
-V níže uvedeném příkladu jsme přidali graf ze souboru Excel do snímku jako [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) pomocí Aspose.Slides for .NET.  
-**Poznámka**: konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) přijímá jako druhý parametr rozšíření vkládaného objektu. Toto rozšíření umožňuje PowerPointu správně interpretovat typ souboru a vybrat správnou aplikaci pro otevření tohoto OLE objektu.
+Pro vložení sešitu Excel s grafem předáte bajty sešitu a příponu `xlsx` do [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). Přípona určuje typ souboru, aby PowerPoint mohl vybrat příslušnou aplikaci. V tomto příkladu [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) umístí sešit na první snímek a nastaví velikost rámce tak, aby pokryl snímek.
 
 ```csharp
-using System.Drawing;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // Připravte data pro OLE objekt.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // Přidejte rámec OLE objektu do snímku.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-### **Přidání propojených OLE rámců objektů**
+### **Přidání propojených OLE objektových rámců**
 
-Aspose.Slides for .NET vám umožňuje přidat [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) bez vložení dat, pouze s odkazem na soubor.
-
-Tento C# kód vám ukazuje, jak přidat [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) s odkázaným souborem Excel do snímku:
+Propojená verze metody [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) přijímá identifikátor třídy OLE a cestu ke zdrojovému souboru. Zde `Excel.Sheet.12` identifikuje sešit Excel. Příklad umístí rámec o rozměrech 200 × 150 bodů 20 bodů od horního a levého okraje prvního snímku. Sešit musí zůstat přístupný na uložené cestě, aby jej PowerPoint mohl otevřít.
 
 ```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Přidejte rámec OLE objektu s propojeným souborem Excel.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Přístup k OLE rámcům objektů**
+## **Přístup k OLE objektovým rámcům**
 
-Pokud je OLE objekt již vložen do snímku, můžete jej snadno najít nebo přistupovat k němu tímto způsobem:
-
-1. Načtěte prezentaci s vloženým OLE objektem vytvořením instance třídy [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).
-2. Získejte odkaz na snímek pomocí jeho indexu.
-3. Přistupte k tvaru [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe). 
-   V našem příkladu jsme použili dříve vytvořený PPTX, který má na prvním snímku jen jeden tvar. Pak jsme tento objekt *přetypovali* na [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). To byl požadovaný OLE rámec objektu, ke kterému jsme přistupovali.
-4. Jakmile je OLE rámec objektu přístupný, můžete na něm provádět libovolnou operaci.
-
-V níže uvedeném příkladu je přístup k OLE rámci objektu (objekt Excel grafu vložený do snímku) a jeho souborovým datům.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Získat první tvar jako OLE rámec objektu.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Získat vložená data souboru.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Získat příponu vloženého souboru.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Přístup k vlastnostem propojeného OLE rámce objektu**
-
-Aspose.Slides vám umožňuje přistupovat k vlastnostem propojených OLE rámců objektů.
-
-Tento C# kód vám ukazuje, jak zkontrolovat, zda je OLE objekt propojen, a poté získat cestu k propojenému souboru:
+Pomocí [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) můžete načíst soubor uložený ve vnořeném OLE rámci. Tento příklad prozkoumá první tvar na prvním snímku a vypíše příponu souboru a počet bajtů, pokud jsou vnořená data dostupná.
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Získat první tvar jako rámec OLE objektu.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // Zkontrolovat, zda je OLE objekt propojen.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Vytisknout úplnou cestu k propojenému souboru.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Vytisknout relativní cestu k propojenému souboru, pokud existuje.
-        // Pouze prezentace PPT mohou obsahovat relativní cestu.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **Přístup k vlastnostem propojeného OLE objektového rámce**
+
+U propojeného rámce je [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) nastaveno na true a [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) určuje zdrojový soubor. Příklad vypíše uloženou cestu pro první tvar na prvním snímku. Prezentace PPT může také uložit relativní cestu v [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/), kterou příklad vypíše, pokud je k dispozici.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
 ## **Změna dat OLE objektu**
 
 {{% alert color="info" title="Note" %}}
-V této sekci níže uvedený příklad kódu používá [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/).
+Tento příklad používá [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) k úpravě vnořeného sešitu.
 {{% /alert %}}
 
-Pokud je OLE objekt již vložen do snímku, můžete jej snadno přistupovat a upravit jeho data tímto způsobem:
+Příklad očekává vnořený XLSX sešit v prvním tvaru na prvním snímku. Otevírá sešit z paměti, zapíše popisek a tři hodnoty do buněk E1:E4 na první list a uloží sešit zpět do paměti ve formátu XLSX. [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) nahradí data uložená v rámci, takže upravené buňky budou dostupné při otevření vnořeného sešitu.
 
-1. Načtěte prezentaci s vloženým OLE objektem vytvořením instance třídy [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).
-2. Získejte odkaz na snímek pomocí jeho indexu.
-3. Přistupte k tvaru [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).
-   V našem příkladu jsme použili dříve vytvořený PPTX, který má na prvním snímku jeden tvar. Pak jsme tento objekt *přetypovali* na [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). To byl požadovaný OLE rámec objektu, ke kterému jsme přistupovali.
-4. Jakmile je OLE rámec objektu přístupný, můžete na něm provádět libovolnou operaci.
-5. Vytvořte objekt `Workbook` a přistupte k OLE datům.
-6. Přistupte k požadovanému `Worksheet` a upravte data.
-7. Uložte aktualizovaný `Workbook` do proudu.
-8. Změňte data OLE objektu ze proudu.
-
-V níže uvedeném příkladu je přístup k OLE rámci objektu (objekt Excel grafu vložený do snímku) a jeho souborová data jsou upravena k aktualizaci dat grafu.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // Získat první tvar jako rámec OLE objektu.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Načíst data OLE objektu jako objekt Workbook.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Upravit data sešitu.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Změnit data objektu OLE rámce.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Vkládání dalších typů souborů do snímků**
 
-Kromě Excel grafů vám Aspose.Slides for .NET umožňuje vložit do snímků i jiné typy souborů. Například můžete vložit soubory HTML, PDF a ZIP jako objekty. Když uživatel dvakrát klikne na vložený objekt, automaticky se otevře ve příslušném programu, nebo je uživatel vyzván vybrat vhodný program pro jeho otevření.
+Můžete také vložit HTML dokumenty, PDF a ZIP archivy. Tento příklad používá [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) k umístění HTML dokumentu a ZIP archivu do samostatných rámců na první snímek. Nastavením [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) na `true` se každý soubor zobrazí jako ikona, na kterou může čtenář dvojklikem otevřít v příslušné aplikaci.
 
-Tento C# kód vám ukazuje, jak vložit HTML a ZIP do snímku:
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Nastavení typů souborů pro vložené objekty**
+## **Nastavení typů souborů pro vnořené objekty**
 
-Při práci s prezentacemi může být potřeba nahradit staré OLE objekty novými nebo nahradit nepodporovaný OLE objekt podporovaným. Aspose.Slides for .NET vám umožňuje nastavit typ souboru pro vložený objekt, což vám umožní aktualizovat data OLE rámce nebo jeho rozšíření.
+Přípona v [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) popisuje formát dodaných bajtů. Pokud první tvar na prvním snímku již obsahuje ZIP archiv s nesprávnou příponou, použijte [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) k opravě jeho typu. Příklad vypíše aktuální příponu a uloží stejné bajty archivu s příponou `zip`.
 
-Tento C# kód vám ukazuje, jak nastavit typ souboru pro vložený OLE objekt na `zip`:
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Změnit typ souboru na ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Nastavení obrázků ikon a názvů pro vložené objekty**
+## **Nastavení obrázků a titulků ikon pro vnořené objekty**
 
-Po vložení OLE objektu se automaticky přidá náhled skládající se z obrázku ikony. Tento náhled je to, co uživatelé vidí před přístupem nebo otevřením OLE objektu. Pokud chcete použít konkrétní obrázek a text jako prvky v náhledu, můžete nastavit obrázek ikony a název pomocí Aspose.Slides for .NET.
+Pro přizpůsobení ikony vnořeného objektu přiřaďte obrázek ze sbírky obrázků prezentace do [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) a nastavte titulek pomocí [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/). Příklad použije PNG obrázek pro první tvar na prvním snímku a povolí [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) k zobrazení ikony a titulku.
 
-Tento C# kód vám ukazuje, jak nastavit obrázek ikony a název pro vložený objekt: 
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Přidat obrázek do zdrojů prezentace.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Nastavit název a obrázek pro náhled OLE.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Zabránit změně velikosti a přemístění OLE rámce objektu**
+## **Zabránění změně velikosti a přesunu OLE rámce**
 
-Po přidání propojeného OLE objektu do snímku prezentace a otevření prezentace v PowerPointu se může zobrazit zpráva s výzvou k aktualizaci odkazů. Kliknutím na tlačítko „Update Links“ může dojít ke změně velikosti a polohy OLE rámce objektu, protože PowerPoint aktualizuje data z propojeného OLE objektu a obnoví náhled objektu. Chcete‑li zabránit výzvě PowerPointu k aktualizaci dat objektu, nastavte vlastnost `UpdateAutomatic` rozhraní [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) na `false`:
+Když PowerPoint obnoví náhled propojeného objektu, může se rámec přesunout nebo změnit velikost. Nastavte [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) na `false`, aby se požadovaly ruční aktualizace tohoto odkazu. Příklad použije toto nastavení na první tvar na prvním snímku, pokud se jedná o propojený OLE rámec.
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Zachovat velikost a pozici rámce OLE objektu, když PowerPoint aktualizuje odkaz.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Extrahovat vložené soubory**
+## **Extrahování vnořených souborů**
 
-Aspose.Slides for .NET vám umožňuje extrahovat soubory vložené do snímků jako OLE objekty tímto způsobem:
+Přečtěte [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) pro extrahování původních bajtů a [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) pro pojmenování výstupu. Tento příklad prochází tvary na nejvyšší úrovni na prvním snímku, přeskočí propojené objekty a zapíše každý vnořený soubor do aktuálního adresáře. Index tvarů rozlišuje soubory se stejnou příponou.
 
-1. Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) obsahující OLE objekty, které chcete extrahovat.
-2. Projděte všechny tvary v prezentaci a přistupujte k tvarům [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).
-3. Přistupte k datům vložených souborů z OLE rámců objektů a zapište je na disk.
-
-Tento C# kód vám ukazuje, jak extrahovat soubory vložené do snímku jako OLE objekty:
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
+{
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
+
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **Seznam vnořených a propojených OLE objektů**
+
+Vlastnost [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) určuje typ OLE objektu spojeného s aplikací. Například `Word.Document.12` identifikuje dokument Word. Přípona vnořeného souboru je samostatná hodnota. ProgID samotné nemůže potvrdit formát ani platnost uložených dat.
+
+Příklad prochází každý snímek v `sample.pptx` a následuje [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) do vnořených skupin. Pro každý [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) vypíše číslo snímku, [název tvaru](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) a původní ProgID. Neznámý ProgID se zobrazí tak, jak je uložen. Prázdný ProgID nechá poslední sloupec prázdný. Příklad čte pouze metadata, bez extrahování, otevírání nebo aktivace OLE obsahu.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -365,19 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **Často kladené otázky**
 
-**Bude obsah OLE vykreslen při exportu snímků do PDF/obrázků?**
+**Co se zobrazí při exportu OLE objektu do PDF nebo obrázku?**
 
-Na snímku se vykresluje to, co je viditelné — ikona/náhradní obrázek (náhled). „Živý“ OLE obsah se během vykreslování nespouští. V případě potřeby nastavte vlastní obrázek náhledu, aby byl v exportovaném PDF očekávaný vzhled.  
-Chcete‑li také zachovat vložený soubor jako přílohu PDF, nastavte [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) na `true`. Tato volba je ve výchozím nastavení zakázána. Pro příklad a instrukce ke kontrole přílohy viz [Preserve Embedded OLE Files as PDF Attachments](/slides/cs/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Export zobrazí ikonu nebo náhledový obrázek viditelný na snímku. Pro kontrolu vzhledu nastavte vlastní náhled před exportem. Pro zahrnutí vnořeného souboru jako přílohy PDF povolte [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/). Tato volba je ve výchozím nastavení zakázána. Viz [Preserve Embedded OLE Files as PDF Attachments](/slides/cs/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-**Jak mohu zamknout OLE objekt na snímku, aby jej uživatelé nemohli přesouvat/upravovat v PowerPointu?**
+**Jak mohu zabránit neúmyslným změnám OLE rámce v PowerPointu?**
 
-Uzamkněte tvar: Aspose.Slides poskytuje [shape-level locks](/slides/cs/net/applying-protection-to-presentation/). Nejedná se o šifrování, ale účinně zabraňuje neúmyslným úpravám a přesunu.
+Použijte [shape-level locks](/slides/cs/net/applying-protection-to-presentation/) k omezení akcí, jako je přesouvání nebo změna velikosti rámce.
 
-**Proč se propojený Excel objekt „přeskakuje“ nebo mění velikost, když otevřu prezentaci?**
+**Proč se propojený Excel objekt při otevření prezentace přesouvá nebo mění velikost?**
 
-PowerPoint může obnovit náhled propojeného OLE. Pro stabilní vzhled dodržujte postupy z [Working Solution for Worksheet Resizing](/slides/cs/net/working-solution-for-worksheet-resizing/) — buď přizpůsobte rámec rozsahu, nebo škálujte rozsah na pevný rámec a nastavte vhodný náhradní obrázek.
+PowerPoint může obnovit náhled pomocí rozměrů propojeného rozsahu listu. Pro zachování konzistentních rozměrů přizpůsobte rámec rozsahu nebo upravte rozsah na pevný rámec a poskytněte odpovídající náhled. Viz [Working Solution for Worksheet Resizing](/slides/cs/net/working-solution-for-worksheet-resizing/).
 
-**Zůstanou relativní cesty pro propojené OLE objekty zachovány ve formátu PPTX?**
+**Může prezentace PPTX uložit relativní cestu pro propojený OLE objekt?**
 
-V PPTX nejsou informace o „relativní cestě“ k dispozici — existuje pouze úplná cesta. Relativní cesty se nacházejí ve starším formátu PPT. Pro přenositelnost raději používejte spolehlivé absolutní cesty/přístupné URI nebo vkládání.
+Relativní cesta je k dispozici pouze ve starším formátu PPT. Pro PPTX použijte úplnou cestu, ke které mají příjemci přístup, nebo soubor vložte do prezentace.

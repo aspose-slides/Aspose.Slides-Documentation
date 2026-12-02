@@ -1,110 +1,124 @@
 ---
-title: เพิ่มรูปทรงเส้นไปยังงานนำเสนอใน .NET
+title: เพิ่มรูปทรงเส้นให้กับการนำเสนอใน .NET
 linktitle: เส้น
 type: docs
 weight: 50
-url: /th/net/Line/
+url: /th/net/line/
+aliases:
+  - /th/net/Line/
 keywords:
 - เส้น
 - สร้างเส้น
 - เพิ่มเส้น
 - เส้นธรรมดา
-- กำหนดค่าเส้น
+- กำหนดค่าลักษณะเส้น
 - ปรับแต่งเส้น
-- สไตล์เส้นขีด
-- หัวลูกศร
+- สไตล์จุดประจาย
+- หัวศร
 - PowerPoint
-- งานนำเสนอ
+- การนำเสนอ
 - .NET
 - C#
 - Aspose.Slides
-description: "เรียนรู้การจัดรูปแบบเส้นในงานนำเสนอ PowerPoint ด้วย Aspose.Slides for .NET ค้นพบคุณสมบัติ วิธีการ และตัวอย่าง"
+description: "เพิ่มเส้นแนวนอนและหัวศรลงในสไลด์ PowerPoint ด้วย C# และ Aspose.Slides สำหรับ .NET. ปรับความกว้างของเส้น, รูปแบบจุดประจาย, สี, และหัวศร."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides ช่วยให้คุณสามารถเพิ่มรูปทรงเส้นในสไลด์ PowerPoint ได้โดยโปรแกรมมิง บทความนี้แสดงวิธีสร้างเส้นธรรมดาและวิธีปรับแต่งเส้นให้แสดงเป็นลูกศร
-
-คุณจะได้เรียนรู้วิธีการเพิ่มรูปทรงเส้นลงในสไลด์ ปรับลักษณะการแสดงผลของมัน และบันทึกงานนำเสนอที่อัปเดต ตัวอย่างให้ความสำคัญกับการตั้งค่าการจัดรูปแบบเส้นเชิงปฏิบัติ เช่น รูปแบบ, ความกว้าง, รูปแบบเส้นจุดประทัด, ตัวเลือกหัวลูกศร, และสีเติม
+Aspose.Slides for .NET ให้คุณวาดเส้นบนสไลด์ PowerPoint และกำหนดรูปแบบใน C#. ตัวอย่างด้านล่างใช้เส้นแนวนอนเดียวกันเพื่อแสดงวิธีการตั้งค่าตำแหน่งและความยาวของเส้น รวมถึงวิธีการที่สไตล์เส้นและหัวลูกศรเปลี่ยนลักษณะของมัน
 
 ## **สร้างเส้นธรรมดา**
-เพื่อเพิ่มเส้นธรรมดาไปยังสไลด์ที่เลือกของงานนำเสนอ โปรดทำตามขั้นตอนต่อไปนี้:
 
-- สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/th/net/aspose.slides/presentation).
-- รับอ้างอิงของสไลด์โดยใช้ Index ของมัน.
-- เพิ่ม AutoShape ประเภท Line โดยใช้เมธอด [AddAutoShape](https://reference.aspose.com/slides/th/net/aspose.slides/ishapecollection/methods/addautoshape/index) ที่เปิดให้ใช้งานจากอ็อบเจกต์ Shapes.
-- บันทึกงานนำเสนอที่แก้ไขเป็นไฟล์ PPTX.
+ใช้ [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) พร้อมกับ [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) เพื่อวาดเส้นบนสไลด์แรก เส้นจะเริ่มจากตำแหน่ง 50 จุดจากขอบซ้ายและ 150 จุดจากด้านบน ความกว้าง 300 จุดและความสูงเป็นศูนย์ทำให้เส้นขยายไปในแนวนอนทางขวา
 
-ในตัวอย่างด้านล่าง เราได้เพิ่มเส้นไปยังสไลด์แรกของงานนำเสนอ
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
- // สร้างอินสแตนซ์ของคลาส PresentationEx ที่แทนไฟล์ PPTX
- using (Presentation pres = new Presentation())
- {
-     // ดึงสไลด์แรก
-     ISlide sld = pres.Slides[0];
- 
-     // เพิ่ม autoshape ประเภทเส้น
-     sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
- 
-     // เขียนไฟล์ PPTX ไปยังดิสก์
-     pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
- }
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-## **สร้างเส้นรูปแบบลูกศร**
-Aspose.Slides for .NET ยังช่วยให้นักพัฒนาตั้งค่าบางคุณสมบัติของเส้นเพื่อให้ดูน่าสนใจยิ่งขึ้น ลองตั้งค่าคุณสมบัติบางอย่างของเส้นเพื่อให้ดูเหมือนลูกศรตามขั้นตอนต่อไปนี้:
+## **สร้างเส้นหัวศร**
 
-- สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/th/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/th/aspose.slides/)[](http://www.aspose.com/api/net/slides/th/aspose.slides/).
-- รับอ้างอิงของสไลด์โดยใช้ Index ของมัน.
-- เพิ่ม AutoShape ประเภท Line โดยใช้เมธอด AddAutoShape ที่เปิดให้ใช้งานจากอ็อบเจกต์ Shapes.
-- ตั้งค่า Line Style เป็นหนึ่งในสไตล์ที่ Aspose.Slides for .NET เสนอ.
-- ตั้งค่าความกว้างของเส้น.
-- ตั้งค่า [Dash Style](https://reference.aspose.com/slides/th/net/aspose.slides/linedashstyle) ของเส้นเป็นหนึ่งในสไตล์ที่ Aspose.Slides for .NET มีให้.
-- ตั้งค่า [Arrow Head Style](https://reference.aspose.com/slides/th/net/aspose.slides/linearrowheadstyle) และความยาวของจุดเริ่มต้นของเส้น.
-- ตั้งค่า Arrow Head Style และความยาวของจุดสิ้นสุดของเส้น.
-- บันทึกงานนำเสนอที่แก้ไขเป็นไฟล์ PPTX.
+ใช้ [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) เพื่อกำหนดสไตล์ของเส้นและตั้งค่าจุดสิ้นสุดแยกกัน ในตัวอย่างนี้ ววงรีสั้นทำเครื่องหมายที่ด้านซ้ายและหัวศรสามเหลี่ยมยาวชี้ไปทางขวา เส้นสีแดงเข้มมีความกว้าง 10 จุด, มีเส้นแนวหนาตรงกลางระหว่างเส้นแนวบางสองเส้นและรูปแบบจุดขีด-จุดที่ทำซ้ำ
 
-```c#
- // สร้างอินสแตนซ์ของคลาส PresentationEx ที่แทนไฟล์ PPTX
- using (Presentation pres = new Presentation())
- {
- 
-     // ดึงสไลด์แรก
-     ISlide sld = pres.Slides[0];
- 
-     // เพิ่ม autoshape ประเภทเส้น
-     IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
- 
-     // กำหนดการจัดรูปแบบบางอย่างบนเส้น
-     shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-     shp.LineFormat.Width = 10;
- 
-     shp.LineFormat.DashStyle = LineDashStyle.DashDot;
- 
-     shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-     shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
- 
-     shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-     shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
- 
-     shp.LineFormat.FillFormat.FillType = FillType.Solid;
-     shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
- 
-     //เขียนไฟล์ PPTX ไปยังดิสก์
-     pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
- }
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
+
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
+
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
+
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
+
+## **เปรียบเทียบความกว้างของหัวศร**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) กำหนดความหนาของเส้นเป็นจุด ที่แต่ละด้าน สไตล์หัวศรกำหนดรูปทรง ความยาวกำหนดขนาดตามเส้น และความกว้างกำหนดขนาดข้ามเส้น [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) และ [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) แต่ละตัวรับค่าขนาดสัมพัทธ์ที่กำหนดไว้ล่วงหน้าจาก [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, หรือ `Wide` เลือกสไตล์หัวศรที่มองเห็นได้ที่แต่ละด้านที่ต้องการกำหนดค่า ด้วยค่า `None` ความกว้างจะไม่มีผลที่มองเห็นได้ที่ด้านนั้น
+
+ตัวอย่างนี้วาดเส้น 4 เส้นที่มีความหนา 6 จุดพร้อมหัวศรสามเหลี่ยมความยาวปานกลาง เพียงความกว้างของหัวศรเท่านั้นที่เปลี่ยนแปลง เส้นสุดท้ายรวมหัวศรเริ่มต้นแบบแคบกับหัวศรจบแบบกว้าง
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+จากบนลงล่าง PowerPoint แสดงหัวศรแคบสองหัว, หัวศรปานกลางสองหัว, หัวศรกว้างสองหัว, และหัวศรด้านซ้ายแบบแคบที่จับคู่กับหัวศรด้านขวาแบบกว้าง
+
+![เส้นแนวนอนสี่เส้นที่มีความหนาเท่ากันแต่หัวศรเริ่มต้นและจบที่มีความกว้างต่างกัน](arrowhead-widths.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถแปลงเส้นธรรมดาให้เป็นคอนเนคเตอร์เพื่อให้มัน "จะแนบ" กับรูปทรงได้หรือไม่?**
+**ฉันจะทำให้เส้นคงติดกับรูปร่างเมื่อพวกมันเคลื่อนที่ได้อย่างไร?**
 
-ไม่. เส้นธรรมดา (AutoShape ของประเภท Line) จะไม่กลายเป็นคอนเนคเตอร์โดยอัตโนมัติ เพื่อให้มันแนบกับรูปทรง ให้ใช้ประเภท [Connector](https://reference.aspose.com/slides/th/net/aspose.slides/connector/) ที่กำหนดไว้และใช้ [corresponding APIs](/slides/th/net/connector/) สำหรับการเชื่อมต่อ
+ใช้ [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) และ [เชื่อมต่อจุดสิ้นสุดของมันกับรูปทรง](/slides/th/net/connector/). เส้นธรรมดาจะคงที่เมื่อรูปทรงเคลื่อนที่
 
-**ควรทำอย่างไรหากคุณสมบัติของเส้นถูกสืบทอดจากธีมและยากต่อการกำหนดค่าที่สุด?**
+**ฉันจะอ่านการจัดรูปแบบของเส้นที่ PowerPoint แสดงเมื่อเส้นสืบทอดการตั้งค่าธีมได้อย่างไร?**
 
-[อ่านคุณสมบัติที่มีผล](/slides/th/net/shape-effective-properties/) ผ่านอินเทอร์เฟซ [ILineFormatEffectiveData](https://reference.aspose.com/slides/th/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/th/net/aspose.slides/ilinefillformateffectivedata/) — อินเทอร์เฟซเหล่านี้พิจารณาการสืบทอดและสไตล์ของธีมไว้แล้ว
+อ่าน [คุณสมบัติที่มีผล](/slides/th/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) ให้ค่าการกำหนดเส้นที่ได้สรุปแล้ว และ [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) ให้ค่าการกำหนดการเติมที่ได้สรุปแล้ว
 
-**ฉันสามารถล็อกเส้นไม่ให้แก้ไข (ย้าย, ปรับขนาด) ได้หรือไม่?**
+**ฉันสามารถป้องกันไม่ให้ผู้ใช้ย้ายหรือปรับขนาดเส้นได้หรือไม่?**
 
-ได้ Shapes มี [lock objects](https://reference.aspose.com/slides/th/net/aspose.slides/autoshape/autoshapelock/) ที่ให้คุณ [disallow editing operations](/slides/th/net/applying-protection-to-presentation/).
+ใช่. ใช้ [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) เพื่อ [ล็อกการเคลื่อนที่, การปรับขนาด, หรือทั้งสอง](/slides/th/net/applying-protection-to-presentation/).

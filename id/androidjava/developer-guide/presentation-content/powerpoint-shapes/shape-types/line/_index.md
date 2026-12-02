@@ -3,113 +3,132 @@ title: Tambahkan Bentuk Garis ke Presentasi di Android
 linktitle: Garis
 type: docs
 weight: 50
-url: /id/androidjava/Line/
+url: /id/androidjava/line/
+aliases:
+  - /id/androidjava/Line/
 keywords:
 - garis
 - buat garis
 - tambahkan garis
-- garis biasa
+- garis sederhana
 - konfigurasi garis
 - sesuaikan garis
-- gaya putus
+- gaya dash
 - kepala panah
 - PowerPoint
 - presentasi
 - Android
 - Java
 - Aspose.Slides
-description: "Pelajari cara memanipulasi pemformatan garis dalam presentasi PowerPoint dengan Aspose.Slides untuk Android. Temukan properti, metode, dan contoh Java."
+description: "Tambahkan garis horizontal dan panah ke slide PowerPoint di Android dengan Aspose.Slides untuk Android via Java. Sesuaikan lebar garis, pola dash, warna, dan kepala panah."
 ---
 ## **Ikhtisar**
 
-Aspose.Slides memungkinkan Anda menambahkan bentuk garis ke slide PowerPoint secara programatis. Artikel ini menunjukkan cara membuat garis sederhana dan cara menyesuaikan garis sehingga muncul sebagai panah.
+Aspose.Slides untuk Android via Java memungkinkan Anda menggambar garis pada slide PowerPoint dan memformatnya di Java. Contoh di bawah ini menggunakan garis horizontal yang sama untuk menunjukkan bagaimana posisi dan panjangnya diatur serta bagaimana goresan dan kepala panah mengubah tampilannya.
 
-Anda akan belajar cara menambahkan bentuk garis ke slide, menyesuaikan tampilan visualnya, dan menyimpan presentasi yang diperbarui. Contoh-contoh berfokus pada pengaturan pemformatan garis praktis seperti gaya, lebar, pola putus, opsi kepala panah, dan warna isi.
+## **Buat Garis Sederhana**
 
-## **Buat Garis Biasa**
-
-Untuk menambahkan garis biasa sederhana ke slide yang dipilih dalam presentasi, ikuti langkah-langkah berikut:
-
-- Buat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/Presentation) .
-- Dapatkan referensi slide dengan menggunakan Indeksnya.
-- Tambahkan AutoShape tipe Line menggunakan metode [addAutoShape](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) yang disediakan oleh objek [IShapeCollection](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/IShapeCollection) .
-- Tuliskan presentasi yang telah dimodifikasi sebagai file PPTX.
-
-Dalam contoh di bawah ini, kami telah menambahkan garis ke slide pertama presentasi.
+Gunakan [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) dengan [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) untuk menggambar garis pada slide pertama. Garis dimulai 50 poin dari tepi kiri dan 150 poin dari atas. Lebar 300 poin dan tinggi nol membuatnya memanjang secara horizontal ke kanan.
 
 ```java
-// Instansiasi kelas PresentationEx yang mewakili file PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Ambil slide pertama
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Tambahkan AutoShape tipe garis
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Tuliskan PPTX ke Disk
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
 ## **Buat Garis Berbentuk Panah**
 
-Aspose.Slides for Android via Java juga memungkinkan pengembang mengonfigurasi beberapa properti garis agar tampak lebih menarik. Mari coba mengonfigurasi beberapa properti garis agar terlihat seperti panah. Ikuti langkah-langkah berikut untuk melakukannya:
-
-- Buat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/Presentation) .
-- Dapatkan referensi slide dengan menggunakan Indeksnya.
-- Tambahkan AutoShape tipe Line menggunakan metode [addAutoShape](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) yang disediakan oleh objek [IShapeCollection](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/IShapeCollection) .
-- Setel [Line Style](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/LineStyle) ke salah satu gaya yang disediakan oleh Aspose.Slides for Android via Java.
-- Setel Lebar garis.
-- Setel [Dash Style](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/LineDashStyle) garis ke salah satu gaya yang disediakan oleh Aspose.Slides for Android via Java.
-- Setel [Arrow Head Style](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/LineArrowheadStyle) dan [Length](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/LineArrowheadLength) titik awal garis.
-- Setel [Arrow Head Style](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/LineArrowheadStyle) dan [Length](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/LineArrowheadLength) titik akhir garis.
-- Tuliskan presentasi yang telah dimodifikasi sebagai file PPTX.
+Gunakan [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) untuk menata gaya garis dan mengatur titik ujungnya secara terpisah. Dalam contoh ini, sebuah oval pendek menandai ujung kiri dan sebuah kepala panah segitiga panjang menunjuk ke kanan. Goresan merah marun memiliki lebar 10 poin, dengan garis tebal di antara dua garis tipis dan pola dash-dot berulang.
 
 ```java
-// Instansiasi kelas PresentationEx yang mewakili file PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Ambil slide pertama
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Tambahkan AutoShape tipe garis
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Terapkan beberapa pemformatan pada garis
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Tuliskan PPTX ke Disk
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Bandingkan Lebar Kepala Panah**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) mengatur ketebalan garis dalam poin. Pada setiap ujung, gaya kepala panah menentukan bentuknya, panjang mengatur ukuran sepanjang garis, dan lebar mengatur ukuran melintang garis.  
+[setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) dan [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) masing‑masing mengambil ukuran relatif yang telah ditentukan dari [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, atau `Wide`. Pilih gaya kepala panah yang terlihat pada setiap ujung yang ingin Anda format. Dengan `None`, pengaturan lebar tidak memberikan efek visual pada ujung tersebut.
+
+Contoh ini menggambar empat garis 6 poin dengan kepala panah segitiga berukuran sedang. Hanya lebar kepala panah yang berubah. Garis terakhir menggabungkan kepala panah sempit pada awal dengan kepala panah lebar pada akhir.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Dari atas ke bawah, PowerPoint menampilkan dua kepala panah sempit, dua kepala panah sedang, dua kepala panah lebar, dan sebuah kepala panah kiri sempit yang dipasangkan dengan kepala panah kanan lebar.
+
+![Empat garis horizontal dengan ketebalan sama serta lebar kepala panah awal dan akhir yang berbeda](arrowhead-widths.png)
+
 ## **FAQ**
 
-**Apakah saya dapat mengonversi garis biasa menjadi konektor sehingga “menempel” pada bentuk?**
+**Bagaimana saya dapat membuat garis tetap melekat pada bentuk saat mereka bergerak?**
 
-Tidak. Garis biasa (sebuah [AutoShape](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/autoshape/) dengan tipe [Line](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/shapetype/)) tidak secara otomatis menjadi konektor. Untuk membuatnya menempel pada bentuk, gunakan tipe [Connector](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/connector/) khusus dan [API yang bersangkutan](/slides/id/androidjava/connector/) untuk koneksi.
+Gunakan sebuah [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) dan [lampirkan titik ujungnya ke bentuk](/slides/id/androidjava/connector/). Garis biasa tetap berada di tempat ketika bentuk‑bentuk tersebut bergerak.
 
-**Apa yang harus saya lakukan jika properti garis diwarisi dari tema dan sulit menentukan nilai akhir?**
+**Bagaimana saya dapat membaca format garis yang ditampilkan PowerPoint ketika sebuah garis mewarisi pengaturan tema?**
 
-[Baca properti efektif](/slides/id/androidjava/shape-effective-properties/) melalui antarmuka [ILineFormatEffectiveData](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/ilinefillformateffectivedata/) — antarmuka ini sudah memperhitungkan pewarisan dan gaya tema.
+Baca [effective properties](/slides/id/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) memberikan pengaturan goresan yang telah diselesaikan, dan [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) memberikan pengaturan isi yang telah diselesaikan.
 
-**Apakah saya dapat mengunci garis agar tidak dapat diedit (dipindahkan, diubah ukurannya)?**
+**Apakah saya dapat mencegah pengguna memindahkan atau mengubah ukuran garis?**
 
-Ya. Bentuk menyediakan [objek kunci](https://reference.aspose.com/slides/id/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) yang memungkinkan Anda melarang operasi pengeditan.
+Ya. Gunakan [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) untuk [kunci pergerakan, pengubahan ukuran, atau keduanya](/slides/id/androidjava/applying-protection-to-presentation/).

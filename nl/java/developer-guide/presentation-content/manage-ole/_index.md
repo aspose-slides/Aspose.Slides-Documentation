@@ -1,12 +1,12 @@
 ---
-title: OLE beheren in presentaties met Java
-linktitle: OLE beheren
+title: Beheer OLE-objecten in presentaties in Java
+linktitle: Beheer OLE
 type: docs
 weight: 40
 url: /nl/java/manage-ole/
 keywords:
-- OLE-object
-- Objectkoppeling & insluiting
+- OLE object
+- Objectkoppeling en insluiting
 - OLE toevoegen
 - OLE insluiten
 - object toevoegen
@@ -16,8 +16,8 @@ keywords:
 - gekoppeld object
 - gekoppeld bestand
 - OLE wijzigen
-- OLE-pictogram
-- OLE-titel
+- OLE pictogram
+- OLE titel
 - OLE extraheren
 - object extraheren
 - bestand extraheren
@@ -25,202 +25,195 @@ keywords:
 - presentatie
 - Java
 - Aspose.Slides
-description: "Optimaliseer het beheer van OLE-objecten in PowerPoint- en OpenDocument-bestanden met Aspose.Slides voor Java. OLE-inhoud insluiten, bijwerken en naadloos exporteren."
+description: "Bestanden insluiten, Excel-werkmappen koppelen, OLE-voorbeelden bijwerken en ingebedde bestanden extraheren uit PowerPoint-presentaties met Aspose.Slides voor Java."
 ---
 ## **Inleiding**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) laat een PowerPoint‑dia een object bevatten dat in een andere toepassing is gemaakt, zoals een grafiek uit een Excel‑werkmap. Een ingebed object slaat zijn gegevens op in de presentatie. Een gekoppeld object verwijst naar een extern bestand.
 
-OLE (Object Linking & Embedding) is een Microsoft‑technologie die het mogelijk maakt gegevens en objecten die in één toepassing zijn gemaakt, in een andere toepassing te plaatsen via koppelen of insluiten. 
+PowerPoint kan het object weergeven als een pictogram of een voorbeeld van de inhoud laten zien. Dubbelklikken op het object activeert het voor bewerking wanneer de bijbehorende toepassing beschikbaar is. [Aspose.Slides for Java](https://products.aspose.com/slides/java/) vertegenwoordigt zowel ingebedde als gekoppelde objecten als een [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **OLE‑objectframes toevoegen aan dia's**
 
-Beschouw een diagram dat is gemaakt in MS Excel. Het diagram wordt vervolgens in een PowerPoint‑dia geplaatst. Dat Excel‑diagram wordt beschouwd als een OLE‑object. 
+Om een Excel‑werkmap met een grafiek in te sluiten, geef je de bytes van de werkmap en de extensie `xlsx` door aan [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/). De extensie identificeert het bestandstype zodat PowerPoint de bijbehorende toepassing kan selecteren. In dit voorbeeld plaatst [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) de werkmap op de eerste dia en stelt het frame zo in dat het de dia volledig bedekt.
 
-- Een OLE‑object kan verschijnen als een pictogram. In dat geval wordt, wanneer u dubbelklikt op het pictogram, het diagram geopend in de bijbehorende toepassing (Excel), of wordt u gevraagd een toepassing te selecteren om het object te openen of te bewerken.
-- Een OLE‑object kan de eigenlijke inhoud weergeven, zoals de inhoud van een diagram. In dat geval wordt het diagram geactiveerd in PowerPoint, laadt de diagram‑interface en kunt u de gegevens van het diagram binnen PowerPoint wijzigen.
-
-[Aspose.Slides for Java](https://products.aspose.com/slides/java/) maakt het mogelijk OLE‑objecten in dia's in te voegen als OLE‑objectframes ([OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)).
-
-## **OLE‑objectframes aan dia's toevoegen**
-
-Stel dat u al een diagram in Microsoft Excel heeft gemaakt en dit wilt insluiten in een dia als OLE‑objectframe met Aspose.Slides for Java, dan kunt u dit als volgt doen:
-
-1. Maak een instantie van de [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) klasse.
-1. Verkrijg een referentie naar de dia via de index.
-1. Lees het Excel‑bestand in als een byte‑array.
-1. Voeg het [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) toe aan de dia met de byte‑array en overige informatie over het OLE‑object.
-1. Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
-
-In het voorbeeld hieronder hebben we een diagram uit een Excel‑bestand aan een dia toegevoegd als OLE‑objectframe met Aspose.Slides for Java.
-**Opmerking** dat de constructor van [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) een extensie van het in te sluiten object als tweede parameter ontvangt. Deze extensie stelt PowerPoint in staat het bestandstype correct te interpreteren en de juiste toepassing te kiezen om dit OLE‑object te openen.
-
-``` java 
+```java
 import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ### **Gelinkte OLE‑objectframes toevoegen**
 
-Aspose.Slides for Java maakt het mogelijk een [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) toe te voegen zonder gegevens in te sluiten, maar alleen met een koppeling naar het bestand.
-
-Deze Java‑code laat zien hoe u een [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) met een gekoppeld Excel‑bestand aan een dia kunt toevoegen:
+De gekoppelde overload van [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) neemt een OLE‑klasse‑identificatie en het pad naar het bronbestand. Hieridentificeert `Excel.Sheet.12` een Excel‑werkmap. Het voorbeeld plaatst een frame van 200 × 150 punt 20 punten vanaf de boven‑ en linkerrand van de eerste dia. De werkmap moet toegankelijk blijven op het opgeslagen pad zodat PowerPoint deze kan openen.
 
 ```java
 import com.aspose.slides.*;
+import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-// Voeg een OLE‑objectframe toe met een gekoppeld Excel‑bestand.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Toegang tot OLE‑objectframes**
 
-Als een OLE‑object al in een dia is ingesloten, kunt u het op de volgende manier eenvoudig vinden of benaderen:
+Gebruik [getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) om het bestand te lezen dat is opgeslagen in een ingebed OLE‑frame. Dit voorbeeld inspecteert de eerste vorm op de eerste dia en geeft de bestandsextensie en het aantal bytes weer wanneer ingebedde gegevens beschikbaar zijn.
 
-1. Laad een presentatie met het ingesloten OLE‑object door een instantie van de [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) klasse te maken.
-2. Verkrijg de referentie van de dia met behulp van de index.
-3. Benader de [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) shape.  
-   In ons voorbeeld gebruiken we de eerder gemaakte PPTX die slechts één shape bevat op de eerste dia. Vervolgens *casten* we dat object naar een [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame). Dit was het gewenste OLE‑objectframe om te benaderen.
-4. Zodra het OLE‑objectframe is benaderd, kunt u er elke bewerking op uitvoeren.
-
-In het voorbeeld hieronder wordt een OLE‑objectframe (een Excel‑diagramobject ingesloten in een dia) en de bestandsgegevens ervan benaderd.
-
-``` java 
+```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // Haal de ingesloten bestandsgegevens op.
-    // Haal de extensie van het ingesloten bestand op.
-    // ...
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Eigenschappen van gelinkte OLE‑objectframes benaderen**
+### **Toegang tot eigenschappen van gelinkte OLE‑objectframes**
 
-Aspose.Slides maakt het mogelijk de eigenschappen van gelinkte OLE‑objectframes te benaderen.
-
-Deze Java‑code laat zien hoe u controleert of een OLE‑object gelinkt is en vervolgens het pad naar het gelinkte bestand verkrijgt:
+Voor een gekoppeld frame geeft [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) **true** terug en identificeert [getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) het bronbestand. Het voorbeeld drukt het opgeslagen pad af voor de eerste vorm op de eerste dia. Een PPT‑presentatie kan ook een relatief pad opslaan, dat het voorbeeld uitleest met [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) en afdrukt wanneer beschikbaar.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // Controleer of het OLE-object gelinkt is.
-    if (oleFrame.isObjectLink()) {
-        // Print het volledige pad naar het gekoppelde bestand.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // Print het relatieve pad naar het gekoppelde bestand indien aanwezig.
-        // Alleen PPT-presentaties kunnen het relatieve pad bevatten.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **OLE‑objectgegevens wijzigen**
 
 {{% alert color="info" title="Note" %}}
-
-In dit gedeelte wordt de code‑voorbeeld hieronder gebruikt met [Aspose.Cells for Java](https://docs.aspose.com/cells/java/).
-
+Dit voorbeeld gebruikt [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) om de ingebedde werkmap te bewerken.
 {{% /alert %}}
 
-Als een OLE‑object al in een dia is ingesloten, kunt u dat object eenvoudig benaderen en de gegevens ervan op de volgende manier wijzigen:
+Het voorbeeld gaat uit van een ingebedde XLSX‑werkmap in de eerste vorm op de eerste dia. Het opent de werkmap uit het geheugen, schrijft een label en drie waarden naar de cellen E1:E4 op het eerste werkblad, en slaat de werkmap terug op in het geheugen in XLSX‑formaat. [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) vervangt de in het frame opgeslagen gegevens zodat de bewerkte cellen beschikbaar zijn wanneer de ingebedde werkmap wordt geopend.
 
-1. Laad een presentatie met het ingesloten OLE‑object door een instantie van de [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) klasse te maken.
-2. Verkrijg de referentie van de dia via de index. 
-3. Benader de OLE‑objectframe‑shape.  
-   In ons voorbeeld gebruiken we de eerder gemaakte PPTX die één shape bevat op de eerste dia. Vervolgens *casten* we dat object naar een [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame). Dit was het gewenste OLE‑objectframe om te benaderen.
-4. Zodra het OLE‑objectframe is benaderd, kunt u elke bewerking uitvoeren.
-5. Maak een `Workbook`‑object aan en benader de OLE‑gegevens.
-6. Benader het gewenste `Worksheet` en pas de gegevens aan.
-7. Sla de bijgewerkte `Workbook` op in een stream.
-8. Wijzig de OLE‑objectgegevens vanuit de stream.
-
-In het voorbeeld hieronder wordt een OLE‑objectframe (een Excel‑diagramobject ingesloten in een dia) benaderd en worden de bestandsgegevens gewijzigd om de diagramgegevens bij te werken.
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // Lees de OLE-objectgegevens als een Workbook-object.
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Wijzig de werkboekgegevens.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // Wijzig de OLE-frame-objectgegevens.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **Andere bestandstypen in dia's insluiten**
+## **Andere bestandstypen insluiten in dia's**
 
-Naast Excel‑diagrammen maakt Aspose.Slides for Java het mogelijk andere bestandstypen in dia's in te sluiten. U kunt bijvoorbeeld HTML‑, PDF‑ en ZIP‑bestanden als objecten invoegen. Wanneer een gebruiker op het ingevoegde object dubbelklikt, wordt het automatisch geopend in het bijbehorende programma, of krijgt de gebruiker de vraag welk programma moet worden gebruikt.
-
-Deze Java‑code laat zien hoe u HTML en ZIP in een dia kunt insluiten:
+U kunt ook HTML‑documenten, PDF‑bestanden en ZIP‑archieven insluiten. Dit voorbeeld gebruikt [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) om een HTML‑document en een ZIP‑archief in afzonderlijke frames op de eerste dia te plaatsen. Door [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) met `true` aan te roepen, wordt elk bestand weergegeven als een pictogram dat de lezer kan dubbelklikken om te openen in een bijbehorende toepassing.
 
 ```java
 import com.aspose.slides.*;
@@ -228,52 +221,66 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Bestandstypen instellen voor ingesloten objecten**
 
-Tijdens het werken met presentaties kan het nodig zijn oude OLE‑objecten te vervangen door nieuwe of een niet‑ondersteund OLE‑object te vervangen door een ondersteund object. Aspose.Slides for Java maakt het mogelijk het bestandstype voor een ingesloten object in te stellen, waardoor u de OLE‑frame‑gegevens of de extensie kunt bijwerken.
-
-Deze Java‑code laat zien hoe u het bestandstype voor een ingesloten OLE‑object instelt op `zip`:
+De extensie in [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) beschrijft het formaat van de aangeleverde bytes. Als de eerste vorm op de eerste dia al een ZIP‑archief met een onjuiste extensie bevat, gebruik dan [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) om het type te corrigeren. Het voorbeeld drukt de huidige extensie af en slaat dezelfde archief‑bytes opnieuw op met de extensie `zip`.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-System.out.println("Current embedded file extension is: " + fileExtension);
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-// Change the file type to ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Pictogramafbeeldingen en titels instellen voor ingesloten objecten**
+## **Pictogramafbeeldingen en -titels instellen voor ingesloten objecten**
 
-Na het insluiten van een OLE‑object wordt er automatisch een voorbeeld met een pictogramafbeelding toegevoegd. Dit voorbeeld is wat gebruikers zien voordat ze het OLE‑object benaderen of openen. Als u een specifieke afbeelding en tekst als elementen in het voorbeeld wilt gebruiken, kunt u de pictogramafbeelding en titel instellen met Aspose.Slides for Java.
-
-Deze Java‑code laat zien hoe u de pictogramafbeelding en titel voor een ingesloten object instelt:
+Om het pictogram van een ingebed object aan te passen, kent u een afbeelding uit de afbeeldingscollectie van de presentatie toe via het afbeeldingsformaat dat wordt teruggegeven door [getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) en stelt u de bijschrifttekst in met [setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-). Het voorbeeld gebruikt een PNG‑afbeelding voor de eerste vorm op de eerste dia en roept [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) met `true` aan om het pictogram en het bijschrift weer te geven.
 
 ```java
 import com.aspose.slides.*;
@@ -281,91 +288,154 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// Voeg een afbeelding toe aan de presentatieresources.
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// Set a title and the image for the OLE preview.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Voorkom dat een OLE‑objectframe wordt geschaald en verplaatst**
+## **Voorkomen dat een OLE‑objectframe wordt vergroot en verplaatst**
 
-Nadat u een gelinkt OLE‑object aan een presentatiedia heeft toegevoegd, kunt u bij het openen van de presentatie in PowerPoint een bericht zien dat vraagt de koppelingen bij te werken. Als u op de knop “Update Links” klikt, kan dit de grootte en positie van het OLE‑objectframe wijzigen omdat PowerPoint de gegevens van het gelinkte OLE‑object bijwerkt en het voorbeeld ververst. Om te voorkomen dat PowerPoint vraagt de gegevens van het object bij te werken, roept u de [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-)‑methode van de [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) interface aan met `false`:
+Wanneer PowerPoint een voorbeeld van een gekoppeld object vernieuwt, kan het frame verplaatsen of van grootte veranderen. Roep [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) met `false` aan om handmatige updates voor die koppeling te vragen. Het voorbeeld past deze instelling toe op de eerste vorm op de eerste dia wanneer het een gekoppeld OLE‑frame is.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Ingesloten bestanden extraheren**
 
-Aspose.Slides for Java maakt het mogelijk de in dia's ingesloten bestanden als OLE‑objecten op de volgende manier te extraheren:
-
-1. Maak een instantie van de [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation)‑klasse die de OLE‑objecten bevat die u wilt extraheren.
-2. Doorloop alle shapes in de presentatie en benader de [OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe)‑shapes.
-3. Benader de gegevens van ingesloten bestanden uit OLE‑objectframes en schrijf ze naar schijf.
-
-Deze Java‑code laat zien hoe u bestanden die in een dia zijn ingesloten als OLE‑objecten kunt extraheren:
+Lees [getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) om de oorspronkelijke bytes te extraheren en [getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) om de uitvoer een naam te geven. Dit voorbeeld scant de vormen op de bovenste laag van de eerste dia, slaat gekoppelde objecten over, en schrijft elk ingebed bestand naar de huidige map. De vorm‑index maakt onderscheid tussen bestanden met dezelfde extensie.
 
 ```java
 import com.aspose.slides.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
 
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
 
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
     }
-}
 
-presentation.dispose();
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **FAQ**
+## **Ingesloten en gelinkte OLE‑objecten weergeven**
 
-**Wordt de OLE‑inhoud gerenderd bij het exporteren van dia's naar PDF/afbeeldingen?**
+De methode [getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) identificeert het OLE‑objecttype dat aan een toepassing is gekoppeld. Bijvoorbeeld, `Word.Document.12` identificeert een Word‑document. De ingebedde bestandsextensie is een aparte waarde. Alleen de ProgID kan niet bevestigen of het formaat of de geldigheid van de opgeslagen gegevens correct is.
 
-Wat zichtbaar is op de dia wordt gerenderd – het pictogram/vervangings‑beeld (preview). De “live” OLE‑inhoud wordt niet uitgevoerd tijdens het renderen. Indien nodig, stel uw eigen preview‑afbeelding in om het verwachte uiterlijk in de geëxporteerde PDF te garanderen.
+Het voorbeeld scant elke dia in `sample.pptx` en volgt [IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) naar geneste groepen. Voor elk [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) drukt het het diacijfer, de [shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--), [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) en de originele ProgID af. Een onbekende ProgID wordt weergegeven zoals opgeslagen. Een lege ProgID laat de laatste kolom leeg. Het voorbeeld leest alleen metadata, zonder het OLE‑inhoud te extraheren, te openen of te activeren.
 
-Om tevens het ingesloten bestand als PDF‑bijlage te behouden, roept u [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) aan met `true`. Deze optie is standaard uitgeschakeld. Voor een voorbeeld en instructies om de bijlage te controleren, zie [Preserve Embedded OLE Files as PDF Attachments](/slides/nl/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+```java
+import com.aspose.slides.*;
 
-**Hoe kan ik een OLE‑object op een dia vergrendelen zodat gebruikers het niet kunnen verplaatsen/bewerken in PowerPoint?**
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
 
-Vergrendel de shape: Aspose.Slides biedt [shape-level locks](/slides/nl/java/applying-protection-to-presentation/). Dit is geen encryptie, maar voorkomt effectief onbedoelde bewerkingen en verplaatsingen.
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
-**Waarom “springt” een gekoppeld Excel‑object of verandert van grootte wanneer ik de presentatie open?**
+## **Veelgestelde vragen**
 
-PowerPoint kan het preview‑beeld van het gekoppelde OLE‑object vernieuwen. Voor een stabiel uiterlijk volgt u de praktijken beschreven in de [Working Solution for Worksheet Resizing](/slides/nl/java/working-solution-for-worksheet-resizing/) – ofwel het frame aanpassen aan het bereik, of het bereik schalen naar een vast frame en een passend vervangings‑beeld instellen.
+**Wat wordt weergegeven wanneer ik een OLE‑object exporteer naar PDF of een afbeelding?**
 
-**Worden relatieve paden voor gekoppelde OLE‑objecten behouden in het PPTX‑formaat?**
+De export toont het pictogram of voorbeeldbeeld dat zichtbaar is op de dia. Om het uiterlijk te besturen, stelt u vóór het exporteren een aangepast voorbeeld in. Om het ingebedde bestand als PDF‑bijlage op te nemen, roept u [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) met `true` aan. Deze optie is standaard uitgeschakeld. Zie [Preserve Embedded OLE Files as PDF Attachments](/slides/nl/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-In PPTX is informatie over “relatieve paden” niet beschikbaar – alleen het volledige pad. Relatieve paden bestaan alleen in het oudere PPT‑formaat. Voor draagbaarheid geeft u de voorkeur aan betrouwbare absolute paden/toegankelijke URI’s of insluiting.
+**Hoe kan ik onbedoelde wijzigingen aan een OLE‑frame in PowerPoint voorkomen?**
+
+Pas [shape‑level locks](/slides/nl/java/applying-protection-to-presentation/) toe om handelingen zoals verplaatsen of wijzigen van de grootte van het frame te beperken.
+
+**Waarom verplaatst of verandert een gekoppeld Excel‑object van grootte wanneer ik de presentatie open?**
+
+PowerPoint kan het voorbeeld vernieuwen met de afmetingen van het gekoppelde werkbladbereik. Om de afmetingen consistent te houden, past u het frame aan op het bereik of schaalt u het bereik naar een vast frame en levert u een overeenkomend voorbeeld. Zie [Working Solution for Worksheet Resizing](/slides/nl/java/working-solution-for-worksheet-resizing/).
+
+**Kan een PPTX‑presentatie een relatief pad opslaan voor een gekoppeld OLE‑object?**
+
+Een relatief pad is alleen beschikbaar in het oudere PPT‑formaat. Voor PPTX dient u een volledig pad te gebruiken dat ontvangers kunnen bereiken of het bestand in de presentatie in te sluiten.

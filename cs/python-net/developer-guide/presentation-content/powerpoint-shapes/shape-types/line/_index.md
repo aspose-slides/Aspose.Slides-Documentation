@@ -1,5 +1,5 @@
 ---
-title: Vytváření tvarů čar v prezentacích pomocí Pythonu
+title: Přidat tvary čar do prezentací v Pythonu
 linktitle: Čára
 type: docs
 weight: 50
@@ -12,100 +12,104 @@ keywords:
 - nastavit čáru
 - přizpůsobit čáru
 - styl čárkování
-- hlava šipky
+- šipka
 - PowerPoint
-- OpenDocument
 - prezentace
 - Python
 - Aspose.Slides
-description: "Naučte se manipulovat s formátováním čar v prezentacích PowerPoint a OpenDocument pomocí Aspose.Slides pro Python přes .NET. Objevte vlastnosti, metody a příklady."
+description: "Přidat vodorovné čáry a šipky do snímků PowerPoint v Pythonu pomocí Aspose.Slides pro Python přes .NET. Přizpůsobte šířku čáry, vzory čárek, barvy a šipky."
 ---
 ## **Přehled**
 
-Aspose.Slides for Python via .NET podporuje přidávání různých typů tvarů do snímků. V tomto tématu začneme pracovat s tvary přidáváním čar do snímků. Pomocí Aspose.Slides mohou vývojáři nejen vytvářet jednoduché čáry, ale také kreslit na snímcích některé dekorativní čáry.
+Aspose.Slides pro Python pomocí .NET vám umožňuje kreslit čáry v prezentacích PowerPoint a formátovat je v Pythonu. Níže uvedené příklady používají stejnou horizontální čáru k ukázce, jak se nastavuje její pozice a délka a jak její tah a šipky mění vzhled.
 
-## **Vytvořit jednoduché čáry**
+## **Vytvořit jednoduchou čáru**
 
-Pomocí Aspose.Slides přidejte jednoduchou čáru do snímku jako jednoduchý oddělovač nebo spojku. Pro přidání jednoduché čáry do vybraného snímku v prezentaci postupujte následovně:
+Použijte [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) s [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) k nakreslení čáry na první snímek. Čára začíná 50 bodů od levého okraje a 150 bodů od horního okraje. Šířka 300 bodů a výška nula ji rozšiřují vodorovně doprava.
 
-1. Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/python-net/aspose.slides/presentation/).
-1. Získejte odkaz na snímek podle indexu.
-1. Přidejte [AutoShape](https://reference.aspose.com/slides/cs/python-net/aspose.slides/autoshape/) typu `LINE` pomocí metody `add_auto_shape` na objektu [ShapeCollection](https://reference.aspose.com/slides/cs/python-net/aspose.slides/shapecollection/).
-1. Uložte prezentaci jako soubor PPTX.
-
-V níže uvedeném příkladu je do prvního snímku prezentace přidána čára.
-
-```py
+```python
 import aspose.slides as slides
 
-# Vytvořte instanci třídy Presentation.
 with slides.Presentation() as presentation:
-
-    # Získejte první snímek.
     slide = presentation.slides[0]
 
-    # Přidejte automatický tvar typu LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Uložte prezentaci jako soubor PPTX.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Vytvořit čáry ve tvaru šipek**
+## **Vytvořit čáru ve tvaru šipky**
 
-Aspose.Slides umožňuje nastavit vlastnosti čáry, aby byly vizuálně atraktivnější. Níže nakonfigurujeme několik vlastností čáry tak, aby vypadala jako šipka. Postupujte podle následujících kroků:
+Použijte [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) k nastylování čáry a nezávislému nastavení jejích koncových bodů. V tomto příkladu krátké oválové označení označuje levý konec a dlouhá trojúhelníková šipka ukazuje doprava. Mahagonový tah je široký 10 bodů, s tlustým pruhem mezi dvěma tenkými pruhy a opakujícím se vzorem čerch‑tečka.
 
-1. Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/python-net/aspose.slides/presentation/).
-1. Získejte odkaz na snímek podle indexu.
-1. Přidejte [AutoShape](https://reference.aspose.com/slides/cs/python-net/aspose.slides/autoshape/) typu `LINE` pomocí metody `add_auto_shape` na objektu [ShapeCollection](https://reference.aspose.com/slides/cs/python-net/aspose.slides/shapecollection/).
-1. Nastavte [styl čáry](https://reference.aspose.com/slides/cs/python-net/aspose.slides/linestyle/).
-1. Nastavte šířku čáry.
-1. Nastavte [styl čárkování](https://reference.aspose.com/slides/cs/python-net/aspose.slides/linedashstyle/).
-1. Nastavte [styl šípky](https://reference.aspose.com/slides/cs/python-net/aspose.slides/linearrowheadstyle/) a délku pro počáteční bod čáry.
-1. Nastavte styl šípky a délku pro koncový bod čáry.
-1. Uložte prezentaci jako soubor PPTX.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Vytvořte instanci třídy Presentation, která představuje soubor PPTX.
 with slides.Presentation() as presentation:
-    # Získejte první snímek.
     slide = presentation.slides[0]
 
-    # Přidejte automatický tvar typu LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Aplikujte formátování na čáru.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Uložte prezentaci jako soubor PPTX.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+## **Porovnat šířky špiček šipek**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) nastavuje tloušťku čáry v bodech. Na každém konci určuje styl šipky tvar, délka nastavuje její velikost podél čáry a šířka její velikost napříč čárou. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) a [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) přijímají předdefinovanou relativní velikost z [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM` nebo `WIDE`. Vyberte viditelný styl šipky na každém konci, který chcete formátovat. S `NONE` nemá nastavení šířky na tomto konci žádný viditelný efekt.
+
+Tento příklad vykresluje čtyři 6‑bodové čáry s trojúhelníkovými šipkami střední délky. Mění se pouze šířky šípů. Poslední čára kombinuje úzkou počáteční šipku s širokou koncovou šipkou.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Shora dolů PowerPoint zobrazuje dvě úzké šipky, dvě střední šipky, dvě široké šipky a úzkou levou šipku spárovanou se širokou pravou šipkou.
+
+![Čtyři vodorovné čáry stejné tloušťky s různými šířkami počátečních a koncových šípek](arrowhead-widths.png)
 
 ## **Často kladené otázky**
 
-**Mohu převést běžnou čáru na spojku, aby se „přichytávala“ k tvarům?**
+**Jak mohu zajistit, aby čára zůstala připojena k objektům, když se pohybují?**
 
-Ne. Běžná čára ( [AutoShape](https://reference.aspose.com/slides/cs/python-net/aspose.slides/autoshape/) typu [LINE](https://reference.aspose.com/slides/cs/python-net/aspose.slides/shapetype/) ) se automaticky nepřemění na spojku. Pro přichycení k tvarům použijte speciální typ [Connector](https://reference.aspose.com/slides/cs/python-net/aspose.slides/connector/) a [odpovídající API](/slides/cs/python-net/connector/) pro spojení.
+Použijte [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) a [připojte jeho koncové body k objektům](/slides/cs/python-net/connector/). Jednoduchá čára zůstane na místě, když se objekty pohybují.
 
-**Co mám dělat, pokud jsou vlastnosti čáry zděděny z motivu a obtížně zjistím konečné hodnoty?**
+**Jak mohu přečíst formátování čáry, které PowerPoint zobrazuje, když čára dědí nastavení motivu?**
 
-[Přečtěte si efektivní vlastnosti](/slides/cs/python-net/shape-effective-properties/) pomocí tříd [ILineFormatEffectiveData](https://reference.aspose.com/slides/cs/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cs/python-net/aspose.slides/ilinefillformateffectivedata/) . Tyto třídy již zohledňují dědičnost a styly motivu.
+Přečtěte si [effective properties](/slides/cs/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) poskytuje vyřešená nastavení tahu a [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) poskytuje vyřešená nastavení výplně.
 
-**Mohu uzamknout čáru proti úpravám (přesouvání, změně velikosti)?**
+**Mohu zabránit uživatelům v přesouvání nebo změně velikosti čáry?**
 
-Ano. Tvary poskytují [objekty zamykání](https://reference.aspose.com/slides/cs/python-net/aspose.slides/autoshape/auto_shape_lock/), které vám umožní [zakázat operace úprav](/slides/cs/python-net/applying-protection-to-presentation/).
+Ano. Použijte [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) k [uzamčení přesunu, změny velikosti nebo obojího](/slides/cs/python-net/applying-protection-to-presentation/).

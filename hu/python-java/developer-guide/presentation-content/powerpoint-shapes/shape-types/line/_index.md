@@ -1,5 +1,5 @@
 ---
-title: Vonal alakzatok hozzáadása a prezentációkhoz Pythonon keresztül Java-val
+title: Vonalak hozzáadása prezentációkhoz Pythonon keresztül Java-val
 linktitle: Vonal
 type: docs
 weight: 50
@@ -17,24 +17,15 @@ keywords:
 - prezentáció
 - Python
 - Aspose.Slides
-description: "Ismerje meg, hogyan módosíthatja a vonalak formázását PowerPoint prezentációkban az Aspose.Slides for Python via Java segítségével. Fedezze fel a tulajdonságokat, metódusokat és példákat."
+description: "Vízszintes vonalakat és nyilakat adjon hozzá a PowerPoint diákhoz Pythonban az Aspose.Slides for Python via Java segítségével. Testreszabhatja a vonal vastagságát, a szaggatott mintákat, a színeket és a nyílfejeket."
 ---
 ## **Áttekintés**
 
-Aspose.Slides lehetővé teszi, hogy programozott módon vonal alakzatokat adjunk hozzá a PowerPoint-diákhoz. Ez a cikk bemutatja, hogyan hozhatunk létre egy egyszerű vonalat, és hogyan testreszabhatunk egy vonalat úgy, hogy nyílnak látszódjon.
-
-Megtanulja, hogyan adjon hozzá vonal alakzatot egy diára, állítsa be a megjelenését, és mentse a módosított prezentációt. A példák a gyakorlati vonalformázási beállításokra koncentrálnak, mint például a stílus, a szélesség, a vonalas minta, a nyílfej beállítások és a kitöltőszín.
+Az Aspose.Slides for Python via Java lehetővé teszi, hogy vonalakat rajzoljunk a PowerPoint diákra, és formázzuk őket Pythonban. Az alábbi példák ugyanazt a vízszintes vonalat használják, hogy bemutassák, hogyan állítható be a pozíciója és hossza, valamint hogyan változtatja meg a vonal és a nyílfejek megjelenését.
 
 ## **Egyszerű vonal létrehozása**
 
-Egy egyszerű vonal hozzáadásához a prezentáció kiválasztott diájához kövesse az alábbi lépéseket:
-
-- Hozzon létre egy példányt a [Presentation] osztályból.
-- Szerezzen hivatkozást egy diára az indexe alapján.
-- Adjon hozzá egy vonal alakzatot a [ShapeCollection] objektum [addAutoShape] metódusával.
-- Írja ki a módosított prezentációt PPTX fájlként.
-
-A következő példa egy vonalat ad az első diára a prezentációban:
+Használja a [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) a [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) segítségével, hogy vonalat rajzoljon az első diára. A vonal 50 ponttal balra a bal szegélytől és 150 ponttal felülről indul. Egy 300 pontos szélesség és nulla magasság teszi lehetővé, hogy vízszintesen jobbra nyúljon.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# Példányosítsa a Presentation osztályt, amely a PPTX fájlt képviseli.
 presentation = Presentation()
 try:
-    # Szerezze meg az első diát.
     slide = presentation.getSlides().get_Item(0)
 
-    # Adjon hozzá egy vonal alakzatot.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # Írja a PPTX fájlt a lemezre.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
 ## **Nyíl alakú vonal létrehozása**
 
-Az Aspose.Slides for Python via Java lehetővé teszi a fejlesztők számára, hogy a vonal tulajdonságait konfigurálják, hogy a vonal vonzóbb legyen. Egy vonal nyílszerű megjelenítéséhez kövesse az alábbi lépéseket:
-
-- Hozzon létre egy példányt a [Presentation] osztályból.
-- Szerezzen hivatkozást egy diára az indexe alapján.
-- Adjon hozzá egy vonal alakzatot a [ShapeCollection] objektum [addAutoShape] metódusával.
-- Állítsa be a [line style] egyik stílusra, amelyet az Aspose.Slides for Python via Java kínál.
-- Állítsa be a vonal szélességét.
-- Állítsa be a [dash style] egyik stílusra, amelyet az Aspose.Slides for Python via Java kínál.
-- Állítsa be a [arrowhead style] és a [length] a vonal elején.
-- Állítsa be a [arrowhead style] és a [length] a vonal végén.
-- Írja ki a módosított prezentációt PPTX fájlként.
+Használja a [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) a vonal stílusához, és állítsa be a végpontjait külön‑külön. Ebben a példában egy rövid ovális jelöli a bal végét, és egy hosszú háromszög alakú nyílfej mutat jobbra. A bordó színű vonal 10 pont széles, egy vastag csíkot tartalmaz két vékony csík között, és ismétlődő vonal‑pont mintát.
 
 ```python
 import jpype
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# Példányosítsa a Presentation osztályt, amely a PPTX fájlt képviseli.
 presentation = Presentation()
 try:
-    # Szerezze meg az első diát.
     slide = presentation.getSlides().get_Item(0)
 
-    # Adjon hozzá egy vonal alakzatot.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Alkalmazza a formázást a vonalra.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # Írja a PPTX fájlt a lemezre.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+## **Nyílfej szélességek összehasonlítása**
+
+A [setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) beállítja a vonal vastagságát pontban. Minden végén a nyílfej stílusa határozza meg a formát, a hossz határozza meg a vonalon való méretét, a szélesség pedig a keresztirányú méretét. A [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) és a [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) egy előre meghatározott relatív méretet vesznek a [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` vagy `Wide`. Válasszon látható nyílfej stílust minden végén, amelyet formázni szeretne. A `None` esetén a szélesség beállítás nem okoz látható hatást azon a végén.
+
+Ez a példa négy 6 pontos vonalat rajzol közepes hosszúságú háromszög alakú nyílfejekkel. Csak a nyílfej szélessége változik. Az utolsó vonal egy keskeny kezdő nyílfejet kombinál egy széles befejező nyílfejjel.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Felülről lefelé a PowerPoint két keskeny nyílfejet, két közepes nyílfejet, két széles nyílfejet, valamint egy keskeny bal nyílfejet, amely egy széles jobb nyílfejhez van párosítva jelenít meg.
+
+![Négy egyenlő vastagságú vízszintes vonal eltérő kezdő és befejező nyílfej szélességekkel](arrowhead-widths.png)
+
 ## **GYIK**
 
-**Átalakíthatom a normál vonalat csatlakozóvá, hogy a "rögzül" az alakzatokhoz?**
+**Hogyan lehet úgy, hogy a vonal a formákhoz legyen rögzítve, amikor azok mozognak?**
 
-Nem. Egy normál vonal (egy [AutoShape] típusú [Line]) nem alakul automatikusan csatlakozóvá. Ahhoz, hogy rögzüljenek az alakzatokhoz, használja a dedikált [Connector] típust és a [corresponding APIs](/slides/hu/python-java/connector/) kapcsolatépítéshez.
+Használjon egy [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) és [csatolja a végpontjait a formákhoz](/slides/hu/python-java/connector/). Egy egyszerű vonal a formák mozgatásakor is a helyén marad.
 
-**Mit tegyek, ha egy vonal tulajdonságai a témától öröklődnek, és nehéz meghatározni a végleges értékeket?**
+**Hogyan olvashatom el a vonal formázását, amelyet a PowerPoint jelenít meg, amikor a vonal örökli a téma beállításait?**
 
-[Olvassa el a hatékony tulajdonságokat](/slides/hu/python-java/shape-effective-properties/) a vonalra és a kitöltésére vonatkozóan – ezek már figyelembe veszik az öröklődést és a téma stílusait.
+Olvassa el a [hatékony tulajdonságok](/slides/hu/python-java/shape-effective-properties/). A [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) visszaadja a feloldott vonalbeállításokat, beleértve a tényleges kitöltési beállításokat.
 
-**Zárolhatom a vonalat a szerkesztés (mozgatás, átméretezés) ellen?**
+**Megakadályozhatom, hogy a felhasználók áthelyezzék vagy átméretezzék a vonalat?**
 
-Igen. Az alakzatok [lock objects] biztosítanak lehetőséget, hogy [disallow editing operations](/slides/hu/python-java/applying-protection-to-presentation/).
+Igen. Használja a [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) a [a mozgás, átméretezés vagy mindkettő zárolása](/slides/hu/python-java/applying-protection-to-presentation/).

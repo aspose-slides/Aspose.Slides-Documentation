@@ -1,12 +1,12 @@
 ---
-title: Python Kullanarak Sunumlarda OLE Yönetimi
+title: Python ile Sunumlarda OLE Nesnelerini Yönetme
 linktitle: OLE Yönetimi
 type: docs
 weight: 40
 url: /tr/python-net/manage-ole/
 keywords:
 - OLE nesnesi
-- Nesne Bağlantısı ve Gömülmesi
+- Nesne Bağlama ve Gömme
 - OLE ekle
 - OLE göm
 - nesne ekle
@@ -25,322 +25,297 @@ keywords:
 - sunum
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via .NET ile PowerPoint ve OpenDocument dosyalarında OLE nesne yönetimini optimize edin. OLE içeriğini sorunsuz bir şekilde gömün, güncelleyin ve dışa aktarın."
+description: "Dosyaları göm, Excel çalışma kitaplarını bağla, OLE önizlemelerini güncelle ve Aspose.Slides for Python via .NET ile PowerPoint sunumlarından gömülü dosyaları çıkar."
 ---
 ## **Giriş**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE), bir PowerPoint slaytının başka bir uygulamada oluşturulan bir nesneyi içermesini sağlar; örneğin bir Excel çalışma kitabından bir grafik gibi. Gömülü bir nesne verilerini sunumda depolar. Bağlantılı bir nesne dış bir dosyaya başvurur.
 
-**OLE (Object Linking & Embedding)**, bir Microsoft teknolojisidir ve bir uygulamada oluşturulan veri ve nesnelerin başka bir uygulamaya bağlanmasını veya gömülmesini sağlar.
+PowerPoint nesneyi bir simge olarak gösterebilir veya içeriğinin önizlemesini sunabilir. Nesneye çift tıklamak, ilişkili uygulama mevcut olduğunda düzenleme için etkinleştirir. [Python için .NET üzerinden Aspose.Slides](https://products.aspose.com/slides/python-net/) hem gömülü hem de bağlantılı nesneleri bir [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) olarak temsil eder.
 
-{{% /alert %}}
+## **Slaytlara OLE Nesne Çerçeveleri Ekle**
 
-Örneğin, Microsoft Excel'de oluşturulan ve bir PowerPoint slaytına yerleştirilen bir grafik bir OLE nesnesidir.
+Bir Excel çalışma kitabını grafik ile gömmek için, çalışma kitabı baytlarını ve `xlsx` uzantısını [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/)’a geçirin. Uzantı dosya tipini tanımlar, böylece PowerPoint ilişkili uygulamayı seçebilir. Bu örnekte, [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) çalışma kitabını ilk slayta yerleştirir ve çerçeveyi slaytı kapsayacak şekilde boyutlandırır.
 
-- Bir OLE nesnesi bir simge olarak görünebilir. Simgeye çift tıkladığınızda nesne ilişkili uygulamasında (örn. Excel) açılır veya açmak/düzenlemek için bir uygulama seçmenizi ister.
-- Bir OLE nesnesi içeriğini (örneğin bir grafiği) gösterebilir. Bu durumda PowerPoint gömülü nesneyi etkinleştirir, grafik arayüzünü yükler ve grafiğin verilerini PowerPoint içinde düzenlemenize izin verir.
+```python
+from pathlib import Path
 
-Aspose.Slides for Python, OLE nesnelerini slaytlara OLE nesne çerçeveleri olarak eklemenizi sağlar ([OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)).
-
-## **OLE Nesnelerini Slaytlara Ekleme**
-
-Microsoft Excel'de zaten bir grafik oluşturduysanız ve Aspose.Slides for Python kullanarak bunu bir OLE nesne çerçevesi olarak bir slayta gömmek istiyorsanız, aşağıdaki adımları izleyin:
-
-1. [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) sınıfının bir örneğini oluşturun.
-2. Slayta indeksine göre bir referans alın.
-3. Excel dosyasını bir byte dizisine okuyun.
-4. Slayta bir [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) ekleyin ve byte dizisini ve diğer OLE nesne ayrıntılarını sağlayın.
-5. Değiştirilen sunumu PPTX dosyası olarak kaydedin.
-
-Aşağıdaki örnekte, bir Excel dosyasından alınan bir grafik, bir [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) olarak bir slayta gömülür.
-
-**Not:** [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) yapıcı (constructor) gömülebilir nesnenin dosya uzantısını ikinci parametre olarak alır. PowerPoint bu uzantıyı dosya türünü tanımlamak ve OLE nesnesini açmak için uygun uygulamayı seçmek üzere kullanır.
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
     slide_size = presentation.slide_size.size
-    slide = presentation.slides[0]
 
-    # OLE nesnesi için verileri hazırlayın.
-    with open("book.xlsx", "rb") as file_stream:
-        file_data = file_stream.read()
-        data_info = slides.dom.ole.OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # Slayta bir OLE nesne çerçevesi ekleyin.
-    ole_frame = slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data_info)
+    file_bytes = Path("book.xlsx").read_bytes()
+    data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "xlsx")
+    slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Bağlantılı OLE Nesnelerini Ekleme**
+### **Bağlantılı OLE Nesne Çerçeveleri Ekle**
 
-Aspose.Slides for Python, verileri gömmek yerine bir dosyaya bağlanan bir [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) eklemenizi sağlar.
+[add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/)’nin bağlantılı aşırı yüklemesi bir OLE sınıf tanımlayıcısı ve kaynak dosyanın yolunu alır. Burada, `Excel.Sheet.12` bir Excel çalışma kitabını tanımlar. Örnek, ilk slaytın üst ve sol kenarlarından 20 nokta uzaklıkta 200 × 150 puanlık bir çerçeve yerleştirir. Çalışma kitabı, PowerPoint’in açabilmesi için kaydedilen yolda erişilebilir olmalıdır.
 
-Aşağıdaki Python örneği, bir slayta Excel dosyasına bağlanan bir [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) eklemenin yolunu gösterir:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    # Bağlantılı bir Excel dosyasıyla OLE nesne çerçevesi ekleyin.
-    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **OLE Nesnelerine Erişim**
+## **OLE Nesne Çerçevelerine Erişim**
 
-Bir OLE nesnesi zaten bir slayta gömülmüşse, ona aşağıdaki şekilde erişebilirsiniz:
+[embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/embedded_data/) kullanılarak gömülü bir OLE çerçevesinde depolanan dosya okunabilir. Bu örnek, ilk slayttaki ilk şekli inceler ve gömülü veri mevcut olduğunda dosya uzantısını ve bayt sayısını yazdırır.
 
-1. Gömülü OLE nesnesini içeren sunumu, Presentation sınıfının bir örneğini oluşturarak yükleyin.
-2. Slayta indeksine göre bir referans alın.
-3. OleObjectFrame şekline erişin.
-4. OLE nesne çerçevesine sahip olduğunuzda, üzerinde gerekli işlemleri gerçekleştirin.
-
-Aşağıdaki örnek, OLE nesne çerçevesine (gömülü bir Excel grafiği) erişir ve dosya verisini alır. Bu örnekte, ilk slaytta tek bir şekil bulunan bir PPTX kullanıyoruz.
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # Gömülü dosya verisini al.
-        file_data = ole_frame.embedded_data.embedded_file_data
-
-        # Gömülü dosyanın uzantısını al.
-        file_extension = ole_frame.embedded_data.embedded_file_extension
-
-        # ...
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Embedded file extension: {data.embedded_file_extension}, size: {len(file_bytes)} bytes.")
 ```
 
-### **Bağlantılı OLE Nesne Özelliklerine Erişim**
+### **Bağlantılı OLE Nesne Çerçeve Özelliklerine Erişim**
 
-Aspose.Slides, bağlantılı bir OLE nesne çerçevesinin özelliklerine erişmenizi sağlar.
+Bağlantılı bir çerçeve için [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) **True** değerine sahiptir ve [link_path_long](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_long/) kaynak dosyayı gösterir. Örnek, ilk slayttaki ilk şeklin kaydedilen yolunu yazdırır. Bir PPT sunumu ayrıca [link_path_relative](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_relative/) içinde bir göreli yolu depolayabilir; bu örnek kullanılabilir olduğunda göreli yolu da yazar.
 
-Aşağıdaki Python örneği, bir OLE nesnesinin bağlantılı olup olmadığını kontrol eder ve bağlantılıysa dosya yolunu alır:
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.ppt") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # OLE nesnesinin bağlanıp bağlanmadığını kontrol edin.
-        if ole_frame.is_object_link:
-            # Bağlantılı dosyanın tam yolunu yazdır.
-            print("OLE object frame is linked to:", ole_frame.link_path_long)
-
-            # Bağlantılı dosyanın göreli yolunu, mevcutsa yazdır.
-            # Yalnızca .ppt sunumları göreli yol içerebilir.
-            if ole_frame.link_path_relative:
-                print("OLE object frame relative path:", ole_frame.link_path_relative)
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        print(f"Linked file: {frame.link_path_long}")
+        if frame.link_path_relative:
+            print(f"Relative path: {frame.link_path_relative}")
 ```
 
-## **OLE Nesne Verisini Değiştirme**
+## **OLE Nesne Verilerini Değiştir**
 
 {{% alert color="info" title="Note" %}}
-
-Bu bölümde, aşağıdaki kod örneği [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/) kullanmaktadır.
-
+Bu örnek, gömülü çalışma kitabını düzenlemek için [Python için .NET üzerinden Aspose.Cells](https://docs.aspose.com/cells/python-net/) kullanır.
 {{% /alert %}}
 
-Bir OLE nesnesi zaten bir slayta gömülmüşse, ona erişebilir ve verisini aşağıdaki gibi değiştirebilirsiniz:
+Örnek, ilk slayttaki ilk şeklde gömülü bir XLSX çalışma kitabı beklentisi içindedir. Çalışma kitabını bellekten açar, ilk çalışma sayfasındaki E1:E4 hücrelerine bir etiket ve üç değer yazar, ardından çalışma kitabını XLSX biçiminde bellekte geri kaydeder. [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) çerçevede depolanan veriyi değiştirir, böylece düzenlenen hücreler gömülü çalışma kitabı açıldığında kullanılabilir olur.
 
-1. [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) sınıfının bir örneğini oluşturarak sunumu yükleyin.
-2. Hedef slayta indeksine göre ulaşın.
-3. [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) şekline erişin.
-4. OLE nesne çerçevesine sahip olduğunuzda, gerekli işlemleri gerçekleştirin.
-5. Bir `Workbook` nesnesi oluşturun ve OLE verisini okuyun.
-6. İstenen `Worksheet` (çalışma sayfasını) açın ve veriyi düzenleyin.
-7. Güncellenen `Workbook`'u bir stream'e kaydedin.
-8. OLE nesnesinin verisini o stream'i kullanarak değiştirin.
+```python
+from io import BytesIO
 
-Aşağıdaki örnekte, bir OLE nesne çerçevesine (gömülü bir Excel grafiği) erişilir ve dosya verisi grafiği güncellemek için değiştirilir. Örnek, ilk slaytta tek bir şekil bulunan önceden oluşturulmuş bir PPTX kullanır.
-
-```py
-import io
-import aspose.slides as slides
 import aspose.cells as cells
+import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        elif (data.embedded_file_extension or "").lstrip(".").lower() != "xlsx":
+            print("The embedded file is not an XLSX workbook.")
+        else:
+            workbook = cells.Workbook(BytesIO(file_bytes))
+            worksheet_cells = workbook.worksheets[0].cells
+            worksheet_cells.get("E1").put_value("E")
+            worksheet_cells.get("E2").put_value(12)
+            worksheet_cells.get("E3").put_value(14)
+            worksheet_cells.get("E4").put_value(15)
 
-        with io.BytesIO(ole_frame.embedded_data.embedded_file_data) as ole_stream:
-            # OLE nesnesi verisini Workbook nesnesi olarak okuyun.
-            workbook = cells.Workbook(ole_stream)
+            output = BytesIO()
+            workbook.save(output, cells.SaveFormat.XLSX)
+            updated_bytes = output.getvalue()
+            updated_data = slides.dom.ole.OleEmbeddedDataInfo(updated_bytes, "xlsx")
+            frame.set_embedded_data(updated_data)
 
-        with io.BytesIO() as new_ole_stream:
-            # Workbook verisini değiştirin.
-            workbook.worksheets.get(0).cells.get(0, 4).put_value("E")
-            workbook.worksheets.get(0).cells.get(1, 4).put_value(12)
-            workbook.worksheets.get(0).cells.get(2, 4).put_value(14)
-            workbook.worksheets.get(0).cells.get(3, 4).put_value(15)
-
-            file_options = cells.OoxmlSaveOptions(cells.SaveFormat.XLSX)
-            workbook.save(new_ole_stream, file_options)
-
-            # OLE çerçeve nesnesi verisini değiştirin.
-            new_data = slides.dom.ole.OleEmbeddedDataInfo(new_ole_stream.getvalue(), ole_frame.embedded_data.embedded_file_extension)
-            ole_frame.set_embedded_data(new_data)
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Dosyaları Slaytlara Gömme**
+## **Slaytlara Diğer Dosya Türlerini Göm**
 
-Excel grafiklerine ek olarak, Aspose.Slides for Python, slaytlara diğer dosya türlerini de gömebilir. Örneğin, HTML, PDF ve ZIP dosyalarını nesne olarak ekleyebilirsiniz. Bir kullanıcı eklenen nesneye çift tıkladığında, otomatik olarak ilişkili uygulamada açılır veya uygun bir program seçmesi istenir.
+HTML belgelerini, PDF’leri ve ZIP arşivlerini de gömebilirsiniz. Bu örnek, [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) kullanarak bir HTML belgesi ve bir ZIP arşivini ayrı çerçeveler içinde ilk slayta yerleştirir. [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) `True` olarak ayarlandığında, her dosya bir simge olarak gösterilir; okuyucu bu simgeye çift tıklayarak ilişkili uygulamada açabilir.
 
-Bu Python kodu, bir slayta HTML ve ZIP dosyalarını nasıl gömeceğinizi gösterir:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    with open("sample.html", "rb") as html_stream:
-        html_data = html_stream.read()
+    html_bytes = Path("sample.html").read_bytes()
+    html_data = slides.dom.ole.OleEmbeddedDataInfo(html_bytes, "html")
+    html_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data)
+    html_frame.is_object_icon = True
 
-    html_data_info = slides.dom.ole.OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.is_object_icon = True
-
-    with open("sample.zip", "rb") as zip_stream:
-        zip_data = zip_stream.read()
-
-    zip_data_info = slides.dom.ole.OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.is_object_icon = True
+    zip_bytes = Path("sample.zip").read_bytes()
+    zip_data = slides.dom.ole.OleEmbeddedDataInfo(zip_bytes, "zip")
+    zip_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data)
+    zip_frame.is_object_icon = True
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Gömülü Nesneler İçin Dosya Türlerini Ayarlama**
+## **Gömülü Nesneler İçin Dosya Türlerini Ayarla**
 
-Sunumlarla çalışırken, eski OLE nesnelerini yeniyle değiştirmek veya desteklenmeyen bir OLE nesnesini desteklenen birine takas etmek isteyebilirsiniz. Aspose.Slides for Python, gömülü bir nesnenin dosya türünü ayarlamanıza izin verir; bu sayede OLE çerçeve verisini veya dosya uzantısını güncelleyebilirsiniz.
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/)’daki uzantı, sağlanan baytların formatını açıklar. İlk slayttaki ilk şekil zaten hatalı bir uzantıya sahip bir ZIP arşivi içeriyorsa, türünü düzeltmek için [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) kullanın. Örnek, mevcut uzantıyı yazar ve aynı arşiv baytlarını `zip` uzantısıyla kaydeder.
 
-Bu Python kodu, gömülü OLE nesnesinin dosya türünü `zip` olarak ayarlamayı gösterir:
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    file_extension = ole_frame.embedded_data.embedded_file_extension
-    file_data = ole_frame.embedded_data.embedded_file_data
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Current embedded file extension: {data.embedded_file_extension}")
+            archive_data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "zip")
+            frame.set_embedded_data(archive_data)
 
-    print(f"Current embedded file extension is: {file_extension}")
-
-    # Dosya türünü ZIP olarak değiştir.
-    ole_frame.set_embedded_data(slides.dom.ole.OleEmbeddedDataInfo(file_data, "zip"))
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Gömülü Nesneler İçin Simge Görüntülerini ve Başlıkları Ayarlama**
+## **Gömülü Nesneler İçin Simge Görüntüleri ve Başlıkları Ayarla**
 
-Bir OLE nesnesi gömdükten sonra, otomatik olarak simge temelli bir önizleme eklenir. Bu önizleme, kullanıcıların OLE nesnesine erişmeden veya açmadan önce gördükleri şeydir. Önizlemede belirli bir görüntü ve metin kullanmak isterseniz, Aspose.Slides for Python ile simge görüntüsünü ve başlığı ayarlayabilirsiniz.
+Gömülü bir nesnenin simgesini özelleştirmek için sunumun resim koleksiyonundan bir resmi [substitute_picture_format](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_format/)’a atayın ve başlığı [substitute_picture_title](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_title/) ile ayarlayın. Örnek, ilk slayttaki ilk şekil için bir PNG resmi kullanır ve simgeyi ve başlığı göstermek için [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/)’ı etkinleştirir.
 
-Bu Python kodu, gömülü bir nesne için simge görüntüsü ve başlığı ayarlamayı gösterir:
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    # Sunum kaynaklarına bir resim ekleyin.
-    with slides.Images.from_file("image.png") as image:
-        ole_image = presentation.images.add_image(image)
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        image_bytes = Path("image.png").read_bytes()
+        icon_image = presentation.images.add_image(image_bytes)
+        frame.is_object_icon = True
+        frame.substitute_picture_format.picture.image = icon_image
+        frame.substitute_picture_title = "Embedded workbook"
 
-    # OLE önizlemesi için bir başlık ve resmi ayarlayın.
-    ole_frame.substitute_picture_title = "My title"
-    ole_frame.substitute_picture_format.picture.image = ole_image
-    ole_frame.is_object_icon = True
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **OLE Nesne Çerçevelerinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önleme**
+## **Bir OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önle**
 
-Bir bağlantılı OLE nesnesini bir slayta ekledikten sonra, PowerPoint sunumu açtığınızda bağlantıları güncellemeyi isteyebilir. Bağlantıları Güncelle'yi seçmek, PowerPoint'in önizlemeyi bağlantılı nesnenin verileriyle yenilemesi nedeniyle OLE nesne çerçevesinin boyutunu ve konumunu değiştirebilir. PowerPoint'in nesne verilerini güncellemeyi sormasını önlemek için, [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) sınıfının `update_automatic` özelliğini `False` olarak ayarlayın:
+PowerPoint bir bağlantılı nesnenin önizlemesini yenilediğinde çerçeve hareket edebilir veya boyutu değişebilir. Bu bağlantı için manuel güncellemeler talep etmek üzere [update_automatic](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/update_automatic/) `False` olarak ayarlanır. Örnek, bağlantılı bir OLE çerçevesi olduğunda bu ayarı ilk slayttaki ilk şekle uygular.
 
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    ole_frame.update_automatic = False
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        frame.update_automatic = False
 
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Gömülü Dosyaları Çıkarma**
+## **Gömülü Dosyaları Çıkart**
 
-Aspose.Slides for Python, slaytlara OLE nesneleri olarak gömülmüş dosyaları aşağıdaki gibi çıkarmanızı sağlar:
+[embedded_file_data](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_data/) okunarak orijinal baytlar elde edilir ve [embedded_file_extension](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_extension/) kullanılarak çıktı adı belirlenir. Bu örnek, ilk slayttaki üst‑seviye şekilleri tarar, bağlantılı nesneleri atlar ve her gömülü dosyayı geçerli dizine yazar. Şekil indeksi, aynı uzantıya sahip dosyaları ayırt eder.
 
-1. Çıkarmak istediğiniz OLE nesnelerini içeren [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) sınıfının bir örneğini oluşturun.
-2. Sunumdaki tüm şekilleri döngüyle gezerek OLEObjectFrame şekillerini bulun.
-3. Her bir [OLEObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) içinden gömülü dosya verisini alın ve diske yazın.
+```python
+from pathlib import Path
 
-Aşağıdaki Python kodu, bir slaytta OLE nesneleri olarak gömülü dosyaların nasıl çıkarılacağını gösterir:
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
+    shapes = presentation.slides[0].shapes
 
-    for index, shape in enumerate(slide.shapes):
+    extracted = 0
+    for index, frame in enumerate(shapes):
+        if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+            continue
+
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = (data.embedded_file_extension or "").lstrip(".")
+        filename = f"OLE_object_{index}.{extension}" if extension else f"OLE_object_{index}"
+        Path(filename).write_bytes(file_bytes)
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+```
+
+## **Gömülü ve Bağlantılı OLE Nesnelerini Listele**
+
+[object_prog_id](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/object_prog_id/) özelliği, bir uygulamayla ilişkili OLE nesne tipini tanımlar. Örneğin, `Word.Document.12` bir Word belgesini gösterir. Gömülü dosya uzantısı ayrı bir değerdir. ProgID yalnız başına depolanan verinin formatını veya geçerliliğini doğrulamaz.
+
+Örnek, `sample.pptx` içindeki tüm slaytları tarar ve [GroupShape.shapes](https://reference.aspose.com/slides/python-net/aspose.slides/groupshape/shapes/) aracılığıyla iç içe gruplara iner. Her [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) için slayt numarasını, [shape name](https://reference.aspose.com/slides/python-net/aspose.slides/shape/name/), [is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) ve orijinal ProgID’yi yazar. Tanınmayan bir ProgID olduğu gibi gösterilir. Boş bir ProgID son sütunu boş bırakır. Örnek yalnızca meta verileri okur; OLE içeriğini çıkartmaz, açmaz veya etkinleştirmez.
+
+```python
+import aspose.slides as slides
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, slides.OleObjectFrame):
-            ole_frame = shape
+            print(f"{slide_number} | {shape.name} | {shape.is_object_link} | {shape.object_prog_id or ''}")
+        elif isinstance(shape, slides.GroupShape):
+            report_objects(shape.shapes, slide_number)
 
-            file_data = ole_frame.embedded_data.embedded_file_data
-            file_extension = ole_frame.embedded_data.embedded_file_extension
 
-            file_path = f"OLE_object_{index}{file_extension}"
-            with open(file_path, 'wb') as file_stream:
-                file_stream.write(file_data)
+with slides.Presentation("sample.pptx") as presentation:
+    print("Slide | Shape | is_object_link | object_prog_id")
+    for slide in presentation.slides:
+        report_objects(slide.shapes, slide.slide_number)
 ```
 
 ## **SSS**
 
-**Slaytları PDF/görsellere dışa aktarırken OLE içeriği oluşturulacak mı?**
+**OLE nesnesini PDF veya bir görüntüye dışa aktarırken ne görünür?**  
+Dışa aktarma, slaytta görünen simgeyi veya önizleme resmini gösterir. Görünümünü kontrol etmek için dışa aktarmadan önce özel bir önizleme ayarlayın. Gömülü dosyayı PDF eki olarak eklemek için [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/) özelliğini etkinleştirin. Bu seçenek varsayılan olarak devre dışıdır. Ayrıntılar için [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) bölümüne bakın.
 
-Slaytta görülen şey (simge/yerine geçen görüntü - önizleme) oluşturulur. "Canlı" OLE içeriği oluşturma sırasında çalıştırılmaz. Gerekirse, dışa aktarılan PDF'de beklenen görünümü sağlamak için kendi önizleme görüntünüzü ayarlayın.
+**PowerPoint’te bir OLE çerçevesinde yanlışlıkla değişiklik yapılmasını nasıl önleyebilirim?**  
+[shape-level locks](/slides/tr/python-net/applying-protection-to-presentation/) uygulayarak çerçevenin taşınması veya yeniden boyutlandırılması gibi eylemleri kısıtlayabilirsiniz.
 
-Gömülü dosyayı bir PDF eki olarak da korumak için, [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/) özelliğini `True` olarak ayarlayın. Bu seçenek varsayılan olarak devre dışıdır. Bir örnek ve eki kontrol etme talimatları için, [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) sayfasına bakın.
+**Bağlantılı bir Excel nesnesi, sunumu açtığımda neden hareket eder veya boyutu değişir?**  
+PowerPoint, önizlemeyi bağlantılı çalışma sayfası aralığının boyutlarıyla yenileyebilir. Boyutların tutarlı kalması için çerçeveyi aralığa sığdırın veya aralığı sabit bir çerçeveye ölçekleyin ve eşleşen bir önizleme sağlayın. Çözüm için [Working Solution for Worksheet Resizing](/slides/tr/python-net/working-solution-for-worksheet-resizing/) bölümüne bakın.
 
-**Bir OLE nesnesini slaytta kilitleyerek kullanıcıların PowerPoint'te taşımasını/düzenlemesini nasıl engelleyebilirim?**
-
-Şekli kilitleyin: Aspose.Slides, [shape-level locks](/slides/tr/python-net/applying-protection-to-presentation/) sağlar. Bu şifreleme değildir, ancak kazara düzenlemeleri ve hareketi etkili bir şekilde önler.
-
-**Bağlantılı bir Excel nesnesi, sunumu açtığımda neden "zıplar" ya da boyutu değişir?**
-
-PowerPoint, bağlantılı OLE'nin önizlemesini yenileyebilir. Daha stabil bir görünüm için, [Working Solution for Worksheet Resizing](/slides/tr/python-net/working-solution-for-worksheet-resizing/) yönergelerini izleyin—ya çerçeveyi aralığa göre ayarlayın, ya da aralığı sabit bir çerçeveye ölçekleyin ve uygun bir yer tutucu görüntü ayarlayın.
-
-**Bağlantılı OLE nesneleri için göreceli yollar PPTX formatında korunacak mı?**
-
-PPTX formatında "göreceli yol" bilgisi bulunmaz—sadece tam yol vardır. Göreceli yollar, eski PPT formatında bulunur. Taşınabilirlik için güvenilir mutlak yollar/erişilebilir URI'ler veya gömme tercih edin.
+**Bir PPTX sunumu, bağlantılı bir OLE nesnesi için göreli bir yol depolayabilir mi?**  
+Göreli yol yalnızca eski PPT formatında bulunur. PPTX için alıcıların erişebileceği tam bir yol kullanın veya dosyayı sunuma gömün.

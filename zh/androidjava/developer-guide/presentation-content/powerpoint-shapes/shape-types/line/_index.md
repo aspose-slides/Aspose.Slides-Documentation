@@ -1,16 +1,16 @@
 ---
 title: 在 Android 上向演示文稿添加线形状
-linktitle: 线条
+linktitle: 线
 type: docs
 weight: 50
 url: /zh/androidjava/line/
 keywords:
-- 线条
-- 创建线条
-- 添加线条
-- 普通线条
-- 配置线条
-- 自定义线条
+- 线
+- 创建线
+- 添加线
+- 普通线
+- 配置线
+- 自定义线
 - 虚线样式
 - 箭头
 - PowerPoint
@@ -18,99 +18,114 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "了解如何使用 Aspose.Slides for Android 在 PowerPoint 演示文稿中操作线条格式。发现属性、方法和 Java 示例。"
+description: "在 Android 上使用 Aspose.Slides for Android via Java 向 PowerPoint 幻灯片添加水平线和箭头。自定义线宽、虚线模式、颜色和箭头。"
 ---
+## **概述**
 
-{{% alert color="primary" %}} 
+Aspose.Slides for Android via Java 允许您在 PowerPoint 幻灯片上绘制线条并在 Java 中对其进行格式化。下面的示例使用相同的水平线来展示如何设置其位置和长度以及如何通过笔画和箭头改变其外观。
 
-Aspose.Slides for Android via Java 支持向幻灯片添加各种形状。在本主题中，我们将通过向幻灯片添加线条来开始使用形状。使用 Aspose.Slides for Android via Java，开发人员不仅可以创建简单的线条，还可以在幻灯片上绘制一些华丽的线条。
+## **创建普通线条**
 
-{{% /alert %}} 
+使用 [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) 与 [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) 在第一张幻灯片上绘制一条线。该线从左边缘起 50 点、从顶部起 150 点。宽度为 300 点，高度为零，使其水平向右延伸。
 
-## **创建普通直线**
-
-要在演示文稿的选定幻灯片上添加一条简单的普通直线，请按照以下步骤操作：
-
-- 创建 Presentation 类的实例。
-- 通过使用其索引获取幻灯片的引用。
-- 使用 IShapeCollection 对象提供的 [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) 方法添加 Line 类型的 AutoShape。
-- 将修改后的演示文稿写入为 PPTX 文件。
-
-在下面的示例中，我们已在演示文稿的第一张幻灯片上添加了一条线。
 ```java
-// 实例化表示 PPTX 文件的 PresentationEx 类
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 获取第一张幻灯片
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // 添加类型为 line 的 AutoShape
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // 将 PPTX 写入磁盘
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **创建箭头形线条**
 
-## **创建带箭头的直线**
+使用 [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) 对线条进行样式设置并独立设置其端点。在本例中，左端有一个短椭圆，右端有一个长三角形箭头指向右侧。栗色笔画宽度为 10 点，在线条中有两条细纹之间的一条粗纹，并采用重复的点划线模式。
 
-Aspose.Slides for Android via Java 还允许开发人员配置线条的某些属性，使其更具吸引力。让我们尝试配置线条的几个属性，使其看起来像箭头。请按照以下步骤操作：
-
-- 创建 Presentation 类的实例。
-- 通过使用其索引获取幻灯片的引用。
-- 使用 IShapeCollection 对象提供的 [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) 方法添加 Line 类型的 AutoShape。
-- 将 [Line Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineStyle) 设置为 Aspose.Slides for Android via Java 提供的样式之一。
-- 设置线条的宽度。
-- 将线条的 [Dash Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineDashStyle) 设置为 Aspose.Slides for Android via Java 提供的样式之一。
-- 设置线条起点的 [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) 和 [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength)。
-- 设置线条终点的 [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) 和 [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength)。
-- 将修改后的演示文稿写入为 PPTX 文件。
 ```java
-// 实例化表示 PPTX 文件的 PresentationEx 类
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 获取第一张幻灯片
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // 添加类型为 line 的 AutoShape
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // 对线条应用一些格式设置
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // 将 PPTX 写入磁盘
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **比较箭头宽度**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) 设置线条的粗细（单位为点）。在每一端，箭头样式决定形状，长度决定沿线的尺寸，宽度决定横跨线的尺寸。[setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) 和 [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) 均从 [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/) 获取预定义的相对尺寸：`Narrow`、`Medium` 或 `Wide`。在每一端选择要格式化的可见箭头样式。使用 `None` 时，宽度设置在该端没有可见效果。
+
+此示例绘制了四条 6 点粗的线段，箭头为中等长度的三角形。仅更改箭头宽度。最后一条线将窄的起始箭头与宽的结束箭头组合在一起。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+从上到下，PowerPoint 显示了两个窄箭头、两个中等箭头、两个宽箭头，以及一个窄左箭头与宽右箭头的组合。
+
+![四条等厚度的水平线，起始和结束箭头宽度不同](arrowhead-widths.png)
 
 ## **常见问题**
 
-**我可以将普通线条转换为连接线，使其“捕捉”到形状吗？**
+**如何在形状移动时保持线条附着？**
 
-不可以。普通线条（类型为 [Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/) 的 [AutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/)）不会自动变为连接线。要使其捕捉到形状，请使用专用的 [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) 类型以及用于连接的 [corresponding APIs](/slides/zh/androidjava/connector/)。
+使用 [连接器](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) 和 [将其端点附着到形状](/slides/zh/androidjava/connector/)。当形状移动时，普通线条保持在原位。
 
-**如果线条的属性是从主题继承的，且难以确定最终值，我该怎么办？**
+**当线条继承主题设置时，如何读取 PowerPoint 显示的线条格式？**
 
-通过 [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) 接口读取 [有效属性](/slides/zh/androidjava/shape-effective-properties/)，这些接口已经考虑了继承和主题样式。
+阅读 [有效属性](/slides/zh/androidjava/shape-effective-properties/)。[ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) 为您提供解析后的笔画设置，且 [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) 为您提供解析后的填充设置。
 
-**我可以锁定线条以防止编辑（移动、调整大小）吗？**
+**我可以阻止用户移动或调整线条大小吗？**
 
-可以。形状提供 [lock objects](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) 使您能够禁止编辑操作。
+是的。使用 [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) 来 [锁定移动、大小调整或两者](/slides/zh/androidjava/applying-protection-to-presentation/)。

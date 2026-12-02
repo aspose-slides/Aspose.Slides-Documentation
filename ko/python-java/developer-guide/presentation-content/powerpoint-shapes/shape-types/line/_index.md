@@ -1,5 +1,5 @@
 ---
-title: Python via Java에서 프레젠테이션에 선 형태 추가
+title: Python via Java로 프레젠테이션에 선 모양 추가
 linktitle: 선
 type: docs
 weight: 50
@@ -9,30 +9,23 @@ keywords:
 - 선 만들기
 - 선 추가
 - 일반 선
-- 선 구성
+- 선 설정
 - 선 사용자 지정
 - 대시 스타일
-- 화살표 머리
+- 화살촉
 - PowerPoint
 - 프레젠테이션
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java를 사용하여 PowerPoint 프레젠테이션에서 선 서식을 조작하는 방법을 배웁니다. 속성, 메서드 및 예제를 확인하세요."
+description: "Aspose.Slides for Python via Java를 사용하여 Python에서 PowerPoint 슬라이드에 수평선과 화살표를 추가합니다. 선 너비, 대시 패턴, 색상 및 화살촉을 사용자 지정할 수 있습니다."
 ---
-## **Overview**
+## **개요**
 
-Aspose.Slides를 사용하면 프로그래밍 방식으로 PowerPoint 슬라이드에 선 형태를 추가할 수 있습니다. 이 문서에서는 간단한 선을 만드는 방법과 선을 화살표처럼 보이도록 사용자 지정하는 방법을 보여줍니다.
+Aspose.Slides for Python via Java를 사용하면 PowerPoint 슬라이드에 선을 그리고 Python에서 서식 지정할 수 있습니다. 아래 예제는 동일한 수평선을 사용하여 위치와 길이가 어떻게 설정되는지, 그리고 선의 획 및 화살촉이 어떻게 모양을 변경하는지를 보여줍니다.
 
-슬라이드에 선 형태를 추가하고 시각적 모양을 조정한 뒤 업데이트된 프레젠테이션을 저장하는 방법을 배웁니다. 예제에서는 선 스타일, 두께, 대시 패턴, 화살촉 옵션 및 채우기 색상과 같은 실용적인 선 서식 설정에 중점을 둡니다.
+## **단순 선 만들기**
 
-## **Create a Plain Line**
-
-프레젠테이션의 선택된 슬라이드에 간단한 선을 추가하려면 아래 단계를 따르세요:
-
-- [Presentation](https://reference.aspose.com/slides/ko/python-java/aspose.slides/presentation/) 클래의 인스턴스를 생성합니다.
-- 인덱스로 슬라이드에 대한 참조를 가져옵니다.
-- [ShapeCollection](https://reference.aspose.com/slides/ko/python-java/aspose.slides/shapecollection/) 객체의 [addAutoShape](https://reference.aspose.com/slides/ko/python-java/aspose.slides/shapecollection/#addAutoShape) 메서드를 사용하여 선 형태를 추가합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+Use [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) with [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
 ```python
 import jpype
@@ -43,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# PPTX 파일을 나타내는 Presentation 클래스를 인스턴스화합니다.
 presentation = Presentation()
 try:
-    # 첫 번째 슬라이드를 가져옵니다.
     slide = presentation.getSlides().get_Item(0)
 
-    # 선 형태를 추가합니다.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # PPTX 파일을 디스크에 저장합니다.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Create an Arrow-Shaped Line**
+## **화살표 모양 선 만들기**
 
-Aspose.Slides for Python via Java은 선 속성을 구성하여 선을 더욱 돋보이게 할 수 있게 합니다. 선을 화살표처럼 보이게 구성하려면 아래 단계를 따르세요:
-
-- [Presentation](https://reference.aspose.com/slides/ko/python-java/aspose.slides/presentation/) 클래의 인스턴스를 생성합니다.
-- 인덱스로 슬라이드에 대한 참조를 가져옵니다.
-- [ShapeCollection](https://reference.aspose.com/slides/ko/python-java/aspose.slides/shapecollection/) 객체의 [addAutoShape](https://reference.aspose.com/slides/ko/python-java/aspose.slides/shapecollection/#addAutoShape) 메서드를 사용하여 선 형태를 추가합니다.
-- [line style](https://reference.aspose.com/slides/ko/python-java/aspose.slides/linestyle/)을 Aspose.Slides for Python via Java이 제공하는 스타일 중 하나로 설정합니다.
-- 선의 두께를 설정합니다.
-- [dash style](https://reference.aspose.com/slides/ko/python-java/aspose.slides/linedashstyle/)을 Aspose.Slides for Python via Java이 제공하는 스타일 중 하나로 설정합니다.
-- 선 시작 부분에 [arrowhead style](https://reference.aspose.com/slides/ko/python-java/aspose.slides/linearrowheadstyle/) 및 [length](https://reference.aspose.com/slides/ko/python-java/aspose.slides/linearrowheadlength/)을 설정합니다.
-- 선 끝 부분에 [arrowhead style](https://reference.aspose.com/slides/ko/python-java/aspose.slides/linearrowheadstyle/) 및 [length](https://reference.aspose.com/slides/ko/python-java/aspose.slides/linearrowheadlength/)을 설정합니다.
-- 수정된 프레젠테이션을 PPTX 파일로 저장합니다.
+Use [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash-dot pattern.
 
 ```python
 import jpype
@@ -81,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# PPTX 파일을 나타내는 Presentation 클래스를 인스턴스화합니다.
 presentation = Presentation()
 try:
-    # 첫 번째 슬라이드를 가져옵니다.
     slide = presentation.getSlides().get_Item(0)
 
-    # 선 형태를 추가합니다.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # 선에 서식을 적용합니다.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # PPTX 파일을 디스크에 저장합니다.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+## **화살촉 너비 비교**
+
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) and [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Select a visible arrowhead style at each end you want to format. With `None`, the width setting has no visible effect at that end.
+
+This example draws four 6-point lines with medium-length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+From top to bottom, PowerPoint shows two narrow arrowheads, two medium arrowheads, two wide arrowheads, and a narrow left arrowhead paired with a wide right arrowhead.
+
+![시작 및 끝 화살촉 너비가 다른 동일 두께의 네 개 수평선](arrowhead-widths.png)
+
 ## **FAQ**
 
-**Can I convert a regular line into a connector so it "snaps" to shapes?**
+**선이 움직일 때 도형에 계속 붙어 있게 하려면 어떻게 해야 하나요?**
 
-No. A regular line (an [AutoShape](https://reference.aspose.com/slides/ko/python-java/aspose.slides/autoshape/) of type [Line](https://reference.aspose.com/slides/ko/python-java/aspose.slides/shapetype/)) does not automatically become a connector. To make it snap to shapes, use the dedicated [Connector](https://reference.aspose.com/slides/ko/python-java/aspose.slides/connector/) type and the [corresponding APIs](/slides/ko/python-java/connector/) for connections.
+Use a [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) and [도형에 끝점을 연결](/slides/ko/python-java/connector/). A plain line stays in place when the shapes move.
 
-**What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?**
+**선이 테마 설정을 상속받을 때 PowerPoint가 표시하는 선 서식을 어떻게 읽을 수 있나요?**
 
-[Read the effective properties](/slides/ko/python-java/shape-effective-properties/) of the line and its fill—these already account for inheritance and theme styles.
+Read the [유효 속성](/slides/ko/python-java/shape-effective-properties/). [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) returns the resolved stroke settings, including the effective fill settings.
 
-**Can I lock a line against editing (moving, resizing)?**
+**사용자가 선을 이동하거나 크기를 조정하는 것을 방지할 수 있나요?**
 
-Yes. Shapes provide [lock objects](https://reference.aspose.com/slides/ko/python-java/aspose.slides/autoshape/#getAutoShapeLock) that let you [disallow editing operations](/slides/ko/python-java/applying-protection-to-presentation/).
+Yes. Use [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) to [이동, 크기 조정 또는 두 가지 모두를 잠그기](/slides/ko/python-java/applying-protection-to-presentation/).

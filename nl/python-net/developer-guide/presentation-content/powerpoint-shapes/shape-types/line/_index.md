@@ -1,111 +1,115 @@
 ---
-title: Lijnvormen maken in presentaties met Python
+title: Voeg lijnvormen toe aan presentaties in Python
 linktitle: Lijn
 type: docs
 weight: 50
 url: /nl/python-net/line/
 keywords:
-  - lijn
-  - lijn maken
-  - lijn toevoegen
-  - eenvoudige lijn
-  - lijn configureren
-  - lijn aanpassen
-  - streepjesstijl
-  - pijlkop
-  - PowerPoint
-  - OpenDocument
-  - presentatie
-  - Python
-  - Aspose.Slides
-description: "Leer hoe je lijnopmaak in PowerPoint- en OpenDocument-presentaties kunt bewerken met Aspose.Slides voor Python via .NET. Ontdek eigenschappen, methoden en voorbeelden."
+- lijn
+- lijn maken
+- lijn toevoegen
+- eenvoudige lijn
+- lijn configureren
+- lijn aanpassen
+- streepstijl
+- pijlpunt
+- PowerPoint
+- presentatie
+- Python
+- Aspose.Slides
+description: "Voeg horizontale lijnen en pijlen toe aan PowerPoint-dia's in Python met Aspose.Slides for Python via .NET. Pas lijndikte, streep-patronen, kleuren en pijlpuntjes aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides for Python via .NET ondersteunt het toevoegen van verschillende soorten vormen aan de dia's. In dit onderwerp beginnen we met werken met vormen door lijnen aan de dia's toe te voegen. Met Aspose.Slides kunnen ontwikkelaars niet alleen eenvoudige lijnen maken, maar ook enkele bijzondere lijnen op de dia's tekenen.
+Aspose.Slides for Python via .NET stelt u in staat lijnen te tekenen op PowerPoint‑dia's en ze te formatteren in Python. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de lijnstijl en pijlpuntjes hun uiterlijk wijzigen.
 
-## **Eenvoudige lijnen maken**
+## **Maak een eenvoudige lijn**
 
-Gebruik Aspose.Slides om een eenvoudige lijn aan een dia toe te voegen als een eenvoudige scheiding of verbindingslijn. Volg de onderstaande stappen om een eenvoudige lijn aan een geselecteerde dia in een presentatie toe te voegen:
+Gebruik [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) met [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) om een lijn op de eerste dia te tekenen. De lijn begint 50 punten vanaf de linkerkant en 150 punten vanaf de bovenkant. Een breedte van 300 punten en een hoogte van nul laten de lijn horizontaal naar rechts uitbreiden.
 
-1. Maak een instantie van de [Presentatie](https://reference.aspose.com/slides/nl/python-net/aspose.slides/presentation/) klasse.
-1. Haal een verwijzing naar de dia op basis van de index.
-1. Voeg een [AutoShape](https://reference.aspose.com/slides/nl/python-net/aspose.slides/autoshape/) van type `LINE` toe met behulp van de `add_auto_shape`‑methode op het [ShapeCollection](https://reference.aspose.com/slides/nl/python-net/aspose.slides/shapecollection/)‑object.
-1. Sla de presentatie op als een PPTX‑bestand.
-
-In het onderstaande voorbeeld wordt een lijn toegevoegd aan de eerste dia van de presentatie.
-
-```py
+```python
 import aspose.slides as slides
 
-# Maak een instantie van de Presentation-klasse.
 with slides.Presentation() as presentation:
-
-    # Haal de eerste dia op.
     slide = presentation.slides[0]
 
-    # Voeg een autoshape van type LINE toe.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Sla de presentatie op als een PPTX-bestand.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Pijlvormige lijnen maken**
+## **Maak een pijlvormige lijn**
 
-Aspose.Slides stelt je in staat om lijneigenschappen te configureren zodat ze visueel aantrekkelijker worden. Hieronder configureren we enkele eigenschappen van een lijn zodat deze eruitziet als een pijl. Volg de onderstaande stappen:
+Gebruik [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) om de lijn te stijlen en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovaal het linkereinde en een lange driehoekige pijl wijst naar rechts. De kastanjebruine lijnstijl is 10 punten breed, met een dikke strook tussen twee dunne stroken en een herhalend streep‑stippunt‑patroon.
 
-1. Maak een instantie van de [Presentatie](https://reference.aspose.com/slides/nl/python-net/aspose.slides/presentation/) klasse.
-1. Haal een verwijzing naar een dia op basis van de index.
-1. Voeg een [AutoShape](https://reference.aspose.com/slides/nl/python-net/aspose.slides/autoshape/) van type `LINE` toe met behulp van de `add_auto_shape`‑methode op het [ShapeCollection](https://reference.aspose.com/slides/nl/python-net/aspose.slides/shapecollection/)‑object.
-1. Stel de [lijnstijl](https://reference.aspose.com/slides/nl/python-net/aspose.slides/linestyle/) in.
-1. Stel de lijndikte in.
-1. Stel de [streepjesstijl](https://reference.aspose.com/slides/nl/python-net/aspose.slides/linedashstyle/) van de lijn in.
-1. Stel de [pijlkopstijl](https://reference.aspose.com/slides/nl/python-net/aspose.slides/linearrowheadstyle/) en lengte in voor het beginpunt van de lijn.
-1. Stel de pijlkopstijl en lengte in voor het eindpunt van de lijn.
-1. Sla de presentatie op als een PPTX‑bestand.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Maak een instantie van de Presentation-klasse die het PPTX-bestand vertegenwoordigt.
 with slides.Presentation() as presentation:
-    # Haal de eerste dia op.
     slide = presentation.slides[0]
 
-    # Voeg een autoshape van type LINE toe.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Pas opmaak toe op de lijn.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Sla de presentatie op als een PPTX-bestand.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Veelgestelde vragen**
+## **Vergelijk pijlpuntbreedtes**
 
-**Kan ik een gewone lijn omzetten in een connector zodat deze 'magnetisch' aan vormen plakt?**
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de pijlpuntstijl de vorm, de lengte stelt de grootte langs de lijn in, en de breedte bepaalt de grootte over de lijn. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) en [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) nemen elk een vooraf gedefinieerde relatieve grootte uit [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM` of `WIDE`. Selecteer een zichtbare pijlpuntstijl aan elk uiteinde dat u wilt formatteren. Met `NONE` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/python-net/aspose.slides/autoshape/) van type [LINE](https://reference.aspose.com/slides/nl/python-net/aspose.slides/shapetype/)) wordt niet automatisch een connector. Om de lijn aan vormen te laten plakken, gebruik je het speciale [Connector](https://reference.aspose.com/slides/nl/python-net/aspose.slides/connector/) type en de [bijbehorende API's](/slides/nl/python-net/connector/) voor verbindingen.
+Dit voorbeeld tekent vier lijnen van 6 punten met middelgrote driehoekige pijlpuntjes. Alleen de pijlpuntbreedtes veranderen. De laatste lijn combineert een smalle beginnende pijlpunt met een brede eindpijlpunt.
 
-**Wat moet ik doen als de eigenschappen van een lijn worden geërfd van het thema en het moeilijk is de uiteindelijke waarden te bepalen?**
+```python
+import aspose.slides as slides
 
-Lees de effectieve eigenschappen [/slides/nl/python-net/shape-effective-properties/](/slides/nl/python-net/shape-effective-properties/) via de [ILineFormatEffectiveData](https://reference.aspose.com/slides/nl/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/nl/python-net/aspose.slides/ilinefillformateffectivedata/)‑klassen — deze houden al rekening met overerving en themastijlen.
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
 
-**Kan ik een lijn vergrendelen tegen bewerken (verplaatsen, formaat wijzigen)?**
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
 
-Ja. Vormen bieden [vergrendelingsobjecten](https://reference.aspose.com/slides/nl/python-net/aspose.slides/autoshape/auto_shape_lock/) waarmee je [bewerkingsacties kunt uitschakelen](/slides/nl/python-net/applying-protection-to-presentation/).
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlpuntjes, twee middelgrote pijlpuntjes, twee brede pijlpuntjes en een smalle linkerpijlpunt die is gekoppeld aan een brede rechterpijlpunt.
+
+![Vier horizontale lijnen met gelijke dikte en verschillende start‑ en eindpijlpuntbreedtes](arrowhead-widths.png)
+
+## **FAQ**
+
+**Hoe kan ik ervoor zorgen dat een lijn verbonden blijft met vormen wanneer ze bewegen?**
+
+Gebruik een [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) en [koppel de eindpunten aan de vormen](/slides/nl/python-net/connector/). Een eenvoudige lijn blijft op zijn plaats wanneer de vormen zich verplaatsen.
+
+**Hoe kan ik de lijnopmaak uitlezen die PowerPoint weergeeft wanneer een lijn thema‑instellingen erft?**
+
+Lees de [effective properties](/slides/nl/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) geeft u de uiteindelijke lijneigenschappen, en [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) geeft u de uiteindelijke vulinstellingen.
+
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of de grootte wijzigen?**
+
+Ja. Gebruik [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) om [verplaatsing, grootte‑verandering of beide](/slides/nl/python-net/applying-protection-to-presentation/) te vergrendelen.

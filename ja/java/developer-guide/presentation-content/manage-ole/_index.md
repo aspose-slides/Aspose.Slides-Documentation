@@ -1,228 +1,219 @@
 ---
-title: Java を使用したプレゼンテーションでの OLE 管理
+title: Java でプレゼンテーションの OLE オブジェクトを管理する
 linktitle: OLE の管理
 type: docs
 weight: 40
 url: /ja/java/manage-ole/
 keywords:
 - OLE オブジェクト
-- オブジェクト リンキングと埋め込み
-- OLE を追加
-- OLE を埋め込む
-- オブジェクトを追加
-- オブジェクトを埋め込む
-- ファイルを追加
-- ファイルを埋め込む
+- オブジェクトのリンクと埋め込み
+- OLE の追加
+- OLE の埋め込み
+- オブジェクトの追加
+- オブジェクトの埋め込み
+- ファイルの追加
+- ファイルの埋め込み
 - リンクされたオブジェクト
 - リンクされたファイル
-- OLE を変更
+- OLE の変更
 - OLE アイコン
 - OLE タイトル
-- OLE を抽出
-- オブジェクトを抽出
-- ファイルを抽出
+- OLE の抽出
+- オブジェクトの抽出
+- ファイルの抽出
 - PowerPoint
 - プレゼンテーション
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java を使用して、PowerPoint および OpenDocument ファイルにおける OLE オブジェクトの管理を最適化します。OLE コンテンツをシームレスに埋め込み、更新し、エクスポートできます。"
+description: "Aspose.Slides for Java を使用して、ファイルの埋め込み、Excel ブックのリンク、OLE プレビューの更新、PowerPoint プレゼンテーションから埋め込みファイルの抽出を行います。"
 ---
-## **イントロダクション**
+## **概要**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding（OLE）を使用すると、PowerPoint スライドに別のアプリケーションで作成されたオブジェクト（たとえば Excel ブックのチャート）を含めることができます。埋め込みオブジェクトはデータをプレゼンテーションに保存します。リンクされたオブジェクトは外部ファイルを参照します。
 
-OLE (Object Linking & Embedding) は、あるアプリケーションで作成されたデータやオブジェクトを、リンクまたは埋め込みによって別のアプリケーションに配置できる Microsoft の技術です。
+PowerPoint はオブジェクトをアイコンとして表示したり、内容のプレビューを表示したりできます。オブジェクトをダブルクリックすると、関連アプリケーションが利用可能な場合に編集モードが開始されます。[Aspose.Slides for Java](https://products.aspose.com/slides/java/) は、埋め込みオブジェクトとリンクオブジェクトの両方を [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/) として表します。
 
-{{% /alert %}} 
+## **スライドへの OLE オブジェクト フレームの追加**
 
-MS Excel で作成されたチャートを考えてみてください。そのチャートを PowerPoint のスライドに配置します。この Excel チャートは OLE オブジェクトと見なされます。
+チャートを含む Excel ワークブックを埋め込むには、ワークブックのバイト配列と `xlsx` 拡張子を [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) に渡します。拡張子はファイルタイプを識別し、PowerPoint が適切なアプリケーションを選択できるようにします。この例では、[addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) がワークブックを最初のスライドに配置し、スライド全体を覆うようにフレームのサイズを設定します。
 
-- OLE オブジェクトはアイコンとして表示されることがあります。この場合、アイコンをダブルクリックすると、チャートは関連付けられたアプリケーション (Excel) で開くか、オブジェクトを開くまたは編集するアプリケーションの選択が求められます。
-- OLE オブジェクトは実際の内容、たとえばチャートそのものを表示することがあります。この場合、PowerPoint でチャートがアクティブになり、チャートのインターフェイスがロードされ、PowerPoint 内でチャートのデータを変更できます。
-
-[Aspose.Slides for Java](https://products.aspose.com/slides/java/) を使用すると、スライドに OLE オブジェクトを OLE オブジェクトフレーム ([OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)) として挿入できます。
-
-## **スライドへの OLE オブジェクトフレームの追加**
-
-Microsoft Excel で既にチャートを作成し、Aspose.Slides for Java を使用して OLE オブジェクトフレームとしてスライドに埋め込みたい場合、次の手順で実行できます。
-
-1. [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) クラスのインスタンスを作成します。
-1. インデックスを使用してスライドへの参照を取得します。
-1. Excel ファイルをバイト配列として読み取ります。
-1. バイト配列と OLE オブジェクトに関するその他の情報を含む [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) をスライドに追加します。
-1. 変更されたプレゼンテーションを PPTX ファイルとして書き出します。
-
-以下の例では、Excel ファイルからチャートを取得し、Aspose.Slides for Java を使用して OLE オブジェクトフレームとしてスライドに追加しています。  
-**注**: [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) コンストラクタは、2 番目のパラメータとして埋め込み可能なオブジェクト拡張子を受け取ります。この拡張子により、PowerPoint はファイル形式を正しく解釈し、適切なアプリケーションで OLE オブジェクトを開くことができます。
-
-``` java 
+```java
 import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
 import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
+
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **リンクされた OLE オブジェクト フレームの追加**
+
+リンク版の [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) は OLE クラス識別子とソース ファイルへのパスを受け取ります。ここでは、`Excel.Sheet.12` が Excel ワークブックを識別します。この例は、幅 200 ポイント・高さ 150 ポイントのフレームを、最初のスライドの上端と左端からそれぞれ 20 ポイントの位置に配置します。PowerPoint が開くために、ワークブックは保存されたパスでアクセス可能な状態である必要があります。
+
+```java
+import com.aspose.slides.*;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-// Prepare data for the OLE object.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-### **リンクされた OLE オブジェクトフレームの追加**
+## **OLE オブジェクト フレームへのアクセス**
 
-Aspose.Slides for Java を使用すると、データを埋め込まずにファイルへのリンクだけで [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) を追加できます。
-
-この Java コードは、リンクされた Excel ファイルを含む [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) をスライドに追加する方法を示しています。
+[getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) を使用して、埋め込み OLE フレームに格納されたファイルを読み取ります。この例は、最初のスライドの最初のシェイプを調べ、埋め込みデータがある場合にファイル拡張子とバイト数を出力します。
 
 ```java
 import com.aspose.slides.*;
 
-Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// リンクされた Excel ファイルを使用して OLE オブジェクト フレームを追加します。
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **OLE オブジェクトフレームへのアクセス**
-
-スライドに OLE オブジェクトが既に埋め込まれている場合、次の手順で簡単に見つけてアクセスできます。
-
-1. 埋め込まれた OLE オブジェクトを含むプレゼンテーションを、[Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) クラスのインスタンスを作成してロードします。
-2. インデックスを使用してスライドへの参照を取得します。
-3. [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) シェイプにアクセスします。例では、最初のスライドに 1 つだけシェイプがある PPTX を使用し、そのオブジェクトを [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame) と *cast* しています。これが目的の OLE オブジェクトフレームです。
-4. OLE オブジェクトフレームにアクセスできたら、任意の操作を実行できます。
-
-以下の例では、スライドに埋め込まれた Excel チャートオブジェクトとそのファイル データにアクセスしています。
-
-``` java 
-import com.aspose.slides.*;
-
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // 埋め込まれたファイル データを取得します。
-    byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // 埋め込まれたファイルの拡張子を取得します。
-    String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **リンクされた OLE オブジェクトフレーム プロパティへのアクセス**
+### **リンクされた OLE オブジェクト フレームのプロパティへのアクセス**
 
-Aspose.Slides では、リンクされた OLE オブジェクトフレームのプロパティにアクセスできます。
-
-この Java コードは、OLE オブジェクトがリンクされているかどうかを確認し、リンク先ファイルへのパスを取得する方法を示しています。
+リンクされたフレームの場合、[isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) は true を返し、[getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) がソース ファイルを特定します。この例は、最初のスライドの最初のシェイプに対して保存されたパスを出力します。また、PPT プレゼンテーションは相対パスを格納でき、例では [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) を使用して取得し、利用可能な場合に出力します。
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // OLE オブジェクトがリンクされているか確認します。
-    if (oleFrame.isObjectLink()) {
-        // リンクされたファイルへのフルパスを出力します。
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // 存在する場合、リンクされたファイルへの相対パスを出力します。
-        // 相対パスを含められるのは PPT プレゼンテーションだけです。
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **OLE オブジェクト データの変更**
 
 {{% alert color="info" title="Note" %}}
-
-このセクションのコード例は、[Aspose.Cells for Java](https://docs.aspose.com/cells/java/) を使用しています。
-
+この例は、埋め込みワークブックを編集するために [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) を使用します。
 {{% /alert %}}
 
-スライドに OLE オブジェクトが既に埋め込まれている場合、次の手順でオブジェクトにアクセスし、そのデータを変更できます。
+この例は、最初のスライドの最初のシェイプに埋め込まれた XLSX ワークブックが存在することを前提としています。メモリ上でワークブックを開き、最初のワークシートのセル E1:E4 にラベルと 3 つの値を書き込み、XLSX 形式でメモリに再保存します。[setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) はフレームに格納されたデータを置き換えるため、埋め込みワークブックを開いたときに編集されたセルが利用可能になります。
 
-1. 埋め込まれた OLE オブジェクトを含むプレゼンテーションを、[Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) クラスのインスタンスを作成してロードします。
-2. インデックスを使用してスライドへの参照を取得します。 
-3. OLE オブジェクトフレーム シェイプにアクセスします。例では、最初のスライドに 1 つだけシェイプがある PPTX を使用し、そのオブジェクトを [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame) と *cast* しています。これが目的の OLE オブジェクトフレームです。
-4. OLE オブジェクトフレームにアクセスできたら、任意の操作を実行できます。
-5. `Workbook` オブジェクトを作成し、OLE データにアクセスします。
-6. 対象の `Worksheet` にアクセスし、データを修正します。
-7. 更新された `Workbook` をストリームに保存します。
-8. ストリームから OLE オブジェクト データを変更します。
-
-以下の例では、スライドに埋め込まれた Excel チャートオブジェクトにアクセスし、ファイル データを変更してチャート データを更新しています。
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // OLE オブジェクト データを Workbook オブジェクトとして読み取ります。
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Workbook データを変更します。
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // OLE フレーム オブジェクト データを変更します。
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **スライドへの他のファイルタイプの埋め込み**
+## **スライドに他のファイル型を埋め込む**
 
-Excel チャート以外にも、Aspose.Slides for Java を使用してスライドにさまざまなファイルタイプを埋め込むことができます。たとえば、HTML、PDF、ZIP ファイルをオブジェクトとして挿入できます。ユーザーが挿入されたオブジェクトをダブルクリックすると、関連プログラムで自動的に開くか、適切なプログラムを選択するよう求められます。
-
-この Java コードは、HTML と ZIP をスライドに埋め込む方法を示しています。
+HTML ドキュメント、PDF、ZIP アーカイブも埋め込むことができます。この例は、[addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) を使用して HTML ドキュメントと ZIP アーカイブを最初のスライドの別々のフレームに配置します。[setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) を `true` で呼び出すと、各ファイルがアイコンとして表示され、読者はダブルクリックして関連アプリケーションで開くことができます。
 
 ```java
 import com.aspose.slides.*;
@@ -230,52 +221,66 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **埋め込みオブジェクトのファイルタイプ設定**
 
-プレゼンテーションの作業中に、古い OLE オブジェクトを新しいものに置き換えたり、サポートされていない OLE オブジェクトをサポートされたものに置き換えたりする必要がある場合があります。Aspose.Slides for Java を使用すると、埋め込みオブジェクトのファイルタイプを設定でき、OLE フレーム データまたは拡張子を更新できます。
-
-この Java コードは、埋め込まれた OLE オブジェクトのファイルタイプを `zip` に設定する方法を示しています。
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) の拡張子は、提供されたバイト列の形式を示します。最初のスライドの最初のシェイプに既に拡張子が誤った ZIP アーカイブが含まれている場合は、[setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) を使用してタイプを修正します。この例は現在の拡張子を出力し、同じアーカイブバイトを `zip` 拡張子で保存します。
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-System.out.println("Current embedded file extension is: " + fileExtension);
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-// ファイルタイプを ZIP に変更します。
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **埋め込みオブジェクトのアイコン画像とタイトル設定**
+## **埋め込みオブジェクトのアイコン画像とタイトルの設定**
 
-OLE オブジェクトを埋め込むと、デフォルトでアイコン画像のプレビューが自動的に追加されます。このプレビューは、ユーザーが OLE オブジェクトにアクセスまたは開く前に表示されるものです。特定の画像とテキストをプレビューに使用したい場合は、Aspose.Slides for Java を使用してアイコン画像とタイトルを設定できます。
-
-この Java コードは、埋め込まれたオブジェクトのアイコン画像とタイトルを設定する方法を示しています。
+埋め込みオブジェクトのアイコンをカスタマイズするには、[getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) が返すピクチャ形式を介してプレゼンテーションの画像コレクションから画像を割り当て、[setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-) でキャプションを設定します。この例は、最初のスライドの最初のシェイプに PNG 画像を使用し、[setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) を `true` で呼び出してアイコンとキャプションを表示します。
 
 ```java
 import com.aspose.slides.*;
@@ -283,91 +288,154 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// プレゼンテーションのリソースに画像を追加します。
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// OLE プレビュー用にタイトルと画像を設定します。
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **OLE オブジェクトフレームのサイズ変更と再配置の防止**
+## **OLE オブジェクト フレームのサイズ変更と位置変更を防止する**
 
-リンクされた OLE オブジェクトをプレゼンテーション スライドに追加した後、PowerPoint でプレゼンテーションを開くと「リンクの更新」メッセージが表示されることがあります。「更新」ボタンをクリックすると、PowerPoint がリンクされた OLE オブジェクトからデータを取得してプレビューを更新するため、OLE オブジェクトフレームのサイズや位置が変更されることがあります。PowerPoint がオブジェクトのデータ更新を促さないようにするには、[IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) インターフェイスの [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) メソッドに `false` を渡して呼び出します。
+PowerPoint がリンクされたオブジェクトのプレビューを更新すると、フレームが移動したりサイズが変わったりすることがあります。[setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) を `false` で呼び出すと、そのリンクの手動更新を要求できます。この例では、リンクされた OLE フレームである最初のスライドの最初のシェイプにこの設定を適用します。
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **埋め込みファイルの抽出**
 
-Aspose.Slides for Java を使用すると、スライドに埋め込まれた OLE オブジェクトとしてのファイルを次の手順で抽出できます。
-
-1. 抽出対象の OLE オブジェクトを含む [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) クラスのインスタンスを作成します。
-2. プレゼンテーション内のすべてのシェイプをループし、[OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe) シェイプにアクセスします。
-3. 埋め込まれたファイルのデータにアクセスし、ディスクに書き出します。
-
-この Java コードは、スライドに埋め込まれたファイルを OLE オブジェクトとして抽出する方法を示しています。
+[getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) を読み取り、元のバイトを抽出し、[getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) で出力ファイル名を決定します。この例は、最初のスライドの最上位シェイプを走査し、リンクオブジェクトを除外して、各埋め込みファイルを現在のディレクトリに書き出します。シェイプインデックスは同じ拡張子のファイルを区別します。
 
 ```java
 import com.aspose.slides.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
 
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
 
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
     }
-}
 
-presentation.dispose();
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **埋め込みおよびリンク OLE オブジェクトの一覧**
+
+[getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) メソッドは、アプリケーションに関連付けられた OLE オブジェクトのタイプを識別します。たとえば、`Word.Document.12` は Word 文書を示します。埋め込みファイルの拡張子は別の値です。ProgID だけでは、保存されたデータの形式や有効性を確認できません。
+
+この例は `sample.pptx` のすべてのスライドを走査し、[IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) を使って入れ子になったグループに入ります。各 [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) について、スライド番号、[shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--)、[isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--)、元の ProgID を出力します。知らない ProgID はそのまま表示されます。空の ProgID は最終列が空白になります。この例はメタデータのみを読み取り、OLE コンテンツの抽出、開封、またはアクティベートは行いません。
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
+
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **FAQ**
 
-**OLE コンテンツはスライドを PDF/画像にエクスポートする際にレンダリングされますか？**
+**OLE オブジェクトを PDF または画像にエクスポートしたときに何が表示されますか？**
 
-スライド上に表示されているもの、つまりアイコン/代替画像 (プレビュー) がレンダリングされます。「ライブ」な OLE コンテンツはレンダリング時に実行されません。必要に応じて、期待通りの外観になるよう独自のプレビュー画像を設定してください。
+エクスポートでは、スライド上に表示されているアイコンまたはプレビュー画像が出力されます。表示を制御するには、エクスポート前にカスタムプレビューを設定します。埋め込みファイルを PDF の添付ファイルとして含めるには、[PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) を `true` で呼び出します。このオプションはデフォルトで無効です。詳細は [Preserve Embedded OLE Files as PDF Attachments](/slides/ja/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) を参照してください。
 
-埋め込まれたファイルを PDF 添付として保持したい場合は、`true` を指定して [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) を呼び出します。このオプションはデフォルトで無効です。例と添付ファイルの確認手順については、[埋め込み OLE ファイルを PDF 添付として保持](/slides/ja/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) を参照してください。
+**PowerPoint で OLE フレームが誤って変更されるのを防ぐにはどうすればよいですか？**
 
-**PowerPoint でユーザーが OLE オブジェクトを移動/編集できないようにロックするには？**
+フレームの移動やサイズ変更などの操作を制限するために、[シェイプレベル ロック](/slides/ja/java/applying-protection-to-presentation/) を適用します。
 
-シェイプをロックします。Aspose.Slides は [形状レベルのロック](/slides/ja/java/applying-protection-to-presentation/) を提供しています。これは暗号化ではありませんが、誤操作や移動を実質的に防止します。
+**プレゼンテーションを開くとリンクされた Excel オブジェクトが移動したりサイズが変わったりするのはなぜですか？**
 
-**リンクされた Excel オブジェクトを開くと「ジャンプ」したりサイズが変わったりするのはなぜですか？**
+PowerPoint はリンクされたワークシート範囲のサイズを使用してプレビューを更新することがあります。サイズを一定に保つには、フレームを範囲に合わせるか、範囲を固定フレームにスケーリングし、対応するプレビューを提供します。詳細は [ワークシートサイズ変更の実装例](/slides/ja/java/working-solution-for-worksheet-resizing/) を参照してください。
 
-PowerPoint がリンクされた OLE のプレビューをリフレッシュするためです。安定した外観を保つには、[ワークシートのサイズ変更に対する実用的解決策](/slides/ja/java/working-solution-for-worksheet-resizing/) の手順に従い、フレームを範囲に合わせるか、範囲を固定フレームにスケールして適切な代替画像を設定してください。
+**PPTX プレゼンテーションはリンクされた OLE オブジェクトの相対パスを保存できますか？**
 
-**リンクされた OLE オブジェクトの相対パスは PPTX 形式で保持されますか？**
-
-PPTX では「相対パス」情報は保持されません。フルパスのみが記録されます。相対パスは旧式の PPT 形式でのみ利用可能です。可搬性を確保するため、信頼できる絶対パスまたはアクセス可能な URI、あるいは埋め込み方式を使用してください。
+相対パスは古い PPT 形式でのみ利用可能です。PPTX では、受信者がアクセスできるフルパスを使用するか、ファイルをプレゼンテーションに埋め込んでください。

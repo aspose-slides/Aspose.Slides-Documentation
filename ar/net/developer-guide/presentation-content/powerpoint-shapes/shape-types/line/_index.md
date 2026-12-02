@@ -9,8 +9,8 @@ keywords:
 - إنشاء خط
 - إضافة خط
 - خط عادي
-- تكوين خط
-- تخصيص خط
+- تكوين الخط
+- تخصيص الخط
 - نمط الشرط
 - رأس السهم
 - PowerPoint
@@ -18,90 +18,105 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "تعلم كيفية تعديل تنسيق الخطوط في عروض PowerPoint باستخدام Aspose.Slides for .NET. اكتشف الخصائص والطرق والأمثلة."
+description: "إضافة خطوط أفقية وأسهم إلى شرائح PowerPoint في C# باستخدام Aspose.Slides لـ .NET. تخصيص عرض الخط، أنماط الشرط، الألوان، ورؤوس الأسهم."
 ---
+## **نظرة عامة**
 
-يدعم Aspose.Slides for .NET إضافة أنواع مختلفة من الأشكال إلى الشرائح. في هذا الموضوع، سنبدأ العمل مع الأشكال عن طريق إضافة خطوط إلى الشرائح. باستخدام Aspose.Slides for .NET، يمكن للمطورين ليس فقط إنشاء خطوط بسيطة، بل أيضًا رسم خطوط مزخرفة على الشرائح.
+تتيح لك Aspose.Slides for .NET رسم خطوط على شرائح PowerPoint وتنسيقها باستخدام C#. تستخدم الأمثلة أدناه نفس الخط الأفقي لإظهار كيفية تحديد موضعه وطوله وكيفية تغيير حدوده ورؤوس السهام لمظهره.
+
 ## **إنشاء خط عادي**
-لإضافة خط عادي بسيط إلى شريحة مختارة من العرض التقديمي، يرجى اتباع الخطوات التالية:
 
-- إنشاء مثيل من فئة [Presentation ](https://reference.aspose.com/slides/net/aspose.slides/presentation)class.
-- الحصول على مرجع الشريحة باستخدام فهرستها Index.
-- إضافة AutoShape من النوع Line باستخدام طريقة [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/methods/addautoshape/index) التي يوفرها كائن Shapes.
-- كتابة العرض التقديمي المعدل كملف PPTX.
+استخدم [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) مع [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) لرسم خط على الشريحة الأولى. يبدأ الخط على بعد 50 نقطة من الحافة اليسرى و150 نقطة من الأعلى. يجعل العرض البالغ 300 نقطة والارتفاع صفرًا الخط يمتد أفقيًا إلى اليمين.
 
-في المثال الوارد أدناه، أضفنا خطًا إلى الشريحة الأولى من العرض التقديمي.
-```c#
-// إنشاء كائن من فئة PresentationEx التي تمثل ملف PPTX
-using (Presentation pres = new Presentation())
-{
-    // احصل على الشريحة الأولى
-    ISlide sld = pres.Slides[0];
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // إضافة شكل تلقائي من النوع خط
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    //Write حفظ ملف PPTX إلى القرص
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
-
-
 
 ## **إنشاء خط على شكل سهم**
-يسمح Aspose.Slides for .NET للمطورين أيضًا بتكوين بعض خصائص الخط لجعله أكثر جاذبية. دعونا نجرب تكوين بعض خصائص الخط لجعله يبدو كسهم. يرجى اتباع الخطوات التالية للقيام بذلك:
 
-- إنشاء مثيل من فئة [Presentation ](https://reference.aspose.com/slides/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/aspose.slides/)[](http://www.aspose.com/api/net/slides/aspose.slides/).
-- الحصول على مرجع الشريحة باستخدام فهرستها Index.
-- إضافة AutoShape من النوع Line باستخدام طريقة AddAutoShape التي يوفرها كائن Shapes.
-- ضبط نمط الخط Line Style على أحد الأنماط المتاحة في Aspose.Slides for .NET.
-- ضبط عرض الخط Width.
-- ضبط [Dash Style](https://reference.aspose.com/slides/net/aspose.slides/linedashstyle) للخط على أحد الأنماط المتاحة في Aspose.Slides for .NET.
-- ضبط [Arrow Head Style](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadstyle) وطول رأس السهم لنقطة البداية للخط.
-- ضبط نمط وطول رأس السهم لنقطة النهاية للخط.
-- كتابة العرض التقديمي المعدل كملف PPTX.
-```c#
-// إنشاء كائن من الفئة PresentationEx التي تمثل ملف PPTX
-using (Presentation pres = new Presentation())
-{
+استخدم [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) لتنسيق الخط وتحديد نقاط نهايته بشكل مستقل. في هذا المثال، يحدد بيضاوي قصير الطرف الأيسر وسهم مثلثي طويل يشير إلى اليمين. الحد البني الداكن بعرض 10 نقاط، مع شريط سميك بين شريطيّن رفيعين ونمط نقطي‑شرطية متكرر.
 
-    // الحصول على الشريحة الأولى
-    ISlide sld = pres.Slides[0];
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // إضافة شكل تلقائي من النوع خط
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // تطبيق بعض التنسيقات على الخط
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //حفظ ملف PPTX إلى القرص
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
+## **مقارنة عرض رؤوس السهام**
 
-## **الأسئلة الشائعة**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) يحدد سماكة الخط بالنقاط. في كل طرف، يحدد نمط رأس السهم الشكل، وتحدد الطول حجمه على طول الخط، وتحدد العرض حجمه عموديًا على الخط. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) و[EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) لكل منهما يأخذ حجمًا نسبيًا مسبقًا من [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`، `Medium` أو `Wide`. اختر نمط رأس سهم مرئي في كل طرف تريد تنسيقه. مع `None`، لا يؤثر ضبط العرض على الوجه المرئي في ذلك الطرف.
 
-**هل يمكنني تحويل خط عادي إلى موصل بحيث «يلتقط» الأشكال؟**
+يرسم هذا المثال أربعة خطوط بسمك 6 نقاط مع رؤوس سهام مثلثية بطول متوسط. يتغير عرض رؤوس السهام فقط. يجمع الخط الأخير رأس سهم بداية ضيّق مع رأس سهم نهاية واسع.
 
-لا. الخط العادي (وهو [AutoShape](https://reference.aspose.com/slides/net/aspose.slides/autoshape/) من النوع [Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/)) لا يتحول تلقائيًا إلى موصل. لجعله يلتقط الأشكال، استخدم النوع المخصص [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) و[واجهات برمجة التطبيقات المقابلة](/slides/ar/net/connector/) للاتصالات.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-**ماذا أفعل إذا كانت خصائص الخط مُوروثة من السمة وكان من الصعب تحديد القيم النهائية؟**
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-[اقرأ الخصائص الفعّالة](/slides/ar/net/shape-effective-properties/) عبر واجهات [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) — هذه الواجهات تأخذ بالفعل في الاعتبار الوراثة وأنماط السمات.
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-**هل يمكنني قفل الخط ضد التحرير (النقل، تغيير الحجم)؟**
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
 
-نعم. توفر الأشكال كائنات قفل [lock objects](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) التي تتيح لك [منع عمليات التحرير](/slides/ar/net/applying-protection-to-presentation/).
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+من الأعلى إلى الأسفل، يعرض PowerPoint رأسين سهميين ضيّقين، رأسين متوسطين، رأسين واسعين، ورأس سهم أيسر ضيّق مقترن برأس سهم أيمن واسع.
+
+[أربعة خطوط أفقية بسُمك متساوٍ وعرض مختلف لرؤوس السهم في البداية والنهاية](arrowhead-widths.png)
+
+## **الأسئلة المتكررة**
+
+**كيف يمكنني جعل الخط يظل مرتبطًا بالأشكال عندما تتحرك؟**
+
+استخدم [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) و[ربط نقاط نهايته بالأشكال](/slides/ar/net/connector/). يبقى الخط العادي في مكانه عندما تتحرك الأشكال.
+
+**كيف يمكنني قراءة تنسيق الخط الذي يعرضه PowerPoint عندما يورث الخط إعدادات السمة؟**
+
+اقرأ [الخصائص الفعالة](/slides/ar/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) يزودك بإعدادات الحد المحلّلة، و[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) يزودك بإعدادات التعبئة المحلّلة.
+
+**هل يمكنني منع المستخدمين من تحريك الخط أو تغيير حجمه؟**
+
+نعم. استخدم [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) لـ [قفل الحركة أو تعديل الحجم أو كليهما](/slides/ar/net/applying-protection-to-presentation/).
