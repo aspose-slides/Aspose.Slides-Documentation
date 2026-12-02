@@ -1,110 +1,124 @@
 ---
-title: Vonal alakzatok hozzáadása prezentációkhoz .NET-ben
+title: Vonalalakzatok hozzáadása prezentációkhoz .NET-ben
 linktitle: Vonal
 type: docs
 weight: 50
-url: /hu/net/Line/
+url: /hu/net/line/
+aliases:
+  - /hu/net/Line/
 keywords:
 - vonal
 - vonal létrehozása
 - vonal hozzáadása
 - egyszerű vonal
-- vonal beállítása
+- vonal konfigurálása
 - vonal testreszabása
-- szaggatott stílus
+- vonalstílus
 - nyílfej
 - PowerPoint
 - prezentáció
 - .NET
 - C#
 - Aspose.Slides
-description: "Ismerje meg a vonalformázás manipulálását PowerPoint prezentációkban az Aspose.Slides for .NET használatával. Fedezze fel a tulajdonságokat, metódusokat és példákat."
+description: "Vízszintes vonalakat és nyilakat adhat hozzá a PowerPoint diához C#-ben az Aspose.Slides for .NET segítségével. Testreszabhatja a vonalvastagságot, a vonalmintákat, a színeket és a nyílfejeket."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides lehetővé teszi, hogy programozott módon vonal alakzatokat adjon hozzá a PowerPoint diákhoz. Ez a cikk bemutatja, hogyan hozhat létre egyszerű vonalat, és hogyan szabhatja testre a vonalat úgy, hogy nyílként jelenjen meg.
-
-Megtanulja, hogyan adjon hozzá vonal alakzatot egy diához, hogyan állítsa be a megjelenését, és hogyan mentse a frissített prezentációt. A példák a gyakorlati vonalformázási beállításokra összpontosítanak, például a stílusra, szélességre, vonalstílusra, nyílfej beállításokra és kitöltőszínre.
+Az Aspose.Slides for .NET lehetővé teszi vonalak rajzolását PowerPoint diákra és formázását C#‑ban. Az alábbi példák ugyanazt a vízszintes vonalat használják, hogy bemutassák a pozíció és a hossz beállítását, valamint hogy a vonal színvonala és nyílfejei hogyan változtatják a megjelenést.
 
 ## **Egyszerű vonal létrehozása**
-Egyszerű vonal hozzáadásához a prezentáció kiválasztott diájához, kövesse az alábbi lépéseket:
 
-- Hozzon létre egy példányt a [Presentation ](https://reference.aspose.com/slides/hu/net/aspose.slides/presentation) osztályból.
-- Szerezze be a dia referenciáját az Index használatával.
-- Adjon hozzá egy vonal típusú AutoShape-et a Shapes objektum által biztosított [AddAutoShape](https://reference.aspose.com/slides/hu/net/aspose.slides/ishapecollection/methods/addautoshape/index) metódussal.
-- Mentse a módosított prezentációt PPTX fájlként.
+Használja az [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) függvényt a [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) típussal egy vonal rajzolásához az első dián. A vonal 50 pont távolságra kezdődik a bal szegélytől, és 150 pont távolságra a tetejétől. 300 pont szélesség és nulla magasság teszi lehetővé, hogy vízszintesen jobbra nyúljon.
 
-Az alább bemutatott példában egy vonalat adtunk hozzá a prezentáció első diájához.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
-// Példányosítsa a PresentationEx osztályt, amely a PPTX fájlt képviseli
-using (Presentation pres = new Presentation())
-{
-    // Szerezze meg az első diát
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Adjon hozzá egy vonal típusú autoshape-et
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    //Write a PPTX-et a lemezre
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-## **Nyíl alakú vonal létrehozása**
-Az Aspose.Slides for .NET lehetővé teszi a fejlesztők számára, hogy néhány vonal tulajdonságát beállítsák, így az vonzóbbá válik. Próbáljuk meg néhány vonal tulajdonságát úgy konfigurálni, hogy nyílként jelenjen meg. Kövesse az alábbi lépéseket:
+## **Nyílformájú vonal létrehozása**
 
-- Hozzon létre egy példányt a [Presentation ](https://reference.aspose.com/slides/hu/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/hu/aspose.slides/)[](http://www.aspose.com/api/net/slides/hu/aspose.slides/).
-- Szerezze be a dia referenciáját az Index használatával.
-- Adjon hozzá egy vonal típusú AutoShape-et a Shapes objektum által biztosított AddAutoShape metódussal.
-- Állítsa be a vonal stílusát az Aspose.Slides for .NET által kínált stílusok egyikére.
-- Állítsa be a vonal szélességét.
-- Állítsa be a vonal [Dash Style](https://reference.aspose.com/slides/hu/net/aspose.slides/linedashstyle) értékét az Aspose.Slides for .NET által kínált stílusok egyikére.
-- Állítsa be a vonal kezdőpontjának [Arrow Head Style](https://reference.aspose.com/slides/hu/net/aspose.slides/linearrowheadstyle) és hosszát.
-- Állítsa be a vonal végpontjának Arrow Head Style és hosszát.
-- Mentse a módosított prezentációt PPTX fájlként.
+Használja a [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) osztályt a vonal stílusozásához és a végpontok önálló beállításához. Ebben a példában egy rövid ovális jelöli a bal végét, míg egy hosszú háromszög alakú nyílfej jobbra mutat. A mángó színű vonal 10 pont vastag, egy vastag csíkot tartalmaz két vékony csík között, valamint egy ismétlődő pont‑vonal‑pont mintát.
 
-```c#
-// Példányosítsa a PresentationEx osztályt, amely a PPTX fájlt képviseli
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // Szerezze meg az első diát
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Adjon hozzá egy vonal típusú autoshape-et
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Alkalmazzon némi formázást a vonalon
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //    //Írja a PPTX-et a lemezre
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
+
+## **Nyílfej szélességek összehasonlítása**
+
+A [Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) a vonal vastagságát pontban állítja be. Minden végén a nyílfej stílusa határozza meg a formát, a hossz a nyíl méretét állítja be a vonal mentén, a szélesség pedig a nyíl méretét a vonal keresztirányában. A [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) és az [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) mindkettő egy előre definiált relatív méretet vesz a [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/)‑ből: `Narrow`, `Medium` vagy `Wide`. Válasszon látható nyílfej stílust minden végén, amelyet formázni szeretne. A `None` esetén a szélesség beállítás nem lesz látható hatással az adott végén.
+
+Ez a példa négy 6 pontos vonalat rajzol közepes hosszú háromszög alakú nyílfejekkel. Csak a nyílfej szélességek változnak. Az utolsó vonal egy keskeny kezdő nyílfejet kombinál egy széles záró nyílfejjel.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+Fentről lefelé a PowerPoint két keskeny nyílfejet, két közepes nyílfejet, két széles nyílfejet, valamint egy bal oldali keskeny nyílfejet egy jobb oldali széles nyílfejjel jelenít meg.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
 
 ## **GYIK**
 
-**Átalakíthatom a normál vonalat csatlakozóvá, hogy „rákapcsolódjon” az alakzatokhoz?**
+**Hogyan biztosíthatom, hogy a vonal a formákkal együtt mozogjon?**
 
-Nem. A normál vonal (egy [AutoShape](https://reference.aspose.com/slides/hu/net/aspose.slides/autoshape/) típusa [Line](https://reference.aspose.com/slides/hu/net/aspose.slides/shapetype/)) nem válik automatikusan csatlakozóvá. Ahhoz, hogy rákapcsolódjon az alakzatokra, használja a dedikált [Connector](https://reference.aspose.com/slides/hu/net/aspose.slides/connector/) típust és a kapcsolódáshoz szükséges [corresponding APIs](/slides/hu/net/connector/) linkeket.
+Használjon egy [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/)-t, és [csatolja a végpontjait a formákhoz](/slides/hu/net/connector/). Egy egyszerű vonal a formák mozgatása közben a helyén marad.
 
-**Mit tegyek, ha egy vonal tulajdonságai a témából öröklődnek, és nehéz meghatározni a végleges értékeket?**
+**Hogyan olvashatom ki a vonal formázását, amikor a PowerPoint a téma beállításait örökli?**
 
-[Olvassa el a hatékony tulajdonságokat](/slides/hu/net/shape-effective-properties/) az [ILineFormatEffectiveData](https://reference.aspose.com/slides/hu/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hu/net/aspose.slides/ilinefillformateffectivedata/) interfészeken keresztül – ezek már figyelembe veszik az öröklődést és a téma stílusait.
+Olvassa el a [hatékony tulajdonságokat](/slides/hu/net/shape-effective-properties/). Az [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) a feloldott vonalbeállításokat adja, az [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) pedig a feloldott kitöltési beállításokat.
 
-**Zárolhatom a vonalat szerkesztés (mozgás, átméretezés) ellen?**
+**Megakadályozhatom a felhasználók számára a vonal mozgatását vagy átméretezését?**
 
-Igen. Az alakzatok [lock objects](https://reference.aspose.com/slides/hu/net/aspose.slides/autoshape/autoshapelock/) biztosítanak, amelyek lehetővé teszik a [szerkesztési műveletek letiltása](/slides/hu/net/applying-protection-to-presentation/).
+Igen. Használja az [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) elemet a [mozgatás, átméretezés vagy mindkettő lezárásához](/slides/hu/net/applying-protection-to-presentation/).

@@ -1,6 +1,6 @@
 ---
-title: Python でプレゼンテーションにライン シェイプを作成する
-linktitle: ライン
+title: Python でプレゼンテーションに線シェイプを追加
+linktitle: 線
 type: docs
 weight: 50
 url: /ja/python-net/line/
@@ -8,105 +8,108 @@ keywords:
 - 線
 - 線の作成
 - 線の追加
-- プレーンな線
-- 線の構成
+- 単純な線
+- 線の設定
 - 線のカスタマイズ
 - 破線スタイル
-- 矢尻
+- 矢じり
 - PowerPoint
-- OpenDocument
 - プレゼンテーション
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via .NET を使用して、PowerPoint および OpenDocument のプレゼンテーションでラインの書式設定を操作する方法を学びます。プロパティ、メソッド、例をご紹介します。"
+description: "Aspose.Slides for Python via .NET を使用して、Python で PowerPoint スライドに水平線と矢印を追加します。線の幅、破線パターン、色、矢じりをカスタマイズできます。"
 ---
-
 ## **概要**
 
-Aspose.Slides for Python via .NET は、スライドにさまざまな種類のシェイプを追加することをサポートしています。このトピックでは、シェイプの操作を開始し、スライドに線を追加します。Aspose.Slides を使用すると、開発者は単純な線だけでなく、装飾的な線もスライドに描画できます。
+Aspose.Slides for Python via .NET を使用すると、PowerPoint スライド上に線を描画し、Python で書式設定できます。以下の例では、同じ水平線を使用して、位置と長さの設定方法、およびストロークと矢じりが外観をどのように変えるかを示します。
 
-## **プレーンな線の作成**
+## **単純な線の作成**
 
-Aspose.Slides を使用して、スライドにプレーンな線をシンプルな区切りまたはコネクタとして追加します。プレゼンテーション内の選択したスライドにプレーンな線を追加するには、以下の手順に従います。
+最初のスライドに線を描画するには、[add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) と [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) を使用します。線は左端から 50 ポイント、上端から 150 ポイントの位置から開始します。幅 300 ポイント、高さ 0 に設定すると、右方向に水平に伸びます。
 
-1. [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) クラスのインスタンスを作成します。
-2. インデックスでスライドへの参照を取得します。
-3. [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/) オブジェクトの `add_auto_shape` メソッドを使用して、`LINE` タイプの [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) を追加します。
-4. プレゼンテーションを PPTX ファイルとして保存します。
-
-以下の例では、プレゼンテーションの最初のスライドに線が追加されています。
-```py
+```python
 import aspose.slides as slides
 
-# Presentation クラスのインスタンスを作成します。
 with slides.Presentation() as presentation:
-
-    # 最初のスライドを取得します。
     slide = presentation.slides[0]
 
-    # タイプ LINE のオートシェイプを追加します。
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # プレゼンテーションを PPTX ファイルとして保存します。
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
-
 
 ## **矢印形状の線の作成**
 
-Aspose.Slides では、線のプロパティを設定して視覚的に魅力的にできます。以下では、線を矢印のように見せるためにいくつかのプロパティを設定します。手順は次のとおりです。
+[line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) を使用して線のスタイルを設定し、端点を個別に設定します。この例では、左端に短い楕円があり、右端に長い三角形の矢じりが右を指しています。マルーン色のストロークは幅 10 ポイントで、2 本の細いストライプの間に太いストライプがあり、破線点線のパターンが繰り返されます。
 
-1. [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) クラスのインスタンスを作成します。
-2. インデックスでスライドへの参照を取得します。
-3. [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/) オブジェクトの `add_auto_shape` メソッドを使用して、`LINE` タイプの [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) を追加します。
-4. [線のスタイル](https://reference.aspose.com/slides/python-net/aspose.slides/linestyle/) を設定します。
-5. 線の幅を設定します。
-6. 線の [破線スタイル](https://reference.aspose.com/slides/python-net/aspose.slides/linedashstyle/) を設定します。
-7. 線の開始点の [矢尻スタイル](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadstyle/) と長さを設定します。
-8. 線の終了点の矢尻スタイルと長さを設定します。
-9. プレゼンテーションを PPTX ファイルとして保存します。
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# PPTX ファイルを表す Presentation クラスのインスタンスを作成します。
 with slides.Presentation() as presentation:
-    # 最初のスライドを取得します。
     slide = presentation.slides[0]
 
-    # タイプ LINE のオートシェイプを追加します。
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # 線の書式設定を適用します。
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # プレゼンテーションを PPTX ファイルとして保存します。
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **矢じり幅の比較**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) は線の太さ（ポイント）を設定します。各端では、矢じりのスタイルが形状を決定し、長さが線に沿ったサイズ、幅が線に対して横方向のサイズを設定します。[begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) と [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) はそれぞれ、[LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/) から事前定義された相対サイズ（`NARROW`、`MEDIUM`、`WIDE`）を取得します。フォーマットしたい各端の表示可能な矢じりスタイルを選択してください。`NONE` を使用すると、その端では幅設定は視覚的に影響しません。
+
+この例では、太さ 6 ポイントの線を 4 本描画し、中央長さの三角形矢じりを使用します。矢じりの幅だけが変わります。最後の線は、狭い開始矢じりと広い終了矢じりを組み合わせています。
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+上から下へ順に、PowerPoint は 2 つの狭い矢じり、2 つの中程度の矢じり、2 つの広い矢じり、そして狭い左矢じりと広い右矢じりの組み合わせを表示します。
+
+![開始および終了矢じりの幅が異なる、同じ太さの水平線 4 本](arrowhead-widths.png)
 
 ## **よくある質問**
 
-**通常の線をコネクタに変換して、シェイプに「スナップ」させることはできますか？**
+**形状が移動したときに線を形状に固定するにはどうすればよいですか？**
 
-いいえ。通常の線（[AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) の [LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) タイプ）は自動的にコネクタにはなりません。シェイプにスナップさせるには、専用の [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) タイプと、接続用の [corresponding APIs](/slides/ja/python-net/connector/) を使用してください。
+[コネクタ](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) を使用し、[端点を形状に接続](/slides/ja/python-net/connector/) します。プレーンラインは形状が移動しても位置が維持されます。
 
-**テーマから継承された線のプロパティが最終値を把握しにくい場合、どうすればよいですか？**
+**線がテーマ設定を継承したときに PowerPoint が表示する線の書式設定を取得するにはどうすればよいですか？**
 
-[有効なプロパティを読む](/slides/ja/python-net/shape-effective-properties/) を [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) クラスを通じて行います—これらはすでに継承およびテーマスタイルを考慮しています。
+[有効なプロパティ](/slides/ja/python-net/shape-effective-properties/) を読み取ります。[ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) で解決されたストローク設定を取得でき、[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) で解決された塗り設定を取得できます。
 
-**線を編集（移動、サイズ変更）できないようにロックできますか？**
+**ユーザーが線を移動またはサイズ変更するのを防げますか？**
 
-はい。シェイプは [ロック オブジェクト](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) を提供し、[編集操作の禁止](/slides/ja/python-net/applying-protection-to-presentation/) を行うことができます。
+はい。[auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) を使用して、[移動、サイズ変更、またはその両方をロック](/slides/ja/python-net/applying-protection-to-presentation/) します。

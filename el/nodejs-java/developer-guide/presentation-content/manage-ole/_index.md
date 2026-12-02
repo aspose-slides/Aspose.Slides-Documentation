@@ -1,12 +1,12 @@
 ---
-title: Διαχείριση OLE σε Παρουσιάσεις χρησιμοποιώντας JavaScript
+title: Διαχείριση Αντικειμένων OLE σε Παρουσιάσεις Χρησιμοποιώντας JavaScript
 linktitle: Διαχείριση OLE
 type: docs
 weight: 40
 url: /el/nodejs-java/manage-ole/
 keywords:
 - Αντικείμενο OLE
-- Σύνδεση & Ενσωμάτωση Αντικειμένων
+- Σύνδεση και Ενσωμάτωση Αντικειμένων
 - προσθήκη OLE
 - ενσωμάτωση OLE
 - προσθήκη αντικειμένου
@@ -26,351 +26,396 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Βελτιστοποιήστε τη διαχείριση αντικειμένων OLE στο PowerPoint και σε αρχεία OpenDocument με το Aspose.Slides για Node.js μέσω Java. Ενσωματώστε, ενημερώστε και εξαγάγετε το περιεχόμενο OLE απρόσκοπτα."
+description: "Ενσωμάτωση αρχείων, σύνδεση βιβλίων εργασίας Excel, ενημέρωση προεπισκοπήσεων OLE και εξαγωγή ενσωματωμένων αρχείων από παρουσιάσεις PowerPoint με Aspose.Slides για Node.js μέσω Java."
 ---
 ## **Εισαγωγή**
 
-{{% alert color="info" title="Note" %}}
+Η σύζευξη και ενσωμάτωση αντικειμένων (OLE) επιτρέπει σε μια διαφάνεια του PowerPoint να περιέχει ένα αντικείμενο που δημιουργήθηκε σε άλλη εφαρμογή, όπως ένα γράφημα από ένα βιβλίο εργασίας του Excel. Ένα ενσωματωμένο αντικείμενο αποθηκεύει τα δεδομένα του στην παρουσίαση. Ένα συνδεδεμένο αντικείμενο αναφέρεται σε εξωτερικό αρχείο.
 
-OLE (Object Linking & Embedding) είναι μια τεχνολογία της Microsoft που επιτρέπει τα δεδομένα και τα αντικείμενα που δημιουργούνται σε μια εφαρμογή να τοποθετούνται σε άλλη εφαρμογή μέσω σύνδεσης ή ενσωμάτωσης. 
-
-{{% /alert %}} 
-
-Θεωρήστε ένα γράφημα που δημιουργήθηκε στο MS Excel. Το γράφημα τοποθετείται στη συνέχεια μέσα σε μια διαφάνεια PowerPoint. Αυτό το γράφημα Excel θεωρείται αντικείμενο OLE. 
-
-- Ένα αντικείμενο OLE μπορεί να εμφανίζεται ως εικονίδιο. Σε αυτή την περίπτωση, όταν κάνετε διπλό‑κλικ στο εικονίδιο, το γράφημα ανοίγει στην συσχετισμένη εφαρμογή (Excel), ή σας ζητείται να επιλέξετε μια εφαρμογή για το άνοιγμα ή την επεξεργασία του αντικειμένου.
-- Ένα αντικείμενο OLE μπορεί να εμφανίζει το πραγματικό του περιεχόμενο, όπως τα δεδομένα ενός γραφήματος. Σε αυτή την περίπτωση, το γράφημα ενεργοποιείται στο PowerPoint, φορτώνει η διεπαφή του γραφήματος, και μπορείτε να τροποποιήσετε τα δεδομένα του γραφήματος μέσα στο PowerPoint.
-
-[Aspose.Slides για Node.js μέσω Java](https://products.aspose.com/slides/nodejs-java/) επιτρέπει την εισαγωγή OLE Objects σε διαφάνειες ως πλαίσια αντικειμένων OLE ([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)).
+Το PowerPoint μπορεί να εμφανίζει το αντικείμενο ως εικονίδιο ή να δείχνει μια προεπισκόπηση του περιεχομένου του. Κάνοντας διπλό κλικ στο αντικείμενο το ενεργοποιεί για επεξεργασία όταν η σχετική εφαρμογή είναι διαθέσιμη. [Aspose.Slides για Node.js μέσω Java](https://products.aspose.com/slides/nodejs-java/) αντιπροσωπεύει τόσο τα ενσωματωμένα όσο και τα συνδεδεμένα αντικείμενα ως ένα [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/).
 
 ## **Προσθήκη Πλαισίων OLE Αντικειμένων σε Διαφάνειες**
 
-Υποθέτοντας ότι έχετε ήδη δημιουργήσει ένα γράφημα στο Microsoft Excel και θέλετε να το ενσωματώσετε σε μια διαφάνεια ως πλαίσιο OLE αντικειμένου χρησιμοποιώντας το Aspose.Slides για Node.js μέσω Java, μπορείτε να το κάνετε ως εξής:
-
-1. Δημιουργήστε μια παρουσία της [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) κλάσης.
-1. Λάβετε την παραπομπή σε μια διαφάνεια μέσω του δείκτη της.
-1. Διαβάστε το αρχείο Excel ως πίνακα byte.
-1. Προσθέστε το [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) στη διαφάνεια περιλαμβάνοντας τον πίνακα byte και άλλες πληροφορίες για το αντικείμενο OLE.
-1. Γράψτε την τροποποιημένη παρουσία ως αρχείο PPTX.
-
-Στο παρακάτω παράδειγμα, προσθέσαμε ένα γράφημα από αρχείο Excel σε μια διαφάνεια ως πλαίσιο OLE αντικειμένου χρησιμοποιώντας το Aspose.Slides για Node.js μέσω Java.
-**Σημείωση** ότι ο κατασκευαστής [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo) δέχεται μια επέκταση ενσωματώσιμου αντικειμένου ως δεύτερη παράμετρο. Αυτή η επέκταση επιτρέπει στο PowerPoint να ερμηνεύσει σωστά τον τύπο αρχείου και να επιλέξει τη σωστή εφαρμογή για το άνοιγμα του αντικειμένου OLE.
+Για την ενσωμάτωση ενός βιβλίου εργασίας Excel με γράφημα, περάστε τα bytes του βιβλίου εργασίας και την επέκταση `xlsx` στο [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/). Η επέκταση καθορίζει τον τύπο του αρχείου ώστε το PowerPoint να μπορεί να επιλέξει την σχετική εφαρμογή. Σε αυτό το παράδειγμα, το [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) τοποθετεί το βιβλίο εργασίας στην πρώτη διαφάνεια και προσαρμόζει το μέγεθος του πλαισίου ώστε να καλύπτει τη διαφάνεια.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ### **Προσθήκη Συνδεδεμένων Πλαισίων OLE Αντικειμένων**
 
-Το Aspose.Slides για Node.js μέσω Java επιτρέπει να προσθέσετε ένα [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) χωρίς την ενσωμάτωση δεδομένων, μόνο με σύνδεσμο προς το αρχείο.
-
-Αυτός ο κώδικας JavaScript δείχνει πώς να προσθέσετε ένα [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) με ένα συνδεδεμένο αρχείο Excel σε μια διαφάνεια:
+Η συνδεδεμένη υπερφόρτωση του [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) δέχεται έναν αναγνωριστικό κλάσης OLE και τη διαδρομή του πηγαίου αρχείου. Εδώ, το `Excel.Sheet.12` αναγνωρίζει ένα βιβλίο εργασίας Excel. Το παράδειγμα τοποθετεί ένα πλαίσιο 200 × 150 σημείων 20 σημεία από τα άνω και αριστερά άκρα της πρώτης διαφάνειας. Το βιβλίο εργασίας πρέπει να παραμένει προσβάσιμο στη αποθηκευμένη διαδρομή ώστε το PowerPoint να το ανοίξει.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const path = require("path");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-// Προσθήκη πλαισίου OLE αντικειμένου με συνδεδεμένο αρχείο Excel.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Πρόσβαση σε Πλαίσια OLE Αντικειμένων**
 
-Αν ένα αντικείμενο OLE είναι ήδη ενσωματωμένο σε μια διαφάνεια, μπορείτε εύκολα να το βρείτε ή να το προσπελάσετε με τον εξής τρόπο:
-
-1. Φορτώστε μια παρουσία με το ενσωματωμένο αντικείμενο OLE δημιουργώντας μια παρουσία της [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) κλάσης.
-2. Λάβετε την παραπομπή της διαφάνειας χρησιμοποιώντας τον δείκτη της.
-3. Προσπελάστε το σχήμα [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame). Στο παράδειγμά μας, χρησιμοποιήσαμε το προηγουμένως δημιουργημένο PPTX που έχει μόνο ένα σχήμα στην πρώτη διαφάνεια.
-4. Μόλις προσπελαστεί το πλαίσιο OLE αντικειμένου, μπορείτε να εκτελέσετε οποιαδήποτε λειτουργία σε αυτό.
-
-Στο παρακάτω παράδειγμα, ένα πλαίσιο OLE αντικειμένου (αντικείμενο γραφήματος Excel ενσωματωμένο σε διαφάνεια) και τα δεδομένα αρχείου του προσπελαύνονται.
+Χρησιμοποιήστε το [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) για να διαβάσετε το αρχείο που αποθηκεύεται σε ένα ενσωματωμένο πλαίσιο OLE. Αυτό το παράδειγμα ελέγχει το πρώτο σχήμα στην πρώτη διαφάνεια και εκτυπώνει την επέκταση του αρχείου και τον αριθμό των bytes όταν τα ενσωματωμένα δεδομένα είναι διαθέσιμα.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // Λάβετε τα ενσωματωμένα δεδομένα αρχείου.
-    var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // Λάβετε την επέκταση του ενσωματωμένου αρχείου.
-    var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Πρόσβαση σε Ιδιότητες Συνδεδεμένων Πλαισίων OLE Αντικειμένων**
+### **Πρόσβαση σε Ιδιότητες Συνδεδεμένου Πλαισίου OLE Αντικειμένου**
 
-Το Aspose.Slides επιτρέπει την πρόσβαση στις ιδιότητες των συνδεδεμένων πλαισίων OLE αντικειμένων.
-
-Αυτός ο κώδικας JavaScript δείχνει πώς να ελέγξετε αν ένα αντικείμενο OLE είναι συνδεδεμένο και στη συνέχεια να αποκτήσετε τη διαδρομή του συνδεδεμένου αρχείου:
+Για ένα συνδεδεμένο πλαίσιο, το [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) επιστρέφει true και το [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) εντοπίζει το πηγαίο αρχείο. Το παράδειγμα εκτυπώνει την αποθηκευμένη διαδρομή για το πρώτο σχήμα στην πρώτη διαφάνεια. Μια παρουσίαση PPT μπορεί επίσης να αποθηκεύσει σχετική διαδρομή, την οποία το παράδειγμα διαβάζει με το [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) και την εκτυπώνει όταν είναι διαθέσιμη.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // Ελέγξτε εάν το αντικείμενο OLE είναι συνδεδεμένο.
-    if (oleFrame.isObjectLink()) {
-        // Εκτυπώστε τη πλήρη διαδρομή προς το συνδεδεμένο αρχείο.
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // Εκτυπώστε τη σχετική διαδρομή προς το συνδεδεμένο αρχείο αν υπάρχει.
-        // Μόνο οι παρουσιάσεις PPT μπορούν να περιέχουν τη σχετική διαδρομή.
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Αλλαγή Δεδομένων OLE Αντικειμένου**
 
 {{% alert color="info" title="Note" %}}
-
-Σε αυτήν την ενότητα, το παρακάτω παράδειγμα κώδικα χρησιμοποιεί το [Aspose.Cells for Java](https://docs.aspose.com/cells/java/).
-
+Αυτό το παράδειγμα χρησιμοποιεί το [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) για να επεξεργαστεί το ενσωματωμένο βιβλίο εργασίας. Τοποθετήστε το JAR του Aspose.Cells στον φάκελο εργασίας ως `aspose-cells.jar` ώστε το παράδειγμα να μπορεί να το προσθέσει στο classpath πριν φορτώσει το Aspose.Slides.
 {{% /alert %}}
 
-Αν ένα αντικείμενο OLE είναι ήδη ενσωματωμένο σε μια διαφάνεια, μπορείτε εύκολα να το προσπελάσετε και να τροποποιήσετε τα δεδομένα του με τον εξής τρόπο:
-
-1. Φορτώστε μια παρουσία με το ενσωματωμένο αντικείμενο OLE δημιουργώντας μια παρουσία της [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) κλάσης.
-2. Λάβετε την παραπομπή της διαφάνειας μέσω του δείκτη της. 
-3. Προσπελάστε το σχήμα του πλαισίου OLE αντικειμένου. Στο παράδειγμά μας, χρησιμοποιήσαμε το προηγουμένως δημιουργημένο PPTX που έχει ένα σχήμα στην πρώτη διαφάνεια.
-4. Μόλις προσπελαστεί το πλαίσιο OLE αντικειμένου, μπορείτε να εκτελέσετε οποιαδήποτε λειτουργία σε αυτό.
-5. Δημιουργήστε ένα αντικείμενο `Workbook` και προσπελάστε τα δεδομένα OLE.
-6. Προσπελάστε το επιθυμητό `Worksheet` και τροποποιήστε τα δεδομένα.
-7. Αποθηκεύστε το ενημερωμένο `Workbook` σε ροή.
-8. Αλλάξτε τα δεδομένα του αντικειμένου OLE από τη ροή.
-
-Στο παρακάτω παράδειγμα, ένα πλαίσιο OLE αντικειμένου (αντικείμενο γραφήματος Excel ενσωματωμένο σε διαφάνεια) προσπελάζεται και τα δεδομένα αρχείου του τροποποιούνται για ενημέρωση των δεδομένων του γραφήματος.
+Το παράδειγμα αναμένει ένα ενσωματωμένο βιβλίο εργασίας XLSX στο πρώτο σχήμα της πρώτης διαφάνειας. Ανοίγει το βιβλίο εργασίας από τη μνήμη, γράφει μια ετικέτα και τρεις τιμές στα κελιά E1:E4 του πρώτου φύλλου, και αποθηκεύει το βιβλίο εργασίας ξανά στη μνήμη σε μορφή XLSX. Το [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) αντικαθιστά τα δεδομένα που αποθηκεύονται στο πλαίσιο ώστε τα επεξεργασμένα κελιά να είναι διαθέσιμα όταν το ενσωματωμένο βιβλίο εργασίας ανοίξει.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
 const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    var embeddedData = Array.from(oleFrame.getEmbeddedData().getEmbeddedFileData());
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", java.newArray("byte", embeddedData));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // Διαβάστε τα δεδομένα του αντικειμένου OLE ως αντικείμενο Workbook.
-    var workbook = java.newInstanceSync("com.aspose.cells.Workbook", oleStream);
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Τροποποιήστε τα δεδομένα του Workbook.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    var fileOptions = java.newInstanceSync("com.aspose.cells.OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
-
-    // Αλλάξτε τα δεδομένα του αντικειμένου πλαισίου OLE.
-    var newFileData = java.newArray("byte", Array.from(newOleStream.toByteArray()));
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newFileData, oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
 
 ## **Ενσωμάτωση Άλλων Τύπων Αρχείων σε Διαφάνειες**
 
-Εκτός από γραφήματα Excel, το Aspose.Slides για Node.js μέσω Java επιτρέπει την ενσωμάτωση άλλων τύπων αρχείων σε διαφάνειες. Για παράδειγμα, μπορείτε να εισάγετε HTML, PDF και ZIP αρχεία ως αντικείμενα. Όταν ο χρήστης κάνει διπλό‑κλικ στο ενσωματωμένο αντικείμενο, αυτό ανοίγει αυτόματα στο σχετικό πρόγραμμα, ή ο χρήστης καλείται να επιλέξει το κατάλληλο πρόγραμμα για το άνοιγμα του.
-
-Αυτός ο κώδικας JavaScript δείχνει πώς να ενσωματώσετε HTML και ZIP σε μια διαφάνεια:
+Μπορείτε επίσης να ενσωματώσετε έγγραφα HTML, PDF και αρχεία ZIP. Αυτό το παράδειγμα χρησιμοποιεί το [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) για να τοποθετήσει ένα έγγραφο HTML και ένα αρχείο ZIP σε ξεχωριστά πλαίσια στην πρώτη διαφάνεια. Καλέστε το [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) με `true` για να εμφανίσετε κάθε αρχείο ως εικονίδιο που ο αναγνώστης μπορεί να κάνει διπλό κλικ για να ανοίξει σε μια σχετική εφαρμογή.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Ορισμός Τύπων Αρχείων για Ενσωματωμένα Αντικείμενα**
 
-Κατά την εργασία με παρουσιάσεις, μπορεί να χρειαστεί να αντικαταστήσετε παλιά αντικείμενα OLE με καινούρια ή να αντικαταστήσετε ένα μη υποστηριζόμενο αντικείμενο OLE με ένα υποστηριζόμενο. Το Aspose.Slides για Node.js μέσω Java επιτρέπει τον ορισμό του τύπου αρχείου για ένα ενσωματωμένο αντικείμενο, επιτρέποντας την ενημέρωση των δεδομένων του πλαισίου OLE ή της επέκτασής του.
-
-Αυτός ο κώδικας JavaScript δείχνει πώς να ορίσετε τον τύπο αρχείου για ένα ενσωματωμένο αντικείμενο OLE σε `zip`:
+Η επέκταση στο [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) περιγράφει τη μορφή των παρεχόμενων bytes. Εάν το πρώτο σχήμα στην πρώτη διαφάνεια περιέχει ήδη ένα αρχείο ZIP με λάθος επέκταση, χρησιμοποιήστε το [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) για να διορθώσετε τον τύπο του. Το παράδειγμα εκτυπώνει την τρέχουσα επέκταση και αποθηκεύει τα ίδια bytes του αρχείου με την επέκταση `zip`.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-console.log("Current embedded file extension is:", fileExtension);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-// Αλλάξτε τον τύπο αρχείου σε ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Ορισμός Εικόνων Εικονιδίων και Τίτλων για Ενσωματωμένα Αντικείμενα**
 
-Μετά την ενσωμάτωση ενός αντικειμένου OLE, προστίθεται αυτόματα μια προεπισκόπηση που αποτελείται από μια εικόνα εικονιδίου. Αυτή η προεπισκόπηση είναι ό,τι βλέπουν οι χρήστες πριν προσπελάσουν ή ανοίξουν το αντικείμενο OLE. Αν θέλετε να χρησιμοποιήσετε μια συγκεκριμένη εικόνα και κείμενο ως στοιχεία στην προεπισκόπηση, μπορείτε να ορίσετε την εικόνα εικονιδίου και τον τίτλο χρησιμοποιώντας το Aspose.Slides για Node.js μέσω Java.
-
-Αυτός ο κώδικας JavaScript δείχνει πώς να ορίσετε την εικόνα εικονιδίου και τον τίτλο για ένα ενσωματωμένο αντικείμενο:
+Για να προσαρμόσετε το εικονίδιο ενός ενσωματωμένου αντικειμένου, αντιστοιχίστε μια εικόνα από τη συλλογή εικόνων της παρουσίασης μέσω της μορφής εικόνας που επιστρέφει το [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) και θέστε τη λεζάντα με το [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). Το παράδειγμα χρησιμοποιεί μια εικόνα PNG για το πρώτο σχήμα στην πρώτη διαφάνεια και καλεί το [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) με `true` για να εμφανίσει το εικονίδιο και τη λεζάντα.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// Προσθήκη εικόνας στους πόρους της παρουσίασης.
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// Ορισμός τίτλου και εικόνας για την προεπισκόπηση OLE.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Αποτροπή Αλλαγής Μεγέθους και Θέσης Πλαισίου OLE Αντικειμένου**
 
-Αφού προσθέσετε ένα συνδεδεμένο αντικείμενο OLE σε μια διαφάνεια παρουσίασης, όταν ανοίγετε την παρουσίαση στο PowerPoint, ίσως δείτε ένα μήνυμα που σας ζητά να ενημερώσετε τους συνδέσμους. Το κλικ στο κουμπί "Update Links" μπορεί να αλλάξει το μέγεθος και τη θέση του πλαισίου OLE αντικειμένου επειδή το PowerPoint ενημερώνει τα δεδομένα από το συνδεδεμένο αντικείμενο OLE και ανανεώνει την προεπισκόπηση του αντικειμένου. Για να αποτρέψετε το PowerPoint από το να ζητά την ενημέρωση των δεδομένων του αντικειμένου, καλέστε τη μέθοδο [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) της κλάσης [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) με `false`:
+Όταν το PowerPoint ανανεώνει την προεπισκόπηση ενός συνδεδεμένου αντικειμένου, το πλαίσιο μπορεί να μετακινηθεί ή να αλλάξει μέγεθος. Καλέστε το [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) με `false` για να ζητήσετε χειροκίνητες ενημερώσεις για αυτόν τον σύνδεσμο. Το παράδειγμα εφαρμόζει αυτή τη ρύθμιση στο πρώτο σχήμα της πρώτης διαφάνειας όταν πρόκειται για ένα συνδεδεμένο πλαίσιο OLE.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Εξαγωγή Ενσωματωμένων Αρχείων**
 
-Το Aspose.Slides για Node.js μέσω Java επιτρέπει την εξαγωγή των αρχείων που είναι ενσωματωμένα σε διαφάνειες ως αντικείμενα OLE με τον ακόλουθο τρόπο:
-
-1. Δημιουργήστε μια παρουσία της κλάσης [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) που περιέχει τα αντικείμενα OLE που θέλετε να εξάγετε.
-2. Διασχίστε όλα τα σχήματα στην παρουσία και προσπελάστε τα σχήματα [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe).
-3. Προσπελάστε τα δεδομένα των ενσωματωμένων αρχείων από τα πλαίσια OLE αντικειμένων και γράψτε τα στο δίσκο.
-
-Αυτός ο κώδικας JavaScript δείχνει πώς να εξαγάγετε αρχεία ενσωματωμένα σε μια διαφάνεια ως αντικείμενα OLE:
+Διαβάστε το [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) για να εξάγετε τα αρχικά bytes και το [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) για να ονομάσετε το αποτέλεσμα. Αυτό το παράδειγμα εξετάει τα σχήματα ανώτερου επιπέδου στην πρώτη διαφάνεια, παραλείπει τα συνδεδεμένα αντικείμενα και γράφει κάθε ενσωματωμένο αρχείο στον τρέχοντα φάκελο. Ο δείκτης σχήματος διακρίνει αρχεία με την ίδια επέκταση.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
 
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
 
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
     }
-}
 
-presentation.dispose();
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Λίστα Ενσωματωμένων και Συνδεδεμένων Αντικειμένων OLE**
+
+Η μέθοδος [getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) εντοπίζει τον τύπο αντικειμένου OLE που συσχετίζεται με μια εφαρμογή. Για παράδειγμα, το `Word.Document.12` αναγνωρίζει ένα έγγραφο Word. Η επέκταση του ενσωματωμένου αρχείου είναι μια ξεχωριστή τιμή. Το ProgID από μόνο του δεν μπορεί να επιβεβαιώσει τη μορφή ή την εγκυρότητα των αποθηκευμένων δεδομένων.
+
+Το παράδειγμα ελέγχει κάθε διαφάνεια στο `sample.pptx` και ακολουθεί το [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) σε ένθετες ομάδες. Για κάθε [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/), εκτυπώνει τον αριθμό της διαφάνειας, το [shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName), το [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) και το αρχικό ProgID. Ένα άγνωστο ProgID εμφανίζεται όπως είναι αποθηκευμένο. Ένα κενό ProgID αφήνει την τελευταία στήλη κενή. Το παράδειγμα διαβάζει μόνο μεταδεδομένα, χωρίς εξαγωγή, άνοιγμα ή ενεργοποίηση του περιεχομένου OLE.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
+
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Συχνές Ερωτήσεις**
 
-**Θα αποδοθεί το περιεχόμενο OLE κατά την εξαγωγή των διαφανειών σε PDF/εικόνες;**
+**Τι εμφανίζεται όταν εξάγω ένα αντικείμενο OLE σε PDF ή εικόνα;**
 
-Αυτό που είναι ορατό στη διαφάνεια αποδίδεται — το εικονίδιο/εικόνα υποκατάστασης (προεπισκόπηση). Το «ζωντανό» περιεχόμενο OLE δεν εκτελείται κατά τη διαδικασία απόδοσης. Αν χρειάζεται, ορίστε τη δική σας εικόνα προεπισκόπησης για να εξασφαλίσετε την αναμενόμενη εμφάνιση στο εξαχθέν PDF.
+Η εξαγωγή εμφανίζει το εικονίδιο ή την εικόνα προεπισκόπησης που είναι ορατή στη διαφάνεια. Για να ελέγξετε την εμφάνισή του, ορίστε μια προσαρμοσμένη προεπισκόπηση πριν την εξαγωγή. Για να συμπεριλάβετε το ενσωματωμένο αρχείο ως συνημμένο PDF, καλέστε το [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) με `true`. Αυτή η επιλογή είναι απενεργοποιημένη από προεπιλογή. Δείτε το [Διατήρηση Ενσωματωμένων Αρχείων OLE ως Συνημμένα PDF](/slides/el/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Για να διατηρήσετε επίσης το ενσωματωμένο αρχείο ως συνημμένο PDF, καλέστε το [setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) με `true`. Αυτή η επιλογή είναι απενεργοποιημένη από προεπιλογή. Για ένα παράδειγμα και οδηγίες για τον έλεγχο του συνημμένου, δείτε [Preserve Embedded OLE Files as PDF Attachments](/slides/el/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Πώς μπορώ να αποτρέψω τυχαίες αλλαγές σε ένα πλαίσιο OLE στο PowerPoint;**
 
-**Πώς μπορείτε να κλειδώσετε ένα αντικείμενο OLE σε μια διαφάνεια ώστε οι χρήστες να μην μπορούν να το μετακινήσουν/επεξεργαστούν στο PowerPoint;**
+Εφαρμόστε τα [κλειδώματα επιπέδου σχήματος](/slides/el/nodejs-java/applying-protection-to-presentation/) για να περιορίσετε ενέργειες όπως η μετακίνηση ή η αλλαγή μεγέθους του πλαισίου.
 
-Κλειδώστε το σχήμα: το Aspose.Slides παρέχει κλειδώματα σε επίπεδο σχήματος. Αυτό δεν είναι κρυπτογράφηση, αλλά αποτρέπει αποτελεσματικά τυχαίες τροποποιήσεις και μετακινήσεις.
+**Γιατί ένα συνδεδεμένο αντικείμενο Excel μετακινείται ή αλλάζει μέγεθος όταν ανοίγω την παρουσίαση;**
 
-**Θα διατηρηθούν οι σχετικοί δρόμοι για τα συνδεδεμένα OLE αντικείμενα στο φορμάτ PPTX;**
+Το PowerPoint μπορεί να ανανεώσει την προεπισκόπηση χρησιμοποιώντας τις διαστάσεις της περιοχής του συνδεδεμένου φύλλου εργασίας. Για να διατηρηθούν οι διαστάσεις σταθερές, προσαρμόστε το πλαίσιο στην περιοχή ή κλιμακώστε την περιοχή σε ένα σταθερό πλαίσιο και παρέχετε μια αντίστοιχη προεπισκόπηση. Δείτε τη [Λύση για την Αλλαγή Μεγέθους Φύλλου Εργασίας](/slides/el/nodejs-java/working-solution-for-worksheet-resizing/).
 
-Στο PPTX, οι πληροφορίες «σχετικού δρόμου» δεν είναι διαθέσιμες — μόνο η πλήρης διαδρομή. Οι σχετικοί δρόμοι υπάρχουν μόνο στο παλαιότερο φορμάτ PPT. Για φορητότητα, προτιμήστε αξιόπιστες απόλυτες διαδρομές/πρόσβαση μέσω URI ή ενσωμάτωση.
+**Μπορεί μια παρουσίαση PPTX να αποθηκεύσει σχετική διαδρομή για ένα συνδεδεμένο αντικείμενο OLE;**
+
+Η σχετική διαδρομή είναι διαθέσιμη μόνο στην παλαιότερη μορφή PPT. Για PPTX, χρησιμοποιήστε πλήρη διαδρομή που οι παραλήπτες μπορούν να έχουν πρόσβαση ή ενσωματώστε το αρχείο στην παρουσίαση.

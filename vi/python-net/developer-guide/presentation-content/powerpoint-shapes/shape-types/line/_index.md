@@ -1,111 +1,107 @@
 ---
-title: Tạo hình dạng đường trong bản trình chiếu với Python
-linktitle: Đường
+title: "Thêm các Hình dạng Đường vào Bản trình chiếu trong Python"
+linktitle: "Đường"
 type: docs
 weight: 50
 url: /vi/python-net/line/
 keywords:
-- đường
-- tạo đường
-- thêm đường
-- đường thẳng đơn giản
-- cấu hình đường
-- tùy chỉnh đường
-- kiểu gạch
-- đầu mũi tên
-- PowerPoint
-- OpenDocument
-- bản trình chiếu
-- Python
-- Aspose.Slides
-description: "Tìm hiểu cách thao tác định dạng đường trong các bản trình chiếu PowerPoint và OpenDocument với Aspose.Slides cho Python qua .NET. Khám phá các thuộc tính, phương thức và ví dụ."
+- "đường"
+- "tạo đường"
+- "thêm đường"
+- "đường thẳng đơn"
+- "định dạng đường"
+- "tùy chỉnh đường"
+- "kiểu gạch đứt"
+- "mũi tên"
+- "PowerPoint"
+- "bản trình chiếu"
+- "Python"
+- "Aspose.Slides"
+description: "Thêm các đường ngang và mũi tên vào các slide PowerPoint trong Python bằng Aspose.Slides for Python via .NET. Tùy chỉnh độ rộng đường, mẫu gạch, màu sắc và mũi tên."
 ---
 ## **Tổng quan**
+Aspose.Slides for Python via .NET cho phép bạn vẽ các đường trên các slide PowerPoint và định dạng chúng trong Python. Các ví dụ dưới đây sử dụng cùng một đường ngang để hiển thị cách thiết lập vị trí và độ dài của nó và cách nét vẽ và mũi tên thay đổi giao diện.
 
-Aspose.Slides for Python qua .NET hỗ trợ thêm các loại hình dạng khác nhau vào các slide. Trong chủ đề này, chúng ta sẽ bắt đầu làm việc với các hình dạng bằng cách thêm các đường vào các slide. Sử dụng Aspose.Slides, các nhà phát triển không chỉ có thể tạo các đường đơn giản, mà còn có thể vẽ một số đường phức tạp trên các slide.
+## **Tạo Đường Thẳng Đơn**
+Sử dụng [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) với [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) để vẽ một đường trên slide đầu tiên. Đường bắt đầu cách mép trái 50 điểm và cách mép trên 150 điểm. Độ rộng 300 điểm và chiều cao bằng không làm cho nó kéo dài theo chiều ngang sang phải.
 
-## **Tạo Đường Thẳng Đơn Giản**
-
-Sử dụng Aspose.Slides để thêm một đường thẳng đơn giản vào slide như một dấu phân cách hoặc kết nối. Để thêm một đường thẳng đơn giản vào slide được chọn trong bản trình chiếu, thực hiện các bước sau:
-
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/python-net/aspose.slides/presentation/) .
-1. Lấy tham chiếu đến slide theo chỉ mục.
-1. Thêm một [AutoShape](https://reference.aspose.com/slides/vi/python-net/aspose.slides/autoshape/) có loại `LINE` bằng cách sử dụng phương thức `add_auto_shape` trên đối tượng [ShapeCollection](https://reference.aspose.com/slides/vi/python-net/aspose.slides/shapecollection/) .
-1. Lưu bản trình chiếu dưới dạng tệp PPTX.
-
-Trong ví dụ bên dưới, một đường đã được thêm vào slide đầu tiên của bản trình chiếu.
-
-```py
+```python
 import aspose.slides as slides
 
-# Tạo một thể hiện của lớp Presentation.
 with slides.Presentation() as presentation:
-
-    # Lấy slide đầu tiên.
     slide = presentation.slides[0]
 
-    # Thêm một auto shape loại LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Lưu bản trình chiếu dưới dạng tệp PPTX.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
 ## **Tạo Đường Dạng Mũi Tên**
+Sử dụng [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) để định dạng đường và thiết lập các điểm cuối một cách độc lập. Trong ví dụ này, một hình bầu dục ngắn đánh dấu đầu bên trái và một mũi tên tam giác dài chỉ về phía bên phải. Đường viền màu nâu đỏ có độ rộng 10 điểm, với một dải dày nằm giữa hai dải mỏng và một mẫu dash-dot lặp lại.
 
-Aspose.Slides cho phép bạn cấu hình các thuộc tính của đường để chúng trở nên hấp dẫn hơn về mặt hình ảnh. Dưới đây, chúng tôi cấu hình một vài thuộc tính của đường để làm cho nó trông giống như một mũi tên. Thực hiện các bước sau:
-
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/python-net/aspose.slides/presentation/) .
-1. Lấy tham chiếu đến slide theo chỉ mục.
-1. Thêm một [AutoShape](https://reference.aspose.com/slides/vi/python-net/aspose.slides/autoshape/) có loại `LINE` bằng cách sử dụng phương thức `add_auto_shape` trên đối tượng [ShapeCollection](https://reference.aspose.com/slides/vi/python-net/aspose.slides/shapecollection/) .
-1. Đặt [line style](https://reference.aspose.com/slides/vi/python-net/aspose.slides/linestyle/) .
-1. Đặt độ rộng của đường.
-1. Đặt [dash style](https://reference.aspose.com/slides/vi/python-net/aspose.slides/linedashstyle/) cho đường.
-1. Đặt [arrowhead style](https://reference.aspose.com/slides/vi/python-net/aspose.slides/linearrowheadstyle/) và độ dài cho điểm bắt đầu của đường.
-1. Đặt [arrowhead style](https://reference.aspose.com/slides/vi/python-net/aspose.slides/linearrowheadstyle/) và độ dài cho điểm kết thúc của đường.
-1. Lưu bản trình chiếu dưới dạng tệp PPTX.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Tạo một thể hiện của lớp Presentation đại diện cho tệp PPTX.
 with slides.Presentation() as presentation:
-    # Lấy slide đầu tiên.
     slide = presentation.slides[0]
 
-    # Thêm một auto shape loại LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Áp dụng định dạng cho đường.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Lưu bản trình chiếu dưới dạng tệp PPTX.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **FAQ**
+## **So sánh Độ Rộng Mũi Tên**
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) đặt độ dày của đường tính bằng điểm. Ở mỗi đầu, kiểu mũi tên xác định hình dạng, độ dài đặt kích thước của nó dọc theo đường, và độ rộng đặt kích thước của nó ngang qua đường. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) và [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) mỗi cái lấy một kích thước tương đối được định trước từ [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM`, hoặc `WIDE`. Chọn một kiểu mũi tên có thể nhìn thấy ở mỗi đầu mà bạn muốn định dạng. Với `NONE`, cài đặt độ rộng không có tác dụng nhìn thấy ở đầu đó.
 
-**Tôi có thể chuyển một đường thường thành kết nối để nó "bám" vào các hình dạng không?**
+Ví dụ này vẽ bốn đường 6 điểm với mũi tên tam giác độ dài trung bình. Chỉ độ rộng của mũi tên thay đổi. Đường cuối cùng kết hợp một mũi tên bắt đầu hẹp với một mũi tên kết thúc rộng.
 
-Không. Một đường thường (một [AutoShape](https://reference.aspose.com/slides/vi/python-net/aspose.slides/autoshape/) có loại [LINE](https://reference.aspose.com/slides/vi/python-net/aspose.slides/shapetype/)) không tự động trở thành một connector. Để làm cho nó bám vào các hình dạng, hãy sử dụng loại [Connector](https://reference.aspose.com/slides/vi/python-net/aspose.slides/connector/) chuyên dụng và các [corresponding APIs](/slides/vi/python-net/connector/) cho việc kết nối.
+```python
+import aspose.slides as slides
 
-**Tôi nên làm gì nếu các thuộc tính của đường được kế thừa từ chủ đề và khó xác định giá trị cuối cùng?**
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
 
-[Đọc các thuộc tính hiệu quả](/slides/vi/python-net/shape-effective-properties/) thông qua các lớp [ILineFormatEffectiveData](https://reference.aspose.com/slides/vi/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/vi/python-net/aspose.slides/ilinefillformateffectivedata/) — chúng đã tính đến việc kế thừa và kiểu chủ đề.
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
 
-**Tôi có thể khóa một đường để ngăn chỉnh sửa (di chuyển, thay đổi kích thước) không?**
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
 
-Có. Các hình dạng cung cấp [lock objects](https://reference.aspose.com/slides/vi/python-net/aspose.slides/autoshape/auto_shape_lock/) cho phép bạn [disallow editing operations](/slides/vi/python-net/applying-protection-to-presentation/).
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Từ trên xuống dưới, PowerPoint hiển thị hai mũi tên hẹp, hai mũi tên trung bình, hai mũi tên rộng, và một mũi tên trái hẹp kèm theo một mũi tên phải rộng.
+
+![Bốn đường ngang có độ dày bằng nhau với các độ rộng mũi tên bắt đầu và kết thúc khác nhau](arrowhead-widths.png)
+
+## **Câu hỏi thường gặp**
+**Làm sao tôi có thể giữ cho một đường luôn gắn vào các hình khi chúng di chuyển?**
+Sử dụng một [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) và [gắn các điểm cuối của nó vào các hình](/slides/vi/python-net/connector/). Một đường thẳng đơn sẽ giữ nguyên vị trí khi các hình di chuyển.
+
+**Làm sao tôi có thể đọc định dạng đường mà PowerPoint hiển thị khi một đường kế thừa cài đặt theme?**
+Đọc [các thuộc tính hiệu quả](/slides/vi/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) cung cấp cho bạn các cài đặt nét vẽ đã được giải quyết, và [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) cung cấp cho bạn các cài đặt đổ màu đã được giải quyết.
+
+**Tôi có thể ngăn người dùng di chuyển hoặc thay đổi kích thước một đường không?**
+Đúng. Sử dụng [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) để [khóa việc di chuyển, thay đổi kích thước, hoặc cả hai](/slides/vi/python-net/applying-protection-to-presentation/).

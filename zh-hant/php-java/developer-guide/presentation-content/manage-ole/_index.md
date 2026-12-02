@@ -1,326 +1,457 @@
 ---
-title: 使用 PHP 在簡報中管理 OLE
+title: 使用 PHP 管理投影片中的 OLE 物件
 linktitle: 管理 OLE
 type: docs
 weight: 40
 url: /zh-hant/php-java/manage-ole/
 keywords:
 - OLE 物件
-- 物件鏈結與嵌入
+- 物件連結與嵌入
 - 新增 OLE
 - 嵌入 OLE
-- 新增 物件
-- 嵌入 物件
-- 新增 檔案
-- 嵌入 檔案
-- 已連結 物件
-- 已連結 檔案
+- 新增物件
+- 嵌入物件
+- 新增檔案
+- 嵌入檔案
+- 鏈結物件
+- 鏈結檔案
 - 變更 OLE
 - OLE 圖示
 - OLE 標題
-- 擷取 OLE
-- 擷取 物件
-- 擷取 檔案
+- 提取 OLE
+- 提取物件
+- 提取檔案
 - PowerPoint
-- 簡報
+- 投影片
 - PHP
 - Aspose.Slides
-description: "使用 Aspose.Slides for PHP via Java，優化 PowerPoint 與 OpenDocument 檔案中的 OLE 物件管理。輕鬆嵌入、更新與匯出 OLE 內容。"
+description: "使用 Aspose.Slides for PHP via Java，將檔案嵌入、鏈結 Excel 活頁簿、更新 OLE 預覽，並從 PowerPoint 投影片中提取嵌入的檔案。"
 ---
 ## **簡介**
 
-{{% alert color="info" title="Note" %}}
-OLE（Object Linking & Embedding）是微軟技術，可讓在一個應用程式中建立的資料和物件透過鏈結或嵌入方式放入另一個應用程式中。 
-{{% /alert %}} 
+Object Linking and Embedding (OLE) 允許 PowerPoint 投影片包含來自其他應用程式所建立的物件，例如來自 Excel 活頁簿的圖表。嵌入式物件會將其資料儲存在投影片中。鏈結式物件則指向外部檔案。
 
-考慮在 Microsoft Excel 中建立的圖表。該圖表接著被放入 PowerPoint 投影片中。此 Excel 圖表即被視為 OLE 物件。 
+PowerPoint 可以將物件顯示為圖示或顯示其內容的預覽。雙擊物件時，如果相關應用程式可用，會啟用編輯。 [Aspose.Slides for PHP via Java](https://products.aspose.com/slides/php-java/) 將嵌入和鏈結的物件皆表示為 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/)。
 
-- OLE 物件可能以圖示形式顯示。此時，當您雙擊圖示時，圖表會在其關聯的應用程式 (Excel) 中開啟，或系統會要求您選擇應用程式來開啟或編輯該物件。  
-- OLE 物件也可能直接顯示實際內容，例如圖表的內容。此時，圖表在 PowerPoint 中被啟用，圖表介面載入，您可以在 PowerPoint 內修改圖表資料。  
+## **在投影片中新增 OLE 物件框格**
 
-[Aspose.Slides for PHP via Java](https://products.aspose.com/slides/php-java/) 允許您將 OLE 物件作為 OLE 物件框插入投影片中（[OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/)）。
-
-## **將 OLE 物件框新增至投影片**
-
-假設您已在 Microsoft Excel 中建立圖表，並希望使用 Aspose.Slides for PHP via Java 將其作為 OLE 物件框嵌入投影片中，您可以按照以下步驟操作：
-
-1. 建立 [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) 類別的執行個體。  
-2. 透過索引取得投影片的參考。  
-3. 將 Excel 檔案讀取為位元組陣列。  
-4. 將 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) 新增至投影片，並提供位元組陣列及其他 OLE 物件資訊。  
-5. 將修改後的簡報寫入為 PPTX 檔案。  
-
-在下方範例中，我們使用 Aspose.Slides for PHP via Java，將 Excel 檔案中的圖表新增為 OLE 物件框至投影片中。  
-**注意**，[OleEmbeddedDataInfo](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/) 建構函式將可嵌入物件的副檔名作為第二個參數。此副檔名讓 PowerPoint 正確解讀檔案類型並選擇適當的應用程式來開啟此 OLE 物件。
+若要將含圖表的 Excel 活頁簿嵌入，將活頁簿的位元組與 `xlsx` 副檔名傳遞給 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/)。副檔名可識別檔案類型，使 PowerPoint 能選擇相應的應用程式。在本例中，[addOleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addOleObjectFrame) 會將活頁簿放置在第一張投影片上，並將框格大小調整為覆蓋整張投影片。
 
 ```php
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation();
-$slideSize = $presentation->getSlideSize()->getSize();
-$slide = $presentation->getSlides()->get_Item(0);
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+    $slideSize = $presentation->getSlideSize()->getSize();
 
-// Prepare data for the OLE object.
-$fileData = file_get_contents("book.xlsx");
-$dataInfo = new OleEmbeddedDataInfo($fileData, "xlsx");
+    $files = new JavaClass("java.nio.file.Files");
+    $workbookFile = new Java("java.io.File", "book.xlsx");
+    $workbookBytes = $files->readAllBytes($workbookFile->toPath());
+    $data = new OleEmbeddedDataInfo($workbookBytes, "xlsx");
+    $slide->getShapes()->addOleObjectFrame(0, 0, $slideSize->getWidth(), $slideSize->getHeight(), $data);
 
-// Add the OLE object frame to the slide.
-$slide->getShapes()->addOleObjectFrame(0, 0, $slideSize->getWidth(), $slideSize->getHeight(), $dataInfo);
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-### **新增已連結的 OLE 物件框**
-
-Aspose.Slides for PHP via Java 允許您新增一個不嵌入資料、僅以檔案連結方式的 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/)。  
-
-以下 PHP 程式碼示範如何將帶有連結 Excel 檔案的 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) 新增至投影片：
-```php
-$presentation = new Presentation();
-$slide = $presentation->getSlides()->get_Item(0);
-
-// 新增具有連結 Excel 檔案的 OLE 物件框。
-$slide->getShapes()->addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
-```
-
-## **存取 OLE 物件框**
-
-如果投影片中已嵌入 OLE 物件，您可以透過以下方式輕鬆找到或存取它：
-
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) 類別的執行個體，載入含有嵌入 OLE 物件的簡報。  
-2. 以索引取得投影片的參考。  
-3. 取得 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) 形狀。在本例中，我們使用先前建立的 PPTX，該檔案在第一張投影片上僅有一個形狀。  
-4. 取得 OLE 物件框後，您即可對其執行任何操作。  
-
-在下方範例中，存取了 OLE 物件框（嵌入投影片的 Excel 圖表物件）及其檔案資料。  
-```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$shape = $slide->getShapes()->get_Item(0);
-
-if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-    $oleFrame = $shape;
-    
-    // 取得嵌入檔案資料。
-    $fileData = $oleFrame->getEmbeddedData()->getEmbeddedFileData();
-
-    // 取得嵌入檔案的副檔名。
-    $fileExtension = $oleFrame->getEmbeddedData()->getEmbeddedFileExtension();
-
-    // ...
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
 }
 ```
 
-### **存取已連結 OLE 物件框屬性**
+### **新增鏈結 OLE 物件框格**
 
-Aspose.Slides 允許您存取已連結 OLE 物件框的屬性。  
+[addOleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addOleObjectFrame) 的鏈結重載接受 OLE 類別識別碼與來源檔案的路徑。在此，`Excel.Sheet.12` 代表 Excel 活頁簿。範例在第一張投影片的上緣及左緣各 20 點的位置放置一個 200 × 150 點的框格。必須確保活頁簿在儲存的路徑仍可存取，PowerPoint 才能開啟它。
 
-以下 PHP 程式碼示範如何檢查 OLE 物件是否為已連結，並取得連結檔案的路徑：
 ```php
-$presentation = new Presentation("sample.ppt");
-$slide = $presentation->getSlides()->get_Item(0);
-$shape = $slide->getShapes()->get_Item(0);
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
 
-if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-    $oleFrame = $shape;
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
 
-    // 檢查 OLE 物件是否為已連結。
-    if (java_values($oleFrame->isObjectLink()) != 0) {
-        // 輸出連結檔案的完整路徑。
-        echo "OLE object frame is linked to: " . $oleFrame->getLinkPathLong() . PHP_EOL;
-
-        // 若存在，輸出連結檔案的相對路徑。
-        // 只有 PPT 簡報可以包含相對路徑。
-        $relativePath = java_values($oleFrame->getLinkPathRelative());
-        if (!is_null($relativePath) && $relativePath !== "") {
-            echo "OLE object frame relative path: " . $oleFrame->getLinkPathRelative() . PHP_EOL;
-        }
+    $workbookPath = realpath("book.xlsx");
+    if ($workbookPath === false) {
+        echo "Cannot locate book.xlsx." . PHP_EOL;
+        return;
     }
-}
+    $slide->getShapes()->addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", $workbookPath);
 
-$presentation->dispose();
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **存取 OLE 物件框格**
+
+使用 [getEmbeddedData](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getEmbeddedData) 讀取嵌入式 OLE 框格中儲存的檔案。此範例檢查第一張投影片上的第一個圖形，並在有嵌入資料時列印檔案副檔名與位元組數。
+
+```php
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+
+    $data = $frame->getEmbeddedData();
+    $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+    $array = new JavaClass("java.lang.reflect.Array");
+    if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+        echo "The frame contains no embedded file data." . PHP_EOL;
+        return;
+    }
+
+    printf("Embedded file extension: %s, size: %d bytes.\n", $data->getEmbeddedFileExtension(), java_values($array->getLength($bytes)));
+} finally {
+    $presentation->dispose();
+}
+```
+
+### **存取鏈結 OLE 物件框格屬性**
+
+對於鏈結的框格，[isObjectLink](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#isObjectLink) 會回傳 true，且 [getLinkPathLong](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getLinkPathLong) 會辨識來源檔案。範例列印第一張投影片上第一個圖形的儲存路徑。PPT 投影片也可以儲存相對路徑，範例使用 [getLinkPathRelative](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getLinkPathRelative) 讀取該路徑，並在可用時列印。
+
+```php
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.ppt");
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || !java_values($frame->isObjectLink())) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
+
+    echo "Linked file: " . $frame->getLinkPathLong() . PHP_EOL;
+    $relativePath = java_values($frame->getLinkPathRelative());
+    if ($relativePath !== null && $relativePath !== "") {
+        echo "Relative path: " . $relativePath . PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **變更 OLE 物件資料**
 
 {{% alert color="info" title="Note" %}}
-在本節中，下方程式碼範例使用 [Aspose.Cells for PHP via Java](https://docs.aspose.com/cells/php-java/)。
+此範例使用 [Aspose.Cells for PHP via Java](https://docs.aspose.com/cells/php-java/) 來編輯嵌入式活頁簿。
 {{% /alert %}}
 
-如果投影片中已嵌入 OLE 物件，您可以透過以下方式輕鬆存取該物件並修改其資料：
+此範例預期第一張投影片的第一個圖形中有嵌入的 XLSX 活頁簿。它會從記憶體開啟活頁簿，將標籤與三個值寫入第一個工作表的 E1:E4 儲存格，並以 XLSX 格式將活頁簿再寫回記憶體。[setEmbeddedData](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setEmbeddedData) 會取代框格中儲存的資料，使編輯過的儲存格在開啟嵌入式活頁簿時可用。
 
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) 類別的執行個體，載入含有嵌入 OLE 物件的簡報。  
-2. 以索引取得投影片的參考。  
-3. 取得 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) 形狀。在本例中，我們使用先前建立的 PPTX，該檔案在第一張投影片上僅有一個形狀。  
-4. 取得 OLE 物件框後，您即可對其執行任何操作。  
-5. 建立 `Workbook` 物件並存取 OLE 資料。  
-6. 取得目標 `Worksheet`，並修改資料。  
-7. 將更新後的 `Workbook` 儲存至串流中。  
-8. 從串流變更 OLE 物件資料。  
-
-在下方範例中，存取了 OLE 物件框（嵌入投影片的 Excel 圖表物件），並修改其檔案資料以更新圖表資料。
 ```php
+use aspose\cells\FileFormatType;
+use aspose\cells\Workbook;
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$shape = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-    $oleFrame = $shape;
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
 
-    $oleStream = new Java("java.io.ByteArrayInputStream", $oleFrame->getEmbeddedData()->getEmbeddedFileData());
+    $data = $frame->getEmbeddedData();
+    $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+    $array = new JavaClass("java.lang.reflect.Array");
+    if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+        echo "The frame contains no embedded file data." . PHP_EOL;
+        return;
+    }
 
-    // 將 OLE 物件資料讀取為 Workbook 物件。
-    $workbook = new Workbook($oleStream);
+    $extension = (string) $data->getEmbeddedFileExtension();
+    if (!in_array(strtolower($extension), ["xlsx", ".xlsx"], true)) {
+        echo "The embedded file is not an XLSX workbook." . PHP_EOL;
+        return;
+    }
 
-    $newOleStream = new Java("java.io.ByteArrayOutputStream");
+    $input = new Java("java.io.ByteArrayInputStream", $bytes);
+    $workbook = new Workbook($input);
+    try {
+        $cells = $workbook->getWorksheets()->get(0)->getCells();
+        $cells->get("E1")->putValue("E");
+        $cells->get("E2")->putValue(12);
+        $cells->get("E3")->putValue(14);
+        $cells->get("E4")->putValue(15);
 
-    // 修改工作簿資料。
-    $workbook->getWorksheets()->get(0)->getCells()->get(0, 4)->putValue("E");
-    $workbook->getWorksheets()->get(0)->getCells()->get(1, 4)->putValue(12);
-    $workbook->getWorksheets()->get(0)->getCells()->get(2, 4)->putValue(14);
-    $workbook->getWorksheets()->get(0)->getCells()->get(3, 4)->putValue(15);
+        $output = new Java("java.io.ByteArrayOutputStream");
+        $workbook->save($output, FileFormatType::XLSX);
+        $updatedBytes = $output->toByteArray();
+        $updatedData = new OleEmbeddedDataInfo($updatedBytes, "xlsx");
+        $frame->setEmbeddedData($updatedData);
+    } finally {
+        $workbook->dispose();
+    }
 
-    $fileOptions = new OoxmlSaveOptions(SaveFormat::XLSX);
-    $workbook->save($newOleStream, $fileOptions);
-
-    // 變更 OLE 框物件資料。
-    $newData = new OleEmbeddedDataInfo($newOleStream->toByteArray(), $oleFrame->getEmbeddedData()->getEmbeddedFileExtension());
-    $oleFrame->setEmbeddedData($newData);
-
-    $newOleStream->close();
-    $oleStream->close();
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
 }
-
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
 ```
 
 ## **在投影片中嵌入其他檔案類型**
 
-除了 Excel 圖表外，Aspose.Slides for PHP via Java 也允許您將其他類型的檔案嵌入投影片。例如，您可以插入 HTML、PDF 與 ZIP 檔案作為物件。當使用者雙擊插入的物件時，會自動以相關程式開啟，或系統會提示使用者選擇適當的程式開啟。  
+您也可以嵌入 HTML 文件、PDF 以及 ZIP 壓縮檔。此範例使用 [addOleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addOleObjectFrame) 在第一張投影片上分別放置 HTML 文件與 ZIP 壓縮檔於不同的框格中。以 `true` 呼叫 [setObjectIcon](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setObjectIcon) 可將每個檔案顯示為圖示，讀者可雙擊圖示於相應應用程式中開啟。
 
-以下 PHP 程式碼示範如何將 HTML 與 ZIP 檔案嵌入投影片：
 ```php
-$presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
 
-$htmlData = file_get_contents("sample.html");
-$htmlDataInfo = new OleEmbeddedDataInfo($htmlData, "html");
-$htmlOleFrame = $slide->getShapes()->addOleObjectFrame(150, 120, 50, 50, $htmlDataInfo);
-$htmlOleFrame->setObjectIcon(true);
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+    $files = new JavaClass("java.nio.file.Files");
 
-$zipData = file_get_contents("sample.zip");
-$zipDataInfo = new OleEmbeddedDataInfo($zipData, "zip");
-$zipOleFrame = $slide->getShapes()->addOleObjectFrame(150, 220, 50, 50, $zipDataInfo);
-$zipOleFrame->setObjectIcon(true);
+    $htmlFile = new Java("java.io.File", "sample.html");
+    $htmlBytes = $files->readAllBytes($htmlFile->toPath());
+    $htmlData = new OleEmbeddedDataInfo($htmlBytes, "html");
+    $htmlFrame = $slide->getShapes()->addOleObjectFrame(150, 120, 50, 50, $htmlData);
+    $htmlFrame->setObjectIcon(true);
 
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
+    $zipFile = new Java("java.io.File", "sample.zip");
+    $zipBytes = $files->readAllBytes($zipFile->toPath());
+    $zipData = new OleEmbeddedDataInfo($zipBytes, "zip");
+    $zipFrame = $slide->getShapes()->addOleObjectFrame(150, 220, 50, 50, $zipData);
+    $zipFrame->setObjectIcon(true);
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **設定嵌入物件的檔案類型**
 
-處理簡報時，您可能需要將舊的 OLE 物件取代為新物件，或將不受支援的 OLE 物件換成受支援的。Aspose.Slides for PHP via Java 允許您設定嵌入物件的檔案類型，以便更新 OLE 框資料或其副檔名。  
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/) 中的副檔名描述所提供位元組的格式。若第一張投影片的第一個圖形已包含副檔名不正確的 ZIP 壓縮檔，請使用 [setEmbeddedData](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setEmbeddedData) 來更正其類型。範例列印目前的副檔名，並以 `zip` 副檔名儲存相同的壓縮檔位元組。
 
-以下 PHP 程式碼示範如何將嵌入的 OLE 物件檔案類型設定為 `zip`：
 ```php
+use aspose\slides\OleEmbeddedDataInfo;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$oleFrame = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-$fileExtension = $oleFrame->getEmbeddedData()->getEmbeddedFileExtension();
-$fileData = $oleFrame->getEmbeddedData()->getEmbeddedFileData();
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
 
-echo "Current embedded file extension is: " . $fileExtension . PHP_EOL;
+    $data = $frame->getEmbeddedData();
+    $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+    $array = new JavaClass("java.lang.reflect.Array");
+    if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+        echo "The frame contains no embedded file data." . PHP_EOL;
+        return;
+    }
 
-// Change the file type to ZIP.
-$oleFrame->setEmbeddedData(new OleEmbeddedDataInfo($fileData, "zip"));
+    echo "Current embedded file extension: " . $data->getEmbeddedFileExtension() . PHP_EOL;
+    $archiveData = new OleEmbeddedDataInfo($bytes, "zip");
+    $frame->setEmbeddedData($archiveData);
 
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **設定嵌入物件的圖示影像與標題**
+## **為嵌入物件設定圖示影像與標題**
 
-嵌入 OLE 物件後，系統會自動加入由圖示影像組成的預覽。此預覽是使用者在存取或開啟 OLE 物件前所見的畫面。如需使用特定影像與文字作為預覽元素，可使用 Aspose.Slides for PHP via Java 設定圖示影像與標題。  
+若要自訂嵌入物件的圖示，請透過 [getSubstitutePictureFormat](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) 取得的圖片格式，指派投影片影像集合中的圖像，並使用 [setSubstitutePictureTitle](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) 設定標題。範例使用第一張投影片上第一個圖形的 PNG 圖像，並以 `true` 呼叫 [setObjectIcon](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setObjectIcon) 來顯示圖示與標題。
 
-以下 PHP 程式碼示範如何為嵌入的物件設定圖示影像與標題：
 ```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$oleFrame = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-// 新增影像至簡報資源。
-$imageData = file_get_contents("image.png");
-$oleImage = $presentation->getImages()->addImage($imageData);
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+        echo "The first shape is not an embedded OLE object." . PHP_EOL;
+        return;
+    }
 
-// Set a title and the image for the OLE preview.
-$oleFrame->setSubstitutePictureTitle("My title");
-$oleFrame->getSubstitutePictureFormat()->getPicture()->setImage($oleImage);
-$oleFrame->setObjectIcon(true);
+    $files = new JavaClass("java.nio.file.Files");
+    $imageFile = new Java("java.io.File", "image.png");
+    $imageBytes = $files->readAllBytes($imageFile->toPath());
+    $iconImage = $presentation->getImages()->addImage($imageBytes);
+    $frame->setObjectIcon(true);
+    $frame->getSubstitutePictureFormat()->getPicture()->setImage($iconImage);
+    $frame->setSubstitutePictureTitle("Embedded workbook");
 
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **防止 OLE 物件框被重新調整大小與重新定位**
+## **防止 OLE 物件框格被調整大小或重新定位**
 
-將已連結的 OLE 物件新增至簡報投影片後，於 PowerPoint 開啟簡報時，可能會看到要求更新連結的訊息。點選「Update Links」按鈕可能會因 PowerPoint 從已連結的 OLE 物件更新資料並重新整理物件預覽，而改變 OLE 物件框的大小與位置。若要防止 PowerPoint 提示更新物件資料，請以 `false` 呼叫 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) 類別的 [setUpdateAutomatic](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 方法：
+當 PowerPoint 重新整理鏈結物件的預覽時，框格可能會移動或變更大小。以 `false` 呼叫 [setUpdateAutomatic](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 可要求對該鏈結手動更新。範例在其為鏈結 OLE 框格時，將此設定套用於第一張投影片的第一個圖形。
+
 ```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
-$oleFrame = $slide->getShapes()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-$oleFrame->setUpdateAutomatic(false);
+    if (java_values($shapes->size()) == 0) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
+    $frame = $shapes->get_Item(0);
+    if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || !java_values($frame->isObjectLink())) {
+        echo "The first shape is not a linked OLE object." . PHP_EOL;
+        return;
+    }
 
-$presentation->save("output.pptx", SaveFormat::Pptx);
-$presentation->dispose();
+    $frame->setUpdateAutomatic(false);
+
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **擷取嵌入檔案**
 
-Aspose.Slides for PHP via Java 允許您透過以下方式擷取投影片中以 OLE 物件形式嵌入的檔案：
+使用 [getEmbeddedFileData](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) 讀取原始位元組，並以 [getEmbeddedFileExtension](https://reference.aspose.com/slides/php-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) 命名輸出。此範例掃描第一張投影片的最上層圖形，跳過鏈結物件，將每個嵌入檔案寫入目前目錄。圖形索引用於區分具有相同副檔名的檔案。
 
-1. 建立含有欲擷取 OLE 物件之 [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) 類別的執行個體。  
-2. 迭代簡報中的所有形狀，並存取 [OLEObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) 形狀。  
-3. 從 OLE 物件框取得嵌入檔案的資料，並寫入磁碟。  
-
-以下 PHP 程式碼示範如何將投影片中嵌入的檔案以 OLE 物件方式擷取：
 ```php
+use aspose\slides\Presentation;
+
 $presentation = new Presentation("sample.pptx");
-$slide = $presentation->getSlides()->get_Item(0);
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
 
-$shapeCount = java_values($slide->getShapes()->size());
-for ($index = 0; $index < $shapeCount; $index++) {
-    $shape = $slide->getShapes()->get_Item($index);
+    $extracted = 0;
+    $shapeCount = java_values($shapes->size());
+    $array = new JavaClass("java.lang.reflect.Array");
+    for ($index = 0; $index < $shapeCount; $index++) {
+        $frame = $shapes->get_Item($index);
+        if (!java_instanceof($frame, new JavaClass("com.aspose.slides.OleObjectFrame")) || java_values($frame->isObjectLink())) {
+            continue;
+        }
 
-    if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
-        $oleFrame = $shape;
+        $data = $frame->getEmbeddedData();
+        $bytes = java_is_null($data) ? null : $data->getEmbeddedFileData();
+        if (java_is_null($bytes) || java_values($array->getLength($bytes)) == 0) {
+            printf("Shape %d contains no embedded file data.\n", $index);
+            continue;
+        }
 
-        $fileData = $oleFrame->getEmbeddedData()->getEmbeddedFileData();
-        $fileExtension = $oleFrame->getEmbeddedData()->getEmbeddedFileExtension();
-
-        $filePath = "OLE_object_" . $index . $fileExtension;
-        file_put_contents($filePath, $fileData);
+        $extension = (string) java_values($data->getEmbeddedFileExtension());
+        $suffix = ltrim($extension, ".");
+        $fileName = "OLE_object_" . $index . ($suffix === "" ? "" : "." . $suffix);
+        $output = new Java("java.io.FileOutputStream", $fileName);
+        try {
+            $output->write($bytes);
+        } finally {
+            $output->close();
+        }
+        $extracted++;
     }
-}
 
-$presentation->dispose();
+    printf("Extracted %d embedded files.\n", $extracted);
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **列出嵌入與鏈結的 OLE 物件**
+
+[getObjectProgId](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#getObjectProgId) 方法會辨識與應用程式相關的 OLE 物件類型。例如，`Word.Document.12` 代表 Word 文件。嵌入檔案的副檔名則是另一個值。僅憑 ProgID 無法確認儲存資料的格式或有效性。
+
+範例掃描 `sample.pptx` 中的每一張投影片，並透過 [GroupShape::getShapes](https://reference.aspose.com/slides/php-java/aspose.slides/groupshape/#getShapes) 進入巢狀群組。對於每個 [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/)，它會列印投影片編號、[shape name](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getName)、[isObjectLink](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/#isObjectLink) 以及原始的 ProgID。未知的 ProgID 會如實顯示。空的 ProgID 會留下最後一欄為空白。此範例僅讀取中繼資料，未擷取、開啟或啟動 OLE 內容。
+
+```php
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $reportObjects = function ($shapes, $slideNumber) use (&$reportObjects) {
+        $shapeCount = java_values($shapes->size());
+        for ($i = 0; $i < $shapeCount; $i++) {
+            $shape = $shapes->get_Item($i);
+            if (java_instanceof($shape, new JavaClass("com.aspose.slides.OleObjectFrame"))) {
+                $progId = java_values($shape->getObjectProgId());
+                $linked = java_values($shape->isObjectLink());
+                printf("%d | %s | %s | %s\n", $slideNumber, $shape->getName(), $linked ? "true" : "false", $progId ?? "");
+            } elseif (java_instanceof($shape, new JavaClass("com.aspose.slides.GroupShape"))) {
+                $reportObjects($shape->getShapes(), $slideNumber);
+            }
+        }
+    };
+
+    echo "Slide | Shape | IsObjectLink | ObjectProgId" . PHP_EOL;
+    $slides = $presentation->getSlides();
+    $slideCount = java_values($slides->size());
+    for ($i = 0; $i < $slideCount; $i++) {
+        $slide = $slides->get_Item($i);
+        $reportObjects($slide->getShapes(), java_values($slide->getSlideNumber()));
+    }
+} finally {
+    $presentation->dispose();
+}
 ```
 
 ## **常見問題**
 
-**在將投影片匯出為 PDF/影像時，會渲染 OLE 內容嗎？**
+**匯出 OLE 物件為 PDF 或影像時會顯示什麼？**
 
-投影片上可見的部分會被渲染——即圖示/替代影像（預覽）。「即時」的 OLE 內容在渲染過程中不會執行。如有需要，可自行設定預覽影像，以確保匯出 PDF 時呈現預期的外觀。  
-若要同時將嵌入的檔案保留為 PDF 附件，請以 `true` 呼叫 [setIncludeOleData](https://reference.aspose.com/slides/php-java/aspose.slides/pdfoptions/#setIncludeOleData)。此選項預設為停用。範例與檢查附件的說明請參閱 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/php-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+匯出時會顯示投影片上可見的圖示或預覽影像。若要控制其外觀，請在匯出前設定自訂預覽。若要將嵌入檔案作為 PDF 附件包含，請以 `true` 呼叫 [PdfOptions::setIncludeOleData](https://reference.aspose.com/slides/php-java/aspose.slides/pdfoptions/#setIncludeOleData)。此選項預設為停用。請參閱 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/php-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
 
-**如何在投影片上鎖定 OLE 物件，使使用者在 PowerPoint 中無法移動/編輯？**
+**如何防止在 PowerPoint 中意外變更 OLE 框格？**
 
-鎖定形狀：Aspose.Slides 提供形狀層級的鎖定功能。這並非加密，但可有效防止意外的編輯與移動。
+套用 [shape-level locks](/slides/zh-hant/php-java/applying-protection-to-presentation/) 以限制移動或調整框格大小等操作。
 
-**在 PPTX 格式中，已連結 OLE 物件的相對路徑會被保留嗎？**
+**為什麼在開啟投影片時，鏈結的 Excel 物件會移動或變更大小？**
 
-在 PPTX 中，不會保留「相對路徑」資訊—僅有完整路徑。相對路徑僅出現在舊版 PPT 格式。為了可移植性，建議使用可靠的絕對路徑或可存取的 URI，或直接嵌入。
+PowerPoint 可能會使用鏈結工作表範圍的尺寸來重新整理預覽。為了保持尺寸一致，可將框格調整為符合範圍，或將範圍縮放至固定框格並提供相符的預覽。請參閱 [Working Solution for Worksheet Resizing](/slides/zh-hant/php-java/working-solution-for-worksheet-resizing/)。
+
+**PPTX 投影片是否能儲存鏈結 OLE 物件的相對路徑？**
+
+相對路徑僅在較舊的 PPT 格式中可用。對於 PPTX，請使用收件者可存取的完整路徑，或將檔案嵌入投影片中。

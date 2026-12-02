@@ -1,9 +1,11 @@
 ---
-title: เพิ่มรูปทรงเส้นในงานนำเสนอด้วย Java
+title: เพิ่มรูปทรงเส้นให้กับงานนำเสนอใน Java
 linktitle: เส้น
 type: docs
 weight: 50
-url: /th/java/Line/
+url: /th/java/line/
+aliases:
+  - /th/java/Line/
 keywords:
 - เส้น
 - สร้างเส้น
@@ -11,104 +13,117 @@ keywords:
 - เส้นธรรมดา
 - กำหนดค่าเส้น
 - ปรับแต่งเส้น
-- รูปแบบเส้นประ
+- สไตล์เส้นประ
 - หัวลูกศร
 - PowerPoint
 - งานนำเสนอ
 - Java
 - Aspose.Slides
-description: "เรียนรู้การจัดการรูปแบบเส้นในงานนำเสนอ PowerPoint ด้วย Aspose.Slides สำหรับ Java. ค้นหาคุณสมบัติ วิธีการ และตัวอย่าง."
+description: "เพิ่มเส้นแนวนอนและหัวลูกศรในสไลด์ PowerPoint ด้วย Java ผ่าน Aspose.Slides for Java ปรับความกว้างของเส้น รูปแบบการประ สี และหัวลูกศรให้ตามต้องการ."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides ให้คุณเพิ่มรูปทรงเส้นลงในสไลด์ PowerPoint โดยโปรแกรมได้ โดยบทความนี้แสดงวิธีสร้างเส้นเรียบง่ายและวิธีปรับแต่งเส้นให้แสดงเป็นลูกศร
-
-คุณจะได้เรียนรู้วิธีเพิ่มรูปทรงเส้นลงในสไลด์ ปรับลักษณะการแสดงผลของมัน และบันทึกงานนำเสนอที่อัปเดต ตัวอย่างมุ่งเน้นที่การตั้งค่าการจัดรูปแบบเส้นที่ใช้ได้จริง เช่น สไตล์ ความกว้าง รูปแบบเส้นประ ตัวเลือกหัวลูกศร และสีเติม
+Aspose.Slides for Java ให้คุณวาดเส้นบนสไลด์ PowerPoint และจัดรูปแบบใน Java ตัวอย่างด้านล่างใช้เส้นแนวนอนเดียวกันเพื่อแสดงวิธีตั้งค่าตำแหน่งและความยาวของมันและวิธีที่เส้นขอบและหัวลูกศรเปลี่ยนรูปลักษณ์ของมัน
 
 ## **สร้างเส้นธรรมดา**
 
-เพื่อเพิ่มเส้นธรรมดาไปยังสไลด์ที่เลือกของงานนำเสนอ โปรดทำตามขั้นตอนด้านล่าง:
-
-- สร้างอินสแตนซ์ของ [Presentation](https://reference.aspose.com/slides/th/java/com.aspose.slides/Presentation) class
-- รับอ้างอิงของสไลด์โดยใช้ Index ของมัน
-- เพิ่ม AutoShape ประเภท Line โดยใช้เมธอด [addAutoShape](https://reference.aspose.com/slides/th/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) ที่เปิดให้ใช้งานโดยอ็อบเจ็กต์ [IShapeCollection](https://reference.aspose.com/slides/th/java/com.aspose.slides/IShapeCollection)
-- เขียนงานนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX
-
-ในตัวอย่างด้านล่าง เราได้เพิ่มเส้นไปยังสไลด์แรกของงานนำเสนอ
+ใช้ [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) กับ [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) เพื่อวาดเส้นบนสไลด์แรก เส้นเริ่มจากด้านซ้ายห่าง 50 จุดและจากด้านบนห่าง 150 จุด ความกว้าง 300 จุดและความสูงเป็นศูนย์ทำให้มันขยายแนวนอนไปทางขวา
 
 ```java
-// สร้างอินสแตนซ์ของคลาส PresentationEx ที่แสดงไฟล์ PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // รับสไลด์แรก
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // เพิ่ม AutoShape ประเภทเส้น
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // เขียนไฟล์ PPTX ลงดิสก์
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **สร้างเส้นรูปทรงลูกศร**
+## **สร้างเส้นหัวลูกศร**
 
-Aspose.Slides for Java ยังอนุญาตให้นักพัฒนาตั้งค่าคุณสมบัติบางอย่างของเส้นเพื่อให้ดูน่าสนใจยิ่งขึ้น ลองตั้งค่าคุณสมบัติบางอย่างของเส้นให้ดูเหมือนลูกศรโดยทำตามขั้นตอนด้านล่าง:
-
-- สร้างอินสแตนซ์ของ [Presentation](https://reference.aspose.com/slides/th/java/com.aspose.slides/Presentation) class
-- รับอ้างอิงของสไลด์โดยใช้ Index ของมัน
-- เพิ่ม AutoShape ประเภท Line โดยใช้เมธอด [addAutoShape](https://reference.aspose.com/slides/th/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) ที่เปิดให้ใช้งานโดยอ็อบเจ็กต์ [IShapeCollection](https://reference.aspose.com/slides/th/java/com.aspose.slides/IShapeCollection)
-- ตั้งค่า [Line Style](https://reference.aspose.com/slides/th/java/com.aspose.slides/LineStyle) เป็นหนึ่งในสไตล์ที่ Aspose.Slides for Java มีให้
-- ตั้งค่าความกว้างของเส้น
-- ตั้งค่า [Dash Style](https://reference.aspose.com/slides/th/java/com.aspose.slides/LineDashStyle) ของเส้นเป็นหนึ่งในสไตล์ที่ Aspose.Slides for Java มีให้
-- ตั้งค่า [Arrow Head Style](https://reference.aspose.com/slides/th/java/com.aspose.slides/LineArrowheadStyle) และ [Length](https://reference.aspose.com/slides/th/java/com.aspose.slides/LineArrowheadLength) ของจุดเริ่มต้นของเส้น
-- ตั้งค่า [Arrow Head Style](https://reference.aspose.com/slides/th/java/com.aspose.slides/LineArrowheadStyle) และ [Length](https://reference.aspose.com/slides/th/java/com.aspose.slides/LineArrowheadLength) ของจุดสิ้นสุดของเส้น
-- เขียนงานนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX
+ใช้ [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) เพื่อกำหนดสไตล์ให้กับเส้นและตั้งค่าจุดสิ้นสุดของมันอย่างอิสระ ในตัวอย่างนี้ รูปไข่สั้นทำเครื่องหมายที่ปลายซ้ายและหัวลูกศรสามเหลี่ยมยาวชี้ไปทางขวา เส้นขอบสีบอร์นกว้าง 10 จุด มีแถบหนาหนึ่งแถบระหว่างแถบบางสองแถบและรูปแบบจุดประทัด-เส้นประที่ทำซ้ำ
 
 ```java
-// สร้างอินสแตนซ์ของคลาส PresentationEx ที่แทนไฟล์ PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // รับสไลด์แรก
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // เพิ่ม AutoShape ประเภทเส้น
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // ใช้การจัดรูปแบบบางอย่างบนเส้น
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // เขียนไฟล์ PPTX ลงดิสก์
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **เปรียบเทียบความกว้างของหัวลูกศร**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) กำหนดความหนาของเส้นเป็นจุด ที่แต่ละปลาย สไตล์หัวลูกศรกำหนดรูปทรง ความยาวตั้งค่าขนาดของหัวตามเส้นและความกว้างตั้งค่าขนาดของหัวข้ามเส้น [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) และ [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) รับค่าขนาดสัมพัทธ์ที่กำหนดล่วงหน้าจาก [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, หรือ `Wide` เลือกสไตล์หัวลูกศรที่มองเห็นได้ที่แต่ละปลายที่คุณต้องการจัดรูปแบบ หากใช้ `None` การตั้งค่าความกว้างจะไม่มีผลที่มองเห็นได้ที่ปลายนั้น
+
+ตัวอย่างนี้วาดเส้น 6 จุดสี่เส้นที่มีหัวลูกศรสามเหลี่ยมความยาวกลาง โดยเปลี่ยนเฉพาะความกว้างของหัวลูกศรเท่านั้น เส้นสุดท้ายรวมหัวลูกศรเริ่มต้นแคบกับหัวลูกศรสิ้นสุดกว้าง
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+จากบนลงล่าง PowerPoint แสดงหัวลูกศรแคบสองหัว, หัวลูกศรกลางสองหัว, หัวลูกศรกว้างสองหัว, และหัวลูกศรซ้ายแคบคู่กับหัวลูกศรขวากว้าง
+
+![เส้นแนวนอนสี่เส้นที่มีความหนาเท่ากันแต่หัวลูกศรเริ่มต้นและสิ้นสุดที่แตกต่างกัน](arrowhead-widths.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถแปลงเส้นปกติให้เป็นคอนเน็กเตอร์เพื่อให้ “สแนป” ไปยังรูปร่างได้หรือไม่?**
+**ฉันจะทำให้เส้นคงติดกับรูปร่างเมื่อพวกมันเคลื่อนที่ได้อย่างไร?**  
+ใช้ [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) และ [แนบจุดสิ้นสุดของมันไปยังรูปร่าง](/slides/th/java/connector/). เส้นธรรมดาจะคงที่เมื่อรูปร่างเคลื่อนที่
 
-ไม่ได้ เส้นปกติ (เป็น [AutoShape](https://reference.aspose.com/slides/th/java/com.aspose.slides/autoshape/) ประเภท [Line](https://reference.aspose.com/slides/th/java/com.aspose.slides/shapetype/)) ไม่ได้กลายเป็นคอนเน็กเตอร์โดยอัตโนมัติ เพื่อให้สแนปกับรูปร่าง ให้ใช้ประเภท [Connector](https://reference.aspose.com/slides/th/java/com.aspose.slides/connector/) ที่กำหนดไว้และ API ที่เกี่ยวข้อง [/slides/th/java/connector/] สำหรับการเชื่อมต่อ
+**ฉันจะอ่านการจัดรูปแบบเส้นที่ PowerPoint แสดงเมื่อเส้นสืบทอดการตั้งค่าธีมได้อย่างไร?**  
+อ่าน [คุณสมบัติที่มีผล](/slides/th/java/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) ให้การตั้งค่าเส้นขอบที่กำหนดแล้ว และ [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) ให้การตั้งค่าการเติมที่กำหนดแล้ว
 
-**ควรทำอย่างไรหากคุณสมบัติของเส้นถูกสืบทอดจากธีมและยากต่อการกำหนดค่าที่สุดท้าย?**
-
-[อ่านคุณสมบัติที่มีผล](/slides/th/java/shape-effective-properties/) ผ่านอินเตอร์เฟส [ILineFormatEffectiveData](https://reference.aspose.com/slides/th/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/th/java/com.aspose.slides/ilinefillformateffectivedata/) — อินเตอร์เฟสเหล่านี้ได้คำนึงถึงการสืบทอดและสไตล์ของธีมแล้ว
-
-**ฉันสามารถล็อคเส้นไม่ให้แก้ไข (ย้าย, ปรับขนาด) ได้หรือไม่?**
-
-ได้ Shape มี [lock objects](https://reference.aspose.com/slides/th/java/com.aspose.slides/autoshape/#getAutoShapeLock--) ที่ทำให้คุณ [ห้ามการดำเนินการแก้ไข](/slides/th/java/applying-protection-to-presentation/)
+**ฉันสามารถป้องกันไม่ให้ผู้ใช้เคลื่อนย้ายหรือปรับขนาดเส้นได้หรือไม่?**  
+ใช่. ใช้ [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) เพื่อ [ล็อกการเคลื่อนย้าย, การปรับขนาด หรือทั้งสองอย่าง](/slides/th/java/applying-protection-to-presentation/).

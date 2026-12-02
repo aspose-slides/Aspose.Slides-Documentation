@@ -1,18 +1,18 @@
 ---
-title: Kelola OLE dalam Presentasi di Android
+title: Kelola Objek OLE dalam Presentasi di Android
 linktitle: Kelola OLE
 type: docs
 weight: 40
 url: /id/androidjava/manage-ole/
 keywords:
-- objek OLE
-- Penautan & Penyematan Objek
-- tambahkan OLE
-- sematkan OLE
-- tambahkan objek
-- sematkan objek
-- tambahkan file
-- sematkan file
+- Objek OLE
+- Penghubungan & Penyematan Objek
+- tambah OLE
+- semat OLE
+- tambah objek
+- semat objek
+- tambah file
+- semat file
 - objek tertaut
 - file tertaut
 - ubah OLE
@@ -26,371 +26,437 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Optimalkan manajemen objek OLE dalam file PowerPoint dan OpenDocument dengan Aspose.Slides untuk Android via Java. Sematkan, perbarui, dan ekspor konten OLE dengan mulus."
+description: "Sematkan file, tautkan buku kerja Excel, perbarui pratinjau OLE, dan ekstrak file yang disematkan dari presentasi PowerPoint dengan Aspose.Slides untuk Android via Java."
 ---
 ## **Pendahuluan**
 
-{{% alert color="info" title="Note" %}}
-OLE (Object Linking & Embedding) adalah teknologi Microsoft yang memungkinkan data dan objek yang dibuat di satu aplikasi ditempatkan di aplikasi lain melalui penautan atau penyematan. 
-{{% /alert %}} 
+Object Linking and Embedding (OLE) memungkinkan slide PowerPoint berisi objek yang dibuat di aplikasi lain, seperti diagram dari buku kerja Excel. Objek yang disematkan menyimpan datanya dalam presentasi. Objek yang ditautkan merujuk ke file eksternal.
 
-Pertimbangkan sebuah diagram yang dibuat di MS Excel. Diagram tersebut kemudian ditempatkan di dalam sebuah slide PowerPoint. Diagram Excel itu dianggap sebagai objek OLE. 
+PowerPoint dapat menampilkan objek sebagai ikon atau menunjukkan pratinjau isinya. Mengklik dua kali objek mengaktifkannya untuk penyuntingan ketika aplikasi terkait tersedia. [Aspose.Slides for Android via Java](https://products.aspose.com/slides/androidjava/) represents both embedded and linked objects as an [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleobjectframe/).
 
-- Sebuah objek OLE dapat muncul sebagai ikon. Dalam kasus ini, ketika Anda mengklik ganda ikon, diagram akan dibuka di aplikasi terkait (Excel), atau Anda diminta memilih aplikasi untuk membuka atau menyunting objek tersebut.
-- Sebuah objek OLE dapat menampilkan kontennya yang sebenarnya, seperti isi diagram. Dalam kasus ini, diagram diaktifkan di PowerPoint, antarmuka diagram dimuat, dan Anda dapat mengubah data diagram di dalam PowerPoint.
+## **Menambahkan Bingkai OLE Object ke Slide**
 
-[Aspose.Slides untuk Android via Java](https://products.aspose.com/slides/androidjava/) memungkinkan Anda menyisipkan OLE Objects ke dalam slide sebagai bingkai objek OLE ([OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame)).
+Untuk menyematkan buku kerja Excel dengan diagram, berikan byte buku kerja dan ekstensi `xlsx` ke [OleEmbeddedDataInfo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleembeddeddatainfo/). Ekstensi tersebut mengidentifikasi tipe file sehingga PowerPoint dapat memilih aplikasi terkait. Dalam contoh ini, [addOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) menempatkan buku kerja pada slide pertama dan mengatur ukuran bingkai untuk menutupi slide.
 
-## **Menambahkan Bingkai Objek OLE ke Slide**
-
-Andaikan Anda sudah membuat diagram di Microsoft Excel dan ingin menyematkannya ke dalam slide sebagai bingkai objek OLE menggunakan Aspose.Slides untuk Android via Java, Anda dapat melakukannya dengan cara berikut:
-
-1. Buat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) .
-1. Dapatkan referensi slide melalui indeksnya.
-1. Baca file Excel sebagai array byte.
-1. Tambahkan [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) ke slide dengan menyertakan array byte dan informasi lainnya tentang objek OLE.
-1. Tuliskan presentasi yang telah dimodifikasi sebagai file PPTX.
-
-Dalam contoh di bawah, kami menambahkan diagram dari file Excel ke slide sebagai bingkai objek OLE menggunakan Aspose.Slides untuk Android via Java.
-**Catatan** bahwa konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleEmbeddedDataInfo) menerima ekstensi objek yang dapat disematkan sebagai parameter kedua. Ekstensi ini memungkinkan PowerPoint untuk menginterpretasikan tipe file dengan benar dan memilih aplikasi yang tepat untuk membuka objek OLE ini.
-
-```java 
+```java
 import com.aspose.slides.*;
-import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.awt.geom.Dimension2D;
+import com.aspose.slides.android.SizeF;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    SizeF slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-File file = new File("book.xlsx");
-byte fileData[] = new byte[(int) file.length()];
-BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
-DataInputStream dis = new DataInputStream(bis);
-dis.readFully(fileData);
-
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
-
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-### **Menambahkan Bingkai Objek OLE Tertaut**
-
-Aspose.Slides untuk Android via Java memungkinkan Anda menambahkan sebuah [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) tanpa menyematkan data tetapi hanya dengan tautan ke file.
-
-Kode Java ini menunjukkan cara menambahkan sebuah [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) dengan file Excel yang tertaut ke sebuah slide:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// Tambahkan bingkai objek OLE dengan file Excel yang tertaut.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Mengakses Bingkai Objek OLE**
-
-Jika sebuah objek OLE sudah disematkan dalam slide, Anda dapat dengan mudah menemukannya atau mengaksesnya dengan cara berikut:
-
-1. Muat sebuah presentasi dengan objek OLE yang disematkan dengan membuat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) .
-2. Dapatkan referensi slide dengan menggunakan indeksnya.
-3. Akses shape [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) . Dalam contoh kami, kami menggunakan PPTX yang telah dibuat sebelumnya yang hanya memiliki satu shape pada slide pertama. Kami kemudian *cast* objek tersebut sebagai [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/) . Ini adalah bingkai objek OLE yang diinginkan untuk diakses.
-4. Setelah bingkai objek OLE diakses, Anda dapat melakukan operasi apa pun padanya.
-
-Dalam contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disematkan dalam slide) dan data file-nya diakses.
-
-```java 
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
-
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // Dapatkan data file yang disematkan.
-    byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-    // Dapatkan ekstensi file yang disematkan.
-    String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-    // ...
-}
-```
-
-### **Mengakses Properti Bingkai Objek OLE Tertaut**
-
-Aspose.Slides memungkinkan Anda mengakses properti bingkai objek OLE yang tertaut.
-
-Kode Java ini menunjukkan cara memeriksa apakah sebuah objek OLE tertaut dan kemudian memperoleh jalur ke file yang tertaut:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
-
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // Periksa apakah objek OLE ditautkan.
-    if (oleFrame.isObjectLink()) {
-        // Cetak jalur lengkap ke file yang ditautkan.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // Cetak jalur relatif ke file yang ditautkan jika ada.
-        // Hanya presentasi PPT yang dapat berisi jalur relatif.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    File bookFile = new File("book.xlsx");
+    byte[] bytes = new byte[(int) bookFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(bookFile))) {
+        input.readFully(bytes);
     }
-}
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Mengubah Data Objek OLE**
+### **Menambahkan Bingkai OLE Object yang Ditautkan**
 
-{{% alert color="info" title="Note" %}}
-Pada bagian ini, contoh kode di bawah menggunakan [Aspose.Cells untuk Android via Java](https://docs.aspose.com/cells/androidjava/) .
-{{% /alert %}}
-
-Jika sebuah objek OLE sudah disematkan dalam slide, Anda dapat dengan mudah mengakses objek itu dan memodifikasi datanya dengan cara berikut:
-
-1. Muat sebuah presentasi dengan objek OLE yang disematkan dengan membuat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) .
-2. Dapatkan referensi slide melalui indeksnya. 
-3. Akses shape bingkai objek OLE. Dalam contoh kami, kami menggunakan PPTX yang telah dibuat sebelumnya yang memiliki satu shape pada slide pertama. Kami kemudian *cast* objek tersebut sebagai [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/) . Ini adalah bingkai objek OLE yang diinginkan untuk diakses.
-4. Setelah bingkai objek OLE diakses, Anda dapat melakukan operasi apa pun padanya.
-5. Buat objek `Workbook` dan akses data OLE.
-6. Akses `Worksheet` yang diinginkan dan ubah data.
-7. Simpan `Workbook` yang telah diperbarui ke dalam stream.
-8. Ubah data objek OLE dari stream.
-
-Dalam contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disematkan dalam slide) diakses, dan data file-nya dimodifikasi untuk memperbarui data diagram.
-
-```java 
-import com.aspose.slides.*;
-import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
-
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
-
-    // Baca data objek OLE sebagai objek Workbook.
-    Workbook workbook = new Workbook(oleStream);
-
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
-
-    // Modifikasi data workbook.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
-
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // Ubah data objek bingkai OLE.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-}
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Menyematkan Jenis File Lain ke dalam Slide**
-
-Selain diagram Excel, Aspose.Slides untuk Android via Java memungkinkan Anda menyematkan jenis file lain ke dalam slide. Misalnya, Anda dapat menyisipkan file HTML, PDF, dan ZIP sebagai objek. Ketika pengguna mengklik ganda objek yang disisipkan, objek tersebut secara otomatis terbuka di program yang relevan, atau pengguna akan diminta memilih program yang sesuai untuk membukanya.
-
-Kode Java ini menunjukkan cara menyematkan HTML dan ZIP ke dalam slide:
+Overload yang ditautkan dari [addOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) menerima pengenal kelas OLE dan jalur ke file sumber. Di sini, `Excel.Sheet.12` mengidentifikasi sebuah buku kerja Excel. Contoh menempatkan bingkai berukuran 200 × 150 poin 20 poin dari tepi atas dan kiri slide pertama. Buku kerja harus tetap dapat diakses pada jalur yang disimpan agar PowerPoint dapat membukanya.
 
 ```java
 import com.aspose.slides.*;
-import java.io.BufferedInputStream;
-import java.io.DataInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-File fileHtml = new File("sample.html");
-byte htmlData[] = new byte[(int) fileHtml.length()];
-BufferedInputStream bisHtml = new BufferedInputStream(new FileInputStream(fileHtml));
-DataInputStream disHtml = new DataInputStream(bisHtml);
-disHtml.readFully(htmlData);
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    String workbookPath = new File("book.xlsx").getCanonicalPath();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-File fileZip = new File("sample.zip");
-byte zipData[] = new byte[(int) fileZip.length()];
-BufferedInputStream bisZip = new BufferedInputStream(new FileInputStream(fileZip));
-DataInputStream disZip = new DataInputStream(bisZip);
-disZip.readFully(zipData);
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Menetapkan Jenis File untuk Objek yang Disematkan**
+## **Mengakses Bingkai OLE Object**
 
-Saat bekerja dengan presentasi, Anda mungkin perlu mengganti objek OLE lama dengan yang baru atau mengganti objek OLE yang tidak didukung dengan yang didukung. Aspose.Slides untuk Android via Java memungkinkan Anda menetapkan jenis file untuk objek yang disematkan, sehingga Anda dapat memperbarui data bingkai OLE atau ekstensi filenya.
-
-Kode Java ini menunjukkan cara menetapkan jenis file untuk objek OLE yang disematkan menjadi `zip`:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-System.out.println("Current embedded file extension is: " + fileExtension);
-
-// Ubah tipe file menjadi ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Menetapkan Gambar Ikon dan Judul untuk Objek yang Disematkan**
-
-Setelah menyematkan sebuah objek OLE, pratinjau yang terdiri dari gambar ikon secara otomatis ditambahkan. Pratinjau inilah yang dilihat pengguna sebelum mengakses atau membuka objek OLE. Jika Anda ingin menggunakan gambar dan teks tertentu sebagai elemen dalam pratinjau, Anda dapat menetapkan gambar ikon dan judul menggunakan Aspose.Slides untuk Android via Java.
-
-Kode Java ini menunjukkan cara menetapkan gambar ikon dan judul untuk objek yang disematkan:
-
-```java
-import com.aspose.slides.*;
-import java.io.BufferedInputStream;
-import java.io.DataInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-// Tambahkan gambar ke sumber daya presentasi.
-File file = new File("image.png");
-byte imageData[] = new byte[(int) file.length()];
-BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
-DataInputStream dis = new DataInputStream(bis);
-dis.readFully(imageData);
-IPPImage oleImage = presentation.getImages().addImage(imageData);
-
-// Atur judul dan gambar untuk pratinjau OLE.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Mencegah Bingkai Objek OLE Diubah Ukuran dan Posisinya**
-
-Setelah Anda menambahkan objek OLE yang tertaut ke slide presentasi, ketika Anda membuka presentasi di PowerPoint, Anda mungkin melihat pesan yang meminta Anda memperbarui tautan. Mengklik tombol "Update Links" dapat mengubah ukuran dan posisi bingkai objek OLE karena PowerPoint memperbarui data dari objek OLE yang tertaut dan menyegarkan pratinjau objek. Untuk mencegah PowerPoint meminta memperbarui data objek, panggil metode [setUpdateAutomatic](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) pada antarmuka [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/) dengan nilai `false`:
+Gunakan [getEmbeddedData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) untuk membaca file yang disimpan dalam bingkai OLE yang disematkan. Contoh ini memeriksa shape pertama pada slide pertama dan mencetak ekstensi file serta jumlah byte ketika data yang disematkan tersedia.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
 try {
-    ISlide slide = presentation.getSlides().get_Item(0);
-    IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    oleFrame.setUpdateAutomatic(false);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **Mengakses Properti Bingkai OLE Object yang Ditautkan**
+
+Untuk bingkai yang ditautkan, [isObjectLink](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#isObjectLink--) mengembalikan true dan [getLinkPathLong](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) mengidentifikasi file sumber. Contoh mencetak jalur yang disimpan untuk shape pertama pada slide pertama. Sebuah presentasi PPT juga dapat menyimpan jalur relatif, yang dibaca contoh dengan [getLinkPathRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) dan dicetak bila tersedia.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.ppt");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Mengubah Data OLE Object**
+
+{{% alert color="info" title="Note" %}}
+Contoh ini menggunakan [Aspose.Cells for Android via Java](https://docs.aspose.com/cells/androidjava/) untuk menyunting buku kerja yang disematkan.
+{{% /alert %}}
+
+Contoh mengharapkan sebuah buku kerja XLSX yang disematkan pada shape pertama di slide pertama. Ia membuka buku kerja dari memori, menulis label dan tiga nilai ke sel E1:E4 pada lembar kerja pertama, dan menyimpan kembali buku kerja ke memori dalam format XLSX. [setEmbeddedData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) menggantikan data yang disimpan dalam bingkai sehingga sel yang disunting tersedia ketika buku kerja yang disematkan dibuka.
+
+```java
+import com.aspose.slides.*;
+import com.aspose.cells.Cells;
+import com.aspose.cells.Workbook;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
+
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
     presentation.save("output.pptx", SaveFormat.Pptx);
 } finally {
-    if (presentation != null) presentation.dispose();
+    presentation.dispose();
+}
+```
+
+## **Menyematkan Jenis File Lain di Slide**
+
+Anda juga dapat menyematkan dokumen HTML, PDF, dan arsip ZIP. Contoh ini menggunakan [addOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) untuk menempatkan dokumen HTML dan arsip ZIP dalam bingkai terpisah pada slide pertama. Memanggil [setObjectIcon](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) dengan `true` menampilkan setiap file sebagai ikon yang dapat diklik dua kali oleh pembaca untuk dibuka dalam aplikasi terkait.
+
+```java
+import com.aspose.slides.*;
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    File htmlFile = new File("sample.html");
+    byte[] htmlBytes = new byte[(int) htmlFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(htmlFile))) {
+        input.readFully(htmlBytes);
+    }
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
+
+    File zipFile = new File("sample.zip");
+    byte[] zipBytes = new byte[(int) zipFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(zipFile))) {
+        input.readFully(zipBytes);
+    }
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Mengatur Tipe File untuk Objek yang Disematkan**
+
+Ekstensi pada [OleEmbeddedDataInfo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleembeddeddatainfo/) menjelaskan format byte yang disediakan. Jika shape pertama pada slide pertama sudah berisi arsip ZIP dengan ekstensi yang salah, gunakan [setEmbeddedData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) untuk memperbaiki tipenya. Contoh mencetak ekstensi saat ini dan menyimpan byte arsip yang sama dengan ekstensi `zip`.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Mengatur Gambar Ikon dan Judul untuk Objek yang Disematkan**
+
+Untuk menyesuaikan ikon bagi objek yang disematkan, tetapkan gambar dari koleksi gambar presentasi melalui format gambar yang dikembalikan oleh [getSubstitutePictureFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) dan atur caption dengan [setSubstitutePictureTitle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-). Contoh menggunakan gambar PNG untuk shape pertama pada slide pertama dan memanggil [setObjectIcon](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) dengan `true` untuk menampilkan ikon dan caption.
+
+```java
+import com.aspose.slides.*;
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    File imageFile = new File("image.png");
+    byte[] imageBytes = new byte[(int) imageFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(imageFile))) {
+        input.readFully(imageBytes);
+    }
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Mencegah Bingkai OLE Object diubah Ukuran dan Posisinya**
+
+Ketika PowerPoint menyegarkan pratinjau objek yang ditautkan, bingkai dapat berpindah atau mengubah ukuran. Panggil [setUpdateAutomatic](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) dengan `false` untuk meminta pembaruan manual bagi tautan tersebut. Contoh menerapkan pengaturan ini pada shape pertama di slide pertama ketika itu adalah bingkai OLE yang ditautkan.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
 ```
 
 ## **Mengekstrak File yang Disematkan**
 
-Aspose.Slides untuk Android via Java memungkinkan Anda mengekstrak file yang disematkan dalam slide sebagai objek OLE dengan cara berikut:
-
-1. Buat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) yang berisi objek OLE yang ingin Anda ekstrak.
-2. Iterasikan semua shape dalam presentasi dan akses shape [OLEObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleobjectframe) .
-3. Akses data file yang disematkan dari bingkai objek OLE dan tulis ke disk.
-
-Kode Java ini menunjukkan cara mengekstrak file yang disematkan dalam slide sebagai objek OLE:
+Baca [getEmbeddedFileData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) untuk mengekstrak byte asli dan [getEmbeddedFileExtension](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) untuk memberi nama output. Contoh ini memindai shape tingkat atas pada slide pertama, melewati objek yang ditautkan, dan menulis setiap file yang disematkan ke direktori saat ini. Indeks shape membedakan file dengan ekstensi yang sama.
 
 ```java
 import com.aspose.slides.*;
-import java.io.File;
 import java.io.FileOutputStream;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
 
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
 
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        FileOutputStream fos = new FileOutputStream(new File("OLE_object_" + index + fileExtension));
-        fos.write(fileData);
-        fos.close();
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        try (FileOutputStream output = new FileOutputStream(fileName)) {
+            output.write(bytes);
+        }
+        extracted++;
     }
-}
 
-presentation.dispose();
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Tanya Jawab**
+## **Daftar OLE Object yang Disematkan dan Ditautkan**
 
-**Apakah konten OLE akan dirender saat mengekspor slide ke PDF/gambar?**
+Metode [getObjectProgId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getObjectProgId--) mengidentifikasi tipe objek OLE yang terkait dengan sebuah aplikasi. Misalnya, `Word.Document.12` mengidentifikasi dokumen Word. Ekstensi file yang disematkan merupakan nilai terpisah. ProgID saja tidak dapat mengonfirmasi format atau keabsahan data yang disimpan.
 
-Apa yang terlihat pada slide yang dirender—ikon/gambar pengganti (pratinjau). Konten OLE "live" tidak dijalankan selama proses render. Jika diperlukan, atur gambar pratinjau Anda sendiri untuk memastikan tampilan yang diharapkan dalam PDF yang diekspor.
+Contoh memindai setiap slide dalam `sample.pptx` dan mengikuti [IGroupShape.getShapes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/igroupshape/#getShapes--) ke dalam grup bersarang. Untuk setiap [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/), ia mencetak nomor slide, [shape name](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getName--), [isObjectLink](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#isObjectLink--), dan ProgID asli. ProgID yang tidak dikenal muncul sebagaimana disimpan. ProgID kosong meninggalkan kolom terakhir kosong. Contoh hanya membaca metadata, tanpa mengekstrak, membuka, atau mengaktifkan konten OLE.
 
-Untuk juga mempertahankan file yang disematkan sebagai lampiran PDF, panggil [setIncludeOleData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) dengan `true`. Opsi ini dinonaktifkan secara default. Untuk contoh dan instruksi memeriksa lampiran, lihat [Pertahankan File OLE yang Disematkan sebagai Lampiran PDF](/slides/id/androidjava/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+```java
+import com.aspose.slides.*;
 
-**Bagaimana saya dapat mengunci objek OLE pada slide sehingga pengguna tidak dapat memindahkan/menyuntingnya di PowerPoint?**
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
 
-Kunci shape: Aspose.Slides menyediakan kunci pada level shape. Ini bukan enkripsi, tetapi secara efektif mencegah penyuntingan atau pemindahan yang tidak disengaja.
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
-**Mengapa objek Excel yang tertaut "melompat" atau berubah ukuran ketika saya membuka presentasi?**
+## **FAQ**
 
-PowerPoint mungkin menyegarkan pratinjau OLE yang tertaut. Untuk tampilan yang stabil, ikuti praktik [Solusi Praktis untuk Penyesuaian Ukuran Worksheet](/slides/id/androidjava/working-solution-for-worksheet-resizing/) — baik menyesuaikan bingkai dengan rentang, atau menskalakan rentang ke bingkai tetap dan menetapkan gambar pengganti yang sesuai.
+**Apa yang muncul saat saya mengekspor OLE object ke PDF atau gambar?**
 
-**Apakah jalur relatif untuk objek OLE yang tertaut akan dipertahankan dalam format PPTX?**
+Ekspor menampilkan ikon atau gambar pratinjau yang terlihat pada slide. Untuk mengendalikan tampilannya, atur pratinjau khusus sebelum mengekspor. Untuk menyertakan file yang disematkan sebagai lampiran PDF, panggil [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) dengan `true`. Opsi ini dinonaktifkan secara default. Lihat [Preserve Embedded OLE Files as PDF Attachments](/slides/id/androidjava/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Dalam PPTX, informasi "jalur relatif" tidak tersedia—hanya jalur lengkap. Jalur relatif ditemukan pada format PPT yang lebih lama. Untuk portabilitas, lebih baik menggunakan jalur absolut yang dapat diandalkan/URI yang dapat diakses atau menyematkan.
+**Bagaimana cara mencegah perubahan tidak sengaja pada bingkai OLE di PowerPoint?**
+
+Terapkan [shape-level locks](/slides/id/androidjava/applying-protection-to-presentation/) untuk membatasi tindakan seperti memindahkan atau mengubah ukuran bingkai.
+
+**Mengapa objek Excel yang ditautkan berpindah atau mengubah ukuran ketika saya membuka presentasi?**
+
+PowerPoint mungkin menyegarkan pratinjau menggunakan dimensi rentang worksheet yang ditautkan. Untuk menjaga konsistensi dimensi, sesuaikan bingkai dengan rentang atau skala rentang ke bingkai tetap dan sediakan pratinjau yang cocok. Lihat [Working Solution for Worksheet Resizing](/slides/id/androidjava/working-solution-for-worksheet-resizing/).
+
+**Apakah presentasi PPTX dapat menyimpan jalur relatif untuk OLE object yang ditautkan?**
+
+Jalur relatif hanya tersedia pada format PPT lama. Untuk PPTX, gunakan jalur lengkap yang dapat diakses penerima atau sematkan file dalam presentasi.

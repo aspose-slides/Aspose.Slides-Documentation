@@ -1,6 +1,6 @@
 ---
-title: 在 .NET 中向演示文稿添加线条形状
-linktitle: 线条
+title: 在 .NET 中向演示文稿添加线形状
+linktitle: 线
 type: docs
 weight: 50
 url: /zh/net/line/
@@ -18,90 +18,105 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "学习如何使用 Aspose.Slides for .NET 在 PowerPoint 演示文稿中操作线条格式。探索属性、方法和示例。"
+description: "使用 Aspose.Slides for .NET 在 C# 中向 PowerPoint 幻灯片添加水平线和箭头。自定义线宽、虚线模式、颜色和箭头。"
 ---
+## **概述**
 
-Aspose.Slides for .NET 支持向幻灯片添加不同类型的形状。本文将从向幻灯片添加直线开始介绍形状的使用。使用 Aspose.Slides for .NET，开发者不仅可以创建普通直线，还可以在幻灯片上绘制一些花式直线。
+Aspose.Slides for .NET 使您能够在 PowerPoint 幻灯片上绘制线条并在 C# 中对其进行格式化。下面的示例使用相同的水平线来展示如何设置其位置和长度，以及其笔画和箭头如何改变外观。
 
-## **创建普通直线**
-要在演示文稿的选定幻灯片上添加一条简单的普通直线，请按以下步骤操作：
+## **创建普通线**
 
-- 创建一个 [Presentation ](https://reference.aspose.com/slides/net/aspose.slides/presentation)class 的实例。
-- 使用幻灯片的 Index 获取幻灯片引用。
-- 通过 Shapes 对象公开的 [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/methods/addautoshape/index) 方法添加 Line 类型的 AutoShape。
-- 将修改后的演示文稿保存为 PPTX 文件。
+使用 [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) 与 [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) 在第一页上绘制一条线。该线距左边缘 50 点，距顶部 150 点。宽度为 300 点且高度为零，使其水平向右延伸。
 
-下面的示例中，我们在演示文稿的第一张幻灯片上添加了一条直线。
-```c#
-// 实例化表示 PPTX 文件的 PresentationEx 类
-using (Presentation pres = new Presentation())
-{
-    // 获取第一页幻灯片
-    ISlide sld = pres.Slides[0];
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // 添加类型为 line 的自动形状
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    //将 PPTX 写入磁盘
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
+## **创建带箭头的线**
 
-## **创建箭头形状的直线**
-Aspose.Slides for .NET 还允许开发者配置直线的部分属性，使其更具美观性。下面尝试配置一些属性，使直线呈现为箭头形状。请按以下步骤操作：
+使用 [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) 对线条进行样式设置，并独立设置其端点。在本例中，左端有一个短椭圆标记，右端有一个指向右侧的长三角形箭头。暗红色笔画宽度为 10 点，采用两条细条之间夹一条粗条的结构，并使用重复的点划线模式。
 
-- 创建一个 [Presentation ](https://reference.aspose.com/slides/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/aspose.slides/)[](http://www.aspose.com/api/net/slides/aspose.slides/) 的实例。
-- 使用幻灯片的 Index 获取幻灯片引用。
-- 通过 Shapes 对象的 AddAutoShape 方法添加 Line 类型的 AutoShape。
-- 将线条样式设置为 Aspose.Slides for .NET 提供的样式之一。
-- 设置线条的宽度。
-- 将线条的 [Dash Style](https://reference.aspose.com/slides/net/aspose.slides/linedashstyle) 设置为 Aspose.Slides for .NET 提供的样式之一。
-- 设置线条起点的 [Arrow Head Style](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadstyle) 和长度。
-- 设置线条终点的 Arrow Head Style 和长度。
-- 将修改后的演示文稿保存为 PPTX 文件。
-```c#
- // 实例化表示 PPTX 文件的 PresentationEx 类
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // 获取第一张幻灯片
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // 添加类型为 line 的自动形状
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // 对线条应用一些格式设置
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //将 PPTX 写入磁盘
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
+## **比较箭头宽度**
 
-## **FAQ**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) 设置线条的粗细（以点为单位）。在每一端，箭头样式决定形状，长度决定沿线的尺寸，宽度决定横跨线的尺寸。[BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) 和 [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) 分别从 [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/) 中获取预定义的相对大小：`Narrow`、`Medium` 或 `Wide`。在每端选择要格式化的可见箭头样式。使用 `None` 时，该端的宽度设置没有可见效果。
 
-**是否可以将普通直线转换为连接线，使其“捕捉”到形状上？**
+此示例绘制了四条 6 点粗的线条，使用中等长度的三角形箭头。仅更改箭头宽度。最后一条线将窄起始箭头与宽结束箭头相结合。
 
-不可以。普通直线（类型为 [Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) 的 [AutoShape](https://reference.aspose.com/slides/net/aspose.slides/autoshape/)）不会自动成为连接线。要实现捕捉到形状，请使用专用的 [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) 类型以及用于连接的 [对应 API](/slides/zh/net/connector/)。
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-**如果直线的属性继承自主题且难以确定最终值，该怎么办？**
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-通过 [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) 接口读取 [有效属性](/slides/zh/net/shape-effective-properties/)，这些接口已考虑继承和主题样式。
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-**是否可以锁定直线，防止编辑（移动、调整大小）？**
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
 
-可以。Shapes 提供的 [lock objects](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) 允许您 [禁用编辑操作](/slides/zh/net/applying-protection-to-presentation/)。
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+从上到下，PowerPoint 显示了两个窄箭头、两个中等箭头、两个宽箭头，以及一个左侧窄箭头配合右侧宽箭头。
+
+![四条等粗水平线，起始和结束箭头宽度不同](arrowhead-widths.png)
+
+## **常见问题**
+
+**如何在形状移动时保持线条附着？**
+
+使用 [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) 并 [将其端点附加到形状](/slides/zh/net/connector/)。当形状移动时，普通线条保持在原位。
+
+**如何读取 PowerPoint 在线条继承主题设置时显示的线条格式？**
+
+读取 [有效属性](/slides/zh/net/shape-effective-properties/)。[ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) 为您提供解析后的笔画设置，而 [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) 为您提供解析后的填充设置。
+
+**我能阻止用户移动或调整线条大小吗？**
+
+可以。使用 [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) 来 [锁定移动、调整大小或两者](/slides/zh/net/applying-protection-to-presentation/)。

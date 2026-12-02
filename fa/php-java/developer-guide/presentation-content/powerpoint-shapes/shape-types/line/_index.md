@@ -1,9 +1,11 @@
 ---
-title: اضافه کردن اشکال خط به ارائه‌ها در PHP
+title: افزودن شکل‌های خط به ارائه‌ها در PHP
 linktitle: خط
 type: docs
 weight: 50
-url: /fa/php-java/Line/
+url: /fa/php-java/line/
+aliases:
+  - /fa/php-java/Line/
 keywords:
 - خط
 - ایجاد خط
@@ -11,97 +13,135 @@ keywords:
 - خط ساده
 - پیکربندی خط
 - سفارشی‌سازی خط
-- سبک خط‌چکیده
-- سر پیکان
+- سبک خط تیره
+- سرپیکان
 - PowerPoint
 - ارائه
 - PHP
 - Aspose.Slides
-description: "یادگیری دستکاری فرمت‌بندی خط در ارائه‌های PowerPoint با Aspose.Slides برای PHP از طریق Java. کشف ویژگی‌ها، متدها و مثال‌ها."
+description: "خطوط افقی و پیکان‌ها را به اسلایدهای PowerPoint در PHP با Aspose.Slides برای PHP از طریق Java اضافه کنید. عرض خط، الگوهای خط‌خاطره‌دار، رنگ‌ها و سرپیکان‌ها را سفارشی‌سازی کنید."
 ---
 ## **بررسی کلی**
 
-Aspose.Slides به شما امکان می‌دهد که به‌صورت برنامه‌نویسی خطوط شکل را به اسلایدهای PowerPoint اضافه کنید. این مقاله نشان می‌دهد چگونه یک خط ساده ایجاد کنید و چگونه خطی را سفارشی کنید تا به شکل یک پیکان ظاهر شود.
+Aspose.Slides برای PHP از طریق Java به شما امکان می‌دهد خطوط را بر روی اسلایدهای PowerPoint ترسیم کرده و آنها را در PHP قالب‌بندی کنید. مثال‌های زیر از همان خط افقی استفاده می‌کنند تا نشان دهند موقعیت و طول آن چگونه تنظیم می‌شود و چگونه خطوط حاشیه و سرهای پیکان ظاهر آن را تغییر می‌دهند.
 
-شما خواهید آموخت چگونه یک خط شکل را به یک اسلاید اضافه کنید، ظاهر بصری آن را تنظیم کنید و ارائه به‌روزشده را ذخیره کنید. مثال‌ها بر تنظیمات عملی فرمت‌بندی خط مانند سبک، عرض، الگوی خط‌شکسته، گزینه‌های سرپیکان و رنگ پر کردن تمرکز دارند.
+## **ایجاد یک خط ساده**
 
-## **ایجاد خط ساده**
-
-- یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/fa/php-java/aspose.slides/Presentation) ایجاد کنید.
-- با استفاده از Index اسلاید، مرجع آن را دریافت کنید.
-- با استفاده از متد [addAutoShape](https://reference.aspose.com/slides/fa/php-java/aspose.slides/shapecollection/#addAutoShape) موجود در شیء [ShapeCollection](https://reference.aspose.com/slides/fa/php-java/aspose.slides/shapecollection/)، یک AutoShape از نوع Line اضافه کنید.
-- ارائهٔ تغییر یافته را به‌صورت فایل PPTX ذخیره کنید.
-
-در مثال زیر، ما یک خط را به اولین اسلاید ارائه اضافه کرده‌ایم.
+از [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) با [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) برای رسم یک خط در اولین اسلاید استفاده کنید. خط ۵۰ نقطه از لبهٔ چپ و ۱۵۰ نقطه از بالا شروع می‌شود. عرض ۳۰۰ نقطه و ارتفاع صفر باعث می‌شود که به صورت افقی به سمت راست گسترش یابد.
 
 ```php
-  # نمونه‌سازی کلاس PresentationEx که نمایانگر فایل PPTX است
-  $pres = new Presentation();
-  try {
-    # دریافت اولین اسلاید
-    $sld = $pres->getSlides()->get_Item(0);
-    # افزودن AutoShape از نوع خط
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # نوشتن فایل PPTX بر روی دیسک
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **ایجاد خط به شکل پیکان**
+## **ایجاد یک خط به شکل پیکان**
 
-Aspose.Slides for PHP via Java همچنین به توسعه‌دهندگان اجازه می‌دهد برخی از خصوصیات خط را تنظیم کنند تا ظاهر جذاب‌تری داشته باشد. بیایید چند ویژگی خط را طوری تنظیم کنیم که شبیه یک پیکان باشد. لطفاً مراحل زیر را دنبال کنید:
-
-- یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/fa/php-java/aspose.slides/Presentation) ایجاد کنید.
-- با استفاده از Index اسلاید، مرجع آن را دریافت کنید.
-- با استفاده از متد [addAutoShape](https://reference.aspose.com/slides/fa/php-java/aspose.slides/shapecollection/#addAutoShape) موجود در شیء [ShapeCollection](https://reference.aspose.com/slides/fa/php-java/aspose.slides/shapecollection/)، یک AutoShape از نوع Line اضافه کنید.
-- ویژگی [Line Style](https://reference.aspose.com/slides/fa/php-java/aspose.slides/LineStyle) را به یکی از سبک‌های ارائه‌شده توسط Aspose.Slides for PHP via Java تنظیم کنید.
-- عرض خط را تنظیم کنید.
-- ویژگی [Dash Style](https://reference.aspose.com/slides/fa/php-java/aspose.slides/LineDashStyle) خط را به یکی از سبک‌های ارائه‌شده توسط Aspose.Slides for PHP via Java تنظیم کنید.
-- سبک [Arrow Head Style](https://reference.aspose.com/slides/fa/php-java/aspose.slides/LineArrowheadStyle) و [Length](https://reference.aspose.com/slides/fa/php-java/aspose.slides/LineArrowheadLength) نقطهٔ شروع خط را تنظیم کنید.
-- سبک [Arrow Head Style](https://reference.aspose.com/slides/fa/php-java/aspose.slides/LineArrowheadStyle) و [Length](https://reference.aspose.com/slides/fa/php-java/aspose.slides/LineArrowheadLength) نقطهٔ انتهای خط را تنظیم کنید.
-- ارائهٔ تغییر یافته را به‌صورت فایل PPTX ذخیره کنید.
+از [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) برای استایل‌دهی به خط و تنظیم انتهای آن به طور مستقل استفاده کنید. در این مثال، یک بیضی کوتاه انتهای چپ را نشان می‌دهد و سر پیکان طولانی مثلثی به سمت راست اشاره می‌کند. خط حاشیه‌ای به رنگ خرمایی ۱۰ نقطه عرض دارد، با یک نوار ضخیم بین دو نوار نازک و الگوی تکراری خط‌نقطه‌ای.
 
 ```php
-  # نمونه‌سازی کلاس PresentationEx که نمایانگر فایل PPTX است
-  $pres = new Presentation();
-  try {
-    # دریافت اولین اسلاید
-    $sld = $pres->getSlides()->get_Item(0);
-    # افزودن AutoShape از نوع خط
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # اعمال برخی قالب‌بندی‌ها بر روی خط
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # نوشتن فایل PPTX بر روی دیسک
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
+
+## **مقایسهٔ عرض سرهای پیکان**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) عرض ضخامت خط را بر حسب نقطه تنظیم می‌کند. در هر انتها، سبک سر پیکان شکل را تعیین می‌کند، طول اندازهٔ آن را طول خط تنظیم می‌کند و عرض اندازهٔ آن را عرض خط تنظیم می‌کند. [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) و [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) هر کدام یک اندازهٔ نسبی پیش‌تعریف‌شده را از [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/): `Narrow`، `Medium` یا `Wide` می‌گیرند. یک سبک قابل مشاهدهٔ سر پیکان را در هر انتهایی که می‌خواهید قالب‌بندی کنید انتخاب کنید. با مقدار `None`، تنظیم عرض هیچ تأثیر قابل مشاهده‌ای در آن انتها ندارد.
+
+این مثال چهار خط ۶ نقطه‌ای با سر پیکان‌های متوسط‑طول مثلثی رسم می‌کند. فقط عرض سرهای پیکان تغییر می‌کند. خط آخر یک سر پیکان باریک در ابتدای خط را با یک سر پیکان پهن در انتهای آن ترکیب می‌کند.
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+از بالا به پایین، PowerPoint دو سر پیکان باریک، دو سر پیکان متوسط، دو سر پیکان پهن، و یک سر پیکان باریک سمت چپ را همراه با یک سر پیکان پهن سمت راست نشان می‌دهد.
+
+![چهار خط افقی با ضخامت برابر و عرض‌های متفاوت سرهای پیکان در ابتدا و انتها](arrowhead-widths.png)
 
 ## **سوالات متداول**
 
-**آیا می‌توانم یک خط عادی را به یک connector تبدیل کنم تا به شکل‌ها «چسبیده» شود؟**
+**چگونه می‌توانم یک خط را هنگام حرکت اشکال به آنها متصل نگه دارم؟**
 
-نه. یک خط عادی (یک [AutoShape](https://reference.aspose.com/slides/fa/php-java/aspose.slides/autoshape/) از نوع [Line](https://reference.aspose.com/slides/fa/php-java/aspose.slides/shapetype/)) به‌طور خودکار به یک connector تبدیل نمی‌شود. برای چسباندن آن به شکل‌ها، از نوع اختصاصی [Connector](https://reference.aspose.com/slides/fa/php-java/aspose.slides/connector/) و [corresponding APIs](/slides/fa/php-java/connector/) برای ارتباطات استفاده کنید.
+از یک [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) و [اتصال انتهای آن به اشکال](/slides/fa/php-java/connector/) استفاده کنید. یک خط ساده هنگام جابه‌جایی اشکال در مکان خود باقی می‌ماند.
 
-**اگر ویژگی‌های یک خط از تم ارث‌بری شده باشد و تعیین مقادیر نهایی دشوار باشد، چه کاری باید انجام دهم؟**
+**چگونه می‌توانم قالب‌بندی خطی را که PowerPoint نمایش می‌دهد هنگامی که خط تنظیمات تم را به ارث می‌برد، بخوانم؟**
 
-[مراجعه به ویژگی‌های مؤثر](/slides/fa/php-java/shape-effective-properties/) از طریق `LineFormatEffectiveData`/`LineFillFormatEffectiveData`—این‌ها قبلاً وراثت و سبک‌های تم را در نظر گرفته‌اند.
+[ویژگی‌های مؤثر](/slides/fa/php-java/shape-effective-properties/) را بخوانید. برای خواندن تنظیمات حل‌شدهٔ حاشیه، بر روی فرمت خط متد [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) را فراخوانی کنید، سپس فرمت پر کردن آن را برای تنظیمات حل‌شدهٔ پر کردن بخوانید.
 
-**آیا می‌توانم یک خط را در برابر ویرایش (جابه‌جایی، تغییر اندازه) قفل کنم؟**
+**آیا می‌توانم از جابجایی یا تغییر اندازهٔ خط توسط کاربران جلوگیری کنم؟**
 
-بله. اشکال [lock objects](https://reference.aspose.com/slides/fa/php-java/aspose.slides/autoshape/getautoshapelock/) را ارائه می‌دهند که امکان جلوگیری از عملیات ویرایش را به شما می‌دهند.
+بله. از [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) برای [قفل کردن جابجایی، تغییر اندازه یا هر دو](/slides/fa/php-java/applying-protection-to-presentation/) استفاده کنید.

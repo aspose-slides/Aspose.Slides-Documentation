@@ -1,60 +1,42 @@
 ---
-title: Quản lý OLE trong bản trình chiếu bằng Python
+title: Quản lý các đối tượng OLE trong bản trình chiếu bằng Python
 linktitle: Quản lý OLE
 type: docs
 weight: 40
 url: /vi/python-java/manage-ole/
 keywords:
-- Đối tượng OLE
+- đối tượng OLE
 - Liên kết & Nhúng Đối tượng
-- Thêm OLE
-- Nhúng OLE
-- Thêm đối tượng
-- Nhúng đối tượng
-- Thêm tệp
-- Nhúng tệp
-- Đối tượng liên kết
-- Tệp liên kết
-- Thay đổi OLE
-- Biểu tượng OLE
-- Tiêu đề OLE
-- Trích xuất OLE
-- Trích xuất đối tượng
-- Trích xuất tệp
+- thêm OLE
+- nhúng OLE
+- thêm đối tượng
+- nhúng đối tượng
+- thêm tệp
+- nhúng tệp
+- đối tượng liên kết
+- tệp liên kết
+- thay đổi OLE
+- biểu tượng OLE
+- tiêu đề OLE
+- trích xuất OLE
+- trích xuất đối tượng
+- trích xuất tệp
 - PowerPoint
-- Bản trình chiếu
+- bản trình chiếu
 - Python
 - Java
 - Aspose.Slides
-description: "Tối ưu hóa việc quản lý đối tượng OLE trong PowerPoint và các tệp OpenDocument với Aspose.Slides cho Python qua Java. Nhúng, cập nhật và xuất nội dung OLE một cách liền mạch."
+description: "Nhúng tệp, liên kết workbook Excel, cập nhật bản xem trước OLE và trích xuất các tệp được nhúng từ bản trình chiếu PowerPoint bằng Aspose.Slides cho Python thông qua Java."
 ---
 ## **Giới thiệu**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) cho phép một slide PowerPoint chứa một đối tượng được tạo trong ứng dụng khác, chẳng hạn biểu đồ từ một workbook Excel. Đối tượng được nhúng lưu dữ liệu của nó trong bản trình bày. Đối tượng được liên kết tham chiếu đến một tệp bên ngoài.
 
-OLE (Object Linking & Embedding) là công nghệ của Microsoft cho phép dữ liệu và đối tượng được tạo trong một ứng dụng được đặt vào một ứng dụng khác thông qua việc liên kết hoặc nhúng.
+PowerPoint có thể hiển thị đối tượng dưới dạng biểu tượng hoặc hiển thị bản xem trước nội dung của nó. Nhấp đúp vào đối tượng sẽ kích hoạt chế độ chỉnh sửa khi ứng dụng liên quan có sẵn. [Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) đại diện cho cả đối tượng nhúng và liên kết dưới dạng [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
 
-{{% /alert %}}
+## **Thêm Khung Đối Tượng OLE vào Slide**
 
-Xem xét một biểu đồ được tạo trong MS Excel. Biểu đồ này sau đó được đặt vào một slide PowerPoint. Biểu đồ Excel đó được xem là một đối tượng OLE.
-
-- Một đối tượng OLE có thể hiển thị dưới dạng biểu tượng. Trong trường hợp này, khi bạn nhấp đúp vào biểu tượng, biểu đồ sẽ mở trong ứng dụng liên kết (Excel), hoặc bạn sẽ được yêu cầu chọn một ứng dụng để mở hoặc chỉnh sửa đối tượng.
-- Một đối tượng OLE có thể hiển thị nội dung thực tế của nó, chẳng hạn như nội dung của một biểu đồ. Trong trường hợp này, biểu đồ được kích hoạt trong PowerPoint, giao diện biểu đồ tải lên và bạn có thể chỉnh sửa dữ liệu của biểu đồ ngay trong PowerPoint.
-
-[Aspose.Slides for Python via Java](https://products.aspose.com/slides/python-java/) cho phép bạn chèn các đối tượng OLE vào các slide dưới dạng khung đối tượng OLE ([OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/)).
-
-## **Thêm Khung Đối Tượng OLE vào Bản Trình Chiếu**
-
-Giả sử bạn đã tạo một biểu đồ trong Microsoft Excel và muốn nhúng nó vào một slide dưới dạng khung đối tượng OLE bằng Aspose.Slides for Python via Java, bạn có thể thực hiện như sau:
-
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Lấy một tham chiếu đến slide theo chỉ số của nó.
-3. Đọc tệp Excel dưới dạng mảng byte.
-4. Thêm [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) vào slide kèm theo mảng byte và các thông tin khác về đối tượng OLE.
-5. Ghi bản trình chiếu đã sửa đổi thành tệp PPTX.
-
-Trong ví dụ dưới đây, chúng tôi đã thêm một biểu đồ từ tệp Excel vào slide dưới dạng khung đối tượng OLE bằng Aspose.Slides for Python via Java.
-**Lưu ý** rằng constructor của [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) nhận phần mở rộng đối tượng có thể nhúng làm tham số thứ hai. Phần mở rộng này cho phép PowerPoint hiểu đúng loại tệp và chọn ứng dụng phù hợp để mở đối tượng OLE này.
+Để nhúng một workbook Excel có biểu đồ, truyền byte của workbook và phần mở rộng `xlsx` cho [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/). Phần mở rộng xác định loại tệp để PowerPoint có thể chọn ứng dụng tương ứng. Trong ví dụ này, [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) đặt workbook lên slide đầu tiên và điều chỉnh kích thước khung để phủ toàn slide.
 
 ```python
 from pathlib import Path
@@ -69,15 +51,12 @@ from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
 
 presentation = Presentation()
 try:
-    slide_size = presentation.getSlideSize().getSize()
     slide = presentation.getSlides().get_Item(0)
+    slide_size = presentation.getSlideSize().getSize()
 
-    # Chuẩn bị dữ liệu cho đối tượng OLE.
     file_data = Path("book.xlsx").read_bytes()
     file_data = jpype.JArray(jpype.JByte)(file_data)
     data_info = OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # Thêm khung đối tượng OLE vào slide.
     frame_width = jpype.JFloat(slide_size.getWidth())
     frame_height = jpype.JFloat(slide_size.getHeight())
     slide.getShapes().addOleObjectFrame(0, 0, frame_width, frame_height, data_info)
@@ -89,11 +68,11 @@ finally:
 
 ### **Thêm Khung Đối Tượng OLE Liên Kết**
 
-Aspose.Slides for Python via Java cho phép bạn thêm một [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) có liên kết tới tệp thay vì dữ liệu được nhúng.
-
-Đoạn mã Python sau cho bạn thấy cách thêm một [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) với tệp Excel được liên kết vào một slide:
+Phiên bản liên kết của [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) nhận một định danh lớp OLE và đường dẫn tới tệp nguồn. Ở đây, `Excel.Sheet.12` xác định một workbook Excel. Ví dụ đặt một khung có kích thước 200 × 150 điểm, cách mép trên và trái của slide đầu tiên 20 điểm. Workbook phải vẫn có thể truy cập được tại đường dẫn được lưu để PowerPoint mở nó.
 
 ```python
+from pathlib import Path
+
 import jpype
 import asposeslides
 
@@ -106,25 +85,17 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    # Thêm khung đối tượng OLE với tệp Excel được liên kết.
-    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Truy cập Khung Đối Tượng OLE**
+## **Truy Cập Khung Đối Tượng OLE**
 
-Nếu một đối tượng OLE đã được nhúng trong một slide, bạn có thể dễ dàng tìm hoặc truy cập nó theo cách sau:
-
-1. Tải một bản trình chiếu có đối tượng OLE được nhúng bằng cách tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Lấy một tham chiếu đến slide theo chỉ số của nó.
-3. Truy cập shape [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). 
-   Trong ví dụ của chúng tôi, chúng tôi sử dụng PPTX đã tạo trước có chỉ một shape trên slide đầu tiên. Sau đó chúng tôi kiểm tra rằng đối tượng là một [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). Đây là khung OLE mong muốn để truy cập.
-4. Khi đã truy cập được khung đối tượng OLE, bạn có thể thực hiện bất kỳ thao tác nào trên nó.
-
-Trong ví dụ dưới đây, một khung đối tượng OLE (đối tượng biểu đồ Excel được nhúng trong slide) và dữ liệu tệp của nó được truy cập.
+Sử dụng [getEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getEmbeddedData) để đọc tệp được lưu trong một khung OLE được nhúng. Ví dụ này kiểm tra hình dạng đầu tiên trên slide đầu tiên và in ra phần mở rộng tệp và số byte khi dữ liệu nhúng có sẵn.
 
 ```python
 import jpype
@@ -134,31 +105,35 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleObjectFrame, Presentation
+
+
+def describe_embedded_file(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Embedded file extension: {data.getEmbeddedFileExtension()}, size: {len(file_data)} bytes.")
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # Lấy dữ liệu tệp được nhúng.
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-        # Lấy phần mở rộng của tệp được nhúng.
-        file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-
-        # ...
+    describe_embedded_file(presentation)
 finally:
     presentation.dispose()
 ```
 
-### **Truy cập Thuộc tính Khung Đối Tượng OLE Liên Kết**
+### **Truy Cập Thuộc Tính Khung Đối Tượng OLE Liên Kết**
 
-Aspose.Slides cho phép bạn truy cập các thuộc tính của khung đối tượng OLE liên kết.
-
-Đoạn mã Python sau cho bạn thấy cách kiểm tra xem một đối tượng OLE có được liên kết hay không và sau đó lấy đường dẫn tới tệp được liên kết:
+Đối với một khung liên kết, [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink) trả về true và [getLinkPathLong](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathLong) xác định tệp nguồn. Ví dụ in ra đường dẫn đã lưu cho hình dạng đầu tiên trên slide đầu tiên. Một bản thuyết trình PPT cũng có thể lưu đường dẫn tương đối, mà ví dụ này đọc bằng [getLinkPathRelative](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getLinkPathRelative) và in ra khi có.
 
 ```python
 import jpype
@@ -169,49 +144,35 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import OleObjectFrame, Presentation
 
+
+def print_link_paths(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    print(f"Linked file: {frame.getLinkPathLong()}")
+    relative_path = frame.getLinkPathRelative()
+    if relative_path:
+        print(f"Relative path: {relative_path}")
+
+
 presentation = Presentation("sample.ppt")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
-
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
-
-        # Kiểm tra xem đối tượng OLE có được liên kết không.
-        if ole_frame.isObjectLink():
-            # In ra đường dẫn đầy đủ tới tệp được liên kết.
-            print("OLE object frame is linked to: " + str(ole_frame.getLinkPathLong()))
-
-            # In ra đường dẫn tương đối tới tệp được liên kết nếu có.
-            # Chỉ các bản trình chiếu PPT mới có thể chứa đường dẫn tương đối.
-            relative_path = ole_frame.getLinkPathRelative()
-            if relative_path is not None and not relative_path.isEmpty():
-                print("OLE object frame relative path: " + str(relative_path))
+    print_link_paths(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Thay đổi Dữ liệu Đối Tượng OLE**
+## **Thay Đổi Dữ Liệu Đối Tượng OLE**
 
 {{% alert color="info" title="Note" %}}
-
-Trong phần này, đoạn mã mẫu bên dưới sử dụng [Aspose.Cells for Python via Java](https://products.aspose.com/cells/python-java/).
-
+Ví dụ này sử dụng [Aspose.Cells for Python via Java](https://docs.aspose.com/cells/python-java/) để chỉnh sửa workbook được nhúng.
 {{% /alert %}}
 
-Nếu một đối tượng OLE đã được nhúng trong một slide, bạn có thể dễ dàng truy cập đối tượng đó và sửa đổi dữ liệu của nó theo cách sau:
-
-1. Tải một bản trình chiếu có đối tượng OLE được nhúng bằng cách tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) .
-2. Lấy một tham chiếu đến slide theo chỉ số của nó.
-3. Truy cập shape khung đối tượng OLE. 
-   Trong ví dụ của chúng tôi, chúng tôi sử dụng PPTX đã tạo trước có một shape trên slide đầu tiên. Sau đó chúng tôi kiểm tra rằng đối tượng là một [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/). Đây là khung OLE mong muốn để truy cập.
-4. Khi đã truy cập được khung đối tượng OLE, bạn có thể thực hiện bất kỳ thao tác nào trên nó.
-5. Tạo một đối tượng [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) và truy cập dữ liệu OLE.
-6. Truy cập [Worksheet](https://reference.aspose.com/cells/python-java/asposecells.api/worksheet/) mong muốn và sửa đổi dữ liệu.
-7. Lưu [Workbook](https://reference.aspose.com/cells/python-java/asposecells.api/workbook/) đã cập nhật vào một luồng.
-8. Thay đổi dữ liệu đối tượng OLE từ luồng.
-
-Trong ví dụ dưới đây, một khung đối tượng OLE (đối tượng biểu đồ Excel được nhúng trong slide) được truy cập và dữ liệu tệp của nó được sửa đổi để cập nhật dữ liệu biểu đồ.
+Ví dụ này mong đợi một workbook XLSX được nhúng trong hình dạng đầu tiên trên slide đầu tiên. Nó mở workbook từ bộ nhớ, ghi nhãn và ba giá trị vào các ô E1:E4 trên worksheet đầu tiên, và lưu lại workbook vào bộ nhớ ở định dạng XLSX. [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) thay thế dữ liệu lưu trong khung để các ô đã chỉnh sửa có sẵn khi workbook được mở.
 
 ```python
 import jpype
@@ -222,51 +183,60 @@ if not jpype.isJVMStarted():
     jpype.startJVM()
 
 from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
-from asposecells.api import Workbook, OoxmlSaveOptions
+from asposecells.api import Workbook
 from asposecells.api import SaveFormat as CellsSaveFormat
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 
-presentation = Presentation("sample.pptx")
-try:
-    slide = presentation.getSlides().get_Item(0)
-    shape = slide.getShapes().get_Item(0)
 
-    if isinstance(shape, OleObjectFrame):
-        ole_frame = shape
+def update_workbook(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
 
-        file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-        ole_stream = ByteArrayInputStream(file_data)
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
 
-        # Đọc dữ liệu đối tượng OLE dưới dạng đối tượng Workbook.
-        workbook = Workbook(ole_stream)
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
 
-        new_ole_stream = ByteArrayOutputStream()
+    extension = data.getEmbeddedFileExtension()
+    if str(extension).lower() not in ("xlsx", ".xlsx"):
+        print("The embedded file is not an XLSX workbook.")
+        return
 
-        # Sửa đổi dữ liệu workbook.
+    input_stream = ByteArrayInputStream(file_data)
+    workbook = Workbook(input_stream)
+    try:
         cells = workbook.getWorksheets().get(0).getCells()
-        cells.get(0, 4).putValue("E")
-        cells.get(1, 4).putValue(jpype.JInt(12))
-        cells.get(2, 4).putValue(jpype.JInt(14))
-        cells.get(3, 4).putValue(jpype.JInt(15))
+        cells.get("E1").putValue("E")
+        cells.get("E2").putValue(jpype.JInt(12))
+        cells.get("E3").putValue(jpype.JInt(14))
+        cells.get("E4").putValue(jpype.JInt(15))
 
-        file_options = OoxmlSaveOptions(CellsSaveFormat.XLSX)
-        workbook.save(new_ole_stream, file_options)
-
-        # Thay đổi dữ liệu đối tượng khung OLE.
-        new_file_data = new_ole_stream.toByteArray()
-        new_data = OleEmbeddedDataInfo(new_file_data, ole_frame.getEmbeddedData().getEmbeddedFileExtension())
-        ole_frame.setEmbeddedData(new_data)
+        output_stream = ByteArrayOutputStream()
+        workbook.save(output_stream, CellsSaveFormat.XLSX)
+        updated_bytes = output_stream.toByteArray()
+        updated_data = OleEmbeddedDataInfo(updated_bytes, "xlsx")
+        frame.setEmbeddedData(updated_data)
+    finally:
+        workbook.dispose()
 
     presentation.save("output.pptx", SaveFormat.Pptx)
+
+
+presentation = Presentation("sample.pptx")
+try:
+    update_workbook(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Nhúng Các Loại Tập Tin Khác vào Bản Trình Chiếu**
+## **Nhúng Các Loại Tệp Khác vào Slide**
 
-Ngoài biểu đồ Excel, Aspose.Slides for Python via Java cho phép bạn nhúng các loại tệp khác vào slide. Ví dụ, bạn có thể chèn HTML, PDF và ZIP làm đối tượng. Khi người dùng nhấp đúp vào đối tượng đã chèn, nó sẽ tự động mở trong chương trình liên quan, hoặc người dùng sẽ được yêu cầu chọn một chương trình phù hợp để mở.
-
-Đoạn mã Python sau cho bạn thấy cách nhúng HTML và ZIP vào một slide:
+Bạn cũng có thể nhúng tài liệu HTML, PDF và tệp ZIP. Ví dụ này sử dụng [addOleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addOleObjectFrame) để đặt một tài liệu HTML và một tệp ZIP trong các khung riêng biệt trên slide đầu tiên. Gọi [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) với `True` sẽ hiển thị mỗi tệp dưới dạng biểu tượng để người đọc có thể nhấp đôi để mở trong ứng dụng liên quan.
 
 ```python
 from pathlib import Path
@@ -286,59 +256,65 @@ try:
     html_data = Path("sample.html").read_bytes()
     html_data = jpype.JArray(jpype.JByte)(html_data)
     html_data_info = OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.setObjectIcon(True)
+    html_frame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, html_data_info)
+    html_frame.setObjectIcon(True)
 
     zip_data = Path("sample.zip").read_bytes()
     zip_data = jpype.JArray(jpype.JByte)(zip_data)
     zip_data_info = OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.setObjectIcon(True)
+    zip_frame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zip_data_info)
+    zip_frame.setObjectIcon(True)
 
     presentation.save("output.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Đặt Loại Tập Tin cho Đối Tượng Được Nhúng**
+## **Đặt Loại Tệp cho Đối Tượng Được Nhúng**
 
-Khi làm việc với bản trình chiếu, bạn có thể cần thay thế các đối tượng OLE cũ bằng các đối tượng mới hoặc thay thế một đối tượng OLE không được hỗ trợ bằng một đối tượng được hỗ trợ. Aspose.Slides for Python via Java cho phép bạn đặt loại tệp cho một đối tượng được nhúng, giúp bạn cập nhật dữ liệu khung OLE hoặc phần mở rộng của nó.
-
-Đoạn mã Python sau cho bạn thấy cách đặt loại tệp cho một đối tượng OLE được nhúng thành `zip`:
+Phần mở rộng trong [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/) mô tả định dạng của byte đã cung cấp. Nếu hình dạng đầu tiên trên slide đầu tiên đã chứa một tệp ZIP với phần mở rộng không đúng, sử dụng [setEmbeddedData](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setEmbeddedData) để sửa loại của nó. Ví dụ in ra phần mở rộng hiện tại và lưu lại cùng các byte archive với phần mở rộng `zip`.
 
 ```python
-import jpace
+import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import OleEmbeddedDataInfo, Presentation, SaveFormat
+from asposeslides.api import OleEmbeddedDataInfo, OleObjectFrame, Presentation, SaveFormat
+
+
+def correct_archive_extension(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    data = frame.getEmbeddedData()
+    file_data = data.getEmbeddedFileData() if data is not None else None
+    if file_data is None or len(file_data) == 0:
+        print("The frame contains no embedded file data.")
+        return
+
+    print(f"Current embedded file extension: {data.getEmbeddedFileExtension()}")
+    archive_data = OleEmbeddedDataInfo(file_data, "zip")
+    frame.setEmbeddedData(archive_data)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
-    file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-
-    print("Current embedded file extension is: " + str(file_extension))
-
-    # Thay đổi loại tệp thành ZIP.
-    data_info = OleEmbeddedDataInfo(file_data, "zip")
-    ole_frame.setEmbeddedData(data_info)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    correct_archive_extension(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Đặt Hình Ảnh Biểu Tượng và Tiêu Đề cho Đối Tượng Được Nhúng**
+## **Đặt Hình Ảnh Icon và Tiêu Đề cho Đối Tượng Được Nhúng**
 
-Sau khi một đối tượng OLE được nhúng, một bản xem trước gồm hình ảnh biểu tượng được thêm tự động. Bản xem trước này là những gì người dùng thấy trước khi truy cập hoặc mở đối tượng OLE. Nếu bạn muốn sử dụng một hình ảnh và văn bản cụ thể làm yếu tố trong bản xem trước, bạn có thể đặt hình ảnh biểu tượng và tiêu đề bằng Aspose.Slides for Python via Java.
-
-Đoạn mã Python sau cho bạn thấy cách đặt hình ảnh biểu tượng và tiêu đề cho một đối tượng đã nhúng:
+Để tùy chỉnh biểu tượng cho một đối tượng được nhúng, gán một hình ảnh từ bộ sưu tập hình ảnh của bản trình bày thông qua định dạng ảnh trả về bởi [getSubstitutePictureFormat](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) và đặt tiêu đề bằng [setSubstitutePictureTitle](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). Ví dụ này sử dụng một ảnh PNG cho hình dạng đầu tiên trên slide đầu tiên và gọi [setObjectIcon](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setObjectIcon) với `True` để hiển thị biểu tượng và tiêu đề.
 
 ```python
 from pathlib import Path
@@ -349,31 +325,37 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_workbook_icon(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+        print("The first shape is not an embedded OLE object.")
+        return
+
+    image_data = Path("image.png").read_bytes()
+    image_bytes = jpype.JArray(jpype.JByte)(image_data)
+    icon_image = presentation.getImages().addImage(image_bytes)
+    frame.setObjectIcon(True)
+    frame.getSubstitutePictureFormat().getPicture().setImage(icon_image)
+    frame.setSubstitutePictureTitle("Embedded workbook")
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    # Thêm hình ảnh vào tài nguyên của bản trình chiếu.
-    image_data = Path("image.png").read_bytes()
-    image_data = jpype.JArray(jpype.JByte)(image_data)
-    ole_image = presentation.getImages().addImage(image_data)
-
-    # Đặt tiêu đề và hình ảnh cho bản xem trước OLE.
-    ole_frame.setSubstitutePictureTitle("My title")
-    ole_frame.getSubstitutePictureFormat().getPicture().setImage(ole_image)
-    ole_frame.setObjectIcon(True)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_workbook_icon(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Ngăn Không Cho Khung Đối Tượng OLE Bị Thay Đổi Kích Thước và Vị Trí**
+## **Ngăn Khung Đối Tượng OLE bị Thay Đổi Kích Thước và Vị Trí**
 
-Sau khi bạn thêm một đối tượng OLE liên kết vào slide bản trình chiếu, khi mở bản trình chiếu trong PowerPoint, bạn có thể thấy một thông báo yêu cầu cập nhật liên kết. Nhấn nút “Update Links” có thể thay đổi kích thước và vị trí của khung đối tượng OLE vì PowerPoint cập nhật dữ liệu từ đối tượng OLE liên kết và làm mới bản xem trước. Để ngăn PowerPoint hỏi cập nhật dữ liệu của đối tượng, gọi phương thức [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) của lớp [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/) với `False`:
+Khi PowerPoint làm mới bản xem trước của đối tượng liên kết, khung có thể di chuyển hoặc thay đổi kích thước. Gọi [setUpdateAutomatic](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) với `False` để yêu cầu cập nhật thủ công cho liên kết đó. Ví dụ áp dụng cài đặt này cho hình dạng đầu tiên trên slide đầu tiên khi nó là một khung OLE liên kết.
 
 ```python
 import jpype
@@ -382,29 +364,32 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import OleObjectFrame, Presentation, SaveFormat
+
+
+def set_manual_updates(presentation):
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+    frame = shapes.get_Item(0) if shapes.size() else None
+
+    if not isinstance(frame, OleObjectFrame) or not frame.isObjectLink():
+        print("The first shape is not a linked OLE object.")
+        return
+
+    frame.setUpdateAutomatic(False)
+
+    presentation.save("output.pptx", SaveFormat.Pptx)
+
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
-    ole_frame = slide.getShapes().get_Item(0)
-
-    ole_frame.setUpdateAutomatic(False)
-
-    presentation.save("output.pptx", SaveFormat.Pptx)
+    set_manual_updates(presentation)
 finally:
     presentation.dispose()
 ```
 
-## **Trích xuất Các Tập Tin Đã Nhúng**
+## **Trích Xuất Các Tệp Được Nhúng**
 
-Aspose.Slides for Python via Java cho phép bạn trích xuất các tệp được nhúng trong slide dưới dạng đối tượng OLE theo cách sau:
-
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) chứa các đối tượng OLE bạn muốn trích xuất.
-2. Duyệt qua tất cả các shape trong bản trình chiếu và truy cập các shape [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/).
-3. Truy cập dữ liệu của các tệp đã nhúng từ các khung đối tượng OLE và ghi chúng ra đĩa.
-
-Đoạn mã Python sau cho bạn thấy cách trích xuất các tệp được nhúng trong một slide dưới dạng đối tượng OLE:
+Đọc [getEmbeddedFileData](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) để trích xuất byte gốc và [getEmbeddedFileExtension](https://reference.aspose.com/slides/python-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) để đặt tên cho tệp đầu ra. Ví dụ này quét các hình dạng cấp cao nhất trên slide đầu tiên, bỏ qua các đối tượng liên kết, và ghi mỗi tệp được nhúng vào thư mục hiện tại. Chỉ số hình dạng phân biệt các tệp có cùng phần mở rộng.
 
 ```python
 from pathlib import Path
@@ -419,39 +404,79 @@ from asposeslides.api import OleObjectFrame, Presentation
 
 presentation = Presentation("sample.pptx")
 try:
-    slide = presentation.getSlides().get_Item(0)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
 
-    for index in range(slide.getShapes().size()):
-        shape = slide.getShapes().get_Item(index)
+    extracted = 0
+    for index in range(shapes.size()):
+        frame = shapes.get_Item(index)
+        if not isinstance(frame, OleObjectFrame) or frame.isObjectLink():
+            continue
 
-        if isinstance(shape, OleObjectFrame):
-            ole_frame = shape
+        data = frame.getEmbeddedData()
+        file_data = data.getEmbeddedFileData() if data is not None else None
+        if file_data is None or len(file_data) == 0:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
 
-            file_data = ole_frame.getEmbeddedData().getEmbeddedFileData()
-            file_extension = ole_frame.getEmbeddedData().getEmbeddedFileExtension()
+        extension = data.getEmbeddedFileExtension()
+        suffix = str(extension or "").lstrip(".")
+        file_name = f"OLE_object_{index}" + (f".{suffix}" if suffix else "")
+        Path(file_name).write_bytes(bytes(file_data))
+        extracted += 1
 
-            file_path = Path(f"OLE_object_{index}.{str(file_extension).lstrip('.')}")
-            file_path.write_bytes(bytes(file_data))
+    print(f"Extracted {extracted} embedded files.")
 finally:
     presentation.dispose()
 ```
 
-## **FAQ**
+## **Liệt Kê Các Đối Tượng OLE Được Nhúng và Liên Kết**
 
-**Nội dung OLE có được hiển thị khi xuất slide sang PDF/hình ảnh không?**
+Phương thức [getObjectProgId](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#getObjectProgId) xác định loại đối tượng OLE liên kết với một ứng dụng. Ví dụ, `Word.Document.12` xác định một tài liệu Word. Phần mở rộng tệp được nhúng là một giá trị riêng. Chỉ ProgID không thể khẳng định định dạng hay tính hợp lệ của dữ liệu lưu.
 
-Những gì hiện trên slide sẽ được hiển thị — biểu tượng/hình ảnh thay thế (bản xem trước). Nội dung OLE “sống” không được thực thi trong quá trình render. Nếu cần, hãy đặt hình ảnh xem trước của riêng bạn để đảm bảo giao diện mong muốn trong PDF đã xuất.
+Ví dụ này quét mọi slide trong `sample.pptx` và theo [GroupShape.getShapes](https://reference.aspose.com/slides/python-java/aspose.slides/groupshape/#getShapes) vào các nhóm lồng nhau. Đối với mỗi [OleObjectFrame](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/), nó in ra số slide, [shape name](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/python-java/aspose.slides/oleobjectframe/#isObjectLink), và ProgID gốc. Một ProgID không quen sẽ xuất hiện như đã lưu. ProgID trống sẽ để cột cuối cùng trống. Ví dụ chỉ đọc siêu dữ liệu, không trích xuất, mở hay kích hoạt nội dung OLE.
 
-Để cũng giữ tệp được nhúng dưới dạng tệp đính kèm PDF, gọi [setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) với `True`. Tùy chọn này mặc định bị tắt. Xem ví dụ và hướng dẫn kiểm tra tệp đính kèm tại [Preserve Embedded OLE Files as PDF Attachments](/slides/vi/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+```python
+import jpype
+import asposeslides
 
-**Làm sao tôi có thể khóa một đối tượng OLE trên slide để người dùng không thể di chuyển/chỉnh sửa nó trong PowerPoint?**
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-Khóa shape: Aspose.Slides cung cấp [shape-level locks](/slides/vi/python-java/applying-protection-to-presentation/). Đây không phải là mã hoá, nhưng nó thực sự ngăn các chỉnh sửa và di chuyển không mong muốn.
+from asposeslides.api import GroupShape, OleObjectFrame, Presentation
 
-**Tại sao một đối tượng Excel liên kết “nhảy” hoặc thay đổi kích thước khi tôi mở bản trình chiếu?**
 
-PowerPoint có thể làm mới bản xem trước của OLE liên kết. Để có giao diện ổn định, hãy tuân theo các thực hành trong [Working Solution for Worksheet Resizing](/slides/vi/python-java/working-solution-for-worksheet-resizing/) — hoặc vừa khung với phạm vi, hoặc co phạm vi vào khung cố định và đặt hình ảnh thay thế phù hợp.
+def report_objects(shapes, slide_number):
+    for shape in shapes:
+        if isinstance(shape, OleObjectFrame):
+            prog_id = shape.getObjectProgId()
+            print(f"{slide_number} | {shape.getName()} | {shape.isObjectLink()} | {prog_id or ''}")
+        elif isinstance(shape, GroupShape):
+            report_objects(shape.getShapes(), slide_number)
 
-**Các đường dẫn tương đối cho các đối tượng OLE liên kết có được giữ lại trong định dạng PPTX không?**
 
-Trong PPTX, thông tin “đường dẫn tương đối” không có — chỉ có đường dẫn đầy đủ. Đường dẫn tương đối chỉ tồn tại trong định dạng PPT cũ. Để di động, nên sử dụng đường dẫn tuyệt đối đáng tin cậy/URI có thể truy cập hoặc nhúng.
+presentation = Presentation("sample.pptx")
+try:
+    print("Slide | Shape | IsObjectLink | ObjectProgId")
+    for slide in presentation.getSlides():
+        report_objects(slide.getShapes(), slide.getSlideNumber())
+finally:
+    presentation.dispose()
+```
+
+## **Câu Hỏi Thường Gặp**
+
+**Điều gì xuất hiện khi tôi xuất một đối tượng OLE sang PDF hoặc hình ảnh?**
+
+Xuất sẽ hiển thị biểu tượng hoặc hình ảnh bản xem trước hiện trên slide. Để kiểm soát cách hiển thị, đặt trước bản xem trước tùy chỉnh trước khi xuất. Để bao gồm tệp được nhúng như một tệp đính kèm PDF, gọi [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/python-java/aspose.slides/pdfoptions/#setIncludeOleData) với `True`. Tùy chọn này mặc định bị tắt. Xem [Preserve Embedded OLE Files as PDF Attachments](/slides/vi/python-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**Làm thế nào để ngăn các thay đổi vô tình đối với một khung OLE trong PowerPoint?**
+
+Áp dụng [shape-level locks](/slides/vi/python-java/applying-protection-to-presentation/) để hạn chế các hành động như di chuyển hoặc thay đổi kích thước khung.
+
+**Tại sao một đối tượng Excel liên kết lại di chuyển hoặc thay đổi kích thước khi tôi mở bản trình bày?**
+
+PowerPoint có thể làm mới bản xem trước bằng cách sử dụng kích thước của phạm vi worksheet được liên kết. Để giữ kích thước nhất quán, hãy căn khung với phạm vi hoặc tỷ lệ phạm vi vào khung cố định và cung cấp bản xem trước phù hợp. Xem [Working Solution for Worksheet Resizing](/slides/vi/python-java/working-solution-for-worksheet-resizing/).
+
+**Bản trình bày PPTX có thể lưu đường dẫn tương đối cho một đối tượng OLE liên kết không?**
+
+Đường dẫn tương đối chỉ khả dụng trong định dạng PPT cũ. Đối với PPTX, hãy sử dụng đường dẫn đầy đủ mà người nhận có thể truy cập hoặc nhúng tệp vào bản trình bày.

@@ -1,116 +1,131 @@
 ---
-title: Android 上のプレゼンテーションに線形状を追加
-linktitle: 線
+title: "Android でプレゼンテーションにラインシェイプを追加"
+linktitle: "ライン"
 type: docs
 weight: 50
 url: /ja/androidjava/line/
 keywords:
-- 線
-- 線の作成
-- 線の追加
-- プレーンライン
-- 線の構成
-- 線のカスタマイズ
-- 破線スタイル
-- 矢じり
-- PowerPoint
-- プレゼンテーション
-- Android
-- Java
-- Aspose.Slides
-description: "Aspose.Slides for Android を使用して、PowerPoint プレゼンテーションの線の書式設定を操作する方法を学びます。プロパティ、メソッド、および Java の例を紹介します。"
+- "線"
+- "線の作成"
+- "線の追加"
+- "単純な線"
+- "線の設定"
+- "線のカスタマイズ"
+- "破線スタイル"
+- "矢尻"
+- "PowerPoint"
+- "プレゼンテーション"
+- "Android"
+- "Java"
+- "Aspose.Slides"
+description: "Aspose.Slides for Android via Java を使用して、Android 上の PowerPoint スライドに水平線と矢印を追加します。線幅、破線パターン、色、矢尻をカスタマイズできます。"
 ---
+## **概要**
 
-{{% alert color="primary" %}} 
+Aspose.Slides for Android via Java を使用すると、PowerPoint スライド上に線を描画し、Java で書式設定できます。以下の例では、同じ水平線を使用して、位置と長さの設定方法、および線の太さと矢尻が外観をどのように変えるかを示しています。
 
-Aspose.Slides for Android via Java は、スライドにさまざまな種類の図形を追加することをサポートしています。このトピックでは、図形の操作を開始するためにスライドに線を追加します。Aspose.Slides for Android via Java を使用すると、開発者は単純な線だけでなく、装飾的な線もスライドに描くことができます。
+## **単純な線の作成**
 
-{{% /alert %}} 
+Use [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) with [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
-## **プレーンラインの作成**
-
-プレゼンテーションの選択されたスライドにシンプルなプレーンラインを追加するには、以下の手順に従ってください：
-
-- [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) クラスのインスタンスを作成します。
-- インデックスを使用してスライドの参照を取得します。
-- [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection) オブジェクトが提供する [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) メソッドを使用して、Line タイプの AutoShape を追加します。
-- 変更したプレゼンテーションを PPTX ファイルとして書き出します。
-
-以下の例では、プレゼンテーションの最初のスライドに線を追加しています。
 ```java
-// PPTX ファイルを表す PresentationEx クラスのインスタンスを作成
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 最初のスライドを取得
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // type が line の AutoShape を追加
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // PPTX をディスクに書き込む
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **矢印形状の線の作成**
 
-## **矢印形状のラインの作成**
+Use [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash-dot pattern.
 
-Aspose.Slides for Android via Java は、ラインの外観を向上させるためにいくつかのプロパティを設定することも可能です。ラインを矢印のように見せるためにいくつかのプロパティを設定してみましょう。以下の手順に従ってください。
-
-- [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) クラスのインスタンスを作成します。
-- インデックスを使用してスライドの参照を取得します。
-- [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection) オブジェクトが提供する [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) メソッドを使用して、Line タイプの AutoShape を追加します。
-- [Line Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineStyle) を Aspose.Slides for Android via Java が提供するスタイルのいずれかに設定します。
-- ラインの幅を設定します。
-- [Dash Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineDashStyle) を Aspose.Slides for Android via Java が提供するスタイルのいずれかに設定します。
-- ラインの開始点の [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) と [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength) を設定します。
-- ラインの終了点の [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) と [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength) を設定します。
-- 変更したプレゼンテーションを PPTX ファイルとして書き出します。
 ```java
-// PPTX ファイルを表す PresentationEx クラスのインスタンスを作成
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // 最初のスライドを取得
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // line タイプの AutoShape を追加
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // 線に書式設定を適用
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // PPTX をディスクに書き込む
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **矢尻の幅の比較**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) and [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Select a visible arrowhead style at each end you want to format. With `None`, the width setting has no visible effect at that end.
+
+This example draws four 6-point lines with medium-length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+上から下へ、PowerPoint は2つの狭い矢尻、2つの中程度の矢尻、2つの広い矢尻、そして左が狭く右が広い矢尻をそれぞれ表示します。
+
+![等しい太さで開始と終了の矢尻幅が異なる4本の水平線](arrowhead-widths.png)
 
 ## **FAQ**
 
-**通常の線をコネクタに変換して図形に「スナップ」させることはできますか？**
+**線を図形に結合したまま移動させるにはどうすればよいですか？**
 
-いいえ。通常の線（[AutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/) のタイプが [Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/) のもの）は自動的にコネクタにはなりません。図形にスナップさせるには、専用の [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) タイプと接続用の [corresponding APIs](/slides/ja/androidjava/connector/) を使用してください。
+Use a [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) and [図形に端点を結合する](/slides/ja/androidjava/connector/). A plain line stays in place when the shapes move.
 
-**テーマから継承された線のプロパティが原因で最終的な値が分かりにくい場合はどうすればよいですか？**
+**PowerPoint がテーマ設定を継承したときに表示する線の書式情報を取得するには？**
 
-[ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) / [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) インターフェイスを通じて [効果的なプロパティ](/slides/ja/androidjava/shape-effective-properties/) を取得してください。これらは継承やテーマスタイルを考慮した上で値を提供します。
+Read the [実効プロパティ](/slides/ja/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) gives you the resolved stroke settings, and [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) gives you the resolved fill settings.
 
-**線を編集（移動、サイズ変更）できないようにロックできますか？**
+**ユーザーが線を移動またはサイズ変更できないようにするには？**
 
-はい。図形は [ロック オブジェクト](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) を提供しており、編集操作を禁止することができます。
+Yes. Use [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) to [移動、サイズ変更、またはその両方をロックする](/slides/ja/androidjava/applying-protection-to-presentation/).

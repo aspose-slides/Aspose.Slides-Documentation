@@ -3,7 +3,9 @@ title: Aggiungere forme di linea alle presentazioni in .NET
 linktitle: Linea
 type: docs
 weight: 50
-url: /it/net/Line/
+url: /it/net/line/
+aliases:
+  - /it/net/Line/
 keywords:
 - linea
 - creare linea
@@ -11,100 +13,112 @@ keywords:
 - linea semplice
 - configurare linea
 - personalizzare linea
-- stile tratteggio
-- punta della freccia
+- stile tratteggiato
+- punta di freccia
 - PowerPoint
 - presentazione
 - .NET
 - C#
 - Aspose.Slides
-description: "Impara a manipolare la formattazione delle linee nelle presentazioni PowerPoint con Aspose.Slides per .NET. Scopri proprietà, metodi ed esempi."
+description: Aggiungi linee orizzontali e frecce alle diapositive PowerPoint in C# con Aspose.Slides per .NET. Personalizza larghezza della linea, pattern di tratteggio, colori e punte di freccia.
 ---
 ## **Panoramica**
 
-Aspose.Slides consente di aggiungere forme di linea alle diapositive PowerPoint in modo programmatico. Questo articolo mostra come creare una semplice linea e come personalizzarla affinché appaia come una freccia.
+Aspose.Slides per .NET consente di disegnare linee su diapositive PowerPoint e formattarle in C#. Gli esempi seguenti utilizzano la stessa linea orizzontale per mostrare come impostare la sua posizione e lunghezza e come il tratto e le punte delle frecce ne modificano l'aspetto.
 
-Imparerai come aggiungere una forma di linea a una diapositiva, regolare il suo aspetto visivo e salvare la presentazione aggiornata. Gli esempi si concentrano su impostazioni pratiche di formattazione della linea, come stile, larghezza, modello di tratteggio, opzioni di testa della freccia e colore di riempimento.
+## **Crea una linea semplice**
 
-## **Creare una linea semplice**
-Per aggiungere una semplice linea a una diapositiva selezionata della presentazione, segui i passaggi seguenti:
+Utilizza [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) con [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) per disegnare una linea nella prima diapositiva. La linea inizia a 50 punti dal margine sinistro e a 150 punti dall'alto. Una larghezza di 300 punti e un'altezza pari a zero la fanno estendere orizzontalmente verso destra.
 
-- Crea un'istanza della classe [Presentation](https://reference.aspose.com/slides/it/net/aspose.slides/presentation).
-- Ottieni il riferimento a una diapositiva utilizzando il suo indice.
-- Aggiungi un'AutoShape di tipo Linea usando il metodo [AddAutoShape](https://reference.aspose.com/slides/it/net/aspose.slides/ishapecollection/methods/addautoshape/index) esposto dall'oggetto Shapes.
-- Scrivi la presentazione modificata come file PPTX.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-Nell'esempio mostrato di seguito, abbiamo aggiunto una linea alla prima diapositiva della presentazione.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
-// Istanziare la classe PresentationEx che rappresenta il file PPTX
-using (Presentation pres = new Presentation())
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
+```
+
+## **Crea una linea con frecce**
+
+Utilizza [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) per formattare la linea e impostare i suoi punti finali in modo indipendente. In questo esempio, un piccolo ovale segna l'estremità sinistra e una lunga freccia triangolare punta verso destra. Il tratto color marrone è largo 10 punti, con una striscia spessa tra due strisce sottili e un pattern tratto‑punto ripetuto.
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
+
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
+
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
+
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
+```
+
+## **Confronta larghezze delle punte delle frecce**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) imposta lo spessore della linea in punti. In ciascuna estremità, lo stile della punta della freccia determina la forma, la lunghezza ne definisce la dimensione lungo la linea e la larghezza ne definisce la dimensione trasversale. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) e [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) accettano ciascuno una dimensione relativa predefinita da [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` o `Wide`. Seleziona uno stile di punta di freccia visibile per ciascuna estremità che desideri formattare. Con `None`, l'impostazione della larghezza non ha effetto visibile su quell'estremità.
+
+Questo esempio disegna quattro linee da 6 punti con punte di freccia triangolari di lunghezza media. Solo le larghezze delle punte cambiano. L'ultima linea combina una punta iniziale stretta con una punta finale larga.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
 {
-    // Ottieni la prima diapositiva
-    ISlide sld = pres.Slides[0];
-
-    // Aggiungi un autoshape di tipo linea
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-    //Scrivi il PPTX su disco
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
 }
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
 ```
 
-## **Creare una linea a forma di freccia**
-Aspose.Slides per .NET consente inoltre agli sviluppatori di configurare alcune proprietà della linea per renderla più accattivante. Proviamo a impostare alcune proprietà della linea affinché assomigli a una freccia. Segui i passaggi seguenti:
+Dall'alto verso il basso, PowerPoint mostra due punte strette, due punte medie, due punte larghe e una punta sinistra stretta accoppiata a una punta destra larga.
 
-- Crea un'istanza della classe [Presentation](https://reference.aspose.com/slides/it/net/aspose.slides/presentation) classe.
-- Ottieni il riferimento a una diapositiva utilizzando il suo indice.
-- Aggiungi un'AutoShape di tipo Linea usando il metodo [AddAutoShape](https://reference.aspose.com/slides/it/net/aspose.slides/ishapecollection/methods/addautoshape/index) esposto dall'oggetto Shapes.
-- Imposta lo **Line Style** su uno degli stili offerti da Aspose.Slides per .NET.
-- Imposta la larghezza della linea.
-- Imposta lo **[Dash Style](https://reference.aspose.com/slides/it/net/aspose.slides/linedashstyle)** della linea su uno degli stili offerti da Aspose.Slides per .NET.
-- Imposta lo **[Arrow Head Style](https://reference.aspose.com/slides/it/net/aspose.slides/linearrowheadstyle)** e la lunghezza del punto di partenza della linea.
-- Imposta lo **Arrow Head Style** e la lunghezza del punto finale della linea.
-- Scrivi la presentazione modificata come file PPTX.
-
-```c#
- // Istanziare la classe PresentationEx che rappresenta il file PPTX
- using (Presentation pres = new Presentation())
- {
-
-     // Ottieni la prima diapositiva
-     ISlide sld = pres.Slides[0];
-
-     // Aggiungi un autoshape di tipo linea
-     IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-     // Applica alcune formattazioni sulla linea
-     shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-     shp.LineFormat.Width = 10;
-
-     shp.LineFormat.DashStyle = LineDashStyle.DashDot;
-
-     shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-     shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-     shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-     shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-     shp.LineFormat.FillFormat.FillType = FillType.Solid;
-     shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-     //Scrivi il PPTX su disco
-     pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
- }
-```
+![Quattro linee orizzontali di uguale spessore con diverse larghezze di punte di freccia all'inizio e alla fine](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Posso convertire una linea normale in un connettore in modo che si “aggancia” alle forme?**
+**Come posso fare in modo che una linea rimanga collegata alle forme quando si spostano?**
 
-No. Una linea normale (un [AutoShape](https://reference.aspose.com/slides/it/net/aspose.slides/autoshape/) di tipo [Line](https://reference.aspose.com/slides/it/net/aspose.slides/shapetype/)) non diventa automaticamente un connettore. Per farla agganciare alle forme, utilizza il tipo dedicato [Connector](https://reference.aspose.com/slides/it/net/aspose.slides/connector/) e le [API corrispondenti](/slides/it/net/connector/) per le connessioni.
+Utilizza un [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) e [collega le sue estremità alle forme](/slides/it/net/connector/). Una linea semplice rimane al suo posto quando le forme si spostano.
 
-**Cosa devo fare se le proprietà di una linea sono ereditate dal tema e risulta difficile determinare i valori finali?**
+**Come posso leggere la formattazione della linea che PowerPoint mostra quando una linea eredita le impostazioni del tema?**
 
-[Leggi le proprietà effettive](/slides/it/net/shape-effective-properties/) tramite le interfacce [ILineFormatEffectiveData](https://reference.aspose.com/slides/it/net/aspose.slides/ilineformateffectivedata/) / [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/it/net/aspose.slides/ilinefillformateffectivedata/) — queste tengono già conto dell’eredità e degli stili del tema.
+Leggi le [proprietà effettive](/slides/it/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) fornisce le impostazioni di tratto risolte e [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) fornisce le impostazioni di riempimento risolte.
 
-**Posso bloccare una linea contro le modifiche (spostamento, ridimensionamento)?**
+**Posso impedire agli utenti di spostare o ridimensionare una linea?**
 
-Sì. Le forme forniscono [oggetti di blocco](https://reference.aspose.com/slides/it/net/aspose.slides/autoshape/autoshapelock/) che consentono di [impedire le operazioni di modifica](/slides/it/net/applying-protection-to-presentation/).
+Sì. Utilizza [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) per [bloccare lo spostamento, il ridimensionamento o entrambi](/slides/it/net/applying-protection-to-presentation/).

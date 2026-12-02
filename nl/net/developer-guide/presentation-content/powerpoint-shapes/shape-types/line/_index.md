@@ -3,7 +3,9 @@ title: Lijnvormen toevoegen aan presentaties in .NET
 linktitle: Lijn
 type: docs
 weight: 50
-url: /nl/net/Line/
+url: /nl/net/line/
+aliases:
+  - /nl/net/Line/
 keywords:
 - lijn
 - lijn maken
@@ -11,100 +13,112 @@ keywords:
 - eenvoudige lijn
 - lijn configureren
 - lijn aanpassen
-- stippellijnstijl
-- pijlkop
+- streepstijl
+- pijlpunt
 - PowerPoint
 - presentatie
 - .NET
 - C#
 - Aspose.Slides
-description: "Leer hoe u lijnopmaak in PowerPoint-presentaties kunt manipuleren met Aspose.Slides voor .NET. Ontdek eigenschappen, methoden en voorbeelden."
+description: "Voeg horizontale lijnen en pijlen toe aan PowerPoint-dia's in C# met Aspose.Slides for .NET. Pas de lijndikte, streeppatronen, kleuren en pijlpunten aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides stelt u in staat om lijnvormen programmatisch aan PowerPoint‑dia’s toe te voegen. Dit artikel laat zien hoe u een eenvoudige lijn maakt en hoe u een lijn aanpast zodat deze eruitziet als een pijl.
+Aspose.Slides for .NET stelt u in staat om lijnen te tekenen op PowerPoint-dia's en ze te formatteren in C#. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de lijnstijl en pijlpunten het uiterlijk wijzigen.
 
-U leert hoe u een lijnvorm aan een dia toevoegt, het uiterlijk ervan aanpast en de bijgewerkte presentatie opslaat. De voorbeelden richten zich op praktische lijn‑opmaakinstellingen zoals stijl, breedte, stippellijnpatroon, pijlkopopties en vulkleur.
+## **Een eenvoudige lijn maken**
 
-## **Maak een eenvoudige lijn**
-Om een eenvoudige rechte lijn aan een geselecteerde dia van de presentatie toe te voegen, volgt u de onderstaande stappen:
+Gebruik [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) met [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) om een lijn op de eerste dia te tekenen. De lijn begint 50 punten vanaf de linkerrand en 150 punten vanaf de bovenkant. Een breedte van 300 punten en een hoogte van nul zorgen ervoor dat ze horizontaal naar rechts wordt uitgestrekt.
 
-- Maak een instantie van de [Presentation](https://reference.aspose.com/slides/nl/net/aspose.slides/presentation)‑klasse.
-- Verkrijg de referentie van een dia door gebruik te maken van de index.
-- Voeg een AutoShape van het type Lijn toe met de [AddAutoShape](https://reference.aspose.com/slides/nl/net/aspose.slides/ishapecollection/methods/addautoshape/index)‑methode van het Shapes‑object.
-- Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-In het onderstaande voorbeeld hebben we een lijn toegevoegd aan de eerste dia van de presentatie.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
- // Een instantie van de PresentationEx‑klasse die het PPTX‑bestand vertegenwoordigt
-using (Presentation pres = new Presentation())
-{
-    // Haal de eerste dia op
-    ISlide sld = pres.Slides[0];
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    // Voeg een autoshape van het type lijn toe
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-    //Schrijf de PPTX naar schijf
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-## **Maak een pijlvormige lijn**
-Aspose.Slides voor .NET stelt ontwikkelaars ook in staat om enkele eigenschappen van de lijn te configureren zodat deze aantrekkelijker wordt. Laten we een paar eigenschappen van een lijn instellen zodat deze eruitziet als een pijl. Volg hiervoor de onderstaande stappen:
+## **Een pijlvormige lijn maken**
 
-- Maak een instantie van de [Presentation](https://reference.aspose.com/slides/nl/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/nl/aspose.slides/)[](http://www.aspose.com/api/net/slides/nl/aspose.slides/).
-- Verkrijg de referentie van een dia door gebruik te maken van de index.
-- Voeg een AutoShape van het type Lijn toe met de AddAutoShape‑methode van het Shapes‑object.
-- Stel de Lijnstijl in op een van de stijlen die door Aspose.Slides voor .NET worden aangeboden.
-- Stel de breedte van de lijn in.
-- Stel de [Dash Style](https://reference.aspose.com/slides/nl/net/aspose.slides/linedashstyle) van de lijn in op een van de door Aspose.Slides voor .NET aangeboden stijlen.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/net/aspose.slides/linearrowheadstyle) en lengte van het startpunt van de lijn in.
-- Stel de pijlkopstijl en lengte van het eindpunt van de lijn in.
-- Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
+Gebruik [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) om de lijn vorm te geven en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovaal het linker uiteinde en wijst een lange driehoekige pijl naar rechts. De kastanjebruine lijn is 10 punten breed, met een dikke streep tussen twee dunne strepen en een herhalend streep‑stip‑punt‑patroon.
 
-```c#
- // Een instantie van de PresentationEx-klasse die het PPTX‑bestand vertegenwoordigt
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // Haal de eerste dia op
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Voeg een autoshape van het type lijn toe
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Pas wat opmaak toe op de lijn
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //Schrijf de PPTX naar schijf
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
+
+## **Vergelijk de breedtes van de pijlpunten**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de pijlpuntstijl de vorm, de lengte bepaalt de grootte langs de lijn, en de breedte bepaalt de grootte over de lijn heen. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) en [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) nemen elk een vooraf gedefinieerde relatieve grootte uit [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` of `Wide`. Selecteer een zichtbare pijlpuntstijl voor elk uiteinde dat u wilt formatteren. Met `None` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
+
+Dit voorbeeld tekent vier lijnen van 6 punten met driehoekige pijlpunten van gemiddelde lengte. Alleen de breedtes van de pijlpunten veranderen. De laatste lijn combineert een smalle startpijl met een brede eindpijl.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlpunten, twee middelgrote pijlpunten, twee brede pijlpunten, en een smalle linker pijlpunt gekoppeld aan een brede rechter pijlpunt.
+
+![Vier horizontale lijnen met gelijke dikte en verschillende start- en eindpijlpuntbreedtes](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kan ik een gewone lijn omzetten naar een connector zodat hij “vastklikt” op vormen?**
+**Hoe kan ik een lijn laten blijven zitten aan vormen wanneer ze bewegen?**
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/net/aspose.slides/autoshape/) van het type [Line](https://reference.aspose.com/slides/nl/net/aspose.slides/shapetype/)) wordt niet automatisch een connector. Gebruik het speciale [Connector](https://reference.aspose.com/slides/nl/net/aspose.slides/connector/)‑type en de [bijbehorende API's](/slides/nl/net/connector/) om verbindingen te maken.
+Gebruik een [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) en [koppel de eindpunten aan de vormen](/slides/nl/net/connector/). Een eenvoudige lijn blijft op zijn plaats wanneer de vormen bewegen.
 
-**Wat moet ik doen als de eigenschappen van een lijn geërfd zijn van het thema en het lastig is om de eindwaarden te bepalen?**
+**Hoe kan ik de lijnopmaak lezen die PowerPoint weergeeft wanneer een lijn de themainstellingen erft?**
 
-[Lees de effectieve eigenschappen](/slides/nl/net/shape-effective-properties/) via de interfaces [ILineFormatEffectiveData](https://reference.aspose.com/slides/nl/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/nl/net/aspose.slides/ilinefillformateffectivedata/); deze houden al rekening met overerving en themastijlen.
+Lees de [effectieve eigenschappen](/slides/nl/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) geeft u de opgeloste lijnstijlinstellingen, en [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) geeft u de opgeloste opvulinstellingen.
 
-**Kan ik een lijn vergrendelen tegen bewerking (verplaatsen, grootte wijzigen)?**
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of van grootte veranderen?**
 
-Ja. Shapes bieden [lock‑objecten](https://reference.aspose.com/slides/nl/net/aspose.slides/autoshape/autoshapelock/) waarmee u [bewerkingsacties kunt verbieden](/slides/nl/net/applying-protection-to-presentation/).
+Ja. Gebruik [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) om [verplaatsing, grootteverandering of beide](/slides/nl/net/applying-protection-to-presentation/) te vergrendelen.

@@ -1,5 +1,5 @@
 ---
-title: 使用 Python 管理簡報中的 OLE
+title: 使用 Python 管理簡報中的 OLE 物件
 linktitle: 管理 OLE
 type: docs
 weight: 40
@@ -9,338 +9,317 @@ keywords:
 - 物件連結與嵌入
 - 新增 OLE
 - 嵌入 OLE
-- 新增物件
-- 嵌入物件
-- 新增檔案
-- 嵌入檔案
-- 已連結物件
-- 已連結檔案
+- 新增 物件
+- 嵌入 物件
+- 新增 檔案
+- 嵌入 檔案
+- 已連結 物件
+- 已連結 檔案
 - 變更 OLE
 - OLE 圖示
 - OLE 標題
-- 擷取 OLE
-- 擷取物件
-- 擷取檔案
+- 提取 OLE
+- 提取 物件
+- 提取 檔案
 - PowerPoint
 - 簡報
 - Python
 - Aspose.Slides
-description: "使用 Aspose.Slides for Python via .NET，最佳化在 PowerPoint 與 OpenDocument 檔案中 OLE 物件的管理。無縫嵌入、更新與匯出 OLE 內容。"
+description: "使用 Aspose.Slides for Python via .NET 在 PowerPoint 簡報中嵌入檔案、連結 Excel 活頁簿、更新 OLE 預覽，並提取嵌入的檔案。"
 ---
 ## **簡介**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) 允許 PowerPoint 投影片包含在其他應用程式中建立的物件，例如來自 Excel 活頁簿的圖表。嵌入的物件將其資料儲存在簡報中。鏈結的物件則參照外部檔案。
 
-**OLE (Object Linking & Embedding)** 是一項 Microsoft 技術，可讓在一個應用程式中建立的資料與物件，連結或嵌入到另一個應用程式中。
+PowerPoint 可以將物件顯示為圖示，或顯示其內容的預覽。雙擊物件可在相關應用程式可用時啟動編輯。[Aspose.Slides for Python via .NET](https://products.aspose.com/slides/python-net/) 將嵌入和鏈結的物件皆表示為 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)。
 
-{{% /alert %}}
+## **將 OLE 物件框架添加至投影片**
 
-舉例而言，在 Microsoft Excel 中建立的圖表，若放到 PowerPoint 投影片上，即為 OLE 物件。
+若要將包含圖表的 Excel 活頁簿嵌入，請將活頁簿的位元組資料與 `xlsx` 副檔名傳遞給 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/)。副檔名會識別檔案類型，以便 PowerPoint 選取相應的應用程式。在本範例中，[add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) 會將活頁簿放置於第一張投影片，並將框架大小設定為覆蓋投影片。
 
-- OLE 物件可能以圖示方式顯示。雙擊圖示會在其關聯的應用程式（例如 Excel）中開啟物件，或提示您選擇要開啟或編輯的應用程式。
-- OLE 物件也可能直接顯示內容（例如圖表）。此時，PowerPoint 會啟動嵌入的物件，載入圖表介面，讓您在 PowerPoint 內編輯圖表資料。
+```python
+from pathlib import Path
 
-Aspose.Slides for Python 可讓您將 OLE 物件插入投影片，作為 OLE 物件框架（[OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)）。
-
-## **將 OLE 物件加入投影片**
-
-如果您已在 Microsoft Excel 中建立圖表，且想使用 Aspose.Slides for Python 以 OLE 物件框架的方式嵌入投影片，請依照以下步驟執行：
-
-1. 建立 [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) 類別的實例。
-1. 依索引取得投影片的參考。
-1. 將 Excel 檔案讀取為位元組陣列。
-1. 將 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) 新增至投影片，並提供位元組陣列及其他 OLE 物件資訊。
-1. 將修改後的簡報儲存為 PPTX 檔案。
-
-以下範例示範如何將 Excel 檔案中的圖表以 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) 的形式嵌入投影片。
-
-**注意：** [OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) 建構函式的第二個參數為可嵌入物件的檔案副檔名。PowerPoint 會依此副檔名辨識檔案類型，並選擇適當的應用程式開啟 OLE 物件。
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
     slide_size = presentation.slide_size.size
-    slide = presentation.slides[0]
 
-    # 為 OLE 物件準備資料.
-    with open("book.xlsx", "rb") as file_stream:
-        file_data = file_stream.read()
-        data_info = slides.dom.ole.OleEmbeddedDataInfo(file_data, "xlsx")
-
-    # 在投影片中新增 OLE 物件框架.
-    ole_frame = slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data_info)
+    file_bytes = Path("book.xlsx").read_bytes()
+    data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "xlsx")
+    slide.shapes.add_ole_object_frame(0, 0, slide_size.width, slide_size.height, data)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **新增已連結的 OLE 物件**
+### **新增鏈結的 OLE 物件框架**
 
-Aspose.Slides for Python 允許您加入一個連結至檔案的 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)，而非嵌入其資料。
+[add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) 的鏈結重載接受 OLE 類別識別碼以及來源檔案的路徑。此處，`Excel.Sheet.12` 代表 Excel 活頁簿。範例將一個 200 × 150 點的框架放置於第一張投影片的上緣與左緣各 20 點處。必須保持活頁簿在儲存的路徑可存取，PowerPoint 才能開啟它。
 
-以下 Python 範例示範如何在投影片上加入連結至 Excel 檔案的 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)：
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    # 新增一個連結至 Excel 檔案的 OLE 物件框架.
-    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx")
+    workbook_path = str(Path("book.xlsx").resolve())
+    slide.shapes.add_ole_object_frame(20, 20, 200, 150, "Excel.Sheet.12", workbook_path)
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **存取 OLE 物件**
+## **存取 OLE 物件框架**
 
-如果投影片中已嵌入 OLE 物件，您可以按下列方式存取它：
+使用 [embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/embedded_data/) 讀取嵌入 OLE 框架中儲存的檔案。此範例檢查第一張投影片的第一個圖形，並在有嵌入資料時印出檔案副檔名與位元組數。
 
-1. 透過建立 Presentation 類別的實例，載入包含嵌入 OLE 物件的簡報。
-1. 依索引取得投影片的參考。
-1. 取得 OleObjectFrame 形狀。
-1. 取得 OLE 物件框架後，執行任何所需的操作。
-
-下列範例存取 OLE 物件框架（嵌入的 Excel 圖表），並取得其檔案資料。此範例使用一個在第一張投影片上僅有單一形狀的 PPTX。
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # 取得嵌入檔案資料.
-        file_data = ole_frame.embedded_data.embedded_file_data
-
-        # 取得嵌入檔案的副檔名.
-        file_extension = ole_frame.embedded_data.embedded_file_extension
-
-        # ...
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Embedded file extension: {data.embedded_file_extension}, size: {len(file_bytes)} bytes.")
 ```
 
-### **存取已連結 OLE 物件的屬性**
+### **存取鏈結 OLE 物件框架屬性**
 
-Aspose.Slides 讓您可以存取已連結 OLE 物件框架的屬性。
+對於鏈結框架，[is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) 為 `True`，且 [link_path_long](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_long/) 會指示來源檔案。範例印出第一張投影片第一個圖形的儲存路徑。PPT 簡報亦可在 [link_path_relative](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/link_path_relative/) 中儲存相對路徑，範例在可用時會印出該路徑。
 
-以下 Python 範例會檢查 OLE 物件是否已連結，若是，則取得連結檔案的路徑：
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.ppt") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
-
-        # 檢查 OLE 物件是否已連結.
-        if ole_frame.is_object_link:
-            # 列印連結檔案的完整路徑.
-            print("OLE object frame is linked to:", ole_frame.link_path_long)
-
-            # 列印連結檔案的相對路徑（若存在）.
-            # 只有 .ppt 簡報可以包含相對路徑.
-            if ole_frame.link_path_relative:
-                print("OLE object frame relative path:", ole_frame.link_path_relative)
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        print(f"Linked file: {frame.link_path_long}")
+        if frame.link_path_relative:
+            print(f"Relative path: {frame.link_path_relative}")
 ```
 
 ## **變更 OLE 物件資料**
 
 {{% alert color="info" title="Note" %}}
-
-本節的程式碼範例使用 [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/)。
-
+本範例使用 [Aspose.Cells for Python via .NET](https://docs.aspose.com/cells/python-net/) 來編輯嵌入的活頁簿。
 {{% /alert %}}
 
-如果投影片中已嵌入 OLE 物件，您可以依照以下步驟存取並修改其資料：
+此範例假設第一張投影片的第一個圖形中有嵌入的 XLSX 活頁簿。它會從記憶體開啟活頁簿，將標籤與三個值寫入第一工作表的 E1:E4 儲存格，並以 XLSX 格式將活頁簿儲存回記憶體。[set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) 會取代框架中儲存的資料，使編輯後的儲存格在開啟嵌入的活頁簿時可用。
 
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) 類別的實例，載入簡報。
-1. 依索引取得目標投影片。
-1. 取得 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) 形狀。
-1. 取得 OLE 物件框架後，執行所需的操作。
-1. 建立 `Workbook` 物件並讀取 OLE 資料。
-1. 開啟目標 `Worksheet` 並編輯資料。
-1. 將更新後的 `Workbook` 儲存至串流。
-1. 使用該串流取代 OLE 物件的資料。
+```python
+from io import BytesIO
 
-以下範例示範如何存取 OLE 物件框架（嵌入的 Excel 圖表），並修改其檔案資料以更新圖表。此範例使用先前建立、在第一張投影片上僅有單一形狀的 PPTX。
-
-```py
-import io
-import aspose.slides as slides
 import aspose.cells as cells
+import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    shape = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    if isinstance(shape, slides.OleObjectFrame):
-        ole_frame = shape
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        elif (data.embedded_file_extension or "").lstrip(".").lower() != "xlsx":
+            print("The embedded file is not an XLSX workbook.")
+        else:
+            workbook = cells.Workbook(BytesIO(file_bytes))
+            worksheet_cells = workbook.worksheets[0].cells
+            worksheet_cells.get("E1").put_value("E")
+            worksheet_cells.get("E2").put_value(12)
+            worksheet_cells.get("E3").put_value(14)
+            worksheet_cells.get("E4").put_value(15)
 
-        with io.BytesIO(ole_frame.embedded_data.embedded_file_data) as ole_stream:
-            # 將 OLE 物件資料讀取為 Workbook 物件。
-            workbook = cells.Workbook(ole_stream)
+            output = BytesIO()
+            workbook.save(output, cells.SaveFormat.XLSX)
+            updated_bytes = output.getvalue()
+            updated_data = slides.dom.ole.OleEmbeddedDataInfo(updated_bytes, "xlsx")
+            frame.set_embedded_data(updated_data)
 
-        with io.BytesIO() as new_ole_stream:
-            # 修改 Workbook 資料。
-            workbook.worksheets.get(0).cells.get(0, 4).put_value("E")
-            workbook.worksheets.get(0).cells.get(1, 4).put_value(12)
-            workbook.worksheets.get(0).cells.get(2, 4).put_value(14)
-            workbook.worksheets.get(0).cells.get(3, 4).put_value(15)
-
-            file_options = cells.OoxmlSaveOptions(cells.SaveFormat.XLSX)
-            workbook.save(new_ole_stream, file_options)
-
-            # 變更 OLE 框架物件資料。
-            new_data = slides.dom.ole.OleEmbeddedDataInfo(new_ole_stream.getvalue(), ole_frame.embedded_data.embedded_file_extension)
-            ole_frame.set_embedded_data(new_data)
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **在投影片中嵌入檔案**
+## **在投影片中嵌入其他檔案類型**
 
-除了 Excel 圖表之外，Aspose.Slides for Python 也支援將其他檔案類型嵌入投影片。例如，您可以將 HTML、PDF 與 ZIP 檔案插入為物件。使用者雙擊插入的物件時，系統會自動在關聯的應用程式中開啟，或提示使用者選擇適當的程式。
+您也可以嵌入 HTML 文件、PDF 與 ZIP 壓縮檔。本範例使用 [add_ole_object_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_ole_object_frame/) 將 HTML 文件與 ZIP 壓縮檔分別放置於第一張投影片的不同框架中。將 [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) 設為 `True` 後，會將每個檔案顯示為圖示，讀者可雙擊以在相應的應用程式中開啟。
 
-以下 Python 程式碼示範如何在投影片中嵌入 HTML 與 ZIP 檔案：
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    with open("sample.html", "rb") as html_stream:
-        html_data = html_stream.read()
+    html_bytes = Path("sample.html").read_bytes()
+    html_data = slides.dom.ole.OleEmbeddedDataInfo(html_bytes, "html")
+    html_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data)
+    html_frame.is_object_icon = True
 
-    html_data_info = slides.dom.ole.OleEmbeddedDataInfo(html_data, "html")
-    html_ole_frame = slide.shapes.add_ole_object_frame(150, 120, 50, 50, html_data_info)
-    html_ole_frame.is_object_icon = True
-
-    with open("sample.zip", "rb") as zip_stream:
-        zip_data = zip_stream.read()
-
-    zip_data_info = slides.dom.ole.OleEmbeddedDataInfo(zip_data, "zip")
-    zip_ole_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data_info)
-    zip_ole_frame.is_object_icon = True
+    zip_bytes = Path("sample.zip").read_bytes()
+    zip_data = slides.dom.ole.OleEmbeddedDataInfo(zip_bytes, "zip")
+    zip_frame = slide.shapes.add_ole_object_frame(150, 220, 50, 50, zip_data)
+    zip_frame.is_object_icon = True
 
     presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
 ## **設定嵌入物件的檔案類型**
 
-在處理簡報時，您可能需要將舊的 OLE 物件取代為新的，或將不支援的 OLE 物件換成支援的。Aspose.Slides for Python 允許您設定嵌入物件的檔案類型，以便更新 OLE 框架資料或其副檔名。
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/) 中的副檔名描述提供位元組的格式。如果第一張投影片的第一個圖形已包含副檔名不正確的 ZIP 壓縮檔，請使用 [set_embedded_data](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/set_embedded_data/) 來更正其類型。範例會印出目前的副檔名，並以 `zip` 副檔名儲存相同的壓縮檔位元組。
 
-以下 Python 程式碼示範如何將嵌入 OLE 物件的檔案類型設定為 `zip`：
-
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    file_extension = ole_frame.embedded_data.embedded_file_extension
-    file_data = ole_frame.embedded_data.embedded_file_data
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print("The frame contains no embedded file data.")
+        else:
+            print(f"Current embedded file extension: {data.embedded_file_extension}")
+            archive_data = slides.dom.ole.OleEmbeddedDataInfo(file_bytes, "zip")
+            frame.set_embedded_data(archive_data)
 
-    print(f"Current embedded file extension is: {file_extension}")
-
-    # 將檔案類型變更為 ZIP.
-    ole_frame.set_embedded_data(slides.dom.ole.OleEmbeddedDataInfo(file_data, "zip"))
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **設定嵌入物件的圖示影像與標題**
+## **為嵌入物件設定圖示影像與標題**
 
-嵌入 OLE 物件後，系統會自動加入以圖示為基礎的預覽。這個預覽即是使用者在存取或開啟 OLE 物件前所看到的畫面。若您想使用特定的影像與文字作為預覽，可透過 Aspose.Slides for Python 設定圖示影像與標題。
+若要自訂嵌入物件的圖示，請將簡報影像集合中的圖像指派給 [substitute_picture_format](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_format/)，並使用 [substitute_picture_title](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/substitute_picture_title/) 設定標題。範例在第一張投影片的第一個圖形使用 PNG 影像，並啟用 [is_object_icon](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_icon/) 以顯示圖示與標題。
 
-以下 Python 程式碼示範如何為嵌入物件設定圖示影像與標題：
+```python
+from pathlib import Path
 
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    # 將影像新增至簡報資源。
-    with slides.Images.from_file("image.png") as image:
-        ole_image = presentation.images.add_image(image)
+    if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+        print("The first shape is not an embedded OLE object.")
+    else:
+        image_bytes = Path("image.png").read_bytes()
+        icon_image = presentation.images.add_image(image_bytes)
+        frame.is_object_icon = True
+        frame.substitute_picture_format.picture.image = icon_image
+        frame.substitute_picture_title = "Embedded workbook"
 
-    # 為 OLE 預覽設定標題與影像。
-    ole_frame.substitute_picture_title = "My title"
-    ole_frame.substitute_picture_format.picture.image = ole_image
-    ole_frame.is_object_icon = True
-
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **防止 OLE 物件框架被調整大小或重新定位**
+## **防止 OLE 物件框架被調整大小與重新定位**
 
-在將已連結的 OLE 物件加入投影片後，開啟簡報時 PowerPoint 可能會提示您更新連結。若選取「更新連結」，PowerPoint 會重新整理預覽，可能會改變 OLE 物件框架的大小與位置。為避免 PowerPoint 提示您更新物件資料，請將 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) 類別的 `update_automatic` 屬性設為 `False`：
+當 PowerPoint 重新整理鏈結物件的預覽時，框架可能會移動或變更大小。將 [update_automatic](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/update_automatic/) 設為 `False`，即可要求手動更新該鏈結。範例在框架為鏈結 OLE 框架時，將此設定套用於第一張投影片的第一個圖形。
 
-```py
+```python
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
-    ole_frame = slide.shapes[0]
+    shapes = presentation.slides[0].shapes
+    frame = shapes[0] if len(shapes) else None
 
-    ole_frame.update_automatic = False
+    if not isinstance(frame, slides.OleObjectFrame) or not frame.is_object_link:
+        print("The first shape is not a linked OLE object.")
+    else:
+        frame.update_automatic = False
 
-    presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+        presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **擷取嵌入的檔案**
+## **提取嵌入的檔案**
 
-Aspose.Slides for Python 可讓您依下列方式擷取投影片中以 OLE 物件形式嵌入的檔案：
+讀取 [embedded_file_data](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_data/) 可提取原始位元組，並使用 [embedded_file_extension](https://reference.aspose.com/slides/python-net/aspose.slides.dom.ole/oleembeddeddatainfo/embedded_file_extension/) 為輸出命名。此範例掃描第一張投影片的頂層圖形，跳過鏈結物件，並將每個嵌入檔案寫入當前目錄。圖形索引用於區分具有相同副檔名的檔案。
 
-1. 建立包含欲擷取 OLE 物件之檔案的 [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) 類別實例。
-1. 逐一走訪簡報中的所有形狀，找出 OLEObjectFrame 形狀。
-1. 從每個 [OLEObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) 取得嵌入檔案的資料，並寫入磁碟。
+```python
+from pathlib import Path
 
-以下 Python 程式碼示範如何將投影片中以 OLE 物件形式嵌入的檔案擷取出來：
-
-```py
 import aspose.slides as slides
 
 with slides.Presentation("sample.pptx") as presentation:
-    slide = presentation.slides[0]
+    shapes = presentation.slides[0].shapes
 
-    for index, shape in enumerate(slide.shapes):
+    extracted = 0
+    for index, frame in enumerate(shapes):
+        if not isinstance(frame, slides.OleObjectFrame) or frame.is_object_link:
+            continue
+
+        data = frame.embedded_data
+        file_bytes = data.embedded_file_data if data is not None else None
+        if not file_bytes:
+            print(f"Shape {index} contains no embedded file data.")
+            continue
+
+        extension = (data.embedded_file_extension or "").lstrip(".")
+        filename = f"OLE_object_{index}.{extension}" if extension else f"OLE_object_{index}"
+        Path(filename).write_bytes(file_bytes)
+        extracted += 1
+
+    print(f"Extracted {extracted} embedded files.")
+```
+
+## **列出嵌入與鏈結的 OLE 物件**
+
+[object_prog_id](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/object_prog_id/) 屬性會識別與應用程式相關聯的 OLE 物件類型。例如，`Word.Document.12` 代表 Word 文件。嵌入檔案的副檔名是另一個值。僅靠 ProgID 無法確認儲存資料的格式或有效性。
+
+此範例掃描 `sample.pptx` 中的每張投影片，並依照 [GroupShape.shapes](https://reference.aspose.com/slides/python-net/aspose.slides/groupshape/shapes/) 進入巢狀群組。對於每個 [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/)，它會印出投影片編號、[shape name](https://reference.aspose.com/slides/python-net/aspose.slides/shape/name/)、[is_object_link](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/is_object_link/) 以及原始 ProgID。未識別的 ProgID 會以原樣顯示，空的 ProgID 會讓最後一欄保持空白。此範例僅讀取中繼資料，未提取、開啟或啟動 OLE 內容。
+
+```python
+import aspose.slides as slides
+
+
+def report_objects(shapes, slide_number):
+    for shape in shapes:
         if isinstance(shape, slides.OleObjectFrame):
-            ole_frame = shape
+            print(f"{slide_number} | {shape.name} | {shape.is_object_link} | {shape.object_prog_id or ''}")
+        elif isinstance(shape, slides.GroupShape):
+            report_objects(shape.shapes, slide_number)
 
-            file_data = ole_frame.embedded_data.embedded_file_data
-            file_extension = ole_frame.embedded_data.embedded_file_extension
 
-            file_path = f"OLE_object_{index}{file_extension}"
-            with open(file_path, 'wb') as file_stream:
-                file_stream.write(file_data)
+with slides.Presentation("sample.pptx") as presentation:
+    print("Slide | Shape | is_object_link | object_prog_id")
+    for slide in presentation.slides:
+        report_objects(slide.shapes, slide.slide_number)
 ```
 
 ## **常見問題**
 
-**在匯出投影片為 PDF/影像時，會呈現 OLE 內容嗎？**
+**匯出 OLE 物件為 PDF 或影像時會顯示什麼？**
 
-投影片上可見的部份會被渲染——即圖示或替代影像（預覽）。「即時」的 OLE 內容不會在渲染過程中執行。如有需要，請自行設定預覽影像，以確保匯出 PDF 時呈現預期外觀。
+匯出會顯示投影片上可見的圖示或預覽影像。若要控制其外觀，請在匯出前設定自訂的預覽。若要將嵌入檔案作為 PDF 附件包含，請啟用 [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/)。此選項預設為停用。請參閱 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
 
-若亦需將嵌入檔案保留為 PDF 附件，請將 [PdfOptions.include_ole_data](https://reference.aspose.com/slides/python-net/aspose.slides.export/pdfoptions/include_ole_data/) 設為 `True`。此選項預設為停用。範例與檢查附件的方法請參閱 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/python-net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+**如何防止在 PowerPoint 中不小心更改 OLE 框架？**
 
-**如何鎖定投影片上的 OLE 物件，使使用者在 PowerPoint 中無法移動或編輯？**
+套用 [shape-level locks](/slides/zh-hant/python-net/applying-protection-to-presentation/) 可限制移動或調整框架大小等操作，以防止意外變更。
 
-鎖定形狀：Aspose.Slides 提供 [shape-level locks](/slides/zh-hant/python-net/applying-protection-to-presentation/)。這不是加密，但可有效防止意外編輯與移動。
+**為什麼在開啟簡報時鏈結的 Excel 物件會移動或變更大小？**
 
-**為何已連結的 Excel 物件在開啟簡報時會「跳動」或尺寸變化？**
+PowerPoint 可能會使用鏈結工作表範圍的尺寸來重新整理預覽。為了保持尺寸一致，可將框架調整至符合範圍，或將範圍縮放至固定框架，並提供相符的預覽。請參閱 [Working Solution for Worksheet Resizing](/slides/zh-hant/python-net/working-solution-for-worksheet-resizing/)。
 
-PowerPoint 可能會重新整理已連結 OLE 的預覽。若需穩定外觀，請遵循 [Working Solution for Worksheet Resizing](/slides/zh-hant/python-net/working-solution-for-worksheet-resizing/) 的做法——將框架調整至範圍大小，或將範圍縮放至固定框架，並設定適當的替代影像。
+**PPTX 簡報能否為鏈結的 OLE 物件儲存相對路徑？**
 
-**在 PPTX 格式中，已連結 OLE 物件的相對路徑會被保留嗎？**
-
-在 PPTX 中不會保留「相對路徑」資訊，只會保存完整路徑。相對路徑資訊僅存在於較舊的 PPT 格式。為確保可移植性，建議使用可靠的絕對路徑、可存取的 URI，或直接嵌入檔案。
+相對路徑僅在舊版 PPT 格式中支援。對於 PPTX，請使用收件者可存取的完整路徑，或將檔案嵌入簡報中。

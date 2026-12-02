@@ -1,5 +1,5 @@
 ---
-title: Hantera OLE i presentationer med JavaScript
+title: Hantera OLE-objekt i presentationer med JavaScript
 linktitle: Hantera OLE
 type: docs
 weight: 40
@@ -26,348 +26,396 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Optimera hanteringen av OLE-objekt i PowerPoint- och OpenDocument-filer med Aspose.Slides för Node.js via Java. Bädda in, uppdatera och exportera OLE-innehåll sömlöst."
+description: "Bädda in filer, länka Excel-arbetsböcker, uppdatera OLE-förhandsgranskningar och extrahera inbäddade filer från PowerPoint-presentationer med Aspose.Slides för Node.js via Java."
 ---
 ## **Introduktion**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) låter ett PowerPoint‑bildblad innehålla ett objekt skapat i ett annat program, till exempel ett diagram från en Excel‑arbetsbok. Ett inbäddat objekt lagrar sina data i presentationen. Ett länkat objekt refererar till en extern fil.
 
-OLE (Object Linking & Embedding) är en Microsoft-teknik som tillåter data och objekt som skapats i en applikation att placeras i en annan applikation genom länkar eller inbäddning. 
+PowerPoint kan visa objektet som en ikon eller visa en förhandsgranskning av dess innehåll. Att dubbelklicka på objektet aktiverar det för redigering när det associerade programmet är tillgängligt. [Aspose.Slides för Node.js via Java](https://products.aspose.com/slides/nodejs-java/) representerar både inbäddade och länkade objekt som en [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Lägg till OLE‑objekt‑ramar på bilder**
 
-Tänk dig ett diagram skapat i MS Excel. Diagrammet placeras sedan i en PowerPoint-bild. Det Excel-diagrammet betraktas som ett OLE‑objekt. 
-
-- Ett OLE‑objekt kan visas som en ikon. I så fall, när du dubbelklickar på ikonen, öppnas diagrammet i den associerade applikationen (Excel), eller så uppmanas du att välja en applikation för att öppna eller redigera objektet.
-- Ett OLE‑objekt kan visa sitt faktiska innehåll, till exempel innehållet i ett diagram. I så fall aktiveras diagrammet i PowerPoint, diagramgränssnittet laddas, och du kan modifiera diagrammets data i PowerPoint.
-
-[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) låter dig infoga OLE‑objekt i bilder som OLE‑objekt‑ramar ([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)).
-
-## **Lägga till OLE‑objekt‑ramar i bilder**
-
-Om du redan har skapat ett diagram i Microsoft Excel och vill bädda in det i en bild som en OLE‑objekt‑ram med Aspose.Slides for Node.js via Java, kan du göra så här:
-
-1. Skapa en instans av [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) klassen.
-2. Hämta en bilds referens via dess index.
-3. Läs Excel‑filen som en byte‑array.
-4. Lägg till [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) till bilden som innehåller byte‑arrayen och annan information om OLE‑objektet.
-5. Skriv den modifierade presentationen som en PPTX‑fil.
-
-I exemplet nedan lade vi till ett diagram från en Excel‑fil i en bild som en OLE‑objekt‑ram med Aspose.Slides for Node.js via Java. **Note** att [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo)‑konstruktorn tar en inbäddningsbar objekt‑extension som andra parameter. Denna extension gör att PowerPoint korrekt kan tolka filtypen och välja rätt program för att öppna detta OLE‑objekt.
+För att bädda in en Excel‑arbetsbok med ett diagram, skicka arbetsbokens byte‑array och `xlsx`‑tillägget till [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/). Tillägget identifierar filtypen så att PowerPoint kan välja det associerade programmet. I det här exemplet placerar [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) arbetsboken på den första bilden och anpassar ramen så att den täcker bilden.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-### **Lägga till länkade OLE‑objekt‑ramar**
+### **Lägg till länkade OLE‑objekt‑ramar**
 
-Aspose.Slides for Node.js via Java låter dig lägga till en [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) utan att bädda in data utan endast med en länk till filen.
-
-Denna JavaScript‑kod visar hur du lägger till en [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) med en länkad Excel‑fil till en bild:
+Den länkade överlagringen av [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) tar en OLE‑klassidentifierare och sökvägen till källfilen. Här identifierar `Excel.Sheet.12` en Excel‑arbetsbok. Exemplet placerar en ram på 200 × 150 punkter 20 punkter från bildens övre och vänstra kant på den första bilden. Arbetsboken måste förbli åtkomlig på den lagrade sökvägen för att PowerPoint ska kunna öppna den.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const path = require("path");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-// Lägg till en OLE‑objekt‑ram med en länkad Excel‑fil.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Åtkomst till OLE‑objekt‑ramar**
 
-Om ett OLE‑objekt redan är inbäddat i en bild kan du enkelt hitta eller komma åt det på följande sätt:
-
-1. Läs in en presentation med det inbäddade OLE‑objektet genom att skapa en instans av [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) klassen.
-2. Hämta referensen till bilden genom att använda dess index.
-3. Kom åt [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)‑formen. I vårt exempel använde vi den tidigare skapade PPTX‑filen som har endast en form på den första bilden.
-4. När OLE‑objekt‑ramen är åtkomlig kan du utföra vilken operation som helst på den.
-
-I exemplet nedan får man åtkomst till en OLE‑objekt‑ram (ett Excel‑diagram som är inbäddat i en bild) och dess fildata.
+Använd [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) för att läsa filen som lagras i en inbäddad OLE‑ram. Detta exempel granskar den första formen på den första bilden och skriver ut filändelsen och byte‑antalet när inbäddade data är tillgängliga.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // Hämta den inbäddade filens data.
-    var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // Hämta den inbäddade filens filändelse.
-    var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Åtkomst till egenskaper för länkade OLE‑objekt‑ramar**
+### **Åtkomst till egenskaper för länkad OLE‑objekt‑ram**
 
-Aspose.Slides låter dig komma åt egenskaper för länkade OLE‑objekt‑ramar.
-
-Denna JavaScript‑kod visar hur du kontrollerar om ett OLE‑objekt är länkat och sedan hämtar sökvägen till den länkade filen:
+För en länkad ram returnerar [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) true och [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) identifierar källfilen. Exemplet skriver ut den lagrade sökvägen för den första formen på den första bilden. En PPT‑presentation kan också lagra en relativ sökväg, vilket exemplet läser med [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) och skriver ut när den finns tillgänglig.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // Kontrollera om OLE-objektet är länkat.
-    if (oleFrame.isObjectLink()) {
-        // Skriv ut den fullständiga sökvägen till den länkade filen.
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // Skriv ut den relativa sökvägen till den länkade filen om den finns.
-        // Endast PPT-presentationer kan innehålla den relativa sökvägen.
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Ändra OLE‑objektdata**
 
 {{% alert color="info" title="Note" %}}
-
-I det här avsnittet använder kodexemplet nedan [Aspose.Cells for Java](https://docs.aspose.com/cells/java/).
-
+Detta exempel använder [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) för att redigera den inbäddade arbetsboken. Placera Aspose.Cells‑JAR‑filen i arbetskatalogen som `aspose-cells.jar` så att exemplet kan lägga till den i klassökvägen innan Aspose.Slides laddas.
 {{% /alert %}}
 
-Om ett OLE‑objekt redan är inbäddat i en bild kan du enkelt komma åt det och modifiera dess data på följande sätt:
-
-1. Läs in en presentation med det inbäddade OLE‑objektet genom att skapa en instans av [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) klassen.
-2. Hämta bildens referens via dess index. 
-3. Kom åt OLE‑objekt‑ramens form. I vårt exempel använde vi den tidigare skapade PPTX‑filen som har en form på den första bilden.
-4. När OLE‑objekt‑ramen är åtkomlig kan du utföra vilken operation som helst på den.
-5. Skapa ett `Workbook`‑objekt och hämta OLE‑data.
-6. Kom åt önskad `Worksheet` och ändra datan.
-7. Spara den uppdaterade `Workbook` i en ström.
-8. Ändra OLE‑objektets data från strömmen.
-
-I exemplet nedan får man åtkomst till en OLE‑objekt‑ram (ett Excel‑diagram som är inbäddat i en bild) och dess fildata ändras för att uppdatera diagrammets data.
+Exemplet förväntar sig en inbäddad XLSX‑arbetsbok i den första formen på den första bilden. Det öppnar arbetsboken från minnet, skriver en etikett och tre värden till cellerna E1:E4 på det första kalkylbladet och sparar arbetsboken tillbaka till minnet i XLSX‑format. [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) ersätter de data som lagras i ramen så att de redigerade cellerna är tillgängliga när den inbäddade arbetsboken öppnas.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
 const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    var embeddedData = Array.from(oleFrame.getEmbeddedData().getEmbeddedFileData());
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", java.newArray("byte", embeddedData));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // Läs OLE-objektets data som ett Workbook-objekt.
-    var workbook = java.newInstanceSync("com.aspose.cells.Workbook", oleStream);
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Modifiera arbetsbokens data.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    var fileOptions = java.newInstanceSync("com.aspose.cells.OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
-
-    // Ändra OLE-ramens objektdata.
-    var newFileData = java.newArray("byte", Array.from(newOleStream.toByteArray()));
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newFileData, oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **Bädda in andra filtyper i bilder**
+## **Bädda in andra filtyper på bilder**
 
-Förutom Excel‑diagram låter Aspose.Slides for Node.js via Java dig bädda in andra filtyper i bilder. Till exempel kan du infoga HTML-, PDF‑ och ZIP‑filer som objekt. När en användare dubbelklickar på det infogade objektet öppnas det automatiskt i det relevanta programmet, eller så uppmanas användaren att välja ett lämpligt program för att öppna det.
-
-Denna JavaScript‑kod visar hur du bäddar in HTML och ZIP i en bild:
+Du kan också bädda in HTML‑dokument, PDF‑filer och ZIP‑arkiv. Detta exempel använder [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) för att placera ett HTML‑dokument och ett ZIP‑arkiv i separata ramar på den första bilden. Genom att anropa [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) med `true` visas varje fil som en ikon som läsaren kan dubbelklicka på för att öppna i ett associerat program.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Ställa in filtyper för inbäddade objekt**
+## **Ange filtyper för inbäddade objekt**
 
-När du arbetar med presentationer kan du behöva ersätta gamla OLE‑objekt med nya eller ersätta ett ej‑stödd OLE‑objekt med ett stödd. Aspose.Slides for Node.js via Java låter dig ange filtypen för ett inbäddat objekt, vilket gör att du kan uppdatera OLE‑ramens data eller dess extension.
-
-Denna JavaScript‑kod visar hur du anger filtypen för ett inbäddat OLE‑objekt till `zip`:
+Tillägget i [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) beskriver formatet på de tillhandahållna bytena. Om den första formen på den första bilden redan innehåller ett ZIP‑arkiv med felaktig filändelse, använd [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) för att korrigera dess typ. Exemplet skriver ut den aktuella filändelsen och sparar samma arkivbyten med `zip`‑tillägget.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-console.log("Current embedded file extension is:", fileExtension);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-// Ändra filtypen till ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Ställa in ikonbilder och titlar för inbäddade objekt**
+## **Ange ikonbilder och titlar för inbäddade objekt**
 
-Efter att ha bäddat in ett OLE‑objekt läggs automatiskt en förhandsgranskning bestående av en ikonbild till. Denna förhandsgranskning är vad användarna ser innan de får åtkomst till eller öppnar OLE‑objektet. Om du vill använda en specifik bild och text som element i förhandsgranskningen kan du ange ikonbilden och titeln med Aspose.Slides for Node.js via Java.
-
-Denna JavaScript‑kod visar hur du anger ikonbilden och titeln för ett inbäddat objekt:
+För att anpassa ikonen för ett inbäddat objekt, tilldela en bild från presentationens bildsamling via bildformatet som returneras av [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) och ange rubriken med [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle). Exemplet använder en PNG‑bild för den första formen på den första bilden och anropar [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) med `true` för att visa ikonen och rubriken.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// Lägg till en bild i presentationens resurser.
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// Ange en titel och bilden för OLE‑förhandsgranskningen.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **Förhindra att en OLE‑objekt‑ram kan ändras i storlek och flyttas**
+## **Förhindra att en OLE‑objekt‑ram ändras i storlek eller position**
 
-Efter att du har lagt till ett länkat OLE‑objekt i en presentationsbild, kan du när du öppnar presentationen i PowerPoint se ett meddelande som ber dig att uppdatera länkarna. Att klicka på knappen "Update Links" kan ändra storlek och position för OLE‑objekt‑ramen eftersom PowerPoint uppdaterar data från det länkade OLE‑objektet och uppdaterar objektets förhandsgranskning. För att förhindra att PowerPoint frågar om att uppdatera objektets data, anropa [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic)‑metoden i [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/)‑klassen med `false`:
+När PowerPoint uppdaterar förhandsgranskningen av ett länkat objekt kan ramen flyttas eller ändra storlek. Anropa [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) med `false` för att begära manuella uppdateringar för den länken. Exemplet tillämpar denna inställning på den första formen på den första bilden när den är en länkad OLE‑ram.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **Extrahera inbäddade filer**
 
-Aspose.Slides for Node.js via Java låter dig extrahera filer som är inbäddade i bilder som OLE‑objekt på följande sätt:
-
-1. Skapa en instans av [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation)‑klassen som innehåller de OLE‑objekt du avser att extrahera.
-2. Loopa igenom alla former i presentationen och få åtkomst till [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe)‑former.
-3. Få åtkomst till data från inbäddade filer i OLE‑objekt‑ramar och skriv den till disk.
-
-Denna JavaScript‑kod visar hur du extraherar filer som är inbäddade i en bild som OLE‑objekt:
+Läs [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) för att extrahera de ursprungliga bytena och [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) för att namnge utdata. Detta exempel skannar top‑nivåformerna på den första bilden, hoppar över länkade objekt och skriver varje inbäddad fil till den aktuella katalogen. Form‑indexet skiljer filer med samma filändelse.
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
 
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
 
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
     }
-}
 
-presentation.dispose();
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **FAQ**
+## **Lista inbäddade och länkade OLE‑objekt**
 
-**Kommer OLE‑innehållet att renderas när bilder exporteras till PDF/bilder?**
+[getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId)-metoden identifierar OLE‑objekttypen som är associerad med ett program. Till exempel identifierar `Word.Document.12` ett Word‑dokument. Den inbäddade filändelsen är ett separat värde. ProgID‑en ensam kan inte bekräfta formatet eller giltigheten för de lagrade data.
 
-Det som är synligt på bilden renderas — ikonen/ersättningsbilden (förhandsgranskning). Det "levande" OLE‑innehållet körs inte under rendering. Vid behov, ange din egen förhandsgranskningsbild för att säkerställa önskat utseende i den exporterade PDF‑filen. För att även bevara den inbäddade filen som en PDF‑bilaga, anropa [setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) med `true`. Detta alternativ är inaktiverat som standard. För ett exempel och instruktioner för att kontrollera bilagan, se [Preserve Embedded OLE Files as PDF Attachments](/slides/sv/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Exemplet skannar varje bild i `sample.pptx` och följer [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) in i nästlade grupper. För varje [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) skriver det ut bildnumret, [shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName), [isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) och den ursprungliga ProgID‑en. En okänd ProgID visas som den är lagrad. En tom ProgID lämnar den sista kolumnen tom. Exemplet läser endast metadata, utan att extrahera, öppna eller aktivera OLE‑innehållet.
 
-**Hur kan jag låsa ett OLE‑objekt på en bild så att användare inte kan flytta/redigera det i PowerPoint?**
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-Lås formen: Aspose.Slides tillhandahåller lås på formnivå. Detta är inte kryptering, men det förhindrar effektivt oavsiktliga redigeringar och flyttning.
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
 
-**Kommer relativa sökvägar för länkade OLE‑objekt att bevaras i PPTX‑formatet?**
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
-I PPTX‑formatet finns ingen information om "relativ sökväg"—endast den fullständiga sökvägen. Relativa sökvägar finns i det äldre PPT‑formatet. För portabilitet bör du föredra pålitliga absoluta sökvägar/tillgängliga URI‑er eller inbäddning.
+## **Vanliga frågor**
+
+**Vad visas när jag exporterar ett OLE‑objekt till PDF eller en bild?**
+
+Exporten visar ikonen eller förhandsgranskningsbilden som syns på bilden. För att styra dess utseende, ange en anpassad förhandsgranskning innan du exporterar. För att inkludera den inbäddade filen som en PDF‑bilaga, anropa [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData) med `true`. Detta alternativ är inaktiverat som standard. Se [Preserve Embedded OLE Files as PDF Attachments](/slides/sv/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**Hur kan jag förhindra oavsiktliga ändringar av en OLE‑ram i PowerPoint?**
+
+Använd [shape-level locks](/slides/sv/nodejs-java/applying-protection-to-presentation/) för att begränsa åtgärder som att flytta eller ändra storlek på ramen.
+
+**Varför flyttar eller ändrar ett länkat Excel‑objekt storlek när jag öppnar presentationen?**
+
+PowerPoint kan uppdatera förhandsgranskningen med hjälp av dimensionerna på det länkade kalkylbladsområdet. För att hålla dimensionerna konsekventa, anpassa ramen till området eller skala området till en fast ram och tillhandahåll en matchande förhandsgranskning. Se [Working Solution for Worksheet Resizing](/slides/sv/nodejs-java/working-solution-for-worksheet-resizing/).
+
+**Kan en PPTX‑presentation lagra en relativ sökväg för ett länkat OLE‑objekt?**
+
+Den relativa sökvägen är endast tillgänglig i det äldre PPT‑formatet. För PPTX, använd en fullständig sökväg som mottagarna kan komma åt eller bädda in filen i presentationen.

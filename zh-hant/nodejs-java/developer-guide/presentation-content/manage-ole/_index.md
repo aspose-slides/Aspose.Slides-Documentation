@@ -1,5 +1,5 @@
 ---
-title: 使用 JavaScript 管理簡報中的 OLE
+title: 使用 JavaScript 管理簡報中的 OLE 物件
 linktitle: 管理 OLE
 type: docs
 weight: 40
@@ -9,366 +9,413 @@ keywords:
 - 物件連結與嵌入
 - 新增 OLE
 - 嵌入 OLE
-- 新增物件
-- 嵌入物件
-- 新增檔案
-- 嵌入檔案
-- 已連結物件
-- 已連結檔案
+- 新增 物件
+- 嵌入 物件
+- 新增 檔案
+- 嵌入 檔案
+- 已連結 物件
+- 已連結 檔案
 - 變更 OLE
 - OLE 圖示
 - OLE 標題
 - 擷取 OLE
-- 擷取物件
-- 擷取檔案
+- 擷取 物件
+- 擷取 檔案
 - PowerPoint
 - 簡報
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "使用 Aspose.Slides for Node.js via Java，優化 PowerPoint 與 OpenDocument 檔案中的 OLE 物件管理。輕鬆嵌入、更新與匯出 OLE 內容。"
+description: "使用 Aspose.Slides for Node.js via Java，嵌入檔案、連結 Excel 活頁簿、更新 OLE 預覽，並從 PowerPoint 簡報中擷取嵌入的檔案。"
 ---
 ## **簡介**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) 允許 PowerPoint 投影片包含由其他應用程式建立的物件，例如來自 Excel 工作簿的圖表。嵌入式物件會將其資料儲存在簡報中。連結的物件則參照外部檔案。
 
-OLE（Object Linking & Embedding）是 Microsoft 的技術，允許在一個應用程式中建立的資料與物件透過連結或嵌入的方式放置於另一個應用程式中。 
+PowerPoint 可將物件顯示為圖示或顯示其內容的預覽。雙擊物件時，若相關應用程式可用，會啟動編輯。[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) 會將嵌入和連結的物件皆表示為 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/)。
 
-{{% /alert %}} 
+## **將 OLE 物件框架新增至投影片**
 
-考慮在 Microsoft Excel 中建立的圖表，該圖表隨後被放入 PowerPoint 投影片中。此 Excel 圖表即被視為 OLE 物件。 
-
-- OLE 物件可能顯示為圖示。在此情況下，當您雙擊圖示時，圖表會在其相關的應用程式（Excel）中開啟，或會要求您選擇開啟或編輯物件的應用程式。
-- OLE 物件也可能直接顯示其實際內容，例如圖表的內容。在此情況下，圖表會在 PowerPoint 中被啟用，圖表介面會載入，您可以在 PowerPoint 內修改圖表的資料。
-
-[Aspose.Slides for Node.js via Java](https://products.aspose.com/slides/nodejs-java/) allows you to insert OLE Objects into slides as OLE object frames ([OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)).
-
-## **將 OLE 物件框架加入投影片**
-
-假設您已在 Microsoft Excel 中建立圖表，並希望使用 Aspose.Slides for Node.js via Java 將其以 OLE 物件框架的形式嵌入投影片中，您可以這樣做：
-
-1. 建立 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 類別的實例。  
-1. 透過索引取得投影片的參考。  
-1. 將 Excel 檔案讀取為位元組陣列。  
-1. 將 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) 加入投影片，其中包含位元組陣列以及其他 OLE 物件資訊。  
-1. 將修改後的簡報寫入為 PPTX 檔案。  
-
-以下範例示範，我們使用 Aspose.Slides for Node.js via Java 將 Excel 檔案中的圖表加入投影片，作為 OLE 物件框架。**注意**，[OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleEmbeddedDataInfo) 建構函式接受可嵌入物件的副檔名作為第二個參數。此副檔名讓 PowerPoint 能正確辨識檔案類型，並選擇適當的應用程式開啟此 OLE 物件。
+若要嵌入帶有圖表的 Excel 工作簿，請將工作簿位元組和 `xlsx` 副檔名傳遞給 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/)。副檔名可辨識檔案類型，讓 PowerPoint 選取關聯的應用程式。在本範例中，[addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 會將工作簿放置在第一張投影片上，並將框架大小調整為覆蓋整張投影片。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slideSize = presentation.getSlideSize().getSize();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+    const slideSize = presentation.getSlideSize().getSize();
 
-// Prepare data for the OLE object.
-var oleStream = fs.readFileSync("book.xlsx");
-var fileData = Array.from(oleStream);
-var dataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", fileData), "xlsx");
+    const workbookBuffer = fs.readFileSync("book.xlsx");
+    const workbookBytes = java.newArray("byte", Array.from(new Int8Array(workbookBuffer)));
+    const data = new slides.OleEmbeddedDataInfo(workbookBytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ### **新增已連結的 OLE 物件框架**
 
-Aspose.Slides for Node.js via Java 允許您新增一個 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame)，不嵌入資料，而僅以檔案的連結方式加入。
-
-以下 JavaScript 程式碼示範如何將帶有連結 Excel 檔案的 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) 加入投影片：
+[addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 的連結重載接受 OLE 類別識別碼與來源檔案的路徑。此處 `Excel.Sheet.12` 代表 Excel 工作簿。範例在第一張投影片上放置一個 200 × 150 點的框架，距上緣與左緣各 20 點。工作簿必須在儲存的路徑保持可存取，PowerPoint 才能開啟它。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const path = require("path");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-// 新增帶有連結 Excel 檔案的 OLE 物件框架。
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+    const workbookPath = path.resolve("book.xlsx");
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **存取 OLE 物件框架**
 
-如果 OLE 物件已嵌入於投影片中，您可以這樣輕鬆找出或存取它：
-
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 類別的實例，載入包含嵌入式 OLE 物件的簡報。  
-2. 使用索引取得投影片的參照。  
-3. 存取 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/OleObjectFrame) 形狀。在本例中，我們使用先前建立的、第一張投影片上僅有一個形狀的 PPTX。  
-4. 一旦取得 OLE 物件框架，即可對其執行任何操作。  
-
-以下範例示範，存取 OLE 物件框架（嵌入投影片的 Excel 圖表物件）以及其檔案資料。
+使用 [getEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getEmbeddedData) 讀取嵌入 OLE 框架中存放的檔案。此範例檢查第一張投影片的第一個圖形，並在有嵌入資料時列印檔案副檔名與位元組數。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-    
-    // 取得嵌入檔案的資料。
-    var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    // 取得嵌入檔案的副檔名。
-    var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // ...
+    console.log(`Embedded file extension: ${data.getEmbeddedFileExtension()}, size: ${bytes.length} bytes.`);
+} finally {
+    presentation.dispose();
 }
 ```
 
 ### **存取已連結 OLE 物件框架屬性**
 
-Aspose.Slides 允許您存取已連結 OLE 物件框架的屬性。
-
-以下 JavaScript 程式碼示範如何檢查 OLE 物件是否已連結，並取得連結檔案的路徑：
+對於已連結的框架，[isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) 會回傳 true，而 [getLinkPathLong](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathLong) 會指出來源檔案。範例列印第一張投影片第一個圖形的儲存路徑。PPT 簡報也可能儲存相對路徑，範例會使用 [getLinkPathRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getLinkPathRelative) 讀取並在可用時列印。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.ppt");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.ppt");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
-
-    // 檢查 OLE 物件是否已連結。
-    if (oleFrame.isObjectLink()) {
-        // 輸出連結檔案的完整路徑。
-        console.log("OLE object frame is linked to:", oleFrame.getLinkPathLong());
-
-        // 若存在，輸出連結檔案的相對路徑。
-        // 僅 PPT 簡報能包含相對路徑。
-        if (oleFrame.getLinkPathRelative() != null && oleFrame.getLinkPathRelative() != "") {
-            console.log("OLE object frame relative path:", oleFrame.getLinkPathRelative());
-        }
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
     }
-}
 
-presentation.dispose();
+    console.log("Linked file:", frame.getLinkPathLong());
+    const relativePath = frame.getLinkPathRelative();
+    if (relativePath) {
+        console.log("Relative path:", relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **變更 OLE 物件資料**
 
 {{% alert color="info" title="Note" %}}
-
-在本節中，以下程式碼範例使用 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/)。
-
+此範例使用 [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) 來編輯嵌入的工作簿。請將 Aspose.Cells JAR 檔放在工作目錄中，名稱為 `aspose-cells.jar`，以便範例在載入 Aspose.Slides 前將其加入類別路徑。
 {{% /alert %}}
 
-如果 OLE 物件已嵌入於投影片中，您可以這樣存取該物件並修改其資料：
-
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 類別的實例，載入包含嵌入式 OLE 物件的簡報。  
-2. 透過索引取得投影片的參考。  
-3. 存取 OLE 物件框架形狀。在本例中，我們使用先前建立的、第一張投影片上有一個形狀的 PPTX。  
-4. 一旦取得 OLE 物件框架，即可對其執行任何操作。  
-5. 建立 `Workbook` 物件並存取 OLE 資料。  
-6. 取得目標 `Worksheet` 並修改資料。  
-7. 將更新後的 `Workbook` 儲存至串流。  
-8. 從串流變更 OLE 物件資料。  
-
-以下範例示範，取得 OLE 物件框架（嵌入投影片的 Excel 圖表物件），並修改其檔案資料以更新圖表資料。
+範例假設第一張投影片第一個圖形內有嵌入的 XLSX 工作簿。它從記憶體中開啟工作簿，於第一個工作表的儲存格 E1:E4 寫入標籤與三個值，並以 XLSX 格式將工作簿儲存回記憶體。然後使用 [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) 取代框架中儲存的資料，讓編輯後的儲存格在開啟嵌入工作簿時可見。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
 const java = require("java");
+const path = require("path");
+java.classpath.push(path.resolve("aspose-cells.jar"));
+const slides = require("aspose.slides.via.java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var shape = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-    var oleFrame = shape;
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    var embeddedData = Array.from(oleFrame.getEmbeddedData().getEmbeddedFileData());
-    var oleStream = java.newInstanceSync("java.io.ByteArrayInputStream", java.newArray("byte", embeddedData));
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-    // 以 Workbook 物件讀取 OLE 物件資料。
-    var workbook = java.newInstanceSync("com.aspose.cells.Workbook", oleStream);
+    const extension = data.getEmbeddedFileExtension();
+    if (!/^\.?xlsx$/i.test(extension)) {
+        console.log("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    var newOleStream = java.newInstanceSync("java.io.ByteArrayOutputStream");
+    const workbookBytes = java.newArray("byte", Array.from(bytes));
+    const input = java.newInstanceSync("java.io.ByteArrayInputStream", workbookBytes);
+    const workbook = java.newInstanceSync("com.aspose.cells.Workbook", input);
+    try {
+        const cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // 修改 workbook 資料。
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        const output = java.newInstanceSync("java.io.ByteArrayOutputStream");
+        const xlsx = java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX");
+        workbook.save(output, xlsx);
+        const updatedBytes = java.newArray("byte", Array.from(output.toByteArray()));
+        const updatedData = new slides.OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    var fileOptions = java.newInstanceSync("com.aspose.cells.OoxmlSaveOptions", java.getStaticFieldValue("com.aspose.cells.SaveFormat", "XLSX"));
-    workbook.save(newOleStream, fileOptions);
-
-    // 變更 OLE 框架物件資料。
-    var newFileData = java.newArray("byte", Array.from(newOleStream.toByteArray()));
-    var newData = new asposeSlides.OleEmbeddedDataInfo(newFileData, oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-
-    newOleStream.close();
-    oleStream.close();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
 ```
 
 ## **在投影片中嵌入其他檔案類型**
 
-除了 Excel 圖表之外，Aspose.Slides for Node.js via Java 也允許您在投影片中嵌入其他類型的檔案。例如，您可以將 HTML、PDF 與 ZIP 檔案作為物件插入。當使用者雙擊插入的物件時，系統會自動以相應的程式開啟，或會提示使用者選擇適當的程式來開啟它。
-
-以下 JavaScript 程式碼示範如何將 HTML 與 ZIP 嵌入投影片：
+您也可以嵌入 HTML 文件、PDF 與 ZIP 壓縮檔。此範例使用 [addOleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addOleObjectFrame) 將 HTML 文件與 ZIP 壓縮檔分別放置在第一張投影片的兩個框架中。呼叫 [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) 並將參數設為 `true`，即可將每個檔案顯示為圖示，讀者可以雙擊以在關聯的應用程式中開啟。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation();
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-var htmlBuffer = fs.readFileSync("sample.html");
-var htmlData = Array.from(htmlBuffer);
-var htmlDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", htmlData), "html");
-var htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    const htmlBuffer = fs.readFileSync("sample.html");
+    const htmlBytes = java.newArray("byte", Array.from(new Int8Array(htmlBuffer)));
+    const htmlData = new slides.OleEmbeddedDataInfo(htmlBytes, "html");
+    const htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-var zipBuffer = fs.readFileSync("sample.zip");
-var zipData = Array.from(zipBuffer);
-var zipDataInfo = new asposeSlides.OleEmbeddedDataInfo(java.newArray("byte", zipData), "zip");
-var zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    const zipBuffer = fs.readFileSync("sample.zip");
+    const zipBytes = java.newArray("byte", Array.from(new Int8Array(zipBuffer)));
+    const zipData = new slides.OleEmbeddedDataInfo(zipBytes, "zip");
+    const zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **設定嵌入物件的檔案類型**
 
-在處理簡報時，您可能需要將舊的 OLE 物件取代為新的，或將不支援的 OLE 物件換成支援的。Aspose.Slides for Node.js via Java 允許您設定嵌入物件的檔案類型，從而更新 OLE 框架資料或其副檔名。
-
-以下 JavaScript 程式碼示範如何將嵌入的 OLE 物件檔案類型設定為 `zip`：
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/) 中的副檔名描述提供位元組的格式。如果第一張投影片的第一個圖形已包含副檔名不正確的 ZIP 壓縮檔，請使用 [setEmbeddedData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setEmbeddedData) 來修正其類型。範例會列印目前的副檔名，並以 `zip` 副檔名重新儲存相同的壓縮檔位元組。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-var oleFileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-console.log("Current embedded file extension is:", fileExtension);
+    const data = frame.getEmbeddedData();
+    const bytes = data && data.getEmbeddedFileData();
+    if (!bytes || bytes.length === 0) {
+        console.log("The frame contains no embedded file data.");
+        return;
+    }
 
-// 變更檔案類型為 ZIP.
-var fileData = java.newArray("byte", Array.from(oleFileData));
-oleFrame.setEmbeddedData(new asposeSlides.OleEmbeddedDataInfo(fileData, "zip"));
+    console.log("Current embedded file extension:", data.getEmbeddedFileExtension());
+    const archiveBytes = java.newArray("byte", Array.from(bytes));
+    const archiveData = new slides.OleEmbeddedDataInfo(archiveBytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **設定嵌入物件的圖示影像與標題**
+## **設定嵌入物件的圖示與標題**
 
-嵌入 OLE 物件後，系統會自動加入由圖示影像組成的預覽。此預覽即是使用者在存取或開啟 OLE 物件前所看到的畫面。若您希望在預覽中使用特定的影像與文字作為元素，可透過 Aspose.Slides for Node.js via Java 設定圖示影像與標題。
-
-以下 JavaScript 程式碼示範如何為嵌入的物件設定圖示影像與標題：
+若要自訂嵌入物件的圖示，請透過 [getSubstitutePictureFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getSubstitutePictureFormat) 取得的圖片格式，從簡報的影像集合中指派圖像，並使用 [setSubstitutePictureTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setSubstitutePictureTitle) 設定說明文字。範例使用 PNG 圖像作為第一張投影片第一個圖形的圖示，然後以 `true` 呼叫 [setObjectIcon](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setObjectIcon) 以顯示圖示與說明文字。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const fs = require("fs");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-// 新增影像至簡報資源。
-var image = asposeSlides.Images.fromFile("image.png");
-var oleImage = presentation.getImages().addImage(image);
-image.dispose();
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+        console.log("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-// 設定 OLE 預覽的標題與影像。
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
+    const imageBuffer = fs.readFileSync("image.png");
+    const imageBytes = java.newArray("byte", Array.from(new Int8Array(imageBuffer)));
+    const iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
 ## **防止 OLE 物件框架被調整大小或重新定位**
 
-在將已連結的 OLE 物件加入簡報投影片後，若於 PowerPoint 開啟簡報，可能會看到要求更新連結的訊息。點選「Update Links」按鈕可能會因 PowerPoint 從已連結的 OLE 物件更新資料並重新整理預覽，而導致 OLE 物件框架的大小與位置改變。若要阻止 PowerPoint 提示更新物件資料，請以 `false` 呼叫 [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 方法（屬於 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/) 類別）：
+當 PowerPoint 重新整理已連結物件的預覽時，框架可能會移動或變更尺寸。請以 `false` 呼叫 [setUpdateAutomatic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#setUpdateAutomatic) 以要求對該連結手動更新。範例在第一張投影片的第一個圖形為已連結 OLE 框架時套用此設定。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
-var oleFrame = slide.getShapes().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-oleFrame.setUpdateAutomatic(false);
+    const frame = shapes.size() > 0 ? shapes.get_Item(0) : null;
+    if (!frame || !java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || !frame.isObjectLink()) {
+        console.log("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.save("output.pptx", asposeSlides.SaveFormat.Pptx);
-presentation.dispose();
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **擷取嵌入的檔案**
+## **擷取嵌入檔案**
 
-Aspose.Slides for Node.js via Java 允許您以以下方式擷取投影片中以 OLE 物件嵌入的檔案：
-
-1. 建立包含欲擷取之 OLE 物件的 [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) 類別實例。  
-2. 遍歷簡報中的所有形狀，並存取 [OLEObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe) 形狀。  
-3. 從 OLE 物件框架取得嵌入檔案的資料，並寫入磁碟。  
-
-以下 JavaScript 程式碼示範如何將投影片中以 OLE 物件嵌入的檔案擷取出來：
+讀取 [getEmbeddedFileData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileData) 以擷取原始位元組，並使用 [getEmbeddedFileExtension](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleembeddeddatainfo/#getEmbeddedFileExtension) 為輸出命名。此範例掃描第一張投影片的頂層圖形，跳過已連結的物件，並將每個嵌入檔案寫入目前目錄。圖形索引用於區分同副檔名的檔案。
 
 ```javascript
-const asposeSlides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const fs = require("fs");
 const java = require("java");
 
-var presentation = new asposeSlides.Presentation("sample.pptx");
-var slide = presentation.getSlides().get_Item(0);
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (var index = 0; index < slide.getShapes().size(); index++) {
-    var shape = slide.getShapes().get_Item(index);
+    let extracted = 0;
+    for (let index = 0; index < shapes.size(); index++) {
+        const frame = shapes.get_Item(index);
+        if (!java.instanceOf(frame, "com.aspose.slides.OleObjectFrame") || frame.isObjectLink()) {
+            continue;
+        }
 
-    if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
-        var oleFrame = shape;
+        const data = frame.getEmbeddedData();
+        const bytes = data && data.getEmbeddedFileData();
+        if (!bytes || bytes.length === 0) {
+            console.log(`Shape ${index} contains no embedded file data.`);
+            continue;
+        }
 
-        var fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        var fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        var filePath = "OLE_object_" + index + fileExtension;
-        fs.writeFileSync(filePath, Buffer.from(fileData));
+        const extension = data.getEmbeddedFileExtension() || "";
+        const suffix = extension.replace(/^\.+/, "");
+        const fileName = "OLE_object_" + index + (suffix ? "." + suffix : "");
+        fs.writeFileSync(fileName, Buffer.from(bytes));
+        extracted++;
     }
-}
 
-presentation.dispose();
+    console.log(`Extracted ${extracted} embedded files.`);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **常見問題**
+## **列出嵌入與已連結的 OLE 物件**
 
-**在將投影片匯出為 PDF/圖像時，會呈現 OLE 內容嗎？**
+[getObjectProgId](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#getObjectProgId) 方法會識別與應用程式關聯的 OLE 物件類型。例如，`Word.Document.12` 代表 Word 文件。嵌入檔案的副檔名則是另一個值。僅靠 ProgID 無法確認儲存資料的格式或有效性。
 
-投影片上可見的內容會被渲染——即圖示/替代圖像（預覽）。「即時」的 OLE 內容不會在渲染過程中執行。若有需要，請自行設定預覽圖像，以確保匯出 PDF 後的外觀如預期。  
-若同時要將嵌入的檔案保留為 PDF 附件，請以 `true` 呼叫 [setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData)。此選項預設為停用。欲參考範例與檢查附件的說明，請見 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+範例會掃描 `sample.pptx` 中的每一張投影片，並透過 [GroupShape.getShapes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/groupshape/#getShapes) 進入巢狀群組。對於每個 [OleObjectFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/)，它會列印投影片編號、[shape name](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName)、[isObjectLink](https://reference.aspose.com/slides/nodejs-java/aspose.slides/oleobjectframe/#isObjectLink) 以及原始 ProgID。未知的 ProgID 會原樣顯示。若 ProgID 為空，最後一欄則留空。此範例僅讀取中繼資料，未擷取、開啟或啟動 OLE 內容。
 
-**如何在投影片上鎖定 OLE 物件，使使用者在 PowerPoint 中無法移動/編輯？**
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-鎖定形狀：Aspose.Slides 提供形狀層級的鎖定功能。這並非加密，但可有效防止意外的編輯與移動。
+const presentation = new slides.Presentation("sample.pptx");
+try {
+    function reportObjects(shapes, slideNumber) {
+        for (let index = 0; index < shapes.size(); index++) {
+            const shape = shapes.get_Item(index);
+            if (java.instanceOf(shape, "com.aspose.slides.OleObjectFrame")) {
+                const progId = shape.getObjectProgId() || "";
+                console.log(`${slideNumber} | ${shape.getName()} | ${shape.isObjectLink()} | ${progId}`);
+            } else if (java.instanceOf(shape, "com.aspose.slides.GroupShape")) {
+                reportObjects(shape.getShapes(), slideNumber);
+            }
+        }
+    }
 
-**在 PPTX 格式中，已連結 OLE 物件的相對路徑會被保留嗎？**
+    console.log("Slide | Shape | IsObjectLink | ObjectProgId");
+    const slideCollection = presentation.getSlides();
+    for (let index = 0; index < slideCollection.size(); index++) {
+        const slide = slideCollection.get_Item(index);
+        reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
-在 PPTX 中，並未保留「相對路徑」資訊——僅有完整路徑。相對路徑僅存在於舊版 PPT 格式。為了可移植性，建議使用可靠的絕對路徑/可存取的 URI，或直接嵌入檔案。
+## **FAQ**
+
+**匯出 OLE 物件為 PDF 或影像時會顯示什麼？**
+
+匯出會顯示投影片上可見的圖示或預覽影像。若要控制其外觀，請在匯出前設定自訂預覽。若要將嵌入檔案作為 PDF 附件包含，請以 `true` 呼叫 [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#setIncludeOleData)。此選項預設為停用。請參閱 [保留嵌入的 OLE 檔案為 PDF 附件](/slides/zh-hant/nodejs-java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+
+**如何防止在 PowerPoint 中意外變更 OLE 框架？**
+
+套用 [shape-level locks](/slides/zh-hant/nodejs-java/applying-protection-to-presentation/) 以限制移動或調整大小等操作。
+
+**為什麼已連結的 Excel 物件在開啟簡報時會移動或變更尺寸？**
+
+PowerPoint 可能會使用已連結工作表範圍的尺寸重新整理預覽。為了保持尺寸一致，請將框架調整至符合範圍，或將範圍縮放至固定框架並提供相符的預覽。請參閱 [工作表調整大小的解決方案](/slides/zh-hant/nodejs-java/working-solution-for-worksheet-resizing/)。
+
+**PPTX 簡報可以為已連結的 OLE 物件儲存相對路徑嗎？**
+
+相對路徑僅在較舊的 PPT 格式中可用。對於 PPTX，請使用收件者可存取的完整路徑，或將檔案嵌入簡報中。

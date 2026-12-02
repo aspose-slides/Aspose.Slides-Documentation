@@ -1,9 +1,11 @@
 ---
-title: Adicionar formas de linha às apresentações em PHP
+title: Adicionar formas de linha a apresentações em PHP
 linktitle: Linha
 type: docs
 weight: 50
-url: /pt/php-java/Line/
+url: /pt/php-java/line/
+aliases:
+  - /pt/php-java/Line/
 keywords:
 - linha
 - criar linha
@@ -17,89 +19,129 @@ keywords:
 - apresentação
 - PHP
 - Aspose.Slides
-description: "Aprenda a manipular a formatação de linhas em apresentações PowerPoint com Aspose.Slides para PHP via Java. Descubra propriedades, métodos e exemplos."
+description: "Adicionar linhas horizontais e setas aos slides do PowerPoint em PHP com Aspose.Slides for PHP via Java. Personalize a largura da linha, padrões de traço, cores e pontas de seta."
 ---
 ## **Visão geral**
 
-Aspose.Slides permite que você adicione formas de linha aos slides do PowerPoint programaticamente. Este artigo mostra como criar uma linha simples e como personalizar uma linha para que ela apareça como uma seta.
+Aspose.Slides for PHP via Java permite desenhar linhas em slides do PowerPoint e formatá‑las em PHP. Os exemplos abaixo usam a mesma linha horizontal para mostrar como sua posição e comprimento são definidos e como seu traço e pontas de seta alteram sua aparência.
 
-Você aprenderá como adicionar uma forma de linha a um slide, ajustar sua aparência visual e salvar a apresentação atualizada. Os exemplos se concentram em configurações práticas de formatação de linha, como estilo, largura, padrão de traços, opções de ponta de seta e cor de preenchimento.
+## **Criar uma Linha Simples**
 
-## **Criar uma linha simples**
-
-- Crie uma instância da classe [Presentation](https://reference.aspose.com/slides/pt/php-java/aspose.slides/Presentation).
-- Obtenha a referência de um slide usando seu Índice.
-- Adicione um AutoShape do tipo Line usando o método [addAutoShape](https://reference.aspose.com/slides/pt/php-java/aspose.slides/shapecollection/#addAutoShape) exposto pelo objeto [ShapeCollection](https://reference.aspose.com/slides/pt/php-java/aspose.slides/shapecollection/).
-- Grave a apresentação modificada como um arquivo PPTX.
-
-No exemplo abaixo, adicionamos uma linha ao primeiro slide da apresentação.
+Use [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) com [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) para desenhar uma linha no primeiro slide. A linha inicia 50 pontos da borda esquerda e 150 pontos do topo. Uma largura de 300 pontos e altura zero fazem com que ela se estenda horizontalmente para a direita.
 
 ```php
-  # Instanciar a classe PresentationEx que representa o arquivo PPTX
-  $pres = new Presentation();
-  try {
-    # Obter o primeiro slide
-    $sld = $pres->getSlides()->get_Item(0);
-    # Adicionar um AutoShape do tipo linha
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Gravar o PPTX no disco
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **Criar uma linha em forma de seta**
+## **Criar uma Linha em Forma de Seta**
 
-- Crie uma instância da classe [Presentation](https://reference.aspose.com/slides/pt/php-java/aspose.slides/Presentation).
-- Obtenha a referência de um slide usando seu Índice.
-- Adicione um AutoShape do tipo Line usando o método [addAutoShape](https://reference.aspose.com/slides/pt/php-java/aspose.slides/shapecollection/#addAutoShape) exposto pelo objeto [ShapeCollection](https://reference.aspose.com/slides/pt/php-java/aspose.slides/shapecollection/).
-- Defina o [Estilo de linha](https://reference.aspose.com/slides/pt/php-java/aspose.slides/LineStyle) para um dos estilos oferecidos pelo Aspose.Slides for PHP via Java.
-- Defina a Largura da linha.
-- Defina o [Dash Style](https://reference.aspose.com/slides/pt/php-java/aspose.slides/LineDashStyle) da linha para um dos estilos oferecidos pelo Aspose.Slides for PHP via Java.
-- Defina o [Arrow Head Style](https://reference.aspose.com/slides/pt/php-java/aspose.slides/LineArrowheadStyle) e o [Length](https://reference.aspose.com/slides/pt/php-java/aspose.slides/LineArrowheadLength) do ponto inicial da linha.
-- Defina o [Arrow Head Style](https://reference.aspose.com/slides/pt/php-java/aspose.slides/LineArrowheadStyle) e o [Length](https://reference.aspose.com/slides/pt/php-java/aspose.slides/LineArrowheadLength) do ponto final da linha.
-- Grave a apresentação modificada como um arquivo PPTX.
+Use [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) para estilizar a linha e definir seus pontos finais independentemente. Neste exemplo, uma oval curta marca a extremidade esquerda e uma ponta de seta triangular longa aponta para a direita. O traço marrom tem 10 pontos de largura, com uma faixa espessa entre duas faixas finas e um padrão pontilhado‑traçado repetido.
 
 ```php
-  # Instanciar a classe PresentationEx que representa o arquivo PPTX
-  $pres = new Presentation();
-  try {
-    # Obter o primeiro slide
-    $sld = $pres->getSlides()->get_Item(0);
-    # Adicionar um AutoShape do tipo linha
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Aplicar alguma formatação na linha
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # Gravar o PPTX no disco
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **Perguntas frequentes**
+## **Comparar Larguras das Pontas de Seta**
 
-**Posso converter uma linha regular em um conector para que ela “encaixe” nas formas?**
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) define a espessura da linha em pontos. Em cada extremidade, o estilo da ponta de seta determina a forma, o comprimento define seu tamanho ao longo da linha, e a largura define seu tamanho transversal. [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) e [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) recebem cada um um tamanho relativo predefinido de [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` ou `Wide`. Selecione um estilo de ponta de seta visível em cada extremidade que deseja formatar. Com `None`, a configuração de largura não tem efeito visível naquela extremidade.
 
-Não. Uma linha regular (um [AutoShape](https://reference.aspose.com/slides/pt/php-java/aspose.slides/autoshape/) do tipo [Line](https://reference.aspose.com/slides/pt/php-java/aspose.slides/shapetype/)) não se transforma automaticamente em um conector. Para que ela se encaixe nas formas, use o tipo [Connector](https://reference.aspose.com/slides/pt/php-java/aspose.slides/connector/) dedicado e as [corresponding APIs](/slides/pt/php-java/connector/) para conexões.
+Este exemplo desenha quatro linhas de 6 pontos com pontas de seta triangulares de comprimento médio. Apenas as larguras das pontas de seta são alteradas. A última linha combina uma ponta de seta inicial estreita com uma ponta de seta final larga.
 
-**O que devo fazer se as propriedades de uma linha forem herdadas do tema e for difícil determinar os valores finais?**
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
 
-[Leia as propriedades efetivas](/slides/pt/php-java/shape-effective-properties/) através de `LineFormatEffectiveData`/`LineFillFormatEffectiveData` — elas já consideram a herança e os estilos do tema.
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
 
-**Posso bloquear uma linha contra edição (movimento, redimensionamento)?**
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
 
-Sim. As formas fornecem [lock objects](https://reference.aspose.com/slides/pt/php-java/aspose.slides/autoshape/getautoshapelock/) que permitem impedir operações de edição.
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+De cima para baixo, o PowerPoint exibe duas pontas de seta estreitas, duas pontas de seta medianas, duas pontas de seta largas e uma ponta de seta esquerda estreita combinada com uma ponta de seta direita larga.
+
+![Quatro linhas horizontais de espessura igual com larguras diferentes de pontas de seta de início e fim](arrowhead-widths.png)
+
+## **FAQ**
+
+**Como posso fazer uma linha permanecer anexada a formas quando elas se movem?**
+
+Use a [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) e [anexe seus pontos finais às formas](/slides/pt/php-java/connector/). Uma linha simples permanece no lugar quando as formas se movem.
+
+**Como posso ler a formatação da linha que o PowerPoint exibe quando uma linha herda configurações de tema?**
+
+Leia as [propriedades efetivas](/slides/pt/php-java/shape-effective-properties/). Chame [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) no formato da linha para ler as configurações de traço resolvidas, em seguida leia seu formato de preenchimento para as configurações de preenchimento resolvidas.
+
+**Posso impedir que os usuários movam ou redimensionem uma linha?**
+
+Sim. Use [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) para [bloquear movimento, redimensionamento ou ambos](/slides/pt/php-java/applying-protection-to-presentation/).

@@ -1,61 +1,43 @@
 ---
-title: C++를 사용하여 프레젠테이션에서 OLE 관리
+title: C++에서 프레젠테이션의 OLE 객체 관리
 linktitle: OLE 관리
 type: docs
 weight: 40
 url: /ko/cpp/manage-ole/
 keywords:
-- OLE 개체
-- 개체 연결 및 임베딩
+- OLE 객체
+- 객체 연결 및 삽입
 - OLE 추가
 - OLE 삽입
-- 개체 추가
-- 개체 삽입
+- 객체 추가
+- 객체 삽입
 - 파일 추가
 - 파일 삽입
-- 연결된 개체
+- 연결된 객체
 - 연결된 파일
 - OLE 변경
 - OLE 아이콘
 - OLE 제목
 - OLE 추출
-- 개체 추출
+- 객체 추출
 - 파일 추출
 - PowerPoint
 - 프레젠테이션
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++를 사용하여 PowerPoint 및 OpenDocument 파일에서 OLE 개체 관리를 최적화합니다. OLE 콘텐츠를 원활하게 삽입하고, 업데이트하며, 내보낼 수 있습니다."
+description: "Aspose.Slides for C++를 사용하여 파일을 삽입하고, Excel 통합 문서를 연결하며, OLE 미리보기를 업데이트하고, PowerPoint 프레젠테이션에서 삽입된 파일을 추출합니다."
 ---
 ## **소개**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE)은 PowerPoint 슬라이드에 Excel 통합 문서의 차트와 같이 다른 응용 프로그램에서 만든 객체를 포함할 수 있게 합니다. 삽입된 객체는 데이터가 프레젠테이션에 저장됩니다. 연결된 객체는 외부 파일을 참조합니다.
 
-OLE(Object Linking & Embedding)은 Microsoft 기술로, 한 애플리케이션에서 만든 데이터와 개체를 링크하거나 임베드하여 다른 애플리케이션에 배치할 수 있습니다. 
+PowerPoint은 객체를 아이콘으로 표시하거나 내용 미리보기를 보여줄 수 있습니다. 객체를 더블 클릭하면 해당 응용 프로그램이 사용 가능할 때 편집 모드로 전환됩니다. [Aspose.Slides for C++](https://products.aspose.com/slides/cpp/)은 삽입형 및 연결형 객체를 모두 [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)으로 나타냅니다.
 
-{{% /alert %}} 
+## **슬라이드에 OLE 객체 프레임 추가**
 
-MS Excel에서 만든 차트를 생각해 보세요. 차트가 PowerPoint 슬라이드 안에 배치됩니다. 해당 Excel 차트는 OLE 개체로 간주됩니다. 
+차트가 포함된 Excel 통합 문서를 삽입하려면 통합 문서 바이트와 `xlsx` 확장자를 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/)에 전달합니다. 확장자는 파일 형식을 식별하여 PowerPoint가 해당 응용 프로그램을 선택하도록 합니다. 이 예제에서는 [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/)을 사용해 첫 번째 슬라이드에 통합 문서를 배치하고 프레임 크기를 슬라이드 전체에 맞춥니다.
 
-- OLE 개체는 아이콘 형태로 표시될 수 있습니다. 이 경우 아이콘을 더블 클릭하면 차트가 연결된 애플리케이션(Excel)에서 열리거나, 개체를 열거나 편집할 애플리케이션을 선택하라는 메시지가 표시됩니다. 
-- OLE 개체는 실제 내용(예: 차트 내용)을 표시할 수 있습니다. 이 경우 차트가 PowerPoint에서 활성화되고 차트 인터페이스가 로드되어 PowerPoint 내에서 차트 데이터를 수정할 수 있습니다.
-
-[Aspose.Slides for C++](https://products.aspose.com/slides/cpp/)을 사용하면 OLE 개체를 OLE 개체 프레임([OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/))으로 삽입할 수 있습니다.
-
-## **슬라이드에 OLE 개체 프레임 추가**
-
-이미 Microsoft Excel에서 차트를 만들고 Aspose.Slides for C++를 사용해 OLE 개체 프레임으로 슬라이드에 삽입하려는 경우 다음과 같이 수행할 수 있습니다:
-
-1. [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) 클래스의 인스턴스를 생성합니다.  
-2. 인덱스를 통해 슬라이드의 참조를 가져옵니다.  
-3. Excel 파일을 바이트 배열로 읽습니다.  
-4. 바이트 배열 및 OLE 개체에 대한 기타 정보를 포함하여 슬라이드에 [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)을 추가합니다.  
-5. 수정된 프레젠테이션을 PPTX 파일로 저장합니다.  
-
-아래 예제에서는 Aspose.Slides for C++를 사용해 Excel 파일의 차트를 [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)으로 슬라이드에 추가했습니다.  
-**Note** [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) 생성자는 두 번째 매개변수로 삽입 가능한 개체 확장자를 받습니다. 이 확장자는 PowerPoint가 파일 유형을 올바르게 해석하고 해당 OLE 개체를 열 적절한 애플리케이션을 선택하도록 도와줍니다.
-
-``` cpp
+```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlideSize.h>
@@ -65,6 +47,7 @@ MS Excel에서 만든 차트를 생각해 보세요. 차트가 PowerPoint 슬라
 #include <drawing/size_f.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -75,149 +58,118 @@ auto presentation = MakeObject<Presentation>();
 auto slideSize = presentation->get_SlideSize()->get_Size();
 auto slide = presentation->get_Slide(0);
 
-// Prepare data for the OLE object.
 auto fileData = File::ReadAllBytes(u"book.xlsx");
 auto dataInfo = MakeObject<OleEmbeddedDataInfo>(fileData, u"xlsx");
-
-// Add the OLE object frame to the slide.
 slide->get_Shapes()->AddOleObjectFrame(0, 0, slideSize.get_Width(), slideSize.get_Height(), dataInfo);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-### **연결된 OLE 개체 프레임 추가**
+### **연결된 OLE 객체 프레임 추가**
 
-Aspose.Slides for C++를 사용하면 데이터를 임베드하지 않고 파일에 대한 링크만으로 [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)을 추가할 수 있습니다.
-
-다음 C++ 코드에서는 Excel 파일에 대한 링크를 사용해 [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)을 슬라이드에 추가하는 방법을 보여 줍니다:
+[AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/)의 연결 오버로드는 OLE 클래스 식별자와 원본 파일 경로를 입력받습니다. 여기서 `Excel.Sheet.12`는 Excel 통합 문서를 나타냅니다. 예제에서는 첫 번째 슬라이드의 상단 및 왼쪽 가장자리에서 20포인트 떨어진 위치에 200 × 150포인트 크기의 프레임을 배치합니다. PowerPoint가 파일을 열 수 있도록 해당 경로에 통합 문서가 계속 존재해야 합니다.
 
 ```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <system/io/path.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
+using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-// 연결된 Excel 파일로 OLE 개체 프레임을 추가합니다.
-slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", u"book.xlsx");
+auto workbookPath = Path::GetFullPath(u"book.xlsx");
+slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", workbookPath);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **OLE 개체 프레임 액세스**
+## **OLE 객체 프레임에 접근**
 
-슬라이드에 OLE 개체가 이미 임베드돼 있는 경우 다음과 같이 쉽게 찾거나 액세스할 수 있습니다:
+삽입형 OLE 프레임에 저장된 파일을 읽으려면 [get_EmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_embeddeddata/)를 사용합니다. 이 예제는 첫 번째 슬라이드의 첫 번째 도형을 검사하고, 삽입된 데이터가 존재할 경우 파일 확장자와 바이트 수를 출력합니다.
 
-1. [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) 클래스의 인스턴스를 생성하여 임베드된 OLE 개체가 포함된 프레젠테이션을 로드합니다.  
-2. 인덱스를 사용해 슬라이드의 참조를 가져옵니다.  
-3. [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) 형태에 액세스합니다. 예제에서는 첫 번째 슬라이드에 하나의 도형만 있는 기존 PPTX를 사용했습니다. 그런 다음 해당 개체를 [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/)으로 *캐스트*했습니다. 이것이 액세스하려는 목표 OLE 개체 프레임이었습니다.  
-4. OLE 개체 프레임에 액세스하면 원하는 모든 작업을 수행할 수 있습니다.  
-
-아래 예제에서는 OLE 개체 프레임(슬라이드에 임베드된 Excel 차트 개체)과 해당 파일 데이터를 액세스합니다.
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
-{ 
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-    // 삽입된 파일 데이터를 가져옵니다.
-    auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-
-    // 삽입된 파일의 확장자를 가져옵니다.
-    auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-    // ...
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
+
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
+
+std::wcout << L"Embedded file extension: " << data->get_EmbeddedFileExtension() << L", size: " << bytes->get_Length() << L" bytes." << std::endl;
 ```
 
-### **연결된 OLE 개체 프레임 속성 액세스**
+### **연결된 OLE 객체 프레임 속성에 접근**
 
-Aspose.Slides를 사용하면 연결된 OLE 개체 프레임 속성에 액세스할 수 있습니다.
-
-다음 C++ 코드에서는 OLE 개체가 연결되어 있는지 확인하고 연결된 파일 경로를 가져오는 방법을 보여 줍니다:
+연결된 프레임의 경우 [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/)이 `true`를 반환하고, [get_LinkPathLong](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathlong/)이 원본 파일 경로를 식별합니다. 예제는 첫 번째 슬라이드의 첫 번째 도형에 저장된 경로를 출력합니다. PPT 프레젠테이션은 또한 [get_LinkPathRelative](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathrelative/)에 상대 경로를 저장할 수 있으며, 예제에서는 해당 경로가 존재할 경우 출력합니다.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.ppt");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
 {
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
 
-    // OLE 개체가 링크되어 있는지 확인합니다.
-    if (oleFrame->get_IsObjectLink())
-    {
-        // 링크된 파일의 전체 경로를 출력합니다.
-        std::wcout << L"OLE object frame is linked to: " << oleFrame->get_LinkPathLong() << std::endl;
-
-        // 존재하는 경우 링크된 파일의 상대 경로를 출력합니다.
-        // 상대 경로는 PPT 프레젠테이션에만 포함될 수 있습니다.
-        if (!String::IsNullOrEmpty(oleFrame->get_LinkPathRelative()))
-        {
-            std::wcout << L"OLE object frame relative path: " << oleFrame->get_LinkPathRelative() << std::endl;
-        }
-    }
+std::wcout << L"Linked file: " << frame->get_LinkPathLong() << std::endl;
+if (!String::IsNullOrEmpty(frame->get_LinkPathRelative()))
+{
+    std::wcout << L"Relative path: " << frame->get_LinkPathRelative() << std::endl;
 }
 ```
 
-## **OLE 개체 데이터 변경**
+## **OLE 객체 데이터 변경**
 
 {{% alert color="info" title="Note" %}}
-
-이 섹션에서는 아래 코드 예제가 [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/)를 사용합니다.
-
+이 예제는 삽입된 통합 문서를 편집하기 위해 [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/)를 사용합니다.
 {{% /alert %}}
 
-OLE 개체가 이미 슬라이드에 임베드돼 있는 경우 다음과 같이 해당 개체에 액세스하고 데이터를 수정할 수 있습니다:
+예제는 첫 번째 슬라이드의 첫 번째 도형에 삽입된 XLSX 통합 문서를 기대합니다. 메모리에서 통합 문서를 열고, 첫 번째 워크시트의 셀 E1:E4에 라벨과 세 개의 값을 기록한 뒤, XLSX 형식으로 다시 메모리에 저장합니다. [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/)는 프레임에 저장된 데이터를 교체하여 편집된 셀이 삽입된 통합 문서를 열 때 사용할 수 있도록 합니다.
 
-1. [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) 클래스의 인스턴스를 생성하여 임베드된 OLE 개체가 포함된 프레젠테이션을 로드합니다.  
-2. 인덱스를 통해 슬라이드의 참조를 가져옵니다.  
-3. [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) 형태에 액세스합니다. 예제에서는 첫 번째 슬라이드에 하나의 도형만 있는 기존 PPTX를 사용했습니다. 그런 다음 해당 개체를 [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/)으로 *캐스트*했습니다. 이것이 액세스하려는 목표 OLE 개체 프레임이었습니다.  
-4. OLE 개체 프레임에 액세스하면 원하는 모든 작업을 수행할 수 있습니다.  
-5. `Workbook` 객체를 생성하고 OLE 데이터를 가져옵니다.  
-6. 원하는 `Worksheet`에 액세스하고 데이터를 수정합니다.  
-7. 업데이트된 `Workbook`을 스트림에 저장합니다.  
-8. 스트림에서 OLE 개체 데이터를 교체합니다.  
-
-아래 예제에서는 OLE 개체 프레임(슬라이드에 임베드된 Excel 차트 개체)에 액세스하고 파일 데이터를 수정해 차트 데이터를 업데이트합니다.
-
-``` cpp
-#include <DOM/IOleObjectFrame.h>
-#include <DOM/ISlide.h>
-#include <DOM/Presentation.h>
-#include <Export/SaveFormat.h>
-#include <Ole/OleEmbeddedDataInfo.h>
-#include <system/io/memory_stream.h>
-#include <system/smart_ptr.h>
+```cpp
 #include "Aspose.Cells/Cell.h"
 #include "Aspose.Cells/Cells.h"
 #include "Aspose.Cells/Initializer.h"
@@ -228,62 +180,73 @@ OLE 개체가 이미 슬라이드에 임베드돼 있는 경우 다음과 같이
 #include "Aspose.Cells/Workbook.h"
 #include "Aspose.Cells/Worksheet.h"
 #include "Aspose.Cells/WorksheetCollection.h"
+#include <DOM/IOleEmbeddedDataInfo.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+#include <vector>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
-using namespace System::IO;
-
-// Aspose.Cells for C++는 해당 타입을 사용하기 전에 시작해야 합니다.
-Aspose::Cells::Startup();
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// 첫 번째 도형을 OLE 개체 프레임으로 가져옵니다.
-auto oleFrame = AsCast<IOleObjectFrame>(slide->get_Shape(0));
-
-if (oleFrame != nullptr)
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
 {
-    auto oleStream = MakeObject<MemoryStream>(oleFrame->get_EmbeddedData()->get_EmbeddedFileData());
-
-    // OLE 개체 데이터를 Workbook 객체로 읽습니다.
-    auto oleArray = oleStream->ToArray();
-    std::vector<uint8_t> workbookData(oleArray->data().begin(), oleArray->data().end());
-    Aspose::Cells::Workbook workbook(Aspose::Cells::Vector<uint8_t>(workbookData.data(), workbookData.size()));
-
-    // 워크북 데이터를 수정합니다.
-    auto worksheet = workbook.GetWorksheets().Get(0);
-    worksheet.GetCells().Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
-    worksheet.GetCells().Get(1, 4).PutValue(12);
-    worksheet.GetCells().Get(2, 4).PutValue(14);
-    worksheet.GetCells().Get(3, 4).PutValue(15);
-
-    Aspose::Cells::OoxmlSaveOptions fileOptions(Aspose::Cells::SaveFormat::Xlsx);
-    auto newWorkbookData = workbook.Save(fileOptions);
-
-    auto newOleStream = MakeObject<MemoryStream>();
-    newOleStream->Write(
-        MakeArray<uint8_t>(std::vector<uint8_t>(newWorkbookData.GetData(), newWorkbookData.GetData() + newWorkbookData.GetLength())),
-        0, newWorkbookData.GetLength());
-
-    // OLE 프레임 개체 데이터를 변경합니다.
-    auto newData = MakeObject<OleEmbeddedDataInfo>(newOleStream->ToArray(), oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension());
-    oleFrame->SetEmbeddedData(newData);
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
 
-presentation->Save(u"output.pptx", SaveFormat::Pptx);
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
+auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+if (!extension.Equals(u"xlsx", StringComparison::OrdinalIgnoreCase))
+{
+    std::cout << "The embedded file is not an XLSX workbook." << std::endl;
+    return;
+}
+
+Aspose::Cells::Startup();
+{
+    Aspose::Cells::Vector<uint8_t> input(bytes->data().data(), bytes->get_Length());
+    Aspose::Cells::Workbook workbook(input);
+    auto cells = workbook.GetWorksheets().Get(0).GetCells();
+    cells.Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
+    cells.Get(1, 4).PutValue(12);
+    cells.Get(2, 4).PutValue(14);
+    cells.Get(3, 4).PutValue(15);
+
+    Aspose::Cells::OoxmlSaveOptions options(Aspose::Cells::SaveFormat::Xlsx);
+    auto output = workbook.Save(options);
+    auto updatedBytes = MakeArray<uint8_t>(std::vector<uint8_t>(output.GetData(), output.GetData() + output.GetLength()));
+    auto updatedData = MakeObject<OleEmbeddedDataInfo>(updatedBytes, u"xlsx");
+    frame->SetEmbeddedData(updatedData);
+}
 Aspose::Cells::Cleanup();
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
-## **슬라이드에 다른 파일 유형 삽입**
+## **슬라이드에 다른 파일 형식 삽입**
 
-Excel 차트 외에도 Aspose.Slides for C++를 사용하면 HTML, PDF, ZIP 파일 등을 개체로 삽입할 수 있습니다. 사용자가 삽입된 개체를 더블 클릭하면 해당 프로그램이 자동으로 열리거나, 열 프로그램을 선택하라는 프롬프트가 표시됩니다.
+HTML 문서, PDF 및 ZIP 압축 파일도 삽입할 수 있습니다. 이 예제는 [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/)을 사용해 첫 번째 슬라이드에 HTML 문서와 ZIP 압축 파일을 각각 별도의 프레임에 배치합니다. [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/)에 `true`를 전달하면 각 파일이 아이콘으로 표시되며, 사용자는 아이콘을 더블 클릭해 연결된 응용 프로그램에서 열 수 있습니다.
 
-다음 C++ 코드에서는 HTML 및 ZIP 파일을 슬라이드에 삽입하는 방법을 보여 줍니다:
-
-``` cpp
+```cpp
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
@@ -292,6 +255,7 @@ Excel 차트 외에도 Aspose.Slides for C++를 사용하면 HTML, PDF, ZIP 파�
 #include <Ole/OleEmbeddedDataInfo.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -312,161 +276,232 @@ auto zipOleFrame = slide->get_Shapes()->AddOleObjectFrame(150, 220, 50, 50, zipD
 zipOleFrame->set_IsObjectIcon(true);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **삽입된 개체의 파일 유형 설정**
+## **삽입된 객체의 파일 형식 지정**
 
-프레젠테이션 작업 중에 기존 OLE 개체를 새로운 것으로 교체하거나 지원되지 않는 OLE 개체를 지원되는 개체로 교체해야 할 때가 있습니다. Aspose.Slides for C++를 사용하면 삽입된 개체의 파일 유형을 설정하여 OLE 프레임 데이터나 확장자를 업데이트할 수 있습니다.
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/)의 확장자는 제공된 바이트의 형식을 설명합니다. 첫 번째 슬라이드의 첫 번째 도형이 이미 잘못된 확장자를 가진 ZIP 압축 파일을 포함하고 있다면, [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/)를 사용해 형식을 올바르게 지정할 수 있습니다. 예제는 현재 확장자를 출력하고 동일한 압축 파일 바이트를 `zip` 확장자로 저장합니다.
 
-다음 C++ 코드에서는 삽입된 OLE 개체의 파일 유형을 `zip`으로 설정하는 방법을 보여 줍니다:
-
-``` cpp
+```cpp
+#include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
 #include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-std::wcout << L"Current embedded file extension is: " << fileExtension << std::endl;
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
-// 파일 유형을 ZIP으로 변경합니다.
-oleFrame->SetEmbeddedData(MakeObject<OleEmbeddedDataInfo>(fileData, u"zip"));
+std::wcout << L"Current embedded file extension: " << data->get_EmbeddedFileExtension() << std::endl;
+auto archiveData = MakeObject<OleEmbeddedDataInfo>(bytes, u"zip");
+frame->SetEmbeddedData(archiveData);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **삽입된 개체의 아이콘 이미지와 제목 설정**
+## **삽입 객체의 아이콘 이미지와 제목 설정**
 
-OLE 개체를 삽입하면 아이콘 이미지로 구성된 미리보기가 자동으로 추가됩니다. 이는 사용자가 OLE 개체에 접근하거나 열기 전에 보는 화면입니다. 특정 이미지와 텍스트를 미리보기에 사용하려면 Aspose.Slides for C++를 사용해 아이콘 이미지와 제목을 설정할 수 있습니다.
+삽입된 객체의 아이콘을 사용자 정의하려면 프레젠테이션 이미지 컬렉션에서 이미지를 가져와 [get_SubstitutePictureFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_substitutepictureformat/)이 반환하는 형식에 할당하고, [set_SubstitutePictureTitle](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_substitutepicturetitle/)으로 캡션을 지정합니다. 예제는 첫 번째 슬라이드의 첫 번째 도형에 PNG 이미지를 사용하고, [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/)에 `true`를 설정해 아이콘과 캡션을 표시합니다.
 
-다음 C++ 코드에서는 삽입된 개체의 아이콘 이미지와 제목을 설정하는 방법을 보여 줍니다: 
-
-``` cpp
+```cpp
 #include <DOM/IImageCollection.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IPictureFillFormat.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlidesPicture.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// 프레젠테이션 리소스에 이미지를 추가합니다.
-auto imageData = File::ReadAllBytes(u"image.png");
-auto oleImage = presentation->get_Images()->AddImage(imageData);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-// Set a title and the image for the OLE preview.
-oleFrame->set_SubstitutePictureTitle(u"My title");
-oleFrame->get_SubstitutePictureFormat()->get_Picture()->set_Image(oleImage);
-oleFrame->set_IsObjectIcon(true);
+auto imageBytes = File::ReadAllBytes(u"image.png");
+auto iconImage = presentation->get_Images()->AddImage(imageBytes);
+frame->set_IsObjectIcon(true);
+frame->get_SubstitutePictureFormat()->get_Picture()->set_Image(iconImage);
+frame->set_SubstitutePictureTitle(u"Embedded workbook");
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **OLE 개체 프레임이 크기 조정 및 위치 이동되는 것을 방지**
+## **OLE 객체 프레임의 크기 및 위치 변경 방지**
 
-연결된 OLE 개체를 프레젠테이션 슬라이드에 추가한 후 PowerPoint에서 프레젠테이션을 열면 링크를 업데이트하라는 메시지가 표시될 수 있습니다. "Update Links" 버튼을 클릭하면 PowerPoint가 연결된 OLE 개체의 데이터를 업데이트하고 미리보기를 새로 고치면서 OLE 개체 프레임의 크기와 위치가 변경될 수 있습니다. PowerPoint가 개체 데이터를 업데이트하도록 프롬프트하는 것을 방지하려면 [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) 인터페이스의 [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) 메서드를 `false`로 호출하십시오:
+PowerPoint가 연결된 객체의 미리보기를 새로 고칠 때 프레임이 이동하거나 크기가 바뀔 수 있습니다. 해당 링크에 대해 수동 업데이트를 요청하려면 [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/)에 `false`를 지정합니다. 예제는 첫 번째 슬라이드의 첫 번째 도형이 연결된 OLE 프레임인 경우 이 설정을 적용합니다.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-oleFrame->set_UpdateAutomatic(false);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
+
+frame->set_UpdateAutomatic(false);
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
 ## **삽입된 파일 추출**
 
-Aspose.Slides for C++를 사용하면 슬라이드에 OLE 개체로 삽입된 파일을 다음과 같이 추출할 수 있습니다:
+[get_EmbeddedFileData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfiledata/)를 읽어 원본 바이트를 추출하고, [get_EmbeddedFileExtension](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfileextension/)으로 출력 파일의 확장자를 지정합니다. 이 예제는 첫 번째 슬라이드의 최상위 도형을 검사하면서 연결된 객체는 건너뛰고, 각 삽입 파일을 현재 디렉터리에 저장합니다. 도형 인덱스는 동일한 확장자를 가진 파일을 구분하는 데 사용됩니다.
 
-1. 추출하려는 OLE 개체가 포함된 [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) 클래스의 인스턴스를 생성합니다.  
-2. 프레젠테이션의 모든 도형을 순회하면서 [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) 형태에 액세스합니다.  
-3. OLE 개체 프레임에서 임베드된 파일 데이터를 읽어 디스크에 저장합니다.  
-
-다음 C++ 코드에서는 슬라이드에 OLE 개체로 삽입된 파일을 추출하는 방법을 보여 줍니다:
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <iostream>
 #include <system/io/file.h>
-#include <system/object_ext.h>
+#include <system/io/path.h>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-for (int index = 0; index < slide->get_Shapes()->get_Count(); index++)
+auto extracted = 0;
+for (auto index = 0; index < shapes->get_Count(); ++index)
 {
-    auto shape = slide->get_Shape(index);
+    auto frame = AsCast<IOleObjectFrame>(shapes->idx_get(index));
+    if (!frame || frame->get_IsObjectLink())
+        continue;
 
-    if (ObjectExt::Is<IOleObjectFrame>(shape))
-    { 
-        auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-        auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-        auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-        auto fileName = String::Format(u"OLE_object_{0}{1}", index, fileExtension);
-        File::WriteAllBytes(fileName, fileData);
+    auto data = frame->get_EmbeddedData();
+    auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+    if (!bytes || bytes->get_Length() == 0)
+    {
+        std::cout << "Shape " << index << " contains no embedded file data." << std::endl;
+        continue;
     }
+
+    auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+    auto path = Path::ChangeExtension(String::Format(u"OLE_object_{0}", index), extension);
+    File::WriteAllBytes(path, bytes);
+    ++extracted;
 }
 
-presentation->Dispose();
+std::cout << "Extracted " << extracted << " embedded files." << std::endl;
+```
+
+## **삽입 및 연결된 OLE 객체 목록**
+
+[get_ObjectProgId](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_objectprogid/) 메서드는 해당 응용 프로그램과 연결된 OLE 객체 유형을 식별합니다. 예를 들어 `Word.Document.12`는 Word 문서를 나타냅니다. 삽입된 파일 확장자는 별도의 값으로 제공됩니다. ProgID만으로는 저장된 데이터의 형식이나 유효성을 확인할 수 없습니다.
+
+예제는 `sample.pptx`의 모든 슬라이드를 스캔하고, [IGroupShape::get_Shapes](https://reference.aspose.com/slides/cpp/aspose.slides/igroupshape/get_shapes/)를 따라 중첩 그룹을 탐색합니다. 각 [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/)에 대해 슬라이드 번호, [shape name](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_name/), [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/), 원본 ProgID를 출력합니다. 익숙하지 않은 ProgID는 그대로 저장된 값으로 표시되며, 빈 ProgID는 마지막 열을 비워 둡니다. 예제는 메타데이터만 읽으며, OLE 콘텐츠를 추출하거나 열거나 활성화하지 않습니다.
+
+```cpp
+#include <DOM/IGroupShape.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/Presentation.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
+
+auto reportObjects = [](const auto& self, const SharedPtr<IShapeCollection>& shapes, int slideNumber) -> void
+{
+    for (auto index = 0; index < shapes->get_Count(); ++index)
+    {
+        auto shape = shapes->idx_get(index);
+        if (auto frame = AsCast<IOleObjectFrame>(shape))
+        {
+            std::wcout << slideNumber << L" | " << shape->get_Name() << L" | " << std::boolalpha << frame->get_IsObjectLink() << L" | " << frame->get_ObjectProgId() << std::endl;
+        }
+        else if (auto group = AsCast<IGroupShape>(shape))
+        {
+            self(self, group->get_Shapes(), slideNumber);
+        }
+    }
+};
+
+std::wcout << L"Slide | Shape | IsObjectLink | ObjectProgId" << std::endl;
+for (auto index = 0; index < presentation->get_Slides()->get_Count(); ++index)
+{
+    auto slide = presentation->get_Slide(index);
+    reportObjects(reportObjects, slide->get_Shapes(), slide->get_SlideNumber());
+}
 ```
 
 ## **FAQ**
 
-**슬라이드를 PDF/이미지로 내보낼 때 OLE 콘텐츠가 렌더링됩니까?**
+**OLE 객체를 PDF 또는 이미지로 내보낼 때 무엇이 표시됩니까?**
 
-슬라이드에 표시되는 내용(아이콘/대체 이미지(미리보기))만 렌더링됩니다. "실시간" OLE 콘텐츠는 렌더링 중에 실행되지 않으며, 필요에 따라 자체 미리보기 이미지를 설정해 PDF에서 기대한 모양을 유지할 수 있습니다.
+내보내기 결과는 슬라이드에 표시된 아이콘 또는 미리보기 이미지가 나타납니다. 표시 방식을 제어하려면 내보내기 전에 사용자 정의 미리보기를 설정하십시오. 삽입된 파일을 PDF 첨부 파일로 포함하려면 [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/)에 `true`를 전달합니다. 이 옵션은 기본적으로 비활성화되어 있습니다. 자세한 내용은 [Preserve Embedded OLE Files as PDF Attachments](/slides/ko/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)을 참고하십시오.
 
-임베드된 파일을 PDF 첨부 파일로도 보존하려면 `true`와 함께 [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/)를 호출하십시오. 이 옵션은 기본적으로 비활성화되어 있습니다. 예제와 첨부 파일 확인 방법은 [Preserve Embedded OLE Files as PDF Attachments](/slides/ko/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) 를 참조하십시오.
+**PowerPoint에서 OLE 프레임을 실수로 변경하지 않으려면 어떻게 해야 합니까?**
 
-**PowerPoint에서 사용자가 OLE 개체를 이동/편집하지 못하도록 슬라이드에서 잠그려면 어떻게 해야 하나요?**
+[shape-level locks](/slides/ko/cpp/applying-protection-to-presentation/)을 적용하여 프레임 이동 또는 크기 조정과 같은 작업을 제한할 수 있습니다.
 
-도형을 잠그십시오: Aspose.Slides는 [shape-level locks](/slides/ko/cpp/applying-protection-to-presentation/)를 제공합니다. 이는 암호화가 아니라 실수로 인한 편집 및 이동을 방지하는 효과적인 방법입니다.
+**프레젠테이션을 열 때 연결된 Excel 객체가 이동하거나 크기가 변하는 이유는 무엇입니까?**
 
-**연결된 Excel 개체를 열 때 개체가 "점프"하거나 크기가 변하는 이유는 무엇인가요?**
+PowerPoint가 연결된 워크시트 범위의 치수를 사용해 미리보기를 새로 고칠 수 있습니다. 치수를 일관되게 유지하려면 프레임을 범위에 맞추거나 고정된 프레임에 맞게 범위를 스케일링하고 일치하는 미리보드를 제공하십시오. 자세한 내용은 [Working Solution for Worksheet Resizing](/slides/ko/cpp/working-solution-for-worksheet-resizing/)를 확인하십시오.
 
-PowerPoint가 연결된 OLE의 미리보기를 새로 고칠 수 있습니다. 안정적인 표시를 위해서는 [Working Solution for Worksheet Resizing](/slides/ko/cpp/working-solution-for-worksheet-resizing/) 가이드에 따라 프레임을 범위에 맞추거나 범위를 고정 프레임에 맞게 스케일링하고 적절한 대체 이미지를 설정하십시오.
+**PPTX 프레젠테이션이 연결된 OLE 객체에 대한 상대 경로를 저장할 수 있나요?**
 
-**PPTX 형식에서 연결된 OLE 개체의 상대 경로가 유지됩니까?**
-
-PPTX에서는 "상대 경로" 정보가 제공되지 않으며 전체 경로만 저장됩니다. 상대 경로는 이전 PPT 형식에서만 지원됩니다. 이동성을 위해 절대 경로나 접근 가능한 URI를 사용하는 것이 좋으며, 가능한 경우 삽입을 권장합니다.
+상대 경로는 기존 PPT 형식에서만 지원됩니다. PPTX에서는 수신자가 액세스할 수 있는 전체 경로를 사용하거나 파일을 프레젠테이션에 삽입하십시오.

@@ -1,12 +1,12 @@
 ---
-title: إدارة OLE في العروض التقديمية على Android
+title: إدارة كائنات OLE في العروض التقديمية على Android
 linktitle: إدارة OLE
 type: docs
 weight: 40
 url: /ar/androidjava/manage-ole/
 keywords:
 - كائن OLE
-- ربط وتضمين الكائنات
+- ربط الكائنات وتضمينها
 - إضافة OLE
 - تضمين OLE
 - إضافة كائن
@@ -26,371 +26,437 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "تحسين إدارة كائنات OLE في ملفات PowerPoint وOpenDocument باستخدام Aspose.Slides لنظام Android عبر Java. قم بتضمين وتحديث وتصدير محتوى OLE بسلاسة."
+description: "تضمين الملفات، ربط مصنفات Excel، تحديث معاينات OLE، واستخراج الملفات المضمّنة من عروض PowerPoint التقديمية باستخدام Aspose.Slides for Android عبر Java."
 ---
 ## **المقدمة**
 
-{{% alert color="info" title="Note" %}}
+يسمح ربط الكائنات وتضمينها (OLE) لشريحة PowerPoint باحتواء كائن تم إنشاؤه في تطبيق آخر، مثل مخطط من مصنف Excel. يخزن الكائن المضمّن بياناته في العرض التقديمي. يشير الكائن المرتبط إلى ملف خارجي.
 
-OLE (Object Linking & Embedding) هي تقنية من مايكروسوفت تسمح بنقل البيانات والكائنات التي تم إنشاؤها في تطبيق إلى تطبيق آخر عبر الربط أو التضمين. 
+يمكن لـ PowerPoint عرض الكائن كأيقونة أو إظهار معاينة لمحتوياته. يؤدي النقر المزدوج على الكائن إلى تنشيطه للتعديل عندما يكون التطبيق المرتبط متاحًا. [Aspose.Slides for Android via Java](https://products.aspose.com/slides/androidjava/) يمثل كلًا من الكائنات المضمّنة والمرتبطة كـ [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **إضافة أطر كائن OLE إلى الشرائح**
 
-اعتبر مخططًا تم إنشاؤه في MS Excel. ثم يُوضع هذا المخطط داخل شريحة PowerPoint. يُعتبر هذا المخطط من Excel كائن OLE. 
-
-- قد يظهر كائن OLE كأيقونة. في هذه الحالة، عند النقر المزدوج على الأيقونة، يُفتح المخطط في التطبيق المرتبط به (Excel)، أو يُطلب منك اختيار تطبيق لفتح أو تعديل الكائن.
-- قد يعرض كائن OLE محتوياته الفعلية، مثل محتويات مخطط. في هذه الحالة، يُفعَّل المخطط في PowerPoint، تُحمَّل واجهة المخطط، ويمكنك تعديل بيانات المخطط داخل PowerPoint.
-
-[Aspose.Slides for Android via Java](https://products.aspose.com/slides/androidjava/) يتيح لك إدراج كائنات OLE في الشرائح كإطارات كائن OLE ([OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame)).
-
-## **إضافة إطارات كائن OLE إلى الشرائح**
-
-بافتراض أنك قد أنشأت مخططًا في Microsoft Excel وتريد تضمينه في شريحة كإطار كائن OLE باستخدام Aspose.Slides for Android via Java، يمكنك فعل ذلك بهذه الطريقة:
-
-1. إنشاء كائن من فئة [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-2. الحصول على مرجع الشريحة عبر فهرستها.
-3. قراءة ملف Excel كمصفوفة بايت.
-4. إضافة [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) إلى الشريحة محتويًا مصفوفة البايت ومعلومات أخرى حول كائن OLE.
-5. كتابة العرض المُعدل كملف PPTX.
-
-في المثال أدناه، أضفنا مخططًا من ملف Excel إلى شريحة كإطار كائن OLE باستخدام Aspose.Slides for Android via Java.  
-**ملاحظة** أن مُنشئ [OleEmbeddedDataInfo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleEmbeddedDataInfo) يستقبل امتداد كائن يمكن تضمينه كمعامل ثانٍ. يتيح هذا الامتداد لبرنامج PowerPoint تفسير نوع الملف بشكل صحيح واختيار التطبيق المناسب لفتح هذا الكائن OLE.
+لتضمين مصنف Excel يحتوي على مخطط، مرّر بايتات المصنف والامتداد `xlsx` إلى [OleEmbeddedDataInfo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleembeddeddatainfo/). يحدد الامتداد نوع الملف حتى يتمكن PowerPoint من اختيار التطبيق المرتبط. في هذا المثال، يضع [addOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) المصنف على الشريحة الأولى ويضبط حجم الإطار لتغطية الشريحة.
 
 ```java
 import com.aspose.slides.*;
-import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.awt.geom.Dimension2D;
+import com.aspose.slides.android.SizeF;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    SizeF slideSize = presentation.getSlideSize().getSize();
 
-// إعداد البيانات لكائن OLE.
-File file = new File("book.xlsx");
-byte fileData[] = new byte[(int) file.length()];
-BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
-DataInputStream dis = new DataInputStream(bis);
-dis.readFully(fileData);
-
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
-
-// Add the OLE object frame to the slide.
-slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-### **إضافة إطارات OLE المرتبطة**
-
-Aspose.Slides for Android via Java يتيح لك إضافة [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) دون تضمين البيانات وإنما فقط عبر ارتباط بالملف.
-
-يعرض هذا الكود Java كيفية إضافة [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame) بملف Excel مرتبط إلى شريحة:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// إضافة إطار كائن OLE مع ملف Excel مرتبط.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **الوصول إلى إطارات OLE**
-
-إذا كان كائن OLE مُضمَّنًا مسبقًا في شريحة، يمكنك بسهولة العثور عليه أو الوصول إليه بهذه الطريقة:
-
-1. تحميل عرض يحتوي على كائن OLE المُضمّن عبر إنشاء نسخة من فئة [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-2. الحصول على مرجع الشريحة باستخدام فهرستها.
-3. الوصول إلى شكل [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/OleObjectFrame). في مثالنا، استخدمنا PPTX الذي تم إنشاؤه مسبقًا ويحتوي على شكل واحد فقط في الشريحة الأولى. ثم *cast* ذلك الكائن كـ [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/). كان هذا هو إطار كائن OLE المطلوب الوصول إليه.
-4. بمجرد الوصول إلى إطار كائن OLE، يمكنك تنفيذ أي عملية عليه.
-
-في المثال أدناه يتم الوصول إلى إطار كائن OLE (كائن مخطط Excel مضمّن في شريحة) وبيانات ملفه.
-
-```java 
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
-
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // احصل على بيانات الملف المضمن.
-    // احصل على امتداد الملف المضمن.
-    // ...
-}
-```
-
-### **الوصول إلى خصائص إطار OLE المرتبط**
-
-Aspose.Slides يتيح لك الوصول إلى خصائص إطار OLE المرتبط.
-
-يعرض هذا الكود Java كيفية التحقق مما إذا كان كائن OLE مرتبطًا ثم الحصول على مسار الملف المرتبط:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
-
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // تحقق مما إذا كان كائن OLE مرتبطًا.
-    if (oleFrame.isObjectLink()) {
-        // اطبع المسار الكامل للملف المرتبط.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // اطبع المسار النسبي للملف المرتبط إذا كان موجودًا.
-        // يمكن فقط لعروض PPT أن تحتوي على المسار النسبي.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    File bookFile = new File("book.xlsx");
+    byte[] bytes = new byte[(int) bookFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(bookFile))) {
+        input.readFully(bytes);
     }
-}
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, slideSize.getWidth(), slideSize.getHeight(), data);
 
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **تغيير بيانات كائن OLE**
+### **إضافة أطر OLE المرتبطة**
 
-{{% alert color="info" title="Note" %}}
-
-في هذا القسم، يستخدم مثال الكود أدناه [Aspose.Cells for Android via Java](https://docs.aspose.com/cells/androidjava/).
-
-{{% /alert %}}
-
-إذا كان كائن OLE مُضمَّنًا مسبقًا في شريحة، يمكنك بسهولة الوصول إلى ذلك الكائن وتعديل بياناته بهذه الطريقة:
-
-1. تحميل عرض يحتوي على كائن OLE المُضمّن عبر إنشاء نسخة من فئة [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-2. الحصول على مرجع الشريحة عبر فهرستها. 
-3. الوصول إلى شكل إطار كائن OLE. في مثالنا، استخدمنا PPTX الذي تم إنشاؤه مسبقًا ويحتوي على شكل واحد في الشريحة الأولى. ثم *cast* ذلك الكائن كـ [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/). كان هذا هو إطار كائن OLE المطلوب الوصول إليه.
-4. بمجرد الوصول إلى إطار كائن OLE، يمكنك تنفيذ أي عملية عليه.
-5. إنشاء كائن `Workbook` والوصول إلى بيانات OLE.
-6. الوصول إلى الـ `Worksheet` المطلوب وتعديل البيانات.
-7. حفظ الـ `Workbook` المحدث في تدفق.
-8. تغيير بيانات كائن OLE من التدفق.
-
-في المثال أدناه يتم الوصول إلى إطار كائن OLE (كائن مخطط Excel مضمّن في شريحة) وتعديل بيانات ملفه لتحديث بيانات المخطط.
-
-```java 
-import com.aspose.slides.*;
-import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
-
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
-
-    // قراءة بيانات كائن OLE ككائن Workbook.
-    Workbook workbook = new Workbook(oleStream);
-
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
-
-    // تعديل بيانات المصنف.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
-
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // تغيير بيانات كائن إطار OLE.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
-}
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **تضمين أنواع ملفات أخرى في الشرائح**
-
-إلى جانب مخططات Excel، يتيح لك Aspose.Slides for Android via Java تضمين أنواع أخرى من الملفات في الشرائح. على سبيل المثال، يمكنك إدراج ملفات HTML وPDF وZIP ككائنات. عند النقر المزدوج على الكائن المُدرج، يفتح تلقائيًا في البرنامج ذي الصلة، أو يُطلب من المستخدم اختيار برنامج مناسب لفتحه.
-
-يعرض هذا الكود Java كيفية تضمين HTML وZIP في شريحة:
+الإصدار المرتبط من [addOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) يأخذ معرف فئة OLE ومسار الملف المصدر. هنا، يحدد `Excel.Sheet.12` مصنف Excel. يضع المثال إطارًا بحجم 200 × 150 نقطة على بعد 20 نقطة من الحواف العليا واليسرى للشريحة الأولى. يجب أن يظل المصنف متاحًا في المسار المخزن ليتمكن PowerPoint من فتحه.
 
 ```java
 import com.aspose.slides.*;
-import java.io.BufferedInputStream;
-import java.io.DataInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-File fileHtml = new File("sample.html");
-byte htmlData[] = new byte[(int) fileHtml.length()];
-BufferedInputStream bisHtml = new BufferedInputStream(new FileInputStream(fileHtml));
-DataInputStream disHtml = new DataInputStream(bisHtml);
-disHtml.readFully(htmlData);
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    String workbookPath = new File("book.xlsx").getCanonicalPath();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-File fileZip = new File("sample.zip");
-byte zipData[] = new byte[(int) fileZip.length()];
-BufferedInputStream bisZip = new BufferedInputStream(new FileInputStream(fileZip));
-DataInputStream disZip = new DataInputStream(bisZip);
-disZip.readFully(zipData);
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **تحديد أنواع الملفات للكائنات المضمنة**
+## **الوصول إلى أطر OLE**
 
-عند العمل مع العروض، قد تحتاج إلى استبدال كائنات OLE القديمة بأخرى جديدة أو استبدال كائن OLE غير المدعوم بآخر مدعوم. يتيح لك Aspose.Slides for Android via Java تحديد نوع الملف لكائن مضمّن، مما يتيح لك تحديث بيانات إطار OLE أو امتداده.
-
-يعرض هذا الكود Java كيفية تحديد نوع الملف لكائن OLE مضمّن إلى `zip`:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-System.out.println("Current embedded file extension is: " + fileExtension);
-
-// تغيير نوع الملف إلى ZIP.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **تعيين صور الأيقونات والعناوين للكائنات المضمنة**
-
-بعد تضمين كائن OLE، تُضاف معاينة مكوّنة من صورة أيقونة تلقائيًا. هذه المعاينة هي ما يراه المستخدمون قبل الوصول إلى كائن OLE أو فتحه. إذا أردت استخدام صورة ونص محددين كعناصر في المعاينة، يمكنك تعيين صورة الأيقونة والعنوان باستخدام Aspose.Slides for Android via Java.
-
-يعرض هذا الكود Java كيفية تعيين صورة الأيقونة والعنوان لكائن مضمّن:
-
-```java
-import com.aspose.slides.*;
-import java.io.BufferedInputStream;
-import java.io.DataInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-// إضافة صورة إلى موارد العرض التقديمي.
-File file = new File("image.png");
-byte imageData[] = new byte[(int) file.length()];
-BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
-DataInputStream dis = new DataInputStream(bis);
-dis.readFully(imageData);
-IPPImage oleImage = presentation.getImages().addImage(imageData);
-
-// Set a title and the image for the OLE preview.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **منع تغيير حجم وإعادة تموضع إطار كائن OLE**
-
-بعد أن تضيف كائن OLE مرتبط إلى شريحة عرض، عند فتح العرض في PowerPoint قد ترى رسالة تطلب منك تحديث الروابط. النقر على زر "Update Links" قد يغيّر حجم وموضع إطار كائن OLE لأن PowerPoint يُحدّث البيانات من كائن OLE المرتبط ويُحدّث معاينة الكائن. لمنع PowerPoint من طلب تحديث بيانات الكائن، استدعِ طريقة [setUpdateAutomatic](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) لواجهة [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/) مع القيمة `false`:
+استخدم [getEmbeddedData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) لقراءة الملف المخزن في إطار OLE مضمّن. يفحص هذا المثال الشكل الأول على الشريحة الأولى ويطبع امتداد الملف وعدد البايتات عندما تكون البيانات المضمّنة متاحة.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.pptx");
 try {
-    ISlide slide = presentation.getSlides().get_Item(0);
-    IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-    oleFrame.setUpdateAutomatic(false);
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    presentation.save("output.pptx", SaveFormat.Pptx);
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
 } finally {
-    if (presentation != null) presentation.dispose();
+    presentation.dispose();
 }
 ```
 
-## **استخراج الملفات المضمنة**
+### **الوصول إلى خصائص إطار OLE المرتبط**
 
-Aspose.Slides for Android via Java يتيح لك استخراج الملفات المضمنة في الشرائح ككائنات OLE بهذه الطريقة:
-
-1. إنشاء نسخة من فئة [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation) التي تحتوي على كائنات OLE التي تنوي استخراجها.
-2. التجول عبر جميع الأشكال في العرض والوصول إلى أشكال [OLEObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleobjectframe).
-3. الوصول إلى بيانات الملفات المضمنة من إطارات OLE وكتابتها إلى القرص.
-
-يعرض هذا الكود Java كيفية استخراج الملفات المضمنة في شريحة ككائنات OLE:
+بالنسبة لإطار مرتبط، تُعيد [isObjectLink](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#isObjectLink--) القيمة true و[getLinkPathLong](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) يحدد ملف المصدر. يطبع المثال المسار المخزن للشكل الأول على الشريحة الأولى. يمكن لعروض PPT أيضًا تخزين مسار نسبي، الذي يقرأه المثال باستخدام [getLinkPathRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) ويطبعه عندما يكون متاحًا.
 
 ```java
 import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.ppt");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **تغيير بيانات كائن OLE**
+
+{{% alert color="info" title="Note" %}}
+يستخدم هذا المثال [Aspose.Cells for Android via Java](https://docs.aspose.com/cells/androidjava/) لتحرير المصنف المضمّن.
+{{% /alert %}}
+
+يتوقع المثال وجود مصنف XLSX مضمّن في الشكل الأول على الشريحة الأولى. يفتح المصنف من الذاكرة، يكتب تسمية وثلاث قيم في الخلايا E1:E4 في ورقة العمل الأولى، ويحفظ المصنف مرة أخرى في الذاكرة بصيغة XLSX. تقوم [setEmbeddedData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) باستبدال البيانات المخزنة في الإطار بحيث تكون الخلايا المعدلة متاحة عند فتح المصنف المضمّن.
+
+```java
+import com.aspose.slides.*;
+import com.aspose.cells.Cells;
+import com.aspose.cells.Workbook;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
+
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **تضمين أنواع ملفات أخرى في الشرائح**
+
+يمكنك أيضًا تضمين مستندات HTML وملفات PDF وأرشيفات ZIP. يستخدم هذا المثال [addOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) لوضع مستند HTML وأرشيف ZIP في إطارات منفصلة على الشريحة الأولى. يؤدي استدعاء [setObjectIcon](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) مع `true` إلى عرض كل ملف كأيقونة يمكن للقارئ النقر المزدوج عليها لفتحها في تطبيق مرتبط.
+
+```java
+import com.aspose.slides.*;
+import java.io.DataInputStream;
 import java.io.File;
+import java.io.FileInputStream;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    File htmlFile = new File("sample.html");
+    byte[] htmlBytes = new byte[(int) htmlFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(htmlFile))) {
+        input.readFully(htmlBytes);
+    }
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
+
+    File zipFile = new File("sample.zip");
+    byte[] zipBytes = new byte[(int) zipFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(zipFile))) {
+        input.readFully(zipBytes);
+    }
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **تحديد أنواع الملفات للكائنات المضمّنة**
+
+يصف الامتداد في [OleEmbeddedDataInfo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleembeddeddatainfo/) تنسيق البايتات المقدمة. إذا كان الشكل الأول على الشريحة الأولى يحتوي بالفعل على أرشيف ZIP بامتداد غير صحيح، استخدم [setEmbeddedData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) لتصحيح نوعه. يطبع المثال الامتداد الحالي ويحفظ نفس بايتات الأرشيف بامتداد `zip`.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **تعيين صور الأيقونات والعناوين للكائنات المضمّنة**
+
+لتخصيص أيقونة كائن مضمّن، قم بتعيين صورة من مجموعة صور العرض التقديمي عبر تنسيق الصورة الذي تُعيده [getSubstitutePictureFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) واضبط التسمية باستخدام [setSubstitutePictureTitle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-). يستخدم المثال صورة PNG للشكل الأول على الشريحة الأولى ويستدعي [setObjectIcon](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) مع `true` لعرض الأيقونة والتسمية.
+
+```java
+import com.aspose.slides.*;
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    File imageFile = new File("image.png");
+    byte[] imageBytes = new byte[(int) imageFile.length()];
+    try (DataInputStream input = new DataInputStream(new FileInputStream(imageFile))) {
+        input.readFully(imageBytes);
+    }
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **منع تغيير حجم وإعادة تموضع إطار OLE**
+
+عند تجديد PowerPoint لمعاينة كائن مرتبط، قد يتحرك الإطار أو يتغير حجمه. استدعِ [setUpdateAutomatic](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) مع `false` لطلب تحديثات يدوية لهذا الارتباط. يطبق المثال هذا الإعداد على الشكل الأول على الشريحة الأولى عندما يكون إطار OLE مرتبطًا.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **استخراج الملفات المضمّنة**
+
+اقرأ [getEmbeddedFileData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) لاستخراج البايتات الأصلية و[getEmbeddedFileExtension](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) لتسمية الإخراج. يفحص هذا المثال الأشكال ذات المستوى الأعلى على الشريحة الأولى، يتجاوز الكائنات المرتبطة، ويكتب كل ملف مضمّن إلى الدليل الحالي. يميز فهرس الشكل الملفات ذات الامتداد نفسه.
+
+```java
+import com.aspose.slides.*;
 import java.io.FileOutputStream;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
 
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
 
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        FileOutputStream fos = new FileOutputStream(new File("OLE_object_" + index + fileExtension));
-        fos.write(fileData);
-        fos.close();
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        try (FileOutputStream output = new FileOutputStream(fileName)) {
+            output.write(bytes);
+        }
+        extracted++;
     }
-}
 
-presentation.dispose();
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **الأسئلة الشائعة**
+## **قائمة الكائنات OLE المضمّنة والمرتبطة**
 
-**هل يتم عرض محتوى OLE عند تصدير الشرائح إلى PDF/صور؟**
+تحدد طريقة [getObjectProgId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#getObjectProgId--) نوع كائن OLE المرتبط بتطبيق. على سبيل المثال، يحدد `Word.Document.12` مستند Word. امتداد الملف المضمّن هو قيمة منفصلة. لا يمكن لـ ProgID وحده التأكد من تنسيق أو صحة البيانات المخزنة.
 
-ما هو مرئي على الشريحة يُعرض—الأيقونة/الصورة البديلة (المعاينة). محتوى OLE "الحي" لا يُنفّذ أثناء العرض. إذا لزم الأمر، عين صورة معاينة خاصة لضمان المظهر المتوقع في PDF المُصدَّر.
+يفحص المثال كل شريحة في `sample.pptx` ويتبع [IGroupShape.getShapes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/igroupshape/#getShapes--) إلى المجموعات المتداخلة. بالنسبة لكل [IOleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/)، يطبع رقم الشريحة، [اسم الشكل](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishape/#getName--)، [isObjectLink](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioleobjectframe/#isObjectLink--)، وProgID الأصلي. يظهر ProgID غير المعروف كما هو مخزن. يترك ProgID الفارغ العمود الأخير فارغًا. يقرأ المثال البيانات الوصفية فقط، دون استخراج أو فتح أو تنشيط محتوى OLE.
 
-للحفاظ أيضاً على الملف المضمن كمرفق PDF، استدعِ [setIncludeOleData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) مع `true`. هذا الخيار مُعطَّل افتراضيًا. للحصول على مثال وتعليمات للتحقق من المرفق، راجع [حفظ ملفات OLE المضمنة كمرفقات PDF](/slides/ar/androidjava/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+```java
+import com.aspose.slides.*;
 
-**كيف يمكنني قفل كائن OLE على شريحة بحيث لا يتمكن المستخدمون من تحريكه/تحريره في PowerPoint؟**
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
 
-قفل الشكل: Aspose.Slides يقدم أقفال على مستوى الشكل. هذا ليس تشفيرًا، لكنه يمنع بشكل فعال التعديلات والحركة العرضية.
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
 
-**لماذا "يقفز" كائن Excel المرتبط أو يتغيّر حجمه عندما أفتح العرض؟**
+## **FAQ**
 
-قد يقوم PowerPoint بتحديث معاينة OLE المرتبط. للحصول على مظهر ثابت، اتبع ممارسات [الحل العملي لإعادة تحجيم ورقة العمل](/slides/ar/androidjava/working-solution-for-worksheet-resizing/)—إما أن تتناسب الإطار مع النطاق، أو تقوّم النطاق إلى إطار ثابت وتعيّن صورة بديلة مناسبة.
+**ماذا يظهر عندما أصدر كائن OLE إلى PDF أو صورة؟**
 
-**هل سيتم الحفاظ على المسارات النسبية لكائنات OLE المرتبطة في تنسيق PPTX؟**
+يعرض التصدير الأيقونة أو صورة المعاينة المرئية على الشريحة. للتحكم في مظهرها، اضبط معاينة مخصصة قبل التصدير. لتضمين الملف المضمّن كمرفق PDF، استدعِ [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) مع `true`. هذا الخيار معطل افتراضيًا. راجع [Preserve Embedded OLE Files as PDF Attachments](/slides/ar/androidjava/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-في PPTX، لا تتوفر معلومات "المسار النسبي"—فقط المسار الكامل. تُوجد المسارات النسبية في تنسيق PPT الأقدم. من أجل القابلية للنقل، يفضَّل استخدام مسارات مطلقة موثوقة/عناوين URI قابلة للوصول أو التضمين.
+**كيف يمكنني منع التغييرات غير المقصودة لإطار OLE في PowerPoint؟**
+
+طبق [قفل مستوى الشكل](/slides/ar/androidjava/applying-protection-to-presentation/) لتقييد الإجراءات مثل نقل الإطار أو تغيير حجمه.
+
+**لماذا يتحرك كائن Excel المرتبط أو يتغير حجمه عند فتح العرض التقديمي؟**
+
+قد يقوم PowerPoint بتجديد المعاينة باستخدام أبعاد نطاق ورقة العمل المرتبطة. للحفاظ على اتساق الأبعاد، اضبط حجم الإطار وفق النطاق أو قم بتحجيم النطاق إلى إطار ثابت ووفر معاينة متطابقة. راجع [Working Solution for Worksheet Resizing](/slides/ar/androidjava/working-solution-for-worksheet-resizing/).
+
+**هل يمكن لعرض PPTX تخزين مسار نسبي لكائن OLE مرتبط؟**
+
+المسار النسبي متاح فقط في تنسيق PPT الأقدم. بالنسبة لـ PPTX، استخدم مسارًا كاملاً يمكن للمستلمين الوصول إليه أو ضمّن الملف في العرض التقديمي.

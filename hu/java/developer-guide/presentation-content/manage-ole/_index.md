@@ -1,20 +1,20 @@
 ---
-title: OLE kezelése prezentációkban Java használatával
+title: OLE-objektumok kezelése prezentációkban Java-ban
 linktitle: OLE kezelése
 type: docs
 weight: 40
 url: /hu/java/manage-ole/
 keywords:
 - OLE objektum
-- Objektum hivatkozás és beágyazás
+- Objektum összekapcsolás és beágyazás
 - OLE hozzáadása
 - OLE beágyazása
 - objektum hozzáadása
 - objektum beágyazása
 - fájl hozzáadása
 - fájl beágyazása
-- kapcsolt objektum
-- kapcsolt fájl
+- hivatkozott objektum
+- hivatkozott fájl
 - OLE módosítása
 - OLE ikon
 - OLE cím
@@ -25,204 +25,197 @@ keywords:
 - prezentáció
 - Java
 - Aspose.Slides
-description: "Optimalizáld az OLE objektumok kezelését PowerPoint és OpenDocument fájlokban az Aspose.Slides for Java segítségével. Ágyazd be, frissítsd és exportáld zökkenőmentesen az OLE tartalmat."
+description: "Fájlok beágyazása, Excel-munkafüzetek hivatkozása, OLE előnézetek frissítése és beágyazott fájlok kinyerése PowerPoint-prezentációkból az Aspose.Slides for Java segítségével."
 ---
-## **Bevezetés**
+## **Introduction**
 
-{{% alert color="info" title="Megjegyzés" %}}
+Az Object Linking and Embedding (OLE) lehetővé teszi, hogy egy PowerPoint-dián egy másik alkalmazásban létrehozott objektum legyen, például egy Excel-munkafüzetből származó diagram. A beágyazott objektum adatait a prezentáció tárolja. A hivatkozott objektum egy külső fájlra mutat.
 
-Az OLE (Object Linking & Embedding) egy Microsoft technológia, amely lehetővé teszi, hogy egy alkalmazásban létrehozott adatokat és objektumokat egy másik alkalmazásba helyezzük be hivatkozás vagy beágyazás révén. 
+A PowerPoint megjelenítheti az objektumot ikonként vagy előnézetet mutathat a tartalmáról. Az objektum dupla‑kattintással aktiválható szerkesztéshez, ha a kapcsolódó alkalmazás elérhető. [Aspose.Slides for Java](https://products.aspose.com/slides/java/) a beágyazott és a hivatkozott objektumokat egy [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe/) formájában reprezentálja.
 
-{{% /alert %}} 
+## **Add OLE Object Frames to Slides**
 
-Gondoljunk egy MS Excelben létrehozott diagramra. A diagramot ezután egy PowerPoint diára helyezzük. Az Excel-diagram OLE objektumnak tekinthető. 
+Excel-munkafüzet beágyazásához diagrammal adja át a munkafüzet bájtjait és a `xlsx` kiterjesztést a [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/)-nek. A kiterjesztés azonosítja a fájltípust, így a PowerPoint kiválaszthatja a megfelelő alkalmazást. Ebben a példában a [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) elhelyezi a munkafüzetet az első dián, és méretezi a keretet a dia lefedésére.
 
-- Egy OLE objektum ikonként jelenhet meg. Ebben az esetben, ha duplán kattintasz az ikonra, a diagram megnyílik a hozzá tartozó alkalmazásban (Excel), vagy felkér, hogy válassz egy alkalmazást az objektum megnyitásához vagy szerkesztéséhez.
-- Egy OLE objektum megjelenítheti a tényleges tartalmát, például a diagram tartalmát. Ebben az esetben a diagram aktiválódik a PowerPointban, betöltődik a diagram felülete, és a PowerPointon belül módosíthatod a diagram adatait.
-
-Az [Aspose.Slides for Java](https://products.aspose.com/slides/java/) lehetővé teszi, hogy OLE objektumokat szúrj be a diákba OLE objektumkeretként ([OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame)).
-
-## **OLE objektumkeretek hozzáadása a diákhoz**
-
-Tegyük fel, hogy már létrehoztál egy diagramot a Microsoft Excelben, és azt OLE objektumkeretként szeretnéd beágyazni egy diára az Aspose.Slides for Java segítségével, ezt a módot követheted:
-
-1. Hozz létre egy példányt a [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) osztályból.
-1. Szerezd meg egy dia hivatkozását az indexén keresztül.
-1. Olvasd be az Excel fájlt bájt tömbként.
-1. Add hozzá a [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) keretet a diához, amely tartalmazza a bájt tömböt és az OLE objektummal kapcsolatos egyéb információkat.
-1. Írd ki a módosított prezentációt PPTX fájlként.
-
-Az alábbi példában egy Excel fájlból származó diagramot adtunk hozzá egy diához OLE objektumkeretként az Aspose.Slides for Java használatával.
-**Megjegyzés** hogy a [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/OleEmbeddedDataInfo) konstruktor második paraméterként egy beágyazható objektum kiterjesztést vár. Ez a kiterjesztés lehetővé teszi a PowerPoint számára, hogy helyesen értelmezze a fájltípust és kiválassza a megfelelő alkalmazást az OLE objektum megnyitásához.
-
-``` java 
+```java
 import com.aspose.slides.*;
-import java.awt.geom.Dimension2D;
 import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.awt.geom.Dimension2D;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    Dimension2D slideSize = presentation.getSlideSize().getSize();
+
+    byte[] bytes = Files.readAllBytes(Paths.get("book.xlsx"));
+    OleEmbeddedDataInfo data = new OleEmbeddedDataInfo(bytes, "xlsx");
+    slide.getShapes().addOleObjectFrame(0, 0, (float) slideSize.getWidth(), (float) slideSize.getHeight(), data);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+### **Add Linked OLE Object Frames**
+
+A [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-java.lang.String-java.lang.String-) hivatkozott változata egy OLE osztályazonosítót és a forrásfájl elérési útját várja. Itt a `Excel.Sheet.12` egy Excel-munkafüzetet azonosít. A példa egy 200 × 150 pont méretű keretet helyez el az első dia bal‑felső sarkától 20 pont távolságra. A munkafüzetnek az elmentett útvonalon elérhetőnek kell maradnia ahhoz, hogy a PowerPoint megnyithassa.
+
+```java
+import com.aspose.slides.*;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-Dimension2D slideSize = presentation.getSlideSize().getSize();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-// Az OLE objektum adatainak előkészítése.
-byte[] fileData = Files.readAllBytes(Paths.get("book.xlsx"));
-IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+    String workbookPath = Paths.get("book.xlsx").toAbsolutePath().normalize().toString();
+    slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-// Az OLE objektumkeret hozzáadása a diára.
-slide.getShapes().addOleObjectFrame(0, 0, (float)slideSize.getWidth(), (float)slideSize.getHeight(), dataInfo);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
 ```
 
-### **Linkelt OLE objektumkeretek hozzáadása**
+## **Access OLE Object Frames**
 
-Az Aspose.Slides for Java lehetővé teszi egy [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) hozzáadását beágyazott adat nélkül, csak a fájlra mutató hivatkozással.
-
-Ez a Java kód megmutatja, hogyan adhatsz hozzá egy [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) hivatkozott Excel fájllal a diához:
+Használja a [getEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getEmbeddedData--) metódust a beágyazott OLE-keretben tárolt fájl olvasásához. Ez a példa az első dia első alakzatát vizsgálja, és kiírja a fájlkiterjesztést és a bájtok számát, ha beágyazott adat elérhető.
 
 ```java
 import com.aspose.slides.*;
 
-Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
-
-// OLE objektumkeret hozzáadása egy hivatkozott Excel fájllal.
-slide.getShapes().addOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **OLE objektumkeretek elérése**
-
-Ha egy OLE objektum már be van ágyazva egy diára, egyszerűen megtalálhatod vagy elérheted a következő módon:
-
-1. Tölts be egy prezentációt, amely tartalmaz beágyazott OLE objektumot, a [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) osztály példányosításával.
-2. Szerezd meg a dia hivatkozását az indexének használatával.
-3. Érj el a [OleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/OleObjectFrame) alakzatot.
-
-   A példánkban a korábban létrehozott PPTX-et használtuk, amelyen az első dián csak egy alakzat van. Ezután *cast*-oltuk azt az objektumot egy [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame) típusra. Ez volt a kívánt OLE objektumkeret, amelyet el akartunk érni.
-4. Miután elérted az OLE objektumkeretet, bármilyen műveletet végezhetsz rajta.
-
-Az alábbi példában egy OLE objektumkeretet (egy diába beágyazott Excel diagram objektumot) és annak fájladatait érjük el.
-
-``` java 
-import com.aspose.slides.*;
-
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-    
-    // A beágyazott fájl adatainak lekérése.
-    // A beágyazott fájl kiterjesztésének lekérése.
-    // ...
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
+
+    System.out.printf("Embedded file extension: %s, size: %d bytes.%n", data.getEmbeddedFileExtension(), bytes.length);
+} finally {
+    presentation.dispose();
 }
 ```
 
-### **Linkelt OLE objektumkeret tulajdonságainak elérése**
+### **Access Linked OLE Object Frame Properties**
 
-Az Aspose.Slides lehetővé teszi a linkelt OLE objektumkeret tulajdonságainak elérését.
-
-Ez a Java kód megmutatja, hogyan ellenőrizheted, hogy egy OLE objektum linkelt-e, majd hogyan nyerheted ki a linkelt fájl elérési útját:
+Hivatkozott keret esetén az [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) true értéket ad, a [getLinkPathLong](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathLong--) pedig a forrásfájl elérési útját adja vissza. A példa kiírja az első dia első alakzatának tárolt útvonalát. Egy PPT prezentáció relatív útvonalat is tárolhat, amelyet a [getLinkPathRelative](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getLinkPathRelative--) olvas be, és ha elérhető, kiírja.
 
 ```java
 import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("sample.ppt");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-    // Ellenőrizze, hogy az OLE objektum hivatkozott-e.
-    if (oleFrame.isObjectLink()) {
-        // Írja ki a hivatkozott fájl teljes elérési útját.
-        System.out.println("OLE object frame is linked to: " + oleFrame.getLinkPathLong());
-
-        // Írja ki a hivatkozott fájl relatív útvonalát, ha létezik.
-        // Csak a PPT prezentációk tartalmazhatják a relatív útvonalat.
-        if (oleFrame.getLinkPathRelative() != null && !oleFrame.getLinkPathRelative().isEmpty()) {
-            System.out.println("OLE object frame relative path: " + oleFrame.getLinkPathRelative());
-        }
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
     }
-}
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
 
-presentation.dispose();
+    System.out.println("Linked file: " + frame.getLinkPathLong());
+    String relativePath = frame.getLinkPathRelative();
+    if (relativePath != null && !relativePath.isEmpty()) {
+        System.out.println("Relative path: " + relativePath);
+    }
+} finally {
+    presentation.dispose();
+}
 ```
 
-## **OLE objektum adatának módosítása**
+## **Change OLE Object Data**
 
-{{% alert color="info" title="Megjegyzés" %}}
+{{% alert color="info" title="Note" %}}
 
-Ebben a szakaszban az alábbi kódpélda a [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) könyvtárat használja.
+Ez a példa a [Aspose.Cells for Java](https://docs.aspose.com/cells/java/) segítségével szerkeszti a beágyazott munkafüzetet.
 
 {{% /alert %}}
 
-Ha egy OLE objektum már be van ágyazva egy diára, egyszerűen elérheted azt az objektumot és módosíthatod az adatát a következőképpen:
+A példa egy beágyazott XLSX munkafüzetet vár az első dia első alakzatában. A munkafüzetet memóriából nyitja meg, egy címkét és három értéket ír az E1:E4 cellákba az első munkalapon, majd visszaírja a munkafüzetet memóriába XLSX formátumban. A [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) felülírja a keretben tárolt adatot, így a szerkesztett cellák elérhetők a beágyazott munkafüzet megnyitásakor.
 
-1. Hozz létre egy példányt a [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) osztályból, amely tartalmaz beágyazott OLE objektumot.
-2. Szerezd meg a dia hivatkozását az indexén keresztül. 
-3. Érj el az OLE objektumkeret alakzatot.
-
-   A példánkban a korábban létrehozott PPTX-et használtuk, amelyen az első dián egy alakzat van. Ezután *cast*-oltuk azt az objektumot egy [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/IOleObjectFrame) típusra. Ez volt a kívánt OLE objektumkeret, amelyet el akartunk érni.
-4. Miután elérted az OLE objektumkeretet, bármilyen műveletet végezhetsz rajta.
-5. `Workbook` objektumot hoz létre, és eléri az OLE adatot.
-6. Eléri a kívánt `Worksheet`-et és módosítja az adatot.
-7. Elmenti a frissített `Workbook`-ot egy áramlásba.
-8. Megváltoztatja az OLE objektum adatát az áramlásból.
-
-Az alábbi példában egy OLE objektumkeret (egy diába beágyazott Excel diagram) kerül elérésre, és a fájladatai módosulnak a diagram adatainak frissítéséhez.
-
-``` java 
+```java
 import com.aspose.slides.*;
+import com.aspose.cells.Cells;
 import com.aspose.cells.Workbook;
-import com.aspose.cells.OoxmlSaveOptions;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import com.aspose.cells.FileFormatType;
 
 Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IShape shape = slide.getShapes().get_Item(0);
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-if (shape instanceof IOleObjectFrame) {
-    IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-    ByteArrayInputStream oleStream = new ByteArrayInputStream(oleFrame.getEmbeddedData().getEmbeddedFileData());
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-    // Olvassa be az OLE objektum adatait Workbook objektumként.
-    Workbook workbook = new Workbook(oleStream);
+    String extension = data.getEmbeddedFileExtension();
+    if (!"xlsx".equalsIgnoreCase(extension) && !".xlsx".equalsIgnoreCase(extension)) {
+        System.out.println("The embedded file is not an XLSX workbook.");
+        return;
+    }
 
-    ByteArrayOutputStream newOleStream = new ByteArrayOutputStream();
+    ByteArrayInputStream input = new ByteArrayInputStream(bytes);
+    Workbook workbook = new Workbook(input);
+    try {
+        Cells cells = workbook.getWorksheets().get(0).getCells();
+        cells.get("E1").putValue("E");
+        cells.get("E2").putValue(12);
+        cells.get("E3").putValue(14);
+        cells.get("E4").putValue(15);
 
-    // Módosítsa a munkafüzet adatait.
-    workbook.getWorksheets().get(0).getCells().get(0, 4).putValue("E");
-    workbook.getWorksheets().get(0).getCells().get(1, 4).putValue(12);
-    workbook.getWorksheets().get(0).getCells().get(2, 4).putValue(14);
-    workbook.getWorksheets().get(0).getCells().get(3, 4).putValue(15);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        workbook.save(output, FileFormatType.XLSX);
+        byte[] updatedBytes = output.toByteArray();
+        OleEmbeddedDataInfo updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+        frame.setEmbeddedData(updatedData);
+    } finally {
+        workbook.dispose();
+    }
 
-    OoxmlSaveOptions fileOptions = new OoxmlSaveOptions(com.aspose.cells.SaveFormat.XLSX);
-    workbook.save(newOleStream, fileOptions);
-
-    // Módosítsa az OLE keret objektum adatait.
-    IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.toByteArray(), oleFrame.getEmbeddedData().getEmbeddedFileExtension());
-    oleFrame.setEmbeddedData(newData);
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
 ```
 
-## **Más fájltípusok beágyazása a diákba**
+## **Embed Other File Types in Slides**
 
-Az Excel diagramok mellett az Aspose.Slides for Java lehetővé teszi más fájltípusok beágyazását a diákba. Például HTML, PDF és ZIP fájlokat szúrhatsz be objektumként. Amikor a felhasználó duplán kattint a beszúrt objektumra, az automatikusan megnyílik a megfelelő programban, vagy a felhasználót felszólítják, hogy válasszon egy megfelelő programot a megnyitáshoz.
-
-Ez a Java kód megmutatja, hogyan ágyazz be HTML-t és ZIP-et egy diára:
+HTML-dokumentumokat, PDF‑eket és ZIP‑archívumokat is be lehet ágyazni. Ez a példa a [addOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addOleObjectFrame-float-float-float-float-com.aspose.slides.IOleEmbeddedDataInfo-) használatával helyez el egy HTML-dokumentumot és egy ZIP‑archívumot külön keretekben az első dián. A [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) `true` értékkel való hívása ikonként jeleníti meg az egyes fájlokat, amelyre a felhasználó dupla‑kattintással megnyithatja a hozzárendelt alkalmazásban.
 
 ```java
 import com.aspose.slides.*;
@@ -230,144 +223,221 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 Presentation presentation = new Presentation();
-ISlide slide = presentation.getSlides().get_Item(0);
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-byte[] htmlData = Files.readAllBytes(Paths.get("sample.html"));
-IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-IOleObjectFrame htmlOleFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-htmlOleFrame.setObjectIcon(true);
+    byte[] htmlBytes = Files.readAllBytes(Paths.get("sample.html"));
+    OleEmbeddedDataInfo htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+    IOleObjectFrame htmlFrame = slide.getShapes().addOleObjectFrame(150, 120, 50, 50, htmlData);
+    htmlFrame.setObjectIcon(true);
 
-byte[] zipData = Files.readAllBytes(Paths.get("sample.zip"));
-IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-IOleObjectFrame zipOleFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-zipOleFrame.setObjectIcon(true);
+    byte[] zipBytes = Files.readAllBytes(Paths.get("sample.zip"));
+    OleEmbeddedDataInfo zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+    IOleObjectFrame zipFrame = slide.getShapes().addOleObjectFrame(150, 220, 50, 50, zipData);
+    zipFrame.setObjectIcon(true);
 
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Beágyazott objektumok fájltípusának beállítása**
-
-Prezentációk kezelése közben előfordulhat, hogy régi OLE objektumokat újakkal kell helyettesíteni, vagy egy nem támogatott OLE objektumot támogatottal. Az Aspose.Slides for Java lehetővé teszi, hogy beállítsd a beágyazott objektum fájltípusát, így frissítheted az OLE keret adatát vagy annak kiterjesztését.
-
-Ez a Java kód megmutatja, hogyan állítsd be egy beágyazott OLE objektum fájltípusát `zip`-re:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-
-System.out.println("Current embedded file extension is: " + fileExtension);
-
-// A fájltípus módosítása ZIP-re.
-oleFrame.setEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Ikon képek és címek beállítása beágyazott objektumokhoz**
-
-Egy OLE objektum beágyazása után automatikusan hozzáadódik egy előnézet, amely egy ikon képből áll. Ez az előnézet azt mutatja a felhasználóknak, mielőtt hozzáférnének vagy megnyitnák az OLE objektumot. Ha egy konkrét képet és szöveget szeretnél használni az előnézet elemeiként, az Aspose.Slides for Java segítségével beállíthatod az ikon képet és a címet.
-
-Ez a Java kód megmutatja, hogyan állítsd be az ikon képet és a címet egy beágyazott objektumhoz:
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-// Kép hozzáadása a prezentáció erőforrásaihoz.
-byte[] imageData = Files.readAllBytes(Paths.get("image.png"));
-IPPImage oleImage = presentation.getImages().addImage(imageData);
-
-// Set a title and the image for the OLE preview.
-oleFrame.setSubstitutePictureTitle("My title");
-oleFrame.getSubstitutePictureFormat().getPicture().setImage(oleImage);
-oleFrame.setObjectIcon(true);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Megakadályozni egy OLE objektumkeret átméretezését és áthelyezését**
-
-Miután egy linkelt OLE objektumot hozzáadtál egy prezentációs diára, a PowerPointban történő megnyitáskor megjelenhet egy üzenet, amely a linkek frissítését kéri. Az „Update Links” gombra kattintás módosíthatja az OLE objektumkeret méretét és pozícióját, mivel a PowerPoint frissíti a linkelt OLE objektum adatait és újratölti az objektum előnézetét. Ahhoz, hogy a PowerPoint ne kérje az objektum adatainak frissítését, hívja meg a [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) metódust a [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) interfészben `false` értékkel:
-
-```java
-import com.aspose.slides.*;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-IOleObjectFrame oleFrame = (IOleObjectFrame) slide.getShapes().get_Item(0);
-
-oleFrame.setUpdateAutomatic(false);
-
-presentation.save("output.pptx", SaveFormat.Pptx);
-presentation.dispose();
-```
-
-## **Beágyazott fájlok kicsomagolása**
-
-Aspose.Slides for Java lehetővé teszi a diákba beágyazott fájlok OLE objektumként történő kicsomagolását a következő módon:
-
-1. Hozz létre egy [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) osztály példányt, amely tartalmazza a kicsomagolni kívánt OLE objektumokat.
-2. Iterálj végig a prezentáció összes alakzatain, és érj hozzá az [OLEObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/oleobjectframe) alakzatokhoz.
-3. Érj hozzá a beágyazott fájlok adataihoz az OLE objektumkeretekből, és írd őket lemezre.
-
-Ez a Java kód megmutatja, hogyan csomagolj ki fájlokat, amelyeket egy diára OLE objektumként ágyaztak be:
-
-```java
-import com.aspose.slides.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-Presentation presentation = new Presentation("sample.pptx");
-ISlide slide = presentation.getSlides().get_Item(0);
-
-for (int index = 0; index < slide.getShapes().size(); index++) {
-    IShape shape = slide.getShapes().get_Item(index);
-
-    if (shape instanceof IOleObjectFrame) {
-        IOleObjectFrame oleFrame = (IOleObjectFrame) shape;
-
-        byte[] fileData = oleFrame.getEmbeddedData().getEmbeddedFileData();
-        String fileExtension = oleFrame.getEmbeddedData().getEmbeddedFileExtension();
-
-        Path filePath = Paths.get("OLE_object_" + index + fileExtension);
-        Files.write(filePath, fileData);
-    }
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
 }
-
-presentation.dispose();
 ```
 
-## **GYIK**
+## **Set File Types for Embedded Objects**
 
-**Az OLE tartalom renderelődik a diák PDF/képek formátumba exportálásakor?**
+Az [OleEmbeddedDataInfo](https://reference.aspose.com/slides/java/com.aspose.slides/oleembeddeddatainfo/) kiterjesztése határozza meg a megadott bájtok formátumát. Ha az első dia első alakzata már egy ZIP‑archívumot tartalmaz helytelen kiterjesztéssel, a [setEmbeddedData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setEmbeddedData-com.aspose.slides.IOleEmbeddedDataInfo-) használatával javítható a típus. A példa kiírja a jelenlegi kiterjesztést, és ugyanazokat a bájtokat menti a `zip` kiterjesztéssel.
 
-A dián látható jelenik meg – az ikon/helyettesítő kép (előnézet). A „valódi” OLE tartalom nem kerül végrehajtásra a renderelés során. Szükség esetén állíts be saját előnézeti képet, hogy az exportált PDF a várt megjelenést kapja.
+```java
+import com.aspose.slides.*;
 
-A beágyazott fájl PDF mellékletként való megőrzéséhez hívd meg a [setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) metódust `true` értékkel. Ez az opció alapértelmezés szerint le van tiltva. Példáért és a melléklet ellenőrzésének leírásáért lásd a [Preserve Embedded OLE Files as PDF Attachments](/slides/hu/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) oldalt.
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
 
-**Hogyan zárhatok le egy OLE objektumot egy dián, hogy a felhasználók ne mozgathassák/szerkeszthessék a PowerPointban?**
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
 
-Zárold le az alakzatot: az Aspose.Slides [alakzatszintű zárakat](/slides/hu/java/applying-protection-to-presentation/) kínál. Ez nem titkosítás, de hatékonyan meggátolja a véletlen szerkesztéseket és áthelyezéseket.
+    IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+    byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+    if (bytes == null || bytes.length == 0) {
+        System.out.println("The frame contains no embedded file data.");
+        return;
+    }
 
-**Miért „ugrik” vagy változtat méretet egy linkelt Excel objektum a prezentáció megnyitásakor?**
+    System.out.println("Current embedded file extension: " + data.getEmbeddedFileExtension());
+    OleEmbeddedDataInfo archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+    frame.setEmbeddedData(archiveData);
 
-A PowerPoint frissítheti a linkelt OLE előnézetét. Stabil megjelenéshez kövesd a [Working Solution for Worksheet Resizing](/slides/hu/java/working-solution-for-worksheet-resizing/) ajánlásait – vagy igazítsd a keretet a tartományhoz, vagy méretezd a tartományt egy rögzített keretre, és állíts be megfelelő helyettesítő képet.
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
 
-**Megmaradnak a linkelt OLE objektumok relatív útvonalai a PPTX formátumban?**
+## **Set Icon Images and Titles for Embedded Objects**
 
-A PPTX-ben a „relatív útvonal” információ nem érhető el – csak a teljes útvonal. A relatív útvonalak a régebbi PPT formátumban találhatók. A hordozhatóság érdekében inkább megbízható abszolút útvonalakat/hozzáférhető URI-kat vagy beágyazást használj.
+Az beágyazott objektum ikonjának testreszabásához rendelje hozzá a prezentáció képtárából egy képet a [getSubstitutePictureFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getSubstitutePictureFormat--) által visszaadott képformátumon keresztül, és a címet állítsa be a [setSubstitutePictureTitle](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setSubstitutePictureTitle-java.lang.String-) metódussal. A példa egy PNG‑képet használ az első dia első alakzatához, és a [setObjectIcon](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setObjectIcon-boolean-) `true` értékkel hívja meg, hogy az ikon és a felirat megjelenjen.
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (frame.isObjectLink()) {
+        System.out.println("The first shape is not an embedded OLE object.");
+        return;
+    }
+
+    byte[] imageBytes = Files.readAllBytes(Paths.get("image.png"));
+    IPPImage iconImage = presentation.getImages().addImage(imageBytes);
+    frame.setObjectIcon(true);
+    frame.getSubstitutePictureFormat().getPicture().setImage(iconImage);
+    frame.setSubstitutePictureTitle("Embedded workbook");
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Prevent an OLE Object Frame from Being Resized and Repositioned**
+
+Amikor a PowerPoint frissíti egy hivatkozott objektum előnézetét, a keret elmozdulhat vagy mérete megváltozhat. Hívja meg a [setUpdateAutomatic](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#setUpdateAutomatic-boolean-) `false` értékkel, hogy manuális frissítést kérjen az adott hivatkozáshoz. A példa ezt a beállítást alkalmazza az első dia első alakzatára, ha az egy hivatkozott OLE‑keret.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    if (shapes.size() == 0 || !(shapes.get_Item(0) instanceof IOleObjectFrame)) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+    IOleObjectFrame frame = (IOleObjectFrame) shapes.get_Item(0);
+    if (!frame.isObjectLink()) {
+        System.out.println("The first shape is not a linked OLE object.");
+        return;
+    }
+
+    frame.setUpdateAutomatic(false);
+
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Extract Embedded Files**
+
+Olvassa a [getEmbeddedFileData](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileData--) metódust az eredeti bájtok kinyeréséhez, és a [getEmbeddedFileExtension](https://reference.aspose.com/slides/java/com.aspose.slides/ioleembeddeddatainfo/#getEmbeddedFileExtension--) adja vissza a kimenet kiterjesztését. Ez a példa az első dia felső szintű alakzatait pásztázza, kihagyja a hivatkozott objektumokat, és minden beágyazott fájlt a jelenlegi könyvtárba ír. Az alakzat indexe megkülönbözteti az azonos kiterjesztésű fájlokat.
+
+```java
+import com.aspose.slides.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    int extracted = 0;
+    for (int index = 0; index < shapes.size(); index++) {
+        IShape shape = shapes.get_Item(index);
+        if (!(shape instanceof IOleObjectFrame)) {
+            continue;
+        }
+        IOleObjectFrame frame = (IOleObjectFrame) shape;
+        if (frame.isObjectLink()) {
+            continue;
+        }
+
+        IOleEmbeddedDataInfo data = frame.getEmbeddedData();
+        byte[] bytes = data == null ? null : data.getEmbeddedFileData();
+        if (bytes == null || bytes.length == 0) {
+            System.out.printf("Shape %d contains no embedded file data.%n", index);
+            continue;
+        }
+
+        String extension = data.getEmbeddedFileExtension();
+        String suffix = extension == null ? "" : extension.replaceFirst("^\\.+", "");
+        String fileName = "OLE_object_" + index + (suffix.isEmpty() ? "" : "." + suffix);
+        Files.write(Paths.get(fileName), bytes);
+        extracted++;
+    }
+
+    System.out.printf("Extracted %d embedded files.%n", extracted);
+} finally {
+    presentation.dispose();
+}
+```
+
+## **List Embedded and Linked OLE Objects**
+
+A [getObjectProgId](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#getObjectProgId--) metódus azonosítja az OLE‑objektum típusát, amely egy alkalmazáshoz van társítva. Például a `Word.Document.12` egy Word‑dokumentumot jelöl. A beágyazott fájl kiterjesztése egy külön érték. A ProgID önmagában nem igazolhatja a tárolt adat formátumát vagy érvényességét.
+
+A példa minden diát átnézi a `sample.pptx` fájlban, és az [IGroupShape.getShapes](https://reference.aspose.com/slides/java/com.aspose.slides/igroupshape/#getShapes--) segítségével bejárja a csoportos alakzatokat. Minden [IOleObjectFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/) esetén kiírja a dia számát, a [shape name](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getName--) értékét, az [isObjectLink](https://reference.aspose.com/slides/java/com.aspose.slides/ioleobjectframe/#isObjectLink--) állapotát és az eredeti ProgID‑t. Ismeretlen ProgID esetén a tárolt érték kerül kiírásra. Üres ProgID esetén az utolsó oszlop üres marad. A példa csak metaadatot olvas, nem bontja ki, nyitja meg vagy aktiválja az OLE‑tartalmat.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    class ObjectReporter {
+        void reportObjects(IShapeCollection shapes, int slideNumber) {
+            for (IShape shape : shapes) {
+                if (shape instanceof IOleObjectFrame) {
+                    IOleObjectFrame frame = (IOleObjectFrame) shape;
+                    String progId = frame.getObjectProgId();
+                    System.out.printf("%d | %s | %b | %s%n", slideNumber, shape.getName(), frame.isObjectLink(), progId == null ? "" : progId);
+                } else if (shape instanceof IGroupShape) {
+                    IGroupShape group = (IGroupShape) shape;
+                    reportObjects(group.getShapes(), slideNumber);
+                }
+            }
+        }
+    }
+
+    System.out.println("Slide | Shape | IsObjectLink | ObjectProgId");
+    ObjectReporter reporter = new ObjectReporter();
+    for (ISlide slide : presentation.getSlides()) {
+        reporter.reportObjects(slide.getShapes(), slide.getSlideNumber());
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **FAQ**
+
+**Mi jelenik meg, ha egy OLE‑objektumot PDF‑be vagy képbe exportálok?**
+
+Az export a dián látható ikont vagy előnézeti képet mutatja. A megjelenés szabályozásához exportálás előtt állítson be egy egyéni előnézetet. Ha a beágyazott fájlt PDF‑csatolmányként szeretné szerepeltetni, hívja a [PdfOptions.setIncludeOleData](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setIncludeOleData-boolean-) `true` értékével. Ez az opció alapértelmezés szerint ki van kapcsolva. Lásd a [Preserve Embedded OLE Files as PDF Attachments](/slides/hu/java/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) részt.
+
+**Hogyan akadályozhatom meg a véletlen módosításokat egy OLE‑kereten a PowerPointban?**
+
+Alkalmazzon [shape-level locks](/slides/hu/java/applying-protection-to-presentation/) beállítást a keret mozgatásának vagy átméretezésének korlátozására.
+
+**Miért mozdul el vagy változik mérete egy hivatkozott Excel‑objektumnak a prezentáció megnyitásakor?**
+
+A PowerPoint a hivatkozott munkalap tartományának méretei alapján frissítheti az előnézetet. A méretek állandósságának biztosításához illessze a keretet a tartományra, vagy méretezze a tartományt egy fix keretre, és biztosítson megfelelő előnézetet. Lásd a [Working Solution for Worksheet Resizing](/slides/hu/java/working-solution-for-worksheet-resizing/) cikket.
+
+**Tárolhat-e egy PPTX‑prezentáció relatív útvonalat egy hivatkozott OLE‑objektumhoz?**
+
+A relatív útvonal csak a régebbi PPT‑formátumban érhető el. PPTX esetén használjon teljes útvonalat, amelyhez a címzett hozzáfér, vagy ágyazza be a fájlt a prezentációba.

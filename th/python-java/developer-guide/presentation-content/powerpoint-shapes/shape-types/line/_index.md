@@ -1,5 +1,5 @@
 ---
-title: เพิ่มรูปทรงเส้นในพรีเซนเทชันด้วย Python ผ่าน Java
+title: เพิ่มรูปทรงเส้นในงานนำเสนอด้วย Python ผ่าน Java
 linktitle: เส้น
 type: docs
 weight: 50
@@ -11,30 +11,21 @@ keywords:
 - เส้นธรรมดา
 - กำหนดค่าเส้น
 - ปรับแต่งเส้น
-- สไตล์เส้นประ
-- หัวลูกศร
+- สไตล์จุดประสาน
+- หัวศร
 - PowerPoint
-- การนำเสนอ
+- งานนำเสนอ
 - Python
 - Aspose.Slides
-description: "เรียนรู้การจัดรูปแบบเส้นในพรีเซนเทชัน PowerPoint ด้วย Aspose.Slides สำหรับ Python ผ่าน Java ค้นพบคุณสมบัติ วิธีการ และตัวอย่าง."
+description: "เพิ่มเส้นแนวนอนและหัวศรลงในสไลด์ PowerPoint ด้วย Python โดยใช้ Aspose.Slides for Python ผ่าน Java. ปรับความกว้างของเส้น, รูปแบบจุดประสาน, สี, และหัวศรตามต้องการ."
 ---
 ## **ภาพรวม**
 
-Aspose.Slides ช่วยให้คุณสามารถเพิ่มรูปทรงเส้นลงในสไลด์ PowerPoint ได้โดยโปรแกรมมิ่ง บทความนี้แสดงวิธีสร้างเส้นง่าย ๆ และวิธีกำหนดค่าเส้นให้เป็นลูกศร
-
-คุณจะได้เรียนรู้วิธีเพิ่มรูปทรงเส้นลงในสไลด์ ปรับลักษณะที่ปรากฏของเส้น และบันทึกพรีเซนเทชันที่อัปเดต ตัวอย่างจะเน้นที่การตั้งค่าการจัดรูปแบบเส้นเชิงปฏิบัติ เช่น สไตล์ ความกว้าง รูปแบบการเส้นประ ตัวเลือกหัวลูกศร และสีเติม
+Aspose.Slides for Python via Java ให้คุณวาดเส้นบนสไลด์ PowerPoint และจัดรูปแบบเส้นเหล่านั้นด้วย Python ตัวอย่างด้านล่างใช้เส้นแนวนอนเดียวกันเพื่อแสดงวิธีการกำหนดตำแหน่งและความยาวของเส้น รวมถึงวิธีที่เส้นและหัวลูกศรเปลี่ยนรูปแบบการแสดงผลของมัน.
 
 ## **สร้างเส้นธรรมดา**
 
-เพื่อเพิ่มเส้นง่าย ๆ ไปยังสไลด์ที่เลือกในพรีเซนเทชัน ให้ทำตามขั้นตอนด้านล่าง:
-
-- สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/th/python-java/aspose.slides/presentation/) 
-- รับอ้างอิงไปยังสไลด์โดยใช้ดัชนีของมัน
-- เพิ่มรูปทรงเส้นโดยใช้เมธอด [addAutoShape](https://reference.aspose.com/slides/th/python-java/aspose.slides/shapecollection/#addAutoShape) ของออบเจ็กต์ [ShapeCollection](https://reference.aspose.com/slides/th/python-java/aspose.slides/shapecollection/)
-- บันทึกพรีเซนเทชันที่แก้ไขเป็นไฟล์ PPTX
-
-ตัวอย่างต่อไปนี้เพิ่มเส้นไปยังสไลด์แรกของพรีเซนเทชัน:
+ใช้ [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) พร้อมกับ [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) เพื่อวาดเส้นบนสไลด์แรก เส้นจะเริ่มที่ห่างจากขอบซ้าย 50 พอยต์และจากด้านบน 150 พอยต์ ความกว้าง 300 พอยต์และความสูงศูนย์ทำให้เส้นขยายในแนวนอนไปทางขวา.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# สร้างอินสแตนซ์ของคลาส Presentation ที่เป็นตัวแทนของไฟล์ PPTX.
 presentation = Presentation()
 try:
-    # ดึงสไลด์แรก.
     slide = presentation.getSlides().get_Item(0)
 
-    # เพิ่มรูปทรงเส้น.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # เขียนไฟล์ PPTX ลงดิสก์.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **สร้างเส้นรูปแบบลูกศร**
+## **สร้างเส้นรูปหัวศร**
 
-Aspose.Slides for Python via Java ยังอนุญาตให้นักพัฒนาตั้งค่าคุณสมบัติของเส้นเพื่อทำให้เส้นดูสวยงามยิ่งขึ้น เพื่อกำหนดค่าเส้นให้เป็นรูปแบบลูกศร ให้ทำตามขั้นตอนด้านล่าง:
-
-- สร้างอินสแตนซ์ของคลาส [Presentation](https://reference.aspose.com/slides/th/python-java/aspose.slides/presentation/) 
-- รับอ้างอิงไปยังสไลด์โดยใช้ดัชนีของมัน
-- เพิ่มรูปทรงเส้นโดยใช้เมธอด [addAutoShape](https://reference.aspose.com/slides/th/python-java/aspose.slides/shapecollection/#addAutoShape) ของออบเจ็กต์ [ShapeCollection](https://reference.aspose.com/slides/th/python-java/aspose.slides/shapecollection/)
-- ตั้งค่า [line style](https://reference.aspose.com/slides/th/python-java/aspose.slides/linestyle/) ให้เป็นหนึ่งในสไตล์ที่ Aspose.Slides for Python via Java มีให้
-- ตั้งค่าความกว้างของเส้น
-- ตั้งค่า [dash style](https://reference.aspose.com/slides/th/python-java/aspose.slides/linedashstyle/) ให้เป็นหนึ่งในสไตล์ที่ Aspose.Slides for Python via Java มีให้
-- ตั้งค่า [arrowhead style](https://reference.aspose.com/slides/th/python-java/aspose.slides/linearrowheadstyle/) และ [length](https://reference.aspose.com/slides/th/python-java/aspose.slides/linearrowheadlength/) ที่ส่วนเริ่มต้นของเส้น
-- ตั้งค่า [arrowhead style](https://reference.aspose.com/slides/th/python-java/aspose.slides/linearrowheadstyle/) และ [length](https://reference.aspose.com/slides/th/python-java/aspose.slides/linearrowheadlength/) ที่ส่วนท้ายของเส้น
-- บันทึกพรีเซนเทชันที่แก้ไขเป็นไฟล์ PPTX
+ใช้ [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) เพื่อกำหนดสไตล์ของเส้นและตั้งค่าจุดสิ้นสุดอย่างอิสระ ตัวอย่างนี้มีวงรีสั้นทำเครื่องหมายที่ปลายซ้ายและหัวศรสามเหลี่ยมยาวชี้ไปทางขวา เส้นสีแดงเลือดหมูกว้าง 10 พอยต์ โดยมีแถบหนาหนึ่งแถบอยู่ระหว่างแถบบางสองแถบและลวดลายจุดประสานซ้ำ.
 
 ```python
 import jpype
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# สร้างอินสแตนซ์ของคลาส Presentation ที่เป็นตัวแทนของไฟล์ PPTX.
 presentation = Presentation()
 try:
-    # ดึงสไลด์แรก.
     slide = presentation.getSlides().get_Item(0)
 
-    # เพิ่มรูปทรงเส้น.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # ใช้การจัดรูปแบบกับเส้น.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # เขียนไฟล์ PPTX ลงดิสก์.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **คำถามที่พบบ่อย**
+## **เปรียบเทียบความกว้างของหัวศร**
 
-**Can I convert a regular line into a connector so it "snaps" to shapes?**
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) กำหนดความหนาของเส้นเป็นพอยต์ ที่แต่ละปลายสไตล์หัวศรกำหนดรูปร่าง ความยาวกำหนดขนาดตามแนวเส้น และความกว้างกำหนดขนาดแนวขวางของหัวศร [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) และ [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) รับค่าขนาดสัมพันธ์ที่กำหนดไว้ล่วงหน้าจาก [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, หรือ `Wide` เลือกสไตล์หัวศรที่มองเห็นได้ที่แต่ละปลายที่ต้องการจัดรูปแบบ หากตั้งเป็น `None` ความกว้างจะไม่มีผลต่อปลายนั้น.
 
-No. A regular line (an [AutoShape](https://reference.aspose.com/slides/th/python-java/aspose.slides/autoshape/) of type [Line](https://reference.aspose.com/slides/th/python-java/aspose.slides/shapetype/)) does not automatically become a connector. To make it snap to shapes, use the dedicated [Connector](https://reference.aspose.com/slides/th/python-java/aspose.slides/connector/) type and the [corresponding APIs](/slides/th/python-java/connector/) for connections.
+ตัวอย่างนี้วาดเส้น 4 เส้นที่มีความหนา 6 พอยต์พร้อมหัวศรสามเหลี่ยมความยาวปานกลาง มีการเปลี่ยนแปลงเฉพาะความกว้างของหัวศรเท่านั้น เส้นสุดท้ายรวมหัวศรเริ่มต้นแบบแคบกับหัวศรสิ้นสุดแบบกว้าง.
 
-**What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?**
+```python
+import jpype
+import asposeslides
 
-[Read the effective properties](/slides/th/python-java/shape-effective-properties/) of the line and its fill—these already account for inheritance and theme styles.
+if not jpype.isJVMStarted():
+    jpage.startJVM()
 
-**Can I lock a line against editing (moving, resizing)?**
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
 
-Yes. Shapes provide [lock objects](https://reference.aspose.com/slides/th/python-java/aspose.slides/autoshape/#getAutoShapeLock) that let you [disallow editing operations](/slides/th/python-java/applying-protection-to-presentation/).
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+จากบนลงล่าง PowerPoint แสดงหัวศรแคบสองหัว, หัวศรปานกลางสองหัว, หัวศรกว้างสองหัว, และหัวศรซ้ายแคบหนึ่งหัวที่จับคู่กับหัวศรขวากว้างหนึ่งหัว.
+
+![เส้นแนวนอนสี่เส้นที่มีความหนาเท่ากันแต่หัวศรเริ่มต้นและสิ้นสุดที่มีความกว้างต่างกัน](arrowhead-widths.png)
+
+## **FAQ**
+
+**ฉันจะทำให้เส้นคงที่ต่อรูปร่างเมื่อมันเคลื่อนที่ได้อย่างไร?**
+
+ใช้ [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) และ [attach its endpoints to the shapes](/slides/th/python-java/connector/) เส้นธรรมดาจะคงอยู่ที่ตำแหน่งเมื่อรูปร่างเคลื่อนที่.
+
+**ฉันจะอ่านการจัดรูปแบบเส้นที่ PowerPoint แสดงเมื่อเส้นสืบทอดการตั้งค่าธีมได้อย่างไร?**
+
+อ่าน [effective properties](/slides/th/python-java/shape-effective-properties/) [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) คืนค่าการตั้งค่าเส้นที่ได้รับการแก้ไขรวมถึงการตั้งค่าการเติมที่มีประสิทธิภาพ.
+
+**ฉันสามารถป้องกันไม่ให้ผู้ใช้ย้ายหรือปรับขนาดเส้นได้หรือไม่?**
+
+ได้. ใช้ [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) เพื่อ [lock movement, resizing, or both](/slides/th/python-java/applying-protection-to-presentation/).

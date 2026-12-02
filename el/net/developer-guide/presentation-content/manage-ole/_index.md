@@ -1,12 +1,12 @@
 ---
-title: Διαχείριση Αντικειμένων OLE σε Παρουσιάσεις στο .NET
+title: Διαχείριση αντικειμένων OLE σε παρουσιάσεις σε .NET
 linktitle: Διαχείριση OLE
 type: docs
 weight: 40
 url: /el/net/manage-ole/
 keywords:
-- Αντικείμενο OLE
-- Σύνδεση & Ενσωμάτωση Αντικειμένων
+- αντικείμενο OLE
+- Σύνδεση και Ενσωμάτωση Αντικειμένων
 - προσθήκη OLE
 - ενσωμάτωση OLE
 - προσθήκη αντικειμένου
@@ -26,340 +26,331 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Βελτιστοποιήστε τη διαχείριση αντικειμένων OLE σε αρχεία PowerPoint και OpenDocument με το Aspose.Slides για .NET. Ενσωματώστε, ενημερώστε και εξάγετε το περιεχόμενο OLE άψογα."
+description: "Ενσωματώστε αρχεία, συνδέστε βιβλία εργασίας Excel, ενημερώστε τις προεπισκοπήσεις OLE και εξάγετε ενσωματωμένα αρχεία από παρουσιάσεις PowerPoint με το Aspose.Slides για .NET."
 ---
 ## **Εισαγωγή**
 
-{{% alert color="info" title="Σημείωση" %}}
+Η Σύνδεση και Ενσωμάτωση Αντικειμένων (OLE) επιτρέπει σε μια διαφάνεια του PowerPoint να περιέχει ένα αντικείμενο που δημιουργήθηκε σε άλλη εφαρμογή, όπως ένα γράφημα από ένα βιβλίο εργασίας του Excel. Ένα ενσωματωμένο αντικείμενο αποθηκεύει τα δεδομένα του στην παρουσίαση. Ένα συνδεδεμένο αντικείμενο αναφέρεται σε ένα εξωτερικό αρχείο.
 
-OLE (Object Linking & Embedding) είναι τεχνολογία της Microsoft που επιτρέπει τα δεδομένα και τα αντικείμενα που δημιουργούνται σε μια εφαρμογή να τοποθετούνται σε άλλη εφαρμογή μέσω σύνδεσης ή ενσωμάτωσης. 
+Το PowerPoint μπορεί να εμφανίσει το αντικείμενο ως εικονίδιο ή να δείξει μια προεπισκόπηση του περιεχομένου του. Κάνοντας διπλό‑κλικ στο αντικείμενο το ενεργοποιεί για επεξεργασία όταν είναι διαθέσιμη η σχετική εφαρμογή. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) αντιπροσωπεύει τόσο τα ενσωματωμένα όσο και τα συνδεδεμένα αντικείμενα ως [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Προσθήκη Πλαισίων OLE Αντικειμένων σε Διαφάνειες**
 
-Θεωρήστε ένα διάγραμμα που δημιουργήθηκε στο MS Excel. Το διάγραμμα τοποθετείται στη συνέχεια σε μια διαφάνεια του PowerPoint. Αυτό το διάγραμμα Excel θεωρείται αντικείμενο OLE. 
-
-- Ένα αντικείμενο OLE μπορεί να εμφανίζεται ως εικονίδιο. Σε αυτήν την περίπτωση, όταν κάνετε διπλό κλικ στο εικονίδιο, το διάγραμμα ανοίγει στην σχετική του εφαρμογή (Excel), ή σας ζητείται να επιλέξετε μια εφαρμογή για το άνοιγμα ή την επεξεργασία του αντικειμένου. 
-- Ένα αντικείμενο OLE μπορεί να εμφανίζει το πραγματικό του περιεχόμενο, όπως τα περιεχόμενα ενός διαγράμματος. Σε αυτήν την περίπτωση, το διάγραμμα ενεργοποιείται στο PowerPoint, φορτώνεται η διεπαφή του διαγράμματος και μπορείτε να τροποποιήσετε τα δεδομένα του διαγράμματος εντός του PowerPoint.
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) σας επιτρέπει να εισάγετε OLE Objects σε διαφάνειες ως πλαίσια αντικειμένων OLE ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
-
-## **Προσθήκη Πλαισίων Αντικειμένων OLE σε Διαφάνειες**
-
-Υποθέτοντας ότι έχετε ήδη δημιουργήσει ένα διάγραμμα στο Microsoft Excel και θέλετε να το ενσωματώσετε σε μια διαφάνεια ως πλαίσιο αντικειμένου OLE χρησιμοποιώντας το Aspose.Slides for .NET, μπορείτε να το κάνετε ως εξής:
-
-1. Δημιουργήστε ένα στιγμιότυπο της κλάσης [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).
-2. Λάβετε την αναφορά μιας διαφάνειας μέσω του δείκτη της.
-3. Διαβάστε το αρχείο Excel ως πίνακα byte.
-4. Προσθέστε το [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) στη διαφάνεια που περιέχει τον πίνακα byte και άλλες πληροφορίες για το αντικείμενο OLE.
-5. Γράψτε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
-
-Στο παρακάτω παράδειγμα, προσθέσαμε ένα διάγραμμα από αρχείο Excel σε μια διαφάνεια ως [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) χρησιμοποιώντας το Aspose.Slides για .NET.  
-**Σημείωση** ότι ο κατασκευαστής [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) δέχεται μια επέκταση ενσωματώσιμου αντικειμένου ως δεύτερη παράμετρο. Αυτή η επέκταση επιτρέπει στο PowerPoint να ερμηνεύει σωστά τον τύπο αρχείου και να επιλέγει τη σωστή εφαρμογή για το άνοιγμα του αντικειμένου OLE.
-
-```csharp 
-using System.Drawing;
-using Aspose.Slides;
-using Aspose.Slides.DOM.Ole;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
-
-    // Προετοιμασία δεδομένων για το αντικείμενο OLE.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
-
-    // Προσθήκη του πλαισίου αντικειμένου OLE στη διαφάνεια.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-### **Προσθήκη Συνδεδεμένων Πλαισίων OLE Object**
-
-Το Aspose.Slides for .NET σας επιτρέπει να προσθέσετε ένα [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) χωρίς ενσωμάτωση δεδομένων, αλλά μόνο με σύνδεσμο προς το αρχείο.
-
-Αυτός ο κώδικας C# δείχνει πώς να προσθέσετε ένα [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) με ένα συνδεδεμένο αρχείο Excel σε μια διαφάνεια:
-
-```csharp 
-using Aspose.Slides;
-using Aspose.Slides.Export;
-
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Προσθήκη πλαισίου αντικειμένου OLE με συνδεδεμένο αρχείο Excel.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
-```
-
-## **Πρόσβαση σε Πλαίσια Αντικειμένων OLE**
-
-Αν ένα αντικείμενο OLE είναι ήδη ενσωματωμένο σε μια διαφάνεια, μπορείτε εύκολα να το βρείτε ή να το προσπελάσετε ως εξής:
-
-1. Φορτώστε μια παρουσίαση με το ενσωματωμένο αντικείμενο OLE δημιουργώντας ένα στιγμιότυπο της κλάσης [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).
-2. Λάβετε την αναφορά της διαφάνειας χρησιμοποιώντας το δείκτη της.
-3. Πρόσβαση στο σχήμα [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe). Στο παράδειγμά μας, χρησιμοποιήσαμε το προηγούμενο δημιουργημένο PPTX που έχει μόνο ένα σχήμα στην πρώτη διαφάνεια. Στη συνέχεια *cast* (μετατρέπουμε) αυτό το αντικείμενο σε ένα [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Αυτό ήταν το επιθυμητό πλαίσιο αντικειμένου OLE που θέλουμε να προσεγγίσουμε.
-4. Μόλις το πλαίσιο αντικειμένου OLE προσεγγιστεί, μπορείτε να εκτελέσετε οποιαδήποτε λειτουργία πάνω του.
-
-Στο παρακάτω παράδειγμα, ένα πλαίσιο αντικειμένου OLE (ένα αντικείμενο διαγράμματος Excel ενσωματωμένο σε διαφάνεια) και τα δεδομένα του αρχείου του προσεγγίζονται.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Λάβετε το πρώτο σχήμα ως πλαίσιο αντικειμένου OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Λάβετε τα ενσωματωμένα δεδομένα αρχείου.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Λάβετε την επέκταση του ενσωματωμένου αρχείου.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Πρόσβαση στις Ιδιότητες Συνδεδεμένου Πλαισίου OLE Object**
-
-Το Aspose.Slides σας επιτρέπει να προσπελάσετε τις ιδιότητες συνδεδεμένου πλαισίου OLE αντικειμένου.
-
-Αυτός ο κώδικας C# δείχνει πώς να ελέγξετε αν ένα αντικείμενο OLE είναι συνδεδεμένο και στη συνέχεια να αποκτήσετε τη διαδρομή του συνδεδεμένου αρχείου:
+Για να ενσωματώσετε ένα βιβλίο εργασίας Excel με γράφημα, μεταβιβάστε τα bytes του βιβλίου εργασίας και την επέκταση `xlsx` στο [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). Η επέκταση προσδιορίζει τον τύπο του αρχείου ώστε το PowerPoint να μπορεί να επιλέξει τη σχετική εφαρμογή. Σε αυτό το παράδειγμα, το [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) τοποθετεί το βιβλίο εργασίας στην πρώτη διαφάνεια και προσαρμόζει το πλαίσιο ώστε να καλύπτει τη διαφάνεια.
 
 ```csharp
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.ppt"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Λάβετε το πρώτο σχήμα ως πλαίσιο αντικειμένου OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    // Ελέγξτε αν το αντικείμενο OLE είναι συνδεδεμένο.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Εκτυπώστε την πλήρη διαδρομή του συνδεδεμένου αρχείου.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
-
-        // Εκτυπώστε τη σχετική διαδρομή του συνδεδεμένου αρχείου εάν υπάρχει.
-        // Μόνο οι παρουσιάσεις PPT μπορούν να περιέχουν τη σχετική διαδρομή.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
-}
-```
-
-## **Αλλαγή Δεδομένων Αντικειμένου OLE**
-
-{{% alert color="info" title="Σημείωση" %}}
-
-Σε αυτήν την ενότητα, το παρακάτω παράδειγμα κώδικα χρησιμοποιεί το [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/).
-
-{{% /alert %}}
-
-Αν ένα αντικείμενο OLE είναι ήδη ενσωματωμένο σε μια διαφάνεια, μπορείτε εύκολα να προσεγγίσετε αυτό το αντικείμενο και να τροποποιήσετε τα δεδομένα του ως εξής:
-
-1. Φορτώστε μια παρουσίαση με το ενσωματωμένο αντικείμενο OLE δημιουργώντας ένα στιγμιότυπο της κλάσης [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation).
-2. Λάβετε την αναφορά της διαφάνειας μέσω του δείκτη της. 
-3. Πρόσβαση στο σχήμα [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe). Στο παράδειγμά μας, χρησιμοποιήσαμε το προηγούμενο δημιουργημένο PPTX που έχει ένα σχήμα στην πρώτη διαφάνεια. Στη συνέχεια *cast* (μετατρέπουμε) αυτό το αντικείμενο σε ένα [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Αυτό ήταν το επιθυμητό πλαίσιο αντικειμένου OLE που θέλουμε να προσεγγίσουμε.
-4. Μόλις το πλαίσιο αντικειμένου OLE προσεγγιστεί, μπορείτε να εκτελέσετε οποιαδήποτε λειτουργία επάνω του.
-5. Δημιουργήστε ένα αντικείμενο `Workbook` και προσεγγίστε τα δεδομένα OLE.
-6. Προσεγγίστε το επιθυμητό `Worksheet` και τροποποιήστε τα δεδομένα.
-7. Αποθηκεύστε το ενημερωμένο `Workbook` σε ροή.
-8. Αλλάξτε τα δεδομένα του αντικειμένου OLE από τη ροή.
-
-Στο παρακάτω παράδειγμα, ένα πλαίσιο αντικειμένου OLE (ένα αντικείμενο διαγράμματος Excel ενσωματωμένο σε διαφάνεια) προσεγγίζεται και τα δεδομένα του αρχείου του τροποποιούνται για την ενημέρωση των δεδομένων του διαγράμματος.
-
-```csharp 
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
+
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+### **Προσθήκη Συνδεδεμένων Πλαισίων OLE Αντικειμένων**
+
+Η υπερφόρτωση συνδεδεμένων του [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) δέχεται ένα αναγνωριστικό κλάσης OLE και τη διαδρομή προς το πηγαίο αρχείο. Εδώ, το `Excel.Sheet.12` προσδιορίζει ένα βιβλίο εργασίας Excel. Το παράδειγμα τοποθετεί ένα πλαίσιο 200 × 150 σημείων, 20 σημεία από την κορυφή και τα αριστερά άκρα της πρώτης διαφάνειας. Το βιβλίο εργασίας πρέπει να παραμένει προσβάσιμο στη αποθηκευμένη διαδρομή ώστε το PowerPoint να το ανοίξει.
+
+```csharp
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+## **Πρόσβαση σε Πλαίσια OLE Αντικειμένων**
+
+Χρησιμοποιήστε το [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) για να διαβάσετε το αρχείο που αποθηκεύεται σε ενσωματωμένο πλαίσιο OLE. Αυτό το παράδειγμα ελέγχει το πρώτο σχήμα στην πρώτη διαφάνεια και εκτυπώνει την επέκταση του αρχείου και τον αριθμό των bytes όταν τα ενσωματωμένα δεδομένα είναι διαθέσιμα.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // Λάβετε το πρώτο σχήμα ως πλαίσιο αντικειμένου OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Διαβάστε τα δεδομένα του αντικειμένου OLE ως αντικείμενο Workbook.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Τροποποιήστε τα δεδομένα του βιβλίου εργασίας.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Αλλάξτε τα δεδομένα του αντικειμένου πλαισίου OLE.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
+
+### **Πρόσβαση σε Ιδιότητες Συνδεδεμένων Πλαισίων OLE Αντικειμένων**
+
+Για ένα συνδεδεμένο πλαίσιο, το [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) είναι true και το [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) προσδιορίζει το πηγαίο αρχείο. Το παράδειγμα εκτυπώνει τη αποθηκευμένη διαδρομή για το πρώτο σχήμα στην πρώτη διαφάνεια. Μια παρουσίαση PPT μπορεί επίσης να αποθηκεύσει μια σχετική διαδρομή στο [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/), την οποία το παράδειγμα εκτυπώνει όταν είναι διαθέσιμη.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
+}
+```
+
+## **Αλλαγή Δεδομένων OLE Αντικειμένου**
+
+{{% alert color="info" title="Note" %}}
+Αυτό το παράδειγμα χρησιμοποιεί το [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) για να επεξεργαστεί το ενσωματωμένο βιβλίο εργασίας.
+{{% /alert %}}
+
+Το παράδειγμα αναμένει ένα ενσωματωμένο βιβλίο εργασίας XLSX στο πρώτο σχήμα στην πρώτη διαφάνεια. Ανοίγει το βιβλίο εργασίας από τη μνήμη, γράφει μια ετικέτα και τρεις τιμές στα κελιά E1:E4 του πρώτου φύλλου εργασίας, και αποθηκεύει το βιβλίο εργασίας ξανά στη μνήμη σε μορφή XLSX. Το [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) αντικαθιστά τα δεδομένα που αποθηκεύονται στο πλαίσιο ώστε τα επεξεργασμένα κελιά να είναι διαθέσιμα όταν ανοίξει το ενσωματωμένο βιβλίο εργασίας.
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Slides;
+using Aspose.Slides.DOM.Ole;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Ενσωμάτωση Άλλων Τύπων Αρχείων σε Διαφάνειες**
 
-Εκτός από διαγράμματα Excel, το Aspose.Slides for .NET σας επιτρέπει να ενσωματώσετε άλλα είδη αρχείων σε διαφάνειες. Για παράδειγμα, μπορείτε να εισάγετε αρχεία HTML, PDF και ZIP ως αντικείμενα. Όταν ένας χρήστης κάνει διπλό κλικ στο εισαχθέν αντικείμενο, ανοίγει αυτόματα στο αντίστοιχο πρόγραμμα, ή ο χρήστης ερωτάται να επιλέξει ένα κατάλληλο πρόγραμμα για το άνοιγμα του.
+Μπορείτε επίσης να ενσωματώσετε έγγραφα HTML, PDF και αρχεία ZIP. Αυτό το παράδειγμα χρησιμοποιεί το [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) για να τοποθετήσει ένα έγγραφο HTML και ένα αρχείο ZIP σε ξεχωριστά πλαίσια στην πρώτη διαφάνεια. Ορίζοντας το [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) σε `true` εμφανίζει κάθε αρχείο ως εικονίδιο που ο αναγνώστης μπορεί να διπλοκλικάρει για να ανοίξει σε μια σχετική εφαρμογή.
 
-Αυτός ο κώδικας C# δείχνει πώς να ενσωματώσετε HTML και ZIP σε μια διαφάνεια:
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Ορισμός Τύπων Αρχείων για Ενσωματωμένα Αντικείμενα**
 
-Κατά την εργασία με παρουσιάσεις, μπορεί να χρειαστεί να αντικαταστήσετε παλιά αντικείμενα OLE με νέα ή να αντικαταστήσετε ένα μη υποστηριζόμενο αντικείμενο OLE με ένα υποστηριζόμενο. Το Aspose.Slides for .NET σας επιτρέπει να ορίσετε τον τύπο αρχείου για ένα ενσωματωμένο αντικείμενο, επιτρέποντάς σας να ενημερώσετε τα δεδομένα του πλαισίου OLE ή την επέκτασή του.
+Η επέκταση στο [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) περιγράφει τη μορφή των παρεχόμενων bytes. Εάν το πρώτο σχήμα στην πρώτη διαφάνεια περιέχει ήδη ένα αρχείο ZIP με λανθασμένη επέκταση, χρησιμοποιήστε το [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) για να διορθώσετε τον τύπο του. Το παράδειγμα εκτυπώνει την τρέχουσα επέκταση και αποθηκεύει τα ίδια bytes του αρχείου με την επέκταση `zip`.
 
-Αυτός ο κώδικας C# δείχνει πώς να ορίσετε τον τύπο αρχείου για ένα ενσωματωμένο αντικείμενο OLE σε `zip`:
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Αλλάξτε τον τύπο αρχείου σε ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Ορισμός Εικόνων Εικονιδίων και Τίτλων για Ενσωματωμένα Αντικείμενα**
 
-Μετά την ενσωμάτωση ενός αντικειμένου OLE, προστίθεται αυτόματα μια προεπισκόπηση που αποτελείται από εικόνα εικονιδίου. Αυτή η προεπισκόπηση είναι αυτό που βλέπουν οι χρήστες πριν προσπελάσουν ή ανοίξουν το αντικείμενο OLE. Εάν θέλετε να χρησιμοποιήσετε μια συγκεκριμένη εικόνα και κείμενο ως στοιχεία στην προεπισκόπηση, μπορείτε να ορίσετε την εικόνα εικονιδίου και τον τίτλο χρησιμοποιώντας το Aspose.Slides for .NET.
+Για να προσαρμόσετε το εικονίδιο ενός ενσωματωμένου αντικειμένου, εκχωρήστε μια εικόνα από τη συλλογή εικόνων της παρουσίασης στο [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) και ορίστε τη λεζάντα με το [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/). Το παράδειγμα χρησιμοποιεί μια εικόνα PNG για το πρώτο σχήμα στην πρώτη διαφάνεια και ενεργοποιεί το [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) ώστε να εμφανίζει το εικονίδιο και τη λεζάντα.
 
-Αυτός ο κώδικας C# δείχνει πώς να ορίσετε την εικόνα εικονιδίου και τον τίτλο για ένα ενσωματωμένο αντικείμενο: 
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Προσθήκη εικόνας στους πόρους της παρουσίασης.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Ορισμός τίτλου και εικόνας για την προεπισκόπηση OLE.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Αποτροπή Αλλαγής Μεγέθους και Θέσης Πλαισίου OLE Object**
+## **Αποτροπή Αλλαγής Μεγέθους και Θέσης Πλαισίου OLE Αντικειμένου**
 
-Αφού προσθέσετε ένα συνδεδεμένο αντικείμενο OLE σε μια διαφάνεια παρουσίασης, όταν ανοίξετε την παρουσίαση στο PowerPoint, μπορεί να εμφανιστεί μήνυμα που σας ζητά να ενημερώσετε τους συνδέσμους. Κάνοντας κλικ στο κουμπί «Update Links» (Ενημέρωση Συνδέσμων) ενδέχεται να αλλάξει το μέγεθος και η θέση του πλαισίου αντικειμένου OLE, επειδή το PowerPoint ενημερώνει τα δεδομένα από το συνδεδεμένο αντικείμενο OLE και ανανεώνει την προεπισκόπηση του αντικειμένου. Για να αποτρέψετε το PowerPoint από την προτροπή ενημέρωσης των δεδομένων του αντικειμένου, ορίστε την ιδιότητα `UpdateAutomatic` της διεπαφής [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) σε `false`:
+Όταν το PowerPoint ενημερώνει την προεπισκόπηση ενός συνδεδεμένου αντικειμένου, το πλαίσιο μπορεί να μετακινηθεί ή να αλλάξει μέγεθος. Ορίστε το [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) σε `false` για να ζητήσετε χειροκίνητες ενημερώσεις για αυτόν τον σύνδεσμο. Το παράδειγμα εφαρμόζει αυτή τη ρύθμιση στο πρώτο σχήμα στην πρώτη διαφάνεια όταν πρόκειται για ένα συνδεδεμένο πλαίσιο OLE.
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Διατηρήστε το μέγεθος και τη θέση του πλαισίου αντικειμένου OLE όταν το PowerPoint ενημερώνει τη σύνδεση.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Εξαγωγή Ενσωματωμένων Αρχείων**
 
-Το Aspose.Slides for .NET σας επιτρέπει να εξάγετε τα αρχεία που είναι ενσωματωμένα σε διαφάνειες ως αντικείμενα OLE με τον εξής τρόπο:
+Διαβάστε το [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) για να εξαγάγετε τα αρχικά bytes και το [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) για να ονομάσετε το αποτέλεσμα. Αυτό το παράδειγμα σαρώει τα σχήματα ανώτερου επιπέδου στην πρώτη διαφάνεια, παραλείπει τα συνδεδεμένα αντικείμενα και γράφει κάθε ενσωματωμένο αρχείο στον τρέχοντα φάκελο. Ο δείκτης σχήματος διακρίνει αρχεία με την ίδια επέκταση.
 
-1. Δημιουργήστε ένα στιγμιότυπο της κλάσης [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) που περιέχει τα αντικείμενα OLE που σκοπεύετε να εξάγετε.
-2. Επαναλάβετε (διασχίστε) όλα τα σχήματα στην παρουσίαση και προσεγγίστε τα σχήματα [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).
-3. Προσεγγίστε τα δεδομένα των ενσωματωμένων αρχείων από τα πλαίσια αντικειμένων OLE και γράψτε τα στον δίσκο.
-
-Αυτός ο κώδικας C# δείχνει πώς να εξάγετε αρχεία ενσωματωμένα σε μια διαφάνεια ως αντικείμενα OLE:
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
 {
-    ISlide slide = presentation.Slides[0];
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **Λίστα Ενσωματωμένων και Συνδεδεμένων OLE Αντικειμένων**
+
+Η ιδιότητα [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) προσδιορίζει τον τύπο αντικειμένου OLE που σχετίζεται με μια εφαρμογή. Για παράδειγμα, το `Word.Document.12` προσδιορίζει ένα έγγραφο Word. Η επέκταση του ενσωματωμένου αρχείου είναι μια ξεχωριστή τιμή. Το ProgID από μόνο του δεν μπορεί να επιβεβαιώσει τη μορφή ή την εγκυρότητα των αποθηκευμένων δεδομένων.
+
+Το παράδειγμα σαρώει κάθε διαφάνεια στο `sample.pptx` και ακολουθεί το [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) σε ενσωματωμένες ομάδες. Για κάθε [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/), εκτυπώνει τον αριθμό της διαφάνειας, το [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), το [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/), και το αρχικό ProgID. Ένα άγνωστο ProgID εμφανίζεται όπως είναι αποθηκευμένο. Ένα κενό ProgID αφήνει κενό το τελευταίο πεδίο. Το παράδειγμα διαβάζει μόνο μεταδεδομένα, χωρίς εξαγωγή, άνοιγμα ή ενεργοποίηση του περιεχομένου OLE.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -367,20 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **Συχνές Ερωτήσεις**
 
-**Θα αποδοθεί το περιεχόμενο OLE κατά την εξαγωγή των διαφανειών σε PDF/εικόνες;**
+**Τι εμφανίζεται όταν εξάγω ένα αντικείμενο OLE σε PDF ή σε εικόνα;**
 
-Αυτό που είναι ορατό στη διαφάνεια αποδίδεται—το εικονίδιο/εικόνα αντικατάστασης (προεπισκόπηση). Το «ζωντανό» περιεχόμενο OLE δεν εκτελείται κατά την απόδοση. Εάν χρειάζεται, ορίστε τη δική σας εικόνα προεπισκόπης για να εξασφαλίσετε την αναμενόμενη εμφάνιση στο εξαχθέν PDF.
+Η εξαγωγή εμφανίζει το εικονίδιο ή την εικόνα προεπισκόπησης που είναι ορατή στη διαφάνεια. Για να ελέγξετε την εμφάνισή του, ορίστε μια προσαρμοσμένη προεπισκόπηση πριν την εξαγωγή. Για να συμπεριλάβετε το ενσωματωμένο αρχείο ως συνημμένο PDF, ενεργοποιήστε το [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/). Αυτή η επιλογή είναι απενεργοποιημένη από προεπιλογή. Δείτε το [Preserve Embedded OLE Files as PDF Attachments](/slides/el/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Για να διατηρήσετε επίσης το ενσωματωμένο αρχείο ως συνημμένο PDF, ορίστε το [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) σε `true`. Αυτή η επιλογή είναι απενεργοποιημένη εξ ορισμού. Για ένα παράδειγμα και οδηγίες ελέγχου του συνημμένου, δείτε [Preserve Embedded OLE Files as PDF Attachments](/slides/el/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Πώς μπορώ να αποτρέψω τυχαίες αλλαγές σε ένα πλαίσιο OLE στο PowerPoint;**
 
-**Πώς μπορώ να κλειδώσω ένα αντικείμενο OLE σε μια διαφάνεια ώστε οι χρήστες να μην μπορούν να το μετακινήσουν/επεξεργαστούν στο PowerPoint;**
+Εφαρμόστε [shape-level locks](/slides/el/net/applying-protection-to-presentation/) για να περιορίσετε ενέργειες όπως η μετακίνηση ή η αλλαγή μεγέθους του πλαισίου.
 
-Κλειδώστε το σχήμα: Το Aspose.Slides παρέχει [shape-level locks](/slides/el/net/applying-protection-to-presentation/). Αυτό δεν είναι κρυπτογράφηση, αλλά εμποδίζει αποτελεσματικά τυχαίες επεμβάσεις και μετακινήσεις.
+**Γιατί ένα συνδεδεμένο αντικείμενο Excel μετακινείται ή αλλάζει μέγεθος όταν ανοίγω την παρουσίαση;**
 
-**Γιατί ένα συνδεδεμένο αντικείμενο Excel «πηδά» ή αλλάζει μέγεθος όταν ανοίγω την παρουσίαση;**
+Το PowerPoint μπορεί να ενημερώσει την προεπισκόπηση χρησιμοποιώντας τις διαστάσεις της περιοχής του συνδεδεμένου φύλλου εργασίας. Για να διατηρηθούν οι διαστάσεις σταθερές, προσαρμόστε το πλαίσιο στην περιοχή ή κλιμακώστε την περιοχή σε ένα σταθερό πλαίσιο και παρέχετε μια ταιριαστή προεπισκόπηση. Δείτε το [Working Solution for Worksheet Resizing](/slides/el/net/working-solution-for-worksheet-resizing/).
 
-Το PowerPoint μπορεί να ανανεώσει την προεπισκόπηση του συνδεδεμένου OLE. Για σταθερή εμφάνιση, ακολουθήστε τις πρακτικές του [Working Solution for Worksheet Resizing](/slides/el/net/working-solution-for-worksheet-resizing/)—είτε να προσαρμόσετε το πλαίσιο στο εύρος, είτε να κλιμακώσετε το εύρος σε ένα σταθερό πλαίσιο και να ορίσετε κατάλληλη εικόνα αντικατάστασης.
+**Μπορεί μια παρουσίαση PPTX να αποθηκεύσει σχετική διαδρομή για ένα συνδεδεμένο αντικείμενο OLE;**
 
-**Θα διατηρηθούν οι σχετικές διαδρομές για συνδεδεμένα αντικείμενα OLE στη μορφή PPTX;**
-
-Στο PPTX, οι πληροφορίες «σχετική διαδρομή» δεν είναι διαθέσιμες—υπάρχει μόνο η πλήρης διαδρομή. Οι σχετικές διαδρομές υπάρχουν μόνο στην παλαιότερη μορφή PPT. Για φορητότητα, προτιμήστε αξιόπιστες απόλυτες διαδρομές/προσβάσιμα URIs ή ενσωμάτωση.
+Η σχετική διαδρομή είναι διαθέσιμη μόνο στην παλαιότερη μορφή PPT. Για PPTX, χρησιμοποιήστε πλήρη διαδρομή που οι αποδέκτες μπορούν να προσπελάσουν ή ενσωματώστε το αρχείο στην παρουσίαση.

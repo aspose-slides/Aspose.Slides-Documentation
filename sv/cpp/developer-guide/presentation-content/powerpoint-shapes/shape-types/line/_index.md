@@ -7,7 +7,7 @@ url: /sv/cpp/line/
 keywords:
 - linje
 - skapa linje
-- lägg till linje
+- lägga till linje
 - enkel linje
 - konfigurera linje
 - anpassa linje
@@ -17,51 +17,141 @@ keywords:
 - presentation
 - C++
 - Aspose.Slides
-description: "Lär dig att manipulera linjeformat i PowerPoint-presentationer med Aspose.Slides för C++. Upptäck egenskaper, metoder och exempel."
+description: "Lägg till horisontella linjer och pilar i PowerPoint‑bilder i C++ med Aspose.Slides för C++. Anpassa linjebredd, streckmönster, färger och pilspetsar."
 ---
 ## **Översikt**
 
-Aspose.Slides gör det möjligt att programatiskt lägga till linjeformer i PowerPoint‑bilder. Den här artikeln visar hur du skapar en enkel linje och hur du anpassar en linje så att den visas som en pil.
-
-Du kommer att lära dig hur du lägger till en linjeform på en bild, justerar dess visuella utseende och sparar den uppdaterade presentationen. Exemplen fokuserar på praktiska inställningar för linjeformatering såsom stil, bredd, streckmönster, pilspetsalternativ och fyllningsfärg.
+Aspose.Slides for C++ låter dig rita linjer på PowerPoint‑bilder och formatera dem i C++. Exemplen nedan använder samma horisontella linje för att visa hur dess position och längd ställs in samt hur dess linjeföring och pilspetsar ändrar dess utseende.
 
 ## **Skapa en enkel linje**
-För att lägga till en enkel linje på en vald bild i presentationen, följ stegen nedan:
 
-- Skapa en instans av [Presentation-klass](https://reference.aspose.com/slides/sv/cpp/aspose.slides/presentation/).
-- Hämta referensen till en bild genom att använda dess Index.
-- Lägg till en AutoShape av typ Line med hjälp av [AddAutoShape](https://reference.aspose.com/slides/sv/cpp/aspose.slides/ishapecollection/addautoshape/)-metoden som exponeras av Shapes‑objektet.
-- Skriv den ändrade presentationen som en PPTX‑fil.
+Använd [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) med [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) för att rita en linje på den första bilden. Linjen börjar 50 punkter från vänster kant och 150 punkter från toppen. En bredd på 300 punkter och en höjd på noll får den att sträcka sig horisontellt åt höger.
 
-I exemplet nedan har vi lagt till en linje på den första bilden i presentationen.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
 ## **Skapa en pilformad linje**
-Aspose.Slides för C++ låter även utvecklare konfigurera vissa egenskaper hos linjen för att göra den mer attraktiv. Låt oss konfigurera några egenskaper så att linjen ser ut som en pil. Följ stegen nedan:
 
-- Skapa en instans av [Presentation-klass](https://reference.aspose.com/slides/sv/cpp/aspose.slides/presentation/).
-- Hämta referensen till en bild genom att använda dess Index.
-- Lägg till en AutoShape av typ Line med hjälp av AddAutoShape‑metoden som exponeras av Shapes‑objektet.
-- Ställ in Linjestilen till en av de stilar som erbjuds av Aspose.Slides för C++.
-- Ställ in bredden på linjen.
-- Ställ in [Dash Style](https://reference.aspose.com/slides/sv/cpp/aspose.slides/linedashstyle/)-egenskapen för linjen till en av de stilar som erbjuds av Aspose.Slides för C++.
-- Ställ in [Arrow Head Style](https://reference.aspose.com/slides/sv/cpp/aspose.slides/lineformat/)- och längd för startpunkten på linjen.
-- Ställ in Arrow Head Style och längd för slutpunkten på linjen.
-- Skriv den ändrade presentationen som en PPTX‑fil.
+Använd [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) för att stilisera linjen och sätta dess ändpunkter oberoende. I det här exemplet markerar en kort oval den vänstra änden och en lång triangulär pilspets pekar åt höger. Den vinbruna linjeföringen är 10 punkter bred, med ett tjockt streck mellan två tunna streck och ett upprepande streck‑punkt‑mönster.
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
 
-## **FAQ**
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-**Kan jag konvertera en vanlig linje till en anslutning så att den “snäpper” till former?**
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-Nej. En vanlig linje (en [AutoShape](https://reference.aspose.com/slides/sv/cpp/aspose.slides/autoshape/) av typ [Line](https://reference.aspose.com/slides/sv/cpp/aspose.slides/shapetype/)) blir inte automatiskt en anslutning. Använd den dedikerade [Connector](https://reference.aspose.com/slides/sv/cpp/aspose.slides/connector/)-typen och de [tillhörande API:erna](/slides/sv/cpp/connector/) för anslutningar.
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
 
-**Vad gör jag om en linjes egenskaper ärvs från temat och det är svårt att avgöra de slutgiltiga värdena?**
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
 
-[Läs de effektiva egenskaperna](/slides/sv/cpp/shape-effective-properties/) via gränssnitten [ILineFormatEffectiveData](https://reference.aspose.com/slides/sv/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/sv/cpp/aspose.slides/ilinefillformateffectivedata/) — dessa tar redan hänsyn till arv och temastilar.
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
 
-**Kan jag låsa en linje mot redigering (flytt, storleksändring)?**
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
 
-Ja. Shapes‑objekt erbjuder [lock‑objekt](https://reference.aspose.com/slides/sv/cpp/aspose.slides/autoshape/get_autoshapelock/) som låter dig [förbjuda redigeringsåtgärder](/slides/sv/cpp/applying-protection-to-presentation/).
+## **Jämför bredd på pilspetsar**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) anger linjens tjocklek i punkter. Vid varje ände bestämmer pilspetsens stil formen, längden anger dess storlek längs linjen och bredden anger dess storlek tvärs över linjen. [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) och [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) tar var för sig en fördefinierad relativ storlek från [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` eller `Wide`. Välj en synlig pilspetsstil vid varje ände du vill formatera. Med `None` har breddinställningen ingen synlig effekt på den änden.
+
+Det här exemplet ritar fyra linjer på 6 punkter med triangulära pilspetsar av medellängd. Endast pilspetsarnas bredd förändras. Den sista linjen kombinerar en smal startpilspets med en bred slutpilspets.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+Från toppen till botten visar PowerPoint två smala pilspetsar, två medelstora pilspetsar, två breda pilspetsar samt en smal vänsterpilspets ihopparad med en bred högerpilspets.
+
+![Fyra horisontella linjer med lika tjocklek men olika start- och slutpilspetsbredder](arrowhead-widths.png)
+
+## **Vanliga frågor**
+
+**Hur kan jag få en linje att förbli fäst vid former när de flyttas?**
+
+Använd en [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) och [fäst dess ändpunkter till formerna](/slides/sv/cpp/connector/). En enkel linje förblir på plats när formerna flyttas.
+
+**Hur kan jag läsa linjens formatering som PowerPoint visar när en linje ärver temainställningar?**
+
+Läs de [effektiva egenskaperna](/slides/sv/cpp/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) ger dig de lösta linjeföringsinställningarna, och [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) ger dig de lösta fyllningsinställningarna.
+
+**Kan jag förhindra att användare flyttar eller ändrar storlek på en linje?**
+
+Ja. Använd [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) för att [låsa rörelse, storleksändring eller båda](/slides/sv/cpp/applying-protection-to-presentation/).

@@ -3,7 +3,9 @@ title: Vonal alakzatok hozzáadása a prezentációkhoz Java-ban
 linktitle: Vonal
 type: docs
 weight: 50
-url: /hu/java/Line/
+url: /hu/java/line/
+aliases:
+  - /hu/java/Line/
 keywords:
 - vonal
 - vonal létrehozása
@@ -17,98 +19,114 @@ keywords:
 - prezentáció
 - Java
 - Aspose.Slides
-description: "Ismerje meg, hogyan kezelheti a vonalformázást PowerPoint prezentációkban az Aspose.Slides for Java segítségével. Fedezze fel a tulajdonságokat, metódusokat és példákat."
+description: "Vízszintes vonalakat és nyilakat adjon hozzá a PowerPoint diákhoz Java-ban az Aspose.Slides for Java segítségével. Testreszabhatja a vonalvastagságot, a szaggatott mintákat, a színeket és a nyílfejeket."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides lehetővé teszi, hogy programozottan vonal alakzatokat adjunk hozzá a PowerPoint diákhoz. Ez a cikk bemutatja, hogyan hozhatunk létre egyszerű vonalat, és hogyan testreszabhatjuk a vonalat, hogy nyílként jelenjen meg.
-
-Megtanulja, hogyan adjon hozzá vonal alakzatot egy diára, állítsa be a megjelenését, és mentse el a frissített bemutatót. A példák a gyakorlati vonalformázási beállításokra összpontosítanak, mint a stílus, szélesség, szaggatott minta, nyílfej beállítások és a kitöltőszín.
+Az Aspose.Slides for Java lehetővé teszi, hogy vonalakat rajzoljunk PowerPoint diákkra, és formázzuk őket Java-ban. Az alábbi példák ugyanazt a vízszintes vonalat használják annak bemutatására, hogyan állítható be a pozíciója és hossza, valamint hogyan változtatja meg megjelenését a vonalstílus és a nyílfejek.
 
 ## **Egyszerű vonal létrehozása**
 
-Egyszerű egyenes vonal hozzáadásához a bemutató kiválasztott diájához, kövesse az alábbi lépéseket:
-
-- Hozzon létre egy példányt a [Presentation](https://reference.aspose.com/slides/hu/java/com.aspose.slides/Presentation) osztályból.
-- Szerezze be a dia hivatkozását az Index használatával.
-- Adjon hozzá egy Line típusú AutoShape-et a [addAutoShape](https://reference.aspose.com/slides/hu/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) metódussal, amelyet az [IShapeCollection](https://reference.aspose.com/slides/hu/java/com.aspose.slides/IShapeCollection) objektum biztosít.
-- Írja ki a módosított bemutatót PPTX fájlként.
-
-Az alábbi példában egy vonalat adtunk hozzá a bemutató első diájához.
+Használja a [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) metódust a [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) típussal az első dián való vonalrajzoláshoz. A vonal 50 ponttal balról és 150 ponttal felülről indul. A 300 pont szélesség és a nulla magasság miatt vízszintesen jobbra nyúlik.
 
 ```java
-// Példányosítsa a PresentationEx osztályt, amely a PPTX fájlt képviseli
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Az első diát lekéri
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Adjunk hozzá egy vonal típusú AutoShape-et
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Írja a PPTX fájlt a lemezre
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Nyíllal rendelkező vonal létrehozása**
+## **Nyíllal ellátott vonal létrehozása**
 
-Az Aspose.Slides for Java is lehetővé teszi a fejlesztők számára, hogy néhány vonal tulajdonságát úgy állítsák be, hogy vonzóbb legyen. Próbáljuk meg beállítani néhány vonal tulajdonságát, hogy nyílnak látszanak. Kövesse az alábbi lépéseket:
-
-- Hozzon létre egy példányt a [Presentation](https://reference.aspose.com/slides/hu/java/com.aspose.slides/Presentation) osztályból.
-- Szerezze be a dia hivatkozását az Index használatával.
-- Adjon hozzá egy Line típusú AutoShape-et a [addAutoShape](https://reference.aspose.com/slides/hu/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) metódussal, amelyet az [IShapeCollection](https://reference.aspose.com/slides/hu/java/com.aspose.slides/IShapeCollection) objektum biztosít.
-- Állítsa be a [Line Style](https://reference.aspose.com/slides/hu/java/com.aspose.slides/LineStyle) egyet az Aspose.Slides for Java által kínált stílusok közül.
-- Állítsa be a vonal szélességét.
-- Állítsa be a vonal [Dash Style](https://reference.aspose.com/slides/hu/java/com.aspose.slides/LineDashStyle) egyet az Aspose.Slides for Java által kínált stílusok közül.
-- Állítsa be a vonal kezdő pontjának [Arrow Head Style](https://reference.aspose.com/slides/hu/java/com.aspose.slides/LineArrowheadStyle) és [Length](https://reference.aspose.com/slides/hu/java/com.aspose.slides/LineArrowheadLength) értékét.
-- Állítsa be a vonal végpontjának [Arrow Head Style](https://reference.aspose.com/slides/hu/java/com.aspose.slides/LineArrowheadStyle) és [Length](https://reference.aspose.com/slides/hu/java/com.aspose.slides/LineArrowheadLength) értékét.
-- Írja ki a módosított bemutatót PPTX fájlként.
+Használja a [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) metódust a vonal stílusának beállításához, valamint a végpontok önálló meghatározásához. Ebben a példában egy rövid ovális jelöli a bal végét, míg egy hosszú háromszög alakú nyílfej a jobbra mutat. A gesztenyebarna vonal 10 pont széles, vastag csíkkal két vékony csík között, és ismétlődő szaggatott‑pontozott mintával.
 
 ```java
-// Példányosítsa a PresentationEx osztályt, amely a PPTX fájlt képviseli
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Az első diát lekéri
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Adjunk hozzá egy vonal típusú AutoShape-et
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Alkalmazzon némi formázást a vonalon
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Írja a PPTX fájlt a lemezre
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **Nyílfej szélességek összehasonlítása**
+
+A [setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) pontban állítja be a vonal vastagságát. Minden végén a nyílfej stílusa határozza meg az alakot, a hossza a vonalon mért méretét, a szélessége pedig a vonal keresztirányú méretét. A [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) és a [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) egy előre definiált relatív méretet vesznek a [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/) típusból: `Narrow`, `Medium` vagy `Wide`. Válasszon látható nyílfej stílust mindkét végén, amelyet formázni szeretne. A `None` értéknél a szélesség beállítás nem lesz látható az adott végén.
+
+Ez a példa négy, 6 pont vastag vonalat rajzol közepes hosszú háromszög nyílfejekkel. Csak a nyílfej szélességek változnak. Az utolsó vonal egy keskeny kezdő nyílfejet kombinál egy széles befejező nyílfejjel.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Felülről lefelé a PowerPoint két keskeny nyílfejet, két közepes nyílfejet, két széles nyílfejet, valamint egy balra mutató keskeny nyílfejet párosítva egy jobbra mutató széles nyílfejjel jelenít meg.
+
+![Négy egyenlő vastagságú vízszintes vonal különböző kezdő és befejező nyílfej szélességekkel](arrowhead-widths.png)
 
 ## **GYIK**
 
-**Átalakíthatom a szokásos vonalat csatlakozóvá, hogy "rögzítse" a alakzatokhoz?**
+**Hogyan tarthatom a vonalat a formákhoz rögzítve, amikor azok mozognak?**
 
-Nem. Egy szokásos vonal (egy [AutoShape](https://reference.aspose.com/slides/hu/java/com.aspose.slides/autoshape/) típusú [Line](https://reference.aspose.com/slides/hu/java/com.aspose.slides/shapetype/)) nem válik automatikusan csatlakozóvá. Ahhoz, hogy rögzítse az alakzatokhoz, használja a dedikált [Connector](https://reference.aspose.com/slides/hu/java/com.aspose.slides/connector/) típust és a [corresponding APIs](/slides/hu/java/connector/) csatlakozásokhoz.
+Használjon egy [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) objektumot, és [csatolja végpontjait a formákhoz](/slides/hu/java/connector/). Egy egyszerű vonal a formák mozgása közben is a helyén marad.
 
-**Mit tegyek, ha egy vonal tulajdonságai a témából örököltek, és nehéz meghatározni a végső értékeket?**
+**Hogyan olvashatom ki a PowerPoint által megjelenített vonalformázást, amikor a vonal örökli a téma beállításait?**
 
-Olvassa el az [Olvassa el a tényleges tulajdonságokat](/slides/hu/java/shape-effective-properties/) a [ILineFormatEffectiveData](https://reference.aspose.com/slides/hu/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hu/java/com.aspose.slides/ilinefillformateffectivedata/) interfészeken keresztül – ezek már figyelembe veszik az öröklődést és a téma stílusát.
+Olvassa el a [hatékony tulajdonságokat](/slides/hu/java/shape-effective-properties/). Az [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) a feloldott vonalstílus beállításokat adja meg, az [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) pedig a feloldott kitöltési beállításokat.
 
-**Zárolhatom a vonalat a szerkesztés (mozgatás, átméretezés) ellen?**
+**Megakadályozhatom, hogy a felhasználók elmozdítsák vagy átméretezzék a vonalat?**
 
-Igen. Az alakzatok [lock objects](https://reference.aspose.com/slides/hu/java/com.aspose.slides/autoshape/#getAutoShapeLock--) objektumot biztosítanak, amelyek lehetővé teszik a [disallow editing operations](/slides/hu/java/applying-protection-to-presentation/) tiltását.
+Igen. Használja a [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) metódust a [mozgás, átméretezés vagy mindkettő zárolásához](/slides/hu/java/applying-protection-to-presentation/).

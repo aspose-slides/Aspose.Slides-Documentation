@@ -1,9 +1,11 @@
 ---
-title: Thêm Các Hình Dạng Đường Vào Bản Trình Chiếu trong PHP
+title: Thêm Hình Dáng Đường Vào Bản Trình Chiếu trong PHP
 linktitle: Đường
 type: docs
 weight: 50
-url: /vi/php-java/Line/
+url: /vi/php-java/line/
+aliases:
+  - /vi/php-java/Line/
 keywords:
 - đường
 - tạo đường
@@ -11,99 +13,135 @@ keywords:
 - đường thẳng
 - cấu hình đường
 - tùy chỉnh đường
-- kiểu gạch
+- kiểu gạch nối
 - đầu mũi tên
 - PowerPoint
 - bản trình chiếu
 - PHP
 - Aspose.Slides
-description: "Tìm hiểu cách thao tác định dạng đường trong bản trình chiếu PowerPoint với Aspose.Slides cho PHP qua Java. Khám phá các thuộc tính, phương thức và ví dụ."
+description: "Thêm các đường ngang và mũi tên vào các slide PowerPoint trong PHP bằng Aspose.Slides cho PHP thông qua Java. Tùy chỉnh độ rộng đường, mẫu gạch, màu sắc và đầu mũi tên."
 ---
 ## **Tổng quan**
 
-Aspose.Slides cho phép bạn thêm các hình dạng đường vào các slide PowerPoint một cách lập trình. Bài viết này cho thấy cách tạo một đường đơn giản và cách tùy chỉnh một đường sao cho nó hiển thị như một mũi tên.
+Aspose.Slides cho PHP thông qua Java cho phép bạn vẽ các đường trên các slide PowerPoint và định dạng chúng trong PHP. Các ví dụ dưới đây sử dụng cùng một đường ngang để hiển thị cách đặt vị trí và độ dài của nó và cách nét vẽ và mũi tên thay đổi giao diện.
 
-Bạn sẽ học cách thêm một hình dạng đường vào slide, điều chỉnh giao diện hiển thị của nó và lưu bản trình chiếu đã cập nhật. Các ví dụ tập trung vào các cài đặt định dạng đường thực tiễn như kiểu, độ rộng, mẫu gạch, tùy chọn đầu mũi tên và màu nền.
+## **Tạo một Đường Thẳng Đơn**
 
-## **Tạo một Đường Thẳng Thuần**
-
-Để thêm một đường thẳng đơn giản vào slide đã chọn của bản trình chiếu, vui lòng làm theo các bước dưới đây:
-
-- Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/php-java/aspose.slides/Presentation) .
-- Lấy tham chiếu của một slide bằng cách sử dụng chỉ số Index của nó.
-- Thêm một AutoShape loại Line bằng phương pháp [addAutoShape](https://reference.aspose.com/slides/vi/php-java/aspose.slides/shapecollection/#addAutoShape) được cung cấp bởi đối tượng [ShapeCollection](https://reference.aspose.com/slides/vi/php-java/aspose.slides/shapecollection/) .
-- Ghi bản trình chiếu đã sửa đổi thành tệp PPTX.
-
-Trong ví dụ dưới đây, chúng tôi đã thêm một đường vào slide đầu tiên của bản trình chiếu.
+Sử dụng [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) với [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) để vẽ một đường trên slide đầu tiên. Đường bắt đầu cách mép trái 50 điểm và cách mép trên 150 điểm. Chiều rộng 300 điểm và chiều cao bằng không khiến nó kéo dài ngang sang phải.
 
 ```php
-  # Tạo thể hiện lớp PresentationEx đại diện cho tệp PPTX
-  $pres = new Presentation();
-  try {
-    # Lấy slide đầu tiên
-    $sld = $pres->getSlides()->get_Item(0);
-    # Thêm AutoShape kiểu line
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Ghi tệp PPTX ra đĩa
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **Tạo một Đường Dạng Mũi Tên**
+## **Tạo Đường Dạng Mũi Tên**
 
-Aspose.Slides for PHP via Java cũng cho phép các nhà phát triển cấu hình một số thuộc tính của đường để làm cho nó trông hấp dẫn hơn. Hãy thử cấu hình một vài thuộc tính của đường để nó trông như một mũi tên. Vui lòng làm theo các bước dưới đây để thực hiện:
-
-- Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/vi/php-java/aspose.slides/Presentation) .
-- Lấy tham chiếu của một slide bằng cách sử dụng chỉ số Index của nó.
-- Thêm một AutoShape loại Line bằng phương pháp [addAutoShape](https://reference.aspose.com/slides/vi/php-java/aspose.slides/shapecollection/#addAutoShape) được cung cấp bởi đối tượng [ShapeCollection](https://reference.aspose.com/slides/vi/php-java/aspose.slides/shapecollection/) .
-- Đặt [Line Style](https://reference.aspose.com/slides/vi/php-java/aspose.slides/LineStyle) thành một trong các kiểu được Aspose.Slides for PHP via Java cung cấp.
-- Đặt độ rộng (Width) của đường.
-- Đặt [Dash Style](https://reference.aspose.com/slides/vi/php-java/aspose.slides/LineDashStyle) của đường thành một trong các kiểu được Aspose.Slides for PHP via Java cung cấp.
-- Đặt [Arrow Head Style](https://reference.aspose.com/slides/vi/php-java/aspose.slides/LineArrowheadStyle) và [Length](https://reference.aspose.com/slides/vi/php-java/aspose.slides/LineArrowheadLength) của điểm bắt đầu của đường.
-- Đặt [Arrow Head Style](https://reference.aspose.com/slides/vi/php-java/aspose.slides/LineArrowheadStyle) và [Length](https://reference.aspose.com/slides/vi/php-java/aspose.slides/LineArrowheadLength) của điểm kết thúc của đường.
-- Ghi bản trình chiếu đã sửa đổi thành tệp PPTX.
+Sử dụng [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) để định dạng đường và đặt các điểm cuối một cách độc lập. Trong ví dụ này, một hình bầu dục ngắn đánh dấu đầu bên trái và một mũi tên tam giác dài chỉ về phía bên phải. Nét vẽ màu nâu sẫm có độ rộng 10 điểm, với một sọc dày nằm giữa hai sọc mỏng và một mẫu gạch‑chấm lặp lại.
 
 ```php
-  # Tạo thể hiện lớp PresentationEx đại diện cho tệp PPTX
-  $pres = new Presentation();
-  try {
-    # Lấy slide đầu tiên
-    $sld = $pres->getSlides()->get_Item(0);
-    # Thêm AutoShape kiểu line
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Áp dụng một số định dạng cho đường
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # Ghi tệp PPTX ra đĩa
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
+
+## **So sánh Độ rộng Mũi tên**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) thiết lập độ dày của đường tính bằng điểm. Ở mỗi đầu, kiểu mũi tên xác định hình dạng, độ dài đặt kích thước dọc theo đường, và độ rộng đặt kích thước ngang qua đường. [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) và [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) mỗi cái nhận một kích thước tương đối được định sẵn từ [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, hoặc `Wide`. Chọn một kiểu mũi tên có thể nhìn thấy ở mỗi đầu mà bạn muốn định dạng. Với `None`, cài đặt độ rộng không có hiệu ứng hiển thị ở đầu đó.
+
+Ví dụ này vẽ bốn đường 6 điểm với mũi tên tam giác độ dài trung bình. Chỉ độ rộng của mũi tên thay đổi. Đường cuối cùng kết hợp mũi tên bắt đầu hẹp với một mũi tên kết thúc rộng.
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Từ trên xuống dưới, PowerPoint hiển thị hai mũi tên hẹp, hai mũi tên trung bình, hai mũi tên rộng, và một mũi tên trái hẹp kết hợp với một mũi tên phải rộng.
+
+![Bốn đường ngang có độ dày bằng nhau với độ rộng mũi tên bắt đầu và kết thúc khác nhau](arrowhead-widths.png)
 
 ## **Câu hỏi thường gặp**
 
-**Tôi có thể chuyển một đường thường thành connector để nó “bắt” vào các hình dạng không?**
+**Làm thế nào để tôi làm cho một đường vẫn gắn vào các hình khi chúng di chuyển?**
 
-Không. Một đường thường (một [AutoShape](https://reference.aspose.com/slides/vi/php-java/aspose.slides/autoshape/) loại [Line](https://reference.aspose.com/slides/vi/php-java/aspose.slides/shapetype/)) không tự động trở thành connector. Để làm cho nó bắt vào các hình dạng, hãy sử dụng loại [Connector](https://reference.aspose.com/slides/vi/php-java/aspose.slides/connector/) chuyên biệt và các [corresponding APIs](/slides/vi/php-java/connector/) cho việc kết nối.
+Sử dụng [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) và [gắn các điểm cuối của nó vào các hình](/slides/vi/php-java/connector/). Một đường thẳng đơn sẽ giữ nguyên vị trí khi các hình di chuyển.
 
-**Nếu các thuộc tính của một đường được kế thừa từ chủ đề và khó xác định giá trị cuối cùng, tôi nên làm gì?**
+**Làm sao tôi có thể đọc định dạng đường mà PowerPoint hiển thị khi một đường kế thừa cài đặt chủ đề?**
 
-[Đọc các thuộc tính hiệu quả](/slides/vi/php-java/shape-effective-properties/) qua `LineFormatEffectiveData`/`LineFillFormatEffectiveData` — các giá trị này đã tính đến việc kế thừa và kiểu chủ đề.
+Đọc [các thuộc tính thực tế](/slides/vi/php-java/shape-effective-properties/). Gọi [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) trên định dạng đường để đọc các cài đặt nét đã được giải quyết, sau đó đọc định dạng tô màu của nó để lấy các cài đặt tô màu đã được giải quyết.
 
-**Tôi có thể khóa một đường để ngăn chỉnh sửa (di chuyển, thay đổi kích thước) không?**
+**Tôi có thể ngăn người dùng di chuyển hoặc thay đổi kích thước một đường không?**
 
-Có. Các shape cung cấp [lock objects](https://reference.aspose.com/slides/vi/php-java/aspose.slides/autoshape/getautoshapelock/) cho phép bạn ngăn các thao tác chỉnh sửa.
+Có. Sử dụng [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) để [khóa việc di chuyển, thay đổi kích thước, hoặc cả hai](/slides/vi/php-java/applying-protection-to-presentation/).

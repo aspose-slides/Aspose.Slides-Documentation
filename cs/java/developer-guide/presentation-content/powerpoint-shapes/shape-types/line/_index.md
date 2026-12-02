@@ -1,114 +1,132 @@
 ---
-title: Přidání čárových tvarů do prezentací v Javě
+title: Přidat tvary čar do prezentací v Javě
 linktitle: Čára
 type: docs
 weight: 50
-url: /cs/java/Line/
+url: /cs/java/line/
+aliases:
+  - /cs/java/Line/
 keywords:
 - čára
 - vytvořit čáru
 - přidat čáru
 - jednoduchá čára
-- nastavit čáru
+- konfigurovat čáru
 - přizpůsobit čáru
-- čárkový styl
-- šipková hlava
+- styl čerchování
+- šipka
 - PowerPoint
 - prezentace
 - Java
 - Aspose.Slides
-description: "Naučte se manipulovat s formátováním čar v prezentacích PowerPoint pomocí Aspose.Slides pro Java. Objevte vlastnosti, metody a příklady."
+description: "Přidejte vodorovné čáry a šipky do snímků PowerPoint v Javě pomocí Aspose.Slides for Java. Přizpůsobte šířku čáry, vzory čerchování, barvy a šípky."
 ---
 ## **Přehled**
 
-Aspose.Slides vám umožňuje programově přidávat čárové tvary do snímků PowerPoint. Tento článek ukazuje, jak vytvořit jednoduchou čáru a jak ji upravit tak, aby vypadala jako šipka.
-
-Dozvíte se, jak přidat čárový tvar do snímku, upravit jeho vizuální vzhled a uložit aktualizovanou prezentaci. Příklady se zaměřují na praktické nastavení formátování čáry, jako je styl, šířka, čárkový vzor, možnosti špiček šipek a barva výplně.
+Aspose.Slides for Java umožňuje kreslit čáry na snímcích PowerPoint a formátovat je v jazyce Java. Níže uvedené příklady používají stejnou vodorovnou čáru k ukázce, jak se nastavuje její poloha a délka a jak její tah a šipky mění vzhled.
 
 ## **Vytvoření jednoduché čáry**
 
-Chcete-li přidat jednoduchou čáru do vybraného snímku prezentace, postupujte podle níže uvedených kroků:
-
-- Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/java/com.aspose.slides/Presentation).
-- Získejte referenci na snímek pomocí jeho indexu.
-- Přidejte AutoShape typu Line pomocí metody [addAutoShape](https://reference.aspose.com/slides/cs/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) exposované objektem [IShapeCollection](https://reference.aspose.com/slides/cs/java/com.aspose.slides/IShapeCollection).
-- Uložte upravenou prezentaci jako soubor PPTX.
-
-V níže uvedeném příkladu jsme přidali čáru do prvního snímku prezentace.
+Použijte [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) s [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) k nakreslení čáry na první snímek. Čára začíná 50 bodů od levého okraje a 150 bodů od horního okraje. Šířka 300 bodů a výška nula způsobí, že se rozprostře vodorovně doprava.
 
 ```java
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Získejte první snímek
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Přidejte AutoShape typu čára
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Uložte PPTX na disk
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Vytvoření čáry ve tvaru šipky**
+## **Vytvoření čáry se šipkou**
 
-Aspose.Slides pro Java také umožňuje vývojářům nastavit některé vlastnosti čáry, aby vypadala atraktivněji. Zkusme nastavit několik vlastností čáry, aby vypadala jako šipka. Postupujte podle níže uvedených kroků:
-
-- Vytvořte instanci třídy [Presentation](https://reference.aspose.com/slides/cs/java/com.aspose.slides/Presentation).
-- Získejte referenci na snímek pomocí jeho indexu.
-- Přidejte AutoShape typu Line pomocí metody [addAutoShape](https://reference.aspose.com/slides/cs/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) exposované objektem [IShapeCollection](https://reference.aspose.com/slides/cs/java/com.aspose.slides/IShapeCollection).
-- Nastavte [Line Style](https://reference.aspose.com/slides/cs/java/com.aspose.slides/LineStyle) na jeden ze stylů nabízených Aspose.Slides pro Java.
-- Nastavte šířku čáry.
-- Nastavte [Dash Style](https://reference.aspose.com/slides/cs/java/com.aspose.slides/LineDashStyle) čáry na jeden ze stylů nabízených Aspose.Slides pro Java.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/java/com.aspose.slides/LineArrowheadStyle) a [Length](https://reference.aspose.com/slides/cs/java/com.aspose.slides/LineArrowheadLength) počátečního bodu čáry.
-- Nastavte [Arrow Head Style](https://reference.aspose.com/slides/cs/java/com.aspose.slides/LineArrowheadStyle) a [Length](https://reference.aspose.com/slides/cs/java/com.aspose.slides/LineArrowheadLength) koncového bodu čáry.
-- Uložte upravenou prezentaci jako soubor PPTX.
+Použijte [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) k nastylování čáry a nezávislému nastavení jejích koncových bodů. V tomto příkladu krátké oválové označení značí levý konec a dlouhá trojúhelníková šipka směřuje doprava. Mahagonový tah je široký 10 bodů, s tlustým pruhem mezi dvěma tenkými pruhy a opakujícím se vzorem čerch‑tečkování.
 
 ```java
-// Vytvořte instanci třídy PresentationEx, která představuje soubor PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Získejte první snímek
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Přidejte AutoShape typu čára
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Aplikujte formátování na čáru
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Uložte PPTX na disk
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **Porovnání šířek šipek**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) nastavuje tloušťku čáry v bodech. Na každém konci určuje styl šipky tvar, délka nastavuje její velikost podél čáry a šířka její velikost napříč čárou. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) a [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) používají předdefinovanou relativní velikost z [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` nebo `Wide`. Vyberte viditelný styl šipky na každém konci, který chcete formátovat. S `None` nastavení šířky nemá na daném konci žádný viditelný efekt.
+
+Tento příklad vykreslí čtyři čáry o tloušťce 6 bodů s středně dlouhými trojúhelníkovými šipkami. Pouze šířky šipek se mění. Poslední čára kombinuje úzkou počáteční šipku se širokou koncovou šipkou.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Shora dolů PowerPoint zobrazuje dvě úzké šipky, dvě střední šipky, dvě široké šipky a úzkou levou šipku spárovanou se širokou pravou šipkou.
+
+![Čtyři vodorovné čáry stejné tloušťky s různými šířkami počátečních a koncových šipek](arrowhead-widths.png)
 
 ## **Často kladené otázky**
 
-**Mohu převést běžnou čáru na spojku, aby se „přichytávala“ k objektům?**
+**Jak mohu zajistit, aby čára zůstala připojena k tvarům, když se pohybují?**
 
-Ne. Běžná čára ( [AutoShape](https://reference.aspose.com/slides/cs/java/com.aspose.slides/autoshape/) typu [Line](https://reference.aspose.com/slides/cs/java/com.aspose.slides/shapetype/)) se automaticky nepřemění na spojku. Chcete-li, aby se přichytávala k objektům, použijte speciální typ [Connector](https://reference.aspose.com/slides/cs/java/com.aspose.slides/connector/) a [odpovídající API](/slides/cs/java/connector/) pro spojení.
+Použijte [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) a [připojit její koncové body k tvarům](/slides/cs/java/connector/). Jednoduchá čára zůstane na místě, když se tvary pohybují.
 
-**Co mám dělat, když jsou vlastnosti čáry zděděny z motivu a je obtížné určit konečné hodnoty?**
+**Jak mohu přečíst formátování čáry, které PowerPoint zobrazuje, když čára dědí nastavení motivu?**
 
-[Přečtěte si efektivní vlastnosti](/slides/cs/java/shape-effective-properties/) pomocí rozhraní [ILineFormatEffectiveData](https://reference.aspose.com/slides/cs/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cs/java/com.aspose.slides/ilinefillformateffectivedata/) — tato rozhraní již zohledňují dědičnost a styly motivu.
+Přečtěte si [efektivní vlastnosti](/slides/cs/java/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) vám poskytuje vyřešená nastavení tahu a [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) vám poskytuje vyřešená nastavení výplně.
 
-**Mohu zablokovat čáru proti úpravám (přesouvání, změna velikosti)?**
+**Mohu zabránit uživatelům v přesunu nebo změně velikosti čáry?**
 
-Ano. Objekty poskytují [lock objects](https://reference.aspose.com/slides/cs/java/com.aspose.slides/autoshape/#getAutoShapeLock--) které umožňují [zakázat operace úprav](/slides/cs/java/applying-protection-to-presentation/).
+Ano. Použijte [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) k [uzamknout přesun, změnu velikosti nebo obojí](/slides/cs/java/applying-protection-to-presentation/).

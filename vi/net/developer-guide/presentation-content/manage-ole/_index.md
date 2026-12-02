@@ -1,12 +1,12 @@
 ---
-title: Quản lý Đối tượng OLE trong Bản trình bày bằng .NET
+title: Quản lý Đối Tượng OLE trong Bản Trình Chiếu bằng .NET
 linktitle: Quản lý OLE
 type: docs
 weight: 40
 url: /vi/net/manage-ole/
 keywords:
 - đối tượng OLE
-- Liên kết & Nhúng đối tượng
+- Liên kết & Nhúng Đối tượng
 - thêm OLE
 - nhúng OLE
 - thêm đối tượng
@@ -22,343 +22,335 @@ keywords:
 - trích xuất đối tượng
 - trích xuất tệp
 - PowerPoint
-- bản trình bày
+- bản trình chiếu
 - .NET
 - C#
 - Aspose.Slides
-description: "Tối ưu hóa việc quản lý đối tượng OLE trong PowerPoint và các tệp OpenDocument bằng Aspose.Slides cho .NET. Nhúng, cập nhật và xuất nội dung OLE một cách liền mạch."
+description: "Nhúng tệp, liên kết workbook Excel, cập nhật bản xem trước OLE và trích xuất các tệp được nhúng từ bản trình chiếu PowerPoint bằng Aspose.Slides cho .NET."
 ---
 ## **Giới thiệu**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) cho phép một slide PowerPoint chứa một đối tượng được tạo trong ứng dụng khác, chẳng hạn như biểu đồ từ một workbook Excel. Đối tượng nhúng lưu trữ dữ liệu của nó trong bản trình bày. Đối tượng liên kết tham chiếu đến một tệp bên ngoài.
 
-OLE (Object Linking & Embedding) là công nghệ của Microsoft cho phép dữ liệu và đối tượng được tạo trong một ứng dụng được đặt trong một ứng dụng khác thông qua liên kết hoặc nhúng. 
-
-{{% /alert %}} 
-
-Xem xét một biểu đồ được tạo trong MS Excel. Biểu đồ sau đó được đặt trong một slide PowerPoint. Biểu đồ Excel đó được coi là một đối tượng OLE. 
-
-- Một đối tượng OLE có thể hiển thị dưới dạng biểu tượng. Trong trường hợp này, khi bạn nhấp đúp vào biểu tượng, biểu đồ sẽ được mở trong ứng dụng liên kết (Excel), hoặc bạn sẽ được yêu cầu chọn một ứng dụng để mở hoặc chỉnh sửa đối tượng. 
-- Một đối tượng OLE có thể hiển thị nội dung thực tế của nó, chẳng hạn như nội dung của một biểu đồ. Trong trường hợp này, biểu đồ được kích hoạt trong PowerPoint, giao diện biểu đồ được tải, và bạn có thể chỉnh sửa dữ liệu của biểu đồ trong PowerPoint.
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) cho phép bạn chèn các Đối tượng OLE vào slide dưới dạng khung đối tượng OLE ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
+PowerPoint có thể hiển thị đối tượng dưới dạng biểu tượng hoặc hiển thị bản xem trước nội dung của nó. Nhấp đúp vào đối tượng sẽ kích hoạt chế độ chỉnh sửa khi ứng dụng liên quan có sẵn. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) biểu diễn cả đối tượng nhúng và liên kết dưới dạng một [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
 ## **Thêm Khung Đối Tượng OLE vào Slide**
 
-Giả sử bạn đã tạo một biểu đồ trong Microsoft Excel và muốn nhúng nó vào một slide dưới dạng khung đối tượng OLE bằng cách sử dụng Aspose.Slides for .NET, bạn có thể làm như sau:
+Để nhúng một workbook Excel có biểu đồ, chuyển byte của workbook và phần mở rộng `xlsx` cho [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). Phần mở rộng xác định loại tệp để PowerPoint có thể chọn ứng dụng liên quan. Trong ví dụ này, [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) đặt workbook lên slide đầu tiên và điều chỉnh kích thước khung để phủ toàn slide.
 
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation). 
-2. Lấy tham chiếu của slide thông qua chỉ số của nó. 
-3. Đọc tệp Excel dưới dạng mảng byte. 
-4. Thêm [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) vào slide chứa mảng byte và các thông tin khác về đối tượng OLE. 
-5. Ghi bản trình bày đã được sửa đổi dưới dạng tệp PPTX. 
-
-Trong ví dụ dưới đây, chúng tôi đã thêm một biểu đồ từ tệp Excel vào slide dưới dạng [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) bằng cách sử dụng Aspose.Slides for .NET.  **Lưu ý** rằng trình tạo [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) nhận một phần mở rộng đối tượng có thể nhúng làm tham số thứ hai. Phần mở rộng này cho phép PowerPoint giải mã đúng loại tệp và chọn ứng dụng thích hợp để mở đối tượng OLE này.
-
-```csharp 
-using System.Drawing;
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // Chuẩn bị dữ liệu cho đối tượng OLE.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // Thêm khung đối tượng OLE vào slide.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ### **Thêm Khung Đối Tượng OLE Liên Kết**
 
-Aspose.Slides for .NET cho phép bạn thêm một [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) mà không nhúng dữ liệu mà chỉ liên kết tới tệp.
+Liên kết overload của [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) nhận một OLE class identifier và đường dẫn tới tệp nguồn. Ở đây, `Excel.Sheet.12` xác định một workbook Excel. Ví dụ đặt một khung 200 × 150 point cách mép trên và trái của slide đầu tiên 20 point. Workbook phải vẫn có thể truy cập được tại đường dẫn đã lưu để PowerPoint mở được.
 
-Đoạn mã C# này cho bạn thấy cách thêm một [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) với tệp Excel liên kết vào một slide:
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Thêm khung đối tượng OLE với tệp Excel được liên kết.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Truy Cập Khung Đối Tượng OLE**
 
-Nếu một đối tượng OLE đã được nhúng trong một slide, bạn có thể dễ dàng tìm hoặc truy cập nó theo cách này:
+Sử dụng [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) để đọc tệp lưu trong khung OLE được nhúng. Ví dụ này kiểm tra hình dạng đầu tiên trên slide đầu tiên và in ra phần mở rộng tệp và số byte khi dữ liệu nhúng có sẵn.
 
-1. Tải một bản trình bày có đối tượng OLE đã nhúng bằng cách tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation). 
-2. Lấy tham chiếu của slide bằng cách sử dụng chỉ số của nó. 
-3. Truy cập hình dạng [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe). Trong ví dụ của chúng tôi, chúng tôi đã sử dụng tệp PPTX đã tạo trước có chỉ một hình dạng trên slide đầu tiên. Sau đó chúng tôi *ép kiểu* đối tượng đó thành một [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Đây là khung đối tượng OLE mong muốn để truy cập. 
-4. Khi đã truy cập khung đối tượng OLE, bạn có thể thực hiện bất kỳ thao tác nào trên nó. 
-
-Trong ví dụ dưới đây, một khung đối tượng OLE (đối tượng biểu đồ Excel được nhúng trong một slide) và dữ liệu tệp của nó đã được truy cập.
-
-```csharp 
+```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // Lấy hình dạng đầu tiên dưới dạng khung đối tượng OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Lấy dữ liệu tệp được nhúng.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Lấy phần mở rộng của tệp được nhúng.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
 ```
 
 ### **Truy Cập Thuộc Tính Khung Đối Tượng OLE Liên Kết**
 
-Aspose.Slides cho phép bạn truy cập các thuộc tính của khung đối tượng OLE liên kết.
-
-Đoạn mã C# này cho bạn thấy cách kiểm tra xem một đối tượng OLE có được liên kết hay không và sau đó lấy đường dẫn tới tệp liên kết:
+Đối với khung được liên kết, [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) trả về true và [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) xác định tệp nguồn. Ví dụ in ra đường dẫn đã lưu cho hình dạng đầu tiên trên slide đầu tiên. Một bản trình chiếu PPT cũng có thể lưu đường dẫn tương đối trong [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/), mà ví dụ sẽ in ra khi có.
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
 
-    // Lấy hình dạng đầu tiên dưới dạng khung đối tượng OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    // Kiểm tra xem đối tượng OLE có được liên kết hay không.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // In ra đường dẫn đầy đủ tới tệp được liên kết.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
-
-        // In ra đường dẫn tương đối tới tệp được liên kết nếu có.
-        // Chỉ các bản trình bày PPT mới có thể chứa đường dẫn tương đối.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
 ## **Thay Đổi Dữ Liệu Đối Tượng OLE**
 
 {{% alert color="info" title="Note" %}}
-
-Trong phần này, đoạn mã ví dụ dưới đây sử dụng [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/).
-
+Ví dụ này sử dụng [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) để chỉnh sửa workbook đã nhúng.
 {{% /alert %}}
 
-Nếu một đối tượng OLE đã được nhúng trong một slide, bạn có thể dễ dàng truy cập đối tượng đó và sửa đổi dữ liệu của nó theo cách này:
+Ví dụ này mong đợi một workbook XLSX đã nhúng trong hình dạng đầu tiên trên slide đầu tiên. Nó mở workbook từ bộ nhớ, ghi một nhãn và ba giá trị vào các ô E1:E4 trên worksheet đầu tiên, và lưu lại workbook vào bộ nhớ định dạng XLSX. [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) thay thế dữ liệu lưu trong khung để các ô đã chỉnh sửa có sẵn khi workbook nhúng được mở.
 
-1. Tải một bản trình bày có đối tượng OLE đã nhúng bằng cách tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation). 
-2. Lấy tham chiếu của slide thông qua chỉ số của nó. 
-3. Truy cập hình dạng [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe). Trong ví dụ của chúng tôi, chúng tôi đã sử dụng tệp PPTX đã tạo trước có một hình dạng trên slide đầu tiên. Sau đó chúng tôi *ép kiểu* đối tượng đó thành một [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Đây là khung đối tượng OLE mong muốn để truy cập. 
-4. Khi đã truy cập khung đối tượng OLE, bạn có thể thực hiện bất kỳ thao tác nào trên nó. 
-5. Tạo một đối tượng `Workbook` và truy cập dữ liệu OLE. 
-6. Truy cập `Worksheet` mong muốn và chỉnh sửa dữ liệu. 
-7. Lưu `Workbook` đã cập nhật vào một luồng. 
-8. Thay đổi dữ liệu đối tượng OLE từ luồng. 
-
-Trong ví dụ dưới đây, một khung đối tượng OLE (đối tượng biểu đồ Excel được nhúng trong một slide) đã được truy cập, và dữ liệu tệp của nó được sửa đổi để cập nhật dữ liệu biểu đồ.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // Lấy hình dạng đầu tiên dưới dạng khung đối tượng OLE.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Đọc dữ liệu đối tượng OLE dưới dạng đối tượng Workbook.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Sửa đổi dữ liệu workbook.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Thay đổi dữ liệu đối tượng khung OLE.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Nhúng Các Loại Tệp Khác vào Slide**
 
-Ngoài biểu đồ Excel, Aspose.Slides for .NET cho phép bạn nhúng các loại tệp khác vào slide. Ví dụ, bạn có thể chèn các tệp HTML, PDF và ZIP dưới dạng đối tượng. Khi người dùng nhấp đúp vào đối tượng đã chèn, nó sẽ tự động mở trong chương trình liên quan, hoặc người dùng sẽ được nhắc chọn một chương trình phù hợp để mở nó.
+Bạn cũng có thể nhúng tài liệu HTML, PDF và kho lưu trữ ZIP. Ví dụ này sử dụng [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) để đặt một tài liệu HTML và một kho ZIP vào các khung riêng biệt trên slide đầu tiên. Đặt [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) thành `true` hiển thị mỗi tệp dưới dạng biểu tượng mà người đọc có thể nhấp đúp để mở trong ứng dụng liên quan.
 
-Đoạn mã C# này cho bạn thấy cách nhúng HTML và ZIP vào một slide:
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Đặt Loại Tệp cho Đối Tượng Được Nhúng**
 
-Khi làm việc với bản trình bày, bạn có thể cần thay thế các đối tượng OLE cũ bằng các đối tượng mới hoặc thay thế một đối tượng OLE không được hỗ trợ bằng một đối tượng được hỗ trợ. Aspose.Slides for .NET cho phép bạn đặt loại tệp cho một đối tượng được nhúng, cho phép bạn cập nhật dữ liệu khung OLE hoặc phần mở rộng của nó.
+Phần mở rộng trong [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) mô tả định dạng của các byte được cung cấp. Nếu hình dạng đầu tiên trên slide đầu tiên đã chứa một kho ZIP với phần mở rộng không đúng, sử dụng [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) để sửa loại. Ví dụ in ra phần mở rộng hiện tại và lưu lại các byte cùng kho với phần mở rộng `zip`.
 
-Đoạn mã C# này cho bạn thấy cách đặt loại tệp cho một đối tượng OLE được nhúng thành `zip`:
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Thay đổi loại tệp thành ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Đặt Ảnh Biểu Tượng và Tiêu Đề cho Đối Tượng Được Nhúng**
+## **Đặt Hình Ảnh Biểu Tượng và Tiêu Đề cho Đối Tượng Được Nhúng**
 
-Sau khi nhúng một đối tượng OLE, một bản xem trước gồm ảnh biểu tượng được thêm tự động. Bản xem trước này là những gì người dùng thấy trước khi truy cập hoặc mở đối tượng OLE. Nếu bạn muốn sử dụng một hình ảnh và văn bản cụ thể làm phần tử trong bản xem trước, bạn có thể đặt ảnh biểu tượng và tiêu đề bằng cách sử dụng Aspose.Slides for .NET.
+Để tùy chỉnh biểu tượng cho một đối tượng nhúng, gán một hình ảnh từ bộ sưu tập hình ảnh của bản trình bày cho [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) và đặt chú thích bằng [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/). Ví dụ sử dụng hình PNG cho hình dạng đầu tiên trên slide đầu tiên và bật [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) để hiển thị biểu tượng và chú thích.
 
-Đoạn mã C# này cho bạn thấy cách đặt ảnh biểu tượng và tiêu đề cho một đối tượng được nhúng: 
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Thêm hình ảnh vào tài nguyên của bản trình bày.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Đặt tiêu đề và hình ảnh cho bản xem trước OLE.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Ngăn Khung Đối Tượng OLE bị Thay Đổi Kích Thước và Vị Trí**
+## **Ngăn Khung Đối Tượng OLE bị Đổi Kích Thước và Vị Trí**
 
-Sau khi bạn thêm một đối tượng OLE liên kết vào một slide bản trình bày, khi mở bản trình bày trong PowerPoint, bạn có thể thấy một thông báo yêu cầu cập nhật các liên kết. Nhấn nút "Update Links" có thể thay đổi kích thước và vị trí của khung đối tượng OLE vì PowerPoint cập nhật dữ liệu từ đối tượng OLE được liên kết và làm mới bản xem trước của đối tượng. Để ngăn PowerPoint hiển thị lời nhắc cập nhật dữ liệu của đối tượng, đặt thuộc tính `UpdateAutomatic` của giao diện [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) thành `false`:
+Khi PowerPoint làm mới bản xem trước của đối tượng liên kết, khung có thể di chuyển hoặc thay đổi kích thước. Đặt [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) thành `false` để yêu cầu cập nhật thủ công cho liên kết đó. Ví dụ áp dụng thiết lập này cho hình dạng đầu tiên trên slide đầu tiên khi nó là một khung OLE liên kết.
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Giữ kích thước và vị trí của khung đối tượng OLE khi PowerPoint cập nhật liên kết.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Trích Xuất Các Tệp Được Nhúng**
 
-Aspose.Slides for .NET cho phép bạn trích xuất các tệp được nhúng trong slide dưới dạng đối tượng OLE theo cách sau:
+Đọc [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) để trích xuất các byte gốc và [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) để đặt tên cho đầu ra. Ví dụ này quét các hình dạng cấp cao nhất trên slide đầu tiên, bỏ qua các đối tượng liên kết, và ghi mỗi tệp đã nhúng vào thư mục hiện tại. Chỉ số hình dạng phân biệt các tệp có cùng phần mở rộng.
 
-1. Tạo một thể hiện của lớp [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) chứa các đối tượng OLE bạn muốn trích xuất. 
-2. Lặp qua tất cả các hình dạng trong bản trình bày và truy cập các hình dạng [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe). 
-3. Truy cập dữ liệu của các tệp được nhúng từ khung đối tượng OLE và ghi chúng lên đĩa. 
-
-Đoạn mã C# này cho bạn thấy cách trích xuất các tệp được nhúng trong một slide dưới dạng đối tượng OLE:
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
 {
-    ISlide slide = presentation.Slides[0];
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **Liệt Kê Các Đối Tượng OLE Được Nhúng và Liên Kết**
+
+Thuộc tính [ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) xác định loại đối tượng OLE liên quan đến một ứng dụng. Ví dụ, `Word.Document.12` xác định một tài liệu Word. Phần mở rộng tệp được nhúng là một giá trị riêng. ProgID một mình không thể xác nhận định dạng hay tính hợp lệ của dữ liệu đã lưu.
+
+Ví dụ quét mọi slide trong `sample.pptx` và theo [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) vào các nhóm lồng nhau. Đối với mỗi [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/), nó in số slide, [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/), và ProgID gốc. Một ProgID không quen sẽ được hiển thị như đã lưu. ProgID trống để cột cuối cùng trống. Ví dụ chỉ đọc siêu dữ liệu, không trích xuất, mở hoặc kích hoạt nội dung OLE.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -366,20 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **FAQ**
 
-**Nội dung OLE có được hiển thị khi xuất slide sang PDF/hình ảnh không?**
+**Khi tôi xuất một đối tượng OLE ra PDF hoặc hình ảnh, sẽ xuất hiện gì?**
 
-Những gì hiển thị trên slide sẽ được render—đó là biểu tượng/hình ảnh thay thế (bản xem trước). Nội dung OLE "sống" không được thực thi trong quá trình render. Nếu cần, hãy đặt hình ảnh xem trước của riêng bạn để đảm bảo hiển thị mong muốn trong PDF được xuất.
+Xuất ra hiển thị biểu tượng hoặc hình ảnh xem trước hiện trên slide. Để kiểm soát cách xuất hiện, đặt một bản xem trước tùy chỉnh trước khi xuất. Để bao gồm tệp được nhúng như một tệp đính kèm PDF, bật [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/). Tùy chọn này mặc định bị tắt. Xem [Preserve Embedded OLE Files as PDF Attachments](/slides/vi/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-Để cũng bảo tồn tệp được nhúng dưới dạng tệp đính kèm PDF, đặt [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) thành `true`. Tùy chọn này mặc định bị tắt. Để xem ví dụ và hướng dẫn kiểm tra tệp đính kèm, xem [Preserve Embedded OLE Files as PDF Attachments](/slides/vi/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Làm thế nào để ngăn việc thay đổi vô tình một khung OLE trong PowerPoint?**
 
-**Làm sao tôi có thể khóa một đối tượng OLE trên slide để người dùng không thể di chuyển/chỉnh sửa nó trong PowerPoint?**
+Áp dụng [shape-level locks](/slides/vi/net/applying-protection-to-presentation/) để hạn chế các hành động như di chuyển hoặc thay đổi kích thước khung.
 
-Khóa hình dạng: Aspose.Slides cung cấp [shape-level locks](/slides/vi/net/applying-protection-to-presentation/). Đây không phải là mã hóa, nhưng nó thực sự ngăn ngừa việc chỉnh sửa và di chuyển không mong muốn.
+**Tại sao một đối tượng Excel liên kết lại di chuyển hoặc thay đổi kích thước khi tôi mở bản trình bày?**
 
-**Tại sao một đối tượng Excel được liên kết lại "nhảy" hoặc thay đổi kích thước khi tôi mở bản trình bày?**
+PowerPoint có thể làm mới bản xem trước bằng cách sử dụng kích thước của phạm vi worksheet được liên kết. Để giữ kích thước nhất quán, hãy điều chỉnh khung cho vừa với phạm vi hoặc tỉ lệ phạm vi vào một khung cố định và cung cấp bản xem trước phù hợp. Xem [Working Solution for Worksheet Resizing](/slides/vi/net/working-solution-for-worksheet-resizing/).
 
-PowerPoint có thể làm mới bản xem trước của OLE được liên kết. Để có giao diện ổn định, hãy tuân theo các thực hành của [Working Solution for Worksheet Resizing](/slides/vi/net/working-solution-for-worksheet-resizing/)—hoặc điều chỉnh khung cho phù hợp với phạm vi, hoặc co giãn phạm vi vào một khung cố định và đặt hình ảnh thay thế thích hợp.
+**Một bản trình bày PPTX có thể lưu đường dẫn tương đối cho một đối tượng OLE liên kết không?**
 
-**Liệu các đường dẫn tương đối cho các đối tượng OLE liên kết có được bảo tồn trong định dạng PPTX không?**
-
-Trong PPTX, thông tin "đường dẫn tương đối" không có—chỉ có đường dẫn đầy đủ. Các đường dẫn tương đối chỉ tồn tại trong định dạng PPT cũ. Để tăng tính di động, nên ưu tiên sử dụng các đường dẫn tuyệt đối đáng tin cậy/URI có thể truy cập hoặc nhúng.
+Đường dẫn tương đối chỉ khả dụng trong định dạng PPT cũ hơn. Đối với PPTX, hãy sử dụng đường dẫn đầy đủ mà người nhận có thể truy cập được hoặc nhúng tệp vào bản trình bày.

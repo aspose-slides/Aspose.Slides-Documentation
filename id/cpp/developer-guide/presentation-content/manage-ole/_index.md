@@ -1,5 +1,5 @@
 ---
-title: Kelola OLE dalam Presentasi Menggunakan C++
+title: Kelola OLE Objects dalam Presentasi di C++
 linktitle: Kelola OLE
 type: docs
 weight: 40
@@ -25,34 +25,19 @@ keywords:
 - presentasi
 - C++
 - Aspose.Slides
-description: "Optimalkan pengelolaan objek OLE dalam file PowerPoint dan OpenDocument dengan Aspose.Slides untuk C++. Sematkan, perbarui, dan ekspor konten OLE dengan mulus."
+description: "Sematkan file, tautkan workbook Excel, perbarui pratinjau OLE, dan ekstrak file yang disematkan dari presentasi PowerPoint dengan Aspose.Slides untuk C++."
 ---
-## **Pendahuluan**
+## **Pengenalan**
 
-{{% alert color="info" title="Catatan" %}}
-OLE (Object Linking & Embedding) adalah teknologi Microsoft yang memungkinkan data dan objek yang dibuat di satu aplikasi ditempatkan di aplikasi lain melalui penautan atau penyematan. 
-{{% /alert %}} 
+Object Linking and Embedding (OLE) memungkinkan slide PowerPoint berisi objek yang dibuat di aplikasi lain, seperti diagram dari workbook Excel. Objek yang disematkan menyimpan datanya dalam presentasi. Objek yang ditautkan merujuk ke file eksternal.
 
-Pertimbangkan sebuah diagram yang dibuat di MS Excel. Diagram tersebut kemudian ditempatkan di dalam slide PowerPoint. Diagram Excel itu dianggap sebagai objek OLE. 
+PowerPoint dapat menampilkan objek sebagai ikon atau menampilkan pratinjau isinya. Mengklik ganda objek mengaktifkannya untuk diedit ketika aplikasi terkait tersedia. [Aspose.Slides for C++](https://products.aspose.com/slides/cpp/) menyajikan objek yang disematkan maupun yang ditautkan sebagai [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/).
 
-- Objek OLE dapat muncul sebagai ikon. Dalam kasus ini, ketika Anda mengklik ganda ikon, diagram akan dibuka di aplikasi terkait (Excel), atau Anda diminta untuk memilih aplikasi untuk membuka atau mengedit objek. 
-- Objek OLE dapat menampilkan konten sebenarnya, seperti isi diagram. Dalam kasus ini, diagram diaktifkan di PowerPoint, antarmuka diagram dimuat, dan Anda dapat memodifikasi data diagram di dalam PowerPoint.
+## **Menambahkan Bingkai OLE Object ke Slide**
 
-[Aspose.Slides for C++](https://products.aspose.com/slides/cpp/) memungkinkan Anda menyisipkan OLE Objects ke dalam slide sebagai bingkai objek OLE ([OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/)).
+Untuk menyematkan workbook Excel dengan diagram, berikan byte workbook dan ekstensi `xlsx` ke [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/). Ekstensi mengidentifikasi tipe file sehingga PowerPoint dapat memilih aplikasi yang terkait. Pada contoh ini, [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) menempatkan workbook pada slide pertama dan menyesuaikan ukuran bingkai untuk menutupi slide.
 
-## **Menambahkan Bingkai Objek OLE ke Slide**
-
-Andaikan Anda sudah membuat sebuah diagram di Microsoft Excel dan ingin menyematkannya dalam slide sebagai bingkai objek OLE menggunakan Aspose.Slides for C++, Anda dapat melakukannya seperti ini:
-
-1. Buat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) .
-2. Dapatkan referensi slide melalui indeksnya.
-3. Baca file Excel sebagai array byte.
-4. Tambahkan [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) ke slide yang berisi array byte dan informasi lain tentang objek OLE.
-5. Tuliskan presentasi yang dimodifikasi sebagai file PPTX.
-
-Dalam contoh di bawah, kami menambahkan diagram dari file Excel ke slide sebagai [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) menggunakan Aspose.Slides for C++. **Catatan** bahwa konstruktor [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) mengambil ekstensi objek yang dapat disematkan sebagai parameter kedua. Ekstensi ini memungkinkan PowerPoint menginterpretasikan jenis file dengan benar dan memilih aplikasi yang tepat untuk membuka objek OLE ini.
-
-``` cpp
+```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlideSize.h>
@@ -62,6 +47,7 @@ Dalam contoh di bawah, kami menambahkan diagram dari file Excel ke slide sebagai
 #include <drawing/size_f.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -72,143 +58,118 @@ auto presentation = MakeObject<Presentation>();
 auto slideSize = presentation->get_SlideSize()->get_Size();
 auto slide = presentation->get_Slide(0);
 
-// Prepare data for the OLE object.
 auto fileData = File::ReadAllBytes(u"book.xlsx");
 auto dataInfo = MakeObject<OleEmbeddedDataInfo>(fileData, u"xlsx");
-
-// Add the OLE object frame to the slide.
 slide->get_Shapes()->AddOleObjectFrame(0, 0, slideSize.get_Width(), slideSize.get_Height(), dataInfo);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-### **Menambahkan Bingkai Objek OLE Tertaut**
+### **Menambahkan Bingkai OLE Object yang Ditautkan**
 
-Aspose.Slides for C++ memungkinkan Anda menambahkan [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) tanpa menyematkan data, melainkan hanya dengan tautan ke file.
-
-Kode C++ berikut menunjukkan cara menambahkan [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) dengan file Excel yang tertaut ke sebuah slide:
+Versi overload yang ditautkan dari [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) menerima pengidentifikasi kelas OLE dan path ke file sumber. Di sini, `Excel.Sheet.12` mengidentifikasi workbook Excel. Contoh menempatkan bingkai 200 × 150 poin 20 poin dari tepi atas dan kiri slide pertama. Workbook harus tetap dapat diakses pada path yang disimpan agar PowerPoint dapat membukanya.
 
 ```cpp
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <system/io/path.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
+using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-// Tambahkan bingkai objek OLE dengan file Excel yang tertaut.
-slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", u"book.xlsx");
+auto workbookPath = Path::GetFullPath(u"book.xlsx");
+slide->get_Shapes()->AddOleObjectFrame(20, 20, 200, 150, u"Excel.Sheet.12", workbookPath);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Mengakses Bingkai Objek OLE**
+## **Mengakses Bingkai OLE Object**
 
-Jika sebuah objek OLE sudah disematkan dalam slide, Anda dapat dengan mudah menemukannya atau mengaksesnya dengan cara berikut:
+Gunakan [get_EmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_embeddeddata/) untuk membaca file yang disimpan dalam bingkai OLE yang disematkan. Contoh ini memeriksa shape pertama pada slide pertama dan mencetak ekstensi file serta jumlah byte ketika data yang disematkan tersedia.
 
-1. Muat sebuah presentasi dengan objek OLE yang disematkan dengan membuat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) .
-2. Dapatkan referensi slide dengan menggunakan indeksnya.
-3. Akses shape [OleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) . Dalam contoh kami, kami menggunakan PPTX yang sebelumnya dibuat yang hanya memiliki satu shape pada slide pertama. Kami kemudian *cast* objek tersebut sebagai [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) . Ini adalah bingkai objek OLE yang diinginkan untuk diakses.
-4. Setelah bingkai objek OLE diakses, Anda dapat melakukan operasi apa pun padanya.
-
-Dalam contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disematkan dalam slide) dan data file-nya diakses.
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
-{ 
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-    // Dapatkan data file yang disematkan.
-    // Dapatkan ekstensi file yang disematkan.
-    // ...
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
+
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
+
+std::wcout << L"Embedded file extension: " << data->get_EmbeddedFileExtension() << L", size: " << bytes->get_Length() << L" bytes." << std::endl;
 ```
 
-### **Mengakses Properti Bingkai Objek OLE Tertaut**
+### **Mengakses Properti Bingkai OLE Object yang Ditautkan**
 
-Aspose.Slides memungkinkan Anda mengakses properti bingkai objek OLE yang tertaut.
-
-Kode C++ berikut menunjukkan cara memeriksa apakah sebuah objek OLE tertaut dan kemudian memperoleh jalur ke file yang tertaut:
+Untuk bingkai yang ditautkan, [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/) mengembalikan `true` dan [get_LinkPathLong](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathlong/) mengidentifikasi file sumber. Contoh mencetak path yang disimpan untuk shape pertama pada slide pertama. Sebuah presentasi PPT dapat juga menyimpan path relatif di [get_LinkPathRelative](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_linkpathrelative/), yang dicetak contoh ketika tersedia.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
-#include <system/object_ext.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.ppt");
-auto slide = presentation->get_Slide(0);
-auto shape = slide->get_Shape(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-if (ObjectExt::Is<IOleObjectFrame>(shape))
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
 {
-    auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
 
-    // Periksa apakah objek OLE tertaut.
-    if (oleFrame->get_IsObjectLink())
-    {
-        // Cetak jalur lengkap ke file yang tertaut.
-        std::wcout << L"OLE object frame is linked to: " << oleFrame->get_LinkPathLong() << std::endl;
-
-        // Cetak jalur relatif ke file yang tertaut jika ada.
-        // Hanya presentasi PPT yang dapat berisi jalur relatif.
-        if (!String::IsNullOrEmpty(oleFrame->get_LinkPathRelative()))
-        {
-            std::wcout << L"OLE object frame relative path: " << oleFrame->get_LinkPathRelative() << std::endl;
-        }
-    }
+std::wcout << L"Linked file: " << frame->get_LinkPathLong() << std::endl;
+if (!String::IsNullOrEmpty(frame->get_LinkPathRelative()))
+{
+    std::wcout << L"Relative path: " << frame->get_LinkPathRelative() << std::endl;
 }
 ```
 
-## **Mengubah Data Objek OLE**
+## **Mengubah Data OLE Object**
 
-{{% alert color="info" title="Catatan" %}}
-Di bagian ini, contoh kode di bawah menggunakan [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/).
+{{% alert color="info" title="Note" %}}
+Contoh ini menggunakan [Aspose.Cells for C++](https://docs.aspose.com/cells/cpp/) untuk mengedit workbook yang disematkan.
 {{% /alert %}}
 
-Jika sebuah objek OLE sudah disematkan dalam slide, Anda dapat dengan mudah mengakses objek tersebut dan memodifikasi data-nya dengan cara berikut:
+Contoh ini mengharapkan workbook XLSX yang disematkan pada shape pertama pada slide pertama. Ia membuka workbook dari memori, menulis label dan tiga nilai ke sel E1:E4 pada lembar kerja pertama, dan menyimpan workbook kembali ke memori dalam format XLSX. [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/) menggantikan data yang disimpan dalam bingkai sehingga sel yang diedit tersedia ketika workbook yang disematkan dibuka.
 
-1. Muat sebuah presentasi dengan objek OLE yang disematkan dengan membuat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) .
-2. Dapatkan referensi slide melalui indeksnya. 
-3. Akses shape [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) . Dalam contoh kami, kami menggunakan PPTX yang sebelumnya dibuat yang hanya memiliki satu shape pada slide pertama. Kami kemudian *cast* objek tersebut sebagai [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) . Ini adalah bingkai objek OLE yang diinginkan untuk diakses.
-4. Setelah bingkai objek OLE diakses, Anda dapat melakukan operasi apa pun padanya.
-5. Buat objek `Workbook` dan akses data OLE.
-6. Akses `Worksheet` yang diinginkan dan ubah data.
-7. Simpan `Workbook` yang diperbarui ke dalam stream.
-8. Ubah data objek OLE dari stream.
-
-Dalam contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disematkan dalam slide) diakses, dan data file-nya dimodifikasi untuk memperbarui data diagram.
-
-``` cpp
-#include <DOM/IOleObjectFrame.h>
-#include <DOM/ISlide.h>
-#include <DOM/Presentation.h>
-#include <Export/SaveFormat.h>
-#include <Ole/OleEmbeddedDataInfo.h>
-#include <system/io/memory_stream.h>
-#include <system/smart_ptr.h>
+```cpp
 #include "Aspose.Cells/Cell.h"
 #include "Aspose.Cells/Cells.h"
 #include "Aspose.Cells/Initializer.h"
@@ -219,62 +180,73 @@ Dalam contoh di bawah, sebuah bingkai objek OLE (objek diagram Excel yang disema
 #include "Aspose.Cells/Workbook.h"
 #include "Aspose.Cells/Worksheet.h"
 #include "Aspose.Cells/WorksheetCollection.h"
+#include <DOM/IOleEmbeddedDataInfo.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
+#include <system/smart_ptr.h>
+#include <vector>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
-using namespace System::IO;
-
-// Aspose.Cells for C++ harus dimulai sebelum jenis apa pun digunakannya.
-Aspose::Cells::Startup();
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// Get the first shape as an OLE object frame.
-auto oleFrame = AsCast<IOleObjectFrame>(slide->get_Shape(0));
-
-if (oleFrame != nullptr)
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
 {
-    auto oleStream = MakeObject<MemoryStream>(oleFrame->get_EmbeddedData()->get_EmbeddedFileData());
-
-    // Baca data objek OLE sebagai objek Workbook.
-    auto oleArray = oleStream->ToArray();
-    std::vector<uint8_t> workbookData(oleArray->data().begin(), oleArray->data().end());
-    Aspose::Cells::Workbook workbook(Aspose::Cells::Vector<uint8_t>(workbookData.data(), workbookData.size()));
-
-    // Modifikasi data workbook.
-    auto worksheet = workbook.GetWorksheets().Get(0);
-    worksheet.GetCells().Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
-    worksheet.GetCells().Get(1, 4).PutValue(12);
-    worksheet.GetCells().Get(2, 4).PutValue(14);
-    worksheet.GetCells().Get(3, 4).PutValue(15);
-
-    Aspose::Cells::OoxmlSaveOptions fileOptions(Aspose::Cells::SaveFormat::Xlsx);
-    auto newWorkbookData = workbook.Save(fileOptions);
-
-    auto newOleStream = MakeObject<MemoryStream>();
-    newOleStream->Write(
-        MakeArray<uint8_t>(std::vector<uint8_t>(newWorkbookData.GetData(), newWorkbookData.GetData() + newWorkbookData.GetLength())),
-        0, newWorkbookData.GetLength());
-
-    // Ubah data objek bingkai OLE.
-    auto newData = MakeObject<OleEmbeddedDataInfo>(newOleStream->ToArray(), oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension());
-    oleFrame->SetEmbeddedData(newData);
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
 }
 
-presentation->Save(u"output.pptx", SaveFormat::Pptx);
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
+auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+if (!extension.Equals(u"xlsx", StringComparison::OrdinalIgnoreCase))
+{
+    std::cout << "The embedded file is not an XLSX workbook." << std::endl;
+    return;
+}
+
+Aspose::Cells::Startup();
+{
+    Aspose::Cells::Vector<uint8_t> input(bytes->data().data(), bytes->get_Length());
+    Aspose::Cells::Workbook workbook(input);
+    auto cells = workbook.GetWorksheets().Get(0).GetCells();
+    cells.Get(0, 4).PutValue(Aspose::Cells::U16String("E"));
+    cells.Get(1, 4).PutValue(12);
+    cells.Get(2, 4).PutValue(14);
+    cells.Get(3, 4).PutValue(15);
+
+    Aspose::Cells::OoxmlSaveOptions options(Aspose::Cells::SaveFormat::Xlsx);
+    auto output = workbook.Save(options);
+    auto updatedBytes = MakeArray<uint8_t>(std::vector<uint8_t>(output.GetData(), output.GetData() + output.GetLength()));
+    auto updatedData = MakeObject<OleEmbeddedDataInfo>(updatedBytes, u"xlsx");
+    frame->SetEmbeddedData(updatedData);
+}
 Aspose::Cells::Cleanup();
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
-## **Menyematkan Jenis File Lain ke Slide**
+## **Menyematkan Tipe File Lain dalam Slide**
 
-Selain diagram Excel, Aspose.Slides for C++ memungkinkan Anda menyematkan jenis file lain ke dalam slide. Misalnya, Anda dapat menyisipkan file HTML, PDF, dan ZIP sebagai objek. Ketika pengguna mengklik ganda objek yang disisipkan, objek tersebut otomatis terbuka di program yang relevan, atau pengguna diminta memilih program yang tepat untuk membukanya.
+Anda juga dapat menyematkan dokumen HTML, PDF, dan arsip ZIP. Contoh ini menggunakan [AddOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addoleobjectframe/) untuk menempatkan dokumen HTML dan arsip ZIP dalam bingkai terpisah pada slide pertama. Memanggil [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/) dengan `true` menampilkan setiap file sebagai ikon yang dapat diklik ganda oleh pembaca untuk membuka di aplikasi terkait.
 
-Kode C++ berikut menunjukkan cara menyematkan HTML dan ZIP ke dalam slide:
-
-``` cpp
+```cpp
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
@@ -283,6 +255,7 @@ Kode C++ berikut menunjukkan cara menyematkan HTML dan ZIP ke dalam slide:
 #include <Ole/OleEmbeddedDataInfo.h>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
@@ -303,161 +276,232 @@ auto zipOleFrame = slide->get_Shapes()->AddOleObjectFrame(150, 220, 50, 50, zipD
 zipOleFrame->set_IsObjectIcon(true);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Mengatur Jenis File untuk Objek yang Disematkan**
+## **Mengatur Tipe File untuk Objek yang Disematkan**
 
-Saat bekerja dengan presentasi, Anda mungkin perlu mengganti objek OLE lama dengan yang baru atau mengganti objek OLE yang tidak didukung dengan yang didukung. Aspose.Slides for C++ memungkinkan Anda mengatur jenis file untuk objek yang disematkan, sehingga Anda dapat memperbarui data bingkai OLE atau ekstensi-nya.
+Ekstensi di [OleEmbeddedDataInfo](https://reference.aspose.com/slides/cpp/aspose.slides.dom.ole/oleembeddeddatainfo/) menggambarkan format byte yang disediakan. Jika shape pertama pada slide pertama sudah berisi arsip ZIP dengan ekstensi yang salah, gunakan [SetEmbeddedData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/setembeddeddata/) untuk memperbaiki tipenya. Contoh mencetak ekstensi saat ini dan menyimpan byte arsip yang sama dengan ekstensi `zip`.
 
-Kode C++ berikut menunjukkan cara mengatur jenis file untuk objek OLE yang disematkan menjadi `zip`:
-
-``` cpp
+```cpp
+#include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
 #include <Ole/OleEmbeddedDataInfo.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::DOM::Ole;
 using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-std::wcout << L"Current embedded file extension is: " << fileExtension << std::endl;
+auto data = frame->get_EmbeddedData();
+auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+if (!bytes || bytes->get_Length() == 0)
+{
+    std::cout << "The frame contains no embedded file data." << std::endl;
+    return;
+}
 
-// Ubah tipe file menjadi ZIP.
-oleFrame->SetEmbeddedData(MakeObject<OleEmbeddedDataInfo>(fileData, u"zip"));
+std::wcout << L"Current embedded file extension: " << data->get_EmbeddedFileExtension() << std::endl;
+auto archiveData = MakeObject<OleEmbeddedDataInfo>(bytes, u"zip");
+frame->SetEmbeddedData(archiveData);
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
 ## **Mengatur Gambar Ikon dan Judul untuk Objek yang Disematkan**
 
-Setelah menyematkan sebuah objek OLE, pratinjau yang terdiri dari gambar ikon ditambahkan secara otomatis. Pratinjau inilah yang dilihat pengguna sebelum mengakses atau membuka objek OLE. Jika Anda ingin menggunakan gambar dan teks tertentu sebagai elemen dalam pratinjau, Anda dapat mengatur gambar ikon dan judul menggunakan Aspose.Slides for C++.
+Untuk menyesuaikan ikon bagi objek yang disematkan, tetapkan gambar dari koleksi gambar presentasi ke picture dalam format yang dikembalikan oleh [get_SubstitutePictureFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_substitutepictureformat/) dan atur caption dengan [set_SubstitutePictureTitle](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_substitutepicturetitle/). Contoh menggunakan gambar PNG untuk shape pertama pada slide pertama dan memanggil [set_IsObjectIcon](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_isobjecticon/) dengan `true` untuk menampilkan ikon dan caption.
 
-Kode C++ berikut menunjukkan cara mengatur gambar ikon dan judul untuk objek yang disematkan: 
-
-``` cpp
+```cpp
 #include <DOM/IImageCollection.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IPictureFillFormat.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/ISlidesPicture.h>
 #include <DOM/Presentation.h>
 #include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/io/file.h>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
 using namespace Aspose::Slides::Export;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-// Tambahkan gambar ke sumber daya presentasi.
-auto imageData = File::ReadAllBytes(u"image.png");
-auto oleImage = presentation->get_Images()->AddImage(imageData);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not an embedded OLE object." << std::endl;
+    return;
+}
 
-// Set a title and the image for the OLE preview.
-oleFrame->set_SubstitutePictureTitle(u"My title");
-oleFrame->get_SubstitutePictureFormat()->get_Picture()->set_Image(oleImage);
-oleFrame->set_IsObjectIcon(true);
+auto imageBytes = File::ReadAllBytes(u"image.png");
+auto iconImage = presentation->get_Images()->AddImage(imageBytes);
+frame->set_IsObjectIcon(true);
+frame->get_SubstitutePictureFormat()->get_Picture()->set_Image(iconImage);
+frame->set_SubstitutePictureTitle(u"Embedded workbook");
 
 presentation->Save(u"output.pptx", SaveFormat::Pptx);
-presentation->Dispose();
 ```
 
-## **Mencegah Bingkai Objek OLE Diubah Ukuran dan Posisinya**
+## **Mencegah Bingkai OLE Object Diubah Ukuran dan Posisinya**
 
-Setelah Anda menambahkan objek OLE tertaut ke slide presentasi, ketika Anda membuka presentasi di PowerPoint, Anda mungkin melihat pesan yang meminta Anda memperbarui tautan. Mengklik tombol "Update Links" dapat mengubah ukuran dan posisi bingkai objek OLE karena PowerPoint memperbarui data dari objek OLE tertaut dan menyegarkan pratinjau objek. Untuk mencegah PowerPoint menanyakan pembaruan data objek, panggil metode [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) pada antarmuka [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/) dengan `false`:
+Ketika PowerPoint memperbarui pratinjau objek yang ditautkan, bingkai dapat berpindah atau berubah ukuran. Panggil [set_UpdateAutomatic](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/set_updateautomatic/) dengan `false` untuk meminta pembaruan manual pada tautan tersebut. Contoh menerapkan pengaturan ini pada shape pertama pada slide pertama ketika itu adalah bingkai OLE yang ditautkan.
 
 ```cpp
 #include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+#include <iostream>
 #include <system/smart_ptr.h>
+
 using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 using namespace System;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
-auto oleFrame = ExplicitCast<IOleObjectFrame>(slide->get_Shape(0));
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-oleFrame->set_UpdateAutomatic(false);
+auto frame = shapes->get_Count() > 0 ? AsCast<IOleObjectFrame>(shapes->idx_get(0)) : nullptr;
+if (!frame || !frame->get_IsObjectLink())
+{
+    std::cout << "The first shape is not a linked OLE object." << std::endl;
+    return;
+}
+
+frame->set_UpdateAutomatic(false);
+
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
 ```
 
 ## **Mengekstrak File yang Disematkan**
 
-Aspose.Slides for C++ memungkinkan Anda mengekstrak file yang disematkan dalam slide sebagai objek OLE dengan cara berikut:
+Baca [get_EmbeddedFileData](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfiledata/) untuk mengekstrak byte asli dan [get_EmbeddedFileExtension](https://reference.aspose.com/slides/cpp/aspose.slides/ioleembeddeddatainfo/get_embeddedfileextension/) untuk menamai output. Contoh ini memindai shape tingkat atas pada slide pertama, melewatkan objek yang ditautkan, dan menulis setiap file yang disematkan ke direktori saat ini. Indeks shape membedakan file dengan ekstensi yang sama.
 
-1. Buat sebuah instance dari kelas [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) yang berisi objek OLE yang ingin Anda ekstrak.
-2. Loop melalui semua shape dalam presentasi dan akses shape [OLEObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/oleobjectframe/) .
-3. Akses data file yang disematkan dari bingkai objek OLE dan tulis ke disk.
-
-Kode C++ berikut menunjukkan cara mengekstrak file yang disematkan dalam slide sebagai objek OLE:
-
-``` cpp
+```cpp
 #include <DOM/IOleEmbeddedDataInfo.h>
 #include <DOM/IOleObjectFrame.h>
 #include <DOM/IShapeCollection.h>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
+#include <iostream>
 #include <system/io/file.h>
-#include <system/object_ext.h>
+#include <system/io/path.h>
+#include <system/smart_ptr.h>
 #include <system/string.h>
+
 using namespace Aspose::Slides;
 using namespace System;
 using namespace System::IO;
 
 auto presentation = MakeObject<Presentation>(u"sample.pptx");
-auto slide = presentation->get_Slide(0);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
 
-for (int index = 0; index < slide->get_Shapes()->get_Count(); index++)
+auto extracted = 0;
+for (auto index = 0; index < shapes->get_Count(); ++index)
 {
-    auto shape = slide->get_Shape(index);
+    auto frame = AsCast<IOleObjectFrame>(shapes->idx_get(index));
+    if (!frame || frame->get_IsObjectLink())
+        continue;
 
-    if (ObjectExt::Is<IOleObjectFrame>(shape))
-    { 
-        auto oleFrame = ExplicitCast<IOleObjectFrame>(shape);
-
-        auto fileData = oleFrame->get_EmbeddedData()->get_EmbeddedFileData();
-        auto fileExtension = oleFrame->get_EmbeddedData()->get_EmbeddedFileExtension();
-
-        auto fileName = String::Format(u"OLE_object_{0}{1}", index, fileExtension);
-        File::WriteAllBytes(fileName, fileData);
+    auto data = frame->get_EmbeddedData();
+    auto bytes = data ? data->get_EmbeddedFileData() : nullptr;
+    if (!bytes || bytes->get_Length() == 0)
+    {
+        std::cout << "Shape " << index << " contains no embedded file data." << std::endl;
+        continue;
     }
+
+    auto extension = data->get_EmbeddedFileExtension().TrimStart(u'.');
+    auto path = Path::ChangeExtension(String::Format(u"OLE_object_{0}", index), extension);
+    File::WriteAllBytes(path, bytes);
+    ++extracted;
 }
 
-presentation->Dispose();
+std::cout << "Extracted " << extracted << " embedded files." << std::endl;
 ```
 
-## **Tanya Jawab**
+## **Daftar OLE Object yang Disematkan dan Ditautkan**
 
-**Apakah konten OLE akan dirender saat mengekspor slide ke PDF/gambar?**
+Metode [get_ObjectProgId](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_objectprogid/) mengidentifikasi tipe OLE object yang terkait dengan sebuah aplikasi. Misalnya, `Word.Document.12` mengidentifikasi dokumen Word. Ekstensi file yang disematkan adalah nilai terpisah. ProgID sendiri tidak dapat mengonfirmasi format atau keabsahan data yang disimpan.
 
-Apa yang terlihat pada slide dirender—ikon/gambar pengganti (pratinjau). Konten OLE yang "hidup" tidak dieksekusi selama proses rendering. Jika diperlukan, atur gambar pratinjau Anda sendiri untuk memastikan tampilan yang diharapkan dalam PDF yang diekspor.
+Contoh memindai setiap slide dalam `sample.pptx` dan mengikuti [IGroupShape::get_Shapes](https://reference.aspose.com/slides/cpp/aspose.slides/igroupshape/get_shapes/) ke dalam grup bersarang. Untuk setiap [IOleObjectFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/), ia mencetak nomor slide, [shape name](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_name/), [get_IsObjectLink](https://reference.aspose.com/slides/cpp/aspose.slides/ioleobjectframe/get_isobjectlink/), dan ProgID asli. ProgID yang tidak dikenali muncul seperti tersimpan. ProgID kosong meninggalkan kolom terakhir kosong. Contoh hanya membaca metadata, tanpa mengekstrak, membuka, atau mengaktifkan konten OLE.
 
-Untuk juga mempertahankan file yang disematkan sebagai lampiran PDF, panggil [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/) dengan `true`. Opsi ini dinonaktifkan secara default. Untuk contoh dan petunjuk memeriksa lampiran, lihat [Mempertahankan File OLE yang Disematkan sebagai Lampiran PDF](/slides/id/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+```cpp
+#include <DOM/IGroupShape.h>
+#include <DOM/IOleObjectFrame.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/Presentation.h>
+#include <iostream>
+#include <system/smart_ptr.h>
 
-**Bagaimana saya dapat mengunci objek OLE pada slide sehingga pengguna tidak dapat memindahkan/mengeditnya di PowerPoint?**
+using namespace Aspose::Slides;
+using namespace System;
 
-Kunci shape: Aspose.Slides menyediakan [kunci pada level shape](/slides/id/cpp/applying-protection-to-presentation/). Ini bukan enkripsi, tetapi secara efektif mencegah penyuntingan atau pemindahan tidak sengaja.
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
 
-**Mengapa objek Excel yang tertaut "melompat" atau berubah ukuran saat saya membuka presentasi?**
+auto reportObjects = [](const auto& self, const SharedPtr<IShapeCollection>& shapes, int slideNumber) -> void
+{
+    for (auto index = 0; index < shapes->get_Count(); ++index)
+    {
+        auto shape = shapes->idx_get(index);
+        if (auto frame = AsCast<IOleObjectFrame>(shape))
+        {
+            std::wcout << slideNumber << L" | " << shape->get_Name() << L" | " << std::boolalpha << frame->get_IsObjectLink() << L" | " << frame->get_ObjectProgId() << std::endl;
+        }
+        else if (auto group = AsCast<IGroupShape>(shape))
+        {
+            self(self, group->get_Shapes(), slideNumber);
+        }
+    }
+};
 
-PowerPoint mungkin menyegarkan pratinjau OLE yang tertaut. Untuk tampilan yang stabil, ikuti praktik [Working Solution for Worksheet Resizing](/slides/id/cpp/working-solution-for-worksheet-resizing/)—baik sesuaikan bingkai dengan rentang, atau skala rentang ke bingkai tetap dan atur gambar pengganti yang tepat.
+std::wcout << L"Slide | Shape | IsObjectLink | ObjectProgId" << std::endl;
+for (auto index = 0; index < presentation->get_Slides()->get_Count(); ++index)
+{
+    auto slide = presentation->get_Slide(index);
+    reportObjects(reportObjects, slide->get_Shapes(), slide->get_SlideNumber());
+}
+```
 
-**Apakah jalur relatif untuk objek OLE yang tertaut akan dipertahankan dalam format PPTX?**
+## **FAQ**
 
-Dalam PPTX, informasi "jalur relatif" tidak tersedia—hanya jalur penuh. Jalur relatif ditemukan pada format PPT yang lebih lama. Untuk portabilitas, pilih jalur absolut yang dapat diandalkan/URI yang dapat diakses atau penyematan.
+**Apa yang muncul saat saya mengekspor OLE object ke PDF atau gambar?**
+
+Ekspor menampilkan ikon atau gambar pratinjau yang terlihat pada slide. Untuk mengendalikan tampilannya, atur pratinjau khusus sebelum mengekspor. Untuk menyertakan file yang disematkan sebagai lampiran PDF, panggil [PdfOptions::set_IncludeOleData](https://reference.aspose.com/slides/cpp/aspose.slides.export/pdfoptions/set_includeoledata/) dengan `true`. Opsi ini dinonaktifkan secara default. Lihat [Menjaga File OLE yang Disematkan sebagai Lampiran PDF](/slides/id/cpp/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+
+**Bagaimana saya dapat mencegah perubahan tidak sengaja pada bingkai OLE di PowerPoint?**
+
+Terapkan [kunci tingkat-shape](/slides/id/cpp/applying-protection-to-presentation/) untuk membatasi tindakan seperti memindahkan atau mengubah ukuran bingkai.
+
+**Mengapa objek Excel yang ditautkan bergerak atau berubah ukuran ketika saya membuka presentasi?**
+
+PowerPoint mungkin memperbarui pratinjau menggunakan dimensi rentang lembar kerja yang ditautkan. Untuk menjaga konsistensi dimensi, sesuaikan bingkai dengan rentang atau skala rentang ke bingkai tetap dan sediakan pratinjau yang cocok. Lihat [Solusi Kerja untuk Mengubah Ukuran Worksheet](/slides/id/cpp/working-solution-for-worksheet-resizing/).
+
+**Apakah presentasi PPTX dapat menyimpan path relatif untuk OLE object yang ditautkan?**
+
+Path relatif hanya tersedia dalam format PPT yang lebih lama. Untuk PPTX, gunakan path lengkap yang dapat diakses penerima atau sematkan file dalam presentasi.

@@ -1,6 +1,6 @@
 ---
-title: "Linienformen zu Präsentationen in Java hinzufügen"
-linktitle: "Linie"
+title: Linienformen zu Präsentationen in Java hinzufügen
+linktitle: Linie
 type: docs
 weight: 50
 url: /de/java/line/
@@ -17,99 +17,114 @@ keywords:
 - Präsentation
 - Java
 - Aspose.Slides
-description: "Erfahren Sie, wie Sie die Linienformatierung in PowerPoint-Präsentationen mit Aspose.Slides für Java manipulieren. Entdecken Sie Eigenschaften, Methoden und Beispiele."
+description: "Fügen Sie PowerPoint-Folien in Java mit Aspose.Slides für Java horizontale Linien und Pfeile hinzu. Passen Sie die Linienstärke, Strichmuster, Farben und Pfeilspitzen an."
 ---
+## **Überblick**
 
-{{% alert color="primary" %}} 
-
-Aspose.Slides for Java unterstützt das Hinzufügen verschiedener Formen zu den Folien. In diesem Thema beginnen wir mit Formen, indem wir Linien zu den Folien hinzufügen. Mit Aspose.Slides for Java können Entwickler nicht nur einfache Linien erstellen, sondern auch ausgefallene Linien auf den Folien zeichnen.
-
-{{% /alert %}} 
+Aspose.Slides für Java ermöglicht es Ihnen, Linien auf PowerPoint‑Folien zu zeichnen und sie in Java zu formatieren. Die nachfolgenden Beispiele verwenden dieselbe horizontale Linie, um zu zeigen, wie ihre Position und Länge festgelegt werden und wie ihre Kontur und Pfeilspitzen ihr Aussehen verändern.
 
 ## **Eine einfache Linie erstellen**
 
-Um eine einfache Linie zu einer ausgewählten Folie der Präsentation hinzuzufügen, gehen Sie bitte wie folgt vor:
+Verwenden Sie [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) mit [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line), um eine Linie auf der ersten Folie zu zeichnen. Die Linie beginnt 50 Punkte vom linken Rand und 150 Punkte vom oberen Rand. Eine Breite von 300 Punkten und eine Höhe von null lassen sie horizontal nach rechts erstrecken.
 
-- Erstellen Sie eine Instanz der Klasse [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation).
-- Holen Sie sich die Referenz einer Folie, indem Sie deren Index verwenden.
-- Fügen Sie eine AutoShape vom Typ Line hinzu, indem Sie die Methode [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) verwenden, die vom Objekt [IShapeCollection](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection) bereitgestellt wird.
-- Schreiben Sie die modifizierte Präsentation als PPTX‑Datei.
-
-Im nachstehenden Beispiel haben wir einer ersten Folie der Präsentation eine Linie hinzugefügt.
 ```java
-// Instanziieren Sie die PresentationEx-Klasse, die die PPTX-Datei repräsentiert
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Holen Sie die erste Folie
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Fügen Sie eine AutoShape vom Typ Linie hinzu
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Schreiben Sie die PPTX auf die Festplatte
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
-
 
 ## **Eine pfeilförmige Linie erstellen**
 
-Aspose.Slides for Java ermöglicht es Entwicklern zudem, einige Eigenschaften der Linie zu konfigurieren, damit sie ansprechender aussieht. Versuchen wir, einige Eigenschaften einer Linie so zu konfigurieren, dass sie wie ein Pfeil aussieht. Bitte folgen Sie den nachstehenden Schritten, um dies zu tun:
+Verwenden Sie [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) , um die Linie zu formatieren und ihre Endpunkte unabhängig festzulegen. In diesem Beispiel kennzeichnet ein kurzer Oval das linke Ende und ein langer dreieckiger Pfeilkopf zeigt nach rechts. Die kastanienfarbene Kontur ist 10 Punkte breit, mit einem dicken Streifen zwischen zwei dünnen Streifen und einem wiederholten Strich‑Punkt‑Muster.
 
-- Erstellen Sie eine Instanz der Klasse [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation).
-- Holen Sie sich die Referenz einer Folie, indem Sie deren Index verwenden.
-- Fügen Sie eine AutoShape vom Typ Line hinzu, indem Sie die Methode [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) verwenden, die vom Objekt [IShapeCollection](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection) bereitgestellt wird.
-- Setzen Sie den [Line Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineStyle) auf einen der von Aspose.Slides for Java angebotenen Stile.
-- Setzen Sie die Breite der Linie.
-- Setzen Sie den [Dash Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineDashStyle) der Linie auf einen der von Aspose.Slides for Java angebotenen Stile.
-- Setzen Sie den [Arrow Head Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadStyle) und die [Length](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadLength) des Startpunkts der Linie.
-- Setzen Sie den [Arrow Head Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadStyle) und die [Length](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadLength) des Endpunkts der Linie.
-- Schreiben Sie die modifizierte Präsentation als PPTX‑Datei.
 ```java
-// Instanziieren Sie die PresentationEx-Klasse, die die PPTX-Datei darstellt
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Holen Sie die erste Folie
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Fügen Sie eine AutoShape vom Typ Linie hinzu
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Wenden Sie einige Formatierungen auf die Linie an
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Schreiben Sie die PPTX auf die Festplatte
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Pfeilkopfbreiten vergleichen**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) legt die Dicke der Linie in Punkten fest. An jedem Ende bestimmt der Pfeilkopfstil die Form, die Länge legt die Größe entlang der Linie fest, und die Breite legt die Größe quer zur Linie fest. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) und [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) nehmen jeweils eine vordefinierte relative Größe aus [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` oder `Wide`. Wählen Sie an jedem Ende einen sichtbaren Pfeilkopfstil, den Sie formatieren möchten. Mit `None` hat die Breiten‑Einstellung an diesem Ende keine sichtbare Auswirkung.
+
+Dieses Beispiel zeichnet vier Linien mit 6 Punkten und mittel­langen dreieckigen Pfeilköpfen. Nur die Pfeilkopfbreiten ändern sich. Die letzte Linie kombiniert einen schmalen Anfangspfeilkopf mit einem breiten Endpfeilkopf.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Von oben nach unten zeigt PowerPoint zwei schmale Pfeilköpfe, zwei mittlere Pfeilköpfe, zwei breite Pfeilköpfe und einen schmalen linken Pfeilkopf in Kombination mit einem breiten rechten Pfeilkopf.
+
+![Vier horizontale Linien gleicher Dicke mit unterschiedlichen Start‑ und Endpfeilkopfbreiten](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kann ich eine normale Linie in einen Connector umwandeln, damit sie an Formen „einrastet“?**
+**Wie kann ich dafür sorgen, dass eine Linie an Formen befestigt bleibt, wenn diese bewegt werden?**
 
-Nein. Eine normale Linie (eine [AutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/) vom Typ [Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/)) wird nicht automatisch zu einem Connector. Um sie an Formen einrasten zu lassen, verwenden Sie den speziellen [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/)‑Typ und die [entsprechende APIs](/slides/de/java/connector/) für Verbindungen.
+Verwenden Sie einen [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) und [befestigen Sie ihre Endpunkte an den Formen](/slides/de/java/connector/). Eine einfache Linie bleibt an Ort und Stelle, wenn sich die Formen bewegen.
 
-**Was soll ich tun, wenn die Eigenschaften einer Linie vom Theme geerbt werden und es schwierig ist, die endgültigen Werte zu bestimmen?**
+**Wie kann ich die Linienformatierung auslesen, die PowerPoint anzeigt, wenn eine Linie Theme‑Einstellungen erbt?**
 
-[Lesen Sie die effektiven Eigenschaften](/slides/de/java/shape-effective-properties/) über die Schnittstellen [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) — diese berücksichtigen bereits Vererbung und Theme‑Stile.
+Lesen Sie die [effektiven Eigenschaften](/slides/de/java/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) liefert die aufgelösten Kontureinstellungen und [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) liefert die aufgelösten Fülleinstellungen.
 
-**Kann ich eine Linie gegen Bearbeitung (Verschieben, Größenändern) sperren?**
+**Kann ich verhindern, dass Benutzer eine Linie verschieben oder die Größe ändern?**
 
-Ja. Formen stellen [lock objects](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) bereit, die es ermöglichen, [Bearbeitungsoperationen nicht zulassen](/slides/de/java/applying-protection-to-presentation/) zu verhindern.
+Ja. Verwenden Sie [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) um [Verschieben, Größeneinstellung oder beides sperren](/slides/de/java/applying-protection-to-presentation/).

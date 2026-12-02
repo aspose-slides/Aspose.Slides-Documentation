@@ -1,5 +1,5 @@
 ---
-title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις με Python μέσω Java
+title: Προσθήκη σχημάτων γραμμής σε παρουσιάσεις σε Python μέσω Java
 linktitle: Γραμμή
 type: docs
 weight: 50
@@ -9,32 +9,23 @@ keywords:
 - δημιουργία γραμμής
 - προσθήκη γραμμής
 - απλή γραμμή
-- διαμόρφωση γραμμής
+- ρύθμιση γραμμής
 - προσαρμογή γραμμής
 - στυλ παύλας
-- κεφαλή βέλους
+- άκρο βέλους
 - PowerPoint
 - παρουσίαση
 - Python
 - Aspose.Slides
-description: "Μάθετε πώς να χειρίζεστε τη μορφοποίηση γραμμών σε παρουσιάσεις PowerPoint με Aspose.Slides για Python μέσω Java. Ανακαλύψτε ιδιότητες, μεθόδους και παραδείγματα."
+description: "Προσθήκη οριζόντιων γραμμών και βελών σε διαφάνειες PowerPoint με Python χρησιμοποιώντας Aspose.Slides for Python μέσω Java. Προσαρμόστε το πλάτος της γραμμής, τα μοτίβα παύλας, τα χρώματα και τα άκρα βέλους."
 ---
 ## **Επισκόπηση**
 
-Το Aspose.Slides σας επιτρέπει να προσθέτετε σχήματα γραμμής στις διαφάνειες του PowerPoint προγραμματιστικά. Αυτό το άρθρο δείχνει πώς να δημιουργήσετε μια απλή γραμμή και πώς να προσαρμόσετε μια γραμμή ώστε να εμφανίζεται ως βέλος.
+Το Aspose.Slides for Python μέσω Java σας επιτρέπει να σχεδιάζετε γραμμές σε διαφάνειες PowerPoint και να τις μορφοποιείτε σε Python. Τα παραδείγματα παρακάτω χρησιμοποιούν την ίδια οριζόντια γραμμή για να δείξουν πώς ορίζεται η θέση και το μήκος της και πώς η γραμμή και τα βέλη αλλάζουν την εμφάνισή της.
 
-Θα μάθετε πώς να προσθέσετε ένα σχήμα γραμμής σε μια διαφάνεια, να προσαρμόσετε την οπτική του εμφάνιση και να αποθηκεύσετε την ενημερωμένη παρουσίαση. Τα παραδείγματα εστιάζουν σε πρακτικές ρυθμίσεις μορφοποίησης γραμμής όπως το στυλ, το πάχος, το μοτίβο διακεκομμένων, οι επιλογές κεφαλής βέλους και το χρώμα γεμίσματος.
+## **Δημιουργία απλής γραμμής**
 
-## **Δημιουργία Απλής Γραμμής**
-
-Για να προσθέσετε μια απλή γραμμή σε μια επιλεγμένη διαφάνεια της παρουσίασης, ακολουθήστε τα παρακάτω βήματα:
-
-- Δημιουργήστε μια παρουσία της κλάσης [Presentation](https://reference.aspose.com/slides/el/python-java/aspose.slides/presentation/).
-- Λάβετε μια αναφορά σε μια διαφάνεια κατά το δείκτη της.
-- Προσθέστε ένα σχήμα γραμμής χρησιμοποιώντας τη μέθοδο [addAutoShape](https://reference.aspose.com/slides/el/python-java/aspose.slides/shapecollection/#addAutoShape) του αντικειμένου [ShapeCollection](https://reference.aspose.com/slides/el/python-java/aspose.slides/shapecollection/).
-- Αποθηκεύστε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
-
-Το παρακάτω παράδειγμα προσθέτει μια γραμμή στην πρώτη διαφάνεια της παρουσίασης:
+Χρησιμοποιήστε [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) με [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) για να σχεδιάσετε μια γραμμή στην πρώτη διαφάνεια. Η γραμμή ξεκινά 50 σημεία από την αριστερή άκρη και 150 σημεία από την κορυφή. Ένα πλάτος 300 σημείων και ύψος μηδέν την κάνουν να επεκτείνεται οριζόντια προς τα δεξιά.
 
 ```python
 import jpype
@@ -45,37 +36,23 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# Δημιουργήστε ένα αντικείμενο της κλάσης Presentation που αντιπροσωπεύει το αρχείο PPTX.
 presentation = Presentation()
 try:
-    # Αποκτήστε την πρώτη διαφάνεια.
     slide = presentation.getSlides().get_Item(0)
 
-    # Προσθέστε ένα σχήμα γραμμής.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # Αποθηκεύστε το αρχείο PPTX στο δίσκο.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Δημιουργία Γραμμής σε Σχήμα Βέλους**
+## **Δημιουργία γραμμής με σχήμα βέλους**
 
-Το Aspose.Slides for Python via Java επίσης επιτρέπει στους προγραμματιστές να διαμορφώσουν τις ιδιότητες μιας γραμμής ώστε αυτή να φαίνεται πιο ελκυστική. Για να διαμορφώσετε μια γραμμή ώστε να μοιάζει με βέλος, ακολουθήστε τα παρακάτω βήματα:
-
-- Δημιουργήστε μια παρουσία της κλάσης [Presentation](https://reference.aspose.com/slides/el/python-java/aspose.slides/presentation/).
-- Λάβετε μια αναφορά σε μια διαφάνεια κατά το δείκτη της.
-- Προσθέστε ένα σχήμα γραμμής χρησιμοποιώντας τη μέθοδο [addAutoShape](https://reference.aspose.com/slides/el/python-java/aspose.slides/shapecollection/#addAutoShape) του αντικειμένου [ShapeCollection](https://reference.aspose.com/slides/el/python-java/aspose.slides/shapecollection/).
-- Ορίστε το [line style](https://reference.aspose.com/slides/el/python-java/aspose.slides/linestyle/) σε ένα από τα στυλ που προσφέρει το Aspose.Slides for Python via Java.
-- Ορίστε το πλάτος της γραμμής.
-- Ορίστε το [dash style](https://reference.aspose.com/slides/el/python-java/aspose.slides/linedashstyle/) σε ένα από τα στυλ που προσφέρει το Aspose.Slides for Python via Java.
-- Ορίστε το [arrowhead style](https://reference.aspose.com/slides/el/python-java/aspose.slides/linearrowheadstyle/) και το [length](https://reference.aspose.com/slides/el/python-java/aspose.slides/linearrowheadlength/) στην αρχή της γραμμής.
-- Ορίστε το [arrowhead style](https://reference.aspose.com/slides/el/python-java/aspose.slides/linearrowheadstyle/) και το [length](https://reference.aspose.com/slides/el/python-java/aspose.slides/linearrowheadlength/) στο τέλος της γραμμής.
-- Αποθηκεύστε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+Χρησιμοποιήστε [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) για να μορφοποιήσετε τη γραμμή και να ορίσετε τα άκρα της ανεξάρτητα. Σε αυτό το παράδειγμα, ένα μικρό οβάλ σημειώνει το αριστερό άκρο και ένα μακρύ τριγωνικό βέλος δείχνει προς τα δεξιά. Η βαθυκόκκινη γραμμή είναι 10 σημεία πλάτους, με μια παχύγραμμη λωρίδα ανάμεσα σε δύο λεπτές λωρίδες και ένα επαναλαμβανόμενο μοτίβο παύλας-κουκίδας.
 
 ```python
-import jpide
+import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -83,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# Δημιουργήστε ένα αντικείμενο της κλάσης Presentation που αντιπροσωπεύει το αρχείο PPTX.
 presentation = Presentation()
 try:
-    # Αποκτήστε την πρώτη διαφάνεια.
     slide = presentation.getSlides().get_Item(0)
 
-    # Προσθέστε ένα σχήμα γραμμής.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Εφαρμόστε μορφοποίηση στη γραμμή.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # Αποθηκεύστε το αρχείο PPTX στο δίσκο.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Συχνές Ερωτήσεις**
+## **Σύγκριση πλάτους άκρων βέλους**
 
-**Μπορώ να μετατρέψω μια κανονική γραμμή σε σύνδεσμο ώστε να «προσαρμόζεται» σε σχήματα;**
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) ορίζει το πάχος της γραμμής σε σημεία. Σε κάθε άκρο, το στυλ του βέλους καθορίζει το σχήμα, το μήκος ορίζει το μέγεθός του κατά μήκος της γραμμής, και το πλάτος ορίζει το μέγεθός του κατά το πλάτος της γραμμής. Τα [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) και [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) λαμβάνουν κάθε ένα προ-ορισμένο σχετικό μέγεθος από το [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, ή `Wide`. Επιλέξτε ένα ορατό στυλ βέλους σε κάθε άκρο που θέλετε να μορφοποιήσετε. Με το `None`, η ρύθμιση του πλάτους δεν έχει ορατό αποτέλεσμα σε εκείνο το άκρο.
 
-Όχι. Μια κανονική γραμμή (ένα [AutoShape](https://reference.aspose.com/slides/el/python-java/aspose.slides/autoshape/) τύπου [Line](https://reference.aspose.com/slides/el/python-java/aspose.slides/shapetype/)) δεν μετατρέπεται αυτόματα σε σύνδεσμο. Για να την προσαρμόσετε σε σχήματα, χρησιμοποιήστε τον ειδικό τύπο [Connector](https://reference.aspose.com/slides/el/python-java/aspose.slides/connector/) και τις [corresponding APIs](/slides/el/python-java/connector/) για συνδέσεις.
+Αυτό το παράδειγμα σχεδιάζει τέσσερις γραμμές 6 σημείων με μεσαίου μήκους τριγωνικά βέλη. Μόνο τα πλάτη των άκρων βέλους αλλάζουν. Η τελευταία γραμμή συνδυάζει ένα στενό αρχικό άκρο βέλους με ένα ευρύ τελικό άκρο βέλους.
 
-**Τι πρέπει να κάνω αν οι ιδιότητες μιας γραμμής κληρονομούνται από το θέμα και είναι δύσκολο να προσδιοριστούν οι τελικές τιμές;**
+```python
+import jpype
+import asposeslides
 
-Διαβάστε τις [αποτελεσματικές ιδιότητες](/slides/el/python-java/shape-effective-properties/) της γραμμής και του γεμίσματος—αυτά ήδη λαμβάνουν υπόψη την κληρονομικότητα και τα στυλ θέματος.
+if not jpype.isJVMStarted():
+    jpype.startJVM()
 
-**Μπορώ να κλειδώσω μια γραμμή ώστε να μην μπορεί να επεξεργαστεί (μετακινηθεί, αλλάξει το μέγεθός της);**
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
 
-Ναι. Τα σχήματα παρέχουν [αντικείμενα κλειδώματος](https://reference.aspose.com/slides/el/python-java/aspose.slides/autoshape/#getAutoShapeLock) που σας επιτρέπουν να [απαγορεύσετε τις λειτουργίες επεξεργασίας](/slides/el/python-java/applying-protection-to-presentation/).
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Από πάνω προς τα κάτω, το PowerPoint εμφανίζει δύο στενά άκρα βέλους, δύο μεσαία άκρα βέλους, δύο ευρυά άκρα βέλους και ένα στενό αριστερό άκρο βέλους συνδυασμένο με ένα ευρύ δεξί άκρο βέλους.
+
+![Τέσσερις οριζόντιες γραμμές ίδιου πάχους με διαφορετικά πλάτη αρχικών και τελικών άκρων βέλους](arrowhead-widths.png)
+
+## **Συχνές ερωτήσεις**
+
+**Πώς μπορώ να κάνω μια γραμμή να παραμένει συνημμένη σε σχήματα όταν αυτά μετακινούνται;**
+
+Χρησιμοποιήστε έναν [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) και [συνδέστε τα άκρα του με τα σχήματα](/slides/el/python-java/connector/). Μια απλή γραμμή παραμένει στη θέση της όταν τα σχήματα μετακινούνται.
+
+**Πώς μπορώ να διαβάσω τη μορφοποίηση της γραμμής που εμφανίζει το PowerPoint όταν μια γραμμή κληρονομεί τις ρυθμίσεις θέματος;**
+
+Διαβάστε τις [αποτελεσματικές ιδιότητες](/slides/el/python-java/shape-effective-properties/). [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) επιστρέφει τις επιλύσιμες ρυθμίσεις γραμμής, συμπεριλαμβανομένων των αποτελεσματικών ρυθμίσεων γεμίσματος.
+
+**Μπορώ να αποτρέψω τους χρήστες από το να μετακινούν ή να αλλάζουν το μέγεθος μιας γραμμής;**
+
+Ναι. Χρησιμοποιήστε το [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) για να [κλειδώστε τη μετακίνηση, την αλλαγή μεγέθους ή και τα δύο](/slides/el/python-java/applying-protection-to-presentation/).

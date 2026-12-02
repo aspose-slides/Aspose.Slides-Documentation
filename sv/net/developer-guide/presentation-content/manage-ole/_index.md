@@ -1,23 +1,23 @@
 ---
-title: Hantera OLE‑objekt i presentationer i .NET
+title: Hantera OLE-objekt i presentationer i .NET
 linktitle: Hantera OLE
 type: docs
 weight: 40
 url: /sv/net/manage-ole/
 keywords:
-- OLE‑objekt
-- Objektlänkning & inbäddning
-- lägga till OLE
+- OLE-objekt
+- Objektlänkning & Inbäddning
+- lägg till OLE
 - bädda in OLE
-- lägga till objekt
+- lägg till objekt
 - bädda in objekt
-- lägga till fil
+- lägg till fil
 - bädda in fil
 - länkat objekt
-- länkad fil
+- ländad fil
 - ändra OLE
-- OLE‑ikon
-- OLE‑titel
+- OLE-ikon
+- OLE-titel
 - extrahera OLE
 - extrahera objekt
 - extrahera fil
@@ -26,341 +26,331 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Optimera hantering av OLE‑objekt i PowerPoint‑ och OpenDocument‑filer med Aspose.Slides för .NET. Bädda in, uppdatera och exportera OLE‑innehåll sömlöst."
+description: "Bädda in filer, länka Excel-arbetsböcker, uppdatera OLE-förhandsgranskningar och extrahera inbäddade filer från PowerPoint-presentationer med Aspose.Slides för .NET."
 ---
 ## **Introduktion**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) låter ett PowerPoint‑bildspel innehålla ett objekt som skapats i ett annat program, till exempel ett diagram från en Excel‑arbetsbok. Ett inbäddat objekt lagrar sina data i presentationen. Ett länkat objekt refererar till en extern fil.
 
-OLE (Object Linking & Embedding) är en Microsoft‑teknologi som gör att data och objekt som skapats i en applikation kan placeras i en annan applikation via länkning eller inbäddning. 
+PowerPoint kan visa objektet som en ikon eller visa en förhandsgranskning av dess innehåll. Dubbelklick på objektet aktiverar det för redigering när det associerade programmet är tillgängligt. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) representerar både inbäddade och länkade objekt som ett [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/).
 
-{{% /alert %}} 
+## **Lägg till OLE‑objekt‑ramar på bilder**
 
-Tänk dig ett diagram skapat i MS Excel. Diagrammet placeras sedan i en PowerPoint‑bild. Det Excel‑diagrammet betraktas som ett OLE‑objekt. 
+För att bädda in en Excel‑arbetsbok med ett diagram, skicka arbetsbokens byte‑data och `xlsx`‑tillägget till [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/). Tillägget identifierar filtypen så att PowerPoint kan välja det associerade programmet. I det här exemplet placerar [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) arbetsboken på den första bilden och storleksanpassar ramen så att den täcker bilden.
 
-- Ett OLE‑objekt kan visas som en ikon. I så fall öppnas diagrammet i den associerade applikationen (Excel) när du dubbelklickar på ikonen, eller så uppmanas du att välja en applikation för att öppna eller redigera objektet. 
-- Ett OLE‑objekt kan visa sitt faktiska innehåll, t.ex. innehållet i ett diagram. I så fall aktiveras diagrammet i PowerPoint, diagramgränssnittet laddas och du kan ändra diagrammets data i PowerPoint.
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) låter dig infoga OLE‑objekt i bilder som OLE‑objektramar ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)).
-
-## **Lägg till OLE‑objektramar i bilder**
-
-Om du redan har skapat ett diagram i Microsoft Excel och vill bädda in det i en bild som en OLE‑objektram med Aspose.Slides for .NET, kan du göra det på följande sätt:
-
-1. Skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) .
-2. Hämta en bilds referens via dess index.
-3. Läs Excel‑filen som en byte‑array.
-4. Lägg till [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) till bilden med byte‑arrayen och annan information om OLE‑objektet.
-5. Skriv den ändrade presentationen som en PPTX‑fil.
-
-I exemplet nedan lade vi till ett diagram från en Excel‑fil i en bild som ett [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) med Aspose.Slides for .NET. **Obs** att konstruktorn för [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) tar en inbäddningsbar objekt‑extension som en andra parameter. Denna extension gör att PowerPoint korrekt tolkar filtypen och väljer rätt applikation för att öppna detta OLE‑objekt.
-
-```csharp 
-using System.Drawing;
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // Förbered data för OLE-objektet.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // Lägg till OLE-objektramen på bilden.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-### **Lägg till länkade OLE‑objektramar**
+### **Lägg till länkade OLE‑objekt‑ramar**
 
-Aspose.Slides for .NET låter dig lägga till ett [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) utan att bädda in data, utan bara med en länk till filen.
+Den länkade överbelastningen av [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) tar en OLE‑klassidentifierare och sökvägen till källfilen. Här identifierar `Excel.Sheet.12` en Excel‑arbetsbok. Exemplet placerar en ram på 200 × 150 punkter 20 punkter från bildens över- och vänsterkant på den första bilden. Arbetsboken måste förbli tillgänglig på den lagrade sökvägen för att PowerPoint ska kunna öppna den.
 
-Den här C#‑koden visar hur du lägger till ett [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) med en länkad Excel‑fil på en bild:
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Lägg till en OLE-objektram med en länkad Excel-fil.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Åtkomst till OLE‑objektramar**
+## **Åtkomst till OLE‑objekt‑ramar**
 
-Om ett OLE‑objekt redan är inbäddat i en bild kan du enkelt hitta eller komma åt det på följande sätt:
-
-1. Läs in en presentation med det inbäddade OLE‑objektet genom att skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) .
-2. Hämta referensen till bilden genom att använda dess index.
-3. Kom åt formen [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) .
-   I vårt exempel använde vi den tidigare skapade PPTX‑filen som bara har en form på den första bilden. Vi *castade* sedan det objektet till ett [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Detta var den önskade OLE‑objektramen som skulle nås.
-4. När OLE‑objektramen har nåtts kan du utföra vilken operation som helst på den.
-
-I exemplet nedan nås en OLE‑objektram (ett Excel‑diagramobjekt inbäddat i en bild) och dess fildata.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // Hämta den första formen som en OLE-objektram.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Hämta den inbäddade fildatan.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Hämta den inbäddade filens filändelse.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Åtkomst till egenskaper för länkad OLE‑objektram**
-
-Aspose.Slides låter dig komma åt egenskaper för länkade OLE‑objektramar.
-
-Den här C#‑koden visar hur du kontrollerar om ett OLE‑objekt är länkat och sedan får tag i sökvägen till den länkade filen:
+Använd [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) för att läsa filen som lagras i en inbäddad OLE‑ram. Detta exempel undersöker den första formen på den första bilden och skriver ut filens tillägg och byte‑antal när inbäddade data finns tillgängliga.
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // Hämta den första formen som en OLE-objektram.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // Kontrollera om OLE-objektet är länkat.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Skriv ut den fullständiga sökvägen till den länkade filen.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Skriv ut den relativa sökvägen till den länkade filen om den finns.
-        // Endast PPT-presentationer kan innehålla den relativa sökvägen.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **Åtkomst till egenskaper för länkad OLE‑objekt‑ram**
+
+För en länkad ram är [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) sant och [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) identifierar källfilen. Exemplet skriver ut den lagrade sökvägen för den första formen på den första bilden. En PPT‑presentation kan också lagra en relativ sökväg i [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/), som exemplet skriver ut när den finns.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
 ## **Ändra OLE‑objektdata**
 
 {{% alert color="info" title="Note" %}}
-
-I det här avsnittet använder kodexemplet nedan [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/).
-
+Detta exempel använder [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) för att redigera den inbäddade arbetsboken.
 {{% /alert %}}
 
-Om ett OLE‑objekt redan är inbäddat i en bild kan du enkelt komma åt det objektet och ändra dess data på följande sätt:
+Exemplet förutsätter en inbäddad XLSX‑arbetsbok i den första formen på den första bilden. Det öppnar arbetsboken från minnet, skriver en etikett och tre värden till cellerna E1:E4 på det första kalkylbladet och sparar arbetsboken tillbaka till minnet i XLSX‑format. [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) ersätter de data som lagras i ramen så att de redigerade cellerna är tillgängliga när den inbäddade arbetsboken öppnas.
 
-1. Läs in en presentation med det inbäddade OLE‑objektet genom att skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) .
-2. Hämta bildens referens via dess index. 
-3. Kom åt formen [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) .
-   I vårt exempel använde vi den tidigare skapade PPTX‑filen som har en form på den första bilden. Vi *castade* sedan objektet till ett [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe). Detta var den önskade OLE‑objektramen som skulle nås.
-4. När OLE‑objektramen har nåtts kan du utföra vilken operation som helst på den.
-5. Skapa ett `Workbook`‑objekt och hämta OLE‑data.
-6. Kom åt önskat `Worksheet` och ändra datan.
-7. Spara den uppdaterade `Workbook` i en ström.
-8. Ändra OLE‑objektdata från strömmen.
-
-I exemplet nedan nås en OLE‑objektram (ett Excel‑diagramobjekt inbäddat i en bild) och dess fildata ändras för att uppdatera diagrammets data.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // Hämta den första formen som en OLE-objektram.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // Läs OLE-objektdata som ett Workbook-objekt.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Ändra data i arbetsboken.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // Ändra OLE-objektramens data.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Bädda in andra filtyper i bilder**
+## **Bädda in andra filtyper på bilder**
 
-Förutom Excel‑diagram låter Aspose.Slides for .NET dig bädda in andra typer av filer i bilder. Till exempel kan du infoga HTML‑, PDF‑ och ZIP‑filer som objekt. När en användare dubbelklickar på det infogade objektet öppnas det automatiskt i det relevanta programmet, eller så uppmanas användaren att välja ett lämpligt program för att öppna det.
+Du kan även bädda in HTML‑dokument, PDF‑filer och ZIP‑arkiv. Detta exempel använder [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) för att placera ett HTML‑dokument och ett ZIP‑arkiv i separata ramar på den första bilden. Genom att sätta [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) till `true` visas varje fil som en ikon som läsaren kan dubbelklicka på för att öppna i ett associerat program.
 
-Den här C#‑koden visar hur du bäddar in HTML och ZIP i en bild:
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Ange filtyper för inbäddade objekt**
+## **Ställ in filtyper för inbäddade objekt**
 
-När du arbetar med presentationer kan du behöva ersätta gamla OLE‑objekt med nya eller ersätta ett ej‑stödd OLE‑objekt med ett stödd. Aspose.Slides for .NET låter dig ange filtypen för ett inbäddat objekt, vilket gör att du kan uppdatera OLE‑ramens data eller dess extension.
+Tillägget i [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) beskriver formatet för de levererade bytena. Om den första formen på den första bilden redan innehåller ett ZIP‑arkiv med fel filnamnstillägg, använd [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) för att korrigera dess typ. Exemplet skriver ut det aktuella tillägget och sparar samma arkivbyten med `zip`‑tillägget.
 
-Den här C#‑koden visar hur du sätter filtypen för ett inbäddat OLE‑objekt till `zip`:
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Ändra filtypen till ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Ange ikonbilder och titlar för inbäddade objekt**
 
-Efter att ett OLE‑objekt har bäddats in läggs en förhandsgranskning bestående av en ikonbild automatiskt till. Denna förhandsgranskning är vad användarna ser innan de öppnar eller får åtkomst till OLE‑objektet. Om du vill använda en specifik bild och text som element i förhandsgranskningen kan du ange ikonbilden och titeln med Aspose.Slides for .NET.
+För att anpassa ikonen för ett inbäddat objekt, tilldela en bild från presentationens bildsamling till [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) och ange rubriken med [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/). Exemplet använder en PNG‑bild för den första formen på den första bilden och aktiverar [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) för att visa ikonen och rubriken.
 
-Den här C#‑koden visar hur du anger ikonbild och titel för ett inbäddat objekt: 
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Lägg till en bild i presentationens resurser.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // Ange en titel och bilden för OLE‑förhandsgranskningen.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Förhindra att en OLE‑objektram ändras i storlek och flyttas**
+## **Förhindra att en OLE‑objekt‑ram ändras i storlek eller position**
 
-Efter att du har lagt till ett länkat OLE‑objekt i en presentationsbild kan du, när du öppnar presentationen i PowerPoint, se ett meddelande som ber dig uppdatera länkarna. Att klicka på knappen "Update Links" kan förändra storlek och position för OLE‑objektramen eftersom PowerPoint uppdaterar data från det länkade OLE‑objektet och uppdaterar förhandsgranskningen. För att förhindra att PowerPoint ber om att uppdatera objektets data, sätt egenskapen `UpdateAutomatic` för gränssnittet [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) till `false`:
+När PowerPoint uppdaterar en länkad objekts förhandsgranskning kan ramen flyttas eller ändra storlek. Sätt [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) till `false` för att begära manuella uppdateringar för den länken. Exemplet tillämpar den här inställningen på den första formen på den första bilden när det är en länkad OLE‑ram.
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // Behåll OLE-objektramens storlek och position när PowerPoint uppdaterar länken.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Extrahera inbäddade filer**
 
-Aspose.Slides for .NET låter dig extrahera de filer som är inbäddade i bilder som OLE‑objekt på följande sätt:
+Läs [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) för att extrahera de ursprungliga bytena och [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) för att namnge utdata. Detta exempel skannar formerna på högsta nivå på den första bilden, hoppar över länkade objekt och skriver varje inbäddad fil till den aktuella katalogen. Formindexet skiljer filer med samma tillägg.
 
-1. Skapa en instans av klassen [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) som innehåller de OLE‑objekt du avser att extrahera.
-2. Loopa igenom alla former i presentationen och kom åt formerna [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe).
-3. Hämta data för inbäddade filer från OLE‑objektramar och skriv den till disk.
-
-Den här C#‑koden visar hur du extraherar filer som är inbäddade i en bild som OLE‑objekt:
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
 {
-    ISlide slide = presentation.Slides[0];
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **Lista inbäddade och länkade OLE‑objekt**
+
+[ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/)‑egenskapen identifierar OLE‑objekttypen som är associerad med ett program. Till exempel identifierar `Word.Document.12` ett Word‑dokument. Det inbäddade filtillägget är ett separat värde. Enbart ProgID kan inte bekräfta formatet eller giltigheten för de lagrade data.
+
+Exemplet skannar varje bild i `sample.pptx` och följer [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) in i nästlade grupper. För varje [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) skriver det ut bildnumret, [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) och den ursprungliga ProgID. En okänd ProgID visas som lagrad. En tom ProgID lämnar den sista kolumnen tom. Exemplet läser endast metadata, utan att extrahera, öppna eller aktivera OLE‑innehållet.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -368,20 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **FAQ**
 
-**Kommer OLE‑innehållet att renderas när bilder exporteras till PDF/bilder?**
+**Vad visas när jag exporterar ett OLE‑objekt till PDF eller en bild?**
 
-Det som är synligt på bilden renderas – ikonen/ersättningsbilden (förhandsgranskning). Det "levande" OLE‑innehållet körs inte under rendering. Vid behov kan du ange en egen förhandsgranskningsbild för att säkerställa önskat utseende i den exporterade PDF‑filen.
+Exporten visar den ikon eller förhandsgranskningsbild som är synlig på bilden. För att styra dess utseende, ange en anpassad förhandsgranskning innan export. För att inkludera den inbäddade filen som en PDF‑bilaga, aktivera [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/). Detta alternativ är inaktiverat som standard. Se [Preserve Embedded OLE Files as PDF Attachments](/slides/sv/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
 
-För att även bevara den inbäddade filen som en PDF‑bilaga, sätt [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) till `true`. Detta alternativ är inaktiverat som standard. För ett exempel och instruktioner för att kontrollera bilagan, se [Preserve Embedded OLE Files as PDF Attachments](/slides/sv/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+**Hur kan jag förhindra oavsiktliga ändringar av en OLE‑ram i PowerPoint?**
 
-**Hur kan jag låsa ett OLE‑objekt på en bild så att användare inte kan flytta/redigera det i PowerPoint?**
+Applicera [shape-level locks](/slides/sv/net/applying-protection-to-presentation/) för att begränsa åtgärder såsom att flytta eller ändra storlek på ramen.
 
-Lås formen: Aspose.Slides erbjuder [shape-level locks](/slides/sv/net/applying-protection-to-presentation/). Detta är ingen kryptering, men det hindrar effektivt oavsiktliga redigeringar och flyttningar.
+**Varför flyttar sig ett länkat Excel‑objekt eller ändrar storlek när jag öppnar presentationen?**
 
-**Varför hoppar ett länkat Excel‑objekt eller ändrar storlek när jag öppnar presentationen?**
+PowerPoint kan uppdatera förhandsgranskningen med hjälp av dimensionerna för det länkade kalkylbladsområdet. För att hålla dimensionerna konsekventa, anpassa ramen till området eller skala området till en fast ram och tillhandahåll en matchande förhandsgranskning. Se [Working Solution for Worksheet Resizing](/slides/sv/net/working-solution-for-worksheet-resizing/).
 
-PowerPoint kan uppdatera förhandsgranskningen av den länkade OLE:n. För ett stabilt utseende, följ bästa praxis i [Working Solution for Worksheet Resizing](/slides/sv/net/working-solution-for-worksheet-resizing/) – antingen anpassa ramen till området, eller skala området till en fast ram och ange en lämplig ersättningsbild.
+**Kan en PPTX‑presentation lagra en relativ sökväg för ett länkat OLE‑objekt?**
 
-**Kommer relativa sökvägar för länkade OLE‑objekt att bevaras i PPTX‑formatet?**
-
-I PPTX finns ingen information om "relativ sökväg" – bara den fullständiga sökvägen. Relativa sökvägar finns i det äldre PPT‑formatet. För portabilitet, föredra pålitliga absoluta sökvägar/tillgängliga URI:er eller inbäddning.
+Den relativa sökvägen är endast tillgänglig i det äldre PPT‑formatet. För PPTX, använd en fullständig sökväg som mottagarna kan komma åt eller bädda in filen i presentationen.

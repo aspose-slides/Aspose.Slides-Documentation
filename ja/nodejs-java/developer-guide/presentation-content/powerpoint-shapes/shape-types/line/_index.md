@@ -1,109 +1,133 @@
 ---
-title: JavaScript でプレゼンテーションにライン形状を追加する
-linktitle: ライン
+title: JavaScript でプレゼンテーションに線形シェイプを追加
+linktitle: 線
 type: docs
 weight: 50
 url: /ja/nodejs-java/line/
 keywords:
-- ライン
-- ライン作成
-- ライン追加
-- プレーンライン
-- ライン構成
-- ラインカスタマイズ
-- ダッシュスタイル
-- 矢印ヘッド
+- 線
+- 線を作成
+- 線を追加
+- シンプルな線
+- 線を構成
+- 線をカスタマイズ
+- 破線スタイル
+- 矢尻
 - PowerPoint
 - プレゼンテーション
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "JavaScript と Aspose.Slides for Node.js を使用して PowerPoint プレゼンテーションのライン書式設定を操作する方法を学びます。プロパティ、メソッド、サンプルを紹介します。"
+description: "JavaScript で Aspose.Slides for Node.js via Java を使用して、PowerPoint スライドに水平線と矢印を追加します。線の幅、破線パターン、色、矢尻をカスタマイズできます。"
 ---
+## **概要**
 
-{{% alert color="primary" %}} 
-Aspose.Slides for Node.js via Java はスライドにさまざまな形状を追加することをサポートしています。このトピックでは、スライドに線を追加することで形状の操作を開始します。Aspose.Slides for Node.js via Java を使用すると、開発者は単純な線を作成できるだけでなく、装飾的な線もスライド上に描くことができます。
-{{% /alert %}} 
+Aspose.Slides for Node.js via Java は、PowerPoint スライド上に線を描画し、JavaScript で書式設定できるようにします。以下の例では、同じ水平線を使用して、位置と長さの設定方法、および線のストロークと矢尻が外観をどのように変えるかを示しています。
 
-## **プレーン線の作成**
+## **シンプルな線の作成**
 
-簡単なプレーン線をプレゼンテーションの選択されたスライドに追加するには、以下の手順に従ってください。
+最初のスライドに線を描画するには、[addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) と [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) を使用します。線は左端から 50 ポイント、上端から 150 ポイントの位置から開始します。幅 300 ポイント、高さ 0 に設定することで、右方向に水平に延びます。
 
-- Presentation クラスのインスタンスを作成します。
-- インデックスを使用してスライドの参照を取得します。
-- ShapeCollection オブジェクトが提供する [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) メソッドを使用して、Line タイプの AutoShape を追加します。
-- 変更されたプレゼンテーションを PPTX ファイルとして書き出します。
-
-以下の例では、プレゼンテーションの最初のスライドに線を追加しています。
 ```javascript
-// PPTX ファイルを表す PresentationEx クラスのインスタンスを作成
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // 最初のスライドを取得
-    var sld = pres.getSlides().get_Item(0);
-    // タイプが line の AutoShape を追加
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // PPTX をディスクに保存
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
-
 
 ## **矢印形状の線の作成**
 
-Aspose.Slides for Node.js via Java は、線の外観を調整するためのプロパティ設定もサポートしています。線を矢印のように見せるために、いくつかのプロパティを設定してみましょう。以下の手順に従ってください。
+線の書式設定と端点を個別に設定するには、[getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) を使用します。この例では、左端に短い楕円が、右端に長い三角形の矢尻が配置されています。マルーン色のストロークは幅 10 ポイントで、2 本の細いストライプの間に太いストライプがあり、破線‑点線のパターンが繰り返されます。
 
-- Presentation クラスのインスタンスを作成します。
-- インデックスを使用してスライドの参照を取得します。
-- ShapeCollection オブジェクトが提供する [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) メソッドを使用して、Line タイプの AutoShape を追加します。
-- [Line Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineStyle) を Aspose.Slides for Node.js via Java が提供するスタイルのいずれかに設定します。
-- 線の幅を設定します。
-- 線の [Dash Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineDashStyle) を Aspose.Slides for Node.js via Java が提供するスタイルのいずれかに設定します。
-- 線の開始点の [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) と [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) を設定します。
-- 線の終了点の [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) と [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) を設定します。
-- 変更されたプレゼンテーションを PPTX ファイルとして書き出します。
 ```javascript
-// PPTX ファイルを表す PresentationEx クラスのインスタンスを作成
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // 最初のスライドを取得
-    var sld = pres.getSlides().get_Item(0);
-    // タイプが line の AutoShape を追加
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // ラインにいくつかの書式設定を適用
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // PPTX をディスクに保存
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
+## **矢尻の幅の比較**
 
-## **FAQ**
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) は線の太さ（ポイント）を設定します。各端では、矢尻のスタイルが形状を決定し、長さが線に沿ったサイズ、幅が線に対する横幅を設定します。[setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) と [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) はそれぞれ [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/) から事前定義された相対サイズ（`Narrow`、`Medium`、`Wide`）を指定します。フォーマットしたい各端で表示される矢尻のスタイルを選択してください。`None` を使用すると、その端では幅の設定は表示上の効果を持ちません。
 
-**通常の線をコネクタに変換して形状に「スナップ」させることはできますか？**
+この例では、長さが中程度の三角形矢尻を持つ 6 ポイントの線を 4 本描画しています。矢尻の幅だけが変化します。最後の線は、開始端が狭く、終了端が広い矢尻を組み合わせています。
 
-いいえ。通常の線（タイプが [Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/) の [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/)）は自動的にコネクタにはなりません。形状にスナップさせるには、専用の [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) タイプと接続用の [corresponding APIs](/slides/ja/nodejs-java/connector/) を使用してください。
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
 
-**線のプロパティがテーマから継承されていて、最終的な値を把握しにくい場合はどうすればよいですか？**
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
 
-[有効なプロパティを読む](/slides/ja/nodejs-java/shape-effective-properties/) を `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` クラスを通じて行います—これらは継承とテーマスタイルをすでに考慮しています。
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
 
-**線を編集（移動やサイズ変更）からロックできますか？**
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
 
-はい。Shapes は編集操作を禁止できる [lock objects](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/getautoshapelock/) を提供します。
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+上から下へと、PowerPoint は、狭い矢尻が 2 本、中程度の矢尻が 2 本、広い矢尻が 2 本、左が狭く右が広い矢尻が組み合わさったものを表示します。
+
+![開始端と終了端の矢尻幅が異なる、同じ太さの水平線が4本](arrowhead-widths.png)
+
+## **よくある質問**
+
+**形状が移動したときに線を形状に結び付けたままにするにはどうすればよいですか？**
+
+[Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) と [端点を形状に接続する](/slides/ja/nodejs-java/connector/) を使用します。シンプルな線は、形状が移動しても位置が固定されます。
+
+**線がテーマ設定を継承したときにPowerPointが表示する線の書式設定を読み取るにはどうすればよいですか？**
+
+[有効なプロパティ](/slides/ja/nodejs-java/shape-effective-properties/) を読み取ります。[LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) は解決されたストローク設定を提供し、`LineFillFormatEffectiveData` は解決された塗り設定を提供します。
+
+**ユーザーが線を移動またはサイズ変更できないようにすることは可能ですか？**
+
+はい。[getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) を使用して、[移動、サイズ変更、またはその両方をロックする](/slides/ja/nodejs-java/applying-protection-to-presentation/)。

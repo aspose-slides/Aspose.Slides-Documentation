@@ -11,57 +11,147 @@ keywords:
 - egyszerű vonal
 - vonal konfigurálása
 - vonal testreszabása
-- vonalstílus
-- nyílhegy
+- szaggatott stílus
+- nyílfej
 - PowerPoint
 - prezentáció
 - C++
 - Aspose.Slides
-description: "Tanulja meg a vonal formázás manipulálását PowerPoint prezentációkban az Aspose.Slides for C++ segítségével. Fedezze fel a tulajdonságokat, metódusokat és példákat."
+description: "Vízszintes vonalakat és nyilakat adjon hozzá PowerPoint diákhoz C++-ban az Aspose.Slides for C++ segítségével. Testreszabhatja a vonal szélességét, a szaggatott mintákat, a színeket és a nyílfejeket."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides lehetővé teszi, hogy programozottan vonal alakzatokat adjunk hozzá a PowerPoint diákhoz. Ez a cikk bemutatja, hogyan hozhatunk létre egyszerű vonalat, és hogyan szabhatjuk testre a vonalat, hogy nyílnak látszódjon.
-
-Megtanulja, hogyan adjon vonal alakzatot egy diára, hogyan állítsa be a megjelenését, és hogyan mentse el a frissített prezentációt. A példák a gyakorlati vonalformázási beállításokra összpontosítanak, mint a stílus, szélesség, vonalmintázat, nyílhegy beállítások és a kitöltőszín.
+Az Aspose.Slides for C++ lehetővé teszi, hogy vonalakat rajzoljon a PowerPoint diákra, és formázza őket C++‑ban. Az alábbi példák ugyanazt a vízszintes vonalat használják, hogy bemutassák, hogyan állítható be a pozíciója és hossza, valamint hogyan változtatja meg a vonal megjelenését a körvonal és a nyílfejek.
 
 ## **Egyszerű vonal létrehozása**
-Egy egyszerű, sima vonal hozzáadásához a prezentáció egy kiválasztott diájához, kövesse az alábbi lépéseket:
 
-- Hozzon létre egy példányt a [Presentation class](https://reference.aspose.com/slides/hu/cpp/aspose.slides/presentation/) osztályból.
-- Szerezze meg a dia hivatkozását az Index használatával.
-- Adjon hozzá egy Line típusú AutoShape-et a Shapes objektum által biztosított [AddAutoShape](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ishapecollection/addautoshape/) metódussal.
-- Írja ki a módosított prezentációt PPTX fájlként.
+Használja a [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) funkciót a [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) típussal, hogy vonalat rajzoljon az első diára. A vonal 50 ponttal a bal szegélytől és 150 ponttal a tetejétől indul. 300 pont szélesség és nulla magasság teszi lehetővé, hogy vízszintesen jobbra nyúljon.
 
-Az alább bemutatott példában hozzáadtunk egy vonalat a prezentáció első diájához.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-## **Nyíl alakú vonal létrehozása**
-Az Aspose.Slides for C++ lehetővé teszi a fejlesztők számára, hogy néhány vonal tulajdonságot konfiguráljanak, hogy vonzóbbá tegyék azt. Próbáljunk meg néhány vonaltulajdonságot beállítani, hogy nyílnak tűnjön. Kövesse az alábbi lépéseket:
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-- Hozzon létre egy példányt a [Presentation class](https://reference.aspose.com/slides/hu/cpp/aspose.slides/presentation/) osztályból.
-- Szerezze meg a dia hivatkozását az Index használatával.
-- Adjon hozzá egy Line típusú AutoShape-et a Shapes objektum által biztosított AddAutoShape metódussal.
-- Állítsa be a Line Style-t az Aspose.Slides for C++ által kínált stílusok egyikére.
-- Állítsa be a vonal szélességét.
-- Állítsa be a vonal [Dash Style](https://reference.aspose.com/slides/hu/cpp/aspose.slides/linedashstyle/) értékét az Aspose.Slides for C++ által kínált stílusok egyikére.
-- Állítsa be a vonal kezdőpontjának [Arrow Head Style](https://reference.aspose.com/slides/hu/cpp/aspose.slides/lineformat/) és hosszát.
-- Állítsa be a vonal végpontjának nyílhegy stílusát és hosszát.
-- Írja ki a módosított prezentációt PPTX fájlként.
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
-## **FAQ**
+## **Nyílszerű vonal létrehozása**
 
-**Átalakíthatok egy normál vonalat csatlakozóvá, hogy "rátapadjon" az alakzatokra?**
+Használja a [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) metódust a vonal stilizálásához és a végpontok önálló beállításához. Ebben a példában egy rövid ovális jelöli a bal végét, és egy hosszú háromszög alakú nyílfej mutat jobbra. A bordó színű körvonal 10 pont széles, egy vastag csík található a két vékony csík között, és ismétlődő vonal-pont minta van.
 
-Nem. Egy normál vonal (egy [AutoShape](https://reference.aspose.com/slides/hu/cpp/aspose.slides/autoshape/) típusú [Line](https://reference.aspose.com/slides/hu/cpp/aspose.slides/shapetype/)) nem válik automatikusan csatlakozóvá. Ahhoz, hogy rátapadjon az alakzatokra, használja a dedikált [Connector](https://reference.aspose.com/slides/hu/cpp/aspose.slides/connector/) típust és a [corresponding APIs](/slides/hu/cpp/connector/) kapcsolatépítéshez.
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
 
-**Mit tegyek, ha egy vonal tulajdonságai a témából öröklődnek, és nehéz meghatározni a végső értékeket?**
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-[Olvassa el a hatékony tulajdonságokat](/slides/hu/cpp/shape-effective-properties/) az [ILineFormatEffectiveData](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ilinefillformateffectivedata/) interfészeken keresztül — ezek már figyelembe veszik az öröklődést és a téma stílusait.
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-**Zárolhatom a vonalat a szerkesztés (mozgatás, átméretezés) ellen?**
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
 
-Igen. Az alakzatok [lock objects](https://reference.aspose.com/slides/hu/cpp/aspose.slides/autoshape/get_autoshapelock/) biztosítanak, amelyekkel [tilthatja a szerkesztési műveleteket](/slides/hu/cpp/applying-protection-to-presentation/).
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **Nyílfej szélességek összehasonlítása**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) állítja be a vonal vastagságát pontokban. Minden végén a nyílfej stílusa határozza meg a formát, a hossz a vonalon mért méretét, a szélesség pedig a vonalon keresztül mért méretét. A [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) és a [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) előre meghatározott relatív méretet vesznek a [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` vagy `Wide`. Válasszon látható nyílfej stílust minden végén, amelyet formázni szeretne. A `None` esetén a szélesség beállítás nem jár látható hatással az adott végén.
+
+Ez a példa négy, 6 pont vastagságú vonalat rajzol közepes hosszú háromszög alakú nyílfejekkel. Csak a nyílfej szélessége változik. Az utolsó vonal egy keskeny kezdő nyílfejet egy széles befejező nyílfejjel kombinál.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+Felülről lefelé a PowerPoint két keskeny nyílfejet, két közepes nyílfejet, két széles nyílfejet, valamint egy keskeny bal nyílfejet egy széles jobb nyílfejjel párosítva mutat.
+
+![Négy egyenlő vastagságú vízszintes vonal különböző kezdő és befejező nyílfej szélességekkel](arrowhead-widths.png)
+
+## **GYIK**
+
+**Hogyan tudom, hogy egy vonal a formákkal együtt maradjon, amikor azok mozognak?**
+
+Használjon egy [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) elemet, és [csatlakoztassa a végeit a formákhoz](/slides/hu/cpp/connector/). Egy egyszerű vonal a helyén marad, amikor a formák mozognak.
+
+**Hogyan olvashatom a vonal formázását, amelyet a PowerPoint jelenít meg, amikor a vonal örökli a témabeállításokat?**
+
+Olvassa el a [effective properties](/slides/hu/cpp/shape-effective-properties/) oldal tartalmát. Az [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) megadja a feloldott körvonal beállításokat, és az [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) a feloldott kitöltési beállításokat.
+
+**Megakadályozhatom, hogy a felhasználók mozgatják vagy átméretezzék a vonalat?**
+
+Igen. Használja a [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) metódust, hogy [lezárja a mozgatást, átméretezést vagy mindkettőt](/slides/hu/cpp/applying-protection-to-presentation/).

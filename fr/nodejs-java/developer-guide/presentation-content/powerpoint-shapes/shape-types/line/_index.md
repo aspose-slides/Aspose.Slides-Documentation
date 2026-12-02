@@ -6,106 +6,128 @@ weight: 50
 url: /fr/nodejs-java/line/
 keywords:
 - ligne
-- créer une ligne
-- ajouter une ligne
+- créer ligne
+- ajouter ligne
 - ligne simple
-- configurer la ligne
-- personnaliser la ligne
+- configurer ligne
+- personnaliser ligne
 - style de tiret
-- tête de flèche
+- pointe de flèche
 - PowerPoint
 - présentation
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Apprenez à manipuler le format des lignes dans les présentations PowerPoint avec JavaScript et Aspose.Slides pour Node.js. Découvrez les propriétés, méthodes et exemples."
+description: "Ajoutez des lignes horizontales et des flèches aux diapositives PowerPoint en JavaScript avec Aspose.Slides for Node.js via Java. Personnalisez la largeur des lignes, les motifs de tirets, les couleurs et les pointes de flèche."
 ---
+## **Vue d'ensemble**
 
-{{% alert color="primary" %}} 
-
-Aspose.Slides for Node.js via Java prend en charge l’ajout de différents types de formes aux diapositives. Dans ce sujet, nous commencerons à travailler avec les formes en ajoutant des lignes aux diapositives. Avec Aspose.Slides for Node.js via Java, les développeurs peuvent non seulement créer des lignes simples, mais aussi dessiner des lignes décoratives sur les diapositives.
-
-{{% /alert %}} 
+Aspose.Slides for Node.js via Java vous permet de tracer des lignes sur des diapositives PowerPoint et de les formater en JavaScript. Les exemples ci‑dessous utilisent la même ligne horizontale pour montrer comment sa position et sa longueur sont définies et comment son contour et ses flèches modifient son apparence.
 
 ## **Créer une ligne simple**
 
-Pour ajouter une ligne simple à une diapositive sélectionnée de la présentation, veuillez suivre les étapes ci‑dessous :
+Utilisez [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) avec [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) pour dessiner une ligne sur la première diapositive. La ligne commence à 50 points du bord gauche et à 150 points du haut. Une largeur de 300 points et une hauteur de zéro la font s’étendre horizontalement vers la droite.
 
-- Créez une instance de la classe [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation).
-- Obtenez la référence d’une diapositive en utilisant son index.
-- Ajoutez une AutoShape de type Line à l’aide de la méthode [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) exposée par l’objet [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection).
-- Enregistrez la présentation modifiée sous forme de fichier PPTX.
-
-Dans l’exemple ci‑dessous, nous avons ajouté une ligne à la première diapositive de la présentation.
 ```javascript
-// Instancie la classe PresentationEx qui représente le fichier PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // Récupère la première diapositive
-    var sld = pres.getSlides().get_Item(0);
-    // Ajoute une AutoShape de type ligne
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Enregistre le PPTX sur le disque
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
-
 
 ## **Créer une ligne en forme de flèche**
 
-Aspose.Slides for Node.js via Java permet également aux développeurs de configurer certaines propriétés de la ligne pour la rendre plus attrayante. Essayons de configurer quelques propriétés afin que la ligne ressemble à une flèche. Veuillez suivre les étapes ci‑dessous :
+Utilisez [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) pour styliser la ligne et définir ses points d’extrémité indépendamment. Dans cet exemple, un petit ovale marque l’extrémité gauche et une longue flèche triangulaire pointe vers la droite. Le contour bordeaux a une épaisseur de 10 points, avec une bande épaisse entre deux bandes fines et un motif tiret‑point répété.
 
-- Créez une instance de la classe [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation).
-- Obtenez la référence d’une diapositive en utilisant son index.
-- Ajoutez une AutoShape de type Line à l’aide de la méthode [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) exposée par l’objet [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection).
-- Définissez le [Line Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineStyle) sur l’un des styles proposés par Aspose.Slides for Node.js via Java.
-- Définissez la largeur de la ligne.
-- Définissez le [Dash Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineDashStyle) de la ligne sur l’un des styles proposés par Aspose.Slides for Node.js via Java.
-- Définissez le [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) et la [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) du point de départ de la ligne.
-- Définissez le [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) et la [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) du point d’arrivée de la ligne.
-- Enregistrez la présentation modifiée sous forme de fichier PPTX.
 ```javascript
-// Instancie la classe PresentationEx qui représente le fichier PPTX
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // Récupère la première diapositive
-    var sld = pres.getSlides().get_Item(0);
-    // Ajoute une AutoShape de type ligne
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Applique un certain format à la ligne
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // Enregistre le PPTX sur le disque
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
+## **Comparer les largeurs des pointes de flèche**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) définit l’épaisseur de la ligne en points. À chaque extrémité, le style de la pointe de flèche détermine la forme, la longueur définit sa taille le long de la ligne, et la largeur définit sa taille à travers la ligne. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) et [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) prennent chacun une taille relative prédéfinie dans [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` ou `Wide`. Sélectionnez un style de pointe de flèche visible à chaque extrémité que vous souhaitez formater. Avec `None`, le réglage de largeur n’a aucun effet visible à cette extrémité.
+
+Cet exemple trace quatre lignes de 6 points avec des pointes de flèche triangulaires de longueur moyenne. Seules les largeurs des pointes de flèche varient. La dernière ligne combine une pointe de départ étroite avec une pointe d’arrivée large.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+De haut en bas, PowerPoint montre deux pointes de flèche étroites, deux pointes moyennes, deux pointes larges, et une pointe étroite à gauche associée à une pointe large à droite.
+
+![Quatre lignes horizontales d’épaisseur égale avec des largeurs de pointes de départ et d’arrivée différentes](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Puis‑je convertir une ligne ordinaire en connecteur afin qu’elle « s’ajuste » aux formes ?**
+**Comment faire en sorte qu’une ligne reste attachée aux formes lorsqu’elles se déplacent ?**
 
-Non. Une ligne ordinaire (une [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/) de type [Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/)) ne devient pas automatiquement un connecteur. Pour qu’elle s’ajuste aux formes, utilisez le type dédié [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) et les [API correspondantes](/slides/fr/nodejs-java/connector/) pour les connexions.
+Utilisez un [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) et [attachez ses extrémités aux formes](/slides/fr/nodejs-java/connector/). Une ligne simple reste en place lorsque les formes se déplacent.
 
-**Que faire si les propriétés d’une ligne sont héritées du thème et qu’il est difficile de déterminer les valeurs finales ?**
+**Comment lire le format de ligne que PowerPoint affiche lorsqu’une ligne hérite des paramètres du thème ?**
 
-[Lisez les propriétés effectives](/slides/fr/nodejs-java/shape-effective-properties/) via les classes `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` — elles tiennent déjà compte de l’héritage et des styles du thème.
+Lisez les [propriétés effectives](/slides/fr/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) vous donne les paramètres de contour résolus, et `LineFillFormatEffectiveData` vous donne les paramètres de remplissage résolus.
 
-**Puis‑je verrouiller une ligne contre la modification (déplacement, redimensionnement) ?**
+**Puis-je empêcher les utilisateurs de déplacer ou de redimensionner une ligne ?**
 
-Oui. Les formes fournissent des [objets de verrouillage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/getautoshapelock/) qui vous permettent d’interdire les opérations de modification.
+Oui. Utilisez [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) pour [verrouiller le déplacement, le redimensionnement ou les deux](/slides/fr/nodejs-java/applying-protection-to-presentation/).

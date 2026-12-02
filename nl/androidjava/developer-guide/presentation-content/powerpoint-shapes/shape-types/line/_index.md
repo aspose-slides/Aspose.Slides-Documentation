@@ -3,7 +3,9 @@ title: Lijnvormen toevoegen aan presentaties op Android
 linktitle: Lijn
 type: docs
 weight: 50
-url: /nl/androidjava/Line/
+url: /nl/androidjava/line/
+aliases:
+  - /nl/androidjava/Line/
 keywords:
 - lijn
 - lijn maken
@@ -11,105 +13,121 @@ keywords:
 - eenvoudige lijn
 - lijn configureren
 - lijn aanpassen
-- stippellijnstijl
+- streepstijl
 - pijlkop
 - PowerPoint
 - presentatie
 - Android
 - Java
 - Aspose.Slides
-description: "Leer hoe u de lijnopmaak in PowerPoint-presentaties kunt manipuleren met Aspose.Slides voor Android. Ontdek eigenschappen, methoden en Java-voorbeelden."
+description: "Voeg horizontale lijnen en pijlen toe aan PowerPoint-dia's op Android met Aspose.Slides for Android via Java. Pas de lijndikte, streeppatronen, kleuren en pijlkoppen aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides stelt u in staat om lijnvormen programmatisch aan PowerPoint‑dia’s toe te voegen. Dit artikel laat zien hoe u een simpele lijn maakt en hoe u een lijn aanpast zodat deze als een pijl verschijnt.
+Aspose.Slides for Android via Java stelt u in staat lijnen te tekenen op PowerPoint‑dia’s en ze te formatteren in Java. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de lijn en pijlpuntjes het uiterlijk wijzigen.
 
-U leert hoe u een lijnvorm aan een dia toevoegt, het uiterlijk ervan aanpast en de bijgewerkte presentatie opslaat. De voorbeelden richten zich op praktische opmaakeigenschappen van lijnen zoals stijl, breedte, stippellijnpatroon, pijlkopopties en vulkleur.
+## **Een eenvoudige lijn maken**
 
-## **Maak een eenvoudige lijn**
-
-Om een eenvoudige rechte lijn toe te voegen aan een geselecteerde dia van de presentatie, volgt u de onderstaande stappen:
-
-- Maak een instantie van de [Presentation](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/Presentation)‑klasse.
-- Verkrijg de referentie van een dia door zijn index te gebruiken.
-- Voeg een AutoShape van het type Lijn toe met behulp van de [addAutoShape](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-)‑methode van het [IShapeCollection](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/IShapeCollection)‑object.
-- Schrijf de aangepaste presentatie weg als een PPTX‑bestand.
-
-In het onderstaande voorbeeld hebben we een lijn toegevoegd aan de eerste dia van de presentatie.
+Gebruik [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) met [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) om een lijn te tekenen op de eerste dia. De lijn begint 50 punten vanaf de linkerrand en 150 punten vanaf de bovenkant. Een breedte van 300 punten en een hoogte van nul zorgen ervoor dat hij horizontaal naar rechts loopt.
 
 ```java
-// Instantieer de PresentationEx-klasse die het PPTX-bestand vertegenwoordigt
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Haal de eerste dia op
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Voeg een AutoShape van het type lijn toe
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Schrijf het PPTX-bestand naar schijf
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Maak een pijlvormige lijn**
+## **Een lijn met pijlvorm maken**
 
-Aspose.Slides for Android via Java stelt ontwikkelaars ook in staat enkele eigenschappen van de lijn te configureren zodat deze er aantrekkelijker uitziet. Laten we een paar eigenschappen van een lijn aanpassen zodat deze eruitziet als een pijl. Volg hiervoor de onderstaande stappen:
-
-- Maak een instantie van de [Presentation](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/Presentation)‑klasse.
-- Verkrijg de referentie van een dia door zijn index te gebruiken.
-- Voeg een AutoShape van het type Lijn toe met behulp van de [addAutoShape](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-)‑methode van het [IShapeCollection](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/IShapeCollection)‑object.
-- Stel de [Line Style](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/LineStyle) in op een van de stijlen die door Aspose.Slides for Android via Java worden aangeboden.
-- Stel de breedte van de lijn in.
-- Stel de [Dash Style](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/LineDashStyle) van de lijn in op een van de door Aspose.Slides for Android via Java aangeboden stijlen.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/LineArrowheadStyle) en [Length](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/LineArrowheadLength) van het startpunt van de lijn in.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/LineArrowheadStyle) en [Length](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/LineArrowheadLength) van het eindpunt van de lijn in.
-- Schrijf de aangepaste presentatie weg als een PPTX‑bestand.
+Gebruik [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) om de stijl van de lijn aan te passen en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovaal het linkeruiteinde en wijst een lange driehoekige pijlkop naar rechts. De kastanjebruine lijn is 10 punten breed, met een dikke streep tussen twee dunne strepen en een herhalend streep‑punt‑patroon.
 
 ```java
-// Instantieer de PresentationEx-klasse die het PPTX-bestand vertegenwoordigt
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Haal de eerste dia op
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Voeg een AutoShape van het type lijn toe
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Pas enige opmaak toe op de lijn
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Schrijf het PPTX-bestand naar schijf
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **Vergelijk pijlkopbreedtes**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de stijl van de pijlkop de vorm, de lengte bepaalt de grootte langs de lijn, en de breedte bepaalt de grootte over de lijn. [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) en [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) nemen elk een vooraf gedefinieerde relatieve grootte uit [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` of `Wide`. Selecteer een zichtbare pijlkopstijl voor elk uiteinde dat u wilt opmaken. Met `None` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
+
+Dit voorbeeld tekent vier lijnen van 6 punten met middelgrote driehoekige pijlhoofdjes. Alleen de breedtes van de pijlhoofdjes wijzigen. De laatste lijn combineert een smalle startpijl met een brede eindpijl.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlhoofdjes, twee middelgrote, twee brede en een smalle linker pijlhoofd die is gekoppeld aan een brede rechter pijlhoofd.
+
+![Vier horizontale lijnen met gelijke dikte maar verschillende breedtes van start- en eindpijlhoofdjes](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kan ik een gewone lijn omzetten naar een connector zodat deze "klikt" op vormen?**
+**Hoe kan ik een lijn laten bevestigen aan vormen wanneer ze bewegen?**
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/autoshape/) van het type [Line](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/shapetype/)) wordt niet automatisch een connector. Om de lijn op vormen te laten klikken, gebruikt u het speciale [Connector](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/connector/)‑type en de [corresponding APIs](/slides/nl/androidjava/connector/) voor verbindingen.
+Gebruik een [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) en [koppel de eindpunten ervan aan de vormen](/slides/nl/androidjava/connector/). Een eenvoudige lijn blijft op zijn plaats wanneer de vormen bewegen.
 
-**Wat moet ik doen als de eigenschappen van een lijn geërfd zijn van het thema en het moeilijk is de uiteindelijke waarden te bepalen?**
+**Hoe kan ik de lijnopmaak lezen die PowerPoint toont wanneer een lijn thema‑instellingen overerft?**
 
-[Read the effective properties](/slides/nl/androidjava/shape-effective-properties/) via de [ILineFormatEffectiveData](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ilinefillformateffectivedata/) interfaces — deze houden reeds rekening met overerving en thema‑stijlen.
+Lees de [effective properties](/slides/nl/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) geeft u de uiteindelijke lijninstellingen, en [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) geeft u de uiteindelijke vullingsinstellingen.
 
-**Kan ik een lijn vergrendelen tegen bewerking (verplaatsen, grootte wijzigen)?**
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of van grootte veranderen?**
 
-Ja. Vormen bieden [lock objects](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) waarmee u bewerkingsacties kunt verhinderen.
+Ja. Gebruik [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) om [beweging, grootteverandering of beide](/slides/nl/androidjava/applying-protection-to-presentation/) te vergrendelen.

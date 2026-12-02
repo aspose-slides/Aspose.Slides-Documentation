@@ -1,5 +1,5 @@
 ---
-title: JavaScript ile Sunumlara Çizgi Şekilleri Ekleme
+title: JavaScript'te Sunumlara Çizgi Şekilleri Ekleyin
 linktitle: Çizgi
 type: docs
 weight: 50
@@ -10,101 +10,121 @@ keywords:
 - çizgi ekle
 - düz çizgi
 - çizgi yapılandır
-- çizgi özelleştir
-- kesik stil
+- çizgiyi özelleştir
+- çizgi stili
 - ok ucu
 - PowerPoint
 - sunum
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "JavaScript ve Aspose.Slides for Node.js kullanarak PowerPoint sunumlarında çizgi biçimlendirmeyi nasıl manipüle edeceğinizi öğrenin. Özellikleri, yöntemleri ve örnekleri keşfedin."
+description: "Aspose.Slides for Node.js via Java ile JavaScript'te PowerPoint slaytlarına yatay çizgiler ve oklar ekleyin. Çizgi kalınlığı, tire desenleri, renkler ve ok uçları özelleştirin."
 ---
 ## **Genel Bakış**
 
-Aspose.Slides, PowerPoint slaytlarına programlı olarak çizgi şekilleri eklemenizi sağlar. Bu makale, basit bir çizgi oluşturmayı ve çizgiyi bir ok gibi görünmesi için nasıl özelleştirileceğini gösterir.
+Aspose.Slides for Node.js via Java, PowerPoint slaytları üzerine çizgiler çizebilir ve bunları JavaScript içinde biçimlendirebilmenizi sağlar. Aşağıdaki örnekler, aynı yatay çizgiyi konumu ve uzunluğunun nasıl ayarlandığını ve kenar çizgisi ile ok uçlarının görünümünü nasıl değiştirdiğini göstermek için kullanır.
 
-Bir slayta çizgi şekli eklemeyi, görsel görünümünü ayarlamayı ve güncellenmiş sunumu kaydetmeyi öğreneceksiniz. Örnekler, stil, genişlik, kesik desen, ok ucu seçenekleri ve dolgu rengi gibi pratik çizgi biçimlendirme ayarlarına odaklanır.
+## **Düz Bir Çizgi Oluştur**
 
-## **Düz Çizgi Oluşturma**
-
-Bir sunumun seçili slaytına basit bir düz çizgi eklemek için aşağıdaki adımları izleyin:
-
-- [Presentation] sınıfının bir örneğini oluşturun.
-- Bir slaydın referansını, indeksini kullanarak alın.
-- [ShapeCollection] nesnesi tarafından sunulan [addAutoShape] metodunu kullanarak Çizgi türünde bir AutoShape ekleyin.
-- Değiştirilmiş sunumu PPTX dosyası olarak kaydedin.
-
-Aşağıda verilen örnekte, sunumun ilk slaytına bir çizgi ekledik.
+İlk slaytta bir çizgi çizmek için [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) ile [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) kullanın. Çizgi, sol kenardan 50 puan ve üstten 150 puan uzaklıkta başlar. 300 puan genişlik ve sıfır yükseklik, çizgiyi yatay olarak sağa uzatır.
 
 ```javascript
-// PPTX dosyasını temsil eden PresentationEx sınıfını örnekleyin
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
 try {
-    // İlk slaytı al
-    var sld = pres.getSlides().get_Item(0);
-    // Çizgi türünde bir AutoShape ekle
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // PPTX dosyasını diske kaydet
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **Ok Şeklinde Çizgi Oluşturma**
+## **Ok Şeklinde Çizgi Oluştur**
 
-Aspose.Slides for Node.js via Java ayrıca geliştiricilerin çizginin bazı özelliklerini yapılandırarak daha çekici görünmesini sağlar. Çizgiyi bir ok gibi göstermek için birkaç özelliği yapılandıralım. Bunu yapmak için aşağıdaki adımları izleyin:
-
-- [Presentation] sınıfının bir örneğini oluşturun.
-- Bir slaydın referansını, indeksini kullanarak alın.
-- [ShapeCollection] nesnesi tarafından sunulan [addAutoShape] metodunu kullanarak Çizgi türünde bir AutoShape ekleyin.
-- [Çizgi Stili] öğesini, Aspose.Slides for Node.js via Java tarafından sunulan stillerden birine ayarlayın.
-- Çizginin Genişliğini ayarlayın.
-- [Kesik Çizgi Stili] öğesini, Aspose.Slides for Node.js via Java tarafından sunulan stillerden birine ayarlayın.
-- Çizginin başlangıç noktasının [Ok Ucu Stili] ve [Uzunluk] değerlerini ayarlayın.
-- Çizginin bitiş noktasının [Ok Ucu Stili] ve [Uzunluk] değerlerini ayarlayın.
-- Değiştirilmiş sunumu PPTX dosyası olarak kaydedin.
+[getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) kullanarak çizgiyi biçimlendirin ve uç noktalarını bağımsız olarak ayarlayın. Bu örnekte, sol ucu kısa bir oval işaretler ve uzun bir üçgen ok ucu sağa doğru gösterir. Kestane renkli kenar çizgisi 10 puan genişliğindedir; iki ince şeridin arasına kalın bir şerit ve tekrarlanan tire‑nokta deseni eklenir.
 
 ```javascript
-// PPTX dosyasını temsil eden PresentationEx sınıfını örnekleyin
-var pres = new aspose.slides.Presentation();
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
 try {
-    // İlk slaytı al
-    var sld = pres.getSlides().get_Item(0);
-    // Çizgi türünde bir AutoShape ekle
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Çizgi üzerinde bazı biçimlendirmeler uygula
-    shp.getLineFormat().setStyle(aspose.slides.LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(aspose.slides.LineDashStyle.DashDot);
-    shp.getLineFormat().setBeginArrowheadLength(aspose.slides.LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(aspose.slides.LineArrowheadStyle.Oval);
-    shp.getLineFormat().setEndArrowheadLength(aspose.slides.LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(aspose.slides.LineArrowheadStyle.Triangle);
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", aspose.slides.PresetColor.Maroon));
-    // PPTX dosyasını diske kaydet
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **Ok Ucu Genişliklerini Karşılaştır**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) çizginin kalınlığını puan cinsinden ayarlar. Her iki uçta da ok ucu stili şekli belirler, uzunluk çizgi boyunca boyutunu, genişlik ise çizgiye enine boyutunu ayarlar. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) ve [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) her biri [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/) üzerinden önceden tanımlanmış bir göreli boyut alır: `Narrow`, `Medium` veya `Wide`. Biçimlendirmek istediğiniz her uçta görünür bir ok ucu stili seçin. `None` ile, genişlik ayarı o uçta görünür bir etki yapmaz.
+
+Bu örnek, orta uzunlukta üçgen ok uçlarıyla dört adet 6 puanlık çizgi çizer. Yalnızca ok ucu genişlikleri değişir. Son çizgi, dar bir başlangıç ok ucunu geniş bir bitiş ok ucu ile birleştirir.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Yukarıdan aşağıya doğru, PowerPoint iki dar ok ucu, iki orta ok ucu, iki geniş ok ucu ve dar bir sol ok ucunun geniş bir sağ ok ucu ile eşleştiğini gösterir.
+
+![Farklı başlangıç ve bitiş ok ucu genişliklerine sahip eşit kalınlıkta dört yatay çizgi](arrowhead-widths.png)
 
 ## **SSS**
 
-**Düzenli bir çizgiyi şekillere “yapışacak” şekilde bir bağlayıcıya dönüştürebilir miyim?**
+**Bir çizginin, şekiller hareket ettiğinde şekillere bağlı kalmasını nasıl sağlayabilirim?**  
+Bir [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) kullanın ve [uçlarını şekillere bağlayın](/slides/tr/nodejs-java/connector/). Düz bir çizgi, şekiller hareket ettiğinde yerinde kalır.
 
-Hayır. Düzenli bir çizgi (bir [AutoShape] türü [Line]) otomatik olarak bağlayıcı olmaz. Şekillere yapışmasını sağlamak için özel [Connector] türünü ve bağlantılar için [ilgili API'ler](/slides/tr/nodejs-java/connector/) kullanın.
+**Bir çizgi tema ayarlarını devraldığında PowerPoint'in gösterdiği çizgi biçimlendirmesini nasıl okuyabilirim?**  
+[etkin özellikleri](/slides/tr/nodejs-java/shape-effective-properties/) okuyun. [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) size çözümlenmiş kenar çizgisi ayarlarını verir ve `LineFillFormatEffectiveData` size çözümlenmiş dolgu ayarlarını verir.
 
-**Bir çizginin özellikleri temadan devralındıysa ve nihai değerleri belirlemek zor oluyorsa ne yapmalıyım?**
-
-[Etkili özellikleri okuyun](/slides/tr/nodejs-java/shape-effective-properties/) `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` sınıfları aracılığıyla — bunlar zaten kalıtımı ve tema stillerini hesaba katar.
-
-**Bir çizgiyi düzenlemeye (taşıma, yeniden boyutlandırma) karşı kilitleyebilir miyim?**
-
-Evet. Şekiller, düzenleme işlemlerine izin vermemenizi sağlayan [kilit nesneleri] (https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/autoshape/getautoshapelock/) sağlar.
+**Kullanıcıların bir çizgiyi hareket ettirmesini veya yeniden boyutlandırmasını engelleyebilir miyim?**  
+Evet. [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) kullanarak [hareketi, yeniden boyutlandırmayı veya ikisini de kilitle](/slides/tr/nodejs-java/applying-protection-to-presentation/).

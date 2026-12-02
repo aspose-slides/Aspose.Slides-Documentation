@@ -1,5 +1,5 @@
 ---
-title: 使用 Python 在演示文稿中创建线形状
+title: 在 Python 中向演示文稿添加线形状
 linktitle: 线条
 type: docs
 weight: 50
@@ -14,99 +14,102 @@ keywords:
 - 虚线样式
 - 箭头
 - PowerPoint
-- OpenDocument
 - 演示文稿
 - Python
 - Aspose.Slides
-description: "了解如何使用 Aspose.Slides for Python via .NET 在 PowerPoint 和 OpenDocument 演示文稿中操作线条格式。发现属性、方法和示例。"
+description: "使用 Aspose.Slides for Python via .NET 在 Python 中向 PowerPoint 幻灯片添加水平线和箭头。自定义线宽、虚线模式、颜色和箭头。"
 ---
-
 ## **概述**
 
-Aspose.Slides for Python via .NET 支持向幻灯片添加各种形状。在本主题中，我们将通过向幻灯片添加直线开始使用形状。使用 Aspose.Slides，开发者不仅可以创建简单的直线，还可以在幻灯片上绘制一些更炫的线条。
+Aspose.Slides for Python via .NET 允许您在 PowerPoint 幻灯片上绘制线条并在 Python 中对其进行格式化。下面的示例使用相同的水平线来展示如何设置其位置和长度，以及其线条和箭头如何改变外观。
 
 ## **创建普通线条**
 
-使用 Aspose.Slides 向幻灯片添加普通线条，作为简单的分隔线或连接线。要向演示文稿中选定的幻灯片添加普通线条，请按照以下步骤操作：
+使用 [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) 与 [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) 在第一张幻灯片上绘制一条线。该线条从左边缘起始 50 点，距顶部 150 点。宽度为 300 点且高度为零，使其水平向右延伸。
 
-1. 创建一个 [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) 类的实例。  
-1. 按索引获取幻灯片的引用。  
-1. 使用 [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/) 对象的 `add_auto_shape` 方法，添加类型为 `LINE` 的 [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/)。  
-1. 将演示文稿保存为 PPTX 文件。
-
-下面的示例在演示文稿的第一页上添加了一条线。
-```py
+```python
 import aspose.slides as slides
 
-# 实例化 Presentation 类。
 with slides.Presentation() as presentation:
-
-    # 获取第一张幻灯片。
     slide = presentation.slides[0]
 
-    # 添加类型为 LINE 的自动形状。
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # 将演示文稿保存为 PPTX 文件。
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **创建带箭头的线条**
 
-## **创建箭头形状的线条**
+使用 [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) 为线条设置样式并独立设置其端点。在本例中，左端用一个短椭圆标记，右端有一个长三角形箭头指向右侧。深红色线条宽度为 10 点，在线条两侧的细线之间有一条粗线，并且使用循环的点划线模式。
 
-Aspose.Slides 允许您配置线条属性，使其更具视觉吸引力。下面我们配置几项属性，使线条看起来像箭头。请按以下步骤操作：
-
-1. 创建一个 [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) 类的实例。  
-1. 按索引获取幻灯片的引用。  
-1. 使用 [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/) 对象的 `add_auto_shape` 方法，添加类型为 `LINE` 的 [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/)。  
-1. 设置 [line style](https://reference.aspose.com/slides/python-net/aspose.slides/linestyle/)。  
-1. 设置线宽。  
-1. 设置线条的 [dash style](https://reference.aspose.com/slides/python-net/aspose.slides/linedashstyle/)。  
-1. 为线条的起点设置 [arrowhead style](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadstyle/) 和长度。  
-1. 为线条的终点设置箭头样式和长度。  
-1. 将演示文稿保存为 PPTX 文件。  
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# 实例化表示 PPTX 文件的 Presentation 类。
 with slides.Presentation() as presentation:
-    # 获取第一张幻灯片。
     slide = presentation.slides[0]
 
-    # 添加类型为 LINE 的自动形状。
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # 对线条应用格式设置。
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # 将演示文稿保存为 PPTX 文件。
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **比较箭头宽度**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) 设置线条的粗细（单位为点）。在每个端点，箭头样式决定形状，length 设置沿线的大小，width 设置横跨线条的大小。[begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) 和 [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) 均从 [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/) 获取预定义的相对尺寸：`NARROW`、`MEDIUM` 或 `WIDE`。在每个需要格式化的端点选择可见的箭头样式。使用 `NONE` 时，该端的宽度设置不会产生可见效果。
+
+此示例绘制了四条 6 点的线条，使用中等长度的三角形箭头。仅更改箭头宽度。最后一条线使用窄起始箭头和宽结束箭头的组合。
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+从上到下，PowerPoint 显示了两个窄箭头、两个中等箭头、两个宽箭头，以及一个左侧窄箭头与右侧宽箭头的组合。
+
+![等粗细水平四线，各自不同的起始和结束箭头宽度](arrowhead-widths.png)
 
 ## **常见问题**
 
-**我可以将普通线转换为连接线，使其“捕捉”到形状吗？**
+**如何让线条在形状移动时保持连接？**
 
-不可以。普通线（类型为 [LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) 的 [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/)）不会自动变为连接线。若要使其捕捉到形状，请使用专用的 [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) 类型以及用于连接的 [对应 API](/slides/zh/python-net/connector/)。
+使用 [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) 并 [将其端点附加到形状](/slides/zh/python-net/connector/)。普通线条在形状移动时保持原位。
 
-**如果线条的属性是从主题继承而来，且难以确定最终值，该怎么办？**
+**如何读取 PowerPoint 在线条继承主题设置时显示的线条格式？**
 
-通过 [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) 类读取 [有效属性](/slides/zh/python-net/shape-effective-properties/)，这些类已考虑继承和主题样式。
+读取 [有效属性](/slides/zh/python-net/shape-effective-properties/)。[ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) 为您提供解析后的线条设置，[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) 为您提供解析后的填充设置。
 
-**我能否锁定线条，防止编辑（移动、调整大小）？**
+**我可以阻止用户移动或调整线条大小吗？**
 
-可以。形状提供了 [lock objects](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/)，可用于 [禁止编辑操作](/slides/zh/python-net/applying-protection-to-presentation/)。
+可以。使用 [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) 来 [锁定移动、调整大小或两者](/slides/zh/python-net/applying-protection-to-presentation/)。

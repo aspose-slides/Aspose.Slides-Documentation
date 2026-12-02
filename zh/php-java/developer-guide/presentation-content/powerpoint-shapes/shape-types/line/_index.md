@@ -1,112 +1,145 @@
 ---
 title: 在 PHP 中向演示文稿添加线形状
-linktitle: 线条
+linktitle: 线
 type: docs
 weight: 50
 url: /zh/php-java/line/
 keywords:
-- 线条
-- 创建线条
-- 添加线条
-- 普通线条
-- 配置线条
-- 定制线条
+- 线
+- 创建线
+- 添加线
+- 普通线
+- 配置线
+- 自定义线
 - 虚线样式
 - 箭头
 - PowerPoint
 - 演示文稿
 - PHP
 - Aspose.Slides
-description: "学习使用 Aspose.Slides for PHP via Java 在 PowerPoint 演示文稿中操作线条格式。了解属性、方法和示例。"
+description: "使用 Aspose.Slides for PHP via Java 在 PHP 中向 PowerPoint 幻灯片添加水平线和箭头。自定义线宽、虚线模式、颜色和箭头。"
 ---
+## **概述**
 
-{{% alert color="primary" %}} 
+Aspose.Slides for PHP via Java 让您可以在 PowerPoint 幻灯片上绘制线条并在 PHP 中进行格式化。下面的示例使用相同的水平线来展示如何设置其位置和长度，以及其描边和箭头如何改变外观。
 
-Aspose.Slides for PHP via Java 支持向幻灯片添加不同类型的形状。在本主题中，我们将通过向幻灯片添加线条开始使用形状。使用 Aspose.Slides for PHP via Java，开发人员不仅可以创建简单的线条，还可以在幻灯片上绘制一些精美的线条。
+## **创建普通线条**
 
-{{% /alert %}} 
-
-## **创建普通直线**
-
-要向演示文稿的选定幻灯片添加一条简单的普通直线，请按以下步骤操作：
-
-- 创建 [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation) 类的实例。
-- 通过使用索引获取幻灯片的引用。
-- 使用 [ShapeCollection](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/) 对象公开的 [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) 方法添加 Line 类型的 AutoShape。
-- 将修改后的演示文稿写入 PPTX 文件。
-
-在下面的示例中，我们已向演示文稿的第一张幻灯片添加了一条线。
+使用[addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) 与 [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) 在第一张幻灯片上绘制一条线。该线条左侧距边缘 50 磅，顶部距 150 磅。宽度为 300 磅且高度为零，使其水平向右延伸。
 
 ```php
-  # 实例化表示 PPTX 文件的 PresentationEx 类
-  $pres = new Presentation();
-  try {
-    # 获取第一张幻灯片
-    $sld = $pres->getSlides()->get_Item(0);
-    # 添加类型为 line 的 AutoShape
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # 将 PPTX 写入磁盘
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
+## **创建带箭头的线条**
 
-## **创建箭头形线条**
-
-Aspose.Slides for PHP via Java 还允许开发人员配置线条的某些属性，使其更具吸引力。让我们尝试配置线条的几个属性，使其呈现为箭头。请按以下步骤操作：
-
-- 创建 [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation) 类的实例。
-- 通过使用索引获取幻灯片的引用。
-- 使用 [ShapeCollection](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/) 对象公开的 [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) 方法添加 Line 类型的 AutoShape。
-- 将 [Line Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineStyle) 设置为 Aspose.Slides for PHP via Java 提供的样式之一。
-- 设置线条的宽度。
-- 将线条的 [Dash Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineDashStyle) 设置为 Aspose.Slides for PHP via Java 提供的样式之一。
-- 设置线条起点的 [Arrow Head Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadStyle) 和 [Length](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadLength)。
-- 设置线条终点的 [Arrow Head Style](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadStyle) 和 [Length](https://reference.aspose.com/slides/php-java/aspose.slides/LineArrowheadLength)。
-- 将修改后的演示文稿写入 PPTX 文件。
+使用[getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) 对线条进行样式设置并独立设置其端点。在本例中，左端有一个短椭圆标记，右端有一个指向右侧的长三角形箭头。暗红色描边宽度为 10 磅，两条细条之间有一条粗条，并且使用重复的虚线‑点线模式。
 
 ```php
-  # 实例化表示 PPTX 文件的 PresentationEx 类
-  $pres = new Presentation();
-  try {
-    # 获取第一张幻灯片
-    $sld = $pres->getSlides()->get_Item(0);
-    # 添加类型为 line 的 AutoShape
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # 对线条应用一些格式设置
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # 将 PPTX 写入磁盘
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
+## **比较箭头宽度**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) 设置线条的粗细（以磅为单位）。在每个端点，箭头样式决定形状，长度设置沿线方向的尺寸，宽度设置横跨线条的尺寸。[setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) 和 [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) 均从 [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/) 中获取预定义的相对大小：`Narrow`、`Medium` 或 `Wide`。在每个端点选择要设置的可见箭头样式。若为 `None`，宽度设置在该端点没有可见效果。
+
+本示例绘制了四条 6 磅的线段，使用中等长度的三角形箭头。仅更改了箭头的宽度。最后一条线将窄的起始箭头与宽的结束箭头相结合。
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+从上到下，PowerPoint 显示两个窄箭头、两个中等箭头、两个宽箭头，以及一个左侧窄箭头与右侧宽箭头组合。
+
+![四条等厚度的水平线，起始和结束箭头宽度不同](arrowhead-widths.png)
 
 ## **常见问题**
 
-**我可以将普通线转换为连接线使其“捕捉”到形状吗？**
+**当形状移动时，如何让线条保持附着在形状上？**
 
-否。普通线（类型为 [Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/) 的 [AutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/)）不会自动成为连接线。要使其捕捉到形状，请使用专用的 [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) 类型以及用于连接的 [corresponding APIs](/slides/zh/php-java/connector/)。
+使用[Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) 并[将其端点附加到形状](/slides/zh/php-java/connector/)。普通线在形状移动时保持不变。
 
-**如果线条的属性继承自主题，且很难确定最终值，我该怎么办？**
+**当线条继承主题设置时，如何读取 PowerPoint 显示的线条格式？**
 
-通过 `LineFormatEffectiveData`/`LineFillFormatEffectiveData` 查看 [Read the effective properties](/slides/zh/php-java/shape-effective-properties/) ——这些已经考虑了继承和主题样式。
+阅读[effective properties](/slides/zh/php-java/shape-effective-properties/)。对线条格式调用[getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) 以读取已解析的描边设置，然后读取其填充格式以获取已解析的填充设置。
 
-**我可以锁定线条以防止编辑（移动、调整大小）吗？**
+**我可以阻止用户移动或调整线条大小吗？**
 
-是的。形状提供了 [lock objects](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/getautoshapelock/)，可以禁止编辑操作。
+可以。使用[getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) 来[锁定移动、调整大小或两者](/slides/zh/php-java/applying-protection-to-presentation/).

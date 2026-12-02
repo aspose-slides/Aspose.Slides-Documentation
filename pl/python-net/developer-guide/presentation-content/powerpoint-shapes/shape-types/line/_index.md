@@ -1,5 +1,5 @@
 ---
-title: Tworzenie kształtów linii w prezentacjach przy użyciu Pythona
+title: Dodaj kształty linii do prezentacji w Pythonie
 linktitle: Linia
 type: docs
 weight: 50
@@ -10,102 +10,106 @@ keywords:
 - dodawanie linii
 - prosta linia
 - konfigurowanie linii
-- personalizacja linii
-- styl kreskowania
-- czubek strzałki
+- dostosowywanie linii
+- styl kreski
+- grot strzałki
 - PowerPoint
-- OpenDocument
 - prezentacja
 - Python
 - Aspose.Slides
-description: "Poznaj manipulowanie formatowaniem linii w prezentacjach PowerPoint i OpenDocument przy użyciu Aspose.Slides for Python via .NET. Odkryj właściwości, metody i przykłady."
+description: "Dodaj poziome linie i strzałki do slajdów PowerPoint w języku Python przy użyciu Aspose.Slides for Python via .NET. Dostosuj szerokość linii, style przerywania, kolory i groty strzałek."
 ---
 ## **Przegląd**
 
-Aspose.Slides for Python via .NET obsługuje dodawanie różnych rodzajów kształtów do slajdów. W tym temacie zaczniemy pracę z kształtami poprzez dodawanie linii do slajdów. Korzystając z Aspose.Slides, programiści mogą nie tylko tworzyć proste linie, ale także rysować na slajdach niektóre ozdobne linie.
+Aspose.Slides for Python via .NET umożliwia rysowanie linii na slajdach PowerPoint i formatowanie ich w języku Python. Poniższe przykłady używają tej samej poziomej linii, aby pokazać, jak ustawia się jej pozycję i długość oraz jak jej obrys i końcówki strzałek zmieniają jej wygląd.
 
-## **Tworzenie prostych linii**
+## **Utwórz prostą linię**
 
-Użyj Aspose.Slides, aby dodać prostą linię do slajdu jako prosty separator lub łącznik. Aby dodać prostą linię do wybranego slajdu w prezentacji, wykonaj następujące kroki:
+Użyj [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) z [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/), aby narysować linię na pierwszym slajdzie. Linia zaczyna się 50 punktów od lewej krawędzi i 150 punktów od góry. Szerokość 300 punktów i wysokość zerowa powodują, że rozciąga się poziomo w prawo.
 
-1. Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/pl/python-net/aspose.slides/presentation/).
-2. Uzyskaj odwołanie do slajdu za pomocą indeksu.
-3. Dodaj [AutoShape](https://reference.aspose.com/slides/pl/python-net/aspose.slides/autoshape/) typu `LINE` przy użyciu metody `add_auto_shape` na obiekcie [ShapeCollection](https://reference.aspose.com/slides/pl/python-net/aspose.slides/shapecollection/).
-4. Zapisz prezentację jako plik PPTX.
-
-W poniższym przykładzie linia zostaje dodana do pierwszego slajdu prezentacji.
-
-```py
+```python
 import aspose.slides as slides
 
-# Utwórz instancję klasy Presentation.
 with slides.Presentation() as presentation:
-
-    # Pobierz pierwszy slajd.
     slide = presentation.slides[0]
 
-    # Dodaj automatyczny kształt typu LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Zapisz prezentację jako plik PPTX.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Tworzenie linii w kształcie strzałki**
+## **Utwórz linię ze strzałką**
 
-Aspose.Slides umożliwia konfigurowanie właściwości linii, aby były bardziej atrakcyjne wizualnie. Poniżej konfiguruje kilka właściwości linii, aby wyglądała jak strzałka. Wykonaj następujące kroki:
+Użyj [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/), aby stylizować linię i ustawić jej końcowe punkty niezależnie. W tym przykładzie krótka owalna forma oznacza lewy koniec, a długi trójkątny grot strzałki wskazuje w prawo. Obrys w kolorze bordowym ma szerokość 10 punktów, z grubą paską pomiędzy dwoma cienkimi paskami oraz powtarzającym się wzorcem kreska-kropka.
 
-1. Utwórz instancję klasy [Presentation](https://reference.aspose.com/slides/pl/python-net/aspose.slides/presentation/).
-2. Uzyskaj odwołanie do slajdu za pomocą indeksu.
-3. Dodaj [AutoShape](https://reference.aspose.com/slides/pl/python-net/aspose.slides/autoshape/) typu `LINE` przy użyciu metody `add_auto_shape` na obiekcie [ShapeCollection](https://reference.aspose.com/slides/pl/python-net/aspose.slides/shapecollection/).
-4. Ustaw [styl linii](https://reference.aspose.com/slides/pl/python-net/aspose.slides/linestyle/).
-5. Ustaw szerokość linii.
-6. Ustaw [styl kreskowania](https://reference.aspose.com/slides/pl/python-net/aspose.slides/linedashstyle/) linii.
-7. Ustaw [styl czubka strzałki](https://reference.aspose.com/slides/pl/python-net/aspose.slides/linearrowheadstyle/) oraz długość dla punktu początkowego linii.
-8. Ustaw styl czubka strzałki oraz długość dla punktu końcowego linii.
-9. Zapisz prezentację jako plik PPTX.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Utwórz instancję klasy Presentation, która reprezentuje plik PPTX.
 with slides.Presentation() as presentation:
-    # Pobierz pierwszy slajd.
     slide = presentation.slides[0]
 
-    # Dodaj automatyczny kształt typu LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Zastosuj formatowanie do linii.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Zapisz prezentację jako plik PPTX.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **FAQ**
+## **Porównaj szerokości grotów strzałek**
 
-**Czy mogę przekonwertować zwykłą linię na łącznik, aby „przyciągała się” do kształtów?**
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) ustawia grubość linii w punktach. Na każdym końcu styl grotu określa kształt, długość ustawia jego rozmiar wzdłuż linii, a szerokość ustawia jego rozmiar w poprzek linii. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) i [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) przyjmują każda z góry określony względny rozmiar z [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM` lub `WIDE`. Wybierz widoczny styl grotu na każdym końcu, który chcesz sformatować. Przy wartości `NONE` ustawienie szerokości nie ma widzialnego efektu na tym końcu.
 
-Nie. Zwykła linia ( [AutoShape](https://reference.aspose.com/slides/pl/python-net/aspose.slides/autoshape/) typu [LINE](https://reference.aspose.com/slides/pl/python-net/aspose.slides/shapetype/)) nie staje się automatycznie łącznikiem. Aby przyciągała się do kształtów, użyj dedykowanego typu [Connector](https://reference.aspose.com/slides/pl/python-net/aspose.slides/connector/) oraz [odpowiednich interfejsów API](/slides/pl/python-net/connector/) do połączeń.
+Ten przykład rysuje cztery linie o grubości 6 punktów z trójkątnymi grotami o średniej długości. Zmieniane są tylko szerokości grotów. Ostatnia linia łączy wąski grot początkowy z szerokim grotem końcowym.
 
-**Co zrobić, jeśli właściwości linii są dziedziczone z motywu i trudno określić ostateczne wartości?**
+```python
+import aspose.slides as slides
 
-[Przeczytaj skuteczne właściwości](/slides/pl/python-net/shape-effective-properties/) za pomocą klas [ILineFormatEffectiveData](https://reference.aspose.com/slides/pl/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/pl/python-net/aspose.slides/ilinefillformateffectivedata/) — te już uwzględniają dziedziczenie i style motywu.
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
 
-**Czy mogę zablokować linię przed edycją (przemieszczaniem, zmianą rozmiaru)?**
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
 
-Tak. Kształty udostępniają [obiekty blokady](https://reference.aspose.com/slides/pl/python-net/aspose.slides/autoshape/auto_shape_lock/), które pozwalają [zablokować operacje edycji](/slides/pl/python-net/applying-protection-to-presentation/).
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Od góry do dołu PowerPoint wyświetla dwa wąskie groty, dwa średnie groty, dwa szerokie groty oraz wąski grot po lewej stronie połączony z szerokim grotem po prawej stronie.
+
+![Cztery poziome linie o równej grubości z różnymi szerokościami grotów początkowych i końcowych](arrowhead-widths.png)
+
+## **Najczęściej zadawane pytania**
+
+**Jak mogę sprawić, aby linia pozostała połączona z kształtami, gdy się przemieszczają?**
+
+Użyj [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) i [dołącz jej końcowe punkty do kształtów](/slides/pl/python-net/connector/). Prosta linia pozostaje na miejscu, gdy kształty się przemieszczają.
+
+**Jak mogę odczytać formatowanie linii wyświetlane przez PowerPoint, gdy linia dziedziczy ustawienia motywu?**
+
+Przeczytaj [właściwości efektywne](/slides/pl/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) dostarcza rozwiązaną konfigurację obrysu, a [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) dostarcza rozwiązaną konfigurację wypełnienia.
+
+**Czy mogę zapobiec przemieszczaniu lub zmianie rozmiaru linii?**
+
+Tak. Użyj [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) aby [zablokować ruch, zmianę rozmiaru lub oba](/slides/pl/python-net/applying-protection-to-presentation/).

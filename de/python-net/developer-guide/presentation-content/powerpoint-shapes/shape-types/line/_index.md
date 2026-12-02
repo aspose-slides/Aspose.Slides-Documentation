@@ -1,5 +1,5 @@
 ---
-title: Linienformen in Präsentationen mit Python erstellen
+title: Linienformen zu Präsentationen in Python hinzufügen
 linktitle: Linie
 type: docs
 weight: 50
@@ -14,99 +14,102 @@ keywords:
 - Strichstil
 - Pfeilspitze
 - PowerPoint
-- OpenDocument
 - Präsentation
 - Python
 - Aspose.Slides
-description: "Erfahren Sie, wie Sie die Linienformatierung in PowerPoint- und OpenDocument-Präsentationen mit Aspose.Slides für Python via .NET manipulieren können. Entdecken Sie Eigenschaften, Methoden und Beispiele."
+description: "Fügen Sie horizontale Linien und Pfeile zu PowerPoint-Folien in Python mit Aspose.Slides für Python via .NET hinzu. Passen Sie Linienbreite, Strichmuster, Farben und Pfeilspitzen an."
 ---
-
 ## **Übersicht**
 
-Aspose.Slides für Python via .NET unterstützt das Hinzufügen verschiedener Formen zu den Folien. In diesem Thema beginnen wir mit Formen, indem wir Linien zu den Folien hinzufügen. Mit Aspose.Slides können Entwickler nicht nur einfache Linien erstellen, sondern auch ausgefallene Linien auf den Folien zeichnen.
+Aspose.Slides for Python via .NET ermöglicht das Zeichnen von Linien auf PowerPoint‑Folien und deren Formatierung in Python. Die nachstehenden Beispiele verwenden dieselbe horizontale Linie, um zu zeigen, wie ihre Position und Länge festgelegt werden und wie ihre Kontur und Pfeilspitzen ihr Aussehen verändern.
 
-## **Einfache Linien erstellen**
+## **Eine einfache Linie erstellen**
 
-Verwenden Sie Aspose.Slides, um einer Folie eine einfache Linie als Trenn- oder Verbindungslinie hinzuzufügen. So fügen Sie einer ausgewählten Folie in einer Präsentation eine einfache Linie hinzu:
+Verwenden Sie [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) mit [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/), um eine Linie auf der ersten Folie zu zeichnen. Die Linie beginnt 50 Punkte vom linken Rand und 150 Punkte vom oberen Rand. Eine Breite von 300 Punkten und eine Höhe von null lassen sie horizontal nach rechts ausdehnen.
 
-1. Erstellen Sie eine Instanz der [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/)‑Klasse.
-1. Holen Sie sich eine Referenz auf die Folie nach Index.
-1. Fügen Sie dem [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/)‑Objekt eine [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) vom Typ `LINE` über die Methode `add_auto_shape` hinzu.
-1. Speichern Sie die Präsentation als PPTX‑Datei.
-
-Im folgenden Beispiel wird einer ersten Folie der Präsentation eine Linie hinzugefügt.
-```py
+```python
 import aspose.slides as slides
 
-# Instanziieren der Presentation‑Klasse.
 with slides.Presentation() as presentation:
-
-    # Erste Folie holen.
     slide = presentation.slides[0]
 
-    # AutoShape vom Typ LINE hinzufügen.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Präsentation als PPTX‑Datei speichern.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **Eine pfeilförmige Linie erstellen**
 
-## **Pfeilförmige Linien erstellen**
+Verwenden Sie [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/), um die Linie zu formatieren und ihre Endpunkte unabhängig festzulegen. In diesem Beispiel markiert ein kurzer Oval das linke Ende und ein langer dreieckiger Pfeilkopf zeigt nach rechts. Die kastanienfarbene Kontur ist 10 Punkte breit, mit einem dicken Streifen zwischen zwei dünnen Streifen und einem wiederholenden Strich‑Punkt‑Muster.
 
-Aspose.Slides ermöglicht das Konfigurieren von Linieneigenschaften, um sie optisch ansprechender zu gestalten. Im Folgenden konfigurieren wir einige Eigenschaften einer Linie, sodass sie wie ein Pfeil aussieht. Vorgehensweise:
-
-1. Erstellen Sie eine Instanz der [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/)‑Klasse.
-1. Holen Sie sich eine Referenz auf eine Folie nach Index.
-1. Fügen Sie dem [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/)‑Objekt eine [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) vom Typ `LINE` über die Methode `add_auto_shape` hinzu.
-1. Setzen Sie den [line style](https://reference.aspose.com/slides/python-net/aspose.slides/linestyle/).
-1. Setzen Sie die Linienbreite.
-1. Setzen Sie den [dash style](https://reference.aspose.com/slides/python-net/aspose.slides/linedashstyle/) der Linie.
-1. Setzen Sie den [arrowhead style](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadstyle/) und die Länge für den Startpunkt der Linie.
-1. Setzen Sie den Pfeilspitzen‑Stil und die Länge für den Endpunkt der Linie.
-1. Speichern Sie die Präsentation als PPTX‑Datei.
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Instanziieren der Presentation-Klasse, die die PPTX-Datei darstellt.
 with slides.Presentation() as presentation:
-    # Erste Folie holen.
     slide = presentation.slides[0]
 
-    # AutoShape vom Typ LINE hinzufügen.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Formatierung auf die Linie anwenden.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Präsentation als PPTX-Datei speichern.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **Pfeilspitzenbreiten vergleichen**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) legt die Dicke der Linie in Punkten fest. An jedem Ende bestimmt der Pfeilspitzentyp die Form, die Länge legt ihre Größe entlang der Linie fest und die Breite legt ihre Größe über die Linie hinweg fest. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) und [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) übernehmen jeweils eine vordefinierte relative Größe von [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM` oder `WIDE`. Wählen Sie für jedes Ende einen sichtbaren Pfeilspitzentyp, den Sie formatieren möchten. Bei `NONE` hat die Breiten‑Einstellung an diesem Ende keine sichtbare Auswirkung.
+
+Dieses Beispiel zeichnet vier 6‑Punkte‑Linien mit mittel‑langen dreieckigen Pfeilspitzen. Nur die Breiten der Pfeilspitzen ändern sich. Die letzte Linie kombiniert eine schmale Anfangspfeilspitze mit einer breiten Endpfeilspitze.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Von oben nach unten zeigt PowerPoint zwei schmale Pfeilspitzen, zwei mittlere Pfeilspitzen, zwei breite Pfeilspitzen und eine schmale linke Pfeilspitze zusammen mit einer breiten rechten Pfeilspitze.
+
+![Vier horizontale Linien gleicher Dicke mit unterschiedlichen Anfangs‑ und Endpfeilspitzenbreiten](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kann ich eine normale Linie in einen Connector umwandeln, sodass sie an Formen "einrastet"?**
+**Wie kann ich dafür sorgen, dass eine Linie an Formen befestigt bleibt, wenn diese verschoben werden?**
 
-Nein. Eine normale Linie (ein [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) vom Typ [LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/)) wird nicht automatisch zu einem Connector. Verwenden Sie den dedizierten [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/)-Typ und die [corresponding APIs](/slides/de/python-net/connector/) für Verbindungen.
+Verwenden Sie einen [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) und [verbinden Sie seine Endpunkte mit den Formen](/slides/de/python-net/connector/). Eine einfache Linie bleibt an Ort und Stelle, wenn die Formen verschoben werden.
 
-**Was soll ich tun, wenn die Eigenschaften einer Linie vom Theme geerbt werden und es schwierig ist, die endgültigen Werte zu bestimmen?**
+**Wie kann ich die Linienformatierung auslesen, die PowerPoint anzeigt, wenn eine Linie den Theme‑Einstellungen erbt?**
 
-[Lesen Sie die effektiven Eigenschaften](/slides/de/python-net/shape-effective-properties/) über die Klassen [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) – diese berücksichtigen bereits Vererbung und Theme‑Stile.
+Lesen Sie die [effektive Eigenschaften](/slides/de/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) liefert Ihnen die aufgelösten Kontureinstellungen und [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) liefert Ihnen die aufgelösten Füllungseinstellungen.
 
-**Kann ich eine Linie gegen Bearbeiten (Verschieben, Größenänderung) sperren?**
+**Kann ich verhindern, dass Benutzer eine Linie verschieben oder die Größe ändern?**
 
-Ja. Formen bieten [lock objects](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/), mit denen Sie [disallow editing operations](/slides/de/python-net/applying-protection-to-presentation/) deaktivieren können.
+Ja. Verwenden Sie [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/), um [Bewegung, Größenänderung oder beides zu sperren](/slides/de/python-net/applying-protection-to-presentation/).

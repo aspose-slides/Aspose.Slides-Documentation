@@ -1,111 +1,115 @@
 ---
-title: Criar formas de linha em apresentações com Python
-linktitle: Linha
+title: "Adicionar formas de linha a apresentações em Python"
+linktitle: "Linha"
 type: docs
 weight: 50
 url: /pt/python-net/line/
 keywords:
-- linha
-- criar linha
-- adicionar linha
-- linha simples
-- configurar linha
-- personalizar linha
-- estilo de traçado
-- ponta de seta
-- PowerPoint
-- OpenDocument
-- apresentação
-- Python
-- Aspose.Slides
-description: "Aprenda a manipular a formatação de linhas em apresentações PowerPoint e OpenDocument com Aspose.Slides for Python via .NET. Descubra propriedades, métodos e exemplos."
+- "linha"
+- "criar linha"
+- "adicionar linha"
+- "linha simples"
+- "configurar linha"
+- "personalizar linha"
+- "estilo de traço"
+- "ponta de seta"
+- "PowerPoint"
+- "apresentação"
+- "Python"
+- "Aspose.Slides"
+description: "Adicionar linhas horizontais e setas aos slides do PowerPoint em Python com Aspose.Slides for Python via .NET. Personalize a largura da linha, padrões de traço, cores e pontas de seta."
 ---
 ## **Visão geral**
 
-Aspose.Slides for Python via .NET oferece suporte à adição de diferentes tipos de formas aos slides. Neste tópico, começaremos a trabalhar com formas adicionando linhas aos slides. Usando Aspose.Slides, os desenvolvedores podem não apenas criar linhas simples, mas também desenhar linhas mais elaboradas nos slides.
+Aspose.Slides for Python via .NET permite desenhar linhas em slides do PowerPoint e formatá‑las em Python. Os exemplos abaixo usam a mesma linha horizontal para mostrar como sua posição e comprimento são definidos e como seu traço e pontas de seta alteram sua aparência.
 
-## **Criar linhas simples**
+## **Criar uma Linha Simples**
 
-Use o Aspose.Slides para adicionar uma linha simples a um slide como um separador ou conector simples. Para adicionar uma linha simples a um slide selecionado em uma apresentação, siga estas etapas:
+Use [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) com [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) para desenhar uma linha no primeiro slide. A linha começa a 50 pontos da borda esquerda e 150 pontos do topo. Uma largura de 300 pontos e altura zero fazem com que ela se estenda horizontalmente para a direita.
 
-1. Crie uma instância da classe [Presentation](https://reference.aspose.com/slides/pt/python-net/aspose.slides/presentation/).
-2. Obtenha uma referência ao slide por índice.
-3. Adicione um [AutoShape](https://reference.aspose.com/slides/pt/python-net/aspose.slides/autoshape/) do tipo `LINE` usando o método `add_auto_shape` no objeto [ShapeCollection](https://reference.aspose.com/slides/pt/python-net/aspose.slides/shapecollection/).
-4. Salve a apresentação como um arquivo PPTX.
-
-No exemplo abaixo, uma linha é adicionada ao primeiro slide da apresentação.
-
-```py
+```python
 import aspose.slides as slides
 
-# Instanciar a classe Presentation.
 with slides.Presentation() as presentation:
-
-    # Obter o primeiro slide.
     slide = presentation.slides[0]
 
-    # Adicionar uma auto shape do tipo LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Salvar a apresentação como um arquivo PPTX.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Criar linhas em forma de seta**
+## **Criar uma Linha com Seta**
 
-O Aspose.Slides permite que você configure propriedades da linha para torná‑las mais visualmente atraentes. Abaixo, configuramos algumas propriedades de uma linha para que ela se pareça com uma seta. Siga estas etapas:
+Use [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) para estilizar a linha e definir seus pontos finais de forma independente. Neste exemplo, um oval curto marca a extremidade esquerda e uma longa seta triangular aponta para a direita. O traço bordô tem 10 pontos de largura, com uma faixa espessa entre duas faixas finas e um padrão pontilhado‑tracejado repetido.
 
-1. Crie uma instância da classe [Presentation](https://reference.aspose.com/slides/pt/python-net/aspose.slides/presentation/).
-2. Obtenha uma referência a um slide por índice.
-3. Adicione um [AutoShape](https://reference.aspose.com/slides/pt/python-net/aspose.slides/autoshape/) do tipo `LINE` usando o método `add_auto_shape` no objeto [ShapeCollection](https://reference.aspose.com/slides/pt/python-net/aspose.slides/shapecollection/).
-4. Defina o [estilo de linha](https://reference.aspose.com/slides/pt/python-net/aspose.slides/linestyle/).
-5. Defina a largura da linha.
-6. Defina o [estilo de traçado](https://reference.aspose.com/slides/pt/python-net/aspose.slides/linedashstyle/).
-7. Defina o [estilo de ponta de seta](https://reference.aspose.com/slides/pt/python-net/aspose.slides/linearrowheadstyle/) e o comprimento para o ponto inicial da linha.
-8. Defina o estilo de ponta de seta e o comprimento para o ponto final da linha.
-9. Salve a apresentação como um arquivo PPTX.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Instanciar a classe Presentation que representa o arquivo PPTX.
 with slides.Presentation() as presentation:
-    # Obter o primeiro slide.
     slide = presentation.slides[0]
 
-    # Adicionar uma auto shape do tipo LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Aplicar formatação à linha.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Salvar a apresentação como um arquivo PPTX.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Perguntas frequentes**
+## **Comparar Larguras das Pontas de Seta**
 
-**Posso converter uma linha regular em um conector para que ela "encaixe" nas formas?**
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) define a espessura da linha em pontos. Em cada extremidade, o estilo da ponta de seta determina a forma, o comprimento define seu tamanho ao longo da linha, e a largura define seu tamanho transversal à linha. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) e [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) cada um aceita um tamanho relativo predefinido de [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM` ou `WIDE`. Selecione um estilo de ponta de seta visível em cada extremidade que você deseja formatar. Com `NONE`, a configuração de largura não tem efeito visível naquela extremidade.
 
-Não. Uma linha regular (um [AutoShape](https://reference.aspose.com/slides/pt/python-net/aspose.slides/autoshape/) do tipo [LINE](https://reference.aspose.com/slides/pt/python-net/aspose.slides/shapetype/)) não se torna automaticamente um conector. Para fazê‑la encaixar nas formas, use o tipo [Connector](https://reference.aspose.com/slides/pt/python-net/aspose.slides/connector/) dedicado e as [APIs correspondentes](/slides/pt/python-net/connector/) para conexões.
+Este exemplo desenha quatro linhas de 6 pontos com pontas de seta triangulares de comprimento médio. Apenas as larguras das pontas de seta mudam. A última linha combina uma ponta de seta inicial estreita com uma ponta de seta final larga.
 
-**O que devo fazer se as propriedades de uma linha são herdadas do tema e é difícil determinar os valores finais?**
+```python
+import aspose.slides as slides
 
-Leia as [propriedades efetivas](/slides/pt/python-net/shape-effective-properties/) através das classes [ILineFormatEffectiveData](https://reference.aspose.com/slides/pt/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/pt/python-net/aspose.slides/ilinefillformateffectivedata/), que já consideram herança e estilos do tema.
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
 
-**Posso bloquear uma linha contra edição (movimento, redimensionamento)?**
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
 
-Sim. As formas fornecem [objetos de bloqueio](https://reference.aspose.com/slides/pt/python-net/aspose.slides/autoshape/auto_shape_lock/) que permitem [impedir operações de edição](/slides/pt/python-net/applying-protection-to-presentation/).
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+De cima para baixo, o PowerPoint mostra duas pontas de seta estreitas, duas pontas de seta médias, duas pontas de seta largas e uma ponta de seta estreita à esquerda combinada com uma ponta de seta larga à direita.
+
+![Quatro linhas horizontais de espessura igual com diferentes larguras de pontas de seta iniciais e finais](arrowhead-widths.png)
+
+## **Perguntas Frequentes**
+
+**Como posso fazer uma linha permanecer anexada às formas quando elas se movem?**
+
+Use um [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) e [attach its endpoints to the shapes](/slides/pt/python-net/connector/). Uma linha simples permanece no lugar quando as formas se movem.
+
+**Como posso ler a formatação da linha que o PowerPoint exibe quando uma linha herda as configurações de tema?**
+
+Leia as [propriedades efetivas](/slides/pt/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) fornece as configurações de traço resolvidas, e [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) fornece as configurações de preenchimento resolvidas.
+
+**Posso impedir que os usuários movam ou redimensionem uma linha?**
+
+Sim. Use [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) para [lock movement, resizing, or both](/slides/pt/python-net/applying-protection-to-presentation/).

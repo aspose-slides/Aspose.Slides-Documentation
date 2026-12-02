@@ -1,9 +1,11 @@
 ---
-title: اضافه کردن اشکال خط به ارائه‌ها در .NET
+title: افزودن اشکال خط به ارائه‌ها در .NET
 linktitle: خط
 type: docs
 weight: 50
-url: /fa/net/Line/
+url: /fa/net/line/
+aliases:
+  - /fa/net/Line/
 keywords:
 - خط
 - ایجاد خط
@@ -11,100 +13,109 @@ keywords:
 - خط ساده
 - پیکربندی خط
 - سفارشی‌سازی خط
-- سبک خط تیره
+- سبک خط‌چین
 - سرپیکان
 - PowerPoint
 - ارائه
 - .NET
 - C#
 - Aspose.Slides
-description: "یاد بگیرید چگونه قالب‌بندی خطوط را در ارائه‌های PowerPoint با Aspose.Slides برای .NET مدیریت کنید. ویژگی‌ها، متدها و نمونه‌ها را کشف کنید."
+description: "خطوط افقی و پیکان‌ها را به اسلایدهای PowerPoint در C# با Aspose.Slides برای .NET اضافه کنید. عرض خط، الگوهای خط‌چین، رنگ‌ها و سرپیکان‌ها را سفارشی‌سازی کنید."
 ---
-## **نمای کلی**
+## **مرور کلی**
 
-Aspose.Slides به شما امکان می‌دهد تا اشکال خطی را به صورت برنامه‌نویسی به اسلایدهای PowerPoint اضافه کنید. این مقاله نشان می‌دهد چگونه یک خط ساده ایجاد کنید و چگونه یک خط را سفارشی کنید تا به شکل یک پیکان ظاهر شود.
+Aspose.Slides برای .NET به شما امکان می‌دهد خطوط را روی اسلایدهای PowerPoint رسم کنید و آن‌ها را در C# قالب‌بندی کنید. مثال‌های زیر از همان خط افقی استفاده می‌کنند تا نشان دهند موقعیت و طول آن چگونه تنظیم می‌شود و چگونه ضخامت و سرهای پیکان ظاهر آن را تغییر می‌دهند.
 
-شما یاد خواهید گرفت چگونه یک شکل خطی را به یک اسلاید اضافه کنید، ظاهر بصری آن را تنظیم کنید و ارائه به‌روزشده را ذخیره کنید. مثال‌ها بر تنظیمات عملی فرمت‌گذاری خط مانند سبک، عرض، الگوی خط تیره، گزینه‌های سرپیکان و رنگ پرش تمرکز دارند.
+## **ایجاد خط ساده**
 
-## **ایجاد یک خط ساده**
-برای افزودن یک خط ساده به اسلاید انتخابی ارائه، لطفاً مراحل زیر را دنبال کنید:
+از [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) همراه با [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) برای رسم خطی در اسلاید اول استفاده کنید. خط 50 نقطه از لبهٔ چپ و 150 نقطه از بالا شروع می‌شود. عرض 300 نقطه و ارتفاع صفر باعث می‌شود که به صورت افقی به سمت راست گسترش یابد.
 
-- یک نمونه از کلاس [Presentation ](https://reference.aspose.com/slides/fa/net/aspose.slides/presentation) ایجاد کنید.
-- با استفاده از اندیس (Index) آن، مرجع اسلاید را به دست آورید.
-- با استفاده از متد [AddAutoShape](https://reference.aspose.com/slides/fa/net/aspose.slides/ishapecollection/methods/addautoshape/index) که توسط شیء Shapes ارائه می‌شود، یک AutoShape از نوع Line اضافه کنید.
-- نمایش اصلاح‌شده را به صورت فایل PPTX ذخیره کنید.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-در مثال زیر، ما یک خط به اولین اسلاید ارائه اضافه کرده‌ایم.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-```c#
-// ایجاد یک نمونه از کلاس PresentationEx که نمایانگر فایل PPTX است
-using (Presentation pres = new Presentation())
-{
-    // دریافت اولین اسلاید
-    ISlide sld = pres.Slides[0];
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    // افزودن یک AutoShape از نوع خط
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
-
-    // ذخیرهٔ PPTX در دیسک
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-## **ایجاد یک خط به شکل پیکان**
-Aspose.Slides برای .NET همچنین به توسعه‌دهندگان امکان پیکربندی برخی از ویژگی‌های خط را می‌دهد تا ظاهر جذاب‌تری داشته باشد. بیایید چند ویژگی از خط را تنظیم کنیم تا شبیه یک پیکان باشد. لطفاً مراحل زیر را برای انجام این کار دنبال کنید:
+## **ایجاد خط شکل‌دار به صورت پیکان**
 
-- یک نمونه از [Presentation ](https://reference.aspose.com/slides/fa/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/fa/aspose.slides/)[](http://www.aspose.com/api/net/slides/fa/aspose.slides/).
-- با استفاده از اندیس (Index) آن، مرجع اسلاید را به دست آورید.
-- یک AutoShape از نوع Line را با استفاده از متد AddAutoShape که توسط شیء Shapes ارائه می‌شود، اضافه کنید.
-- سبک خط (Line Style) را بر یکی از سبک‌های ارائه‌شده توسط Aspose.Slides برای .NET تنظیم کنید.
-- عرض خط را تنظیم کنید.
-- [Dash Style](https://reference.aspose.com/slides/fa/net/aspose.slides/linedashstyle) خط را بر یکی از سبک‌های ارائه‌شده توسط Aspose.Slides برای .NET تنظیم کنید.
-- [Arrow Head Style](https://reference.aspose.com/slides/fa/net/aspose.slides/linearrowheadstyle) و طول نقطه شروع خط را تنظیم کنید.
-- سبک سرپیکان (Arrow Head Style) و طول نقطه انتهایی خط را تنظیم کنید.
-- نمایش اصلاح‌شده را به صورت فایل PPTX ذخیره کنید.
+از [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) برای استایل‌دهی به خط و تنظیم نقاط انتهایی آن به طور مستقل استفاده کنید. در این مثال، یک بیضی کوتاه انتهای سمت چپ را علامت‌گذاری می‌کند و یک سر پیکان مثلثی بلند به سمت راست اشاره دارد. خط مروارید عرض 10 نقطه دارد، با یک نوار ضخیم بین دو نوار نازک و یک الگوی خط تیره‑نقطه‌ای تکراری.
 
-```c#
-// ایجاد یک نمونه از کلاس PresentationEx که نمایانگر فایل PPTX است
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // دریافت اولین اسلاید
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // افزودن یک autoshape از نوع line
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // اعمال برخی قالب‌بندی‌ها روی خط
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //ذخیرهٔ PPTX در دیسک
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
-## **سوالات متداول**
+## **مقایسهٔ عرض سرهای پیکان**
 
-**آیا می‌توانم یک خط معمولی را به یک اتصال کننده (Connector) تبدیل کنم تا به اشکال «چسبیده» شود؟**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) تنظیم می‌کند ضخامت خط به‌واحد نقطه. در هر انتها، سبک سر پیکان شکل را تعیین می‌کند، طول اندازهٔ آن را در طول خط تنظیم می‌کند و عرض اندازهٔ آن را در عرض خط تنظیم می‌کند. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) و [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) هر کدام یک اندازهٔ نسبی پیش‌تعریف‌شده از [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/) می‌گیرند: `Narrow`, `Medium`, یا `Wide`. یک سبک سر پیکان قابل مشاهده برای هر انتهایی که می‌خواهید قالب‌بندی کنید انتخاب کنید. با `None` تنظیم عرض هیچ اثر قابل مشاهده‌ای در آن انتها ندارد.
 
-خیر. یک خط معمولی (یک [AutoShape](https://reference.aspose.com/slides/fa/net/aspose.slides/autoshape/) از نوع [Line](https://reference.aspose.com/slides/fa/net/aspose.slides/shapetype/)) به‌صورت خودکار به یک اتصال کننده تبدیل نمی‌شود. برای اینکه به اشکال بچسبد، از نوع اختصاصی [Connector](https://reference.aspose.com/slides/fa/net/aspose.slides/connector/) و [APIهای مربوطه](/slides/fa/net/connector/) استفاده کنید.
+این مثال چهار خط 6‑نقطه‌ای با سرهای پیکان مثلثی متوسط‑طول رسم می‌کند. فقط عرض سرهای پیکان تغییر می‌کند. خط آخر ترکیبی از سر پیکان باریک در ابتدا و سر پیکان پهن در انتها است.
 
-**اگر خواص یک خط از تم به ارث برده شده باشد و تعیین مقادیر نهایی دشوار باشد، چه کاری باید انجام دهم؟**
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-[Read the effective properties](/slides/fa/net/shape-effective-properties/) از طریق اینترفیس‌های [ILineFormatEffectiveData](https://reference.aspose.com/slides/fa/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/fa/net/aspose.slides/ilinefillformateffectivedata/) — اینها قبلاً ارث‌بری و سبک‌های تم را در نظر می‌گیرند.
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-**آیا می‌توانم یک خط را در مقابل ویرایش (جابه‌جایی، تغییر اندازه) قفل کنم؟**
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-بله. اشکال [lock objects](https://reference.aspose.com/slides/fa/net/aspose.slides/autoshape/autoshapelock/) ارائه می‌دهند که به شما اجازه می‌دهند [عملیات ویرایشی را ممنوع کنید](/slides/fa/net/applying-protection-to-presentation/).
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+از بالا به پایین، PowerPoint دو سر پیکان باریک، دو سر پیکان متوسط، دو سر پیکان پهن، و یک سر پیکان باریک سمت چپ همراه با یک سر پیکان پهن سمت راست را نشان می‌دهد.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
+
+## **پرسش‌های متداول**
+
+**چگونه می‌توانم خط را طوری تنظیم کنم که هنگام جابجایی اشکال به آنها چسبیده بماند؟**  
+از [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) استفاده کنید و [attach its endpoints to the shapes](/slides/fa/net/connector/). یک خط ساده در مکان خود ثابت می‌ماند وقتی اشکال جابه‌جا می‌شوند.
+
+**چگونه می‌توانم قالب‌بندی خطی را که PowerPoint نمایش می‌دهد وقتی خط تنظیمات قالب را به ارث می‌برد بخوانم؟**  
+[effective properties](/slides/fa/net/shape-effective-properties/) را بخوانید. [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) تنظیمات نهایی خط را به شما می‌دهد، و [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) تنظیمات پر کردن نهایی را ارائه می‌کند.
+
+**آیا می‌توانم از جابجا یا تغییر اندازهٔ خط توسط کاربران جلوگیری کنم؟**  
+بله. از [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) برای [lock movement, resizing, or both](/slides/fa/net/applying-protection-to-presentation/) استفاده کنید.

@@ -8,29 +8,24 @@ keywords:
 - lijn
 - lijn maken
 - lijn toevoegen
-- gewone lijn
+- eenvoudige lijn
 - lijn configureren
 - lijn aanpassen
-- streepjesstijl
-- pijlkop
+- streepstijl
+- pijlpunt
 - PowerPoint
 - presentatie
 - Python
 - Aspose.Slides
-description: "Leer hoe u lijnopmaak in PowerPoint-presentaties kunt bewerken met Aspose.Slides voor Python via Java. Ontdek eigenschappen, methoden en voorbeelden."
+description: "Horizontale lijnen en pijlen toevoegen aan PowerPoint-dia's in Python met Aspose.Slides for Python via Java. Pas de lijndikte, streeppatronen, kleuren en pijlpuntjes aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides stelt u in staat om lijnvormen toe te voegen aan PowerPoint‑dia's via code. Dit artikel laat zien hoe u een eenvoudige lijn maakt en hoe u een lijn aanpast zodat deze eruitziet als een pijl.
-
-U leert hoe u een lijnvorm aan een dia toevoegt, het uiterlijk aanpast en de bijgewerkte presentatie opslaat. De voorbeelden richten zich op praktische lijnopmaakinstellingen zoals stijl, breedte, streepjespatroon, pijlpuntenopties en vulkleur.
+Aspose.Slides for Python via Java stelt je in staat lijnen te tekenen op PowerPoint‑dia’s en ze te formatteren in Python. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de lijnstijl en pijlpuntjes het uiterlijk beïnvloeden.
 
 ## **Maak een gewone lijn**
 
-- Maak een instantie van de klasse [Presentation](https://reference.aspose.com/slides/nl/python-java/aspose.slides/presentation/) .
-- Verkrijg een verwijzing naar een dia op basis van de index.
-- Voeg een lijnvorm toe met de methode [addAutoShape](https://reference.aspose.com/slides/nl/python-java/aspose.slides/shapecollection/#addAutoShape) van het object [ShapeCollection](https://reference.aspose.com/slides/nl/python-java/aspose.slides/shapecollection/) .
-- Schrijf de aangepaste presentatie weg als een PPTX‑bestand.
+Gebruik [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) met [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) om een lijn op de eerste dia te tekenen. De lijn begint 50 punten vanaf de linkerrand en 150 punten vanaf de bovenkant. Een breedte van 300 punten en een hoogte van nul zorgen ervoor dat hij horizontaal naar rechts wordt uitgestrekt.
 
 ```python
 import jpype
@@ -41,32 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# Instantieer de Presentation-klasse die het PPTX‑bestand vertegenwoordigt.
 presentation = Presentation()
 try:
-    # Haal de eerste dia op.
     slide = presentation.getSlides().get_Item(0)
 
-    # Voeg een lijnvorm toe.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # Schrijf het PPTX‑bestand naar schijf.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
 ## **Maak een pijlvormige lijn**
 
-- Maak een instantie van de klasse [Presentation](https://reference.aspose.com/slides/nl/python-java/aspose.slides/presentation/) .
-- Verkrijg een verwijzing naar een dia op basis van de index.
-- Voeg een lijnvorm toe met de methode [addAutoShape](https://reference.aspose.com/slides/nl/python-java/aspose.slides/shapecollection/#addAutoShape) van het object [ShapeCollection](https://reference.aspose.com/slides/nl/python-java/aspose.slides/shapecollection/) .
-- Stel de [lijnstijl](https://reference.aspose.com/slides/nl/python-java/aspose.slides/linestyle/) in op een van de stijlen die Aspose.Slides for Python via Java biedt.
-- Stel de breedte van de lijn in.
-- Stel de [streepjesstijl](https://reference.aspose.com/slides/nl/python-java/aspose.slides/linedashstyle/) in op een van de stijlen die Aspose.Slides for Python via Java biedt.
-- Stel de [arrowhead style](https://reference.aspose.com/slides/nl/python-java/aspose.slides/linearrowheadstyle/) en [length](https://reference.aspose.com/slides/nl/python-java/aspose.slides/linearrowheadlength/) in aan het begin van de lijn.
-- Stel de [arrowhead style](https://reference.aspose.com/slides/nl/python-java/aspose.slides/linearrowheadstyle/) en [length](https://reference.aspose.com/slides/nl/python-java/aspose.slides/linearrowheadlength/) in aan het einde van de lijn.
-- Schrijf de aangepaste presentatie weg als een PPTX‑bestand.
+Gebruik [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) om de lijn te stylen en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovaal het linkerdeel en wijst een lange driehoekige pijlpunt naar rechts. De kastanjebruine lijn is 10 punten breed, met een dikke strook tussen twee dunne stroken en een herhalend streep‑punt‑streep‑patroon.
 
 ```python
 import jpype
@@ -77,47 +60,85 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# Instantieer de Presentation-klasse die het PPTX-bestand vertegenwoordigt.
 presentation = Presentation()
 try:
-    # Haal de eerste dia op.
     slide = presentation.getSlides().get_Item(0)
 
-    # Voeg een lijnvorm toe.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Pas opmaak toe op de lijn.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # Schrijf het PPTX-bestand naar schijf.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+## **Vergelijk de breedtes van de pijlpunt**
+
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de pijlpuntstijl de vorm, de lengte bepaalt de grootte langs de lijn, en de breedte bepaalt de grootte over de lijn. [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) en [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) nemen elk een vooraf gedefinieerde relatieve grootte uit [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` of `Wide`. Selecteer een zichtbare pijlpuntstijl voor elk uiteinde dat je wilt formatteren. Met `None` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
+
+Dit voorbeeld tekent vier lijnen van 6 punten met medium‑lange driehoekige pijlpuntjes. Alleen de breedtes van de pijlpuntjes wijzigen. De laatste lijn combineert een smalle startpijlpunt met een brede eindpijlpunt.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlpuntjes, twee medium pijlpuntjes, twee brede pijlpuntjes, en een smalle linker‑pijlpunt gekoppeld aan een brede rechter‑pijlpunt.
+
+![Vier horizontale lijnen met gelijke dikte en verschillende start‑ en eindpijlpuntbreedtes](arrowhead-widths.png)
+
 ## **Veelgestelde vragen**
 
-**Kan ik een gewone lijn omzetten in een connector zodat deze “klikt” met vormen?**
+**Hoe kan ik een lijn laten blijven bevestigd aan vormen wanneer ze bewegen?**
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/python-java/aspose.slides/autoshape/) van type [Line](https://reference.aspose.com/slides/nl/python-java/aspose.slides/shapetype/)) wordt niet automatisch een connector. Om deze aan vormen te laten klikken, gebruik het speciale type [Connector](https://reference.aspose.com/slides/nl/python-java/aspose.slides/connector/) en de [corresponding APIs](/slides/nl/python-java/connector/) voor verbindingen.
+Gebruik een [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) en [koppel de eindpunten aan de vormen](/slides/nl/python-java/connector/). Een gewone lijn blijft op zijn plaats wanneer de vormen bewegen.
 
-**Wat moet ik doen als de eigenschappen van een lijn geërfd zijn van het thema en het moeilijk is de uiteindelijke waarden te bepalen?**
+**Hoe kan ik de lijnopmaak lezen die PowerPoint weergeeft wanneer een lijn thema‑instellingen erft?**
 
-Lees de [effective properties](/slides/nl/python-java/shape-effective-properties/) van de lijn en de vulling — deze houden al rekening met overerving en themastijlen.
+Lees de [effectieve eigenschappen](/slides/nl/python-java/shape-effective-properties/). [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) retourneert de uiteindelijke lijnstijlinstellingen, inclusief de effectieve vulinstellingen.
 
-**Kan ik een lijn vergrendelen tegen bewerken (verplaatsen, grootte aanpassen)?**
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of de grootte wijzigen?**
 
-Ja. Vormen bieden [lock objects](https://reference.aspose.com/slides/nl/python-java/aspose.slides/autoshape/#getAutoShapeLock) waarmee u [disallow editing operations](/slides/nl/python-java/applying-protection-to-presentation/) .
+Ja. Gebruik [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) om [beweging, grootte‑aanpassing, of beide](/slides/nl/python-java/applying-protection-to-presentation/) te vergrendelen.

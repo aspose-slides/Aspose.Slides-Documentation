@@ -1,12 +1,12 @@
 ---
-title: ".NET’te Sunumlarda OLE Nesnelerini Yönetme"
-linktitle: "OLE Yönetimi"
+title: .NET'te Sunumlarda OLE Nesnelerini Yönetme
+linktitle: OLE Yönetimi
 type: docs
 weight: 40
 url: /tr/net/manage-ole/
 keywords:
 - OLE nesnesi
-- Nesne Bağlama ve Gömme
+- Nesne Bağlantısı ve Gömülmesi
 - OLE ekle
 - OLE göm
 - nesne ekle
@@ -26,143 +26,101 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET ile PowerPoint ve OpenDocument dosyalarındaki OLE nesne yönetimini optimize edin. OLE içeriğini sorunsuz bir şekilde gömün, güncelleyin ve dışa aktarın."
+description: "Dosyaları göm, Excel çalışma kitaplarını bağla, OLE önizlemelerini güncelle ve PowerPoint sunumlarından gömülü dosyaları Aspose.Slides for .NET ile çıkar."
 ---
 ## **Giriş**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE), bir PowerPoint slaytının başka bir uygulamada oluşturulmuş bir nesneyi (örneğin bir Excel çalışma kitabından bir grafik) içermesini sağlar. Gömülü bir nesne, verilerini sunum içinde saklar. Bağlantılı bir nesne ise harici bir dosyaya referans verir.
 
-OLE (Object Linking & Embedding) Microsoft teknolojisidir ve bir uygulamada oluşturulan veri ve nesnelerin, başka bir uygulamaya bağlama veya gömme yoluyla yerleştirilmesini sağlar. 
+PowerPoint nesneyi bir simge olarak gösterebilir veya içeriğinin bir önizlemesini sunabilir. Nesneye çift ​​tıklamak, ilişkili uygulama mevcutsa düzenleme için etkinleştirir. [Aspose.Slides for .NET](https://products.aspose.com/slides/net/) gömülü ve bağlantılı nesneleri bir [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/) olarak temsil eder.
 
-{{% /alert %}} 
+## **Slaytlara OLE Nesne Çerçeveleri Ekle**
 
-MS Excel'de oluşturulan bir grafiği düşünün. Grafik daha sonra bir PowerPoint slaytına yerleştirilir. Bu Excel grafiği bir OLE nesnesi olarak kabul edilir. 
+Bir Excel çalışma kitabını bir grafikle gömmek için, çalışma kitabı baytlarını ve `xlsx` uzantısını [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) arayüzüne gönderin. Uzantı dosya türünü tanımlar, böylece PowerPoint ilgili uygulamayı seçebilir. Bu örnekte, [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) çalışma kitabını ilk slayta yerleştirir ve çerçeveyi slaytı kaplayacak şekilde boyutlandırır.
 
-- Bir OLE nesnesi bir simge olarak görünebilir. Bu durumda, simgeye çift tıkladığınızda grafik, ilişkili uygulamasında (Excel) açılır veya nesneyi açmak ya da düzenlemek için bir uygulama seçmeniz istenir. 
-- Bir OLE nesnesi gerçek içeriğini, örneğin bir grafiğin içeriğini gösterebilir. Bu durumda grafik PowerPoint içinde etkinleştirilir, grafik arayüzü yüklenir ve PowerPoint içinde grafiğin verilerini değiştirebilirsiniz. 
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) slaytlara OLE nesnelerini OLE nesne çerçeveleri ([OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)) olarak eklemenizi sağlar.
-
-## **Slaytlara OLE Nesne Çerçeveleri Ekleme**
-
-Microsoft Excel'de zaten bir grafik oluşturduğunuzu ve bunu Aspose.Slides for .NET kullanarak bir slayta OLE nesne çerçevesi olarak gömmek istediğinizi varsayarsak, bunu şu şekilde yapabilirsiniz:
-
-1. [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) sınıfından bir örnek oluşturun.
-2. Slaytın referansını indeksine göre alın.
-3. Excel dosyasını bayt dizisi olarak okuyun.
-4. OLE nesnesi hakkında bayt dizisi ve diğer bilgileri içeren [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) çerçevesini slayta ekleyin.
-5. Değiştirilmiş sunumu PPTX dosyası olarak kaydedin.
-
-Aşağıdaki örnekte, bir Excel dosyasından bir grafiği Aspose.Slides for .NET kullanarak bir slayta [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) olarak ekledik.  
-**Not**: [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) yapıcı, ikinci parametre olarak gömülebilir nesne uzantısını alır. Bu uzantı, PowerPoint'in dosya türünü doğru şekilde yorumlamasını ve bu OLE nesnesini açmak için doğru uygulamayı seçmesini sağlar.
-
-```csharp 
-using System.Drawing;
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // OLE nesnesi için veriyi hazırlayın.
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // OLE nesne çerçevesini slayta ekleyin.
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-### **Bağlantılı OLE Nesne Çerçeveleri Ekleme**
+### **Bağlantılı OLE Nesne Çerçeveleri Ekle**
 
-Aspose.Slides for .NET, verileri gömmeden yalnızca dosyaya bir bağlantı ile bir [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) eklemenizi sağlar.
+[AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) bağlantılı aşırı yüklemesi bir OLE sınıf tanımlayıcısı ve kaynak dosyanın yolunu alır. Burada, `Excel.Sheet.12` bir Excel çalışma kitabını tanımlar. Örnek, ilk slaytın üst ve sol kenarlarından 20 point uzakta, 200 × 150 point boyutunda bir çerçeve yerleştirir. Çalışma kitabı, PowerPoint’in açabilmesi için kaydedilen yolda erişilebilir olmalıdır.
 
-Bu C# kodu, bir slayta bağlantılı bir Excel dosyasıyla [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) eklemenin nasıl yapılacağını gösterir:
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Bağlantılı bir Excel dosyasıyla OLE nesne çerçevesi ekleyin.
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **OLE Nesne Çerçevelerine Erişim**
+## **OLE Nesne Çerçevelerine Erişme**
 
-Eğer bir OLE nesnesi zaten bir slayta gömülmüşse, onu bu şekilde kolaylıkla bulabilir veya erişebilirsiniz:
-
-1. Gömülü OLE nesnesi içeren bir sunumu, [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) sınıfından bir örnek oluşturarak yükleyin.
-2. Slaytın referansını indeksini kullanarak alın.
-3. [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) şekline erişin.
-   Örneğimizde, yalnızca ilk slaytta bir şekli olan daha önce oluşturulmuş PPTX'i kullandık. Daha sonra bu nesneyi bir [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe) olarak *cast* ettik. Bu, erişilmesi gereken OLE nesne çerçevesiydi.
-4. OLE nesne çerçevesine erişildiğinde, üzerinde herhangi bir işlem yapabilirsiniz.
-
-Aşağıdaki örnekte, bir OLE nesne çerçevesine (bir slayta gömülmüş Excel grafik nesnesi) ve dosya verilerine erişilir.
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // İlk şekli OLE nesne çerçevesi olarak al.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // Gömülü dosya verisini al.
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // Gömülü dosyanın uzantısını al.
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **Bağlantılı OLE Nesne Çerçevesi Özelliklerine Erişim**
-
-Aspose.Slides, bağlantılı OLE nesne çerçevesi özelliklerine erişmenizi sağlar.
-
-Bu C# kodu, bir OLE nesnesinin bağlantılı olup olmadığını kontrol etmeyi ve ardından bağlantılı dosyanın yolunu almayı gösterir:
+Gömülü bir OLE çerçevesinde saklanan dosyayı okumak için [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) kullanılır. Bu örnek, ilk slayttaki ilk şekli inceler ve gömülü veri mevcut olduğunda dosya uzantısını ve bayt sayısını yazdırır.
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // İlk şekli OLE nesne çerçevesi olarak alın.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // OLE nesnesinin bağlı olup olmadığını kontrol edin.
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // Bağlantılı dosyanın tam yolunu yazdır.
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // Var ise bağlantılı dosyanın göreli yolunu yazdır.
-        // Yalnızca PPT sunumları göreli yolu içerebilir.
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **Bağlantılı OLE Nesne Çerçevesi Özelliklerine Erişme**
+
+Bağlantılı bir çerçeve için [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) true döner ve [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) kaynak dosyayı gösterir. Örnek, ilk slayttaki ilk şeklin depolanan yolunu yazdırır. Bir PPT sunumu ayrıca [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/) içinde bir göreli yol saklayabilir; örnek bu yol mevcut olduğunda görüntüler.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
@@ -170,197 +128,231 @@ using (Presentation presentation = new Presentation("sample.ppt"))
 
 {{% alert color="info" title="Note" %}}
 
-Bu bölümde, aşağıdaki kod örneği [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) kullanmaktadır.
+Bu örnek, gömülü çalışma kitabını düzenlemek için [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) kullanır.
 
 {{% /alert %}}
 
-Eğer bir OLE nesnesi zaten bir slayta gömülmüşse, ona kolaylıkla erişebilir ve verilerini şu şekilde değiştirebilirsiniz:
+Örnek, ilk slayttaki ilk şeklin içinde gömülü bir XLSX çalışma kitabı olduğunu varsayar. Çalışma kitabını bellekte açar, ilk çalışma sayfasının E1:E4 hücrelerine bir etiket ve üç değer yazar ve çalışma kitabını tekrar XLSX biçiminde belleğe kaydeder. [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) çerçevede saklanan veriyi değiştirir, böylece düzenlenen hücreler gömülü çalışma kitabı açıldığında kullanılabilir olur.
 
-1. Gömülü OLE nesnesi içeren bir sunumu, [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) sınıfından bir örnek oluşturarak yükleyin.
-2. Slaytın referansını indeksini kullanarak alın.
-3. [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) şeklinde erişin.
-   Örneğimizde, ilk slaytta bir şekli olan daha önce oluşturulmuş PPTX'i kullandık. Daha sonra bu nesneyi bir [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe) olarak *cast* ettik. Bu, erişilmesi gereken OLE nesne çerçevesiydi.
-4. OLE nesne çerçevesine erişildiğinde, üzerinde herhangi bir işlem yapabilirsiniz.
-5. Bir `Workbook` nesnesi oluşturun ve OLE verilerine erişin.
-6. İstediğiniz `Worksheet`'a erişin ve verileri değiştirin.
-7. Güncellenmiş `Workbook`'u bir akışta (stream) kaydedin.
-8. Akıştan OLE nesne verilerini değiştirin.
-
-Aşağıdaki örnekte, bir OLE nesne çerçevesine (bir slayta gömülmüş Excel grafik nesnesi) erişilir ve dosya verileri, grafik verilerini güncellemek için değiştirilir.
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // İlk şekli OLE nesne çerçevesi olarak al.
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // OLE nesne verisini bir Workbook nesnesi olarak okuyun.
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // Workbook verisini değiştirin.
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // OLE çerçeve nesnesi verisini değiştirin.
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Diğer Dosya Türlerini Slaytlara Gömme**
 
-Excel grafiklerinin yanı sıra, Aspose.Slides for .NET slaytlara başka dosya türlerini de gömmenizi sağlar. Örneğin, HTML, PDF ve ZIP dosyalarını nesne olarak ekleyebilirsiniz. Bir kullanıcı eklenen nesneye çift tıkladığında, ilgili programda otomatik olarak açılır veya kullanıcıdan uygun bir program seçmesi istenir.
+HTML belgeleri, PDF dosyaları ve ZIP arşivleri de gömülebilir. Bu örnek, [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) kullanarak bir HTML belgesini ve bir ZIP arşivini ayrı çerçeveler içinde ilk slayta yerleştirir. [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) özelliği `true` olarak ayarlandığında, her dosya bir simge olarak gösterilir; okuyucu bu simgeye çift tıklayarak ilgili uygulamada açabilir.
 
-Bu C# kodu, bir slayta HTML ve ZIP'in nasıl gömüleceğini gösterir:
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Gömülü Nesneler İçin Dosya Türlerini Ayarlama**
 
-Sunumlarla çalışırken, eski OLE nesnelerini yenileriyle değiştirmek veya desteklenmeyen bir OLE nesnesini desteklenen bir nesneyle değiştirmek isteyebilirsiniz. Aspose.Slides for .NET, gömülü bir nesne için dosya türünü ayarlamanızı sağlar ve bu sayede OLE çerçeve verilerini veya uzantısını güncelleyebilirsiniz.
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) içindeki uzantı, sağlanan baytların formatını tanımlar. İlk slayttaki ilk şekil zaten hatalı bir uzantıya sahip bir ZIP arşivi içeriyorsa, [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) kullanarak türünü düzeltebilirsiniz. Örnek, mevcut uzantıyı yazdırır ve aynı arşiv baytlarını `zip` uzantısıyla kaydeder.
 
-Bu C# kodu, gömülü bir OLE nesnesi için dosya türünü `zip` olarak ayarlamayı gösterir:
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // Dosya türünü ZIP olarak değiştir.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **Gömülü Nesneler İçin Simge Görüntüleri ve Başlıkları Ayarlama**
+## **Gömülü Nesneler İçin Simge Görüntülerini ve Başlıklarını Ayarlama**
 
-Bir OLE nesnesi gömüldükten sonra, otomatik olarak bir simge görüntüsü içeren bir ön izleme eklenir. Bu ön izleme, kullanıcıların OLE nesnesine erişmeden veya açmadan önce gördükleri şeydir. Ön izlemede belirli bir görüntü ve metin kullanmak isterseniz, Aspose.Slides for .NET kullanarak simge görüntüsü ve başlığı ayarlayabilirsiniz.
+Gömülü bir nesnenin simgesini özelleştirmek için, sunumun görüntü koleksiyonundan bir resmi [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/) alanına atayın ve başlığı [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/) ile belirleyin. Örnek, ilk slayttaki ilk şekil için bir PNG görüntüsü kullanır ve [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) özelliğini etkinleştirerek simge ve başlığı gösterir.
 
-Bu C# kodu, gömülü bir nesne için simge görüntüsü ve başlığı ayarlamayı gösterir: 
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // Sunum kaynaklarına bir resim ekleyin.
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // OLE ön izlemesi için bir başlık ve resmi ayarlayın.
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **OLE Nesne Çerçevesinin Yeniden Boyutlandırılmasını ve Yeniden Konumlandırılmasını Önleme**
 
-Bağlantılı bir OLE nesnesini bir sunum slaytına ekledikten sonra, sunumu PowerPoint'te açtığınızda bağlantıları güncellemeniz istenen bir mesaj görebilirsiniz. "Update Links" (Bağlantıları Güncelle) düğmesine tıklamak, PowerPoint'in bağlantılı OLE nesnesinden verileri güncellemesi ve nesne ön izlemesini yenilemesi nedeniyle OLE nesne çerçevesinin boyut ve konumunu değiştirebilir. PowerPoint'in nesne verilerini güncelleme isteğini önlemek için, [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) arayüzünün `UpdateAutomatic` özelliğini `false` olarak ayarlayın:
+PowerPoint, bağlantılı bir nesnenin önizlemesini yenilediğinde çerçeve hareket edebilir veya boyutu değişebilir. Bu bağlantı için manuel güncellemeler istemek üzere [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) özelliğini `false` olarak ayarlayın. Örnek, bağlantılı bir OLE çerçevesi olduğu durumda bu ayarı ilk slayttaki ilk şekle uygular.
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // PowerPoint bağlantıyı güncellediğinde OLE nesne çerçevesinin boyut ve konumunu koruyun.
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **Gömülü Dosyaları Çıkarma**
 
-Aspose.Slides for .NET, slaytlara gömülü dosyaları OLE nesneleri olarak şu şekilde çıkarmanıza olanak tanır:
-1. Çıkarmak istediğiniz OLE nesnelerini içeren bir [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) sınıfının örneğini oluşturun.
-2. Sunumdaki tüm şekillerde döngü yapın ve [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) şekillerine erişin.
-3. OLE nesne çerçevelerindeki gömülü dosya verilerine erişin ve bunları diske yazın.
+[EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) okunarak orijinal baytlar çıkarılır ve [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) kullanılarak çıktı dosyasının uzantısı belirlenir. Bu örnek, ilk slayttaki üst‑seviye şekilleri tarar, bağlantılı nesneleri atlar ve her gömülü dosyayı mevcut klasöre yazar. Şekil indeksi, aynı uzantıya sahip dosyaları ayırt eder.
 
-Bu C# kodu, bir slayta gömülü dosyaları OLE nesneleri olarak çıkarmayı gösterir:
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
 {
-    ISlide slide = presentation.Slides[0];
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **Gömülü ve Bağlantılı OLE Nesnelerini Listeleme**
+
+[ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) özelliği, bir uygulamayla ilişkili OLE nesne türünü tanımlar. Örneğin, `Word.Document.12` bir Word belgesini belirler. Gömülü dosya uzantısı ayrı bir değerdir. ProgID yalnız başına saklanan verinin biçimini veya geçerliliğini doğrulamaz.
+
+Örnek, `sample.pptx` dosyasındaki tüm slaytları tarar ve [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) ile iç içe gruplara girer. Her [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) için slayt numarasını, [shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/), [IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) ve orijinal ProgID’yi yazdırır. Tanınmayan bir ProgID olduğu gibi gösterilir. Boş bir ProgID son sütunu boş bırakır. Örnek yalnızca meta verileri okur; OLE içeriğini çıkarmaz, açmaz veya etkinleştirmez.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -368,19 +360,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **SSS**
 
-**Slaytlar PDF/görsellere dışa aktarılırken OLE içeriği renderlanacak mı?**
+**OLE nesnesini PDF ya da görüntü olarak dışa aktardığımda ne görünür?**
 
-Slaytta görünen şey renderlanır—ikon/değiştirici görüntü (ön izleme). "Canlı" OLE içeriği renderleme sırasında çalıştırılmaz. Gerekirse, dışa aktarılmış PDF'de beklenen görünümü sağlamak için kendi ön izleme görüntünüzü ayarlayın.  
-Gömülü dosyayı PDF eki olarak da korumak için, [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) özelliğini `true` olarak ayarlayın. Bu seçenek varsayılan olarak devre dışıdır. Bir örnek ve eki kontrol etme talimatları için, bakınız [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments).
+Dışa aktarma, slaytta görünen simgeyi veya önizleme görüntüsünü gösterir. Görünümünü kontrol etmek için dışa aktarmadan önce özel bir önizleme ayarlayın. Gömülü dosyayı PDF eki olarak eklemek için [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) özelliğini etkinleştirin. Bu seçenek varsayılan olarak kapalıdır. Ayrıntılar için [Preserve Embedded OLE Files as PDF Attachments](/slides/tr/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments) sayfasına bakın.
 
-**Bir OLE nesnesini bir slaytta kilitleyerek kullanıcıların PowerPoint'te taşımasını/düzenlemesini nasıl engelleyebilirim?**
+**PowerPoint’te bir OLE çerçevesinin kazara değiştirilmesini nasıl önleyebilirim?**
 
-Şekli kilitleyin: Aspose.Slides, [shape-level locks](/slides/tr/net/applying-protection-to-presentation/) sağlar. Bu şifreleme değildir, ancak kazara düzenlemeleri ve hareketi etkili bir şekilde önler.
+[shape-level locks](/slides/tr/net/applying-protection-to-presentation/) uygulayarak çerçevenin taşınması veya yeniden boyutlandırılması gibi işlemleri kısıtlayabilirsiniz.
 
-**Bağlantılı bir Excel nesnesi, sunumu açtığımda neden "atlıyor" ya da boyutu değişiyor?**
+**Bağlantılı bir Excel nesnesi, sunumu açtığımda neden hareket ediyor ya da boyutu değişiyor?**
 
-PowerPoint, bağlantılı OLE'nin ön izlemesini yenileyebilir. Kararlı bir görünüm için, [Working Solution for Worksheet Resizing](/slides/tr/net/working-solution-for-worksheet-resizing/) uygulamalarını izleyin—ya çerçeveyi aralığa uydurun, ya da aralığı sabit bir çerçeveye ölçekleyin ve uygun bir değiştirici görüntü ayarlayın.
+PowerPoint, önizlemeyi bağlantılı çalışma sayfası aralığının boyutlarıyla yenileyebilir. Boyutların tutarlı kalması için çerçeveyi aralığa uydurun veya aralığı sabit bir çerçeveye ölçekleyin ve buna uygun bir önizleme sağlayın. Ayrıntılar için [Working Solution for Worksheet Resizing](/slides/tr/net/working-solution-for-worksheet-resizing/) sayfasına bakın.
 
-**Bağlantılı OLE nesneleri için göreli yollar PPTX formatında korunacak mı?**
+**Bir PPTX sunumu, bağlantılı bir OLE nesnesi için göreli bir yol saklayabilir mi?**
 
-PPTX formatında "göreli yol" bilgisi bulunmaz—yalnızca tam yol vardır. Göreli yollar, eski PPT formatında bulunur. Taşınabilirlik için güvenilir mutlak yollar/erişilebilir URI'lar veya gömme tercih edin.
+Göreli yol yalnızca eski PPT formatında bulunur. PPTX için alıcıların erişebileceği tam bir yol kullanın veya dosyayı sunuma gömün.

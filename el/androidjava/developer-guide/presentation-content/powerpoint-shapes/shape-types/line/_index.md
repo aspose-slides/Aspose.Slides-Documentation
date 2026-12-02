@@ -1,9 +1,11 @@
 ---
-title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις στο Android
+title: Προσθήκη Σχημάτων Γραμμής σε Παρουσιάσεις σε Android
 linktitle: Γραμμή
 type: docs
 weight: 50
-url: /el/androidjava/Line/
+url: /el/androidjava/line/
+aliases:
+  - /el/androidjava/Line/
 keywords:
 - γραμμή
 - δημιουργία γραμμής
@@ -11,105 +13,121 @@ keywords:
 - απλή γραμμή
 - ρύθμιση γραμμής
 - προσαρμογή γραμμής
-- στυλ παύλας
+- στυλ παύλης
 - κεφαλή βέλους
 - PowerPoint
 - παρουσίαση
 - Android
 - Java
 - Aspose.Slides
-description: "Μάθετε πώς να χειρίζεστε τη μορφοποίηση γραμμών σε παρουσιάσεις PowerPoint με το Aspose.Slides για Android. Ανακαλύψτε ιδιότητες, μεθόδους και παραδείγματα Java."
+description: "Προσθήκη οριζόντιων γραμμών και βελών σε διαφάνειες PowerPoint σε Android με Aspose.Slides for Android μέσω Java. Προσαρμόστε το πλάτος της γραμμής, τα μοτίβα παυλών, τα χρώματα και τις κεφαλές βέλους."
 ---
 ## **Επισκόπηση**
 
-Το Aspose.Slides σας επιτρέπει να προσθέτετε σχήματα γραμμών σε διαφάνειες PowerPoint προγραμματιστικά. Αυτό το άρθρο δείχνει πώς να δημιουργήσετε μια απλή γραμμή και πώς να προσαρμόσετε μια γραμμή ώστε να εμφανίζεται ως βέλος.
-
-Θα μάθετε πώς να προσθέσετε ένα σχήμα γραμμής σε μια διαφάνεια, να ρυθμίσετε την οπτική της εμφάνιση και να αποθηκεύσετε την ενημερωμένη παρουσίαση. Τα παραδείγματα εστιάζουν σε πρακτικές ρυθμίσεις μορφοποίησης γραμμής όπως στυλ, πλάτος, μοτίβο παύλας, επιλογές κεφαλής βέλους και χρώμα γεμίσματος.
+Το Aspose.Slides for Android μέσω Java σας επιτρέπει να σχεδιάζετε γραμμές σε διαφάνειες PowerPoint και να τις μορφοποιείτε σε Java. Τα παρακάτω παραδείγματα χρησιμοποιούν την ίδια οριζόντια γραμμή για να δείξουν πώς ορίζονται η θέση και το μήκος της και πώς η σχεδίαση και οι κεφαλές βέλους αλλάζουν την εμφάνισή της.
 
 ## **Δημιουργία Απλής Γραμμής**
 
-Για να προσθέσετε μια απλή γραμμή σε μια επιλεγμένη διαφάνεια της παρουσίασης, ακολουθήστε τα παρακάτω βήματα:
-
-- Δημιουργήστε μια εμφάνιση της κλάσης [Presentation](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/Presentation).
-- Αποκτήστε τη αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [addAutoShape](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) που παρέχεται από το αντικείμενο [IShapeCollection](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/IShapeCollection).
-- Γράψτε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
-
-Στο παρακάτω παράδειγμα, προσθέσαμε μια γραμμή στην πρώτη διαφάνεια της παρουσίασης.
+Χρησιμοποιήστε [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) με [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) για να σχεδιάσετε μια γραμμή στην πρώτη διαφάνεια. Η γραμμή αρχίζει 50 σημεία από την αριστερή άκρη και 150 σημεία από την κορυφή. Ένα πλάτος 300 σημείων και ύψος μηδέν την κάνουν να εκτείνεται οριζόντια προς τα δεξιά.
 
 ```java
-// Δημιουργία εμφάνισης της κλάσης PresentationEx που αντιπροσωπεύει το αρχείο PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Λάβετε την πρώτη διαφάνεια
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Προσθήκη AutoShape τύπου γραμμής
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Γράψιμο του PPTX στο δίσκο
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
 ## **Δημιουργία Γραμμής Σχήματος Βέλους**
 
-Aspose.Slides for Android μέσω Java επίσης επιτρέπει στους προγραμματιστές να ρυθμίζουν ορισμένες ιδιότητες της γραμμής ώστε να φαίνεται πιο ελκυστική. Ας δοκιμάσουμε να ρυθμίσουμε μερικές ιδιότητες μιας γραμμής ώστε να μοιάζει με βέλος. Ακολουθήστε τα παρακάτω βήματα:
-
-- Δημιουργήστε μια εμφάνιση της κλάσης [Presentation](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/Presentation).
-- Αποκτήστε τη αναφορά μιας διαφάνειας χρησιμοποιώντας το Index της.
-- Προσθέστε ένα AutoShape τύπου Line χρησιμοποιώντας τη μέθοδο [addAutoShape](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) που παρέχεται από το αντικείμενο [IShapeCollection](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/IShapeCollection).
-- Ορίστε το [Line Style](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/LineStyle) σε ένα από τα στυλ που προσφέρει το Aspose.Slides for Android μέσω Java.
-- Ορίστε το Width της γραμμής.
-- Ορίστε το [Dash Style](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/LineDashStyle) της γραμμής σε ένα από τα στυλ που προσφέρει το Aspose.Slides for Android μέσω Java.
-- Ορίστε το [Arrow Head Style](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/LineArrowheadStyle) και το [Length](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/LineArrowheadLength) του σημείου εκκίνησης της γραμμής.
-- Ορίστε το [Arrow Head Style](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/LineArrowheadStyle) και το [Length](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/LineArrowheadLength) του σημείου τερματισμού της γραμμής.
-- Γράψτε την τροποποιημένη παρουσίαση ως αρχείο PPTX.
+Χρησιμοποιήστε [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) για να μορφοποιήσετε τη γραμμή και να ορίσετε τα άκρα της ανεξάρτητα. Σε αυτό το παράδειγμα, ένα κοντό οβάλ σηματοδοτεί το αριστερό άκρο και μια μακριά τριγωνική κεφαλή βέλους δείχνει προς τα δεξιά. Η μαυροκόκκινη γραμμή είναι 10 σημεία πλάτος, με ένα παχύ λωρίδα μεταξύ δύο λεπτών λωρίδων και ένα επαναλαμβανόμενο μοτίβο παύλης-κουκκίδας.
 
 ```java
-// Δημιουργία αντικειμένου PresentationEx που αντιπροσωπεύει το αρχείο PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Λάβετε την πρώτη διαφάνεια
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Προσθήκη AutoShape τύπου γραμμής
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Εφαρμογή κάποιων μορφοποιήσεων στη γραμμή
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Γράψιμο του PPTX στο δίσκο
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Σύγκριση Πλάτους Κεφαλών Βέλους**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) ορίζει το πάχος της γραμμής σε σημεία. Σε κάθε άκρο, το στυλ της κεφαλής βέλους καθορίζει το σχήμα, το μήκος ορίζει το μέγεθός της κατά μήκος της γραμμής, και το πλάτος ορίζει το μέγεθός της κατά το πλάτος της γραμμής. [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) και [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) παίρνουν καθορισμένο σχετικό μέγεθος από το [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` ή `Wide`. Επιλέξτε ένα ορατό στυλ κεφαλής βέλους σε κάθε άκρο που θέλετε να μορφοποιήσετε. Με την τιμή `None`, η ρύθμιση πλάτους δεν έχει ορατό αποτέλεσμα σε εκείνο το άκρο.
+
+Αυτό το παράδειγμα σχεδιάζει τέσσερις γραμμές 6 σημείων με τριγωνικές κεφαλές βέλους μεσαίου μήκους. Μόνο το πλάτος των κεφαλών βέλους αλλάζει. Η τελευταία γραμμή συνδυάζει μια στενή αρχική κεφαλή βέλους με μια ευρεία τελική κεφαλή βέλους.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Από πάνω προς τα κάτω, το PowerPoint εμφανίζει δύο στενές κεφαλές βέλους, δύο μεσαίες κεφαλές βέλους, δύο ευρείες κεφαλές βέλους και μια στενή αριστερή κεφαλή βέλους συνδυασμένη με μια ευρεία δεξιά κεφαλή βέλους.
+
+![Τέσσερις οριζόντιες γραμμές ίσου πάχους με διαφορετικά πλάτη αρχικής και τελικής κεφαλής βέλους](arrowhead-widths.png)
+
 ## **Συχνές Ερωτήσεις**
 
-**Μπορώ να μετατρέψω μια κανονική γραμμή σε σύνδεσμο ώστε να "προσαρμόζεται" σε σχήματα;**
+**Πώς μπορώ να κρατήσω μια γραμμή προσαρτημένη σε σχήματα όταν αυτά μετακινούνται;**
 
-Όχι. Μια κανονική γραμμή (ένα [AutoShape](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/autoshape/) τύπου [Line](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/shapetype/)) δεν γίνεται αυτόματα σύνδεσμος. Για να προσαρμοστεί σε σχήματα, χρησιμοποιήστε τον ειδικό τύπο [Connector](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/connector/) και τις [corresponding APIs](/slides/el/androidjava/connector/) για συνδέσεις.
+Χρησιμοποιήστε ένα [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) και [συνδέστε τα άκρα της στα σχήματα](/slides/el/androidjava/connector/). Μια απλή γραμμή παραμένει στη θέση της όταν τα σχήματα μετακινούνται.
 
-**Τι πρέπει να κάνω αν οι ιδιότητες μιας γραμμής κληρονομούνται από το θέμα και είναι δύσκολο να προσδιοριστούν οι τελικές τιμές;**
+**Πώς μπορώ να διαβάσω τη μορφοποίηση της γραμμής που εμφανίζει το PowerPoint όταν μια γραμμή κληρονομεί τις ρυθμίσεις θέματος;**
 
-Διαβάστε τις αποτελεσματικές ιδιότητες [/slides/el/androidjava/shape-effective-properties/] μέσω των διεπαφών [ILineFormatEffectiveData](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/ilinefillformateffectivedata/) — αυτές λαμβάνουν ήδη υπόψη την κληρονομικότητα και τα στυλ του θέματος.
+Διαβάστε τις [αποτελεσματικές ιδιότητες](/slides/el/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) σας παρέχει τις επιλυμένες ρυθμίσεις γραμμής, και [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) σας παρέχει τις επιλυμένες ρυθμίσεις γεμίσματος.
 
-**Μπορώ να κλειδώσω μια γραμμή ώστε να μην μπορεί να επεξεργαστεί (μετακίνηση, αλλαγή μεγέθους);**
+**Μπορώ να εμποδίσω τους χρήστες από το να μετακινούν ή να αλλάζουν το μέγεθος μιας γραμμής;**
 
-Ναι. Τα σχήματα παρέχουν [lock objects](https://reference.aspose.com/slides/el/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) που σας επιτρέπουν να απαγορεύσετε λειτουργίες επεξεργασίας.
+Ναι. Χρησιμοποιήστε [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) για να [κλειδώσετε τη μετακίνηση, την αλλαγή μεγέθους ή και τα δύο](/slides/el/androidjava/applying-protection-to-presentation/).

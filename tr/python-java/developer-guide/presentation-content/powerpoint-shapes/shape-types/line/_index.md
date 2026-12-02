@@ -1,5 +1,5 @@
 ---
-title: Python via Java ile Sunumlara Çizgi Şekilleri Ekleme
+title: Python ile Java aracılığıyla Sunumlara Çizgi Şekilleri Ekle
 linktitle: Çizgi
 type: docs
 weight: 50
@@ -11,30 +11,21 @@ keywords:
 - düz çizgi
 - çizgi yapılandır
 - çizgi özelleştir
-- kesikli stil
+- çizgi stili
 - ok ucu
 - PowerPoint
 - sunum
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java ile PowerPoint sunumlarında çizgi biçimlendirmesini yönetmeyi öğrenin. Özellikleri, metodları ve örnekleri keşfedin."
+description: "Python ile Java aracılığıyla Aspose.Slides for Python kullanarak PowerPoint slaytlarına yatay çizgiler ve oklar ekleyin. Çizgi genişliği, tire desenleri, renkler ve ok uçlarını özelleştirin."
 ---
 ## **Genel Bakış**
 
-Aspose.Slides, PowerPoint slaytlarına programlı olarak çizgi şekilleri eklemenizi sağlar. Bu makale, basit bir çizgi oluşturmayı ve bir çizgiyi ok gibi görünmesi için nasıl özelleştireceğinizi gösterir.
+Aspose.Slides for Python via Java, PowerPoint slaytlarına çizgi çizebilmenizi ve bunları Python'da biçimlendirmenizi sağlar. Aşağıdaki örnekler, aynı yatay çizgiyi konumu ve uzunluğu nasıl ayarlanır ve çizgi stili ile ok başlarının görünümünü nasıl değiştirdiğini göstermek için kullanır.
 
-Bir slayta çizgi şekli eklemeyi, görsel görünümünü ayarlamayı ve güncellenmiş sunumu kaydetmeyi öğreneceksiniz. Örnekler, stil, genişlik, kesikli desen, ok ucu seçenekleri ve dolgu rengi gibi pratik çizgi biçimlendirme ayarlarına odaklanır.
+## **Düz Bir Çizgi Oluşturun**
 
-## **Düz Bir Çizgi Oluşturma**
-
-Seçili bir slayta basit bir çizgi eklemek için aşağıdaki adımları izleyin:
-
-- [Presentation](https://reference.aspose.com/slides/tr/python-java/aspose.slides/presentation/) sınıfının bir örneğini oluşturun.
-- İndeksine göre bir slayta referans alın.
-- [ShapeCollection](https://reference.aspose.com/slides/tr/python-java/aspose.slides/shapecollection/) nesnesinin [addAutoShape](https://reference.aspose.com/slides/tr/python-java/aspose.slides/shapecollection/#addAutoShape) metodunu kullanarak bir çizgi şekli ekleyin.
-- Değiştirilmiş sunumu PPTX dosyası olarak yazın.
-
-Aşağıdaki örnek, sunumun ilk slaytına bir çizgi ekler:
+İlk slayta bir çizgi çizmek için [addAutoShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAutoShape) ile [ShapeType.Line](https://reference.aspose.com/slides/python-java/aspose.slides/shapetype/#Line) kullanın. Çizgi, sol kenardan 50 puan ve üstten 150 puan uzaklıkta başlar. 300 puan genişlik ve sıfır yükseklik, çizginin sağa yatay olarak uzanmasını sağlar.
 
 ```python
 import jpype
@@ -45,34 +36,20 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import Presentation, SaveFormat, ShapeType
 
-# PPTX dosyasını temsil eden Presentation sınıfını örnekleyin.
 presentation = Presentation()
 try:
-    # İlk slaytı alın.
     slide = presentation.getSlides().get_Item(0)
 
-    # Bir çizgi şekli ekleyin.
     slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
 
-    # PPTX dosyasını diske yazın.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-## **Ok Şeklinde Bir Çizgi Oluşturma**
+## **Ok Şeklinde Bir Çizgi Oluşturun**
 
-Aspose.Slides for Python via Java, geliştiricilerin bir çizgiyi daha çekici hâle getirmek için çizgi özelliklerini yapılandırmasına da olanak tanır. Bir çizgiyi ok gibi görünmesi için yapılandırmak üzere aşağıdaki adımları izleyin:
-
-- [Presentation](https://reference.aspose.com/slides/tr/python-java/aspose.slides/presentation/) sınıfının bir örneğini oluşturun.
-- İndeksine göre bir slayta referans alın.
-- [ShapeCollection](https://reference.aspose.com/slides/tr/python-java/aspose.slides/shapecollection/) nesnesinin [addAutoShape](https://reference.aspose.com/slides/tr/python-java/aspose.slides/shapecollection/#addAutoShape) metodunu kullanarak bir çizgi şekli ekleyin.
-- [çizgi stili](https://reference.aspose.com/slides/tr/python-java/aspose.slides/linestyle/)ni Aspose.Slides for Python via Java tarafından sunulan stillerden birine ayarlayın.
-- Çizginin genişliğini ayarlayın.
-- [kesikli stil](https://reference.aspose.com/slides/tr/python-java/aspose.slides/linedashstyle/)ni Aspose.Slides for Python via Java tarafından sunulan stillerden birine ayarlayın.
-- Çizginin başlangıcında [ok ucu stili](https://reference.aspose.com/slides/tr/python-java/aspose.slides/linearrowheadstyle/) ve [uzunluk](https://reference.aspose.com/slides/tr/python-java/aspose.slides/linearrowheadlength/) ayarlayın.
-- Çizginin sonunda [ok ucu stili](https://reference.aspose.com/slides/tr/python-java/aspose.slides/linearrowheadstyle/) ve [uzunluk](https://reference.aspose.com/slides/tr/python-java/aspose.slides/linearrowheadlength/) ayarlayın.
-- Değiştirilmiş sunumu PPTX dosyası olarak yazın.
+Çizgiyi biçimlendirmek ve uç noktalarını bağımsız olarak ayarlamak için [getLineFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getLineFormat) kullanın. Bu örnekte, sol ucu kısa bir oval işaretler ve uzun bir üçgen ok ucu sağa doğru işaret eder. Bordo renkli çizgi 10 puan kalınlığındadır; iki ince çizgi arasında kalın bir şerit ve yinelenen tire-nokta deseni bulunur.
 
 ```python
 import jpype
@@ -83,47 +60,82 @@ if not jpype.isJVMStarted():
 
 from asposeslides.api import FillType, LineArrowheadLength, LineArrowheadStyle, LineDashStyle, LineStyle, Presentation, PresetColor, SaveFormat, ShapeType
 
-# PPTX dosyasını temsil eden Presentation sınıfını örnekleyin.
 presentation = Presentation()
 try:
-    # İlk slaytı alın.
     slide = presentation.getSlides().get_Item(0)
 
-    # Bir çizgi şekli ekleyin.
-    line = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0)
+    line_format = arrow.getLineFormat()
 
-    # Çizgiye biçimlendirme uygulayın.
-    line_format = line.getLineFormat()
     line_format.setStyle(LineStyle.ThickBetweenThin)
     line_format.setWidth(10)
-
     line_format.setDashStyle(LineDashStyle.DashDot)
-
-    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
-    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
-
-    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
-    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
-
     line_format.getFillFormat().setFillType(FillType.Solid)
     line_format.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon)
 
-    # PPTX dosyasını diske yazın.
-    presentation.save("LineShape.pptx", SaveFormat.Pptx)
+    line_format.setBeginArrowheadStyle(LineArrowheadStyle.Oval)
+    line_format.setBeginArrowheadLength(LineArrowheadLength.Short)
+    line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+    line_format.setEndArrowheadLength(LineArrowheadLength.Long)
+
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+## **Ok Ucu Genişliklerini Karşılaştırın**
+
+[setWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setWidth) çizginin kalınlığını puan cinsinden ayarlar. Her uçta, ok ucu stili şekli belirler, uzunluk çizgi boyunca boyutunu ayarlar ve genişlik çizgiye dik olarak boyutunu ayarlar. [setBeginArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setBeginArrowheadWidth) ve [setEndArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setEndArrowheadWidth) her biri [LineArrowheadWidth](https://reference.aspose.com/slides/python-java/aspose.slides/linearrowheadwidth/)‘dan önceden tanımlanmış bir göreceli boyut alır: `Narrow`, `Medium` veya `Wide`. Biçimlendirmek istediğiniz her uçta görülebilir bir ok ucu stili seçin. `None` ile genişlik ayarı o uçta görünür bir etki yapmaz.
+
+Bu örnek, orta uzunlukta üçgen ok uçlarıyla dört adet 6 puan çizgi çizer. Sadece ok ucu genişlikleri değişir. Son çizgi, dar bir başlangıç ok ucunu geniş bir bitiş ok ucu ile birleştirir.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import LineArrowheadLength, LineArrowheadStyle, LineArrowheadWidth, Presentation, SaveFormat, ShapeType
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    narrow = LineArrowheadWidth.Narrow
+    medium = LineArrowheadWidth.Medium
+    wide = LineArrowheadWidth.Wide
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for begin_width, end_width in widths:
+        line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0)
+        line_format = line.getLineFormat()
+        line_format.setWidth(6)
+        line_format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setEndArrowheadStyle(LineArrowheadStyle.Triangle)
+        line_format.setBeginArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setEndArrowheadLength(LineArrowheadLength.Medium)
+        line_format.setBeginArrowheadWidth(begin_width)
+        line_format.setEndArrowheadWidth(end_width)
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Üstten alta doğru, PowerPoint iki dar ok ucu, iki orta ok ucu, iki geniş ok ucu ve dar bir sol ok ucunun geniş bir sağ ok ucu ile eşleştiğini gösterir.
+
+![Eşit kalınlıktaki dört yatay çizgi, farklı başlangıç ve bitiş ok ucu genişlikleriyle](arrowhead-widths.png)
+
 ## **SSS**
 
-**Düzenli bir çizgiyi bağlayıcıya dönüştürüp şekillere “yapışmasını” sağlayabilir miyim?**
+**Bir çizgi hareket ettiğinde şekillere bağlı kalmasını nasıl sağlarım?**  
+Bir [Connector](https://reference.aspose.com/slides/python-java/aspose.slides/connector/) ve [uçlarını şekillere bağlayın](/slides/tr/python-java/connector/). Düz bir çizgi, şekiller hareket ettiğinde yerinde kalır.
 
-Hayır. Düzenli bir çizgi (bir [AutoShape](https://reference.aspose.com/slides/tr/python-java/aspose.slides/autoshape/) türü [Line](https://reference.aspose.com/slides/tr/python-java/aspose.slides/shapetype/)) otomatik olarak bağlayıcıya dönüşmez. Şekillere yapışmasını sağlamak için özel [Connector](https://reference.aspose.com/slides/tr/python-java/aspose.slides/connector/) türünü ve bağlantılar için [corresponding APIs](/slides/tr/python-java/connector/) kullanın.
+**Bir çizgi tema ayarlarını devraldığında PowerPoint'in gösterdiği çizgi biçimlendirmesini nasıl okuyabilirim?**  
+[effective properties](/slides/tr/python-java/shape-effective-properties/) okuyun. [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) çözülmüş çizgi ayarlarını, etkili dolgu ayarları da dahil olmak üzere döndürür.
 
-**Bir çizginin özellikleri temadan kalıtıldığında ve nihai değerleri belirlemek zor olduğunda ne yapmalıyım?**
-
-Çizginin ve dolgusunun [Etkili özellikleri](https://reference.aspose.com/slides/tr/python-java/aspose.slides/autoshape/#getAutoShapeLock)(/slides/tr/python-java/shape-effective-properties/) okuyun—bunlar zaten kalıtım ve tema stillerini hesaba katar.
-
-**Bir çizgiyi düzenlemeye (taşıma, yeniden boyutlandırma) karşı kilitleyebilir miyim?**
-
-Evet. Şekiller, [kilitleme nesneleri](https://reference.aspose.com/slides/tr/python-java/aspose.slides/autoshape/#getAutoShapeLock) sağlayarak [düzenleme işlemlerini engellemenizi](/slides/tr/python-java/applying-protection-to-presentation/) sağlar.
+**Kullanıcıların bir çizgiyi hareket ettirmesini veya yeniden boyutlandırmasını engelleyebilir miyim?**  
+Evet. [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) kullanarak [hareketi, yeniden boyutlandırmayı veya ikisini de kilitleyin](/slides/tr/python-java/applying-protection-to-presentation/).

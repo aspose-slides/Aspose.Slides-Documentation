@@ -1,5 +1,5 @@
 ---
-title: ایجاد شکل‌های خطی در ارائه‌ها با پایتون
+title: افزودن اشکال خطی به ارائه‌ها در Python
 linktitle: خط
 type: docs
 weight: 50
@@ -11,101 +11,105 @@ keywords:
 - خط ساده
 - پیکربندی خط
 - سفارشی‌سازی خط
-- سبک خط‌چین
-- سر پیکان
+- سبک خط تیره
+- سر فلش
 - PowerPoint
-- OpenDocument
 - ارائه
 - Python
 - Aspose.Slides
-description: "یاد بگیرید چگونه قالب‌بندی خطوط را در ارائه‌های PowerPoint و OpenDocument با Aspose.Slides برای پایتون از طریق .NET مدیریت کنید. ویژگی‌ها، متدها و مثال‌ها را کشف کنید."
+description: "خطوط افقی و فلش‌ها را به اسلایدهای PowerPoint در Python با Aspose.Slides برای Python از طریق .NET اضافه کنید. عرض خط، الگوهای خط تیره، رنگ‌ها و سرهای فلش را سفارشی‌سازی کنید."
 ---
-## **بررسی اجمالی**
+## **نگاه کلی**
 
-Aspose.Slides برای Python از طریق .NET از افزودن انواع مختلف شکل‌ها به اسلایدها پشتیبانی می‌کند. در این موضوع، کار با شکل‌ها را با افزودن خطوط به اسلایدها آغاز می‌کنیم. با استفاده از Aspose.Slides، توسعه‌دهندگان نه تنها می‌توانند خطوط ساده ایجاد کنند، بلکه می‌توانند خطوط زیبا نیز بر روی اسلایدها رسم کنند.
+Aspose.Slides for Python via .NET به شما امکان می‌دهد خطوط را روی اسلایدهای PowerPoint ترسیم کنید و در Python قالب‌بندی کنید. مثال‌های زیر از همان خط افقی استفاده می‌کنند تا نشان دهند موقعیت و طول آن چگونه تنظیم می‌شود و چگونه خطوط و سرهای فلش ظاهر آن را تغییر می‌دهند.
 
-## **ایجاد خطوط ساده**
+## **ایجاد یک خط ساده**
 
-از Aspose.Slides برای افزودن یک خط ساده به اسلاید به عنوان جداکننده یا اتصال‌کننده استفاده کنید. برای افزودن یک خط ساده به اسلاید انتخاب‌شده در یک ارائه، مراحل زیر را دنبال کنید:
+از [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) با [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) برای رسم خطی در اولین اسلاید استفاده کنید. خط از ۵۰ پوینت از لبه چپ و ۱۵۰ پوینت از بالای اسلاید شروع می‌شود. عرض ۳۰۰ پوینت و ارتفاع صفر باعث می‌شود به صورت افقی به سمت راست گسترش یابد.
 
-1. یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/fa/python-net/aspose.slides/presentation/) ایجاد کنید.
-2. یک مرجع به اسلاید بر اساس شاخص دریافت کنید.
-3. یک [AutoShape](https://reference.aspose.com/slides/fa/python-net/aspose.slides/autoshape/) از نوع `LINE` با استفاده از متد `add_auto_shape` بر روی شیء [ShapeCollection](https://reference.aspose.com/slides/fa/python-net/aspose.slides/shapecollection/) اضافه کنید.
-4. ارائه را به صورت فایل PPTX ذخیره کنید.
-
-در مثال زیر، یک خط به اولین اسلاید ارائه اضافه می‌شود.
-
-```py
+```python
 import aspose.slides as slides
 
-# نمونه‌سازی کلاس Presentation.
 with slides.Presentation() as presentation:
-
-    # دریافت اولین اسلاید.
     slide = presentation.slides[0]
 
-    # افزودن auto shape از نوع LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # ذخیره ارائه به‌صورت فایل PPTX.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **ایجاد خطوط شکل‌دار به شکل پیکان**
+## **ایجاد خطی با شکل فلش**
 
-Aspose.Slides به شما امکان تنظیم ویژگی‌های خط را می‌دهد تا ظاهری جذاب‌تر داشته باشد. در ادامه، چند ویژگی از یک خط را تنظیم می‌کنیم تا شبیه یک پیکان شود. مراحل زیر را دنبال کنید:
+از [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) برای سبک‌دهی به خط و تنظیم نقاط انتهایی آن به طور مستقل استفاده کنید. در این مثال، یک بیضی کوتاه انتهای چپ را نشان می‌دهد و یک سرفلش مثلثی طولانی به سمت راست اشاره می‌کند. خط ماریون ۱۰ پوینت عرض دارد، با یک نوار ضخیم بین دو نوار نازک و یک الگوی خط‑نقطه تکراری.
 
-1. یک نمونه از کلاس [Presentation](https://reference.aspose.com/slides/fa/python-net/aspose.slides/presentation/) ایجاد کنید.
-2. یک مرجع به اسلاید بر اساس شاخص دریافت کنید.
-3. یک [AutoShape](https://reference.aspose.com/slides/fa/python-net/aspose.slides/autoshape/) از نوع `LINE` با استفاده از متد `add_auto_shape` بر روی شیء [ShapeCollection](https://reference.aspose.com/slides/fa/python-net/aspose.slides/shapecollection/) اضافه کنید.
-4. [سبک خط](https://reference.aspose.com/slides/fa/python-net/aspose.slides/linestyle/) را تنظیم کنید.
-5. عرض خط را تنظیم کنید.
-6. [سبک خط‌چین](https://reference.aspose.com/slides/fa/python-net/aspose.slides/linedashstyle/) خط را تنظیم کنید.
-7. [سبک سرپیکان](https://reference.aspose.com/slides/fa/python-net/aspose.slides/linearrowheadstyle/) و طول آن را برای نقطه شروع خط تنظیم کنید.
-8. سبک سرپیکان و طول آن را برای نقطه انتهای خط تنظیم کنید.
-9. ارائه را به صورت فایل PPTX ذخیره کنید.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# نمونه‌سازی کلاس Presentation که نمایانگر فایل PPTX است.
 with slides.Presentation() as presentation:
-    # دریافت اولین اسلاید.
     slide = presentation.slides[0]
 
-    # افزودن auto shape از نوع LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # اعمال قالب‌بندی به خط.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # ذخیره ارائه به‌صورت فایل PPTX.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **پرسش‌های متداول**
+## **مقایسه عرض سرهای فلش**
 
-**آیا می‌توانم یک خط عادی را به یک اتصال‌کننده تبدیل کنم تا به شکل‌ها «چسبانبند» شود؟**
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) ضخامت خط را بر حسب پوینت تنظیم می‌کند. در هر انتها، سبک سرفلش شکل را تعیین می‌کند، طول اندازه آن را در طول خط تنظیم می‌کند و عرض اندازهٔ آن را در عرض خط تنظیم می‌کند. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) و [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) هر کدام یک اندازه نسبی از پیش تعریف‌شده را از [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`، `MEDIUM` یا `WIDE` می‌گیرند. یک سبک سرفلش قابل مشاهده را برای هر انتهایی که می‌خواهید قالب‌بندی کنید، انتخاب کنید. با `NONE`، تنظیم عرض هیچ تأثیر قابل مشاهده‌ای در آن انتها ندارد.
 
-خیر. یک خط عادی (یک [AutoShape](https://reference.aspose.com/slides/fa/python-net/aspose.slides/autoshape/) از نوع [LINE](https://reference.aspose.com/slides/fa/python-net/aspose.slides/shapetype/)) به‌طور خودکار تبدیل به اتصال‌کننده نمی‌شود. برای چسباندن آن به شکل‌ها، از نوع اختصاصی [Connector](https://reference.aspose.com/slides/fa/python-net/aspose.slides/connector/) و [APIهای مربوطه](/slides/fa/python-net/connector/) استفاده کنید.
+این مثال چهار خط ۶ پوینتی با سرفلش مثلثی متوسط‑طول رسم می‌کند. فقط عرض سرفلش‌ها تغییر می‌کند. خط آخر یک سرفلش شروع باریک را با یک سرفلش پایان عریض ترکیب می‌کند.
 
-**اگر ویژگی‌های یک خط از تم ارث‌بری شده باشد و تعیین مقادیر نهایی دشوار باشد، چه کار کنم؟**
+```python
+import aspose.slides as slides
 
-[ویژگی‌های مؤثر را بخوانید](/slides/fa/python-net/shape-effective-properties/) از طریق کلاس‌های [ILineFormatEffectiveData](https://reference.aspose.com/slides/fa/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/fa/python-net/aspose.slides/ilinefillformateffectivedata/) — این کلاس‌ها پیشاپیش اثر ارث‌بری و سبک‌های تم را در نظر می‌گیرند.
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
 
-**آیا می‌توانم یک خط را در برابر ویرایش (جابه‌جایی، تغییر اندازه) قفل کنم؟**
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
 
-بله. اشکال [شیء‌های قفل](https://reference.aspose.com/slides/fa/python-net/aspose.slides/autoshape/auto_shape_lock/) را فراهم می‌کنند که به شما اجازه می‌دهد [عملیات ویرایشی را غیرمجاز کنید](/slides/fa/python-net/applying-protection-to-presentation/).
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+از بالا به پایین، PowerPoint دو سرفلش باریک، دو سرفلش متوسط، دو سرفلش عریض و یک سرفلش چپ باریک همراه با یک سرفلش راست عریض را نشان می‌دهد.
+
+![چهار خط افقی با ضخامت برابر و عرض‌های متفاوت سرفلش‌های شروع و پایان](arrowhead-widths.png)
+
+## **سؤالات متداول**
+
+**چگونه می‌توانم خط را هنگام جابه‌جایی اشکال به آن‌ها متصل نگه دارم؟**
+
+از یک [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) و [پیوستن نقاط انتهایی به اشکال](/slides/fa/python-net/connector/) استفاده کنید. یک خط ساده در هنگام جابه‌جایی اشکال در جای خود باقی می‌ماند.
+
+**چگونه می‌توانم قالب‌بندی خط را بخوانم وقتی PowerPoint تنظیمات تم را به خط ارث می‌بخشد؟**
+
+[ویژگی‌های مؤثر](/slides/fa/python-net/shape-effective-properties/) را بخوانید. [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) تنظیمات خط حل‌شده را به شما می‌دهد، و [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) تنظیمات پر کردن حل‌شده را به شما می‌دهد.
+
+**آیا می‌توانم از جابجا یا تغییر اندازهٔ خط توسط کاربران جلوگیری کنم؟**
+
+بله. از [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) برای [قفل‌کردن حرکت، تغییر اندازه یا هر دو](/slides/fa/python-net/applying-protection-to-presentation/) استفاده کنید.

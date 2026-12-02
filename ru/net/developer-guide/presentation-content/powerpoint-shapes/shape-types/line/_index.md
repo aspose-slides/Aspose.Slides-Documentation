@@ -1,5 +1,5 @@
 ---
-title: Добавить линейные фигуры в презентации в .NET
+title: Добавить линейные фигуры в презентации на .NET
 linktitle: Линия
 type: docs
 weight: 50
@@ -12,96 +12,111 @@ keywords:
 - настроить линию
 - кастомизировать линию
 - стиль штриха
-- стрелочный наконечник
+- наконечник стрелки
 - PowerPoint
 - презентация
 - .NET
 - C#
 - Aspose.Slides
-description: "Изучите, как управлять форматированием линий в презентациях PowerPoint с помощью Aspose.Slides для .NET. Откройте свойства, методы и примеры."
+description: "Добавьте горизонтальные линии и стрелки на слайды PowerPoint в C# с помощью Aspose.Slides for .NET. Настройте ширину линии, шаблоны штрихов, цвета и кончики стрелок."
 ---
+## **Обзор**
 
-Aspose.Slides for .NET поддерживает добавление различных типов фигур на слайды. В этой статье мы начнём работу с фигурами, добавляя линии на слайды. С помощью Aspose.Slides for .NET разработчики могут не только создавать простые линии, но и рисовать красивые линии на слайдах.
+Aspose.Slides for .NET позволяет рисовать линии на слайдах PowerPoint и форматировать их на C#. Приведённые ниже примеры используют одну и ту же горизонтальную линию, чтобы показать, как задаются её положение и длина, а также как её обводка и стрелки изменяют внешний вид.
 
-## **Create a Plain Line**
-Чтобы добавить простую обычную линию на выбранный слайд презентации, выполните следующие шаги:
+## **Создать простую линию**
 
-- Создайте экземпляр [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation)class.
-- Получите ссылку на слайд, используя его индекс.
-- Добавьте AutoShape типа Line с помощью метода [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/methods/addautoshape/index), предоставляемого объектом Shapes.
-- Сохраните изменённую презентацию в файл PPTX.
+Используйте [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) с [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) для рисования линии на первом слайде. Линия начинается на 50 пунктов от левого края и на 150 пунктов от верхнего. Ширина 300 пунктов и высота 0 делают её горизонтальной вправо.
 
-В примере ниже мы добавили линию на первый слайд презентации.
-```c#
-// Создайте экземпляр класса PresentationEx, представляющего файл PPTX
-using (Presentation pres = new Presentation())
-{
-    // Получить первый слайд
-    ISlide sld = pres.Slides[0];
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // Добавить AutoShape типа line
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    //Записать PPTX на диск
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
+## **Создать линию со стрелкой**
 
-## **Create an Arrow-Shaped Line**
-Aspose.Slides for .NET также позволяет разработчикам настраивать свойства линии, чтобы она выглядела более привлекательно. Попробуем настроить несколько свойств линии, чтобы она выглядела как стрелка. Выполните следующие шаги:
+Используйте [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) для стилизации линии и независимой установки её конечных точек. В этом примере короткое овальное обозначение отмечает левый конец, а длинный треугольный наконечник стрелки указывает вправо. Бордовая обводка шириной 10 пунктов, с толстой полосой между двумя тонкими и повторяющимся пунктирно-точечным шаблоном.
 
-- Создайте экземпляр [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/aspose.slides/)[](http://www.aspose.com/api/net/slides/aspose.slides/).
-- Получите ссылку на слайд, используя его индекс.
-- Добавьте AutoShape типа Line с помощью метода AddAutoShape, предоставляемого объектом Shapes.
-- Установите стиль линии (Line Style) в один из стилей, предлагаемых Aspose.Slides for .NET.
-- Установите ширину (Width) линии.
-- Установите [Dash Style](https://reference.aspose.com/slides/net/aspose.slides/linedashstyle) линии в один из стилей, предлагаемых Aspose.Slides for .NET.
-- Установите [Arrow Head Style](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadstyle) и длину начального конца линии.
-- Установите стиль и длину стрелочного конца линии.
-- Сохраните изменённую презентацию в файл PPTX.
-```c#
-// Создать экземпляр класса PresentationEx, представляющего файл PPTX
-using (Presentation pres = new Presentation())
-{
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-    // Получить первый слайд
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Добавить AutoShape типа line
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Применить некоторое форматирование к линии
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //Write the PPTX to Disk
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
+## **Сравнить ширины наконечников стрелок**
 
-## **FAQ**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) задаёт толщину линии в пунктах. На каждом конце стиль наконечника определяет форму, длина задаёт его размер вдоль линии, а ширина — размер поперек линии. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) и [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) принимают предопределённый относительный размер из [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` или `Wide`. Выберите видимый стиль наконечника для каждого конца, который хотите отформатировать. При `None` настройка ширины не оказывает видимого эффекта на этом конце.
 
-**Can I convert a regular line into a connector so it "snaps" to shapes?**
+В этом примере рисуются четыре линии по 6 пунктов с треугольными наконечниками средней длины. Меняются только ширины наконечников. Последняя линия сочетает узкий начальный наконечник с широким конечным.
 
-No. A regular line (an [AutoShape](https://reference.aspose.com/slides/net/aspose.slides/autoshape/) of type [Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/)) does not automatically become a connector. To make it snap to shapes, use the dedicated [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) type and the [corresponding APIs](/slides/ru/net/connector/) for connections.
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-**What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?**
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-[Read the effective properties](/slides/ru/net/shape-effective-properties/) through the [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) interfaces—these already account for inheritance and theme styles.
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-**Can I lock a line against editing (moving, resizing)?**
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
 
-Yes. Shapes provide [lock objects](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) that let you [disallow editing operations](/slides/ru/net/applying-protection-to-presentation/).
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+Сверху вниз PowerPoint отображает два узких наконечника, два средних, два широких и узкий левый наконечник, сочетающийся с широким правым.
+
+![Четыре горизонтальные линии одинаковой толщины с разными ширинами начальных и конечных наконечников стрелок](arrowhead-widths.png)
+
+## **Часто задаваемые вопросы**
+
+**Как заставить линию оставаться привязанной к фигурам при их перемещении?**
+
+Используйте [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) и [привяжите его конечные точки к фигурам](/slides/ru/net/connector/). Простая линия остаётся на месте, когда фигуры перемещаются.
+
+**Как прочитать форматирование линии, которое PowerPoint отображает, когда линия наследует параметры темы?**
+
+Прочитайте [effective properties](/slides/ru/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) предоставляет полученные настройки обводки, а [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) — полученные настройки заливки.
+
+**Можно ли запретить пользователям перемещать или менять размер линии?**
+
+Да. Используйте [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) для [блокировки перемещения, изменения размеров или и того, и другого](/slides/ru/net/applying-protection-to-presentation/).

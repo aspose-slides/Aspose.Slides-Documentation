@@ -3,7 +3,9 @@ title: Lijnvormen toevoegen aan presentaties in PHP
 linktitle: Lijn
 type: docs
 weight: 50
-url: /nl/php-java/Line/
+url: /nl/php-java/line/
+aliases:
+  - /nl/php-java/Line/
 keywords:
 - lijn
 - lijn maken
@@ -11,99 +13,135 @@ keywords:
 - gewone lijn
 - lijn configureren
 - lijn aanpassen
-- stippellijnstijl
-- pijlkop
+- streepstijl
+- pijlpunt
 - PowerPoint
 - presentatie
 - PHP
 - Aspose.Slides
-description: "Leer hoe u de lijnopmaak in PowerPoint-presentaties kunt manipuleren met Aspose.Slides voor PHP via Java. Ontdek eigenschappen, methoden en voorbeelden."
+description: "Voeg horizontale lijnen en pijlen toe aan PowerPoint-dia's in PHP met Aspose.Slides voor PHP via Java. Pas de lijndikte, streeppatronen, kleuren en pijlpuntjes aan."
 ---
 ## **Overzicht**
 
-Aspose.Slides stelt u in staat om lijnvormen programmatically toe te voegen aan PowerPoint‑dia’s. Dit artikel laat zien hoe u een eenvoudige lijn maakt en hoe u een lijn kunt aanpassen zodat deze eruitziet als een pijl.
+Aspose.Slides for PHP via Java stelt u in staat lijnen te tekenen op PowerPoint‑dia’s en ze te formatteren in PHP. De onderstaande voorbeelden gebruiken dezelfde horizontale lijn om te laten zien hoe de positie en lengte worden ingesteld en hoe de lijnstijl en pijlpuntjes het uiterlijk wijzigen.
 
-U leert hoe u een lijnvorm aan een dia toevoegt, het uiterlijk ervan aanpast en de bijgewerkte presentatie opslaat. De voorbeelden richten zich op praktische lijnopmaakinstellingen zoals stijl, breedte, stippellijnpatroon, pijlpuntopties en vulkleur.
+## **Maak een gewone lijn**
 
-## **Een eenvoudige lijn maken**
-
-Om een eenvoudige, vlakke lijn toe te voegen aan een geselecteerde dia van de presentatie, volgt u de onderstaande stappen:
-
-- Maak een instantie van de [Presentation](https://reference.aspose.com/slides/nl/php-java/aspose.slides/Presentation)‑klasse.
-- Verkrijg de referentie naar een dia door zijn Index te gebruiken.
-- Voeg een AutoShape van het type Lijn toe met behulp van de [addAutoShape](https://reference.aspose.com/slides/nl/php-java/aspose.slides/shapecollection/#addAutoShape)‑methode die wordt aangeboden door het [ShapeCollection](https://reference.aspose.com/slides/nl/php-java/aspose.slides/shapecollection/)‑object.
-- Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
-
-In het onderstaande voorbeeld hebben we een lijn toegevoegd aan de eerste dia van de presentatie.
+Gebruik [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) met [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) om een lijn te tekenen op de eerste dia. De lijn begint 50 punten van de linkerrand en 150 punten van de bovenkant. Een breedte van 300 punten en een hoogte van nul zorgt ervoor dat hij horizontaal naar rechts wordt uitgestrekt.
 
 ```php
-  # Instantieer de PresentationEx-klasse die het PPTX-bestand vertegenwoordigt
-  $pres = new Presentation();
-  try {
-    # Haal de eerste dia op
-    $sld = $pres->getSlides()->get_Item(0);
-    # Voeg een AutoShape van het type lijn toe
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Schrijf de PPTX naar de schijf
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **Een pijlvormige lijn maken**
+## **Maak een pijlvormige lijn**
 
-Aspose.Slides for PHP via Java stelt ontwikkelaars ook in staat om enkele eigenschappen van de lijn te configureren zodat deze er aantrekkelijker uitziet. Laten we een paar eigenschappen van een lijn instellen zodat deze eruitziet als een pijl. Volg de onderstaande stappen om dit te doen:
-
-- Maak een instantie van de [Presentation](https://reference.aspose.com/slides/nl/php-java/aspose.slides/Presentation)‑klasse.
-- Verkrijg de referentie naar een dia door zijn Index te gebruiken.
-- Voeg een AutoShape van het type Lijn toe met behulp van de [addAutoShape](https://reference.aspose.com/slides/nl/php-java/aspose.slides/shapecollection/#addAutoShape)‑methode die wordt aangeboden door het [ShapeCollection](https://reference.aspose.com/slides/nl/php-java/aspose.slides/shapecollection/)‑object.
-- Stel de [Line Style](https://reference.aspose.com/slides/nl/php-java/aspose.slides/LineStyle) in op een van de stijlen die door Aspose.Slides for PHP via Java worden aangeboden.
-- Stel de breedte van de lijn in.
-- Stel de [Dash Style](https://reference.aspose.com/slides/nl/php-java/aspose.slides/LineDashStyle) van de lijn in op een van de door Aspose.Slides for PHP via Java aangeboden stijlen.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/php-java/aspose.slides/LineArrowheadStyle) en [Length](https://reference.aspose.com/slides/nl/php-java/aspose.slides/LineArrowheadLength) van het startpunt van de lijn in.
-- Stel de [Arrow Head Style](https://reference.aspose.com/slides/nl/php-java/aspose.slides/LineArrowheadStyle) en [Length](https://reference.aspose.com/slides/nl/php-java/aspose.slides/LineArrowheadLength) van het eindpunt van de lijn in.
-- Schrijf de gewijzigde presentatie weg als een PPTX‑bestand.
+Gebruik [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) om de lijn te stijlen en de eindpunten onafhankelijk in te stellen. In dit voorbeeld markeert een korte ovale vorm het linker uiteinde en wijst een lange driehoekige pijlpunt naar rechts. De kastanjebruine lijn is 10 punten breed, met een dikke streep tussen twee dunne strepen en een herhalend dash‑dot‑patroon.
 
 ```php
-  # Instantieer de PresentationEx-klasse die het PPTX-bestand vertegenwoordigt
-  $pres = new Presentation();
-  try {
-    # Haal de eerste dia op
-    $sld = $pres->getSlides()->get_Item(0);
-    # Voeg een AutoShape van het type lijn toe
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # Pas enkele opmaak toe op de lijn
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # Schrijf de PPTX naar de schijf
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
+
+## **Vergelijk pijlpuntbreedtes**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) stelt de dikte van de lijn in punten in. Aan elk uiteinde bepaalt de pijlpuntstijl de vorm, de lengte bepaalt de grootte langs de lijn, en de breedte bepaalt de grootte over de lijn. [setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) en [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) nemen elk een vooraf gedefinieerde relatieve grootte uit [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` of `Wide`. Selecteer een zichtbare pijlpuntstijl aan elk uiteinde dat u wilt formatteren. Met `None` heeft de breedte‑instelling geen zichtbaar effect aan dat uiteinde.
+
+Dit voorbeeld tekent vier lijnen van 6 punten met middelgrote driehoekige pijlpuntjes. Alleen de pijlpuntbreedtes wijzigen. De laatste lijn combineert een smalle startpijlpunt met een brede eindpijlpunt.
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Van boven naar beneden toont PowerPoint twee smalle pijlpuntjes, twee middelgrote pijlpuntjes, twee brede pijlpuntjes, en een smal linker pijlpuntje gekoppeld aan een breed rechter pijlpuntje.
+
+![Vier horizontale lijnen van gelijke dikte met verschillende start- en eindpijlpuntbreedtes](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Kan ik een gewone lijn omzetten in een connector zodat deze "klikt" op vormen?**
+**Hoe kan ik ervoor zorgen dat een lijn aan vormen bevestigd blijft wanneer ze bewegen?**
 
-Nee. Een gewone lijn (een [AutoShape](https://reference.aspose.com/slides/nl/php-java/aspose.slides/autoshape/) van het type [Line](https://reference.aspose.com/slides/nl/php-java/aspose.slides/shapetype/)) wordt niet automatisch een connector. Gebruik het speciale [Connector](https://reference.aspose.com/slides/nl/php-java/aspose.slides/connector/) type en de [corresponding APIs](/slides/nl/php-java/connector/) om het aan vormen te laten klikken.
+Gebruik een [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) en [koppel de eindpunten aan de vormen](/slides/nl/php-java/connector/). Een gewone lijn blijft op zijn plaats wanneer de vormen bewegen.
 
-**Wat moet ik doen als de eigenschappen van een lijn worden geërfd van het thema en het moeilijk is om de uiteindelijke waarden te bepalen?**
+**Hoe kan ik de lijnopmaak lezen die PowerPoint weergeeft wanneer een lijn thema‑instellingen erft?**
 
-[Lees de effectieve eigenschappen](/slides/nl/php-java/shape-effective-properties/) via de `LineFormatEffectiveData`/`LineFillFormatEffectiveData` – deze houden al rekening met overerving en themastijlen.
+Lees de [effectieve eigenschappen](/slides/nl/php-java/shape-effective-properties/). Roep [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) aan op de lijnopmaak om de uiteindelijke lijnstijlinstellingen uit te lezen, lees vervolgens het opvulformaat voor de uiteindelijke opvulinstellingen.
 
-**Kan ik een lijn vergrendelen tegen bewerken (verplaatsen, grootte aanpassen)?**
+**Kan ik voorkomen dat gebruikers een lijn verplaatsen of de grootte wijzigen?**
 
-Ja. Vormen bieden vergrendelingsobjecten die het bewerken verhinderen.
+Ja. Gebruik [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) om [beweging, groottewijziging of beide te vergrendelen](/slides/nl/php-java/applying-protection-to-presentation/).

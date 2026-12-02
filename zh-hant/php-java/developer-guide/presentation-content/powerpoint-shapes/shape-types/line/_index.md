@@ -3,107 +3,145 @@ title: 在 PHP 中向簡報新增線條形狀
 linktitle: 線條
 type: docs
 weight: 50
-url: /zh-hant/php-java/Line/
+url: /zh-hant/php-java/line/
+aliases:
+  - /zh-hant/php-java/Line/
 keywords:
-- 線條
-- 建立線條
-- 新增線條
-- 純線條
-- 設定線條
-- 自訂線條
-- 虛線樣式
-- 箭頭
-- PowerPoint
-- 簡報
-- PHP
-- Aspose.Slides
-description: "學習如何使用 Aspose.Slides for PHP via Java 操作 PowerPoint 簡報中的線條格式設定。探索屬性、方法與範例。"
+  - 線條
+  - 建立線條
+  - 新增線條
+  - 純線條
+  - 設定線條
+  - 自訂線條
+  - 虛線樣式
+  - 箭頭
+  - PowerPoint
+  - 簡報
+  - PHP
+  - Aspose.Slides
+description: "在 PHP 中使用 Aspose.Slides for PHP via Java 為 PowerPoint 投影片新增水平線和箭頭。自訂線條寬度、虛線樣式、顏色與箭頭。"
 ---
 ## **概觀**
 
-Aspose.Slides 讓您可以以程式方式在 PowerPoint 投影片中加入線條形狀。本文示範如何建立簡單的線條以及如何自訂線條，使其呈現為箭頭。
-
-您將學會如何將線條形狀加入投影片、調整其外觀，並儲存更新後的簡報。範例著重於實用的線條格式設定，例如樣式、寬度、虛線模式、箭頭選項與填色。
+Aspose.Slides for PHP via Java 讓您能在 PowerPoint 投影片上繪製線條並以 PHP 進行格式設定。以下範例使用相同的水平線來說明如何設定其位置與長度，以及其筆劃和箭頭如何改變外觀。
 
 ## **建立純線條**
 
-若要在簡報的選取投影片中加入簡單的純線條，請依照以下步驟操作：
-
-- 建立 [Presentation](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/Presentation) 類別的實例。
-- 使用索引取得投影片的參考。
-- 使用 [ShapeCollection](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/shapecollection/) 物件所提供的 [addAutoShape](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/shapecollection/#addAutoShape) 方法，新增 Line 類型的 AutoShape。
-- 將修改後的簡報寫入為 PPTX 檔案。
-
-以下範例中，我們已將線條加入簡報的第一張投影片。
+使用 [addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) 搭配 [ShapeType::Line](https://reference.aspose.com/slides/php-java/aspose.slides/shapetype/#Line) 在第一張投影片上繪製線條。該線條距左邊緣 50 點、距上緣 150 點開始。寬度為 300 點且高度為零，使其向右水平延伸。
 
 ```php
-  # 實例化代表 PPTX 檔案的 PresentationEx 類別
-  $pres = new Presentation();
-  try {
-    # 取得第一張投影片
-    $sld = $pres->getSlides()->get_Item(0);
-    # 加入類型為 line 的 AutoShape
-    $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # 將 PPTX 存寫至磁碟
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+
+    $presentation->save("PlainLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
 
-## **建立箭頭形線條**
+## **建立箭頭形狀的線條**
 
-Aspose.Slides for PHP via Java 亦允許開發人員設定線條的某些屬性，使其外觀更具吸引力。讓我們嘗試設定幾項線條屬性，使其呈現為箭頭。請依照以下步驟操作：
-
-- 建立 [Presentation](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/Presentation) 類別的實例。
-- 使用索引取得投影片的參考。
-- 使用 [ShapeCollection](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/shapecollection/) 物件所提供的 [addAutoShape](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/shapecollection/#addAutoShape) 方法，新增 Line 類型的 AutoShape。
-- 將 [Line Style](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/LineStyle) 設定為 Aspose.Slides for PHP via Java 所提供的其中一種樣式。
-- 設定線條的寬度。
-- 將線條的 [Dash Style](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/LineDashStyle) 設定為 Aspose.Slides for PHP via Java 所提供的其中一種樣式。
-- 設定線條起點的 [Arrow Head Style](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/LineArrowheadStyle) 與 [Length](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/LineArrowheadLength)。
-- 設定線條終點的 [Arrow Head Style](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/LineArrowheadStyle) 與 [Length](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/LineArrowheadLength)。
-- 將修改後的簡報寫入為 PPTX 檔案。
+使用 [getLineFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getLineFormat) 為線條設定樣式，並可分別設定其端點。在本範例中，左端以短橢圓標示，右端則以長三角形箭頭指向右側。暗紅色筆劃寬度為 10 點，呈現兩條細條之間夾一條粗條，且採用重複的點劃虛線模式。
 
 ```php
-  # 實例化代表 PPTX 檔案的 PresentationEx 類別
-  $pres = new Presentation();
-  try {
-    # 取得第一張投影片
-    $sld = $pres->getSlides()->get_Item(0);
-    # 加入類型為 line 的 AutoShape
-    $shp = $sld->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
-    # 對線條套用格式設定
-    $shp->getLineFormat()->setStyle(LineStyle->ThickBetweenThin);
-    $shp->getLineFormat()->setWidth(10);
-    $shp->getLineFormat()->setDashStyle(LineDashStyle->DashDot);
-    $shp->getLineFormat()->setBeginArrowheadLength(LineArrowheadLength->Short);
-    $shp->getLineFormat()->setBeginArrowheadStyle(LineArrowheadStyle->Oval);
-    $shp->getLineFormat()->setEndArrowheadLength(LineArrowheadLength->Long);
-    $shp->getLineFormat()->setEndArrowheadStyle(LineArrowheadStyle->Triangle);
-    $shp->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
-    $shp->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new java("java.awt.Color", PresetColor->Maroon));
-    # 將 PPTX 儲存至磁碟
-    $pres->save("LineShape.pptx", SaveFormat::Pptx);
-  } finally {
-    if (!java_is_null($pres)) {
-      $pres->dispose();
-    }
-  }
+use aspose\slides\FillType;
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineDashStyle;
+use aspose\slides\LineStyle;
+use aspose\slides\Presentation;
+use aspose\slides\PresetColor;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $arrow = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, 150, 300, 0);
+    $lineFormat = $arrow->getLineFormat();
+
+    $lineFormat->setStyle(LineStyle::ThickBetweenThin);
+    $lineFormat->setWidth(10);
+    $lineFormat->setDashStyle(LineDashStyle::DashDot);
+    $lineFormat->getFillFormat()->setFillType(FillType::Solid);
+    $lineFormat->getFillFormat()->getSolidFillColor()->setPresetColor(PresetColor::Maroon);
+
+    $lineFormat->setBeginArrowheadStyle(LineArrowheadStyle::Oval);
+    $lineFormat->setBeginArrowheadLength(LineArrowheadLength::Short);
+    $lineFormat->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+    $lineFormat->setEndArrowheadLength(LineArrowheadLength::Long);
+
+    $presentation->save("ArrowLine.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
 ```
+
+## **比較箭頭寬度**
+
+[setWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setWidth) 設定線條的粗細（以點為單位）。在每一端，箭頭樣式決定形狀，長度設定沿線的尺寸，寬度設定橫跨線條的尺寸。[setBeginArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setBeginArrowheadWidth) 與 [setEndArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setEndArrowheadWidth) 皆從 [LineArrowheadWidth](https://reference.aspose.com/slides/php-java/aspose.slides/linearrowheadwidth/) 取得預先定義的相對大小：`Narrow`、`Medium` 或 `Wide`。在您想設定的每一端選取可見的箭頭樣式。若設定為 `None`，寬度設定在該端不會產生可見效果。
+
+此範例繪製四條 6 點的線條，均使用中等長度的三角形箭頭。僅改變箭頭的寬度。最後一條線將窄的起始箭頭與寬的結束箭頭結合。
+
+```php
+use aspose\slides\LineArrowheadLength;
+use aspose\slides\LineArrowheadStyle;
+use aspose\slides\LineArrowheadWidth;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $narrow = LineArrowheadWidth::Narrow;
+    $medium = LineArrowheadWidth::Medium;
+    $wide = LineArrowheadWidth::Wide;
+    $widths = [[$narrow, $narrow], [$medium, $medium], [$wide, $wide], [$narrow, $wide]];
+
+    $y = 60;
+    foreach ($widths as $pair) {
+        $line = $slide->getShapes()->addAutoShape(ShapeType::Line, 50, $y, 300, 0);
+        $format = $line->getLineFormat();
+        $format->setWidth(6);
+        $format->setBeginArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setEndArrowheadStyle(LineArrowheadStyle::Triangle);
+        $format->setBeginArrowheadLength(LineArrowheadLength::Medium);
+        $format->setEndArrowheadLength(LineArrowheadLength::Medium);
+        $format->setBeginArrowheadWidth($pair[0]);
+        $format->setEndArrowheadWidth($pair[1]);
+        $y += 50;
+    }
+
+    $presentation->save("ArrowheadWidths.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+從上到下，PowerPoint 依次顯示兩個窄箭頭、兩個中等箭頭、兩個寬箭頭，以及一個左側窄箭頭搭配右側寬箭頭。
+
+![四條等厚度的水平線，起始與結束箭頭寬度不同](arrowhead-widths.png)
 
 ## **常見問題**
 
-**我可以將一般線條轉換為連接線，使其自動貼齊形狀嗎？**
+**如何讓線條在形狀移動時保持附著？**
 
-不會。一般線條（[AutoShape](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/autoshape/) 中的 [Line](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/shapetype/) 類型）不會自動變成連接線。若要使其貼齊形狀，請使用專用的 [Connector](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/connector/) 類型，並透過 [corresponding APIs](/slides/zh-hant/php-java/connector/) 進行連接。
+使用 [Connector](https://reference.aspose.com/slides/php-java/aspose.slides/connector/) 並 [將端點附著於形狀](/slides/zh-hant/php-java/connector/)。純線條在形狀移動時會保持位置。
 
-**如果線條的屬性是從佈景主題繼承而來，且難以確定最終值，我該怎麼做？**
+**如何讀取線條在繼承主題設定時 PowerPoint 所顯示的格式？**
 
-[讀取有效屬性](/slides/zh-hant/php-java/shape-effective-properties/) 透過 `LineFormatEffectiveData`/`LineFillFormatEffectiveData` — 這些已經考慮了繼承與佈景樣式。
+閱讀 [有效屬性](/slides/zh-hant/php-java/shape-effective-properties/)。對線條格式呼叫 [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) 以讀取解析後的筆劃設定，然後讀取其填充格式以取得解析後的填充設定。
 
-**我可以鎖定線條，使其無法編輯（移動、調整大小）嗎？**
+**我可以防止使用者移動或調整線條大小嗎？**
 
-可以。形狀提供 [lock objects](https://reference.aspose.com/slides/zh-hant/php-java/aspose.slides/autoshape/getautoshapelock/)，讓您禁止編輯操作。
+是。使用 [getAutoShapeLock](https://reference.aspose.com/slides/php-java/aspose.slides/autoshape/#getAutoShapeLock) 以 [鎖定移動、調整大小或兩者皆是](/slides/zh-hant/php-java/applying-protection-to-presentation/)。

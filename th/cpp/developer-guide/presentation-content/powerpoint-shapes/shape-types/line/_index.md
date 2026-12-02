@@ -1,5 +1,5 @@
 ---
-title: เพิ่มรูปร่างเส้นในงานนำเสนอด้วย C++
+title: เพิ่มรูปทรงเส้นในงานนำเสนอด้วย C++
 linktitle: เส้น
 type: docs
 weight: 50
@@ -12,56 +12,146 @@ keywords:
 - กำหนดค่าเส้น
 - ปรับแต่งเส้น
 - สไตล์เส้นประ
-- หัวลูกศร
+- หัวศร
 - PowerPoint
 - งานนำเสนอ
 - C++
 - Aspose.Slides
-description: "เรียนรู้การจัดการรูปแบบเส้นในงานนำเสนอ PowerPoint ด้วย Aspose.Slides สำหรับ C++ ค้นพบคุณสมบัติ วิธีการ และตัวอย่าง."
+description: "เพิ่มเส้นแนวนอนและหัวศรลงในสไลด์ PowerPoint ด้วย C++ ด้วย Aspose.Slides for C++. ปรับแต่งความกว้างของเส้น แบบเส้นประ สี และหัวศร"
 ---
 ## **ภาพรวม**
 
-Aspose.Slides ช่วยให้คุณสามารถเพิ่มรูปร่างเส้นลงในสไลด์ PowerPoint อย่างโปรแกรมเมิกได้ บทความนี้แสดงวิธีสร้างเส้นธรรมดาและวิธีปรับแต่งเส้นให้ปรากฏเป็นลูกศร
-
-คุณจะได้เรียนรู้วิธีการเพิ่มรูปร่างเส้นลงในสไลด์ ปรับลักษณะการแสดงผลของมัน และบันทึกการนำเสนอที่อัปเดต ตัวอย่างมุ่งเน้นที่การตั้งค่าการจัดรูปแบบเส้นที่ใช้ได้จริง เช่น สไตล์ ความกว้าง แบบเส้นประ ตัวเลือกหัวลูกศร และสีเติม
+Aspose.Slides for C++ ให้คุณวาดเส้นบนสไลด์ PowerPoint และจัดรูปแบบใน C++ ตัวอย่างด้านล่างใช้เส้นราบเดียวกันเพื่อแสดงวิธีการตั้งตำแหน่งและความยาวของเส้น รวมถึงการเปลี่ยนแปลงลักษณะของขอบและหัวศร
 
 ## **สร้างเส้นธรรมดา**
-เพื่อเพิ่มเส้นธรรมดาไปยังสไลด์ที่เลือกของการนำเสนอ โปรดทำตามขั้นตอนต่อไปนี้：
 
-- สร้างอินสแตนซ์ของ[คลาส Presentation](https://reference.aspose.com/slides/th/cpp/aspose.slides/presentation/)  
-- รับอ้างอิงของสไลด์โดยใช้ Index ของมัน  
-- เพิ่ม AutoShape ประเภท Line โดยใช้เมธอด[AddAutoShape](https://reference.aspose.com/slides/th/cpp/aspose.slides/ishapecollection/addautoshape/)ที่เปิดให้ใช้งานจากออบเจ็กต์ Shapes  
-- เขียนการนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX  
+ใช้ [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) กับ [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) เพื่อวาดเส้นบนสไลด์แรก เส้นเริ่มที่ 50 พอยต์จากขอบซ้ายและ 150 พอยต์จากด้านบน ความกว้าง 300 พอยต์และความสูงศูนย์ทำให้เส้นขยายออกทางขวาในแนวนอน
 
-ในตัวอย่างด้านล่าง เราได้เพิ่มเส้นลงในสไลด์แรกของการนำเสนอ
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-## **สร้างเส้นรูปแบบลูกศร**
-Aspose.Slides for C++ ยังอนุญาตให้ผู้พัฒนาตั้งค่าบางคุณสมบัติของเส้นเพื่อให้ดูน่าสนใจยิ่งขึ้น ลองกำหนดค่าบางคุณสมบัติของเส้นเพื่อให้มันดูเหมือนลูกศรโดยทำตามขั้นตอนต่อไปนี้：
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-- สร้างอินสแตนซ์ของ[คลาส Presentation](https://reference.aspose.com/slides/th/cpp/aspose.slides/presentation/)  
-- รับอ้างอิงของสไลด์โดยใช้ Index ของมัน  
-- เพิ่ม AutoShape ประเภท Line โดยใช้เมธอด AddAutoShape ที่เปิดให้ใช้งานจากออบเจ็กต์ Shapes  
-- ตั้งค่า Line Style ให้เป็นหนึ่งในสไตล์ที่ Aspose.Slides for C++ มีให้  
-- ตั้งค่าความกว้างของเส้น  
-- ตั้งค่า[Dash Style](https://reference.aspose.com/slides/th/cpp/aspose.slides/linedashstyle/)ของเส้นให้เป็นหนึ่งในสไตล์ที่ Aspose.Slides for C++ มีให้  
-- ตั้งค่า[Arrow Head Style](https://reference.aspose.com/slides/th/cpp/aspose.slides/lineformat/)และความยาวของจุดเริ่มต้นของเส้น  
-- ตั้งค่า Arrow Head Style และความยาวของจุดสิ้นสุดของเส้น  
-- เขียนการนำเสนอที่แก้ไขแล้วเป็นไฟล์ PPTX  
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
+
+## **สร้างเส้นรูปร่างศร**
+
+ใช้ [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) เพื่อจัดสไตล์ให้กับเส้นและตั้งค่าจุดสิ้นสุดอย่างอิสระ ในตัวอย่างนี้ รูปไข่สั้นทำเครื่องหมายที่ปลายซ้ายและหัวศรสามเหลี่ยมยาวชี้ไปทางขวา เส้นสีแดงเข้มมีความกว้าง 10 พอยต์ มีแถบหนาหนึ่งแถบระหว่างแถบบางสองแถบและรูปแบบ dash‑dot วนซ้ำ
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
+
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **เปรียบเทียบความกว้างของหัวศร**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) กำหนดความหนาของเส้นเป็นพอยต์ ที่แต่ละปลาย สไตล์หัวศรจะกำหนดรูปทรง ความยาวกำหนดขนาดตามเส้น และความกว้างกำหนดขนาดข้ามเส้น [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) และ [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) รับค่าขนาดสัมพัทธ์ที่กำหนดไว้จาก [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, หรือ `Wide` เลือกสไตล์หัวศรที่มองเห็นได้ที่แต่ละปลายที่ต้องการจัดรูปแบบ หากตั้งค่าเป็น `None` ความกว้างจะไม่มีผลต่อปลายนั้น
+
+ตัวอย่างนี้วาดเส้น 4 เส้นที่ความหนา 6 พอยต์พร้อมหัวศรสามเหลี่ยมความยาวปานกลาง เพียงความกว้างของหัวศรที่เปลี่ยนแปลง เส้นสุดท้ายรวมหัวศรเริ่มต้นแบบแคบกับหัวศรสิ้นสุดแบบกว้าง
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+จากบนลงล่าง PowerPoint แสดงหัวศรแคบสองหัว, หัวศรปานกลางสองหัว, หัวศรกว้างสองหัว, และหัวศรซ้ายแบบแคบคู่กับหัวศรขวาแบบกว้าง
+
+![เส้นแนวนอนสี่เส้นที่ความหนาเท่ากันพร้อมหัวศรเริ่มต้นและสิ้นสุดที่กว้างต่างกัน](arrowhead-widths.png)
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถแปลงเส้นปกติให้เป็นคอนเน็กเตอร์เพื่อให้ “จับ” กับรูปร่างได้หรือไม่？**
+**ฉันจะทำให้เส้นค้างอยู่กับรูปร่างเมื่อพวกมันเคลื่อนที่ได้อย่างไร?**
 
-ไม่ได้ เฉพาะเส้นปกติ([AutoShape](https://reference.aspose.com/slides/th/cpp/aspose.slides/autoshape/)ประเภท[Line](https://reference.aspose.com/slides/th/cpp/aspose.slides/shapetype/)) จะไม่กลายเป็นคอนเน็กเตอร์โดยอัตโนมัติ หากต้องการให้จับกับรูปร่าง ให้ใช้ประเภท[Connector](https://reference.aspose.com/slides/th/cpp/aspose.slides/connector/)และ[API ที่สอดคล้องกัน](/slides/th/cpp/connector/)สำหรับการเชื่อมต่อ
+ใช้ [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) และ [attach its endpoints to the shapes](/slides/th/cpp/connector/) เส้นธรรมดาจะคงที่เมื่อรูปร่างเคลื่อนที่
 
-**ฉันควรทำอย่างไรหากคุณสมบัติของเส้นถูกสืบทอดจากธีมและยากที่จะกำหนดค่าที่สุดท้าย？**
+**ฉันจะอ่านรูปแบบของเส้นที่ PowerPoint แสดงเมื่อเส้นสืบทอดการตั้งค่าธีมได้อย่างไร?**
 
-[อ่านคุณสมบัติมีผล](/slides/th/cpp/shape-effective-properties/)ผ่านอินเทอร์เฟซ[ILineFormatEffectiveData](https://reference.aspose.com/slides/th/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/th/cpp/aspose.slides/ilinefillformateffectivedata/) — อินเทอร์เฟซเหล่านี้จะคำนึงถึงการสืบทอดและสไตล์ของธีมแล้ว
+อ่าน [effective properties](/slides/th/cpp/shape-effective-properties/) [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) ให้ข้อมูลการตั้งค่าขอบที่ได้รับการแก้ไขแล้ว และ [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) ให้ข้อมูลการตั้งค่าการเติมที่ได้รับการแก้ไขแล้ว
 
-**ฉันสามารถล็อคเส้นเพื่อป้องกันการแก้ไข (ย้าย, ปรับขนาด) ได้หรือไม่？**
+**ฉันสามารถป้องกันผู้ใช้ไม่ให้ย้ายหรือปรับขนาดเส้นได้หรือไม่?**
 
-ได้ Shapes มี[อ็อบเจ็กต์ล็อค](https://reference.aspose.com/slides/th/cpp/aspose.slides/autoshape/get_autoshapelock/)ที่ทำให้คุณ[ป้องกันการดำเนินการแก้ไข](/slides/th/cpp/applying-protection-to-presentation/)ได้
+ได้ ใช้ [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) เพื่อ [lock movement, resizing, or both](/slides/th/cpp/applying-protection-to-presentation/)

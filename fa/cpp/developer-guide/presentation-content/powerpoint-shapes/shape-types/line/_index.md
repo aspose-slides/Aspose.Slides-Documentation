@@ -1,69 +1,157 @@
 ---
-title: افزودن اشکال خط به ارائه‌ها در C++
-linktitle: خط
+title: "افزودن اشکال خط به ارائه‌ها در C++"
+linktitle: "خط"
 type: docs
 weight: 50
 url: /fa/cpp/line/
 keywords:
-- خط
-- ایجاد خط
-- افزودن خط
-- خط ساده
-- پیکربندی خط
-- سفارشی‌سازی خط
-- سبک خط‌چین
-- سرپیکان
-- PowerPoint
-- ارائه
-- C++
-- Aspose.Slides
-description: "یاد بگیرید چگونه قالب‌بندی خطوط را در ارائه‌های PowerPoint با Aspose.Slides برای C++ مدیریت کنید. ویژگی‌ها، روش‌ها و مثال‌ها را کشف کنید."
+- "خط"
+- "ایجاد خط"
+- "افزودن خط"
+- "خط ساده"
+- "پیکربندی خط"
+- "سفارشی‌سازی خط"
+- "سبک خط‌چین"
+- "سرپیکان"
+- "PowerPoint"
+- "ارائه"
+- "C++"
+- "Aspose.Slides"
+description: "افزودن خطوط افقی و پیکان‌ها به اسلایدهای PowerPoint در C++ با Aspose.Slides برای C++. سفارشی‌سازی عرض خط، الگوهای خط‌چین، رنگ‌ها و سرپیکان‌ها."
 ---
-## **مروری کلی**
+## **بررسی کلی**
 
-Aspose.Slides به شما امکان می‌دهد تا اشکال خط را به اسلایدهای PowerPoint به‌صورت برنامه‌نویسی اضافه کنید. این مقاله نشان می‌دهد چگونه یک خط ساده ایجاد کنید و چگونه یک خط را طوری سفارشی کنید که به شکل یک پیکان ظاهر شود.
+Aspose.Slides برای C++ به شما امکان می‌دهد خطوط را بر روی اسلایدهای PowerPoint رسم کنید و آنها را در C++ قالب‌بندی کنید. مثال‌های زیر از همان خط افقی استفاده می‌کنند تا نشان دهند موقعیت و طول آن چگونه تنظیم می‌شود و خط و سرهای پیکانی ظاهر آن را چگونه تغییر می‌دهند.
 
-شما یاد خواهید گرفت چگونه یک شکل خط را به اسلاید اضافه کنید، ظاهر تصویری آن را تنظیم کنید و ارائهٔ به‌روز شده را ذخیره کنید. مثال‌ها بر روی تنظیمات عملی قالب‌بندی خط مانند سبک، عرض، الگوی خط‌چین، گزینه‌های سرپیکان و رنگ پر کردن تمرکز دارند.
+## **ایجاد یک خط ساده**
 
-## **ایجاد خط ساده**
+از [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) با [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) برای رسم خطی در اولین اسلاید استفاده کنید. خط از 50 نقطه از لبه چپ و 150 نقطه از لبه بالا شروع می‌شود. عرض 300 نقطه و ارتفاع صفر باعث می‌شود به سمت راست به صورت افقی امتداد یابد.
 
-برای افزودن یک خط ساده ساده به اسلاید انتخاب‌شدهٔ ارائه، لطفاً مراحل زیر را دنبال کنید:
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-- یک نمونه از [Presentation class](https://reference.aspose.com/slides/fa/cpp/aspose.slides/presentation/) ایجاد کنید.
-- مرجع یک اسلاید را با استفاده از Index آن دریافت کنید.
-- با استفاده از متد [AddAutoShape](https://reference.aspose.com/slides/fa/cpp/aspose.slides/ishapecollection/addautoshape/) که توسط شی Shapes ارائه می‌شود، یک AutoShape از نوع Line اضافه کنید.
-- ارائهٔ اصلاح‌شده را به‌عنوان فایل PPTX ذخیره کنید.
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-در مثال زیر، ما یک خط را به اولین اسلاید ارائه اضافه کرده‌ایم.
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
 
-## **ایجاد خط با شکل پیکان**
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
-Aspose.Slides for C++ همچنین به توسعه‌دهندگان اجازه می‌دهد برخی از ویژگی‌های خط را تنظیم کنند تا ظاهر جذاب‌تری داشته باشد. بیایید چند ویژگی خط را طوری تنظیم کنیم که شبیه یک پیکان شود. لطفاً مراحل زیر را برای انجام این کار دنبال کنید:
+## **ایجاد خطی به شکل پیکان**
 
-- یک نمونه از [Presentation class](https://reference.aspose.com/slides/fa/cpp/aspose.slides/presentation/) ایجاد کنید.
-- مرجع یک اسلاید را با استفاده از Index آن دریافت کنید.
-- با استفاده از متد AddAutoShape که توسط شی Shapes ارائه می‌شود، یک AutoShape از نوع Line اضافه کنید.
-- قالب خط (Line Style) را به یکی از سبک‌های ارائه‌شده توسط Aspose.Slides for C++ تنظیم کنید.
-- عرض خط (Width) را تنظیم کنید.
-- الگوی خط‌چین (Dash Style) خط را به یکی از سبک‌های ارائه‌شده توسط Aspose.Slides for C++ تنظیم کنید. برای این کار می‌توانید از [Dash Style](https://reference.aspose.com/slides/fa/cpp/aspose.slides/linedashstyle/) استفاده کنید.
-- سبک سرپیکان (Arrow Head Style) و طول نقطهٔ شروع خط را تنظیم کنید. برای این کار می‌توانید از [Arrow Head Style](https://reference.aspose.com/slides/fa/cpp/aspose.slides/lineformat/) استفاده کنید.
-- سبک سرپیکان و طول نقطهٔ انتهای خط را تنظیم کنید.
-- ارائهٔ اصلاح‌شده را به‌عنوان فایل PPTX ذخیره کنید.
+از [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) برای استایل‌دهی به خط و تنظیم مستقل نقاط انتهایی آن استفاده کنید. در این مثال، یک بیضی کوتاه انتهای چپ را علامت‌گذاری می‌کند و سر پیکان مثلثی بلند به سمت راست اشاره می‌کند. خط مالت رنگی با ضخامت 10 نقطه، دارای یک نوار ضخیم بین دو نوار نازک و الگوی خط‌چیدگی نقطه‌دار-خط‌چین است.
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
 
-## **سؤالات متداول**
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-**آیا می‌توانم یک خط معمولی را به یک کانکتور تبدیل کنم تا به اشکال “چسبیده” شود؟**
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-نه. یک خط معمولی (یک [AutoShape](https://reference.aspose.com/slides/fa/cpp/aspose.slides/autoshape/) از نوع [Line](https://reference.aspose.com/slides/fa/cpp/aspose.slides/shapetype/)) به‌صورت خودکار به یک کانکتور تبدیل نمی‌شود. برای اینکه به اشکال چسبیده شود، از نوع اختصاصی [Connector](https://reference.aspose.com/slides/fa/cpp/aspose.slides/connector/) و [API‌های مربوطه](/slides/fa/cpp/connector/) برای اتصال استفاده کنید.
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
 
-**اگر ویژگی‌های یک خط از تم به ارث برده شوند و تعیین مقادیر نهایی دشوار باشد، چه کاری باید انجام دهم؟**
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
 
-از طریق رابط‌های [ILineFormatEffectiveData](https://reference.aspose.com/slides/fa/cpp/aspose.slides/ilineformateffectivedata/) / [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/fa/cpp/aspose.slides/ilinefillformateffectivedata/) ویژگی‌های مؤثر را بخوانید—اینها پیشاپیش ارث‌بری و سبک‌های تم را در نظر می‌گیرند.
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
 
-**آیا می‌توانم یک خط را در برابر ویرایش (جابه‌جایی، تغییر اندازه) قفل کنم؟**
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
 
-بله. اشکال [lock objects](https://reference.aspose.com/slides/fa/cpp/aspose.slides/autoshape/get_autoshapelock/) را فراهم می‌کنند که به شما امکان می‌دهند عملیات‌های ویرایشی را [غیرفعال کنید](/slides/fa/cpp/applying-protection-to-presentation/).
+## **مقایسه عرض سرهای پیکان**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) ضخامت خط را بر حسب نقطه تنظیم می‌کند. در هر انتها، سبک سر پیکان شکل را تعیین می‌کند، طول اندازهٔ آن را در طول خط تنظیم می‌کند و عرض اندازهٔ آن را در عرض خط تنظیم می‌کند. [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) و [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) هر کدام یک اندازه نسبی از پیش تعریف شدهٔ [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/) را دریافت می‌کنند: `Narrow`، `Medium` یا `Wide`. برای هر انتهایی که می‌خواهید قالب‌بندی کنید، یک سبک سر پیکان قابل مشاهده را انتخاب کنید. با `None` تنظیم عرض هیچ اثری قابل مشاهده در آن انتها ندارند.
+
+این مثال چهار خط 6‑نقطه‌ای با سر پیکان مثلثی متوسط طول رسم می‌کند. فقط عرض سرهای پیکان تغییر می‌کند. خط آخر ترکیبی از سر پیکان باریک در ابتدا و سر پیکان عریض در انتها است.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+از بالا به پایین، PowerPoint دو سر پیکان باریک، دو سر پیکان متوسط، دو سر پیکان عریض و یک سر پیکان باریک سمت چپ به همراه یک سر پیکان عریض سمت راست را نشان می‌دهد.
+
+![چهار خط افقی با ضخامت برابر و عرض‌های متفاوت سرهای پیکان شروع و پایان](arrowhead-widths.png)
+
+## **سوالات متداول**
+
+**چگونه می‌توانم خط را طوری نگه دارم که هنگام جابه‌جایی اشکال به آن متصل بماند؟**
+
+از یک [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) استفاده کنید و [نقطه‌های انتهایی آن را به اشکال وصل کنید](/slides/fa/cpp/connector/). یک خط ساده هنگام حرکت اشکال در جای خود می‌ماند.
+
+**چگونه می‌توانم قالب‌بندی خطی را بخوانم که PowerPoint زمانی که خط تنظیمات تم را به ارث می‌برد نمایش می‌دهد؟**
+
+[ویژگی‌های مؤثر](/slides/fa/cpp/shape-effective-properties/) را بخوانید. [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) تنظیمات نهایی خط را به شما می‌دهد و [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) تنظیمات پر کردن نهایی را ارائه می‌کند.
+
+**آیا می‌توانم از جابه‌جایی یا تغییر اندازهٔ خط توسط کاربران جلوگیری کنم؟**
+
+بله. از [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) برای [قفل کردن جابه‌جایی، تغییر اندازه یا هر دو](/slides/fa/cpp/applying-protection-to-presentation/) استفاده کنید.

@@ -26,336 +26,331 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "使用 Aspose.Slides for .NET 优化在 PowerPoint 和 OpenDocument 文件中的 OLE 对象管理。实现 OLE 内容的无缝嵌入、更新和导出。"
+description: "使用 Aspose.Slides for .NET 在 PowerPoint 演示文稿中嵌入文件、链接 Excel 工作簿、更新 OLE 预览并提取嵌入的文件。"
 ---
 ## **介绍**
 
-{{% alert color="info" title="Note" %}}
-OLE（Object Linking & Embedding）是一项 Microsoft 技术，允许在一个应用程序中创建的数据和对象通过链接或嵌入放置到另一个应用程序中。 
-{{% /alert %}} 
+对象链接与嵌入 (OLE) 允许 PowerPoint 幻灯片包含在其他应用程序中创建的对象，例如来自 Excel 工作簿的图表。嵌入的对象将其数据存储在演示文稿中。链接的对象引用外部文件。
 
-考虑在 MS Excel 中创建的图表。该图表随后放置在 PowerPoint 幻灯片中。该 Excel 图表被视为 OLE 对象。 
+PowerPoint 可以将对象显示为图标或显示其内容的预览。双击对象时，如果关联的应用程序可用，则会激活它进行编辑。[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) 将嵌入和链接的对象都表示为 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/)。
 
-- OLE 对象可能以图标形式出现。在此情况下，双击图标时，图表将在其关联的应用程序（Excel）中打开，或系统会提示您选择用于打开或编辑对象的应用程序。 
-- OLE 对象可能显示其实际内容，例如图表的内容。在此情况下，图表在 PowerPoint 中被激活，图表界面加载，您可以在 PowerPoint 中修改图表的数据。 
+## **向幻灯片添加 OLE 对象帧**
 
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) 允许您将 OLE 对象插入幻灯片作为 OLE 对象框（[OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)）。
+要嵌入带有图表的 Excel 工作簿，请将工作簿字节和 `xlsx` 扩展名传递给 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/)。该扩展名标识文件类型，以便 PowerPoint 能够选择关联的应用程序。在本示例中，[AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) 将工作簿放置在第一张幻灯片上，并将帧的大小设置为覆盖整张幻灯片。
 
-## **向幻灯片添加 OLE 对象框**
-
-假设您已经在 Microsoft Excel 中创建了图表，并希望使用 Aspose.Slides for .NET 将其嵌入到幻灯片中作为 OLE 对象框，您可以按以下方式操作：
-
-1. 创建一个 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 类的实例。  
-2. 通过索引获取幻灯片的引用。  
-3. 将 Excel 文件读取为字节数组。  
-4. 将 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 添加到幻灯片中，其中包含字节数组及 OLE 对象的其他信息。  
-5. 将修改后的演示文稿写入为 PPTX 文件。  
-
-在下例中，我们使用 Aspose.Slides for .NET 将 Excel 文件中的图表作为 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 添加到幻灯片。  
-**Note** 该 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) 构造函数接受可嵌入对象的扩展名作为第二个参数。此扩展名使 PowerPoint 能够正确解释文件类型并选择正确的应用程序打开此 OLE 对象。
-
-```csharp 
-using System.Drawing;
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // 为 OLE 对象准备数据。
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // 将 OLE 对象框添加到幻灯片。
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-### **添加链接的 OLE 对象框**
+### **添加链接的 OLE 对象帧**
 
-Aspose.Slides for .NET 允许您添加一个 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 而不嵌入数据，仅使用文件的链接。
+[AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) 的链接重载接受 OLE 类标识符和源文件路径。这里，`Excel.Sheet.12` 标识 Excel 工作簿。示例在第一张幻灯片上放置一个 200 × 150 点的帧，距顶部和左侧边缘各 20 点。PowerPoint 要打开工作簿，必须保持该路径可访问。
 
-下面的 C# 代码演示如何向幻灯片添加一个带有链接 Excel 文件的 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)：
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // 添加一个带有链接 Excel 文件的 OLE 对象框。
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **访问 OLE 对象框**
+## **访问 OLE 对象帧**
 
-如果 OLE 对象已经嵌入到幻灯片中，您可以按以下方式轻松找到或访问它：
-
-1. 通过创建一个 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 类的实例，加载包含嵌入 OLE 对象的演示文稿。  
-2. 通过索引获取幻灯片的引用。  
-3. 访问 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 形状。 在我们的示例中，使用了之前创建的仅在第一张幻灯片上包含一个形状的 PPTX。随后将该对象 *cast* 为 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe)。这就是要访问的目标 OLE 对象框。  
-4. 访问 OLE 对象框后，您可以对其执行任何操作。  
-
-在下例中，访问了一个 OLE 对象框（嵌入在幻灯片中的 Excel 图表对象）及其文件数据。
-
-```csharp 
-using Aspose.Slides;
-
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
-
-    // 获取第一个形状作为 OLE 对象框。
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // 获取嵌入的文件数据。
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // 获取嵌入文件的扩展名。
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
-}
-```
-
-### **访问链接的 OLE 对象框属性**
-
-Aspose.Slides 允许您访问链接的 OLE 对象框属性。
-
-下面的 C# 代码演示如何检查 OLE 对象是否为链接，并获取链接文件的路径：
+使用 [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) 读取嵌入式 OLE 帧中存储的文件。此示例检查第一张幻灯片上的第一个形状，并在嵌入数据可用时打印文件扩展名和字节计数。
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
+}
 
-    // 获取第一个形状作为 OLE 对象框。
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
 
-    // 检查 OLE 对象是否为链接。
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // 打印链接文件的完整路径。
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
+```
 
-        // 如果存在，打印链接文件的相对路径。
-        // 仅 PPT 演示文稿可以包含相对路径。
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+### **访问链接的 OLE 对象帧属性**
+
+对于链接帧，[IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) 为 true，且 [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) 标识源文件。示例打印第一张幻灯片上第一个形状的存储路径。PPT 演示文稿还可以在 [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/) 中存储相对路径，示例在可用时打印该路径。
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
+{
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
+
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
 ## **更改 OLE 对象数据**
 
 {{% alert color="info" title="Note" %}}
-在本节中，下面的代码示例使用 [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/)。
+此示例使用 [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) 来编辑嵌入的工作簿。
 {{% /alert %}}
 
-如果 OLE 对象已经嵌入到幻灯片中，您可以按以下方式轻松访问该对象并修改其数据：
+示例期望在第一张幻灯片的第一个形状中有一个嵌入的 XLSX 工作簿。它从内存中打开工作簿，在第一个工作表的单元格 E1:E4 中写入标签和三个值，并以 XLSX 格式将工作簿保存回内存。[SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) 替换帧中存储的数据，以便在打开嵌入的工作簿时能够使用已编辑的单元格。
 
-1. 通过创建一个 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 类的实例，加载包含嵌入 OLE 对象的演示文稿。  
-2. 通过索引获取幻灯片的引用。  
-3. 访问 [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 形状。 在我们的示例中，使用了之前创建的仅在第一张幻灯片上包含一个形状的 PPTX。随后将该对象 *cast* 为 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe)。这就是要访问的目标 OLE 对象框。  
-4. 访问 OLE 对象框后，您可以对其执行任何操作。  
-5. 创建一个 `Workbook` 对象并访问 OLE 数据。  
-6. 访问所需的 `Worksheet` 并修改数据。  
-7. 将更新后的 `Workbook` 保存到流中。  
-8. 从流中更改 OLE 对象数据。  
-
-在下例中，访问了一个 OLE 对象框（嵌入在幻灯片中的 Excel 图表对象），并修改其文件数据以更新图表数据。
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // 获取第一个形状作为 OLE 对象框。
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // 将 OLE 对象数据读取为 Workbook 对象。
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // 修改工作簿数据。
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // 更改 OLE 框对象数据。
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **在幻灯片中嵌入其他文件类型**
 
-除了 Excel 图表外，Aspose.Slides for .NET 还允许您将其他类型的文件嵌入到幻灯片中。例如，您可以将 HTML、PDF 和 ZIP 文件作为对象插入。当用户双击插入的对象时，它会自动在相应程序中打开，或提示用户选择合适的程序打开。
+您还可以嵌入 HTML 文档、PDF 和 ZIP 压缩包。此示例使用 [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) 在第一张幻灯片上将 HTML 文档和 ZIP 压缩包放置在不同的帧中。将 [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) 设置为 `true` 会将每个文件显示为图标，读者可以双击打开关联的应用程序。
 
-下面的 C# 代码演示如何将 HTML 和 ZIP 嵌入到幻灯片中：
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **设置嵌入对象的文件类型**
 
-在处理演示文稿时，您可能需要用新对象替换旧的 OLE 对象，或用受支持的对象替换不受支持的 OLE 对象。Aspose.Slides for .NET 允许您为嵌入对象设置文件类型，从而更新 OLE 框数据或其扩展名。
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) 中的扩展名描述了提供字节的格式。如果第一张幻灯片的第一个形状已经包含一个扩展名不正确的 ZIP 压缩包，请使用 [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) 来纠正其类型。示例打印当前扩展名，并使用 `zip` 扩展名保存相同的压缩包字节。
 
-下面的 C# 代码演示如何将嵌入的 OLE 对象的文件类型设置为 `zip`：
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // 将文件类型更改为 ZIP.
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **为嵌入对象设置图标图像和标题**
 
-嵌入 OLE 对象后，会自动添加由图标图像组成的预览。该预览是用户在访问或打开 OLE 对象之前看到的内容。如果您想在预览中使用特定的图像和文字，可以使用 Aspose.Slides for .NET 设置图标图像和标题。
+要自定义嵌入对象的图标，请将演示文稿的图像集合中的图像分配给 [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/)，并使用 [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/) 设置标题。示例为第一张幻灯片的第一个形状使用 PNG 图像，并启用 [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) 来显示图标和标题。
 
-下面的 C# 代码演示如何为嵌入对象设置图标图像和标题：
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // 添加图像到演示文稿资源。
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // 为 OLE 预览设置标题和图像。
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **防止 OLE 对象框被调整大小和重新定位**
+## **防止 OLE 对象帧被重新调整大小和重新定位**
 
-在向演示文稿幻灯片添加链接的 OLE 对象后，打开 PowerPoint 时可能会看到提示更新链接的消息。单击 “Update Links” 按钮可能会因为 PowerPoint 更新链接 OLE 对象的数据并刷新对象预览而改变 OLE 对象框的大小和位置。要阻止 PowerPoint 提示更新对象数据，请将 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) 接口的 `UpdateAutomatic` 属性设置为 `false`：
+当 PowerPoint 刷新链接对象的预览时，帧可能会移动或改变大小。将 [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) 设置为 `false`，即可为该链接请求手动更新。示例在第一张幻灯片的第一个形状是链接的 OLE 帧时应用此设置。
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // 在 PowerPoint 更新链接时保持 OLE 对象框的大小和位置。
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **提取嵌入文件**
+## **提取嵌入的文件**
 
-Aspose.Slides for .NET 允许您按以下方式提取幻灯片中作为 OLE 对象嵌入的文件：
+读取 [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) 以提取原始字节，并使用 [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) 为输出命名。此示例扫描第一张幻灯片的顶层形状，跳过链接对象，并将每个嵌入的文件写入当前目录。形状索引用于区分具有相同扩展名的文件。
 
-1. 创建一个包含您要提取的 OLE 对象的 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 类实例。  
-2. 循环遍历演示文稿中的所有形状并访问 [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 形状。  
-3. 从 OLE 对象框中访问嵌入文件的数据并写入磁盘。  
-
-下面的 C# 代码演示如何提取幻灯片中嵌入为 OLE 对象的文件：
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
+{
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
+
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **列出嵌入和链接的 OLE 对象**
+
+[ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) 属性标识与应用程序关联的 OLE 对象类型。例如，`Word.Document.12` 标识 Word 文档。嵌入文件的扩展名是另一个值。仅凭 ProgID 无法确认存储数据的格式或有效性。
+
+示例扫描 `sample.pptx` 中的每张幻灯片，并遵循 [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) 进入嵌套组。对于每个 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/)，它打印幻灯片编号、[shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/)、[IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) 和原始 ProgID。未知的 ProgID 按原样显示。空的 ProgID 则使最后一列留空。示例仅读取元数据，不提取、打开或激活 OLE 内容。
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
@@ -363,20 +358,18 @@ using (Presentation presentation = new Presentation("sample.pptx"))
 
 ## **常见问题**
 
-**导出幻灯片为 PDF/图片时，OLE 内容会被渲染吗？**
+**导出 OLE 对象为 PDF 或图像时会出现什么？**
 
-幻灯片上可见的内容会被渲染——图标/替代图像（预览）。“实时” OLE 内容在渲染过程中不会执行。如有需要，可设置自定义预览图像以确保导出的 PDF 中出现预期的外观。
+导出时显示幻灯片上可见的图标或预览图像。要控制其外观，请在导出前设置自定义预览。若要将嵌入的文件作为 PDF 附件包含，请启用 [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/)。此选项默认是禁用的。参见 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
 
-如需将嵌入文件作为 PDF 附件保留，请将 [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) 设置为 `true`。此选项默认关闭。有关示例和检查附件的说明，请参阅 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+**如何防止在 PowerPoint 中意外更改 OLE 帧？**
 
-**如何锁定幻灯片上的 OLE 对象，使用户在 PowerPoint 中无法移动/编辑它？**
+应用 [shape-level locks](/slides/zh/net/applying-protection-to-presentation/) 可限制移动或调整帧大小等操作，从而防止意外更改。
 
-锁定形状：Aspose.Slides 提供 [shape-level locks](/slides/zh/net/applying-protection-to-presentation/)。这不是加密，但可有效防止意外编辑和移动。
+**为什么在打开演示文稿时链接的 Excel 对象会移动或改变大小？**
 
-**为什么打开演示文稿时链接的 Excel 对象会“跳动”或改变大小？**
+PowerPoint 可能会使用链接工作表范围的尺寸来刷新预览。为保持尺寸一致，可将帧适配到范围，或将范围缩放到固定帧并提供相匹配的预览。参见 [Working Solution for Worksheet Resizing](/slides/zh/net/working-solution-for-worksheet-resizing/)。
 
-PowerPoint 可能会刷新链接 OLE 的预览。为获得稳定的外观，请遵循 [Working Solution for Worksheet Resizing](/slides/zh/net/working-solution-for-worksheet-resizing/) 的做法——要么将框架适配到范围，要么将范围缩放到固定框架并设置合适的替代图像。
+**PPTX 演示文稿能存储链接 OLE 对象的相对路径吗？**
 
-**PPTX 格式会保留链接 OLE 对象的相对路径吗？**
-
-在 PPTX 中不提供 “相对路径” 信息——只保存完整路径。相对路径出现在旧的 PPT 格式中。为实现可移植性，建议使用可靠的绝对路径/可访问的 URI 或嵌入文件。
+相对路径仅在旧的 PPT 格式中可用。对于 PPTX，请使用收件人能够访问的完整路径，或将文件嵌入到演示文稿中。

@@ -1,67 +1,157 @@
 ---
-title: C++ में प्रस्तुतियों में लाइन शैप्स जोड़ें
-linktitle: लाइन
+title: "C++ में प्रस्तुतियों में लाइन आकार जोड़ें"
+linktitle: "रेखा"
 type: docs
 weight: 50
 url: /hi/cpp/line/
 keywords:
-- लाइन
-- लाइन बनाएं
-- लाइन जोड़ें
-- साधारण लाइन
-- लाइन कॉन्फ़िगर करें
-- लाइन अनुकूलित करें
+- रेखा
+- रेखा बनाएं
+- रेखा जोड़ें
+- सादी रेखा
+- रेखा कॉन्फ़िगर करें
+- रेखा अनुकूलित करें
 - डैश शैली
-- तीर सिरा
+- तीर-शिखर
 - PowerPoint
-- प्रस्तुति
+- प्रस्तुतीकरण
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++ के साथ PowerPoint प्रस्तुतियों में लाइन फॉर्मेटिंग को संशोधित करना सीखें। गुण, मेथड और उदाहरण जानें।"
+description: "C++ के लिए Aspose.Slides का उपयोग करके PowerPoint स्लाइड्स में क्षैतिज रेखाएँ और तीर जोड़ें। रेखा की चौड़ाई, डैश पैटर्न, रंग और तीर-शिखर को अनुकूलित करें।"
 ---
 ## **सारांश**
 
-Aspose.Slides आपको प्रोग्रामेटिक रूप से PowerPoint स्लाइडों में लाइन शेप्स जोड़ने की अनुमति देता है। यह लेख दिखाता है कि कैसे एक साधारण रेखा बनाई जाए और कैसे रेखा को इस प्रकार अनुकूलित किया जाए कि वह तीर जैसा दिखे।
+Aspose.Slides for C++ आपको PowerPoint स्लाइड्स पर रेखाएँ बनाना और उन्हें C++ में फ़ॉर्मेट करना देता है। नीचे के उदाहरण समान क्षैतिज रेखा का उपयोग करते हैं ताकि उसकी स्थिति और लंबाई कैसे सेट की जाती है तथा उसकी स्ट्रोक और तीर‑शिखर उसके स्वरूप को कैसे बदलते हैं, दिखाया जा सके।
 
-आप सीखेंगे कि कैसे स्लाइड में एक लाइन शेप जोड़ा जाए, उसकी दृश्य उपस्थिति को समायोजित किया जाए, और अद्यतन प्रस्तुति को सहेजा जाए। उदाहरण व्यावहारिक लाइन फ़ॉर्मेटिंग सेटिंग्स जैसे शैली, चौड़ाई, डैश पैटर्न, तीर सिरों के विकल्प, और भरने के रंग पर केंद्रित हैं।
+## **साधारण रेखा बनाएं**
 
-## **साधारण रेखा बनाएँ**
-प्रेज़ेंटेशन की चयनित स्लाइड में एक साधारण रेखा जोड़ने के लिए, कृपया नीचे दिए गए चरणों का पालन करें:
+[AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) को [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) के साथ उपयोग करके पहले स्लाइड पर रेखा बनाएँ। रेखा बाएँ किनारे से 50 पॉइंट और शीर्ष से 150 पॉइंट पर शुरू होती है। 300 पॉइंट की चौड़ाई और शून्य ऊँचाई इसे दाएँ की ओर क्षैतिज रूप से विस्तारित करती है।
 
-- एक [Presentation class](https://reference.aspose.com/slides/hi/cpp/aspose.slides/presentation/) का उदाहरण बनाएं।
-- इंडेक्स का उपयोग करके स्लाइड का संदर्भ प्राप्त करें।
-- Shapes ऑब्जेक्ट द्वारा प्रदान किए गए [AddAutoShape](https://reference.aspose.com/slides/hi/cpp/aspose.slides/ishapecollection/addautoshape/) मेथड का उपयोग करके लाइन प्रकार का AutoShape जोड़ें।
-- परिवर्तित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-नीचे दिए गए उदाहरण में, हमने प्रस्तुति की पहली स्लाइड में एक रेखा जोड़ी है।
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-## **तीर-आकार की रेखा बनाएँ**
-Aspose.Slides for C++ डेवलपर्स को रेखा की कुछ संपत्तियों को कॉन्फ़िगर करने की सुविधा भी देता है ताकि वह अधिक आकर्षक दिखे। चलिए रेखा की कुछ संपत्तियों को इस प्रकार कॉन्फ़िगर करते हैं कि वह तीर जैसा दिखे। ऐसा करने के लिए नीचे दिए गए चरणों का पालन करें:
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
 
-- एक [Presentation class](https://reference.aspose.com/slides/hi/cpp/aspose.slides/presentation/) का उदाहरण बनाएं।
-- इंडेक्स का उपयोग करके स्लाइड का संदर्भ प्राप्त करें।
-- Shapes ऑब्जेक्ट द्वारा प्रदान किए गए [AddAutoShape](https://reference.aspose.com/slides/hi/cpp/aspose.slides/ishapecollection/addautoshape/) मेथड का उपयोग करके लाइन प्रकार का AutoShape जोड़ें।
-- Aspose.Slides for C++ द्वारा प्रस्तुत शैलियों में से एक को Line Style के रूप में सेट करें।
-- रेखा की चौड़ाई सेट करें।
-- रेखा के [Dash Style](https://reference.aspose.com/slides/hi/cpp/aspose.slides/linedashstyle/) को Aspose.Slides for C++ द्वारा पेश की गई शैलियों में से एक पर सेट करें।
-- रेखा के प्रारम्भ बिंदु के [Arrow Head Style](https://reference.aspose.com/slides/hi/cpp/aspose.slides/lineformat/) और लंबाई सेट करें।
-- रेखा के अंत बिंदु के Arrow Head Style और लंबाई सेट करें।
-- परिवर्तित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+## **तीर‑आकार की रेखा बनाएं**
+
+[get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) का उपयोग करके रेखा को शैलीबद्ध करें और उसके अंत बिंदुओं को स्वतंत्र रूप से सेट करें। इस उदाहरण में, बाएँ छोर को एक छोटा अंडाकार दर्शाता है और दाएँ छोर को एक लंबा त्रिकोणीय तीर‑शिखर दिखाता है। Maroon स्ट्रोक 10 पॉइंट चौड़ी है, दो पतली स्ट्राइप के बीच एक मोटी स्ट्राइप है और दोहराया गया dash‑dot पैटर्न है।
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
+
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **तीर‑शिखर की चौड़ाई की तुलना**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) पॉइंट में रेखा की मोटाई सेट करता है। प्रत्येक छोर पर, तीर‑शिखर शैली आकार निर्धारित करती है, लंबाई रेखा के साथ उसका आकार तय करती है, और चौड़ाई रेखा के पार उसका आकार सेट करती है। [set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) और [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) प्रत्येक [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/) से पूर्वनिर्धारित सापेक्ष आकार लेते हैं: `Narrow`, `Medium`, या `Wide`। आप प्रत्येक छोर पर एक दृश्यमान तीर‑शिखर शैली चुनें जिसे आप स्वरूपित करना चाहते हैं। `None` के साथ, उस छोर पर चौड़ाई सेटिंग का कोई दृश्यमान प्रभाव नहीं होता।
+
+यह उदाहरण चार 6‑पॉइंट रेखाओं को मध्यम‑लंबाई के त्रिकोणीय तीर‑शिखर के साथ बनाता है। केवल तीर‑शिखर की चौड़ाई बदली गई है। अंतिम रेखा में संकीर्ण प्रारंभिक तीर‑शिखर और विस्तृत अंतिम तीर‑शिखर का संयोजन है।
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+ऊपर से नीचे की ओर, PowerPoint दो संकीर्ण तीर‑शिखर, दो मध्यम तीर‑शिखर, दो विस्तृत तीर‑शिखर, और एक संकीर्ण बायाँ तीर‑शिखर को विस्तृत दायाँ तीर‑शिखर के साथ दिखाता है।
+
+![विभिन्न प्रारंभ तथा समाप्ति तीर‑शिखर चौड़ाई के साथ समान मोटाई वाली चार क्षैतिज रेखाएँ](arrowhead-widths.png)
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**क्या मैं एक सामान्य रेखा को कनेक्टर में बदल सकता हूँ ताकि वह आकारों पर “स्नैप” हो जाए?**
+**मैं कैसे सुनिश्चित करूँ कि जब आकृतियां हिलें तो रेखा उनसे जुड़ी रहे?**
 
-नहीं। एक सामान्य रेखा (एक [AutoShape](https://reference.aspose.com/slides/hi/cpp/aspose.slides/autoshape/) प्रकार [Line](https://reference.aspose.com/slides/hi/cpp/aspose.slides/shapetype/)) स्वतः ही कनेक्टर नहीं बनती। इसे आकारों पर स्नैप करने के लिए, समर्पित [Connector](https://reference.aspose.com/slides/hi/cpp/aspose.slides/connector/) प्रकार और कनेक्शनों के लिए [corresponding APIs](/slides/hi/cpp/connector/) का उपयोग करें।
+एक [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) का उपयोग करें और [अपनी सिरे आकृतियों से जोड़ें](/slides/hi/cpp/connector/)। साधारण रेखा आकृतियों के चलने पर भी अपनी जगह बनी रहती है।
 
-**यदि किसी रेखा की विशेषताएँ थीम से विरासत में मिली हों और अंतिम मान निर्धारित करना कठिन हो, तो मुझे क्या करना चाहिए?**
+**जब रेखा थीम सेटिंग्स विरासत में लेती है तो PowerPoint द्वारा प्रदर्शित रेखा फ़ॉर्मेटिंग को कैसे पढ़ूं?**
 
-[इन प्रभावी गुणों को पढ़ें](/slides/hi/cpp/shape-effective-properties/) [ILineFormatEffectiveData](https://reference.aspose.com/slides/hi/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hi/cpp/aspose.slides/ilinefillformateffectivedata/) इंटरफ़ेस के माध्यम से — ये पहले से ही विरासत और थीम शैलियों को ध्यान में रखते हैं।
+[प्रभावी गुणों](/slides/hi/cpp/shape-effective-properties/) को पढ़ें। [ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) आपको हल हुई स्ट्रोक सेटिंग्स देता है, और [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) आपको हल हुई फ़िल सेटिंग्स देता है।
 
-**क्या मैं रेखा को संपादन (स्थानांतरित करना, आकार बदलना) से लॉक कर सकता हूँ?**
+**क्या मैं उपयोगकर्ताओं को रेखा को स्थानांतरित या आकार बदलने से रोक सकता हूँ?**
 
-हाँ। Shapes [lock objects](https://reference.aspose.com/slides/hi/cpp/aspose.slides/autoshape/get_autoshapelock/) प्रदान करती हैं जो आपको [editing operations को निषिद्ध करने](/slides/hi/cpp/applying-protection-to-presentation/) देती हैं।
+हाँ। [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) का उपयोग करके [स्थानांतरण, आकार बदलना, या दोनों को लॉक करें](/slides/hi/cpp/applying-protection-to-presentation/)।

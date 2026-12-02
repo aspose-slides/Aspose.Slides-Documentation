@@ -1,5 +1,5 @@
 ---
-title: 在 C++ 中將線條圖形新增至簡報
+title: 在 C++ 中向簡報加入線條形狀
 linktitle: 線條
 type: docs
 weight: 50
@@ -8,7 +8,7 @@ keywords:
 - 線條
 - 建立線條
 - 新增線條
-- 普通線條
+- 純線條
 - 設定線條
 - 自訂線條
 - 虛線樣式
@@ -17,51 +17,142 @@ keywords:
 - 簡報
 - C++
 - Aspose.Slides
-description: "了解如何使用 Aspose.Slides for C++ 操作 PowerPoint 簡報中的線條格式設定。探索屬性、方法與範例。"
+description: "在 C++ 中使用 Aspose.Slides for C++ 向 PowerPoint 投影片加入水平線條和箭頭。自訂線條寬度、虛線樣式、顏色與箭頭。"
 ---
 ## **概述**
 
-Aspose.Slides 允許您以程式方式將線條圖形新增至 PowerPoint 投影片中。本文說明如何建立簡單的線條以及如何自訂線條使其呈現為箭頭。
+Aspose.Slides for C++ 讓您在 PowerPoint 投影片上繪製線條並以 C++ 進行格式設定。下列範例使用相同的水平線來說明如何設定其位置與長度，以及其筆劃與箭頭端點如何改變外觀。
 
-您將學習如何將線條圖形新增至投影片、調整其視覺外觀，並儲存已更新的簡報。範例著重於實用的線條格式設定，例如樣式、寬度、虛線樣式、箭頭選項與填色。
+## **建立純線條**
 
-## **建立普通線條**
-要在簡報的選定投影片中加入簡單的普通線條，請遵循以下步驟：
+使用 [AddAutoShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addautoshape/) 搭配 [ShapeType::Line](https://reference.aspose.com/slides/cpp/aspose.slides/shapetype/) 在第一張投影片上繪製線條。線條從左邊緣起算 50 點，從頂部起算 150 點。寬度為 300 點，高度為 0，讓它水平向右延伸。
 
-- 建立 [Presentation 類別](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/presentation/) 的實例。
-- 使用索引取得投影片的參照。
-- 使用 Shapes 物件提供的 [AddAutoShape](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/ishapecollection/addautoshape/) 方法，新增類型為 Line 的 AutoShape。
-- 將已修改的簡報寫入為 PPTX 檔案。
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
 
-以下範例中，我們已在簡報的第一張投影片新增了一條線條。
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddPlainLineToSlide-AddPlainLineToSlide.cpp" >}}
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
 
-## **建立箭頭形線條**
-Aspose.Slides for C++ 亦允許開發人員設定線條的某些屬性，使其更具吸引力。讓我們嘗試設定幾個屬性，使線條呈現為箭頭。請依照以下步驟進行：
+slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
 
-- 建立 [Presentation 類別](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/presentation/) 的實例。
-- 使用索引取得投影片的參照。
-- 使用 Shapes 物件提供的 AddAutoShape 方法，新增類型為 Line 的 AutoShape。
-- 將 Line Style 設定為 Aspose.Slides for C++ 所提供的樣式之一。
-- 設定線條的寬度。
-- 將線條的 [Dash Style](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/linedashstyle/) 設定為 Aspose.Slides for C++ 所提供的樣式之一。
-- 設定線條起點的 [Arrow Head Style](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/lineformat/) 與長度。
-- 設定線條終點的 Arrow Head Style 與長度。
-- 將已修改的簡報寫入為 PPTX 檔案。
+presentation->Save(u"PlainLine.pptx", SaveFormat::Pptx);
+```
 
-{{< gist "aspose-slides" "a690df625dc0b1fff869ab198affe7a4" "Examples-SlidesCPP-AddArrowShapedLineToSlide-AddArrowShapedLineToSlide.cpp" >}}
+## **建立帶箭頭的線條**
+
+使用 [get_LineFormat](https://reference.aspose.com/slides/cpp/aspose.slides/shape/get_lineformat/) 來設定線條樣式並獨立設定其端點。在此範例中，左端以短橢圓標記，右端以長三角形箭頭指向右側。暗紅色筆劃寬度為 10 點，具有兩條細條之間的粗條，以及重複的虛線點線模式。
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/LineStyle.h>
+#include <DOM/LineDashStyle.h>
+#include <drawing/color.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto arrow = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, 150, 300, 0);
+auto lineFormat = arrow->get_LineFormat();
+
+lineFormat->set_Style(LineStyle::ThickBetweenThin);
+lineFormat->set_Width(10);
+lineFormat->set_DashStyle(LineDashStyle::DashDot);
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(System::Drawing::Color::get_Maroon());
+
+lineFormat->set_BeginArrowheadStyle(LineArrowheadStyle::Oval);
+lineFormat->set_BeginArrowheadLength(LineArrowheadLength::Short);
+lineFormat->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+lineFormat->set_EndArrowheadLength(LineArrowheadLength::Long);
+
+presentation->Save(u"ArrowLine.pptx", SaveFormat::Pptx);
+```
+
+## **比較箭頭寬度**
+
+[set_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_width/) 設定線條的粗細（單位為點）。在每個端點，箭頭樣式決定形狀，長度決定沿線的大小，寬度決定橫跨線條的大小。  
+[set_BeginArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_beginarrowheadwidth/) 與 [set_EndArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_endarrowheadwidth/) 各自從 [LineArrowheadWidth](https://reference.aspose.com/slides/cpp/aspose.slides/linearrowheadwidth/) 取得預先定義的相對尺寸：`Narrow`、`Medium` 或 `Wide`。在每個要格式化的端點選擇可見的箭頭樣式。若設定為 `None`，寬度設定在該端不會產生可見效果。  
+
+此範例繪製四條 6 點的線條，使用中等長度的三角形箭頭。僅更改箭頭寬度。最後一條線結合了窄的起始箭頭與寬的結束箭頭。
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/LineArrowheadStyle.h>
+#include <DOM/LineArrowheadLength.h>
+#include <DOM/LineArrowheadWidth.h>
+#include <utility>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto narrow = LineArrowheadWidth::Narrow;
+auto medium = LineArrowheadWidth::Medium;
+auto wide = LineArrowheadWidth::Wide;
+const std::pair<LineArrowheadWidth, LineArrowheadWidth> widths[] = {{narrow, narrow}, {medium, medium}, {wide, wide}, {narrow, wide}};
+
+auto y = 60;
+for (const auto& width : widths)
+{
+    auto line = slide->get_Shapes()->AddAutoShape(ShapeType::Line, 50, y, 300, 0);
+    auto format = line->get_LineFormat();
+    format->set_Width(6);
+    format->set_BeginArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_EndArrowheadStyle(LineArrowheadStyle::Triangle);
+    format->set_BeginArrowheadLength(LineArrowheadLength::Medium);
+    format->set_EndArrowheadLength(LineArrowheadLength::Medium);
+    format->set_BeginArrowheadWidth(width.first);
+    format->set_EndArrowheadWidth(width.second);
+    y += 50;
+}
+
+presentation->Save(u"ArrowheadWidths.pptx", SaveFormat::Pptx);
+```
+
+從上到下，PowerPoint 顯示兩個窄的箭頭、兩個中等的箭頭、兩個寬的箭頭，以及一個左側窄箭頭與右側寬箭頭的組合。
+
+![四條等寬的水平線，具有不同的起始與結束箭頭寬度](arrowhead-widths.png)
 
 ## **常見問題**
 
-**我可以將一般線條轉換為連接線，使其能「貼齊」形狀嗎？**
+**如何在形狀移動時保持線條附著？**
 
-不會。一般線條（[AutoShape](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/autoshape/) 類型為 [Line](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/shapetype/)）不會自動變為連接線。若要使其貼齊形狀，請使用專用的 [Connector](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/connector/) 類型，並使用用於連接的 [相應的 API](/slides/zh-hant/cpp/connector/)。
+使用 [Connector](https://reference.aspose.com/slides/cpp/aspose.slides/connector/) 並 [將其端點附加至形狀](/slides/zh-hant/cpp/connector/)。純線條在形狀移動時仍保持原位。
 
-**如果線條的屬性繼承自佈景主題且難以確定最終值，我該怎麼辦？**
+**如何讀取 PowerPoint 在線條繼承主題設定時所顯示的線條格式？**
 
-透過 [閱讀有效屬性](/slides/zh-hant/cpp/shape-effective-properties/) 以及 [ILineFormatEffectiveData](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/ilinefillformateffectivedata/) 介面來取得——這些已考慮了繼承和佈景主題樣式。
+閱讀 [有效屬性](/slides/zh-hant/cpp/shape-effective-properties/)。[ILineFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/) 為您提供解析後的筆劃設定，而 [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ilinefillformateffectivedata/) 為您提供解析後的填充設定。
 
-**我可以鎖定線條以防止編輯（移動、調整大小）嗎？**
+**我可以防止使用者移動或調整線條大小嗎？**
 
-可以。Shapes 提供 [鎖定物件](https://reference.aspose.com/slides/zh-hant/cpp/aspose.slides/autoshape/get_autoshapelock/) 讓您可以 [禁止編輯操作](/slides/zh-hant/cpp/applying-protection-to-presentation/)。
+可以。使用 [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/autoshape/get_autoshapelock/) 來 [鎖定移動、調整大小或兩者](/slides/zh-hant/cpp/applying-protection-to-presentation/)。

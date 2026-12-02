@@ -1,114 +1,132 @@
 ---
-title: Java में प्रस्तुतियों में लाइन आकृतियों को जोड़ें
-linktitle: लाइन
+title: Java में प्रस्तुतियों में रेखा आकार जोड़ें
+linktitle: रेखा
 type: docs
 weight: 50
-url: /hi/java/Line/
+url: /hi/java/line/
+aliases:
+  - /hi/java/Line/
 keywords:
-- लाइन
-- लाइन बनाएं
-- लाइन जोड़ें
-- साधारण लाइन
-- लाइन कॉन्फ़िगर करें
-- लाइन कस्टमाइज़ करें
+- रेखा
+- रेखा बनाएं
+- रेखा जोड़ें
+- साधारण रेखा
+- रेखा कॉन्फ़िगर करें
+- रेखा अनुकूलित करें
 - डैश शैली
-- तीर सिरे
+- तीर सिर
 - PowerPoint
 - प्रस्तुति
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java के साथ PowerPoint प्रस्तुतियों में लाइन फ़ॉर्मेटिंग को नियंत्रित करना सीखें। गुण, मेथड और उदाहरणों की खोज करें।"
+description: "Aspose.Slides for Java का उपयोग करके Java में PowerPoint स्लाइड्स में क्षैतिज रेखाएँ और तीर जोड़ें। रेखा की चौड़ाई, डैश पैटर्न, रंग और तीर सिर को अनुकूलित करें।"
 ---
 ## **अवलोकन**
 
-Aspose.Slides आपको प्रोग्रामैटिक रूप से PowerPoint स्लाइड्स में लाइन शेप जोड़ने की सुविधा देता है। यह लेख दर्शाता है कि सरल रेखा कैसे बनाएं और रेखा को कैसे अनुकूलित करें ताकि वह तीर के रूप में दिखाई दे।
+Aspose.Slides for Java आपको PowerPoint स्लाइड्स पर लाइनों को ड्रॉ करने और उन्हें Java में फॉर्मेट करने की सुविधा देता है। नीचे के उदाहरण एक ही क्षैतिज रेखा का उपयोग करके दिखाते हैं कि उसकी स्थिति और लंबाई कैसे सेट की जाती है और इसका स्ट्रोक और तीर के सिरों का रूप कैसे बदलता है।
 
-आप सीखेंगे कि स्लाइड में लाइन शेप कैसे जोड़ें, उसकी दृश्य उपस्थिति को कैसे समायोजित करें, और अद्यतन प्रस्तुति को कैसे सहेजें। उदाहरण व्यावहारिक रेखा फ़ॉर्मेटिंग सेटिंग्स जैसे शैली, चौड़ाई, डैश पैटर्न, तीर सिरे के विकल्प और भराव रंग पर केंद्रित हैं।
+## **सादा रेखा बनाएं**
 
-## **साधारण रेखा बनाएँ**
-
-किसी चयनित स्लाइड में एक साधारण रेखा जोड़ने के लिए नीचे दिए गए चरणों का पालन करें:
-
-- [Presentation](https://reference.aspose.com/slides/hi/java/com.aspose.slides/Presentation) क्लास का एक इंस्टेंस बनाएं।
-- उसके Index का उपयोग करके स्लाइड का संदर्भ प्राप्त करें।
-- [IShapeCollection](https://reference.aspose.com/slides/hi/java/com.aspose.slides/IShapeCollection) ऑब्जेक्ट द्वारा प्रदान किए गए [addAutoShape](https://reference.aspose.com/slides/hi/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) मेथड का उपयोग करके Line प्रकार की AutoShape जोड़ें।
-- संशोधित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
-
-नीचे दिए गए उदाहरण में हमने प्रस्तुति की पहली स्लाइड में एक रेखा जोड़ी है।
+पहली स्लाइड पर रेखा ड्रॉ करने के लिए [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) को [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) के साथ उपयोग करें। रेखा बायें किनारे से 50 पॉइंट और ऊपर से 150 पॉइंट की दूरी पर शुरू होती है। 300 पॉइंट की चौड़ाई और शून्य ऊँचाई इसे क्षैतिज रूप से दाईं ओर विस्तार देती है।
 
 ```java
-// PPTX फ़ाइल का प्रतिनिधित्व करने वाले PresentationEx क्लास को स्थापित करें
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // पहली स्लाइड प्राप्त करें
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // लाइन प्रकार की AutoShape जोड़ें
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // PPTX को डिस्क पर लिखें
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **तीर‑आकार की रेखा बनाएँ**
+## **तीर‑आकार की रेखा बनाएं**
 
-Aspose.Slides for Java भी डेवलपर्स को रेखा को अधिक आकर्षक बनाने के लिए कुछ गुण कॉन्फ़िगर करने की अनुमति देता है। चलिए रेखा के कुछ गुणों को इस तरह कॉन्फ़िगर करते हैं कि वह तीर जैसा दिखे। ऐसा करने के लिए नीचे दिए गए चरणों का पालन करें:
-
-- [Presentation](https://reference.aspose.com/slides/hi/java/com.aspose.slides/Presentation) क्लास का एक इंस्टेंस बनाएं।
-- उसके Index का उपयोग करके स्लाइड का संदर्भ प्राप्त करें।
-- [IShapeCollection](https://reference.aspose.com/slides/hi/java/com.aspose.slides/IShapeCollection) ऑब्जेक्ट द्वारा प्रदान किए गए [addAutoShape](https://reference.aspose.com/slides/hi/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) मेथड का उपयोग करके Line प्रकार की AutoShape जोड़ें।
-- लाइन की शैली को Aspose.Slides for Java द्वारा प्रदान की गई शैलियों में से एक पर सेट करें, यह [Line Style](https://reference.aspose.com/slides/hi/java/com.aspose.slides/LineStyle) के माध्यम से किया जाता है।
-- रेखा की चौड़ाई निर्धारित करें।
-- लाइन की डैश शैली को Aspose.Slides for Java द्वारा प्रदान की गई शैलियों में से एक पर सेट करें, यह [Dash Style](https://reference.aspose.com/slides/hi/java/com.aspose.slides/LineDashStyle) के माध्यम से किया जाता है।
-- रेखा के प्रारंभ बिंदु के लिए [Arrow Head Style](https://reference.aspose.com/slides/hi/java/com.aspose.slides/LineArrowheadStyle) और [Length](https://reference.aspose.com/slides/hi/java/com.aspose.slides/LineArrowheadLength) सेट करें।
-- रेखा के अंत बिंदु के लिए [Arrow Head Style](https://reference.aspose.com/slides/hi/java/com.aspose.slides/LineArrowheadStyle) और [Length](https://reference.aspose.com/slides/hi/java/com.aspose.slides/LineArrowheadLength) सेट करें।
-- संशोधित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
+[getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) का उपयोग करके रेखा की शैली निर्धारित करें और उसके अंत बिंदुओं को स्वतंत्र रूप से सेट करें। इस उदाहरण में, बाएँ छोर पर एक छोटा अंडाकार चिन्ह और दाएँ छोर पर एक लंबा त्रिकोणीय तीर सिर दर्शाया गया है। मैरून रंग का स्ट्रोक 10 पॉइंट चौड़ा है, जिसमें दो पतली पट्टियों के बीच एक मोटी पट्टी और दोहरावदार डैश‑डॉट पैटर्न है।
 
 ```java
-// PPTX फ़ाइल का प्रतिनिधित्व करने वाले PresentationEx क्लास को इंस्टैंसिएट करें
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // पहली स्लाइड प्राप्त करें
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // लाइन प्रकार की AutoShape जोड़ें
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // लाइन पर कुछ फ़ॉर्मेटिंग लागू करें
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // PPTX को डिस्क पर लिखें
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **तीर सिर की चौड़ाइयों की तुलना**
+
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) लाइन की मोटाई को पॉइंट में सेट करता है। प्रत्येक छोर पर, तीर सिर की शैली आकार निर्धारित करती है, लंबाई रेखा के साथ उसके आकार को सेट करती है, और चौड़ाई रेखा के पार उसके आकार को निर्धारित करती है। [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) और [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) प्रत्येक [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/) से पूर्वनिर्धारित सापेक्ष आकार लेते हैं: `Narrow`, `Medium`, या `Wide`। आप प्रत्येक छोर पर एक दृश्यमान तीर सिर शैली चुनें जिसे आप फॉर्मेट करना चाहते हैं। `None` के साथ, उस छोर पर चौड़ाई सेटिंग का कोई दृश्यमान प्रभाव नहीं होता।
+
+यह उदाहरण मध्यम‑लंबाई के त्रिकोणीय तीर सिर वाले चार 6‑पॉइंट लाइनों को बनाता है। केवल तीर सिर की चौड़ाई बदली जाती है। अंतिम लाइन एक संकरी प्रारम्भिक तीर सिर को विस्तृत समाप्ति तीर सिर के साथ संयोजित करती है।
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+ऊपर से नीचे की ओर, PowerPoint दो संकरी तीर सिर, दो मध्यम तीर सिर, दो विस्तृत तीर सिर, तथा एक संकरी बायीं तीर सिर को विस्तृत दायीं तीर सिर के साथ दिखाता है।
+
+![विभिन्न प्रारम्भ और समाप्ति तीर सिर चौड़ाइयों के साथ समान मोटाई वाली चार क्षैतिज रेखाएं](arrowhead-widths.png)
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**क्या मैं सामान्य रेखा को कनेक्टर में बदल सकता हूँ ताकि वह "स्नैप" करे?**
+**जब आकृतियाँ 움직ती हैं तो मैं कैसे सुनिश्चित करूँ कि रेखा उनसे जुड़ी रहे?**
 
-नहीं। एक सामान्य रेखा (एक [AutoShape](https://reference.aspose.com/slides/hi/java/com.aspose.slides/autoshape/) जिसका प्रकार [Line](https://reference.aspose.com/slides/hi/java/com.aspose.slides/shapetype/)) स्वतः कनेक्टर नहीं बनती। इसे आकारों से स्नैप करने के लिए, समर्पित [Connector](https://reference.aspose.com/slides/hi/java/com.aspose.slides/connector/) प्रकार और कनेक्शनों के लिए [corresponding APIs](/slides/hi/java/connector/) का उपयोग करें।
+एक [कनेक्टर](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) का उपयोग करें और [उसके अंत बिंदुओं को आकृतियों से जोड़ें](/slides/hi/java/connector/). एक सादा रेखा आकृतियों के 움직ने पर अपनी जगह बनी रहती है।
 
-**यदि रेखा के गुण थीम से विरासत में मिले हों और अंतिम मान निर्धारित करना कठिन हो तो मैं क्या करूँ?**
+**जब कोई रेखा थीम सेटिंग्स को विरासत में लेती है तो PowerPoint द्वारा दिखाए गए रेखा फॉर्मेटिंग को मैं कैसे पढ़ूँ?**
 
-[प्रभावी गुणधर्म पढ़ें](/slides/hi/java/shape-effective-properties/) [ILineFormatEffectiveData](https://reference.aspose.com/slides/hi/java/com.aspose.slides/ilineformateffectivedata)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hi/java/com.aspose.slides/ilinefillformateffectivedata) इंटरफेस के माध्यम से — ये पहले से ही विरासत और थीम शैलियों को ध्यान में रखते हैं।
+इन [प्रभावी गुण](/slides/hi/java/shape-effective-properties/) को पढ़ें। [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) आपको हल किए गए स्ट्रोक सेटिंग्स देता है, और [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) आपको हल किए गए फ़ाइल सेटिंग्स देता है।
 
-**क्या मैं रेखा को संपादन (हिलाना, पुनः आकार देना) से लॉक कर सकता हूँ?**
+**क्या मैं उपयोगकर्ताओं को रेखा को स्थानांतरित या आकार बदलने से रोक सकता हूँ?**
 
-हाँ। शैप्स में [lock objects](https://reference.aspose.com/slides/hi/java/com.aspose.slides/autoshape/#getAutoShapeLock--) उपलब्ध होते हैं जो आपको [disallow editing operations](/slides/hi/java/applying-protection-to-presentation/) करने से रोकते हैं।
+हाँ। [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) का उपयोग करके [गतिविधि, आकार बदलने, या दोनों को लॉक करें](/slides/hi/java/applying-protection-to-presentation/).

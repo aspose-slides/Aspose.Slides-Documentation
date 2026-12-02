@@ -10,107 +10,122 @@ keywords:
 - добавить линию
 - простая линия
 - настроить линию
-- персонализировать линию
-- стиль пунктирной линии
-- конец стрелки
+- кастомизировать линию
+- стиль штриховки
+- стрелка
 - PowerPoint
 - презентация
 - Android
 - Java
 - Aspose.Slides
-description: "Узнайте, как управлять форматированием линий в презентациях PowerPoint с помощью Aspose.Slides для Android. Откройте свойства, методы и примеры на Java."
+description: "Добавьте горизонтальные линии и стрелки на слайды PowerPoint в Android с помощью Aspose.Slides for Android via Java. Настройте ширину линии, шаблоны штриховки, цвета и наконечники стрелок."
 ---
+## **Обзор**
 
-{{% alert color="primary" %}} 
+Aspose.Slides for Android via Java позволяет рисовать линии на слайдах PowerPoint и форматировать их на Java. Приведённые ниже примеры используют одну и ту же горизонтальную линию, чтобы показать, как задаются её положение и длина, а также как её обводка и стрелки меняют внешний вид.
 
-Aspose.Slides for Android via Java поддерживает добавление различных типов фигур на слайды. В этой теме мы начнём работу с фигурами, добавляя линии на слайды. С помощью Aspose.Slides for Android via Java разработчики могут не только создавать простые линии, но и рисовать на слайдах более сложные линии.
+## **Создать простую линию**
 
-{{% /alert %}} 
+Используйте [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) с [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line), чтобы нарисовать линию на первом слайде. Линия начинается на 50 пунктов от левого края и 150 пунктов от верха. Ширина 300 пунктов и высота ноль заставляют её расширяться горизонтально вправо.
 
-## **Создание простой линии**
-
-Для добавления простой линии на выбранный слайд презентации выполните следующие шаги:
-
-- Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-- Получите ссылку на слайд, используя его Index.
-- Добавьте AutoShape типа Line с помощью метода [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) объекта [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection).
-- Запишите изменённую презентацию в файл PPTX.
-
-В приведённом ниже примере мы добавили линию на первый слайд презентации.
 ```java
-// Создайте экземпляр класса PresentationEx, представляющего файл PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Получите первый слайд
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Добавьте AutoShape типа линия
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Сохраните PPTX на диск
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Создать линию со стрелкой**
 
-## **Создание линии со стрелкой**
+Используйте [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) , чтобы оформить линию и задать её концы независимо. В этом примере короткое овальное маркер указывает левый конец, а длинный треугольный наконечник стрелки указывает вправо. Бордовая обводка шириной 10 пунктов, с толстой полосой между двумя тонкими и повторяющимся шаблоном штрих‑пунктир.
 
-Aspose.Slides for Android via Java также позволяет разработчикам настраивать некоторые свойства линии, чтобы она выглядела более привлекательно. Настроим несколько свойств линии, чтобы она выглядела как стрелка. Выполните следующие шаги:
-
-- Создайте экземпляр класса [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/Presentation).
-- Получите ссылку на слайд, используя его Index.
-- Добавьте AutoShape типа Line с помощью метода [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) объекта [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection).
-- Установите [Line Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineStyle) в один из стилей, предлагаемых Aspose.Slides for Android via Java.
-- Задайте ширину (Width) линии.
-- Установите [Dash Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineDashStyle) линии в один из стилей, предлагаемых Aspose.Slides for Android via Java.
-- Установите [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) и [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength) начальной точки линии.
-- Установите [Arrow Head Style](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadStyle) и [Length](https://reference.aspose.com/slides/androidjava/com.aspose.slides/LineArrowheadLength) конечной точки линии.
-- Запишите изменённую презентацию в файл PPTX.
 ```java
-// Создать экземпляр класса PresentationEx, представляющего файл PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Получить первый слайд
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Добавить AutoShape типа line
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Применить форматирование к линии
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Записать PPTX на диск
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Сравнить ширины наконечников стрелок**
 
-## **FAQ**
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) задаёт толщину линии в пунктах. На каждом конце стиль стрелки определяет форму, длина задаёт её размер вдоль линии, а ширина — её размер поперёк линии. [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) и [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) используют предопределённый относительный размер из [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` или `Wide`. Выберите видимый стиль наконечника на каждом конце, который хотите отформатировать. При значении `None` настройка ширины не оказывает видимого эффекта на этом конце.
 
-**Можно ли преобразовать обычную линию в соединитель, чтобы она «привязывалась» к фигурам?**
+В этом примере рисуются четыре линии по 6 пунктов с треугольными стрелками средней длины. Меняются только ширины наконечников. Последняя линия сочетает узкий начальный наконечник с широким конечным.
 
-Нет. Обычная линия (AutoShape типа Line) автоматически не становится соединителем. Чтобы она привязывалась к фигурам, используйте специальный тип [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) и соответствующие API (/slides/ru/androidjava/connector/) для соединений.
+```java
+import com.aspose.slides.*;
 
-**Что делать, если свойства линии наследуются из темы и сложно определить окончательные значения?**
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-Прочитайте эффективные свойства (/slides/ru/androidjava/shape-effective-properties/) через интерфейсы [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/). Они уже учитывают наследование и стили темы.
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
 
-**Можно ли заблокировать линию от редактирования (перемещения, изменения размеров)?**
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
 
-Да. Фигуры предоставляют [lock objects](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) , позволяющие запрещать операции редактирования.
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Сверху вниз PowerPoint показывает два узких наконечника, два средних, два широких и левый узкий наконечник, сочетанный с правым широким.
+
+![Четыре горизонтальные линии одинаковой толщины с разными ширинами начальных и конечных наконечников стрелок](arrowhead-widths.png)
+
+## **Вопросы и ответы**
+
+**Как сделать так, чтобы линия оставалась привязана к фигурам при их перемещении?**
+
+Используйте [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) и [привязать её концы к фигурам](/slides/ru/androidjava/connector/). Простая линия остаётся на месте, когда фигуры перемещаются.
+
+**Как прочитать форматирование линии, которое PowerPoint отображает, когда линия наследует настройки темы?**
+
+Прочитайте [эффективные свойства](/slides/ru/androidjava/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) предоставляет разрешённые настройки обводки, а [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) предоставляет разрешённые настройки заливки.
+
+**Могу ли я запретить пользователям перемещать или изменять размер линии?**
+
+Да. Используйте [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) , чтобы [заблокировать перемещение, изменение размера или и то, и другое](/slides/ru/androidjava/applying-protection-to-presentation/).

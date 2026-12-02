@@ -1,5 +1,5 @@
 ---
-title: Créer des formes de ligne dans les présentations avec Python
+title: Ajouter des formes de ligne aux présentations en Python
 linktitle: Ligne
 type: docs
 weight: 50
@@ -12,101 +12,104 @@ keywords:
 - configurer la ligne
 - personnaliser la ligne
 - style de tiret
-- tête de flèche
+- pointe de flèche
 - PowerPoint
-- OpenDocument
 - présentation
 - Python
 - Aspose.Slides
-description: "Apprenez à manipuler le formatage des lignes dans les présentations PowerPoint et OpenDocument avec Aspose.Slides pour Python via .NET. Découvrez les propriétés, les méthodes et des exemples."
+description: "Ajoutez des lignes horizontales et des flèches aux diapositives PowerPoint en Python avec Aspose.Slides for Python via .NET. Personnalisez la largeur des lignes, les motifs de tirets, les couleurs et les pointes de flèche."
 ---
+## **Aperçu**
 
-## **Vue d'ensemble**
+Aspose.Slides for Python via .NET vous permet de dessiner des lignes sur des diapositives PowerPoint et de les formater en Python. Les exemples ci‑dessous utilisent la même ligne horizontale pour montrer comment sa position et sa longueur sont définies et comment son contour et ses pointes de flèche modifient son apparence.
 
-Aspose.Slides for Python via .NET prend en charge l'ajout de différents types de formes aux diapositives. Dans ce sujet, nous allons commencer à travailler avec les formes en ajoutant des lignes aux diapositives. Avec Aspose.Slides, les développeurs peuvent non seulement créer des lignes simples, mais aussi dessiner des lignes sophistiquées sur les diapositives.
+## **Créer une ligne simple**
 
-## **Créer des lignes simples**
+Utilisez [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) avec [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) pour dessiner une ligne sur la première diapositive. La ligne commence à 50 points du bord gauche et à 150 points du haut. Une largeur de 300 points et une hauteur de zéro la font s’étendre horizontalement vers la droite.
 
-Utilisez Aspose.Slides pour ajouter une ligne simple à une diapositive en tant que séparateur ou connecteur simple. Pour ajouter une ligne simple à une diapositive sélectionnée dans une présentation, suivez les étapes suivantes :
-
-1. Créez une instance de la classe [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/).
-1. Obtenez une référence à la diapositive par indice.
-1. Ajoutez un [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) de type `LINE` en utilisant la méthode `add_auto_shape` sur l'objet [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/).
-1. Enregistrez la présentation au format PPTX.
-
-Dans l'exemple ci-dessous, une ligne est ajoutée à la première diapositive de la présentation.
-```py
+```python
 import aspose.slides as slides
 
-# Instanciez la classe Presentation.
 with slides.Presentation() as presentation:
-
-    # Obtenez la première diapositive.
     slide = presentation.slides[0]
 
-    # Ajoutez une forme auto de type LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Enregistrez la présentation au format PPTX.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **Créer une ligne en forme de flèche**
 
-## **Créer des lignes en forme de flèche**
+Utilisez [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) pour styliser la ligne et définir ses extrémités indépendamment. Dans cet exemple, un petit ovale marque l’extrémité gauche et une longue pointe de flèche triangulaire indique la direction vers la droite. Le contour bordeaux a une épaisseur de 10 points, avec une bande épaisse entre deux bandes fines et un motif point‑trait répété.
 
-Aspose.Slides vous permet de configurer les propriétés des lignes pour les rendre plus attrayantes visuellement. Ci‑dessous, nous configurons quelques propriétés d’une ligne afin qu’elle ressemble à une flèche. Suivez les étapes suivantes :
-
-1. Créez une instance de la classe [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/).
-1. Obtenez une référence à une diapositive par indice.
-1. Ajoutez un [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) de type `LINE` en utilisant la méthode `add_auto_shape` sur l'objet [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/).
-1. Définissez le [line style](https://reference.aspose.com/slides/python-net/aspose.slides/linestyle/).
-1. Définissez la largeur de la ligne.
-1. Définissez le [dash style](https://reference.aspose.com/slides/python-net/aspose.slides/linedashstyle/) de la ligne.
-1. Définissez le [arrowhead style](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadstyle/) et la longueur pour le point de départ de la ligne.
-1. Définissez le style de tête de flèche et la longueur pour le point d'arrivée de la ligne.
-1. Enregistrez la présentation au format PPTX.
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Instanciez la classe Presentation qui représente le fichier PPTX.
 with slides.Presentation() as presentation:
-    # Obtenez la première diapositive.
     slide = presentation.slides[0]
 
-    # Ajoutez une forme auto de type LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Appliquez le formatage à la ligne.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Enregistrez la présentation au format PPTX.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+## **Comparer les largeurs des pointes de flèche**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) définit l’épaisseur de la ligne en points. À chaque extrémité, le style de la pointe de flèche détermine la forme, la longueur fixe sa taille le long de la ligne et la largeur fixe sa taille perpendiculairement à la ligne. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) et [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) prennent chacun une taille relative prédéfinie dans [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/) : `NARROW`, `MEDIUM` ou `WIDE`. Sélectionnez un style de pointe de flèche visible à chaque extrémité que vous souhaitez formater. Avec `NONE`, le réglage de la largeur n’a aucun effet visible à cette extrémité.
+
+Cet exemple dessine quatre lignes de 6 points avec des pointes de flèche triangulaires de longueur moyenne. Seules les largeurs des pointes varient. La dernière ligne combine une pointe de départ étroite avec une pointe d’arrivée large.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+De haut en bas, PowerPoint montre deux pointes étroites, deux pointes moyennes, deux pointes larges, puis une pointe gauche étroite associée à une pointe droite large.
+
+![Quatre lignes horizontales d’épaisseur égale avec des largeurs de pointes de départ et d’arrivée différentes](arrowhead-widths.png)
 
 ## **FAQ**
 
-**Puis-je convertir une ligne normale en connecteur afin qu'elle s'aligne automatiquement aux formes ?**
+**Comment puis-je faire en sorte qu'une ligne reste attachée aux formes lorsqu'elles se déplacent ?**
 
-Non. Une ligne normale (un [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) de type [LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/)) ne devient pas automatiquement un connecteur. Pour qu'elle s'aligne aux formes, utilisez le type dédié [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) ainsi que les [corresponding APIs](/slides/fr/python-net/connector/) pour les connexions.
+Utilisez un [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) et [attach its endpoints to the shapes](/slides/fr/python-net/connector/). Une ligne simple reste en place lorsque les formes bougent.
 
-**Que faire si les propriétés d’une ligne sont héritées du thème et qu’il est difficile de déterminer les valeurs finales ?**
+**Comment puis‑je lire le formatage de la ligne que PowerPoint affiche lorsqu’une ligne hérite des paramètres du thème ?**
 
-Lisez les [propriétés effectives](/slides/fr/python-net/shape-effective-properties/) via les classes [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) qui tiennent déjà compte de l'héritage et des styles du thème.
+Lisez les [effective properties](/slides/fr/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) vous fournit les paramètres de contour résolus, et [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) vous fournit les paramètres de remplissage résolus.
 
-**Puis-je verrouiller une ligne contre la modification (déplacement, redimensionnement) ?**
+**Puis‑je empêcher les utilisateurs de déplacer ou de redimensionner une ligne ?**
 
-Oui. Les formes offrent des [lock objects](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) qui vous permettent de [disallow editing operations](/slides/fr/python-net/applying-protection-to-presentation/).
+Oui. Utilisez [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) pour [lock movement, resizing, or both](/slides/fr/python-net/applying-protection-to-presentation/).

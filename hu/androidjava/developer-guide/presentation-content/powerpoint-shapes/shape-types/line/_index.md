@@ -1,15 +1,17 @@
 ---
-title: Vonal alakzatok hozzáadása prezentációkhoz Androidon
+title: Vonal alakzatok hozzáadása Androidos prezentációkhoz
 linktitle: Vonal
 type: docs
 weight: 50
-url: /hu/androidjava/Line/
+url: /hu/androidjava/line/
+aliases:
+  - /hu/androidjava/Line/
 keywords:
 - vonal
 - vonal létrehozása
 - vonal hozzáadása
 - egyszerű vonal
-- vonal konfigurálása
+- vonal beállítása
 - vonal testreszabása
 - szaggatott stílus
 - nyílfej
@@ -18,98 +20,114 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Tanulja meg a vonal formázásának manipulálását PowerPoint prezentációkban az Aspose.Slides for Android segítségével. Fedezze fel a tulajdonságokat, metódusokat és Java példákat."
+description: "Vízszintes vonalak és nyilak hozzáadása Androidon futó PowerPoint diákhoz az Aspose.Slides for Android via Java segítségével. Testreszabhatja a vonalvastagságot, a szaggatott mintákat, a színeket és a nyílfejeket."
 ---
 ## **Áttekintés**
 
-Az Aspose.Slides lehetővé teszi, hogy programozott módon vonal alakzatokat adjon hozzá a PowerPoint diákhoz. Ez a cikk bemutatja, hogyan hozhat létre egy egyszerű vonalat, és hogyan testreszabhatja a vonalat úgy, hogy nyílnak nézzen ki.
-
-Megtanulja, hogyan adjon hozzá vonal alakzatot egy diára, hogyan állítsa be a megjelenését, és hogyan mentse a frissített prezentációt. A példák a gyakorlati vonalformázási beállításokra összpontosítanak, mint például a stílus, a szélesség, a szaggatott minta, a nyílfej beállítások és a kitöltőszín.
+Az Aspose.Slides for Android via Java lehetővé teszi, hogy vonalakat rajzoljunk PowerPoint diákra, és formázzuk őket Java‑ban. Az alábbi példák ugyanazt a vízszintes vonalat használják annak bemutatására, hogyan állítható be a pozíciója és hossza, valamint hogyan változtatja meg a vonal megjelenését a vonalstílus és a nyílfejek.
 
 ## **Egyszerű vonal létrehozása**
 
-Ha egy egyszerű sima vonalat szeretne hozzáadni a prezentáció kiválasztott diájához, kövesse az alábbi lépéseket:
-
-- Hozzon létre egy példányt a [Presentation](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/Presentation) osztályból.
-- Szerezze meg egy dia hivatkozását az Index használatával.
-- Adjon hozzá egy vonal típusú AutoShape-et a [addAutoShape](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) metódus használatával, amely a [IShapeCollection](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/IShapeCollection) objektumon keresztül érhető el.
-- Írja a módosított prezentációt PPTX fájlként.
-
-Az alább bemutatott példában egy vonalat adtunk hozzá a prezentáció első diájához.
+Használja az [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) metódust a [ShapeType.Line](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapetype/#Line) értékkel, hogy vonalat rajzoljon az első dián. A vonal 50 ponttal a bal szélről és 150 ponttal a tetejéről kezdődik. 300 pont szélesség és nulla magasság teszi lehetővé, hogy vízszintesen jobbra nyúljon.
 
 ```java
-// Hozzon létre egy PresentationEx osztályt, amely a PPTX fájlt képviseli
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Szerezze meg az első diát
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Adjon hozzá egy line típusú AutoShape-et
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Írja a PPTX fájlt lemezre
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
-## **Nyíl alakú vonal létrehozása**
+## **Nyíllal ellátott vonal létrehozása**
 
-Az Aspose.Slides for Android via Java lehetővé teszi a fejlesztők számára, hogy néhány vonal tulajdonságot konfiguráljanak, hogy vonzóbb legyen. Próbáljunk meg néhány vonaltulajdonságot beállítani, hogy nyílnak tűnjön. Kövesse az alábbi lépéseket:
-
-- Hozzon létre egy példányt a [Presentation](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/Presentation) osztályból.
-- Szerezze meg egy dia hivatkozását az Index használatával.
-- Adjon hozzá egy vonal típusú AutoShape-et a [addAutoShape](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) metódus használatával, amely a [IShapeCollection](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/IShapeCollection) objektumon keresztül érhető el.
-- Állítsa be a [Line Style](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/LineStyle) egyik, az Aspose.Slides for Android via Java által kínált stílusra.
-- Állítsa be a vonal szélességét.
-- Állítsa be a [Dash Style](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/LineDashStyle) vonalat az Aspose.Slides for Android via Java által kínált egyik stílusra.
-- Állítsa be a vonal kezdőpontjának [Arrow Head Style](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/LineArrowheadStyle) és [Length](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/LineArrowheadLength) értékét.
-- Állítsa be a vonal végpontjának [Arrow Head Style](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/LineArrowheadStyle) és [Length](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/LineArrowheadLength) értékét.
-- Írja a módosított prezentációt PPTX fájlként.
+Használja a [getLineFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shape/#getLineFormat--) metódust a vonal stílusának meghatározásához és a végpontjainak független beállításához. Ebben a példában egy rövid ovális jelöli a bal végét, és egy hosszú háromszög alakú nyílfej mutat jobbra. A bordó vonal 10 pont széles, vastag csíkkal két vékony csík között és ismétlődő pont-vonal mintával.
 
 ```java
-// Hozzon létre egy PresentationEx osztályt, amely a PPTX fájlt képviseli
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Szerezze meg az első diát
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Adjon hozzá egy line típusú AutoShape-et
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Alkalmazzon némi formázást a vonalon
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Írja a PPTX fájlt lemezre
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
+
+## **Nyílfej szélességek összehasonlítása**
+
+[setWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setWidth-double-) beállítja a vonal vastagságát pontban. Minden végén a nyílfej stílusa meghatározza a formát, a hossz beállítja a méretét a vonalon, a szélesség a vonalon keresztül mért méretet. A [setBeginArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) és a [setEndArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) egy előre definiált relatív méretet vesz fel a [LineArrowheadWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` vagy `Wide`. Válasszon látható nyílfej stílust minden végén, amelyet formázni szeretne. A `None` esetén a szélesség beállítás nem hat a végre.
+
+Ez a példa négy, 6 pont vastagságú vonalat rajzol közepes hosszú háromszög alakú nyílfejekkel. Csak a nyílfejek szélessége változik. Az utolsó vonal egy keskeny kezdő nyílfejet kombinál egy széles végső nyílfejjel.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
+
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Fentről lefele a PowerPoint két keskeny nyílfejet, két közepes nyílfejet, két széles nyílfejet és egy balra keskeny, jobbra széles nyílfejet jelenít meg.
+
+![Négy egyenlő vastagságú vízszintes vonal különböző kezdő és végnyílfej szélességekkel](arrowhead-widths.png)
 
 ## **GYIK**
 
-**Átalakíthatom-e a szabályos vonalat csatlakozóvá, hogy a „rögzítse” a formákhoz?**
+**Hogyan lehet egy vonalat a formákhoz rögzíteni, amikor azok mozognak?**
 
-Nem. A szabályos vonal (egy [AutoShape](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/autoshape/) típusú [Line](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/shapetype/)) nem válik automatikusan csatlakozóvá. Ahhoz, hogy rögzítve legyen a formákhoz, használja a dedikált [Connector](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/connector/) típust és a [corresponding APIs](/slides/hu/androidjava/connector/) kapcsolatépítéshez.
+Használjon egy [Connector](https://reference.aspose.com/slides/androidjava/com.aspose.slides/connector/) és [csatlakoztassa végpontjait a formákhoz](/slides/hu/androidjava/connector/). Egy egyszerű vonal a formák mozgása közben is a helyén marad.
 
-**Mit tegyek, ha egy vonal tulajdonságai a témából öröklődnek, és nehéz meghatározni a végső értékeket?**
+**Hogyan olvashatom a vonal formázását, amelyet a PowerPoint jelenít meg, amikor a vonal örökli a sablonbeállításokat?**
 
-[Olvassa el a hatékony tulajdonságokat](/slides/hu/androidjava/shape-effective-properties/) a [ILineFormatEffectiveData](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ilinefillformateffectivedata/) interfészeken keresztül – ezek már figyelembe veszik az öröklődést és a téma stílusokat.
+Olvassa el a [hatékony tulajdonságok](/slides/hu/androidjava/shape-effective-properties/). Az [ILineFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/) a feloldott vonalstílus beállításait adja, és az [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinefillformateffectivedata/) a feloldott kitöltési beállításokat adja.
 
-**Zárolhatom-e a vonalat a szerkesztés (mozgatás, átméretezés) ellen?**
+**Megakadályozhatom-e, hogy a felhasználók mozgatják vagy átméretezzék a vonalat?**
 
-Igen. A alakzatok [lock objects](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) biztosítanak, amelyekkel tiltani lehet a szerkesztési műveleteket.
+Igen. Használja a [getAutoShapeLock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/autoshape/#getAutoShapeLock--) a [mozgás, átméretezés vagy mindkettő](/slides/hu/androidjava/applying-protection-to-presentation/) zárolásához.

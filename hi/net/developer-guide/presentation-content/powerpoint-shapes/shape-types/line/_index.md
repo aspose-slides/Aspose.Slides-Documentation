@@ -1,111 +1,124 @@
 ---
-title: .NET में प्रस्तुतियों में रेखा आकृतियों को जोड़ें
-linktitle: रेखा
+title: प्रेजेंटेशन में .NET के साथ लाइन शेप्स जोड़ें
+linktitle: लाइन
 type: docs
 weight: 50
-url: /hi/net/Line/
+url: /hi/net/line/
+aliases:
+  - /hi/net/Line/
 keywords:
-- रेखा
-- रेखा बनाएं
-- रेखा जोड़ें
-- सादी रेखा
-- रेखा कॉन्फ़िगर करें
-- रेखा को अनुकूलित करें
+- लाइन
+- लाइन बनाएं
+- लाइन जोड़ें
+- साधारण लाइन
+- लाइन कॉन्फ़िगर करें
+- लाइन कस्टमाइज़ करें
 - डैश शैली
-- तीर सिर
-- PowerPoint
+- एरोहेड
+- पावरपॉइंट
 - प्रस्तुति
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET के साथ PowerPoint प्रस्तुतियों में रेखा स्वरूपण को संचालित करना सीखें। गुण, मेथड और उदाहरणों का पता लगाएँ।"
+description: "C# के साथ Aspose.Slides for .NET का उपयोग करके PowerPoint स्लाइड्स में क्षैतिज रेखाएँ और तीर जोड़ें। लाइन की चौड़ाई, डैश पैटर्न, रंग और एरोहेड को कस्टमाइज़ करें।"
 ---
-## **परिचय**
+## **अवलोकन**
 
-Aspose.Slides आपको प्रोग्रामेटिक रूप से PowerPoint स्लाइड्स में रेखा आकृतियां जोड़ने की अनुमति देता है। यह लेख दर्शाता है कि कैसे एक साधारण रेखा बनाएं और कैसे एक रेखा को अनुकूलित करें ताकि वह तीर के रूप में दिखे।
-
-आप सीखेंगे कि कैसे एक स्लाइड में रेखा आकृति जोड़ें, उसकी दृश्य उपस्थिति समायोजित करें, और अद्यतन प्रस्तुति को सहेजें। उदाहरण व्यावहारिक रेखा स्वरूपण सेटिंग्स पर केंद्रित हैं, जैसे शैली, चौड़ाई, डैश पैटर्न, एरोहेड विकल्प, और भरने का रंग।
+Aspose.Slides for .NET आपको PowerPoint स्लाइड पर रेखाएँ बनाना और उन्हें C# में फॉर्मेट करना देता है। नीचे दिए गए उदाहरण एक ही क्षैतिज रेखा का उपयोग करके दिखाते हैं कि उसकी स्थिति और लंबाई कैसे सेट की जाती है और उसकी स्ट्रोक और एरोहेड्स उसकी उपस्थिति को कैसे बदलते हैं।
 
 ## **साधारण रेखा बनाएं**
-प्रस्तुति की चयनित स्लाइड में एक सरल साधारण रेखा जोड़ने के लिए, कृपया नीचे दिए गए चरणों का पालन करें:
 
-- एक [Presentation ](https://reference.aspose.com/slides/hi/net/aspose.slides/presentation)class का एक उदाहरण बनाएं।
-- उसके Index का उपयोग करके स्लाइड का संदर्भ प्राप्त करें.
-- Shapes ऑब्जेक्ट द्वारा प्रदर्शित [AddAutoShape](https://reference.aspose.com/slides/hi/net/aspose.slides/ishapecollection/methods/addautoshape/index) मेथड का उपयोग करके Line प्रकार की AutoShape जोड़ें।
-- संशोधित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
+पहली स्लाइड पर रेखा बनाने के लिए [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) को [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) के साथ उपयोग करें। रेखा बाएँ किनारे से 50 पॉइंट और शीर्ष से 150 पॉइंट पर शुरू होती है। 300 पॉइंट की चौड़ाई और शून्य ऊँचाई इसे क्षैतिज रूप से दाएँ विस्तार देती है।
 
-नीचे दिए गए उदाहरण में, हमने प्रस्तुति की पहली स्लाइड में एक रेखा जोड़ी है।
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
-// PPTX फ़ाइल का प्रतिनिधित्व करने वाली PresentationEx क्लास का उदाहरण बनाएं
-using (Presentation pres = new Presentation())
-{
-    // पहली स्लाइड प्राप्त करें
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // लाइन प्रकार की ऑटोशेप जोड़ें
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    //PPTX को डिस्क पर लिखें
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
+## **तीर-आकार वाली रेखा बनाएं**
 
-## **तीर के आकार वाली रेखा बनाएं**
-Aspose.Slides for .NET भी डेवलपर्स को रेखा की कुछ गुणों को कॉन्फ़िगर करने की अनुमति देता है ताकि वह अधिक आकर्षक दिखे। चलिए रेखा को तीर जैसा बनाने के लिए कुछ गुण कॉन्फ़िगर करने की कोशिश करते हैं। इसे करने के लिए कृपया नीचे दिए गए चरणों का पालन करें:
+रेखा को शैली देने और उसके अंत बिंदुओं को स्वतंत्र रूप से सेट करने के लिए [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) का उपयोग करें। इस उदाहरण में, बाएँ छोर को एक छोटा अंडाकार चिह्नित करता है और दाएँ छोर को एक लंबा त्रिकोणीय तीर दर्शाता है। मारून स्ट्रोक की चौड़ाई 10 पॉइंट है, जिसमें दो पतली धारियों के बीच एक मोटी धारी और दोहरावदार डैश-डॉट पैटर्न है।
 
-- एक [Presentation ](https://reference.aspose.com/slides/hi/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/hi/aspose.slides/)[](http://www.aspose.com/api/net/slides/hi/aspose.slides/) का उदाहरण बनाएं।
-- उसके Index का उपयोग करके स्लाइड का संदर्भ प्राप्त करें.
-- Shapes ऑब्जेक्ट द्वारा प्रदर्शित AddAutoShape मेथड का उपयोग करके Line प्रकार की AutoShape जोड़ें।
-- Line Style को Aspose.Slides for .NET द्वारा प्रदान की गई शैलियों में से एक पर सेट करें।
-- रेखा की चौड़ाई सेट करें।
-- रेखा के [Dash Style](https://reference.aspose.com/slides/hi/net/aspose.slides/linedashstyle) को Aspose.Slides for .NET द्वारा प्रदान की गई शैलियों में से एक पर सेट करें।
-- रेखा की प्रारंभ बिंदु के [Arrow Head Style](https://reference.aspose.com/slides/hi/net/aspose.slides/linearrowheadstyle) और लंबाई सेट करें।
-- रेखा के समाप्ति बिंदु के Arrow Head Style और लंबाई सेट करें।
-- संशोधित प्रस्तुति को PPTX फ़ाइल के रूप में लिखें।
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-```c#
-// PPTX फ़ाइल का प्रतिनिधित्व करने वाली PresentationEx क्लास का उदाहरण बनाएं
-using (Presentation pres = new Presentation())
-{
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // पहली स्लाइड प्राप्त करें
-    ISlide sld = pres.Slides[0];
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // लाइन प्रकार की ऑटोशेप जोड़ें
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    // रेखा पर कुछ स्वरूपण लागू करें
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
-
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //PPTX को डिस्क पर लिखें
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
 
-## **FAQ**
+## **एरोहेड चौड़ाइयों की तुलना**
 
-**क्या मैं एक सामान्य रेखा को कनेक्टर में बदल सकता हूँ ताकि वह आकारों से "स्नैप" हो जाए?**
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) रेखा की मोटाई पॉइंट में सेट करता है। प्रत्येक छोर पर, एरोहेड शैली आकार निर्धारित करती है, लंबाई रेखा के साथ इसकी लंबाई सेट करती है, और चौड़ाई रेखा के पार इसकी चौड़ाई सेट करती है। [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) और [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) क्रमशः [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/) से पूर्वनिर्धारित सापेक्ष आकार लेते हैं: `Narrow`, `Medium`, या `Wide`। प्रत्येक छोर पर एक दृश्यमान एरोहेड शैली चुनें जिसे आप फॉर्मेट करना चाहते हैं। `None` के साथ, चौड़ाई सेटिंग का उस छोर पर कोई दृश्य प्रभाव नहीं होता।
 
-नहीं। एक सामान्य रेखा (एक [AutoShape](https://reference.aspose.com/slides/hi/net/aspose.slides/autoshape/) प्रकार की [Line](https://reference.aspose.com/slides/hi/net/aspose.slides/shapetype/)) स्वचालित रूप से कनेक्टर नहीं बनती। इसे आकारों से स्नैप करने के लिए, समर्पित [Connector](https://reference.aspose.com/slides/hi/net/aspose.slides/connector/) प्रकार और कनेक्शनों के लिए [corresponding APIs](/slides/hi/net/connector/) का उपयोग करें।
+यह उदाहरण चार 6- पॉइंट रेखाएँ मध्य-लंबाई त्रिकोणीय एरोहेड्स के साथ बनाता है। केवल एरोहेड की चौड़ाइयाँ बदलती हैं। अंतिम रेखा में एक संकरी प्रारंभिक एरोहेड और एक विस्तृत समाप्ति एरोहेड संयोजित होते हैं।
 
-**यदि रेखा की गुणावली थीम से विरासत में मिली हो और अंतिम मान निर्धारित करना कठिन हो तो मैं क्या करूँ?**
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
 
-[Read the effective properties](/slides/hi/net/shape-effective-properties/) के माध्यम से [ILineFormatEffectiveData](https://reference.aspose.com/slides/hi/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/hi/net/aspose.slides/ilinefillformateffectivedata/) इंटरफ़ेस—ये पहले ही विरासत और थीम शैलियों को ध्यान में रखते हैं।
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-**क्या मैं एक रेखा को संपादन (हिलाने, आकार बदलने) से लॉक कर सकता हूँ?**
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
 
-हाँ। Shapes [lock objects](https://reference.aspose.com/slides/hi/net/aspose.slides/autoshape/autoshapelock/) प्रदान करते हैं जो आपको [disallow editing operations](/slides/hi/net/applying-protection-to-presentation/) करने देते हैं।
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+ऊपर से नीचे की ओर, PowerPoint दो संकरी एरोहेड, दो मध्यम एरोहेड, दो विस्तृत एरोहेड, और एक संकरी बायीं एरोहेड के साथ विस्तृत दायीं एरोहेड दिखाता है।
+
+![समान मोटाई वाली चार क्षैतिज रेखाएँ विभिन्न प्रारम्भ और समाप्ति एरोहेड चौड़ाइयों के साथ](arrowhead-widths.png)
+
+## **अक्सर पूछे जाने वाले प्रश्न**
+
+**मैं कैसे सुनिश्चित करूँ कि रेखा आकारों से जुड़ी रहे जब वे मूव हों?**
+
+एक [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) का उपयोग करें और [उसके अंत बिंदुओं को आकारों से संलग्न करें](/slides/hi/net/connector/)। एक साधारण रेखा आकारों के गति करने पर भी अपनी जगह बनी रहती है।
+
+**मैं कैसे पढ़ सकता हूँ कि PowerPoint रेखा के थीम सेटिंग्स विरासत में लेने पर कौन सा फॉर्मेट दिखाता है?**
+
+[effective properties](/slides/hi/net/shape-effective-properties/) के बारे में पढ़ें। [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) आपको हल किए गए स्ट्रोक सेटिंग्स देता है, और [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) आपको हल किए गए भराव सेटिंग्स देता है।
+
+**क्या मैं उपयोगकर्ताओं को रेखा को स्थानांतरित या आकार बदलने से रोक सकता हूँ?**
+
+हां। [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) का उपयोग करके [गति, आकार परिवर्तन, या दोनों को लॉक करें](/slides/hi/net/applying-protection-to-presentation/)।

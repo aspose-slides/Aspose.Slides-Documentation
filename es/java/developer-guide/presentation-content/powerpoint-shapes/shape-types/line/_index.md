@@ -11,105 +11,120 @@ keywords:
 - línea simple
 - configurar línea
 - personalizar línea
-- estilo de guión
-- cabeza de flecha
+- estilo de guiones
+- punta de flecha
 - PowerPoint
 - presentación
 - Java
 - Aspose.Slides
-description: "Aprenda a manipular el formato de líneas en presentaciones de PowerPoint con Aspose.Slides para Java. Descubra propiedades, métodos y ejemplos."
+description: "Añadir líneas horizontales y flechas a diapositivas de PowerPoint en Java con Aspose.Slides for Java. Personalizar el ancho de la línea, los patrones de guiones, los colores y las puntas de flecha."
 ---
+## **Visión general**
 
-{{% alert color="primary" %}} 
+Aspose.Slides for Java le permite dibujar líneas en diapositivas de PowerPoint y formatearlas en Java. Los ejemplos siguientes utilizan la misma línea horizontal para mostrar cómo se establece su posición y longitud y cómo su trazo y puntas de flecha cambian su apariencia.
 
-Aspose.Slides for Java admite la inserción de diferentes tipos de formas en las diapositivas. En este tema, comenzaremos a trabajar con formas añadiendo líneas a las diapositivas. Con Aspose.Slides for Java, los desarrolladores pueden no solo crear líneas simples, sino también dibujar líneas decorativas en las diapositivas.
+## **Crear una línea simple**
 
-{{% /alert %}} 
+Use [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAutoShape-int-float-float-float-float-) con [ShapeType.Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/#Line) para dibujar una línea en la primera diapositiva. La línea comienza a 50 puntos del borde izquierdo y a 150 puntos de la parte superior. Un ancho de 300 puntos y una altura de cero hacen que se extienda horizontalmente hacia la derecha.
 
-## **Create a Plain Line**
-
-Para agregar una línea simple a una diapositiva seleccionada de la presentación, siga los pasos a continuación:
-
-- Cree una instancia de [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) class.
-- Obtenga la referencia de una diapositiva usando su Index.
-- Añada un AutoShape de tipo Line usando el método [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) expuesto por el objeto [IShapeCollection](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection).
-- Guarde la presentación modificada como un archivo PPTX.
-
-En el ejemplo que se muestra a continuación, hemos añadido una línea a la primera diapositiva de la presentación.
 ```java
-// Instanciar la clase PresentationEx que representa el archivo PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Obtener la primera diapositiva
-    ISlide sld = pres.getSlides().get_Item(0);
-    
-    // Agregar un AutoShape de tipo línea
-    sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
-    
-    // Guardar el PPTX en disco
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Crear una línea con forma de flecha**
 
-## **Create an Arrow-Shaped Line**
+Use [getLineFormat](https://reference.aspose.com/slides/java/com.aspose.slides/shape/#getLineFormat--) para dar estilo a la línea y establecer sus puntos finales de forma independiente. En este ejemplo, un óvalo corto marca el extremo izquierdo y una punta de flecha triangular larga apunta a la derecha. El trazo color granate tiene un grosor de 10 puntos, con una franja gruesa entre dos franjas finas y un patrón de guión-punto repetido.
 
-Aspose.Slides for Java también permite a los desarrolladores configurar algunas propiedades de la línea para que tenga un aspecto más atractivo. Intentemos configurar algunas propiedades de la línea para que parezca una flecha. Siga los pasos a continuación:
-
-- Cree una instancia de [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/Presentation) class.
-- Obtenga la referencia de una diapositiva usando su Index.
-- Añada un AutoShape de tipo Line usando el método [addAutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) expuesto por el objeto [IShapeCollection](https://reference.aspose.com/slides/java/com.aspose.slides/IShapeCollection).
-- Establezca el [Line Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineStyle) a uno de los estilos ofrecidos por Aspose.Slides for Java.
-- Defina el Width de la línea.
-- Establezca el [Dash Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineDashStyle) de la línea a uno de los estilos ofrecidos por Aspose.Slides for Java.
-- Establezca el [Arrow Head Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadStyle) y el [Length](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadLength) del punto de inicio de la línea.
-- Establezca el [Arrow Head Style](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadStyle) y el [Length](https://reference.aspose.com/slides/java/com.aspose.slides/LineArrowheadLength) del punto final de la línea.
-- Guarde la presentación modificada como un archivo PPTX.
 ```java
-// Instanciar la clase PresentationEx que representa el archivo PPTX
-Presentation pres = new Presentation();
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
 try {
-    // Obtener la primera diapositiva
-    ISlide sld = pres.getSlides().get_Item(0);
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-    // Agregar un AutoShape de tipo línea
-    IAutoShape shp = sld.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    IAutoShape arrow = slide.getShapes().addAutoShape(ShapeType.Line, 50, 150, 300, 0);
+    ILineFormat lineFormat = arrow.getLineFormat();
 
-    // Aplicar algo de formato a la línea
-    shp.getLineFormat().setStyle(LineStyle.ThickBetweenThin);
-    shp.getLineFormat().setWidth(10);
+    lineFormat.setStyle(LineStyle.ThickBetweenThin);
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(LineDashStyle.DashDot);
+    lineFormat.getFillFormat().setFillType(FillType.Solid);
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(PresetColor.Maroon);
 
-    shp.getLineFormat().setDashStyle(LineDashStyle.DashDot);
+    lineFormat.setBeginArrowheadStyle(LineArrowheadStyle.Oval);
+    lineFormat.setBeginArrowheadLength(LineArrowheadLength.Short);
+    lineFormat.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+    lineFormat.setEndArrowheadLength(LineArrowheadLength.Long);
 
-    shp.getLineFormat().setBeginArrowheadLength(LineArrowheadLength.Short);
-    shp.getLineFormat().setBeginArrowheadStyle(LineArrowheadStyle.Oval);
-
-    shp.getLineFormat().setEndArrowheadLength(LineArrowheadLength.Long);
-    shp.getLineFormat().setEndArrowheadStyle(LineArrowheadStyle.Triangle);
-
-    shp.getLineFormat().getFillFormat().setFillType(FillType.Solid);
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(new Color(PresetColor.Maroon));
-
-    // Guardar el PPTX en disco
-    pres.save("LineShape.pptx", SaveFormat.Pptx);
+    presentation.save("ArrowLine.pptx", SaveFormat.Pptx);
 } finally {
-    if (pres != null) pres.dispose();
+    presentation.dispose();
 }
 ```
 
+## **Comparar anchos de puntas de flecha**
 
-## **FAQ**
+[setWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setWidth-double-) establece el grosor de la línea en puntos. En cada extremo, el estilo de la punta de flecha determina la forma, la longitud define su tamaño a lo largo de la línea y el ancho define su tamaño transversal. [setBeginArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setBeginArrowheadWidth-byte-) y [setEndArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformat/#setEndArrowheadWidth-byte-) toman cada uno un tamaño relativo predefinido de [LineArrowheadWidth](https://reference.aspose.com/slides/java/com.aspose.slides/linearrowheadwidth/): `Narrow`, `Medium` o `Wide`. Seleccione un estilo de punta de flecha visible en cada extremo que desee formatear. Con `None`, la configuración de ancho no tiene efecto visible en ese extremo.
 
-**Can I convert a regular line into a connector so it "snaps" to shapes?**
+Este ejemplo dibuja cuatro líneas de 6 puntos con puntas de flecha triangulares de longitud media. Sólo cambian los anchos de las puntas de flecha. La última línea combina una punta de flecha inicial estrecha con una punta final ancha.
 
-No. Una línea regular (un [AutoShape](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/) de tipo [Line](https://reference.aspose.com/slides/java/com.aspose.slides/shapetype/)) no se convierte automáticamente en un conector. Para que se ajuste a las formas, utilice el tipo dedicado [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) y las [corresponding APIs](/slides/es/java/connector/) para conexiones.
+```java
+import com.aspose.slides.*;
 
-**What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?**
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
 
-[Read the effective properties](/slides/es/java/shape-effective-properties/) a través de las interfaces [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/); estas ya tienen en cuenta la herencia y los estilos del tema.
+    byte narrow = LineArrowheadWidth.Narrow;
+    byte medium = LineArrowheadWidth.Medium;
+    byte wide = LineArrowheadWidth.Wide;
+    byte[][] widths = { { narrow, narrow }, { medium, medium }, { wide, wide }, { narrow, wide } };
 
-**Can I lock a line against editing (moving, resizing)?**
+    int y = 60;
+    for (byte[] pair : widths) {
+        IAutoShape line = slide.getShapes().addAutoShape(ShapeType.Line, 50, y, 300, 0);
+        ILineFormat format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setEndArrowheadStyle(LineArrowheadStyle.Triangle);
+        format.setBeginArrowheadLength(LineArrowheadLength.Medium);
+        format.setEndArrowheadLength(LineArrowheadLength.Medium);
+        format.setBeginArrowheadWidth(pair[0]);
+        format.setEndArrowheadWidth(pair[1]);
+        y += 50;
+    }
 
-Sí. Las formas proporcionan [lock objects](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) que permiten [disallow editing operations](/slides/es/java/applying-protection-to-presentation/).
+    presentation.save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+De arriba a abajo, PowerPoint muestra dos puntas de flecha estrechas, dos puntas de flecha medianas, dos puntas de flecha anchas y una punta de flecha estrecha izquierda combinada con una punta de flecha ancha derecha.
+
+![Cuatro líneas horizontales de igual grosor con diferentes anchos de puntas de flecha iniciales y finales](arrowhead-widths.png)
+
+## **Preguntas frecuentes**
+
+**¿Cómo puedo hacer que una línea permanezca unida a las formas cuando se mueven?**
+
+Utilice un [Connector](https://reference.aspose.com/slides/java/com.aspose.slides/connector/) y [adjunte sus puntos finales a las formas](/slides/es/java/connector/). Una línea simple permanece en su lugar cuando las formas se mueven.
+
+**¿Cómo puedo leer el formato de línea que PowerPoint muestra cuando una línea hereda la configuración del tema?**
+
+Lea las [propiedades efectivas](/slides/es/java/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilineformateffectivedata/) le proporciona la configuración de trazo resuelta, y [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ilinefillformateffectivedata/) le proporciona la configuración de relleno resuelta.
+
+**¿Puedo evitar que los usuarios muevan o cambien el tamaño de una línea?**
+
+Sí. Utilice [getAutoShapeLock](https://reference.aspose.com/slides/java/com.aspose.slides/autoshape/#getAutoShapeLock--) para [bloquear el movimiento, el cambio de tamaño o ambos](/slides/es/java/applying-protection-to-presentation/).

@@ -9,380 +9,363 @@ keywords:
 - 物件連結與嵌入
 - 新增 OLE
 - 嵌入 OLE
-- 新增 物件
-- 嵌入 物件
-- 新增 檔案
-- 嵌入 檔案
-- 連結 物件
-- 連結 檔案
+- 新增物件
+- 嵌入物件
+- 新增檔案
+- 嵌入檔案
+- 連結物件
+- 連結檔案
 - 變更 OLE
 - OLE 圖示
 - OLE 標題
-- 抽取 OLE
-- 抽取 物件
-- 抽取 檔案
+- 擷取 OLE
+- 擷取物件
+- 擷取檔案
 - PowerPoint
 - 簡報
 - .NET
 - C#
 - Aspose.Slides
-description: "使用 Aspose.Slides for .NET 優化在 PowerPoint 與 OpenDocument 檔案中的 OLE 物件管理。無縫嵌入、更新與匯出 OLE 內容。"
+description: "使用 Aspose.Slides for .NET 在 PowerPoint 簡報中嵌入檔案、連結 Excel 活頁簿、更新 OLE 預覽，並抽取嵌入的檔案。"
 ---
 ## **簡介**
 
-{{% alert color="info" title="Note" %}}
+Object Linking and Embedding (OLE) 允許 PowerPoint 投影片包含在其他應用程式中建立的物件，例如來自 Excel 活頁簿的圖表。嵌入的物件將其資料儲存在簡報中。連結的物件則參照外部檔案。
 
-OLE（Object Linking & Embedding）是 Microsoft 的技術，可讓在一個應用程式中建立的資料與物件，透過連結或嵌入的方式放置到另一個應用程式中。
-
-{{% /alert %}} 
-
-想像在 MS Excel 中建立的圖表，接著將該圖表放入 PowerPoint 投影片中。此 Excel 圖表即視為 OLE 物件。
-
-- OLE 物件可能顯示為圖示。此時，雙擊圖示會在其關聯的應用程式（Excel）中開啟圖表，或會要求您選取要開啟或編輯物件的應用程式。  
-- OLE 物件也可能直接顯示實際內容，例如圖表本身。此時，圖表在 PowerPoint 中被啟動，圖表介面載入，您即可在 PowerPoint 內修改圖表資料。
-
-[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) 允許您將 OLE 物件插入投影片，作為 OLE 物件框架（[OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)）。
+PowerPoint 可以將物件顯示為圖示或顯示其內容的預覽。雙擊物件會在相關應用程式可用時啟動編輯。[Aspose.Slides for .NET](https://products.aspose.com/slides/net/) 會將嵌入和連結的物件皆表示為一個 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/)。
 
 ## **將 OLE 物件框架加入投影片**
 
-假設您已在 Microsoft Excel 中建立圖表，想使用 Aspose.Slides for .NET 將其以 OLE 物件框架的方式嵌入投影片，可依下列步驟操作：
+若要嵌入含圖表的 Excel 活頁簿，請將活頁簿位元組與 `xlsx` 副檔名傳遞給 [OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/)。副檔名用於識別檔案類型，以便 PowerPoint 能選擇相應的應用程式。在此範例中，[AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) 會將活頁簿放置於第一張投影片，並將框架大小調整為覆蓋整張投影片。
 
-1. 建立 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 類別的實例。  
-2. 透過索引取得投影片的參考。  
-3. 將 Excel 檔案讀取為位元組陣列。  
-4. 將 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 加入投影片，並提供位元組陣列及其他 OLE 物件資訊。  
-5. 將已修改的簡報寫出為 PPTX 檔案。
-
-在下方範例中，我們使用 Aspose.Slides for .NET，將 Excel 檔案中的圖表以 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 的形式加入投影片。  
-**注意**，[OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) 建構函式接受可嵌入物件的副檔名作為第二個參數。此副檔名可讓 PowerPoint 正確辨識檔案類型，並選擇正確的應用程式開啟此 OLE 物件。
-
-```csharp 
-using System.Drawing;
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    SizeF slideSize = presentation.SlideSize.Size;
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+var slideSize = presentation.SlideSize.Size;
 
-    // 為 OLE 物件準備資料。
-    byte[] fileData = File.ReadAllBytes("book.xlsx");
-    IOleEmbeddedDataInfo dataInfo = new OleEmbeddedDataInfo(fileData, "xlsx");
+var bytes = File.ReadAllBytes("book.xlsx");
+var data = new OleEmbeddedDataInfo(bytes, "xlsx");
+slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, data);
 
-    // 將 OLE 物件框架新增至投影片。
-    slide.Shapes.AddOleObjectFrame(0, 0, slideSize.Width, slideSize.Height, dataInfo);
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ### **新增連結的 OLE 物件框架**
 
-Aspose.Slides for .NET 允許您新增一個 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe)，不嵌入資料，而僅以檔案連結的方式呈現。
+[AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) 的連結重載接受 OLE 類別識別碼與來源檔案的路徑。此處 `Excel.Sheet.12` 代表 Excel 活頁簿。範例在第一張投影片的左上角 20 點處放置一個 200 × 150 點的框架。活頁簿必須在儲存的路徑仍可存取，PowerPoint 才能開啟它。
 
-以下 C# 程式碼示範如何將帶有連結 Excel 檔案的 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 加入投影片：
-
-```csharp 
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // 新增一個帶有連結 Excel 檔案的 OLE 物件框架。
-    slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", "book.xlsx");
+var workbookPath = Path.GetFullPath("book.xlsx");
+slide.Shapes.AddOleObjectFrame(20, 20, 200, 150, "Excel.Sheet.12", workbookPath);
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **存取 OLE 物件框架**
 
-若 OLE 物件已嵌入投影片，您可以依下列方式輕鬆找到或存取它：
+使用 [EmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/embeddeddata/) 讀取嵌入的 OLE 框架中儲存的檔案。此範例檢查第一張投影片的第一個圖形，當有嵌入資料時列印檔案副檔名與位元組數。
 
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 類別的實例，載入包含嵌入 OLE 物件的簡報。  
-2. 使用索引取得投影片的參考。  
-3. 存取 [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 形狀。  
-   在本範例中，我們使用先前建立的僅在第一張投影片上有一個形狀的 PPTX，然後將該物件 *cast* 為 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe)。這就是要存取的目標 OLE 物件框架。  
-4. 取得 OLE 物件框架後，您即可對其執行任何操作。
-
-以下範例示範如何存取一個 OLE 物件框架（嵌入於投影片的 Excel 圖表）及其檔案資料。
-
-```csharp 
+```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // 取得第一個形狀作為 OLE 物件框架。
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        // 取得嵌入檔案資料。
-        byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-        // 取得嵌入檔案的副檔名。
-        string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-        // ...
-    }
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Embedded file extension: {data.EmbeddedFileExtension}, size: {bytes.Length} bytes.");
 ```
 
 ### **存取連結 OLE 物件框架屬性**
 
-Aspose.Slides 允許您存取連結 OLE 物件框架的屬性。
-
-以下 C# 程式碼示範如何檢查 OLE 物件是否為連結，並取得連結檔案的路徑：
+對於連結的框架，[IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) 為 true，且 [LinkPathLong](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathlong/) 會指出來源檔案。範例列印第一張投影片第一個圖形的儲存路徑。PPT 簡報也可以在 [LinkPathRelative](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/linkpathrelative/) 中存放相對路徑，範例會在有值時列印該路徑。
 
 ```csharp
+using System;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.ppt"))
+using var presentation = new Presentation("sample.ppt");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
+}
 
-    // 取得第一個形狀作為 OLE 物件框架。
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    // 檢查 OLE 物件是否為連結。
-    if (oleFrame != null && oleFrame.IsObjectLink)
-    {
-        // 列印連結檔案的完整路徑。
-        Console.WriteLine("OLE object frame is linked to: " + oleFrame.LinkPathLong);
-
-        // 如有存在，列印連結檔案的相對路徑。
-        // 只有 PPT 簡報會包含相對路徑。
-        if (!string.IsNullOrEmpty(oleFrame.LinkPathRelative))
-        {
-            Console.WriteLine("OLE object frame relative path: " + oleFrame.LinkPathRelative);
-        }
-    }
+Console.WriteLine($"Linked file: {frame.LinkPathLong}");
+if (!string.IsNullOrEmpty(frame.LinkPathRelative))
+{
+    Console.WriteLine($"Relative path: {frame.LinkPathRelative}");
 }
 ```
 
 ## **變更 OLE 物件資料**
 
 {{% alert color="info" title="Note" %}}
-
-本節的程式碼範例使用 [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/)。
-
+此範例使用 [Aspose.Cells for .NET](https://docs.aspose.com/cells/net/) 編輯嵌入的活頁簿。
 {{% /alert %}}
 
-若 OLE 物件已嵌入投影片，您可以依以下步驟存取該物件並修改其資料：
+此範例假設第一張投影片第一個圖形中有一個嵌入的 XLSX 活頁簿。它從記憶體開啟活頁簿，於第一個工作表的 E1:E4 儲存格寫入標籤與三個數值，然後以 XLSX 格式將活頁簿儲回記憶體。[SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) 會取代框架中儲存的資料，使編輯後的儲存格在開啟嵌入的活頁簿時可見。
 
-1. 透過建立 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 類別的實例，載入包含嵌入 OLE 物件的簡報。  
-2. 使用索引取得投影片的參考。  
-3. 存取 [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 形狀。  
-   在本範例中，我們使用先前建立的僅在第一張投影片上有一個形狀的 PPTX，然後將該物件 *cast* 為 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe)。這就是要存取的目標 OLE 物件框架。  
-4. 取得 OLE 物件框架後，您即可對其執行任何操作。  
-5. 建立 `Workbook` 物件並存取 OLE 資料。  
-6. 取得目標 `Worksheet` 並修改資料。  
-7. 將更新後的 `Workbook` 儲存至串流。  
-8. 從串流變更 OLE 物件資料。
-
-以下範例示範如何存取一個 OLE 物件框架（嵌入於投影片的 Excel 圖表），並修改其檔案資料以更新圖表資料。
-
-```csharp 
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-
-    // 取得第一個形狀作為 OLE 物件框架。
-    IOleObjectFrame oleFrame = slide.Shapes[0] as IOleObjectFrame;
-
-    if (oleFrame != null)
-    {
-        using (MemoryStream oleStream = new MemoryStream(oleFrame.EmbeddedData.EmbeddedFileData))
-        {
-            // 以 Workbook 物件讀取 OLE 物件資料。
-            Aspose.Cells.Workbook workbook = new Aspose.Cells.Workbook(oleStream);
-
-            using (MemoryStream newOleStream = new MemoryStream())
-            {
-                // 修改工作簿資料。
-                workbook.Worksheets[0].Cells[0, 4].PutValue("E");
-                workbook.Worksheets[0].Cells[1, 4].PutValue(12);
-                workbook.Worksheets[0].Cells[2, 4].PutValue(14);
-                workbook.Worksheets[0].Cells[3, 4].PutValue(15);
-
-                Aspose.Cells.OoxmlSaveOptions fileOptions = new Aspose.Cells.OoxmlSaveOptions(Aspose.Cells.SaveFormat.Xlsx);
-                workbook.Save(newOleStream, fileOptions);
-
-                // 變更 OLE 框架的物件資料。
-                IOleEmbeddedDataInfo newData = new OleEmbeddedDataInfo(newOleStream.ToArray(), oleFrame.EmbeddedData.EmbeddedFileExtension);
-                oleFrame.SetEmbeddedData(newData);
-            }
-        }
-    }
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+if (!string.Equals(data.EmbeddedFileExtension?.TrimStart('.'), "xlsx", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine("The embedded file is not an XLSX workbook.");
+    return;
+}
+
+using var input = new MemoryStream(bytes);
+using var workbook = new Aspose.Cells.Workbook(input);
+var cells = workbook.Worksheets[0].Cells;
+cells["E1"].PutValue("E");
+cells["E2"].PutValue(12);
+cells["E3"].PutValue(14);
+cells["E4"].PutValue(15);
+
+using var output = new MemoryStream();
+workbook.Save(output, Aspose.Cells.SaveFormat.Xlsx);
+var updatedBytes = output.ToArray();
+var updatedData = new OleEmbeddedDataInfo(updatedBytes, "xlsx");
+frame.SetEmbeddedData(updatedData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **在投影片中嵌入其他檔案類型**
 
-除了 Excel 圖表外，Aspose.Slides for .NET 亦允許您將其他類型的檔案嵌入投影片。例如，您可以將 HTML、PDF 與 ZIP 檔案作為物件插入。當使用者雙擊插入的物件時，會自動在相關程式中開啟，或提示使用者選取適當的程式開啟。
+您也可以嵌入 HTML 文件、PDF 以及 ZIP 壓縮檔。此範例使用 [AddOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addoleobjectframe/) 將 HTML 文件與 ZIP 壓縮檔分別放入第一張投影片的兩個框架中。將 [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) 設為 `true` 後，會以圖示顯示每個檔案，讀者可雙擊圖示在相應的應用程式中開啟。
 
-以下 C# 程式碼示範如何將 HTML 與 ZIP 嵌入投影片：
-
-```c#
+```csharp
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation())
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    byte[] htmlData = File.ReadAllBytes("sample.html");
-    IOleEmbeddedDataInfo htmlDataInfo = new OleEmbeddedDataInfo(htmlData, "html");
-    IOleObjectFrame htmlOleFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlDataInfo);
-    htmlOleFrame.IsObjectIcon = true;
+var htmlBytes = File.ReadAllBytes("sample.html");
+var htmlData = new OleEmbeddedDataInfo(htmlBytes, "html");
+var htmlFrame = slide.Shapes.AddOleObjectFrame(150, 120, 50, 50, htmlData);
+htmlFrame.IsObjectIcon = true;
 
-    byte[] zipData = File.ReadAllBytes("sample.zip");
-    IOleEmbeddedDataInfo zipDataInfo = new OleEmbeddedDataInfo(zipData, "zip");
-    IOleObjectFrame zipOleFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipDataInfo);
-    zipOleFrame.IsObjectIcon = true;
+var zipBytes = File.ReadAllBytes("sample.zip");
+var zipData = new OleEmbeddedDataInfo(zipBytes, "zip");
+var zipFrame = slide.Shapes.AddOleObjectFrame(150, 220, 50, 50, zipData);
+zipFrame.IsObjectIcon = true;
 
-    presentation.Save("output.pptx", SaveFormat.Pptx);
-}
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **設定嵌入物件的檔案類型**
 
-在處理簡報時，您可能需要將舊的 OLE 物件取代為新的，或將不受支援的 OLE 物件換成受支援的。Aspose.Slides for .NET 允許您設定嵌入物件的檔案類型，從而更新 OLE 框架資料或其副檔名。
+[OleEmbeddedDataInfo](https://reference.aspose.com/slides/net/aspose.slides.dom.ole/oleembeddeddatainfo/) 中的副檔名描述提供位元組的格式。如果第一張投影片的第一個圖形已包含副檔名不正確的 ZIP 壓縮檔，請使用 [SetEmbeddedData](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/setembeddeddata/) 來修正其類型。範例列印當前副檔名，並以 `zip` 副檔名儲存相同的壓縮檔位元組。
 
-以下 C# 程式碼示範如何將嵌入 OLE 物件的檔案類型設定為 `zip`：
-
-```c#
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.DOM.Ole;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-    byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-
-    Console.WriteLine($"Current embedded file extension is: {fileExtension}");
-
-    // 將檔案類型變更為 ZIP。
-    oleFrame.SetEmbeddedData(new OleEmbeddedDataInfo(fileData, "zip"));
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var data = frame.EmbeddedData;
+if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
+{
+    Console.WriteLine("The frame contains no embedded file data.");
+    return;
+}
+
+Console.WriteLine($"Current embedded file extension: {data.EmbeddedFileExtension}");
+var archiveData = new OleEmbeddedDataInfo(bytes, "zip");
+frame.SetEmbeddedData(archiveData);
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
 ## **為嵌入物件設定圖示影像與標題**
 
-嵌入 OLE 物件後，系統會自動加入包含圖示影像的預覽。此預覽即是使用者在存取或開啟 OLE 物件前所看到的畫面。如果您想使用特定的影像與文字作為預覽元素，可透過 Aspose.Slides for .NET 設定圖示影像與標題。
+若要自訂嵌入物件的圖示，請將簡報影像集合中的影像指定給 [SubstitutePictureFormat](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepictureformat/)，並使用 [SubstitutePictureTitle](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/substitutepicturetitle/) 設定說明文字。範例使用第一張投影片第一個圖形的 PNG 影像，並啟用 [IsObjectIcon](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjecticon/) 以顯示圖示與說明。
 
-以下 C# 程式碼示範如何為嵌入物件設定圖示影像與標題：
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || frame.IsObjectLink)
 {
-    ISlide slide = presentation.Slides[0];
-    IOleObjectFrame oleFrame = (IOleObjectFrame)slide.Shapes[0];
-
-    // 將影像新增至簡報資源中。
-    byte[] imageData = File.ReadAllBytes("image.png");
-    IPPImage oleImage = presentation.Images.AddImage(imageData);
-
-    // 設定 OLE 預覽的標題與影像。
-    oleFrame.SubstitutePictureTitle = "My title";
-    oleFrame.SubstitutePictureFormat.Picture.Image = oleImage;
-    oleFrame.IsObjectIcon = true;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not an embedded OLE object.");
+    return;
 }
+
+var imageBytes = File.ReadAllBytes("image.png");
+var iconImage = presentation.Images.AddImage(imageBytes);
+frame.IsObjectIcon = true;
+frame.SubstitutePictureFormat.Picture.Image = iconImage;
+frame.SubstitutePictureTitle = "Embedded workbook";
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **防止 OLE 物件框架被調整大小與重新定位**
+## **防止 OLE 物件框架被調整大小或重新定位**
 
-當您將連結的 OLE 物件加入簡報投影片後，於 PowerPoint 開啟簡報時可能會看到訊息要求更新連結。點選「更新連結」按鈕可能會因 PowerPoint 從連結 OLE 物件更新資料並重新整理預覽，而改變 OLE 物件框架的大小與位置。若要防止 PowerPoint 提示更新物件資料，請將 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/) 介面的 `UpdateAutomatic` 屬性設定為 `false`：
+當 PowerPoint 重新整理連結物件的預覽時，框架可能會移動或改變大小。將 [UpdateAutomatic](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/updateautomatic/) 設為 `false`，即可要求手動更新該連結。範例在第一張投影片的第一個圖形為連結 OLE 框架時套用此設定。
 
-```cs
+```csharp
+using System;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
+
+if (shapes.Count == 0 || shapes[0] is not IOleObjectFrame frame || !frame.IsObjectLink)
 {
-    IOleObjectFrame oleFrame = (IOleObjectFrame)presentation.Slides[0].Shapes[0];
-
-    // 在 PowerPoint 更新連結時，保持 OLE 物件框架的大小與位置。
-    oleFrame.UpdateAutomatic = false;
-
-    presentation.Save("output.pptx", SaveFormat.Pptx);
+    Console.WriteLine("The first shape is not a linked OLE object.");
+    return;
 }
+
+frame.UpdateAutomatic = false;
+
+presentation.Save("output.pptx", SaveFormat.Pptx);
 ```
 
-## **擷取嵌入檔案**
+## **抽取嵌入檔案**
 
-Aspose.Slides for .NET 允許您依以下方式擷取投影片中作為 OLE 物件嵌入的檔案：
+讀取 [EmbeddedFileData](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfiledata/) 可抽取原始位元組，並使用 [EmbeddedFileExtension](https://reference.aspose.com/slides/net/aspose.slides/ioleembeddeddatainfo/embeddedfileextension/) 取得輸出檔名。此範例掃描第一張投影片的最上層圖形，跳過連結物件，將每個嵌入檔案寫入當前目錄。圖形索引用於區分具有相同副檔名的檔案。
 
-1. 建立包含欲擷取 OLE 物件的 [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation) 類別實例。  
-2. 迭代簡報中的所有形狀，存取 [OLEObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe) 形狀。  
-3. 從 OLE 物件框架取得嵌入檔案的資料，並寫入磁碟。
-
-以下 C# 程式碼示範如何將投影片中嵌入的檔案作為 OLE 物件擷取：
-
-```c#
+```csharp
+using System;
+using System.IO;
 using Aspose.Slides;
 
-using (Presentation presentation = new Presentation("sample.pptx"))
-{
-    ISlide slide = presentation.Slides[0];
+using var presentation = new Presentation("sample.pptx");
+var shapes = presentation.Slides[0].Shapes;
 
-    for (int index = 0; index < slide.Shapes.Count; index++)
+var extracted = 0;
+for (var index = 0; index < shapes.Count; index++)
+{
+    if (shapes[index] is not IOleObjectFrame frame || frame.IsObjectLink)
+        continue;
+
+    var data = frame.EmbeddedData;
+    if (data?.EmbeddedFileData is not { Length: > 0 } bytes)
     {
-        IShape shape = slide.Shapes[index];
-        IOleObjectFrame oleFrame = shape as IOleObjectFrame;
+        Console.WriteLine($"Shape {index} contains no embedded file data.");
+        continue;
+    }
 
-        if (oleFrame != null)
+    var extension = data.EmbeddedFileExtension?.TrimStart('.');
+    var path = Path.ChangeExtension($"OLE_object_{index}", extension);
+    File.WriteAllBytes(path, bytes);
+    extracted++;
+}
+
+Console.WriteLine($"Extracted {extracted} embedded files.");
+```
+
+## **列出嵌入與連結的 OLE 物件**
+
+[ObjectProgId](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/objectprogid/) 屬性辨識與應用程式相關聯的 OLE 物件類型。例如，`Word.Document.12` 代表 Word 文件。嵌入檔案的副檔名則是另一個獨立的值。僅靠 ProgID 無法確認儲存資料的格式或有效性。
+
+範例會掃描 `sample.pptx` 中的每張投影片，並透過 [IGroupShape.Shapes](https://reference.aspose.com/slides/net/aspose.slides/igroupshape/shapes/) 進入巢狀群組。對於每個 [IOleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/)，它會列印投影片編號、[shape name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/)、[IsObjectLink](https://reference.aspose.com/slides/net/aspose.slides/ioleobjectframe/isobjectlink/) 以及原始 ProgID。未知的 ProgID 會如實顯示，若 ProgID 為空則最後一欄留白。此範例僅讀取中繼資料，並未抽取、開啟或啟動 OLE 內容。
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation("sample.pptx");
+
+Console.WriteLine("Slide | Shape | IsObjectLink | ObjectProgId");
+foreach (var slide in presentation.Slides)
+{
+    ReportObjects(slide.Shapes, slide.SlideNumber);
+}
+
+static void ReportObjects(IShapeCollection shapes, int slideNumber)
+{
+    foreach (var shape in shapes)
+    {
+        if (shape is IOleObjectFrame frame)
         {
-            byte[] fileData = oleFrame.EmbeddedData.EmbeddedFileData;
-            string fileExtension = oleFrame.EmbeddedData.EmbeddedFileExtension;
-
-            string filePath = $"OLE_object_{index}{fileExtension}";
-            File.WriteAllBytes(filePath, fileData);
+            Console.WriteLine($"{slideNumber} | {shape.Name} | {frame.IsObjectLink} | {frame.ObjectProgId}");
+        }
+        else if (shape is IGroupShape group)
+        {
+            ReportObjects(group.Shapes, slideNumber);
         }
     }
 }
 ```
 
-## **常見問答**
+## **常見問題**
 
-**在將投影片匯出為 PDF/圖片時，會渲染 OLE 內容嗎？**
+**匯出 OLE 物件為 PDF 或影像時會顯示什麼？**  
+匯出結果會顯示投影片上可見的圖示或預覽影像。若要控制其外觀，請在匯出前設定自訂預覽。若要將嵌入檔案作為 PDF 附件包含，請啟用 [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/)。此選項預設為停用。參閱 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
 
-會渲染投影片上可見的部分——圖示/替代影像（預覽）。「即時」的 OLE 內容在渲染過程中不會被執行。如有需要，可自行設定預覽影像，以確保匯出 PDF 時的外觀符合預期。
+**如何防止在 PowerPoint 中意外更改 OLE 框架？**  
+套用 [shape-level locks](/slides/zh-hant/net/applying-protection-to-presentation/) 以限制移動或調整大小等操作。
 
-若同時希望將嵌入檔案作為 PDF 附件保留，請將 [PdfOptions.IncludeOleData](https://reference.aspose.com/slides/net/aspose.slides.export/pdfoptions/includeoledata/) 設為 `true`。此選項預設為關閉。相關範例與檢查附件的說明請參考 [Preserve Embedded OLE Files as PDF Attachments](/slides/zh-hant/net/convert-powerpoint-to-pdf/#preserve-embedded-ole-files-as-pdf-attachments)。
+**為什麼在開啟簡報時連結的 Excel 物件會移動或改變大小？**  
+PowerPoint 可能會使用連結工作表範圍的尺寸重新整理預覽。若要保持尺寸一致，請將框架套合至範圍，或將範圍縮放至固定框架，並提供相符的預覽。請參考 [Working Solution for Worksheet Resizing](/slides/zh-hant/net/working-solution-for-worksheet-resizing/)。
 
-**如何在投影片上鎖定 OLE 物件，使使用者無法在 PowerPoint 中移動或編輯？**
-
-鎖定形狀：Aspose.Slides 提供[形狀層級的鎖定](/slides/zh-hant/net/applying-protection-to-presentation/)。這不是加密，但可有效防止意外的編輯與移動。
-
-**為何連結的 Excel 物件在開啟簡報時會「跳動」或改變大小？**
-
-PowerPoint 可能會重新整理連結 OLE 的預覽。若需穩定外觀，請遵循[Worksheet Resizing 的工作解決方案](/slides/zh-hant/net/working-solution-for-worksheet-resizing/)——將框架調整至與範圍相符，或將範圍縮放至固定框架並設定適當的替代影像。
-
-**在 PPTX 格式中，連結 OLE 物件的相對路徑會被保留嗎？**
-
-在 PPTX 中不會保留「相對路徑」資訊——僅有完整路徑。相對路徑僅出現在較舊的 PPT 格式。為了可移植性，建議使用可靠的絕對路徑/可存取的 URI 或直接嵌入。
+**PPTX 簡報能否為連結的 OLE 物件儲存相對路徑？**  
+相對路徑僅在舊版 PPT 格式中支援。對於 PPTX，請使用收件者可存取的完整路徑，或將檔案嵌入簡報中。
