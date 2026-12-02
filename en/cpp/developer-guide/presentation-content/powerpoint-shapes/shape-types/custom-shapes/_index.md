@@ -419,6 +419,10 @@ Path 0, segment 3: Close no coordinates
 
 ![PowerPoint shape with a straight top edge, a curved edge from the upper right to the lower left, and a straight left edge](contour.png)
 
+### Cloud Preset Shape Path Data
+
+When extracting the geometry of a **Cloud** preset shape, earlier versions of Aspose.Slides for C++ returned incorrect arc path data for shapes with rectangular dimensions. The issue is resolved in version 26.11. Using Aspose.Slides for C++ 26.11 or later returns path data that follows the ECMA-376 standard for both square and rectangular Cloud shapes. Upgrade the library to obtain correct path data.
+
 ## **Extract and Inspect Shape Elements**
 
 Use [IGeometryShape::CreateShapeElements](https://reference.aspose.com/slides/cpp/aspose.slides/igeometryshape/createshapeelements/) to inspect an existing shape as elements containing path points and point types. Cast each returned [IShapeElement](https://reference.aspose.com/slides/cpp/aspose.slides/ishapeelement/) to [ShapeElement](https://reference.aspose.com/slides/cpp/aspose.slides/shapeelement/) to read the arrays returned by [get_PathPoints](https://reference.aspose.com/slides/cpp/aspose.slides/shapeelement/get_pathpoints/) and [get_PathTypes](https://reference.aspose.com/slides/cpp/aspose.slides/shapeelement/get_pathtypes/). This representation is useful for contour analysis or passing geometry to custom drawing tools.
