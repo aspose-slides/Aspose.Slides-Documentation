@@ -379,6 +379,10 @@ The replacement created for an empty placeholder is a local picture frame, not a
 
 For image transparency, cropping, and other picture-specific effects, see [Manage Picture Frames](/slides/cpp/picture-frame/). Those operations belong to the picture frame or picture fill, not to placeholder metadata.
 
+### Clone a Placeholder Shape
+
+Cloning a placeholder shape (for example, using `IShape::Clone()`) can cause the placeholder’s image and any custom geometry defined in the layout to be lost when the shape is rendered to PNG, resulting in an empty image. This behavior has been fixed in later releases of Aspose.Slides for C++. To ensure the image and geometry are retained, upgrade to a version that includes the fix or avoid cloning placeholder shapes and work with the original placeholder instead.
+
 ## **Work with Chart and Content Placeholders**
 
 A populated chart placeholder can be represented by an [IChart](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/). This example finds such a chart by both placeholder type and runtime interface, changes its title, and saves the file:
