@@ -1,5 +1,5 @@
 ---
-title: Create Line Shapes in Presentations with Python
+title: Add Line Shapes to Presentations in Python
 linktitle: Line
 type: docs
 weight: 50
@@ -12,101 +12,105 @@ keywords:
 - configure line
 - customize line
 - dash style
-- arrow head
+- arrowhead
 - PowerPoint
-- OpenDocument
 - presentation
 - Python
 - Aspose.Slides
-description: "Learn to manipulate line formatting in PowerPoint and OpenDocument presentations with Aspose.Slides for Python via .NET. Discover properties, methods, and examples."
+description: "Add horizontal lines and arrows to PowerPoint slides in Python with Aspose.Slides for Python via .NET. Customize line width, dash patterns, colors, and arrowheads."
 ---
 
 ## **Overview**
 
-Aspose.Slides for Python via .NET supports adding different kinds of shapes to the slides. In this topic, we will start working with shapes by adding lines to the slides. Using Aspose.Slides, developers can not only create simple lines , but some fancy lines can also be drawn on the slides.
+Aspose.Slides for Python via .NET lets you draw lines on PowerPoint slides and format them in Python. The examples below use the same horizontal line to show how its position and length are set and how its stroke and arrowheads change its appearance.
 
-## **Create Plain Lines**
+## **Create a Plain Line**
 
-Use Aspose.Slides to add a plain line to a slide as a simple separator or connector. To add a plain line to a selected slide in a presentation, follow these steps:
+Use [add_auto_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_auto_shape/) with [ShapeType.LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
-1. Create an instance of the [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) class.
-1. Get a reference to the slide by index.
-1. Add an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) of type `LINE` using the `add_auto_shape` method on the [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/) object.
-1. Save the presentation as a PPTX file.
-
-In the example below, a line is added to the first slide of the presentation.
-
-```py
+```python
 import aspose.slides as slides
 
-# Instantiate the Presentation class.
 with slides.Presentation() as presentation:
-
-    # Get the first slide.
     slide = presentation.slides[0]
 
-    # Add an auto shape of type LINE.
     slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
 
-    # Save the presentation as a PPTX file.
-    presentation.save("line_shape.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("PlainLine.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Create Arrow-Shaped Lines**
+## **Create an Arrow-Shaped Line**
 
-Aspose.Slides lets you configure line properties to make them more visually appealing. Below, we configure a few properties of a line to make it look like an arrow. Follow these steps:
+Use [line_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/line_format/) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash-dot pattern.
 
-1. Create an instance of the [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) class.
-1. Get a reference to a slide by index.
-1. Add an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) of type `LINE` using the `add_auto_shape` method on the [ShapeCollection](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/) object.
-1. Set the [line style](https://reference.aspose.com/slides/python-net/aspose.slides/linestyle/).
-1. Set the line width.
-1. Set the line’s [dash style](https://reference.aspose.com/slides/python-net/aspose.slides/linedashstyle/).
-1. Set the [arrowhead style](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadstyle/) and length for the line’s start point.
-1. Set the arrowhead style and length for the line’s end point.
-1. Save the presentation as a PPTX file.
-
-```py
+```python
 import aspose.slides as slides
-import aspose.pydrawing as draw
 
-# Instantiate the Presentation class that represents the PPTX file.
 with slides.Presentation() as presentation:
-    # Get the first slide.
     slide = presentation.slides[0]
 
-    # Add an auto shape of type LINE.
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    arrow = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, 150, 300, 0)
+    line_format = arrow.line_format
 
-    # Apply formatting to the line.
-    shape.line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
-    shape.line_format.width = 10
+    line_format.style = slides.LineStyle.THICK_BETWEEN_THIN
+    line_format.width = 10
+    line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.fill_format.fill_type = slides.FillType.SOLID
+    line_format.fill_format.solid_fill_color.color = "Maroon"
 
-    shape.line_format.dash_style = slides.LineDashStyle.DASH_DOT
+    line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
+    line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
+    line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+    line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
 
-    shape.line_format.begin_arrowhead_length = slides.LineArrowheadLength.SHORT
-    shape.line_format.begin_arrowhead_style = slides.LineArrowheadStyle.OVAL
-
-    shape.line_format.end_arrowhead_length = slides.LineArrowheadLength.LONG
-    shape.line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
-
-    shape.line_format.fill_format.fill_type = slides.FillType.SOLID
-    shape.line_format.fill_format.solid_fill_color.color = draw.Color.maroon
-
-    # Save the presentation as a PPTX file.
-    presentation.save("line_shape_2.pptx", slides.export.SaveFormat.PPTX)
+    presentation.save("ArrowLine.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+## **Compare Arrowhead Widths**
+
+[width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/width/) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [begin_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/begin_arrowhead_width/) and [end_arrowhead_width](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/end_arrowhead_width/) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/python-net/aspose.slides/linearrowheadwidth/): `NARROW`, `MEDIUM`, or `WIDE`. Select a visible arrowhead style at each end you want to format. With `NONE`, the width setting has no visible effect at that end.
+
+This example draws four 6-point lines with medium-length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    narrow = slides.LineArrowheadWidth.NARROW
+    medium = slides.LineArrowheadWidth.MEDIUM
+    wide = slides.LineArrowheadWidth.WIDE
+    widths = [(narrow, narrow), (medium, medium), (wide, wide), (narrow, wide)]
+
+    y = 60
+    for start_width, end_width in widths:
+        line = slide.shapes.add_auto_shape(slides.ShapeType.LINE, 50, y, 300, 0)
+        line_format = line.line_format
+        line_format.width = 6
+        line_format.begin_arrowhead_style = line_format.end_arrowhead_style = slides.LineArrowheadStyle.TRIANGLE
+        line_format.begin_arrowhead_length = line_format.end_arrowhead_length = slides.LineArrowheadLength.MEDIUM
+        line_format.begin_arrowhead_width = start_width
+        line_format.end_arrowhead_width = end_width
+        y += 50
+
+    presentation.save("ArrowheadWidths.pptx", slides.export.SaveFormat.PPTX)
+```
+
+From top to bottom, PowerPoint shows two narrow arrowheads, two medium arrowheads, two wide arrowheads, and a narrow left arrowhead paired with a wide right arrowhead.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
 
 ## **FAQ**
 
-### Can I convert a regular line into a connector so it "snaps" to shapes?
+**How can I make a line stay attached to shapes when they move?**
 
-No. A regular line (an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) of type [LINE](https://reference.aspose.com/slides/python-net/aspose.slides/shapetype/)) does not automatically become a connector. To make it snap to shapes, use the dedicated [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) type and the [corresponding APIs](/slides/python-net/connector/) for connections.
+Use a [Connector](https://reference.aspose.com/slides/python-net/aspose.slides/connector/) and [attach its endpoints to the shapes](/slides/python-net/connector/). A plain line stays in place when the shapes move.
 
-### What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?
+**How can I read the line formatting that PowerPoint displays when a line inherits theme settings?**
 
-[Read the effective properties](/slides/python-net/shape-effective-properties/) through the [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) classes—these already account for inheritance and theme styles.
+Read the [effective properties](/slides/python-net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/) gives you the resolved stroke settings, and [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ilinefillformateffectivedata/) gives you the resolved fill settings.
 
-### Can I lock a line against editing (moving, resizing)?
+**Can I prevent users from moving or resizing a line?**
 
-Yes. Shapes provide [lock objects](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) that let you [disallow editing operations](/slides/python-net/applying-protection-to-presentation/).
+Yes. Use [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) to [lock movement, resizing, or both](/slides/python-net/applying-protection-to-presentation/).
