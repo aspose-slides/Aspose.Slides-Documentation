@@ -85,6 +85,14 @@ using var presentation = new Presentation("encrypted-pres.pptx", loadOptions);
 // Work with the decrypted presentation.
 ```
 
+### **Load an Encrypted Presentation - Stream Limitation**
+
+> **Note:** Loading a password-protected presentation directly from a `MemoryStream` using the constructor `new Presentation(stream, new LoadOptions { Password = "..." })` can throw `System.ArgumentOutOfRangeException`. This occurs because the stream-based loading does not handle encrypted packages correctly.
+>
+> **Workaround:** If the presentation file exists on disk, load it with a `FileStream` instead of a `MemoryStream`.
+>
+> If you only have the presentation bytes, write them to a temporary file, open the file with `File.OpenRead`, load the presentation, and delete the temporary file after disposing of both the presentation and the stream.
+
 ## **Remove Encryption from a Presentation**
 
 Load the presentation with its opening password, call [IProtectionManager.RemoveEncryption](https://reference.aspose.com/slides/net/aspose.slides/iprotectionmanager/removeencryption/), and save the result. The saved presentation can then be loaded without a password.
