@@ -12,108 +12,112 @@ keywords:
 - configure line
 - customize line
 - dash style
-- arrow head
+- arrowhead
 - PowerPoint
 - presentation
 - .NET
 - C#
 - Aspose.Slides
-description: "Learn to manipulate line formatting in PowerPoint presentations with Aspose.Slides for .NET. Discover properties, methods, and examples."
+description: "Add horizontal lines and arrows to PowerPoint slides in C# with Aspose.Slides for .NET. Customize line width, dash patterns, colors, and arrowheads."
 ---
 
 ## **Overview**
 
-Aspose.Slides allows you to add line shapes to PowerPoint slides programmatically. This article shows how to create a simple line and how to customize a line so it appears as an arrow.
-
-You will learn how to add a line shape to a slide, adjust its visual appearance, and save the updated presentation. The examples focus on practical line formatting settings such as style, width, dash pattern, arrowhead options, and fill color.
+Aspose.Slides for .NET lets you draw lines on PowerPoint slides and format them in C#. The examples below use the same horizontal line to show how its position and length are set and how its stroke and arrowheads change its appearance.
 
 ## **Create a Plain Line**
-To add a simple plain line to a selected slide of the presentation, please follow the steps below:
 
-- Create an instance of [Presentation ](https://reference.aspose.com/slides/net/aspose.slides/presentation)class.
-- Obtain the reference of a slide by using its Index.
-- Add an AutoShape of Line type using [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/methods/addautoshape/index) method exposed by Shapes object.
-- Write the modified presentation as a PPTX file.
+Use [AddAutoShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addautoshape/) with [ShapeType.Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
-In the example given below, we have added a line to the first slide of the presentation.
-
-```c#
+```csharp
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-// Instantiate PresentationEx class that represents the PPTX file
-using (Presentation pres = new Presentation())
-{
-    // Get the first slide
-    ISlide sld = pres.Slides[0];
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Add an autoshape of type line
-    sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
 
-    //Write the PPTX to Disk
-    pres.Save("LineShape1_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("PlainLine.pptx", SaveFormat.Pptx);
 ```
 
-
 ## **Create an Arrow-Shaped Line**
-Aspose.Slides for .NET also allows developers to configure some properties of the line to make it look more appealing. Let's try to configure few properties of a line to make it look like an arrow. Please follow the steps below to do so:
 
-- Create an instance of [Presentation ](https://reference.aspose.com/slides/net/aspose.slides/presentation)class[](http://www.aspose.com/api/net/slides/aspose.slides/)[](http://www.aspose.com/api/net/slides/aspose.slides/).
-- Obtain the reference of a slide by using its Index.
-- Add an AutoShape of Line type using AddAutoShape method exposed by Shapes object.
-- Set the Line Style to one of the styles as offered by Aspose.Slides for .NET.
-- Set the Width of the line.
-- Set the [Dash Style](https://reference.aspose.com/slides/net/aspose.slides/linedashstyle) of the line to one of the styles offered by Aspose.Slides for .NET.
-- Set the [Arrow Head Style](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadstyle) and Length of the start point of the line.
-- Set the Arrow Head Style and Length of the end point of the line.
-- Write the modified presentation as a PPTX file.
+Use [LineFormat](https://reference.aspose.com/slides/net/aspose.slides/shape/lineformat/) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash-dot pattern.
 
-```c#
+```csharp
 using System.Drawing;
 using Aspose.Slides;
 using Aspose.Slides.Export;
 
-// Instantiate PresentationEx class that represents the PPTX file
-using (Presentation pres = new Presentation())
-{
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
 
-    // Get the first slide
-    ISlide sld = pres.Slides[0];
+var arrow = slide.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+var lineFormat = arrow.LineFormat;
 
-    // Add an autoshape of type line
-    IAutoShape shp = sld.Shapes.AddAutoShape(ShapeType.Line, 50, 150, 300, 0);
+lineFormat.Style = LineStyle.ThickBetweenThin;
+lineFormat.Width = 10;
+lineFormat.DashStyle = LineDashStyle.DashDot;
+lineFormat.FillFormat.FillType = FillType.Solid;
+lineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
 
-    // Apply some formatting on the line
-    shp.LineFormat.Style = LineStyle.ThickBetweenThin;
-    shp.LineFormat.Width = 10;
+lineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
+lineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
+lineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+lineFormat.EndArrowheadLength = LineArrowheadLength.Long;
 
-    shp.LineFormat.DashStyle = LineDashStyle.DashDot;
-
-    shp.LineFormat.BeginArrowheadLength = LineArrowheadLength.Short;
-    shp.LineFormat.BeginArrowheadStyle = LineArrowheadStyle.Oval;
-
-    shp.LineFormat.EndArrowheadLength = LineArrowheadLength.Long;
-    shp.LineFormat.EndArrowheadStyle = LineArrowheadStyle.Triangle;
-
-    shp.LineFormat.FillFormat.FillType = FillType.Solid;
-    shp.LineFormat.FillFormat.SolidFillColor.Color = Color.Maroon;
-
-    //Write the PPTX to Disk
-    pres.Save("LineShape2_out.pptx", SaveFormat.Pptx);
-}
+presentation.Save("ArrowLine.pptx", SaveFormat.Pptx);
 ```
+
+## **Compare Arrowhead Widths**
+
+[Width](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/width/) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [BeginArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/beginarrowheadwidth/) and [EndArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/endarrowheadwidth/) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/net/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Select a visible arrowhead style at each end you want to format. With `None`, the width setting has no visible effect at that end.
+
+This example draws four 6-point lines with medium-length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var narrow = LineArrowheadWidth.Narrow;
+var medium = LineArrowheadWidth.Medium;
+var wide = LineArrowheadWidth.Wide;
+var widths = new[] { (narrow, narrow), (medium, medium), (wide, wide), (narrow, wide) };
+
+var y = 60;
+foreach (var (startWidth, endWidth) in widths)
+{
+    var line = slide.Shapes.AddAutoShape(ShapeType.Line, 50, y, 300, 0);
+    var format = line.LineFormat;
+    format.Width = 6;
+    format.BeginArrowheadStyle = format.EndArrowheadStyle = LineArrowheadStyle.Triangle;
+    format.BeginArrowheadLength = format.EndArrowheadLength = LineArrowheadLength.Medium;
+    format.BeginArrowheadWidth = startWidth;
+    format.EndArrowheadWidth = endWidth;
+    y += 50;
+}
+
+presentation.Save("ArrowheadWidths.pptx", SaveFormat.Pptx);
+```
+
+From top to bottom, PowerPoint shows two narrow arrowheads, two medium arrowheads, two wide arrowheads, and a narrow left arrowhead paired with a wide right arrowhead.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
 
 ## **FAQ**
 
-### Can I convert a regular line into a connector so it "snaps" to shapes?
+**How can I make a line stay attached to shapes when they move?**
 
-No. A regular line (an [AutoShape](https://reference.aspose.com/slides/net/aspose.slides/autoshape/) of type [Line](https://reference.aspose.com/slides/net/aspose.slides/shapetype/)) does not automatically become a connector. To make it snap to shapes, use the dedicated [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) type and the [corresponding APIs](/slides/net/connector/) for connections.
+Use a [Connector](https://reference.aspose.com/slides/net/aspose.slides/connector/) and [attach its endpoints to the shapes](/slides/net/connector/). A plain line stays in place when the shapes move.
 
-### What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?
+**How can I read the line formatting that PowerPoint displays when a line inherits theme settings?**
 
-[Read the effective properties](/slides/net/shape-effective-properties/) through the [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/)/[ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) interfaces—these already account for inheritance and theme styles.
+Read the [effective properties](/slides/net/shape-effective-properties/). [ILineFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/) gives you the resolved stroke settings, and [ILineFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ilinefillformateffectivedata/) gives you the resolved fill settings.
 
-### Can I lock a line against editing (moving, resizing)?
+**Can I prevent users from moving or resizing a line?**
 
-Yes. Shapes provide [lock objects](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) that let you [disallow editing operations](/slides/net/applying-protection-to-presentation/).
+Yes. Use [AutoShapeLock](https://reference.aspose.com/slides/net/aspose.slides/autoshape/autoshapelock/) to [lock movement, resizing, or both](/slides/net/applying-protection-to-presentation/).

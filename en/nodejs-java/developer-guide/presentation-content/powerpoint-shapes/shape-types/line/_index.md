@@ -12,108 +12,123 @@ keywords:
 - configure line
 - customize line
 - dash style
-- arrow head
+- arrowhead
 - PowerPoint
 - presentation
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Learn to manipulate line formatting in PowerPoint presentations with JavaScript and Aspose.Slides for Node.js. Discover properties, methods, and examples."
+description: "Add horizontal lines and arrows to PowerPoint slides in JavaScript with Aspose.Slides for Node.js via Java. Customize line width, dash patterns, colors, and arrowheads."
 ---
 
 ## **Overview**
 
-Aspose.Slides allows you to add line shapes to PowerPoint slides programmatically. This article shows how to create a simple line and how to customize a line so it appears as an arrow.
+Aspose.Slides for Node.js via Java lets you draw lines on PowerPoint slides and format them in JavaScript. The examples below use the same horizontal line to show how its position and length are set and how its stroke and arrowheads change its appearance.
 
-You will learn how to add a line shape to a slide, adjust its visual appearance, and save the updated presentation. The examples focus on practical line formatting settings such as style, width, dash pattern, arrowhead options, and fill color.
+## **Create a Plain Line**
 
-## **Create Plain Line**
-
-To add a simple plain line to a selected slide of the presentation, please follow the steps below:
-
-- Create an instance of [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) class.
-- Obtain the reference of a slide by using its Index.
-- Add an AutoShape of Line type using [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) method exposed by [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) object.
-- Write the modified presentation as a PPTX file.
-
-In the example given below, we have added a line to the first slide of the presentation.
+Use [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) with [ShapeType.Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/#Line) to draw a line on the first slide. The line starts 50 points from the left edge and 150 points from the top. A width of 300 points and a height of zero make it extend horizontally to the right.
 
 ```javascript
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 
-// Instantiate PresentationEx class that represents the PPTX file
-var pres = new aspose.slides.Presentation();
+const presentation = new slides.Presentation();
 try {
-    // Get the first slide
-    var sld = pres.getSlides().get_Item(0);
-    // Add an AutoShape of type line
-    sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Write the PPTX to Disk
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+
+    presentation.save("PlainLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
 
-## **Create Arrow Shaped Line**
+## **Create an Arrow-Shaped Line**
 
-Aspose.Slides for Node.js via Java also allows developers to configure some properties of the line to make it look more appealing. Let's try to configure few properties of a line to make it look like an arrow. Please follow the steps below to do so:
-
-- Create an instance of [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Presentation) class.
-- Obtain the reference of a slide by using its Index.
-- Add an AutoShape of Line type using [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) method exposed by [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) object.
-- Set the [Line Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineStyle) to one of the styles as offered by Aspose.Slides for Node.js via Java.
-- Set the Width of the line.
-- Set the [Dash Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineDashStyle) of the line to one of the styles offered by Aspose.Slides for Node.js via Java.
-- Set the [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) and [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) of the start point of the line.
-- Set the [Arrow Head Style](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadStyle) and [Length](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LineArrowheadLength) of the end point of the line.
-- Write the modified presentation as a PPTX file.
+Use [getLineFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getLineFormat) to style the line and set its endpoints independently. In this example, a short oval marks the left end and a long triangular arrowhead points to the right. The maroon stroke is 10 points wide, with a thick stripe between two thin stripes and a repeating dash-dot pattern.
 
 ```javascript
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const slides = require("aspose.slides.via.java");
 const java = require("java");
 
-// Instantiate PresentationEx class that represents the PPTX file
-var pres = new aspose.slides.Presentation();
+const presentation = new slides.Presentation();
 try {
-    // Get the first slide
-    var sld = pres.getSlides().get_Item(0);
-    // Add an AutoShape of type line
-    var shp = sld.getShapes().addAutoShape(aspose.slides.ShapeType.Line, 50, 150, 300, 0);
-    // Apply some formatting on the line
-    shp.getLineFormat().setStyle(java.newByte(aspose.slides.LineStyle.ThickBetweenThin));
-    shp.getLineFormat().setWidth(10);
-    shp.getLineFormat().setDashStyle(java.newByte(aspose.slides.LineDashStyle.DashDot));
-    shp.getLineFormat().setBeginArrowheadLength(java.newByte(aspose.slides.LineArrowheadLength.Short));
-    shp.getLineFormat().setBeginArrowheadStyle(java.newByte(aspose.slides.LineArrowheadStyle.Oval));
-    shp.getLineFormat().setEndArrowheadLength(java.newByte(aspose.slides.LineArrowheadLength.Long));
-    shp.getLineFormat().setEndArrowheadStyle(java.newByte(aspose.slides.LineArrowheadStyle.Triangle));
-    shp.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    // Maroon
-    shp.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", 128, 0, 0));
-    // Write the PPTX to Disk
-    pres.save("LineShape.pptx", aspose.slides.SaveFormat.Pptx);
+    const slide = presentation.getSlides().get_Item(0);
+
+    const arrow = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, 150, 300, 0);
+    const lineFormat = arrow.getLineFormat();
+
+    lineFormat.setStyle(java.newByte(slides.LineStyle.ThickBetweenThin));
+    lineFormat.setWidth(10);
+    lineFormat.setDashStyle(java.newByte(slides.LineDashStyle.DashDot));
+    lineFormat.getFillFormat().setFillType(java.newByte(slides.FillType.Solid));
+    lineFormat.getFillFormat().getSolidFillColor().setPresetColor(java.newByte(slides.PresetColor.Maroon));
+
+    lineFormat.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Oval));
+    lineFormat.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Short));
+    lineFormat.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+    lineFormat.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Long));
+
+    presentation.save("ArrowLine.pptx", slides.SaveFormat.Pptx);
 } finally {
-    if (pres != null) {
-        pres.dispose();
-    }
+    presentation.dispose();
 }
 ```
+
+## **Compare Arrowhead Widths**
+
+[setWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setWidth) sets the thickness of the line in points. At each end, the arrowhead style determines the shape, the length sets its size along the line, and the width sets its size across the line. [setBeginArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setBeginArrowheadWidth) and [setEndArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setEndArrowheadWidth) each take a predefined relative size from [LineArrowheadWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linearrowheadwidth/): `Narrow`, `Medium`, or `Wide`. Select a visible arrowhead style at each end you want to format. With `None`, the width setting has no visible effect at that end.
+
+This example draws four 6-point lines with medium-length triangular arrowheads. Only the arrowhead widths change. The last line combines a narrow starting arrowhead with a wide ending arrowhead.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const narrow = slides.LineArrowheadWidth.Narrow;
+    const medium = slides.LineArrowheadWidth.Medium;
+    const wide = slides.LineArrowheadWidth.Wide;
+    const widths = [[narrow, narrow], [medium, medium], [wide, wide], [narrow, wide]];
+
+    let y = 60;
+    for (const pair of widths) {
+        const line = slide.getShapes().addAutoShape(slides.ShapeType.Line, 50, y, 300, 0);
+        const format = line.getLineFormat();
+        format.setWidth(6);
+        format.setBeginArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setEndArrowheadStyle(java.newByte(slides.LineArrowheadStyle.Triangle));
+        format.setBeginArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setEndArrowheadLength(java.newByte(slides.LineArrowheadLength.Medium));
+        format.setBeginArrowheadWidth(java.newByte(pair[0]));
+        format.setEndArrowheadWidth(java.newByte(pair[1]));
+        y += 50;
+    }
+
+    presentation.save("ArrowheadWidths.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+From top to bottom, PowerPoint shows two narrow arrowheads, two medium arrowheads, two wide arrowheads, and a narrow left arrowhead paired with a wide right arrowhead.
+
+![Four horizontal lines of equal thickness with different starting and ending arrowhead widths](arrowhead-widths.png)
 
 ## **FAQ**
 
-### Can I convert a regular line into a connector so it "snaps" to shapes?
+**How can I make a line stay attached to shapes when they move?**
 
-No. A regular line (an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/) of type [Line](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapetype/)) does not automatically become a connector. To make it snap to shapes, use the dedicated [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) type and the [corresponding APIs](/slides/nodejs-java/connector/) for connections.
+Use a [Connector](https://reference.aspose.com/slides/nodejs-java/aspose.slides/connector/) and [attach its endpoints to the shapes](/slides/nodejs-java/connector/). A plain line stays in place when the shapes move.
 
-### What should I do if a line’s properties are inherited from the theme and it’s hard to determine the final values?
+**How can I read the line formatting that PowerPoint displays when a line inherits theme settings?**
 
-[Read the effective properties](/slides/nodejs-java/shape-effective-properties/) through the `ILineFormatEffectiveData`/`ILineFillFormatEffectiveData` classes—these already account for inheritance and theme styles.
+Read the [effective properties](/slides/nodejs-java/shape-effective-properties/). [LineFormatEffectiveData](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) gives you the resolved stroke settings, and `LineFillFormatEffectiveData` gives you the resolved fill settings.
 
-### Can I lock a line against editing (moving, resizing)?
+**Can I prevent users from moving or resizing a line?**
 
-Yes. Shapes provide [lock objects](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/getautoshapelock/) that let you disallow editing operations.
+Yes. Use [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) to [lock movement, resizing, or both](/slides/nodejs-java/applying-protection-to-presentation/).
