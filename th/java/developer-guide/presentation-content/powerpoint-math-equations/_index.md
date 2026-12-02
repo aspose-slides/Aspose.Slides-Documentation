@@ -1,5 +1,5 @@
 ---
-title: เพิ่มสมการคณิตศาสตร์ลงในงานนำเสนอ PowerPoint ด้วย Java
+title: เพิ่มสมการคณิตศาสตร์ไปยังงานนำเสนอ PowerPoint ใน Java
 linktitle: สมการคณิตศาสตร์ PowerPoint
 type: docs
 weight: 80
@@ -17,35 +17,35 @@ keywords:
 - งานนำเสนอ
 - Java
 - Aspose.Slides
-description: "แทรกและแก้ไขสมการคณิตศาสตร์ใน PowerPoint PPT และ PPTX ด้วย Aspose.Slides สำหรับ Java รองรับ OMML ควบคุมการจัดรูปแบบ และตัวอย่างโค้ด Java ชัดเจน"
+description: "แทรกและแก้ไขสมการคณิตศาสตร์ใน PowerPoint PPT และ PPTX ด้วย Aspose.Slides for Java รองรับ OMML, การควบคุมรูปแบบ, และตัวอย่างโค้ด Java ที่ชัดเจน."
 ---
 ## **ภาพรวม**
 
-PowerPoint เก็บสมการเป็น Office Math Markup Language (OMML) ด้วย Aspose.Slides for Java คุณสามารถสร้างเนื้อหาทางคณิตศาสตร์แบบเดียวกันได้โดยอัตโนมัติ: การแยกส่วน, ราก, ฟังก์ชัน, ขอบเขต, ตัวดำเนินการ N-ary, เมทริกซ์, อาเรย์, และบล็อกคณิตศาสตร์ที่มีรูปแบบ
+PowerPoint จัดเก็บสมการเป็น Office Math Markup Language (OMML) โดยใช้ Aspose.Slides for Java คุณสามารถสร้างเนื้อหาคณิตศาสตร์ชนิดเดียวกันโดยอัตโนมัติ: เศษส่วน, ราก, ฟังก์ชัน, ขีดจำกัด, ตัวดำเนินการ N‑ary, เมทริกซ์, อาร์เรย์และบล็อกคณิตศาสตร์ที่มีรูปแบบ
 
-ใน PowerPoint ผู้ใช้ปกติเพิ่มสมการจาก **Insert > Equation**:
+ใน PowerPoint ผู้ใช้มักเพิ่มสมการจาก **Insert > Equation**:
 
-![แท็บ Insert ของ PowerPoint พร้อมคำสั่ง Equation ที่เลือกอยู่](powerpoint-math-equations_1.png)
+![แท็บ Insert ของ PowerPoint ที่เลือกคำสั่ง Equation](powerpoint-math-equations_1.png)
 
-ผลลัพธ์คือข้อความคณิตศาสตร์ที่สามารถแก้ไขได้บนสไลด์:
+ผลลัพธ์คือข้อความคณิตศาสตร์ที่แก้ไขได้บนสไลด์:
 
 ![สไลด์ PowerPoint ที่มีสมการคณิตศาสตร์ที่แก้ไขได้](powerpoint-math-equations_2.png)
 
-Aspose.Slides สร้างข้อความคณิตศาสตร์นั้นผ่านสามอ็อบเจ็กต์หลัก:
+Aspose.Slides สร้างข้อความคณิตศาสตร์นั้นผ่านวัตถุหลักสามประเภท:
 
-- รูปร่างคณิตศาสตร์ที่สร้างด้วย [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) คือรูปร่างที่บรรจุสมการ
-- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) เก็บเนื้อหาคณิตศาสตร์ภายในเฟรมข้อความของรูปร่าง
-- [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) มีหนึ่งหรือหลายอ็อบเจ็กต์ [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/)
+- รูปร่างคณิตศาสตร์ที่สร้างด้วย [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-), เป็นรูปร่างที่บรรจุสมการ
+- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) เก็บเนื้อหาคณิตศาสตร์ภายในกรอบข้อความของรูปร่าง
+- [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) ประกอบด้วยหนึ่งหรือหลาย [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/) objects
 
-ส่วนใหญ่ของตัวอย่างต่อไปใช้ [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) และเมธอด fluent จาก [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) เพื่อทำให้โค้ดสั้นและอ่านง่าย
+ตัวอย่างส่วนใหญ่ด้านล่างใช้ [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) และวิธีการเชิง fluent จาก [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) เพื่อทำให้โค้ดสั้นและอ่านง่าย
 
-สำหรับสถานการณ์การส่งออก MathML ดูที่ [Export Math Equations from Presentations in Java](/slides/th/java/exporting-math-equations/)
+สำหรับสถานการณ์การส่งออก MathML ให้ดูที่ [ส่งออกสมการคณิตศาสตร์จากงานนำเสนอใน Java](/slides/th/java/exporting-math-equations/)
 
 ## **สร้างสมการ**
 
-ตัวอย่างนี้ใช้ [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) เพื่อสร้างรูปร่างคณิตศาสตร์และเพิ่มทฤษฎีบทพีทาโกรัส:
+ตัวอย่างนี้ใช้ [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) เพื่อสร้างรูปร่างคณิตศาสตร์และเพิ่มทฤษฎีพีทาโกรัส:
 
-![สมการ c² = a² + b²](powerpoint-math-equations_3.png)
+![สมการ c กำลังสองเท่ากับ a กำลังสองบวก b กำลังสอง](powerpoint-math-equations_3.png)
 
 ```java
 import com.aspose.slides.*;
@@ -74,12 +74,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) สร้างรูปร่างที่มี MathParagraph อยู่แล้ว เข้าถึง [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) แรก, เรียก [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), แล้วเพิ่มบล็อกหรือองค์ประกอบคณิตศาสตร์ลงไป
+[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) สร้างรูปร่างที่มีย่อหน้าคณิตศาสตร์อยู่แล้ว เข้าถึง [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) ตัวแรก, เรียก [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), และเพิ่มบล็อกคณิตศาสตร์หรือองค์ประกอบคณิตศาสตร์เข้าไป
 {{% /alert %}}
 
-### **รวม Math Blocks**
+### **รวมบล็อกคณิตศาสตร์**
 
-เมื่อส่วนของสมการถูกสร้างแยกเป็นอ็อบเจ็กต์ [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) ให้ใช้ [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) เพื่อรวมกัน ตัวอย่างสร้าง `c² =` ในบล็อกด้านซ้ายและ `a² + b²` ในบล็อกด้านขวา [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) สร้างเลขยกกำลังคณิตศาสตร์ที่แก้ไขได้สำหรับทั้งสามค่า
+เมื่อส่วนต่าง ๆ ของสมการถูกสร้างแยกจากกันเป็นอ็อบเจ็กต์ [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) ให้ใช้ [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) เพื่อรวมเข้าด้วยกัน ตัวอย่างสร้าง `c² =` ในบล็อกซ้ายและ `a² + b²` ในบล็อกขวา [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) สร้างตัวยกกำลังคณิตศาสตร์ที่แก้ไขได้สำหรับทั้งสามกำลัง
 
 ```java
 import com.aspose.slides.*;
@@ -110,15 +110,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) คืนค่า `leftBlock` เอง ซึ่งตอนนี้บรรจุส่วนทั้งสองตามลำดับ และทำให้ `rightBlock` ว่างเปล่า เพิ่มบล็อกที่รวมแล้วเข้าไปใน [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) เพียงครั้งเดียว หลังจากเปิดไฟล์ `equation.pptx` อีกครั้ง ย่อหน้าจะมีบล็อกเดียวที่แทน `c² = a² + b²` พร้อมกับเลขยกกำลังทั้งสามที่คงอยู่เป็น superscript
+[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) คืนค่า `leftBlock` เอง ซึ่งตอนนี้บรรจุส่วนทั้งสองตามลำดับและทำให้ `rightBlock` ว่างเปล่า เพิ่มบล็อกที่รวมแล้วไปยัง [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) เพียงครั้งเดียว หลังจากเปิด `equation.pptx` ใหม่ ย่อหน้าจะมีบล็อกเดียวที่แสดง `c² = a² + b²` พร้อมกับกำลังทั้งสามที่คงอยู่เป็นตัวยกกำลังคณิตศาสตร์
 
-การเรียก [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) แบบ `leftBlock.add(rightBlock)` จะพยายามใส่บล็อกหนึ่งไว้ภายในอีกบล็อกหนึ่งโดยตรงและทำให้เกิด `InvalidOperationException`
+การเรียก [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) เป็น `leftBlock.add(rightBlock)` จะพยายามใส่บล็อกหนึ่งภายในอีกบล็อกหนึ่งโดยตรงและจะโยน `InvalidOperationException`
 
 ## **เพิ่มเศษส่วน**
 
 ใช้ [divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) เพื่อสร้างเศษส่วน คุณสามารถเลือกสไตล์ของเศษส่วนด้วย [MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/)
 
-![เศษส่วนคณิตศาสตร์เอียงที่แสดง x หาร 1](powerpoint-math-equations_4.png)
+![เศษส่วนคณิตศาสตร์แบบเอียงที่แสดงหนึ่งหารด้วย x](powerpoint-math-equations_4.png)
 
 ```java
 import com.aspose.slides.*;
@@ -142,7 +142,7 @@ try {
 }
 ```
 
-สำหรับเศษส่วนแบบซ้อนให้ใช้ [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar):
+สำหรับเศษส่วนแบบซ้อน ให้ใช้ [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar):
 
 ```java
 import com.aspose.slides.*;
@@ -152,9 +152,9 @@ IMathFraction stackedFraction = new MathematicalText("x + 1").divide("y - 1", Ma
 
 ## **เพิ่มราก**
 
-ใช้ [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) เพื่อสร้างรากที่สอง, รากที่สาม หรือรากอื่น ๆ องค์ประกอบปัจจุบันจะกลายเป็นฐานและอาร์กิวเมนต์จะเป็นดีกรี
+ใช้ [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) เพื่อสร้างรากกำลังสอง, รากกำลังสาม หรือรากอื่น ๆ องค์ประกอบปัจจุบันจะเป็นฐานและอาร์กิวเมนต์จะเป็นดีกรี
 
-![นิพจน์ราก n ที่มี x อยู่ใต้สัญลักษณ์ราก](powerpoint-math-equations_5.png)
+![นิพจน์ราก n‑th ที่มี x อยู่ใต้สัญลักษณ์ราก](powerpoint-math-equations_5.png)
 
 ```java
 import com.aspose.slides.*;
@@ -178,13 +178,13 @@ try {
 }
 ```
 
-### **แสดงหรือซ่อนดีกรีของรากที่สอง**
+### **แสดงหรือซ่อนดีกรีของรากกำลังสอง**
 
-รากที่สองสามารถแสดงเลข 2 อย่างชัดเจนหรือใช้สัญลักษณ์ √x ตามปกติ วิธี [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) ของ [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) ควบคุมรูปแบบที่แสดง ทั้งสองรูปแบบจะคงดีกรี 2 และฐาน x ไว้ในสมการที่แก้ไขได้
+รากกำลังสองสามารถแสดงเลข 2 อย่างชัดเจนหรือใช้สัญลักษณ์ √x วิธีการ [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) ของ [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) ควบคุมรูปแบบที่แสดง ทั้งสองรูปแบบยังคงดีกรี 2 และ radicand x ไว้ในสมการที่แก้ไขได้
 
-![รากที่สองเดียวกันโดยด้านซ้ายแสดงดีกรีและด้านขวาซ่อนดีกรี](square-root-degree.png)
+![รากกำลังสองเดียวกันที่ด้านซ้ายมีดีกรีแสดงและด้านขวามีดีกรีซ่อน](square-root-degree.png)
 
-ตัวอย่างบันทึกรากที่สองเดียวกันสองครั้ง ในไฟล์ `visible-degree.pptx` ดีกรี 2 ปรากฏ ส่วนใน `hidden-degree.pptx` ดีกรีถูกซ่อน
+ตัวอย่างบันทึกรากกำลังสองเดียวกันสองครั้ง ใน `visible-degree.pptx` ดีกรี 2 จะมองเห็นได้ ใน `hidden-degree.pptx` ดีกรีจะถูกซ่อน
 
 ```java
 import com.aspose.slides.*;
@@ -209,11 +209,11 @@ try {
 }
 ```
 
-## **เพิ่มฟังก์ชันและขอบเขต**
+## **เพิ่มฟังก์ชันและขีดจำกัด**
 
-ใช้ [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) หรือ [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) สำหรับฟังก์ชันเช่น `sin(x)`, `log(x)` หรือชื่อฟังก์ชันที่กำหนดเอง สำหรับขอบเขตใส่ `lim` ใน [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) หรือใช้ [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-)
+ใช้ [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) หรือ [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) สำหรับฟังก์ชันเช่น `sin(x)`, `log(x)` หรือชื่อฟังก์ชันที่กำหนดเอง สำหรับขีดจำกัดให้ใส่ `lim` ใน [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) หรือใช้ [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-)
 
-![ขอบเขตของ x เมื่อ x เข้าใกล้อนันต์](powerpoint-math-equations_8.png)
+![ขีดจำกัดของ x เมื่อ x เข้าหาอนันต์](powerpoint-math-equations_8.png)
 
 ```java
 import com.aspose.slides.*;
@@ -246,11 +246,11 @@ import com.aspose.slides.*;
 IMathFunction customFunction = new MathematicalText("f").function("x + 1");
 ```
 
-## **เพิ่มตัวดำเนินการ N-ary และอินทิกรัล**
+## **เพิ่มตัวดำเนินการ N‑ary และอินทิกรัล**
 
-ใช้ [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) สำหรับผลบวก, การยูเนียน, การอินเตอร์เซคชันและตัวดำเนินการขนาดใหญ่อื่น ๆ ใช้ [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) สำหรับอินทิกรัล ทั้งสองเมธอดให้คุณตั้งค่าขอบเขตล่างและบนได้
+ใช้ [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) สำหรับการสลับรวม, การรวม, การตัดกันและตัวดำเนินการใหญ่ ๆ อื่น ๆ ใช้ [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) สำหรับอินทิกรัล ทั้งสองวิธีให้กำหนดขีดจำกัดล่างและบนได้
 
-![ผลบวกที่มีขอบเขตล่างและบน](powerpoint-math-equations_7.png)
+![การสลับรวมที่มีขีดจำกัดล่างและบน](powerpoint-math-equations_7.png)
 
 ```java
 import com.aspose.slides.*;
@@ -277,7 +277,7 @@ try {
 }
 ```
 
-ตัวดำเนินการ N-ary ใช้สำหรับตัวดำเนินการขนาดใหญ่ที่มีขอบเขตเป็นตัวเลือก ตัวดำเนินการธรรมดาเช่น `+`, `-`, `=` มักจะเพิ่มด้วย [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) แล้วรวมเข้ากับนิพจน์
+ตัวดำเนินการ N‑ary ใช้สำหรับตัวดำเนินการขนาดใหญ่ที่อาจมีขีดจำกัด ตัวดำเนินการง่าย ๆ เช่น `+`, `-` และ `=` จะมักถูกเพิ่มเป็น [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) และรวมเข้าในนิพจน์
 
 สำหรับอินทิกรัล ให้ใช้ [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-):
 
@@ -288,11 +288,11 @@ IMathBlock integralBase = new MathematicalText("x").join(new MathematicalText("d
 IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
-## **สร้างตัวดำเนินการเชิงรวม**
+## **สร้างตัวดำเนินการเชิงประกอบ**
 
-เพื่อใช้ `==` เป็นตัวดำเนินการเดี่ยวระหว่างสองตัวดำเนินการ ให้เรียก [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) บน [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) ที่บรรจุสัญลักษณ์เท่าทั้งสอง เมื่อได้ [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) ให้เรียก [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) ด้วยค่า `true` เพื่อให้กลุ่มทำหน้าที่เป็นตัวดำเนินการคณิตศาสตร์ ค่าเริ่มต้นคือ `false`
+เพื่อใช้ `==` เป็นตัวดำเนินการเดียวระหว่างสองตัวประกอบ ให้เรียก [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) บน [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) ที่มีเครื่องหมายเท่าทั้งสอง เมื่อได้ [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) ให้เรียก [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) ด้วยค่า `true` เพื่อให้กลุ่มทำหน้าที่เป็นตัวดำเนินการคณิตศาสตร์ ค่าเริ่มต้นคือ `false`
 
-[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) ควบคุมการขึ้นบรรทัดภายในกล่อง ตัวอย่างตั้งค่าตัวเลือกนี้เป็นค่าเริ่มต้น `true` เพื่อให้สัญลักษณ์เท่าทั้งสองอยู่รวมกัน ส่วนที่เหลือของสมการยังคงอาจห่อได้
+[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) ควบคุมการตัดบรรทัดภายในกล่อง ตัวอย่างตั้งค่าตัวเลือกนี้เป็นค่าเริ่มต้น `true` อย่างชัดเจนเพื่อให้เครื่องหมายเท่าทั้งสองอยู่ด้วยกัน ส่วนที่เหลือของสมการยังคงสามารถตัดบรรทัดได้
 
 ```java
 import com.aspose.slides.*;
@@ -319,7 +319,7 @@ try {
 
 ## **เพิ่มเมทริกซ์**
 
-ใช้ [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) สำหรับแถวและคอลัมน์ เมทริกซ์โดยปกติไม่รวมวงเล็บ จึงต้องใส่วงเล็บ, โค้ง หรือวงเล็บเหลี่ยมเมื่อต้องการ
+ใช้ [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) สำหรับแถวและคอลัมน์ เมทริกซ์โดยปกติไม่มีวงเล็บ จึงต้องใส่วงเล็บหรือวงโค้งเมื่อต้องการ
 
 ![เมทริกซ์คณิตศาสตร์สองแถวที่มีเซลล์ว่างหนึ่งช่อง](powerpoint-math-equations_10.png)
 
@@ -351,11 +351,11 @@ try {
 
 ### **แก้ไขเมทริกซ์ที่มีอยู่**
 
-สมมติว่าบทเรียนพีชคณิตเชิงเส้นเริ่มด้วยเมทริกซ์สัมประสิทธิ์ในไฟล์ `matrix.pptx` ที่บันทึกจากตัวอย่างก่อนหน้า สำหรับแบบฝึกหัดต่อไป ให้คงสมการแรกไว้, แทนที่สมการที่สองด้วยสองสมการใหม่, และปรับชุดตัวแปร เปิดเมทริกซ์ที่มีอยู่ผ่าน [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) เพื่อคงสัมประสิทธิ์ที่ยังใช้ได้
+สมมติว่าบทเรียนพีชคณิตเชิงเส้นเริ่มด้วยเมทริกซ์สัมประสิทธิ์ใน `matrix.pptx` ที่บันทึกโดยตัวอย่างก่อนหน้า สำหรับแบบฝึกหัดต่อไป ให้คงสมการแรกไว้ แทนที่สมการที่สองด้วยสองสมการใหม่และปรับชุดตัวแปร เปิดเมทริกซ์ที่มีอยู่ผ่าน [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) เพื่อคงสัมประสิทธิ์ที่ยังใช้ได้
 
-![เมทริกซ์สัมประสิทธิ์สองแถวเดิมที่มีค่า 1, x, เซลล์ว่างในแถวแรก และ x, 2, y ในแถวสอง](matrix-before-edit.png)
+![เมทริกซ์สัมประสิทธิ์สองแถวต้นฉบับที่มีค่า 1, x และเซลล์ว่างในแถวแรก และ x, 2, y ในแถวสอง](matrix-before-edit.png)
 
-ดัชนีแถวและคอลัมน์เริ่มที่ศูนย์และอ้างอิงเมทริกซ์ตามสถานะในแต่ละการเรียก การแทรกแถวก่อนดัชนี 1 จะทำให้แถวที่สองดั้งเดิมย้ายไปเป็นดัชนี 2 การแทรกหลังดัชนี 2 จะเพิ่มแถวใหม่ การลบแถว 2 จะลบสมการที่สองดั้งเดิมและย้ายแถวที่เพิ่มเข้ามาขึ้นหนึ่งตำแหน่ง คอลัมน์ก็เปลี่ยนเช่นกัน
+ดัชนีแถวและคอลัมน์เริ่มต้นที่ศูนย์และอ้างอิงเมทริกซ์ตามสภาพในแต่ละครั้ง การแทรกแถวก่อนดัชนี 1 จะย้ายแถวที่สองเดิมไปเป็นดัชนี 2 การแทรกหลังดัชนี 2 จะเพิ่มแถวใหม่ การลบแถว 2 จะลบสมการที่สองเดิมและย้ายแถวที่เพิ่มเข้ามาขึ้นหนึ่งตำแหน่ง คอลัมน์ก็เลื่อนในลักษณะเดียวกัน
 
 ```java
 import com.aspose.slides.*;
@@ -396,9 +396,9 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) จัดแนวคอลัมน์แรกให้ชิดซ้าย [setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) จัดแนวคอลัมน์ต่อเนื่องสามคอลัมน์ให้ชิดขวาตั้งแต่ดัชนี 1 ในไฟล์ `updated-matrix.pptx` เมทริกซ์มีสามสมการและสี่ตัวแปร สัมประสิทธิ์แรกของแถวเดิม `1` และ `x` ปรากฏในคอลัมน์แรกและคอลัมน์ที่สาม
+[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) จัดแนวคอลัมน์แรกไปทางซ้าย [setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) จัดแนวสามคอลัมน์ต่อเนื่องไปทางขวา โดยเริ่มที่ดัชนี 1 ใน `updated-matrix.pptx` เมทริกซ์มีสามสมการและสี่ตัวแปร สัมประสิทธิ์แถวแรก `1` และ `x` ตอนนี้ปรากฏในคอลัมน์แรกและคอลัมน์ที่สาม
 
-![เมทริกซ์สามแถวที่อัปเดตแสดงแถว 1, 0, x, 0; 12, 1, 0, 0; และ 0, 0, 10, 1](matrix-after-edit.png)
+![เมทริกซ์สามแถวที่อัปเดตโดยแสดงแถว 1, 0, x, 0; 12, 1, 0, 0; และ 0, 0, 10, 1](matrix-after-edit.png)
 
 ### **ตั้งค่าระยะห่างระหว่างแถวและคอลัมน์ของเมทริกซ์**
 
@@ -434,17 +434,17 @@ try {
 }
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) กำหนดความกว้างคอลัมน์ขั้นต่ำเป็น twips (20 twips = 1 point) [setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-) เพิ่มช่องว่างระหว่างคอลัมน์ที่อยู่ติดกัน ทั้งสองเมธอดมีผลต่อระยะห่างจากจุดเริ่มของคอลัมน์หนึ่งไปยังคอลัมน์ถัดไป
+[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) กำหนดความกว้างคอลัมน์ขั้นต่ำเป็น twips (20 twips = 1 point) [setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-) เพิ่มช่องว่างระหว่างคอลัมน์ที่ติดกัน ทั้งสองค่ามีผลต่อระยะห่างจากจุดเริ่มต้นของคอลัมน์หนึ่งไปยังคอลัมน์ต่อไป
 
-[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-)และ [setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-) เลือกค่าจาก [MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/) สำหรับแต่ละทิศทาง ด้วย `Exactly` ค่า gap ทั้งสองวัดเป็น twips ด้วย `Multiple` หน่วยที่ส่งให้ `setColumnGap` แทน 0.5 em และหน่วยที่ส่งให้ [setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-) แทนครึ่งบรรทัด กฎช่องว่างคอลัมน์อื่น ๆ จะละเลยค่าที่ส่งให้ `setColumnGap`
+[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) และ [setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-) เลือกค่า [MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/) สำหรับแต่ละทิศทาง กับค่า `Exactly` ทั้งสองช่องว่างจะวัดเป็น twips กับค่า `Multiple` หน่วยที่ส่งให้ `setColumnGap` แทนค่า 0.5 em และหน่วยที่ส่งให้ [setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-) แทนค่าครึ่งบรรทัด กฎการเว้นระยะคอลัมน์อื่น ๆ จะละเลยค่าที่ส่งให้ `setColumnGap`
 
-การตั้งค่าเหล่านี้ใช้ภายในเมทริกซ์ การจัดระยะห่างของย่อหน้าควบคุมการจัดวางข้อความรอบ ๆ สำหรับแถวภายในอาเรย์สมการ ให้ดูที่ [Configure Row Spacing](#configure-row-spacing)
+การตั้งค่าเหล่านี้ใช้ภายในเมทริกซ์ การเว้นบรรทัดของย่อหน้าควบคุมการจัดวางข้อความโดยรอบ สำหรับแถวภายในอาร์เรย์สมการ ให้ดูที่ [Configure Row Spacing](#configure-row-spacing)
 
-## **เพิ่มอาเรย์สมการ**
+## **เพิ่มอาร์เรย์สมการ**
 
-ใช้ [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) เมื่อคุณต้องการสมการที่จัดแนวหรือสแตกแนวตั้งของนิพจน์
+ใช้ [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) เมื่อจำเป็นต้องจัดเรียงสมการหรือจัดเรียงแนวตั้งของนิพจน์
 
-![อาเรย์คณิตศาสตร์แนวตั้งที่มี x อยู่เหนือ y](powerpoint-math-equations_11.png)
+![อาร์เรย์คณิตศาสตร์แนวตั้งที่ x อยู่เหนือ y](powerpoint-math-equations_11.png)
 
 ```java
 import com.aspose.slides.*;
@@ -469,11 +469,11 @@ try {
 }
 ```
 
-### **จัดแนวอาเรย์กับองค์ประกอบรอบข้าง**
+### **จัดแนวอาร์เรย์กับองค์ประกอบโดยรอบ**
 
-[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) ควบคุมการจัดแนวแนวตั้งของอาเรย์เมื่อเทียบกับองค์ประกอบคณิตศาสตร์ข้างเคียง ตัวอย่างด้านล่างเปรียบเทียบการจัดแนวกับแถวแรก, ศูนย์กลางอาเรย์, และแถวสุดท้าย
+[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) ควบคุมการจัดแนวแนวตั้งของอาร์เรย์เทียบกับองค์ประกอบคณิตศาสตร์ที่อยู่ข้างๆ ตัวอย่างต่อไปนี้เปรียบเทียบการจัดแนวกับแถวแรก, ศูนย์กลางของอาร์เรย์, และแถวสุดท้าย
 
-ตัวอย่างต่อไปสร้างอาเรย์สามอันที่เหมือนกัน แต่ละอาเรย์มีสามแถวและองค์ประกอบข้างเคียง `A=` และ `=B` ทั้งหมดใช้ข้อความคณิตศาสตร์ Cambria Math ขนาด 24 จุด มีเพียงการจัดแนวอาเรย์ที่แตกต่างกัน
+ตัวอย่างต่อไปนี้สร้างอาร์เรย์สามอันที่เหมือนกัน แต่ละอันมีสามแถวและมีองค์ประกอบโดยรอบ `A=` และ `=B` ข้อความคณิตศาสตร์ทั้งหมดใช้ Cambria Math ขนาด 24 จุด มีเพียงการจัดแนวอาร์เรย์ที่แตกต่างกัน
 
 ```java
 import com.aspose.slides.*;
@@ -529,17 +529,17 @@ try {
 }
 ```
 
-ภาพต่อไปแสดงการบันทึกการนำเสนอใน PowerPoint สังเกตตำแหน่งของ `A=` และ `=B` ข้างแต่ละอาเรย์
+การเปรียบเทียบต่อไปนี้แสดงงานนำเสนอที่บันทึกใน PowerPoint สังเกตตำแหน่งของ `A=` และ `=B` ข้างอาร์เรย์แต่ละอัน
 
-![อาเรย์สมการใน PowerPoint ที่จัดแนวบน, กลาง, และล่าง พร้อมองค์ประกอบข้างเคียงที่เหมือนกัน](equation-array-alignment.png)
+![อาร์เรย์สมการใน PowerPoint ที่มีการจัดแนวบน, กลาง, และล่าง พร้อมองค์ประกอบโดยรอบที่เหมือนกัน](equation-array-alignment.png)
 
-### **กำหนดค่าการจัดระยะห่างแถว**
+### **ตั้งค่าการเว้นบรรทัดของแถว**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) เลือกกฎการจัดระยะห่างสำหรับแถวภายในอาเรย์ [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) ให้ค่าตัวเลขสำหรับกฎการจัดระยะห่างแบบเจาะจงและจะถูกละเลยโดยกฎสำเร็จรูป
+[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) เลือกกฎการเว้นบรรทัดสำหรับแถวภายในอาร์เรย์ [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) ให้ค่าเชิงตัวเลขสำหรับกฎการเว้นบรรทัดที่ชัดเจนและจะถูกละเลยโดยกฎที่กำหนดไว้ล่วงหน้า
 
-สำหรับการจัดระยะห่างที่แน่นอน ค่าจะวัดเป็น points สำหรับการจัดระยะห่างแบบสัดส่วน ค่าจะวัดเป็นครึ่งบรรทัด: ค่า `3` ในตัวอย่างหมายถึง 1.5 บรรทัด ตั้งค่าทั้งสองคุณสมบัติเมื่อต้องการค่าที่เจาะจง; การเปลี่ยนค่าเชิงตัวเลขอย่างเดียวจะไม่เลือกกฎการจัดระยะห่าง
+สำหรับการเว้นบรรทัดที่แน่นค่าเป็นจุด สำหรับการเว้นบรรทัดแบบสัดส่วนค่าเป็นครึ่งบรรทัด: ค่า `3` ในตัวอย่างหมายถึง 1.5 บรรทัด ตั้งค่าทั้งสองคุณสมบัติเมื่อต้องการระบุค่าชัดเจน; การเปลี่ยนค่าเชิงตัวเลขอย่างเดียวจะไม่เลือกกฎการเว้นบรรทัด
 
-ตัวอย่างด้านล่างบันทึกการนำเสนอห้าชุดโดยใช้สมการ, การจัดแนว, และการตั้งค่าฟอนต์เดียวกัน ชุดแรกสามชุดใช้ค่ากำหนดล่วงหน้า; สองชุดสุดท้ายแสดงค่าที่เจาะจง
+ตัวอย่างด้านล่างบันทึกงานนำเสนอห้าภาพที่มีสมการเดียวกัน, การจัดแนวเดียวกัน, และการตั้งค่าฟอนต์เดียวกัน สามภาพแรกใช้ค่าที่กำหนดไว้ล่วงหน้า; สองภาพสุดท้ายแสดงค่าชัดเจน
 
 ```java
 import com.aspose.slides.*;
@@ -588,11 +588,11 @@ for (int i = 0; i < rules.length; i++) {
 }
 ```
 
-การจัดระยะห่างของแถวอาเรย์แยกจากการจัดระยะห่างของย่อหน้า [setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) และ [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) เพิ่มช่องว่างรอบย่อหน้าที่บรรจุอาเรย์ ไม่ได้เพิ่มระยะห่างระหว่างแถวอาเรย์เช่นกัน [IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) กำหนดตำแหน่งแนวนอนของย่อหน้าคณิตศาสตร์ทั้งหมด; ไม่ได้แทนที่การตั้งค่าการจัดแนวแนวตั้งของอาเรย์
+การเว้นบรรทัดของอาร์เรย์แยกจากการเว้นบรรทัดของย่อหน้า [setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) และ [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) เพิ่มช่องว่างรอบย่อหน้าที่บรรจุอาร์เรย์ ไม่ได้เพิ่มช่องว่างระหว่างแถวของอาร์เรย์เช่นกัน [IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) ตั้งตำแหน่งแนวนอนของย่อหน้าคณิตศาสตร์ทั้งหมด; ไม่ได้แทนที่การตั้งค่าการจัดแนวแนวตั้งของอาร์เรย์
 
 ## **เพิ่มฟังก์ชันตรีโกณมิติ**
 
-ใช้ [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) เมื่ออาร์กิวเมนต์เป็นองค์ประกอบปัจจุบันและชื่อฟังก์ชันทราบแล้ว
+ใช้ [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) เมื่ออาร์กิวเมนต์เป็นองค์ประกอบปัจจุบันและรู้ชื่อฟังก์ชัน
 
 ![ฟังก์ชันตรีโกณมิติ cos ที่นำไปใช้กับ 2x](powerpoint-math-equations_6.png)
 
@@ -618,11 +618,11 @@ try {
 }
 ```
 
-## **เพิ่มตัวห้อยและตัวสูง**
+## **เพิ่มตัวล่างและตัวบน**
 
-ใช้ตัวช่วยสำหรับตัวห้อยและตัวสูงสำหรับดัชนีและยกกำลัง เมื่อดัชนีต้องอยู่ด้านซ้ายของฐาน ให้ใช้ [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)
+ใช้ตัวช่วยสำหรับตัวล่างและตัวบนเพื่อจัดทำดัชนีและกำลัง เมื่อดัชนีต้องอยู่ด้านซ้ายของฐาน ใช้ [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)
 
-![อักษร Y ตัวพิมพ์ใหญ่ที่มีตัวห้อยซ้าย 1 และตัวสูง n](powerpoint-math-equations_9.png)
+![อักษร Y ตัวพิมพ์ใหญ่ที่มีตัวล่าง 1 และตัวบน n ทางด้านซ้าย](powerpoint-math-equations_9.png)
 
 ```java
 import com.aspose.slides.*;
@@ -646,11 +646,11 @@ try {
 }
 ```
 
-### **จัดแนวตัวห้อยและตัวสูงด้านขวา**
+### **จัดแนวตัวล่างและตัวบนทางขวา**
 
-เมื่อสคริปต์ทั้งสองเป็นของฐานเดียวกัน ให้ใช้ [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/) วิธี [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) ควบคุมตำแหน่งแนวนอนของสคริปต์: `false` (ค่าเริ่มต้น) ทำให้สคริปต์ตามตามโค้งของฐาน, `true` จัดแนวสคริปต์ให้อยู่ระดับเดียวกันในแนวนอน
+เมื่อสคริปต์ทั้งสองเป็นของฐานเดียวกัน ให้ใช้ [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/) วิธีการ [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) ควบคุมตำแหน่งแนวนอนของสคริปต์: `false` (ค่าเริ่มต้น) ให้สคริปต์ตามโค้งของฐาน, `true` จะจัดแนวสคริปต์ให้อยู่ในแนวนอนเดียวกัน
 
-ตัวอย่างนี้วางสำเนาสมการที่แก้ไขได้สองชุดข้างกัน ทั้งสองใช้ตัวอักษรเอียงคณิตศาสตร์ f (U+1D453), ตัวห้อย 1, ตัวสูง 2, และ Cambria Math ขนาด 72 จุด ฐานที่เอียงทำให้ความแตกต่างเห็นได้ใน PowerPoint ควรติดตั้ง Cambria Math ก่อนรันตัวอย่าง
+ตัวอย่างนี้วางสำเนาสองชุดของนิพจน์ที่แก้ไขได้เคียงกัน ทั้งสองใช้ตัวอักษรคณิตศาสตร์แบบเอียง f (U+1D453), ตัวล่าง 1, ตัวบน 2, และ Cambria Math ขนาด 72 จุด ฐานที่เอียงทำให้ความแตกต่างเห็นใน PowerPoint ติดตั้ง Cambria Math ก่อนรันตัวอย่าง
 
 ```java
 import com.aspose.slides.*;
@@ -686,15 +686,15 @@ try {
 }
 ```
 
-![สองสมการที่แก้ไขได้ใน PowerPoint ที่ตั้งค่า setAlignScripts เป็น false ด้านซ้ายและ true ด้านขวา](aligned-scripts.png)
+![สองนิพจน์ที่แก้ไขได้ใน PowerPoint ที่มี setAlignScripts ตั้งเป็น false ทางซ้ายและ true ทางขวา](aligned-scripts.png)
 
-ทางซ้าย ตัวห้อยเริ่มอยู่ตำแหน่งซ้ายกว่าตัวสูงตามโค้งของฐาน ทางขวา สคริปต์ทั้งสองจัดแนวระดับเดียวกันในแนวนอน
+ด้านซ้าย ตัวล่างเริ่มอยู่ทางซ้ายไกลกว่าตัวบนตามโค้งของฐาน ด้านขวา สคริปท์สองตัวจัดแนวแนวนอนกัน
 
-## **เพิ่มเครื่องหมายคั่น**
+## **เพิ่มเครื่องหมายจำกัด**
 
-ใช้ [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) เพื่อใส่นิพจน์ในเครื่องหมายคั่น คุณยังสามารถตั้งค่าตัวคั่นสำหรับนิพจน์ที่มีหลายองค์ประกอบได้
+ใช้ [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) เพื่อใส่นิพจน์ไว้ในเครื่องหมายจำกัด คุณยังสามารถกำหนดอักขระตัวแบ่งสำหรับนิพจน์ที่มีหลายองค์ประกอบได้
 
-![นิพจน์ที่มีเครื่องหมายคั่นโดยมี x, y, และ z คั่นด้วยแถบแนวตั้ง](powerpoint-math-equations_13.png)
+![นิพจน์ที่มีเครื่องหมายจำกัดและมี x, y, z คั่นด้วยเครื่องหมายแนวตั้ง](powerpoint-math-equations_13.png)
 
 ```java
 import com.aspose.slides.*;
@@ -721,11 +721,11 @@ try {
 }
 ```
 
-### **ขนาดและการจัดแนวเครื่องหมายคั่น**
+### **ขนาดและการจัดแนวเครื่องหมายจำกัด**
 
-ส่งค่า `true` ให้ [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) เพื่อให้วงเล็บขยายตามออร์แเภนด์สูง, หรือส่ง `false` เพื่อคงขนาดปกติ ใช้ [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) ร่วมกับค่าหนึ่งของ [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) `Centered` จะตั้งศูนย์วงเล็บบนแกนคณิตศาสตร์ที่ผ่านกลางสัญลักษณ์เท่ากัน `Match` จะจัดแนวกับเนื้อหาที่อยู่ภายใน ทั้งสองการตั้งค่า影响เฉพาะเครื่องหมายคั่นเอง นิพจน์ภายในคงเดิม
+ส่งค่า `true` ไปยัง [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) เพื่อให้วงเล็บขยายตามตัวดำเนินการสูง, หรือส่งค่า `false` เพื่อคงขนาดปกติ ใช้ [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) พร้อมค่าจาก [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) `Centered` จะจัดศูนย์วงเล็บบนแกนคณิตศาสตร์ที่วิ่งผ่านกลางเครื่องหมายเท่ากัน `Match` จะจัดให้ตรงกับเนื้อหาที่ห่อหุ้ม ทั้งสองการตั้งค่า affect เฉพาะเครื่องหมายจำกัด นิพจน์ภายในยังคงเดิม
 
-ตัวอย่างวางเศษส่วนในดัชนีของ `x` ทำให้นิพจน์ยืดตัวขึ้นเหนือเส้นฐานมากกว่าต่ำ ทั้งสี่สมการใช้วงเล็บและการตั้งค่าแบบอักษรเดียวกัน
+ตัวอย่างใส่เศษส่วนเป็นเลขชี้กำลังของ `x` ทำให้นิพจน์ขยายสูงกว่าฐานด้านล่าง ทั้งสี่สมการใช้วงเล็บและการตั้งค่าแบบเดียวกัน
 
 ```java
 import com.aspose.slides.*;
@@ -754,15 +754,15 @@ try {
 }
 ```
 
-ใน PowerPoint ให้เปรียบเทียบแถวเพื่อดูผลของการขยาย ในแถวบน วงเล็บขยายเพื่อคลุมดัชนีและดูคล้ายกันสำหรับทั้งสองรูปร่าง ในแถวล่าง การขยายปิดอยู่ วงเล็บเล็กกว่าด้านซ้าย (`Centered`) จัดแนวกับสัญลักษณ์เท่า ส่วนด้านขวา (`Match`) ยืดขึ้นรอบนิพจน์
+ใน PowerPoint ให้เปรียบเทียบแถวเพื่อดูผลของการขยาย ในแถวบน วงเล็บขยายเพื่อห่อครอบเลขชี้กำลังและดูคล้ายกันสำหรับทั้งสองรูปร่าง ในแถวล่าง การขยายปิดอยู่ วงเล็บเล็กกว่า ด้านซ้าย (`Centered`) จัดกับเครื่องหมายเท่ากัน, ด้านขวา (`Match`) อยู่สูงกว่ารอบนิพจน์
 
-![สี่สมการใน PowerPoint ที่เปิดและปิดการขยายเครื่องหมายคั่น, Centered ด้านซ้ายและ Match ด้านขวา](delimiter-sizing.png)
+![สี่สมการใน PowerPoint ที่เปิด/ปิดการขยายเครื่องหมายจำกัด ด้านซ้าย Centered ด้านขวา Match](delimiter-sizing.png)
 
-## **เพิ่มกล่องกรอบ**
+## **เพิ่มกล่องขอบ**
 
-เรียก [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) บนเศษส่วนเพื่อกรอบนิพจน์ทั้งหมด กล่อง [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) ที่คืนค่าจะมีสี่ด้านโดยค่าเริ่มต้น ใช้ [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-), [setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-), [setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-), และ [setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) เพื่อซ่อนด้านใดด้านหนึ่ง
+เรียก [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) บนเศษส่วนเพื่อกรอบนิพจน์ทั้งหมด ผลลัพธ์ [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) แสดงสี่ด้านโดยค่าเริ่มต้น ใช้ [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-), [setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-), [setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-), และ [setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) เพื่อลบด้านแต่ละด้าน
 
-ตัวอย่างวางเศษส่วนเดียวกันหกสำเนาบนสไลด์เดียว เพื่อแสดงการยกเลิก ให้ซ่อนสี่ด้านทั้งหมดและส่งค่า `true` ให้ [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) เพื่อเส้นทแยงมุมขึ้น (`↗`) หรือ [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) เพื่อเส้นทแยงมุมลง (`↘`) คุณยังสามารถใช้ [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) หรือ [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) พร้อมการผสมผสานของด้านที่มองเห็น
+ตัวอย่างวางสำเนาเศษส่วนเดียวกันหกชุดบนสไลด์เดียว เพื่อแสดงการยกเว้น ให้ซ่อนสี่ด้านและส่งค่า `true` ไปยัง [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) เพื่อทำเส้นทแยงมุมขึ้น (↗) หรือ [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) เพื่อทำเส้นทแยงมุมลง (↘) คุณยังสามารถใช้ [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) หรือ [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) ร่วมกับด้านที่แสดงได้ตามต้องการ
 
 ```java
 import com.aspose.slides.*;
@@ -807,24 +807,24 @@ try {
 }
 ```
 
-![หกเศษส่วนที่แก้ไขได้ใน PowerPoint แถวบน: กรอบเต็ม, ด้านล่างและซ้าย, เส้นทแยงขึ้น; แถวล่าง: เส้นทแยงลง, เส้นแนวนอน, เส้นแนวดิ่งพร้อมกรอบเต็ม](border-box-fractions.png)
+![หกเศษส่วนที่แก้ไขได้ใน PowerPoint แถวบน: ขอบเต็ม, ด้านล่างและด้านซ้าย, เส้นทแยงมุมขึ้น. แถวล่าง: เส้นทแยงมุมลง, เส้นแนวนอน, เส้นแนวตั้งพร้อมขอบเต็ม](border-box-fractions.png)
 
-บนเศษส่วนนี้ เส้นแนวนอนทับบาร์ของเศษส่วน เส้นแนวดิ่งตัดทั้งเศษส่วนและส่วนเศษส่วนขณะกรอบรอบนอกยังคงมองเห็นได้ เส้นเหล่านี้ตกแต่งนิพจน์ทั้งหมด ข้อความปกติที่ขีดทับจะนำไปใช้กับอักขระในรันข้อความ หลังจากเปิดการนำเสนอใน PowerPoint อีกครั้ง คุณยังสามารถแก้ไขเศษและส่วนของเศษส่วนแยกกันได้
+บนเศษส่วนนี้ เส้นแนวนอนทับบาร์ของเศษส่วน เส้นแนวตั้งตัดส่วนบนและส่วนล่างของเศษส่วนขณะกรอบโดยรอบยังคงแสดงเส้นเหล่านี้เป็นการประดับทั้งหมด นิพจน์ข้อความปกติที่ขีดเส้นกลางทำกับอักขระในช่องข้อความเท่านั้น หลังจากเปิดงานนำเสนอใน PowerPoint อีกครั้ง คุณยังคงสามารถแก้ไขส่วนบนและส่วนล่างแยกกันได้
 
-## **ควบคุมการมองเห็นและการจัดวางด้วย Phantom Elements**
+## **ควบคุมการมองเห็นและการจัดวางด้วยองค์ประกอบ Phantom**
 
-ห่อหุ้มนิพจน์ด้วย [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) เพื่อควบคุมการมองเห็นและพื้นที่ที่มันทำให้สมการขยายโดยอิสระ วิธีการของ [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) ควบคุมดังต่อไปนี้
+ห่อหุ้มนิพจน์ใน [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) เพื่อควบคุมการมองเห็นและพื้นที่ที่มันทำให้สมการขยายอย่างอิสระ วิธีการของ [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) ควบคุมดังต่อไปนี้
 
 | Method | Effect |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | ส่ง `false` เพื่อซ่อนนิพจน์ มิติต่าง ๆ ยังคงมีผลต่อการจัดวาง เว้นแต่วิธีต่อไปนี้ตั้งค่าเป็น `true` |
-| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | ถือความกว้างแนวนอนของนิพจน์เป็นศูนย์ ทำให้องค์ประกอบใกล้เคียงย้ายเข้ามาใกล้กัน |
-| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | ถือส่วนขึ้นของนิพจน์ (ความสูงเหนือ baseline) เป็นศูนย์ ซึ่งช่วยลดพื้นที่ที่สงวนไว้เหนือองค์ประกอบใกล้เคียง |
-| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | ถือส่วนลงของนิพจน์ (ความลึกต่ำกว่า baseline) เป็นศูนย์ ซึ่งทำให้บาร์ของเศษส่วนหรือเนื้อหาอื่น ๆ ด้านล่างนิพจน์ย้ายเข้าใกล้เพื่อนร่วมกันมากขึ้น |
+| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | ส่ง `false` เพื่อซ่อนนิพจน์ มิติของมันยังคงมีผลต่อการวางเค้าโครงเว้นแต่เมธอดต่อไปนี้รับค่า `true` |
+| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | ปฏิบัติกับความกว้างแนวนอนของนิพจน์เป็นศูนย์ ทำให้องค์ประกอบใกล้เคียงเคลื่อนเข้ามาใกล้กัน |
+| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | ปฏิบัติกับความสูงเหนือเส้นฐานเป็นศูนย์ สามารถลดพื้นที่ที่สงวนไว้เหนือองค์ประกอบใกล้เคียง |
+| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | ปฏิบัติกับความลึกใต้เส้นฐานเป็นศูนย์ สามารถทำให้บาร์เศษส่วนหรือเนื้อหาอื่น ๆ อยู่ใกล้กับองค์ประกอบข้างเคียงได้ |
 
-Baseline คือเส้นอ้างอิงที่อักขระคณิตศาสตร์ปกติวางอยู่ การซ่อนเนื้อหาไม่ได้ลบมิติของมัน และการทำมิติเป็นศูนย์ไม่ได้ลบนิพจน์ออก นิพจน์พื้นฐานยังคงเข้าถึงได้ผ่าน [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--) ส่งค่า `true` ให้ [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) เพื่อแสดงอีกครั้ง; การตั้งค่ามิติจะคงไว้
+เส้นฐานคือเส้นอ้างอิงที่อักษรคณิตศาสตร์ปกติวางบนมัน การซ่อนเนื้อหาไม่ลบมิติของมัน และการทำให้มิติเป็นศูนย์ไม่ได้ลบนิพจน์ออก นิพจน์พื้นฐานยังคงเข้าถึงได้ผ่าน [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--) ส่งค่า `true` ไปยัง [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) เพื่อแสดงอีกครั้ง; การตั้งค่ามิติยังคงเหมือนเดิม
 
-ตัวอย่างต่อไปสร้างห้าเวอร์ชันข้างกัน: เศษส่วนที่มองเห็นได้, เศษส่วนที่ซ่อนแต่ยังสงวนพื้นที่, และเศษส่วนที่ซ่อนพร้อมมิติหนึ่งถูกตั้งเป็นศูนย์ ทุกเวอร์ชันใช้นิพจน์รอบ ๆ เดียวกันและ Cambria Math ขนาด 24 จุด ทุกรูปร่างสมการมีตำแหน่งบนเดียวกันที่แสดงด้วยไกด์สีเทา การวาง phantom ใ่นส่วนบนของเศษส่วนภายนอกทำให้การเปลี่ยนแปลงการจัดวางแนวตั้งเห็นได้ง่ายขึ้น
+ตัวอย่างต่อไปนี้สร้างห้ารูปแบบข้างเคียง: เศษส่วนที่มองเห็นได้, เศษส่วนที่ซ่อนแต่สงวนพื้นที่, และสามเศษส่วนที่ซ่อนพร้อมมิติใดมิติหนึ่งเป็นศูนย์ แต่ละรูปแบบใช้นิพจน์โดยรอบเดียวกันและ Cambria Math ขนาด 24 จุด รูปร่างสมการทั้งหมดอยู่ในตำแหน่งบนเดียวกันที่แสดงโดยแนวทางสีเทา การวาง Phantom ใส่ในส่วนบนของเศษส่วนภายนอกทำให้การเปลี่ยนแปลงการจัดวางแนวตั้งเห็นได้ง่าย
 
 ```java
 import com.aspose.slides.*;
@@ -893,13 +893,13 @@ try {
 }
 ```
 
-![ห้าสมการใน PowerPoint เปรียบเทียบเศษส่วนที่มองเห็น, เศษส่วนที่ซ่อนแต่สงวนพื้นที่, และเศษส่วนที่ซ่อนพร้อม ZeroWidth, ZeroAsc หรือ ZeroDesc เปิดใช้งาน](math-phantom.png)
+![ห้าสมการใน PowerPoint เปรียบเทียบเศษส่วนที่มองเห็น, เศษส่วนที่ซ่อนแต่สงวนพื้นที่, และเศษส่วนที่ซ่อนพร้อม ZeroWidth, ZeroAsc, หรือ ZeroDesc เปิดใช้งาน](math-phantom.png)
 
 ## **จัดกลุ่มเทอม**
 
-ใช้ [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) เพื่อวางอักขระจัดกลุ่มเหนือหรือใต้นิพจน์ เพิ่มขอบเขตเพื่อระบุเทอมที่จัดกลุ่ม
+ใช้ [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) เพื่อวางอักขระกลุ่มเหนือหรือต่ำกว่านิพจน์ เพิ่มขีดจำกัดเพื่อระบุเทอมที่จัดกลุ่ม
 
-![นิพจน์ x + y ที่จัดกลุ่มพร้อมป้ายกำกับ any text ด้านล่าง](powerpoint-math-equations_15.png)
+![นิพจน์ x + y ที่จัดกลุ่มพร้อมป้าย any text ด้านล่าง](powerpoint-math-equations_15.png)
 
 ```java
 import com.aspose.slides.*;
@@ -928,7 +928,7 @@ try {
 
 ใช้ตัวช่วยจัดรูปแบบเฉพาะเมื่อทำให้สูตรชัดเจน ตัวอย่างเช่น [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) วางบาร์เหนือองค์ประกอบคณิตศาสตร์
 
-![นิพจน์คณิตศาสตร์ ABC ที่มี overbar](powerpoint-math-equations_14.png)
+![นิพจน์คณิตศาสตร์ ABC ที่มีบาร์เหนือ](powerpoint-math-equations_14.png)
 
 ```java
 import com.aspose.slides.*;
@@ -951,11 +951,50 @@ try {
 }
 ```
 
+### **ใช้ฟอนต์สัญลักษณ์ในสมการ**
+
+เพื่อใส่ลูกศร Wingdings ระหว่างสองตัวดำเนินการ ให้สร้าง [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) แยกสำหรับลูกศร เรียก [setSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) บนรูปแบบที่ได้จาก [MathematicalText.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) วิธีนี้ทำให้เฉพาะลูกศรใช้ฟอนต์ Wingdings และรักษารูปแบบของทั้งสองตัวดำเนินการ
+
+เลือกรหัสอักขระและฟอนต์สัญลักษณ์พร้อมกัน Wingdings แสดง `U+F0E0` เป็นลูกศรทางขวา ฟอนต์อื่นอาจแสดง glyph แตกต่างกันหรือไม่มี glyph ที่จุดนั้น
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addMathShape(20, 20, 240, 90);
+    IMathPortion mathPortion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+
+    MathematicalText left = new MathematicalText("A");
+    MathematicalText arrow = new MathematicalText("\uF0E0");
+    MathematicalText right = new MathematicalText("B");
+    arrow.getFormat().setSymbolFont(new FontData("Wingdings"));
+
+    MathBlock block = new MathBlock();
+    block.add(left);
+    block.add(arrow);
+    block.add(right);
+    mathPortion.getMathParagraph().add(block);
+
+    presentation.save("symbol-font-arrow.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+PowerPoint แสดงสมการที่บันทึกดังภาพด้านล่าง ทั้งสามองค์ประกอบยังคงแก้ไขได้
+
+![สมการที่แก้ไขได้ที่มีลูกศร Wingdings ทางขวาระหว่าง A และ B](symbol-font-arrow.png)
+
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) กำหนดฟอนต์สัญลักษณ์เริ่มต้นเมื่อโหลดงานนำเสนอ การกำหนดฟอนต์สัญลักษณ์ให้กับองค์ประกอบเดี่ยวไม่ได้ฝังฟอนต์ไว้ในงานนำเสนอ Wingdings ต้องมีอยู่ในสภาพแวดล้อมการเรนเดอร์
+
 ### **จัดรูปแบบข้อความในสมการที่มีอยู่**
 
-เพื่อจัดรูปแบบข้อความทั่วทั้งสมการที่มีอยู่ ให้วนลูปผ่านต้นไม้ของแต่ละบล็อกคณิตศาสตร์ เมธอด [IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) คืนเฉพาะลูกโดยตรง ดังนั้นต้องเรียกซ้ำเพื่อเข้าสู่ข้อความภายในเศษส่วน, สคริปต์, ราก, และโครงสร้างซ้อนอื่น ๆ ตรวจสอบองค์ประกอบปัจจุบันและลูกเพื่อรวมถึงองค์ประกอบเริ่มต้นเมื่อเป็น [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)
+เพื่อจัดรูปแบบข้อความทั่วทั้งสมการที่มีอยู่ ให้เรียกดูต้นไม้ขององค์ประกอบในแต่ละบล็อกคณิตศาสตร์ [IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) คืนเฉพาะลูกโดยตรง ดังนั้นต้องเรียกแบบ recursive เพื่อเข้าถึงข้อความในเศษส่วน, สคริปต์, รากและโครงสร้างซ้อนอื่น ๆ ตรวจสอบองค์ประกอบปัจจุบันรวมถึงลูกของมันเพื่อให้รวมถึง [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) เริ่มต้น
 
-ตัวอย่างสมมติว่า `input.pptx` มีสมการเช่น `z = xᵢ / ∛y` โดยมีเศษส่วนที่มีตัวห้อยในส่วนบนและรากในส่วนล่าง การประมวลผลเฉพาะองค์ประกอบระดับบนของบล็อกจะพลาดข้อความในเศษส่วน ตัวอย่างค้นหาส่วนคณิตศาสตร์ในเฟรมข้อความสไลด์, เข้าถึงบล็อกผ่าน [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), แล้วใช้ [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) ตั้งขนาดฟอนต์เป็น 28 จุดผ่านเมธอด [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) ของแต่ละองค์ประกอบข้อความ
+ตัวอย่างนี้สมมติว่า `input.pptx` มีสมการเช่น `z = xᵢ / ∛y` โดยมีเศษส่วนที่มีตัวล่างในตัวเศษและรากในส่วนล่าง การประมวลผลเพียงองค์ประกอบระดับบนของบล็อกจะพลาดข้อความในเศษส่วน ตัวอย่างค้นหาส่วนคณิตศาสตร์ในกรอบข้อความของสไลด์, เข้าถึงบล็อกผ่าน [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), และใช้ [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) เพื่อกำหนดขนาดฟอนต์เป็น 28 จุดผ่านเมธอด [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) ของแต่ละองค์ประกอบข้อความ
 
 ```java
 import com.aspose.slides.*;
@@ -1006,37 +1045,37 @@ try {
 }
 ```
 
-การบันทึกการนำเสนอจะมีรูปแบบข้อความที่อัปเดตในทุกระดับของสมการที่ประมวลผล ขณะเดียวกันยังคงรักษาเนื้อหาข้อความและโครงสร้างคณิตศาสตร์ไว้
+งานนำเสนอที่บันทึกจะมีการจัดรูปแบบข้อความที่อัปเดตที่ทุกระดับของแต่ละสมการที่ประมวลผล ขณะเดียวกันยังคงรักษาเนื้อหาและโครงสร้างคณิตศาสตร์
 
-## **อ้างอิงอย่างเร็ว**
+## **อ้างอิงอย่างรวดเร็ว**
 
 | Task | Main API |
 | --- | --- |
-| สร้างข้อความคณิตย์ | [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) |
+| สร้างข้อความคณิตศาสตร์ | [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) |
 | รวมองค์ประกอบ | [IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) |
 | สร้างเศษส่วน | [IMathElement.divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) |
-| เพิ่ม superscript หรือ subscript | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
+| เพิ่มตัวบนหรือด้านล่าง | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
 | เพิ่มฟังก์ชัน | [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-), [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) |
 | เพิ่มราก | [IMathElement.radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) |
-| เพิ่มขอบเขต | [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-), [setUpperLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-) |
+| เพิ่มขีดจำกัด | [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-), [setUpperLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-) |
 | เพิ่มสคริปต์ด้านซ้าย | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
-| เพิ่มผลบวกและอินทิกรัล | [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-), [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
+| เพิ่มการสลับรวมและอินทิกรัล | [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-), [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | เพิ่มเมทริกซ์ | [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) |
-| เพิ่มอาเรย์สมการ | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
-| เพิ่มเครื่องหมายคั่น | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
-| เพิ่มบาร์และกรอบ | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
+| เพิ่มอาร์เรย์สมการ | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
+| เพิ่มเครื่องหมายจำกัด | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
+| เพิ่มบาร์และขอบ | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
 | จัดกลุ่มเทอม | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
 
 ## **FAQ**
 
-**ฉันสามารถแก้ไขสมการ PowerPoint ที่มีอยู่ได้หรือไม่?**
+**Can I edit an existing PowerPoint equation?**
 
-ได้ เปิดไฟล์การนำเสนอ ค้นหารูปร่างที่บรรจุ [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/), เรียก [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), แล้วอัปเดตบล็อกคณิตศาสตร์ในย่อหน้านั้น
+Yes. Open the presentation, find the shape that contains a [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/), call [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), and update the math blocks in that paragraph.
 
-**สมการถูกบันทึกเป็นคณิตศาสตร์ PowerPoint ที่แก้ไขได้หรือไม่?**
+**Are equations saved as editable PowerPoint math?**
 
-ใช่ เมื่อบันทึกเป็น PPTX, Aspose.Slides จะเขียนสมการเป็นเนื้อหา Office Math ที่แก้ไขได้
+Yes. When you save to PPTX, Aspose.Slides writes the equation as editable Office math content.
 
-**ฉันสามารถส่งออกสมการเป็น LaTeX ได้หรือไม่?**
+**Can I export equations to LaTeX?**
 
-ได้ เรียก [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) จาก [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) ที่ได้จาก [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/) เพื่อส่งออกโดยตรง ตัวอย่างเต็มดูที่ [Export Math Equations from Presentations in Java](/slides/th/java/exporting-math-equations/#export-math-equations-to-latex)
+Yes. Get the equation's [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) from its [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/), and call [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) to export it directly. For a complete example, see [Export Math Equations from Presentations in Java](/slides/th/java/exporting-math-equations/#export-math-equations-to-latex).

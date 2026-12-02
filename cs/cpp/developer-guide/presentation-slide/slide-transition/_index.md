@@ -1,13 +1,13 @@
 ---
-title: Spravovat přechody snímků v prezentacích pomocí C++
+title: Správa přechodů snímků v prezentacích pomocí C++
 linktitle: Přechod snímku
 type: docs
 weight: 80
 url: /cs/cpp/slide-transition/
 keywords:
 - přechod snímku
-- přidání přechodu snímku
-- použití přechodu snímku
+- přidat přechod snímku
+- použít přechod snímku
 - pokročilý přechod snímku
 - Morph přechod
 - typ přechodu
@@ -17,15 +17,15 @@ keywords:
 - prezentace
 - C++
 - Aspose.Slides
-description: "Aplikujte přechody snímků, nakonfigurujte automatické posouvání snímků a přizpůsobte Morph a další efekty přechodu pomocí Aspose.Slides pro C++."
+description: "Použijte přechody snímků, nastavte automatické posouvání snímků a přizpůsobte Morph a další efekty přechodu pomocí Aspose.Slides pro C++."
 ---
 ## **Přehled**
 
-Přechody snímků řídí, jak se snímky objevují během prezentace. S Aspose.Slides pro C++ můžete pro každý snímek vybrat efekt přechodu, nakonfigurovat přechod na kliknutí myší nebo časovač a upravit možnosti specifické pro konkrétní efekt. Tento článek používá příklady v C++ k aplikaci přechodů, nastavení přesné délky přechodu, správě časování snímků a vytvoření přechodu Morph mezi dvěma snímky. Příklady také ukazují, jak uložit nastavení do souboru PPTX.
+Přechody snímků řídí, jak se snímky zobrazují během prezentace. Pomocí Aspose.Slides pro C++ můžete pro každý snímek vybrat efekt přechodu, nakonfigurovat přechod pomocí kliknutí myší nebo časovače a upravit možnosti specifické pro daný efekt. Tento článek používá ukázky v C++ k použití přechodů, nastavení přesných trvání přechodu, správě časování snímků a vytvoření přechodu Morph mezi dvěma snímky. Příklady také ukazují, jak uložit nastavení do souboru PPTX.
 
 ## **Přidání přechodu snímku**
 
-Chcete‑li použít přechod, načtěte prezentaci pomocí třídy [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) a přistupte k nastavení přechodu snímku prostřednictvím [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s hodnotou z výčtu [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), poté prezentaci uložte.
+Pro použití přechodu načtěte prezentaci pomocí třídy [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) a přistupte k nastavení přechodu snímku prostřednictvím [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s hodnotou z výčtu [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), poté prezentaci uložte.
 
 Následující příklad použije přechod Circle na první snímek a přechod Comb na druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
 
@@ -60,11 +60,11 @@ else
 presentation->Dispose();
 ```
 
-## **Kolečkový přechod**
+## **Přechod kolečko**
 
-Metoda [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) rozhraní [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) určuje počet radiálních sektorů, které odhalují cílový snímek. Zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s hodnotou Wheel z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) před přístupem k [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) jako [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
+Metoda [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) rozhraní [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) řídí počet radiálních sektorů, které odhalují cílový snímek. Zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s hodnotou Wheel z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) předtím, než získáte [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) jako [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
 
-Tento příklad vytvoří dva identické páry snímků: černý snímek následovaný snímkem se zlatým obdélníkem. Cílové snímky použijí počty paprsků 1 a 8, se stejnou rychlostí nastavenou pomocí [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) a explicitní délkou 8 000 ms nastavenou pomocí [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) pro snadné pozorování rozdílu.
+Tento příklad vytvoří dva identické dvojice snímků: černý snímek následovaný snímkem se zlatým obdélníkem. Cílové snímky používají počet paprsků 1 a 8, se stejnou rychlostí nastavenou pomocí [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) a explicitní dobou trvání 8 000 milisekund nastavenou pomocí [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) pro snadné pozorování rozdílu.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Otevřete výstupní prezentaci v PowerPointu a spusťte prezentaci. Přecházejte ze snímku 1 na snímek 2, pak ze snímku 3 na snímek 4. V přehrávání PowerPointu se ověřený počet paprsků 1 projeví jedním hodinovým otáčením; ověřený počet 8 odhalí snímek osmi radiálními sektory najednou. Obsah cílových snímků a časování přechodu jsou identické, rozdíl je tedy jen v počtu odhalovacích sektorů.
+Otevřete výstupní prezentaci v PowerPointu a spusťte režim prezentace. Přecházejte ze snímku 1 na snímek 2, poté ze snímku 3 na snímek 4. V přehrávání PowerPointu ověřený počet paprsků 1 odhalí snímek jedním otočením po směru hodinových ručiček; ověřený počet 8 odhalí snímek pomocí osmi radiálních sektorů najednou. Obsah cílových snímků i časování přechodu jsou identické, takže rozdíl je jen v počtu odhalovacích sektorů.
 
-## **Prolínání přes černou s odhalením**
+## **Nastavení směru Flythrough a odrazu**
 
-Nastavte typ přechodu cílového snímku na Reveal a poté zavolejte [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) na rozhraní [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Příklad vytvoří světle tyrkysový zdrojový snímek a korálový cílový snímek, následně je oba zduplikuje, aby bylo možné porovnat dvousekundový přechod s vypnutým a zapnutým prolínáním přes černou.
+Na cílovém snímku zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s `TransitionType::Flythrough` předtím, než získáte hodnotu vrácenou metodou [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) jako [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/). Vybraný typ určuje, které nastavení je k dispozici. Zavolejte [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) s `In` nebo `Out` z [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) pro volbu směru pohybu. Zavolejte [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) s `true` pro přidání odrazu k pohybu.
+
+Příklad vytvoří snímek s obdélníkem a snímek s kruhem, poté klonuje dvojici. Oba přechody používají směr dovnitř a trvají dvě sekundy. Pouze druhý má odraz.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Otevřete `flythrough.pptx` v PowerPointu a stiskněte **F5** pro spuštění prezentace. Přecházejte ze snímku 1 na snímek 2, abyste viděli pohyb bez odrazu, poté ze snímku 3 na snímek 4, abyste ho viděli s odrazem. Statické snímky ukazují pouze tvary v klidu.
+
+![Po sobě jdoucí přehrávání PowerPointu přechodu Flythrough dovnitř bez odrazu vlevo a s odrazem vpravo.](flythrough-bounce.gif)
+
+## **Prolnutí přes černou s přechodem Reveal**
+
+Nastavte typ přechodu cílového snímku na Reveal, poté zavolejte [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) na rozhraní [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Příklad vytvoří zdrojový snímek v barvě tyrkysové a cílový snímek v barvě korálové, poté je oba klonuje, abyste mohli porovnat stejný dvousekundový přechod se zakázaným a povoleným prolnutím přes černou.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-V PowerPointové prezentaci přejděte ze snímku 1 na snímek 2. Tyrkysová se přímo prolíná do korálové. Pak přejděte ze snímku 3 na snímek 4. Obrazovka se na okamžik ztmavne téměř na černo, než se objeví korálový snímek. Oba snímky si zachovají své původní barvy pozadí.
+V prezentaci PowerPoint přecházejte ze snímku 1 na snímek 2. Tyrkysová plynule přechází přímo do korálové. Pak přecházejte ze snímku 3 na snímek 4. Obrazovka se na okamžik ztmavne téměř na černo, než se objeví korálový snímek. Oba snímky si zachovají původní barvy pozadí.
 
-Níže uvedené řádky ukazují snímky z PowerPointu po půlsekundových intervalech. Porovnejte prostřední snímek v každém řádku, abyste viděli vliv nastavení.
+Řádky níže zobrazují snímky z PowerPointu po půlsekundových intervalech. Porovnejte prostřední snímek v každém řádku, abyste viděli efekt nastavení.
 
-![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![Přehrávání PowerPointu s ThroughBlack vypnutým (nahoře) a zapnutým (dole). Pouze dolní řada prochází téměř černou.](reveal-through-black.png)
 
 ## **Přidání pokročilého přechodu snímku**
 
-Můžete nakonfigurovat, jak dlouho snímek zůstane na obrazovce a zda se prezentace posune kliknutím myši. Následující metody řídí toto chování:
+Můžete nastavit, jak dlouho snímek zůstane na obrazovce a zda kliknutí myší přechod spustí. Následující metody řídí toto chování:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) umožňuje divákovi posunout prezentaci kliknutím myši.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) zapíná automatický posun.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) určuje prodlevu před automatickým posunem v milisekundách.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) umožňuje divákovi přechod kliknutím myší.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) povoluje automatický přechod.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) určuje zpoždění před automatickým přechodem v milisekundách.
 
-Povolte oba způsoby posunu, aby divák mohl přejít kliknutím nebo počkat na časovač. Pokud chcete použít jen časovač, zavolejte [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) s hodnotou `false`. Prodleva určuje, kdy se prezentace posune; nenastavuje délku vizuálního efektu přechodu.
+Povolte jak kliknutí, tak časovaný přechod, aby divák mohl pokračovat kliknutím nebo čekat na časovač. Pro použití jen časovače zavolejte [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) s `false`. Zpoždění určuje, kdy se prezentace posune; nenastavuje délku vizuálního efektu přechodu.
 
-Tento příklad přiřadí prvnímu třem snímkům různé efekty a povolí automatický posun po 3, 5 a 7 sekundách. Na tyto snímky lze také přejít kliknutím. Použijte soubor `input.pptx` s alespoň třemi snímky.
+Tento příklad přiřadí různé efekty prvním třem snímkům a povolí automatický přechod po 3, 5 a 7 sekundách. Kliknutí myší mohou také tyto snímky posunout. Použijte soubor `input.pptx` s alespoň třemi snímky.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-Pro kontrolu, zda je automatický posun povolen, zavolejte [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Uložena prodleva sama o sobě neznamená, že je časovač aktivní.
+Pro kontrolu, zda je časovaný přechod povolen, zavolejte [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Uložené zpoždění samo o sobě neznamená, že je časovač aktivní.
 
-Další příklad otevře výše uložený soubor, nahlásí každý povolený časovač a zakáže automatický posun pro snímky s prodlevou delší než dvě sekundy. Pro tyto snímky povolí kliknutí myší a uloží aktualizovaná nastavení.
+Další příklad otevře výše uložený soubor, nahlásí každý povolený časovač a zakáže automatický přechod pro snímky se zpožděním větším než dvě sekundy. Pro tyto snímky povolí kliknutí myší a uloží aktualizovaná nastavení.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -313,25 +370,25 @@ presentation->Dispose();
 
 ## **Přesné řízení časování přechodu**
 
-Použijte [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) k určení přesné délky efektu přechodu v milisekundách. Metoda snímku [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) poskytuje tato nastavení přes rozhraní [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
+Použijte [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) k určení přesné délky efektu přechodu v milisekundách. Metoda [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) snímku zpřístupňuje tato nastavení přes [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
 
-| Method | Účel |
+| Metoda | Účel |
 | --- | --- |
-| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Nastaví délku samotného efektu přechodu v milisekundách. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Nastaví prodlevu před automatickým posunem snímku v milisekundách. Zavolejte [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) s hodnotou `true` pro aktivaci tohoto časovače. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Vybere předdefinovanou kategorii rychlosti z [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium nebo Fast. Používá se, když není specifikována přesná délka. |
+| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Nastavuje dobu trvání samotného efektu přechodu v milisekundách. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Nastavuje zpoždění před automatickým přechodem snímku v milisekundách. Zavolejte [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) s `true` pro aktivaci tohoto časovače. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Volí předdefinovanou kategorii rychlosti z [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium nebo Fast. Používá se, když není zadána přesná doba. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) ovlivňuje pouze efekt přechodu; neurčuje, jak dlouho snímek zůstane viditelný. Automatickou prodlevu posunu nastavte zvlášť. Když není nastavená explicitní délka, Aspose.Slides určuje délku efektu z typu přechodu a hodnoty vrácené metodou [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) řídí pouze efekt přechodu; neurčuje, jak dlouho snímek zůstane viditelný. Automatické zpoždění přechodu nastavte samostatně. Když není explicitně nastavena doba, Aspose.Slides určuje dobu trvání efektu z typu přechodu a hodnoty vrácené metodou [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Oddělené pruhy identifikují dobu 750 ms trvání přechodu a nastavení automatického posunu 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Oddělené pruhy identifikují dobu trvání přechodu 750 ms a nastavení automatického přechodu 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Ukázkový příklad nastavení dává každému snímku 750 ms Fade přechod a samostatně povoluje automatický posun po 5 000 ms. Délka přechodu řídí efekt; posun určuje, kdy snímek opustit. Tyto pruhy jsou schematické nastavení, nikoli měřená kombinovaná časová osa.*
+*Sdílený příklad dává každému snímku 750‑ms Fade přechod a samostatně povoluje automatický přechod po 5 000 ms. Doba trvání přechodu řídí efekt; posun řídí, kdy snímek opustit. Tyto pruhy jsou schematické nastavení, ne měřená kombinovaná časová osa.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Použití stejné délky pro každý snímek**
+### **Použít stejnou dobu na každý snímek**
 
-Pro konzistentní tempo použijte stejný efekt a přesnou délku pro všechny snímky. Tento příklad načte `input.pptx`, vybere Fade z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) a každému přechodu přiřadí délku 750 ms. Samostatně povolí automatický posun po 5 000 ms a zakáže posun kliknutím, poté výsledek uloží jako PPTX.
+Pro jednotné tempo použijte stejný efekt a přesnou dobu na každý snímek. Tento příklad načte `input.pptx`, vybere Fade z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) a každému přechodu nastaví dobu 750 milisekund. Samostatně povolí automatický přechod po 5 000 milisekundách a zakáže přechod kliknutím myší, poté výsledek uloží jako PPTX.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -354,7 +411,7 @@ for (auto&& slide : presentation->get_Slides())
     transition->set_Type(TransitionType::Fade);
     transition->set_Duration(750);
 
-    // Nakonfigurujte automatický posun nezávisle na délce efektu.
+    // Nakonfigurujte automatické posouvání nezávisle na délce efektu.
     transition->set_AdvanceAfter(true);
     transition->set_AdvanceAfterTime(5000);
     transition->set_AdvanceOnClick(false);
@@ -365,9 +422,9 @@ presentation->Save(u"precise-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Nastavení různých délek pro jednotlivé snímky**
+### **Nastavit různé doby pro jednotlivé snímky**
 
-Různé snímky mohou mít různé délky efektu. Například použijte krátký přechod pro úvodní snímek a delší přechod pro úvod sekce. Tento příklad nastaví 500 ms pro první snímek a 1 200 ms pro druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
+Různé snímky mohou používat různé doby efektu. Například použijte krátký přechod pro úvodní snímek a delší pro úvod sekce. Tento příklad nastaví 500 milisekund pro první snímek a 1 200 milisekund pro druhý. Použijte soubor `input.pptx` s alespoň dvěma snímky.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -405,15 +462,15 @@ else
 presentation->Dispose();
 ```
 
-### **Koordinace přechodů s animovaným výstupem**
+### **Koordinovat přechody s animovaným výstupem**
 
-Při přípravě [animated GIF](/slides/cs/cpp/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/cs/cpp/export-to-html5/) nebo [video](/slides/cs/cpp/convert-powerpoint-to-video/) nastavte přesné délky přechodů před exportem, aby odpovídaly zamýšlenému tempu. Například použijte 600 ms fade mezi scénami a samostatně upravte prodlevu posunu každého snímku, aby byl dostatek času na jeho výklad nebo obsah.
+Při přípravě [animated GIF](/slides/cs/cpp/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/cs/cpp/export-to-html5/) nebo [video](/slides/cs/cpp/convert-powerpoint-to-video/) nastavte přesné doby přechodů před exportem, aby odpovídaly zamýšlenému tempu. Například použijte 600‑ms fade mezi scénami a upravte zpoždění přechodu každého snímku samostatně, aby byl čas na jeho komentář nebo obsah.
 
-Pro GIF a video koordinujte výstupní snímkovou frekvenci s délkou efektu: 600 ms odpovídá 18 snímkům při 30 fps. V HTML5 povolte animované přechody v nastavení exportu. Zkontrolujte, jaké efekty a časování jsou podporovány zvoleným formátem, a předběžně si výstup prohlédněte, abyste potvrdili synchronizaci.
+Pro GIF a video koordinujte výstupní snímkovou frekvenci s dobou efektu: 600 ms odpovídá 18 snímkům při 30 fps. V HTML5 povolte animované přechody v nastavení exportu. Zkontrolujte podporované efekty a časové možnosti cílového formátu a náhledně ověřte synchronizaci.
 
-### **Čtení existující délky přechodu**
+### **Číst existující dobu přechodu**
 
-Před úpravou přechodu zavolejte [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) a zjistěte, zda je uložena explicitní hodnota. Hodnota `-1` znamená, že žádná explicitní délka není nastavena; nenegativní hodnota udává uloženou délku v milisekundách. Nenastavená hodnota není vypočtená doba přehrávání: Aspose.Slides používá typ přechodu a hodnotu vrácenou metodou [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) k určení této doby. Nastavení typu přechodu může inicializovat délku, proto nejprve prozkoumejte původní nastavení.
+Zavolejte [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) před úpravou přechodu, abyste zjistili, zda je uložena explicitní hodnota. Hodnota `-1` znamená, že není nastavena žádná explicitní doba; nezáporná hodnota udává uloženou dobu v milisekundách. Nenastavená hodnota není vypočtená doba přehrávání: Aspose.Slides používá typ přechodu a hodnotu vrácenou metodou [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) k určení této doby. Nastavení typu přechodu může inicializovat dobu, proto nejprve prozkoumejte původní nastavení.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -447,11 +504,11 @@ for (auto&& slide : presentation->get_Slides())
 presentation->Dispose();
 ```
 
-## **Morph přechod**
+## **Přechod Morph**
 
-Morph přechod animuje změny mezi objekty na po sobě jdoucích snímcích. Pro vytvoření jednoduchého Morph efektu duplikujte snímek, na duplikátu objekt přesuňte nebo změňte jeho velikost a aplikujte Morph přechod na druhý snímek. Tím získáte odpovídající objekty, které se animují mezi původním a upraveným stavem.
+Přechod Morph animuje změny mezi objekty na po sobě jdoucích snímcích. Pro vytvoření jednoduchého efektu Morph klonujte snímek, posuňte nebo změňte velikost objektu v klonu a použijte přechod Morph na druhý snímek. To poskytne přechodu odpovídající objekty k animaci mezi jejich původním a upraveným stavem.
 
-Následující příklad vytvoří snímek s textovým obdélníkem, duplikuje jej a změní pozici a velikost obdélníku na duplikátu. Poté pro druhý snímek vybere Morph z výčtu [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/). Otevřete uložený soubor v prohlížeči prezentací, který Morph podporuje, a podívejte se na efekt během prezentace.
+Následující příklad vytvoří snímek s textovým obdélníkem, klonuje snímek a změní pozici a velikost obdélníku v klonu. Poté pro druhý snímek vybere Morph z výčtu [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/). Otevřete uložený soubor v prohlížeči prezentací, který podporuje Morph, a podívejte se na efekt během prezentace.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -491,17 +548,17 @@ presentation->Save(u"morph-transition.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-## **Typy Morph přechodu**
+## **Typy přechodu Morph**
 
-Výčet [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) řídí, jak Morph přiřazuje a animuje obsah:
+Výčet [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) určuje, jak Morph odpovídá a animuje obsah:
 
 - [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) zachází s každým tvarem jako s celým objektem.
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje text tak, že kde je to možné odpovídá slova.
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje text tak, že kde je to možné odpovídá znaky.
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje text porovnáváním slov, kde je to možné.
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje text porovnáváním znaků, kde je to možné.
 
-Zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s hodnotou Morph před přístupem k [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Vrácená hodnota poskytne rozhraní [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), jehož metoda [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) vybírá režim přiřazení.
+Zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) s Morph před tím, než získáte [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Hodnota pak poskytuje rozhraní [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), jehož metoda [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) vybírá režim odpovídání.
 
-Tento příklad otevře prezentaci vytvořenou v předchozí sekci a nastaví druhý snímek tak, aby používal animaci Morph založenou na slovech.
+Tento příklad otevře prezentaci vytvořenou v předchozí sekci a nakonfiguruje druhý snímek tak, aby používal animaci Morph založenou na slovech.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -547,11 +604,11 @@ else
 presentation->Dispose();
 ```
 
-## **Nastavení efektů přechodu**
+## **Nastavit efekty přechodu**
 
-Některé přechody nabízejí další možnosti, jako směr nebo zda efekt začíná z černé obrazovky. Dostupné možnosti závisí na vybraném typu přechodu. Nejprve nastavte typ, pak použijte odpovídající rozhraní vrácené metodou [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
+Některé přechody odhalují další možnosti, například směr nebo zda efekt začíná z černé obrazovky. Dostupné možnosti závisí na vybraném typu přechodu. Nejprve nastavte typ, poté použijte odpovídající rozhraní vrácené metodou [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
 
-Následující příklad použije přechod Cut na první snímek `input.pptx`. Zavolá [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) s hodnotou `true` přes rozhraní [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/), aby přechod začínal z černé obrazovky.
+Následující příklad použije přechod Cut na první snímek `input.pptx`. Zavolá [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) s `true` přes [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/), aby přechod začínal z černé obrazovky.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -592,16 +649,16 @@ presentation->Dispose();
 
 **Mohu řídit rychlost přehrávání přechodu snímku?**
 
-Ano. Upřednostněte [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), když potřebujete přesnou délku efektu v milisekundách. Použijte [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/), když stačí předdefinovaná kategorie [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) – Slow, Medium nebo Fast – a není nastavena explicitní délka. Tato nastavení řídí efekt přechodu nezávisle na prodlevě automatického posunu.
+Ano. Upřednostněte [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), když potřebujete přesnou dobu trvání efektu v milisekundách. Použijte [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/), když stačí předdefinovaná kategorie [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) – Slow, Medium nebo Fast – a není nastavena explicitní doba. Tato nastavení řídí efekt přechodu nezávisle na zpoždění automatického posunu.
 
-**Mohu k přechodu připojit zvuk a nechat ho opakovat?**
+**Mohu k přechodu připojit audio a nechat jej smyčkovat?**
 
-Ano. Přiřaďte vložený zvuk pomocí [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), zavolejte [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) s hodnotou StartSound z výčtu [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), a povolte opakování pomocí [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Zvuk se bude opakovat až do další zvukové události v prezentaci.
+Ano. Přidejte vložené audio pomocí [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), zavolejte [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) s `StartSound` z výčtu [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), a povolte smyčkování pomocí [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Audio se bude smyčkovat až do dalšího zvukového události v prezentaci.
 
 **Jaký je nejrychlejší způsob, jak aplikovat stejný přechod na všechny snímky?**
 
-Projděte kolekci vrácenou metodou [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) prezentace a pro každý snímek zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) se stejnou hodnotou. V tomtéž cyklu nastavte případné časování a možnosti efektu, aby chování zůstalo konzistentní napříč snímky.
+Projděte kolekci vrácenou metodou [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) prezentace a pro každý snímek zavolejte [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) se stejnou hodnotou. V tomtéž cyklu nastavte všechny časové a efektové volby, aby chování bylo konzistentní napříč snímky.
 
-**Jak zjistím, který přechod je aktuálně nastaven na snímku?**
+**Jak mohu zjistit, který přechod je aktuálně nastaven na snímku?**
 
-Zavolejte [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) na přechodu vráceném metodou [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) snímku. Vrátí hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None znamená, že žádný přechod není aplikován.
+Zavolejte [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) na přechodu získaném metodou [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) snímku. Vrátí hodnotu z výčtu [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None značí, že žádný efekt přechodu není aplikován.

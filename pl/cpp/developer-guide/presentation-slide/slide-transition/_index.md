@@ -1,33 +1,33 @@
 ---
-title: Zarządzanie przejściami slajdów w prezentacjach przy użyciu C++
-linktitle: Przejście slajdu
+title: "Zarządzaj przejściami slajdów w prezentacjach przy użyciu C++"
+linktitle: "Przejście slajdu"
 type: docs
 weight: 80
 url: /pl/cpp/slide-transition/
 keywords:
-- przejście slajdu
-- dodaj przejście slajdu
-- zastosuj przejście slajdu
-- zaawansowane przejście slajdu
-- przejście morph
-- typ przejścia
-- efekt przejścia
-- PowerPoint
-- OpenDocument
-- prezentacja
-- C++
-- Aspose.Slides
-description: "Zastosuj przejścia slajdów, skonfiguruj automatyczne przechodzenie slajdów oraz dostosuj Morph i inne efekty przejść przy pomocy Aspose.Slides dla C++."
+- "przejście slajdu"
+- "dodaj przejście slajdu"
+- "zastosuj przejście slajdu"
+- "zaawansowane przejście slajdu"
+- "przejście Morph"
+- "typ przejścia"
+- "efekt przejścia"
+- "PowerPoint"
+- "OpenDocument"
+- "prezentacja"
+- "C++"
+- "Aspose.Slides"
+description: "Zastosuj przejścia slajdów, skonfiguruj automatyczne przechodzenie slajdów oraz dostosuj Morph i inne efekty przejść przy użyciu Aspose.Slides dla C++."
 ---
 ## **Przegląd**
 
-Przejścia slajdów kontrolują sposób wyświetlania slajdów podczas pokazu. Dzięki Aspose.Slides for C++ możesz wybrać efekt przejścia dla każdego slajdu, skonfigurować przechodzenie po kliknięciu myszy lub timerze oraz dostosować opcje specyficzne dla danego efektu. Ten artykuł używa przykładów w C++, aby zastosować przejścia, ustawić dokładne czasy trwania przejść, zarządzać czasem slajdów i utworzyć przejście Morph między dwoma slajdami. Przykłady pokazują także, jak zapisać ustawienia do pliku PPTX.
+Przejścia slajdów kontrolują, jak slajdy pojawiają się podczas pokazu slajdów. Dzięki Aspose.Slides for C++ możesz wybrać efekt przejścia dla każdego slajdu, skonfigurować przejście po kliknięciu myszy lub po upływie czasu oraz dostosować opcje specyficzne dla danego efektu. Ten artykuł wykorzystuje przykłady w C++, aby zastosować przejścia, ustawić dokładne czasy trwania przejść, zarządzać synchronizacją slajdów oraz utworzyć przejście Morph pomiędzy dwoma slajdami. Przykłady również pokazują, jak zapisać ustawienia do pliku PPTX.
 
 ## **Dodaj przejście slajdu**
 
-Aby zastosować przejście, wczytaj prezentację przy użyciu klasy [Prezentacja](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) i uzyskaj dostęp do ustawień przejścia slajdu przez metodę [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), a następnie zapisz prezentację.
+Aby zastosować przejście, wczytaj prezentację przy użyciu klasy [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) i uzyskaj dostęp do ustawień przejścia slajdu za pośrednictwem [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/). Wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), a następnie zapisz prezentację.
 
-Poniższy przykład stosuje przejście Circle do pierwszego slajdu i przejście Comb do drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
+Poniższy przykład stosuje przejście Circle do pierwszego slajdu oraz przejście Comb do drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -60,11 +60,11 @@ else
 presentation->Dispose();
 ```
 
-## **Przejście koło (Wheel Transition)**
+## **Przejście kołowe (Wheel Transition)**
 
-Metoda [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) interfejsu [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) kontroluje liczbę promieniowych sektorów odsłaniających docelowy slajd. Wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością Wheel z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) przed dostępem do [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) jako [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
+Metoda [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) interfejsu [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) kontroluje liczbę promieniowych sektorów odsłaniających docelowy slajd. Wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością Wheel z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) przed uzyskaniem wartości za pomocą [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) jako [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/).
 
-Ten przykład tworzy dwie identyczne pary slajdów: czarny slajd, po którym następuje slajd ze złotym prostokątem. Docelowe slajdy używają liczby widełek 1 i 8, przy tej samej prędkości ustawionej przez [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) oraz explicytnego czasu trwania 8 000 ms ustawionego przez [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), aby różnicę było łatwo zauważyć.
+Ten przykład tworzy dwie identyczne pary slajdów: czarny slajd, po którym następuje slajd ze złotym prostokątem. Slajdy docelowe używają liczby promieni 1 i 8, przy tej samej prędkości ustawionej przez [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) oraz explicite określonym czasie trwania 8 000 milisekund ustawionym przez [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), aby różnicę łatwo zauważyć.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Otwórz wynikową prezentację w PowerPoint i uruchom pokaz slajdów. Przejdź ze slajdu 1 do slajdu 2, a następnie ze slajdu 3 do slajdu 4. W odtwarzaniu PowerPoint zweryfikowana liczba widełek 1 odsłania slajd jednym ruchem zgodnie z ruchem wskazówek zegara; zweryfikowana liczba 8 odsłania go przez osiem sektorów jednocześnie. Zawartość docelowa i czas przejścia są identyczne, więc różnica polega jedynie na liczbie sektorów odsłaniania.
+Otwórz wynikową prezentację w PowerPoint i uruchom pokaz slajdów. Przejdź z slajdu 1 do slajdu 2, a następnie z slajdu 3 do slajdu 4. W odtwarzaniu PowerPoint zweryfikowana liczba promieni 1 odsłania slajd jednym ruchem zgodnie z ruchem wskazówek zegara; liczba 8 odsłania go ośmioma sektorami jednocześnie. Zawartość docelowa i czas przejścia są identyczne, więc różnicą jest liczba odsłanianych sektorów.
 
-## **Zanikanie przez czarny (Fade Through Black) z przejściem Reveal**
+## **Ustaw kierunek przejścia Flythrough i odbicie (Bounce)**
 
-Ustaw typ przejścia docelowego slajdu na Reveal, a następnie wywołaj [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) na interfejsie [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Przykład tworzy niebieskozielony slajd źródłowy i koralowy slajd docelowy, a następnie klonuje oba, aby można było porównać dwusekundowe przejście z wyłączonym i włączonym zanikiem przez czarny.
+Na slajdzie docelowym wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością `TransitionType::Flythrough` przed uzyskaniem wartości zwróconej przez [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) jako [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/). Wybrany typ określa, które ustawienia są dostępne. Wywołaj [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) z `In` lub `Out` z wyliczenia [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/), aby wybrać kierunek ruchu. Wywołaj [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) z wartością `true`, aby dodać odbicie do ruchu.
+
+Przykład tworzy slajd z prostokątem i slajd z okręgiem, a następnie klonuje parę. Oba przejścia używają kierunku wewnętrznego i trwają dwie sekundy. Tylko drugie ma odbicie.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Otwórz `flythrough.pptx` w PowerPoint i naciśnij **F5**, aby rozpocząć pokaz slajdów. Przejdź z slajdu 1 do slajdu 2, aby zobaczyć ruch bez odbicia, a następnie z slajdu 3 do slajdu 4, aby zobaczyć go z odbiciem. Statyczne obrazy slajdów pokazują jedynie kształty w spoczynku.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Rozjaśnianie przez czarny ekran za pomocą przejścia Reveal**
+
+Ustaw typ przejścia docelowego slajdu na Reveal, a następnie wywołaj [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) na interfejsie [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/). Przykład tworzy niebiesko‑zielony slajd źródłowy i koralowy slajd docelowy, a następnie klonuje oba, aby można było porównać dwusekundowe przejście z wyłączonym i włączonym rozjaśnianiem przez czarny ekran.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-W pokazie PowerPoint przejdź ze slajdu 1 do slajdu 2. Niebieskozielony slajd zanika bezpośrednio w koralowy. Następnie przejdź ze slajdu 3 do slajdu 4. Ekran na chwilę przyciemnia się prawie do czerni, zanim pojawi się koralowy slajd. Oba slajdy zachowują swoje pierwotne kolory tła.
+W pokazie PowerPoint przejdź z slajdu 1 do slajdu 2. Niebiesko‑zielony przechodzi bezpośrednio w koralowy. Następnie przejdź z slajdu 3 do slajdu 4. Ekran na chwilę przyciemnia się prawie do czerni, zanim pojawi się koralowy slajd. Oba slajdy zachowują swoje pierwotne kolory tła.
 
-Poniżej wiersze pokazują klatki z PowerPoint w odstępach pół sekundy. Porównaj środkową klatkę w każdym wierszu, aby zobaczyć efekt ustawienia.
+Poniższe wiersze pokazują klatki z PowerPoint w odstępach pół sekundy. Porównaj środkową klatkę w każdym wierszu, aby zobaczyć efekt ustawienia.
 
-![Odtwarzanie PowerPoint z wyłączonym (góra) i włączonym (dół) ThroughBlack. Tylko dolny wiersz przechodzi przez prawie czarny kolor.](reveal-through-black.png)
+![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
 ## **Dodaj zaawansowane przejście slajdu**
 
-Możesz skonfigurować, jak długo slajd pozostaje na ekranie i czy kliknięcie myszy przechodzi dalej w pokazie. Poniższe metody kontrolują to zachowanie:
+Możesz skonfigurować, jak długo slajd pozostaje na ekranie oraz czy kliknięcie myszy przełącza pokaz slajdów. Następujące metody kontrolują to zachowanie:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) pozwala widzowi przechodzić po kliknięciu myszy.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) włącza automatyczne przechodzenie.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) pozwala widzowi przejść po kliknięciu myszy.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) włącza automatyczne przejście.
 - [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) określa opóźnienie przed automatycznym przejściem, w milisekundach.
 
-Włącz jednocześnie przechodzenie po kliknięciu i z timerem, aby widz mógł przejść po kliknięciu lub poczekać na timer. Aby używać tylko timera, wywołaj [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) z wartością `false`. Opóźnienie kontroluje moment, w którym pokaz przechodzi dalej; nie ustawia ono czasu trwania samego efektu wizualnego.
+Włącz oba tryby – kliknięcie i automatyczne – aby widz mógł przejść po kliknięciu lub poczekać na timer. Aby używać wyłącznie timera, wywołaj [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) z wartością `false`. Opóźnienie kontroluje moment przejścia pokazu, nie określa czasu trwania samego efektu przejścia.
 
-Ten przykład przypisuje różne efekty do pierwszych trzech slajdów i włącza automatyczne przechodzenie po 3, 5 i 7 sekundach odpowiednio. Kliknięcia myszy również mogą przechodzić te slajdy. Użyj pliku `input.pptx` zawierającego co najmniej trzy slajdy.
+Ten przykład przypisuje różne efekty do pierwszych trzech slajdów i włącza automatyczne przejście po 3, 5 i 7 sekundach odpowiednio. Kliknięcia myszy również mogą przechodzić te slajdy. Użyj pliku `input.pptx` zawierającego co najmniej trzy slajdy.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-Aby sprawdzić, czy automatyczne przechodzenie jest włączone, wywołaj [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Sam zapisany czas opóźnienia nie oznacza, że timer jest aktywny.
+Aby sprawdzić, czy automatyczne przejście jest włączone, wywołaj [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/). Sama zapisana wartość opóźnienia nie oznacza, że timer jest aktywny.
 
-Kolejny przykład otwiera wcześniej zapisaną nazwę, raportuje każdy włączony timer i wyłącza automatyczne przechodzenie dla slajdów z opóźnieniem większym niż dwie sekundy. Włącza kliknięcia myszy dla tych slajdów i zapisuje zaktualizowane ustawienia.
+Kolejny przykład otwiera powyżej zapisany plik, raportuje każdy włączony timer i wyłącza automatyczne przejście dla slajdów z opóźnieniem większym niż dwie sekundy. Dla tych slajdów włącza kliknięcia myszy i zapisuje zaktualizowane ustawienia.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -313,25 +370,26 @@ presentation->Dispose();
 
 ## **Precyzyjna kontrola czasu przejścia**
 
-Użyj [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) aby określić dokładną długość efektu przejścia w milisekundach. Metoda [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) slajdu udostępnia te ustawienia przez interfejs [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
+Użyj [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), aby określić dokładną długość efektu przejścia w milisekundach. Metoda [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) slajdu udostępnia te ustawienia poprzez interfejs [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/):
 
-| Metoda | Cel |
+| Metoda | Przeznaczenie |
 | --- | --- |
 | [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Ustawia czas trwania samego efektu przejścia, w milisekundach. |
 | [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Ustawia opóźnienie przed automatycznym przejściem slajdu, w milisekundach. Wywołaj [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) z `true`, aby aktywować timer. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Wybiera predefiniowaną kategorię prędkości z [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium lub Fast. Używana, gdy nie podano dokładnego czasu trwania. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Wybiera jedną z predefiniowanych kategorii prędkości z wyliczenia [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium lub Fast. Używana, gdy nie określono dokładnego czasu trwania. |
 
-[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) kontroluje wyłącznie efekt przejścia; nie określa, jak długo slajd pozostaje widoczny. Opóźnienie automatycznego przejścia należy skonfigurować oddzielnie. Gdy nie ustawiono explicytnego czasu trwania, Aspose.Slides wylicza czas trwania efektu na podstawie typu przejścia i wartości zwróconej przez [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+[set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) kontroluje wyłącznie efekt przejścia; nie określa, jak długo slajd pozostaje widoczny. Opóźnienie automatycznego przejścia konfiguruje się oddzielnie. Gdy nie zostanie ustawiony explicite czas trwania, Aspose.Slides wylicza go na podstawie typu przejścia i wartości zwróconej przez [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/).
+
 
 <!-- visual-explanation:slide-transition:start -->
-[![Oddzielne słupki wskazują czas trwania przejścia 750 ms oraz ustawienie automatycznego przechodzenia 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Wspólny przykład nadaje każdemu slajdowi przejście Fade trwające 750 ms i oddzielnie włącza automatyczne przechodzenie po 5 000 ms. Czas trwania przejścia kontroluje efekt; przechodzenie określa, kiedy opuścić slajd. Te słupki to schematyczne ustawienia, a nie zmierzona połączona oś czasu.*
+*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Zastosuj ten sam czas trwania dla każdego slajdu**
+### **Zastosuj ten sam czas trwania do każdego slajdu**
 
-Aby uzyskać spójne tempo, zastosuj ten sam efekt i dokładny czas trwania do każdego slajdu. Ten przykład wczytuje `input.pptx`, wybiera Fade z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) i nadaje każdemu przejściu czas trwania 750 ms. Oddzielnie włącza automatyczne przechodzenie po 5 000 ms i wyłącza przechodzenie po kliknięciu myszy, a następnie zapisuje wynik jako PPTX.
+Aby uzyskać jednolite tempo, zastosuj ten sam efekt i dokładny czas trwania do każdego slajdu. Ten przykład wczytuje `input.pptx`, wybiera Fade z [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/), i nadaje każdemu przejściu czas 750 milisekund. Oddzielnie włącza automatyczne przejście po 5 000 milisekundach i wyłącza przejście po kliknięciu myszy, a następnie zapisuje wynik jako plik PPTX.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -367,7 +425,7 @@ presentation->Dispose();
 
 ### **Ustaw różne czasy trwania dla poszczególnych slajdów**
 
-Różne slajdy mogą mieć różne czasy trwania efektu. Na przykład użyj krótkiego przejścia dla slajdu tytułowego i dłuższego dla wprowadzenia sekcji. Ten przykład ustawia 500 ms dla pierwszego slajdu i 1 200 ms dla drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
+Różne slajdy mogą mieć różne czasy trwania efektów. Na przykład można użyć krótkiego przejścia dla slajdu tytułowego i dłuższego dla wprowadzenia sekcji. Ten przykład ustawia 500 milisekund dla pierwszego slajdu i 1 200 milisekund dla drugiego. Użyj pliku `input.pptx` zawierającego co najmniej dwa slajdy.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -407,13 +465,13 @@ presentation->Dispose();
 
 ### **Koordynuj przejścia z wyjściem animowanym**
 
-Podczas przygotowywania [animowanego GIF](/slides/pl/cpp/convert-powerpoint-to-animated-gif/), [prezentacji HTML5](/slides/pl/cpp/export-to-html5/) lub [wideo](/slides/pl/cpp/convert-powerpoint-to-video/), ustaw dokładne czasy trwania przejść przed eksportem, aby dopasować je do zamierzonego tempa. Na przykład użyj 600‑msowego zaniku między scenami i dostosuj oddzielnie opóźnienie przejścia każdego slajdu, aby pozwolić na narrację lub treść.
+Podczas przygotowywania [animated GIF](/slides/pl/cpp/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/pl/cpp/export-to-html5/) lub [video](/slides/pl/cpp/convert-powerpoint-to-video/), ustaw dokładne czasy trwania przejść przed eksportem, aby dopasować tempo. Na przykład użyj 600‑milisekundowego zanikania między scenami i oddzielnie dopasuj opóźnienie przejścia każdego slajdu, aby zapewnić czas na narrację lub treść.
 
-Dla GIF‑ów i wideo skoordynuj liczbę klatek na sekundę z czasem trwania efektu: 600 ms odpowiada 18 klatkom przy 30 fps. W HTML5 włącz animowane przejścia w ustawieniach eksportu. Sprawdź, jakie efekty i opcje czasowe obsługuje wybrany format eksportu oraz podglądaj wynik, aby potwierdzić synchronizację.
+Dla GIF‑ów i wideo skoordynuj liczbę klatek wyjściowych z czasem trwania efektu: 600 ms to 18 klatek przy 30 fps. W HTML5 włącz animowane przejścia w ustawieniach eksportu. Sprawdź, które efekty i opcje czasowe są obsługiwane przez wybrany format eksportu i zweryfikuj wynik, aby potwierdzić synchronizację.
 
 ### **Odczytaj istniejący czas trwania przejścia**
 
-Wywołaj [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) przed modyfikacją przejścia, aby określić, czy przechowywana jest explicytna wartość. Wartość `-1` oznacza, że nie ustawiono explicytnego czasu trwania; nieujemna wartość określa przechowywany czas w milisekundach. Nieustawiona wartość nie jest obliczonym czasem odtwarzania: Aspose.Slides używa typu przejścia i wartości zwróconej przez [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/), aby określić ten czas. Ustawienie typu przejścia może zainicjować czas trwania, więc najpierw sprawdź oryginalne ustawienia.
+Wywołaj [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) przed modyfikacją przejścia, aby sprawdzić, czy istnieje explicite zapisany czas. Wartość `-1` oznacza, że nie ustawiono explicite czasu; wartość nieujemna określa zapisany czas w milisekundach. Ta nieustawiona wartość nie jest obliczonym czasem odtwarzania: Aspose.Slides wykorzystuje typ przejścia oraz wartość zwróconą przez [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/), aby określić ten czas. Ustawienie typu przejścia może zainicjować czas, więc najpierw sprawdź oryginalne ustawienia.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -449,9 +507,9 @@ presentation->Dispose();
 
 ## **Przejście Morph**
 
-Przejście Morph animuje zmiany między obiektami na kolejnych slajdach. Aby utworzyć proste przejście Morph, sklonuj slajd, przesuń lub zmień rozmiar obiektu w klonie i zastosuj przejście Morph do drugiego slajdu. Daje to przejściu odpowiadające obiekty do animacji pomiędzy ich pierwotnym a zmodyfikowanym stanem.
+Przejście Morph animuje zmiany pomiędzy obiektami na kolejnych slajdach. Aby utworzyć proste przejście Morph, sklonuj slajd, przesuń lub zmień rozmiar obiektu na klonie i zastosuj przejście Morph do drugiego slajdu. Daje to przejściu odpowiednie obiekty do animacji między ich pierwotnym a zmodyfikowanym stanem.
 
-Poniższy przykład tworzy slajd z prostokątem tekstowym, klonuje go i zmienia pozycję oraz rozmiar prostokąta w klonie. Następnie wybiera Morph z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) dla drugiego slajdu. Otwórz zapisany plik w przeglądarce prezentacji obsługującej Morph, aby zobaczyć efekt podczas pokazu slajdów.
+Poniższy przykład tworzy slajd z prostokątem zawierającym tekst, klonuje go i zmienia pozycję oraz rozmiar prostokąta na klonie. Następnie wybiera Morph z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) dla drugiego slajdu. Otwórz zapisany plik w przeglądarce prezentacji obsługującej Morph, aby zobaczyć efekt podczas pokazu.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,15 +551,15 @@ presentation->Dispose();
 
 ## **Typy przejścia Morph**
 
-Wyliczenie [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) określa, jak Morph dopasowuje i animuje zawartość:
+Wyliczenie [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) kontroluje, w jaki sposób Morph dopasowuje i animuje treść:
 
 - [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) traktuje każdy kształt jako cały obiekt.
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje tekst, dopasowując słowa, gdzie to możliwe.
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje tekst, dopasowując znaki, gdzie to możliwe.
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje tekst, dopasowując słowa tam, gdzie to możliwe.
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) animuje tekst, dopasowując znaki tam, gdzie to możliwe.
 
-Wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością Morph przed dostępem do [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Wartość zwraca interfejs [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), którego metoda [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) wybiera tryb dopasowania.
+Wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z wartością Morph przed uzyskaniem wartości za pomocą [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/). Uzyskana wartość dostarcza interfejs [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/), którego metoda [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) wybiera tryb dopasowania.
 
-Ten przykład otwiera prezentację utworzoną w poprzedniej sekcji i konfiguruje drugi slajd, aby używał animacji Morph opartej na słowach.
+Ten przykład otwiera prezentację utworzoną w poprzedniej sekcji i konfiguruje drugi slajd tak, aby używał animacji Morph opartej na słowach.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -549,7 +607,7 @@ presentation->Dispose();
 
 ## **Ustaw efekty przejść**
 
-Niektóre przejścia udostępniają dodatkowe opcje, takie jak kierunek lub czy efekt zaczyna się od czarnego ekranu. Dostępne opcje zależą od wybranego typu przejścia. Najpierw ustaw typ, a potem użyj odpowiedniego interfejsu zwróconego przez [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
+Niektóre przejścia udostępniają dodatkowe opcje, takie jak kierunek lub czy efekt zaczyna się od czarnego ekranu. Dostępne opcje zależą od wybranego typu przejścia. Najpierw ustaw typ, a następnie użyj odpowiedniego interfejsu zwróconego przez [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/).
 
 Poniższy przykład stosuje przejście Cut do pierwszego slajdu pliku `input.pptx`. Wywołuje [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) z wartością `true` poprzez interfejs [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/), aby przejście zaczynało się od czarnego ekranu.
 
@@ -592,16 +650,16 @@ presentation->Dispose();
 
 **Czy mogę kontrolować prędkość odtwarzania przejścia slajdu?**
 
-Tak. Preferuj [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), gdy potrzebny jest dokładny czas trwania efektu w milisekundach. Użyj [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/), gdy wystarcza predefiniowana kategoria [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) – Slow, Medium lub Fast – i nie jest ustawiony explicytny czas trwania. Te ustawienia kontrolują efekt przejścia niezależnie od opóźnienia automatycznego przechodzenia.
+Tak. Preferuj [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/), gdy potrzebny jest dokładny czas trwania efektu w milisekundach. Użyj [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/), gdy wystarczy predefiniowana kategoria [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/): Slow, Medium lub Fast, i nie jest ustawiony explicite czas trwania. Te ustawienia kontrolują efekt przejścia niezależnie od opóźnienia automatycznego przejścia.
 
-**Czy mogę dołączyć dźwięk do przejścia i ustawić jego pętlę?**
+**Czy mogę dołączyć dźwięk do przejścia i sprawić, by się on zapętlał?**
 
-Tak. Przypisz wbudowany dźwięk za pomocą [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), wywołaj [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) z wartością StartSound z wyliczenia [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), i włącz pętlę przez [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Dźwięk będzie się powtarzał, aż nastąpi kolejny dźwięk w pokazie.
+Tak. Przypisz osadzony dźwięk przy pomocy [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/), wywołaj [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) z `StartSound` z wyliczenia [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/), i włącz zapętlenie przy pomocy [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/). Dźwięk będzie się powtarzał aż do następnego zdarzenia dźwiękowego w pokazie.
 
 **Jaki jest najszybszy sposób, aby zastosować to samo przejście do każdego slajdu?**
 
-Iteruj po kolekcji zwróconej przez metodę [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) prezentacji i wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z tą samą wartością dla przejścia każdego slajdu. Ustaw wszelkie czasy i opcje efektu w tej samej pętli, aby zachować spójne zachowanie we wszystkich slajdach.
+Iteruj kolekcję zwróconą przez metodę [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) prezentacji i wywołaj [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) z tą samą wartością dla przejścia każdego slajdu. Ustaw wszelkie opcje czasu i efektu w tej samej pętli, aby zachować spójne zachowanie we wszystkich slajdach.
 
-**Jak mogę sprawdzić, które przejście jest aktualnie ustawione na slajdzie?**
+**Jak sprawdzić, które przejście jest aktualnie ustawione na slajdzie?**
 
-Wywołaj [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) na przejściu zwróconym przez metodę [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) slajdu. Zwróci ona wartość z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); None oznacza, że żaden efekt przejścia nie jest zastosowany.
+Wywołaj [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) na przejściu zwróconym przez metodę [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) slajdu. Zwraca ona wartość z wyliczenia [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/); `None` oznacza, że nie zastosowano żadnego efektu przejścia.

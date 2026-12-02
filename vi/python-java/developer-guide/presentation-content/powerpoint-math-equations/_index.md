@@ -1,30 +1,30 @@
 ---
-title: Thêm Phương trình Toán học vào Bản trình bày PowerPoint trong Python
+title: Thêm các phương trình toán học vào bản thuyết trình PowerPoint bằng Python
 linktitle: Phương trình Toán học PowerPoint
 type: docs
 weight: 80
 url: /vi/python-java/powerpoint-math-equations/
 keywords:
-- phương trình toán
-- ký hiệu toán
-- công thức toán
-- văn bản toán
-- thêm phương trình toán
-- thêm ký hiệu toán
-- thêm công thức toán
-- thêm văn bản toán
+- phương trình toán học
+- ký hiệu toán học
+- công thức toán học
+- văn bản toán học
+- thêm phương trình toán học
+- thêm ký hiệu toán học
+- thêm công thức toán học
+- thêm văn bản toán học
 - PowerPoint
 - bản trình bày
 - Python
 - Java
 - Aspose.Slides
-description: "Chèn và chỉnh sửa các phương trình toán học trong PowerPoint PPT và PPTX bằng Aspose.Slides cho Python qua Java, hỗ trợ OMML, kiểm soát định dạng, và các mẫu mã Python rõ ràng."
+description: "Chèn và chỉnh sửa các phương trình toán học trong PowerPoint PPT và PPTX bằng Aspose.Slides cho Python thông qua Java, hỗ trợ OMML, kiểm soát định dạng và các mẫu mã Python rõ ràng."
 ---
 ## **Tổng quan**
 
-PowerPoint lưu trữ các phương trình dưới dạng Office Math Markup Language (OMML). Với Aspose.Slides for Python via Java, bạn có thể tạo cùng loại nội dung toán học một cách lập trình: phân số, căn bậc, hàm, giới hạn, toán tử N-ary, ma trận, mảng và các khối toán học được định dạng.
+PowerPoint lưu các phương trình dưới dạng Office Math Markup Language (OMML). Với Aspose.Slides cho Python thông qua Java, bạn có thể tạo cùng loại nội dung toán học một cách lập trình: phân số, căn bậc, hàm, giới hạn, toán tử N-ary, ma trận, mảng và các khối toán học được định dạng.
 
-Trong PowerPoint, người dùng thường thêm phương trình bằng **Insert > Equation**:
+Trong PowerPoint, người dùng thường thêm phương trình bằng cách vào **Insert > Equation**:
 
 ![Tab Insert của PowerPoint với lệnh Equation được chọn](powerpoint-math-equations_1.png)
 
@@ -32,19 +32,19 @@ Kết quả là văn bản toán học có thể chỉnh sửa trên slide:
 
 ![Một slide PowerPoint chứa một phương trình toán học có thể chỉnh sửa](powerpoint-math-equations_2.png)
 
-Aspose.Slides xây dựng văn bản toán học này thông qua ba đối tượng chính:
+Aspose.Slides xây dựng văn bản toán học qua ba đối tượng chính:
 
-- Một hình dạng toán học, được tạo bằng [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), là hình chứa phương trình.
-- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) lưu trữ nội dung toán học bên trong khung văn bản của hình.
+- Một hình toán học, được tạo bằng [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), là hình chứa phương trình.
+- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) lưu nội dung toán học trong khung văn bản của hình.
 - [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) chứa một hoặc nhiều đối tượng [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/).
 
-Hầu hết các ví dụ dưới đây sử dụng [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) và các phương thức chuỗi từ [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) để giữ cho mã ngắn gọn và dễ đọc.
+Hầu hết các ví dụ bên dưới sử dụng [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) và các phương thức fluent từ [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) để giữ mã ngắn gọn và dễ đọc.
 
-Đối với các kịch bản xuất MathML, xem [Export Math Equations from Presentations in Python](/slides/vi/python-java/exporting-math-equations/).
+Đối với các trường hợp xuất MathML, xem [Xuất các phương trình toán học từ bản trình chiếu trong Python](/slides/vi/python-java/exporting-math-equations/).
 
-## **Tạo một Phương trình**
+## **Tạo phương trình**
 
-Ví dụ này sử dụng [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) để tạo một hình dạng toán học và thêm định lý Pythagoras:
+Ví dụ này sử dụng [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) để tạo một hình toán học và thêm định lý Pythagoras:
 
 ![Phương trình c bình phương bằng a bình phương cộng b bình phương](powerpoint-math-equations_3.png)
 
@@ -75,15 +75,13 @@ finally:
     presentation.dispose()
 ```
 
-{{% alert color="info" title="Lưu ý" %}}
-
-[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) tạo một hình có sẵn một đoạn Math. Truy cập phần [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) đầu tiên, gọi [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph), và thêm các khối hoặc phần tử toán học vào đó.
-
+{{% alert color="info" title="Note" %}}
+[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) tạo một hình đã chứa sẵn một đoạn toán học. Truy cập vào [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) đầu tiên, gọi [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph), và thêm các khối toán học hoặc phần tử toán học vào nó.
 {{% /alert %}}
 
-### **Kết hợp các Khối Toán học**
+### **Kết hợp các khối toán học**
 
-Khi các phần của một phương trình được xây dựng độc lập dưới dạng các đối tượng [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/), sử dụng [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) để kết hợp chúng. Ví dụ xây dựng `c² =` trong khối trái và `a² + b²` trong khối phải. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) tạo các chỉ số mũ toán học có thể chỉnh sửa cho cả ba lũy thừa.
+Khi các phần của một phương trình được xây dựng độc lập dưới dạng đối tượng [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/) ..., hãy sử dụng [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) để kết hợp chúng. Ví dụ tạo `c² =` trong khối trái và `a² + b²` trong khối phải. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) tạo các chỉ số mũ toán học có thể chỉnh sửa cho cả ba lũy thừa.
 
 ```python
 import jpype
@@ -119,15 +117,15 @@ finally:
     presentation.dispose()
 ```
 
-[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) trả về `left_block` chính nó, bây giờ chứa cả hai phần theo thứ tự, và để `right_block` rỗng. Thêm khối đã kết hợp vào [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) chỉ một lần. Sau khi mở lại `equation.pptx`, đoạn văn chứa một khối đại diện cho `c² = a² + b²`, với cả ba lũy thừa được giữ nguyên dưới dạng chỉ số mũ toán học.
+[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) trả về chính `left_block`, bây giờ chứa cả hai phần theo thứ tự, và để `right_block` trống. Thêm khối đã kết hợp vào [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) chỉ một lần. Sau khi mở lại `equation.pptx`, đoạn văn chứa một khối đại diện cho `c² = a² + b²`, với cả ba lũy thừa được giữ lại dưới dạng chỉ số mũ toán học.
 
-Gọi [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) dưới dạng `left_block.add(right_block)` thay vào đó sẽ cố gắng lồng một khối trực tiếp bên trong khối khác và sẽ ném ra `InvalidOperationException`.
+Gọi [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) dưới dạng `left_block.add(right_block)` thay vì sẽ cố gắng nhúng một khối trực tiếp bên trong khối khác và gây ra `InvalidOperationException`.
 
-## **Thêm Phân số**
+## **Thêm phân số**
 
 Sử dụng [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) để tạo một phân số. Bạn có thể chọn kiểu phân số bằng [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/).
 
-![Một phân số nghiêng hiển thị một chia cho x](powerpoint-math-equations_4.png)
+![Một phân số toán học nghiêng hiển thị một chia cho x](powerpoint-math-equations_4.png)
 
 ```python
 import jpype
@@ -158,22 +156,22 @@ finally:
 Đối với phân số chồng, sử dụng [MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar):
 
 ```python
-import jpime
+import jpile
 import asposeslides
 
 if not jpype.isJVMStarted():
-    jpime.startJVM()
+    jpype.startJVM()
 
 from asposeslides.api import MathFractionTypes, MathematicalText
 
 stacked_fraction = MathematicalText("x + 1").divide("y - 1", MathFractionTypes.Bar)
 ```
 
-## **Thêm Căn bậc**
+## **Thêm căn bậc**
 
-Sử dụng [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) để tạo căn bậc hai, căn bậc ba hoặc các căn khác. Phần tử hiện tại trở thành cơ sở, và đối số trở thành bậc.
+Sử dụng [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) để tạo căn bậc hai, căn bậc ba hoặc các căn bậc khác. Phần tử hiện tại trở thành cơ số, và đối số trở thành bậc.
 
-![Biểu thức căn bậc n với x nằm dưới dấu căn](powerpoint-math-equations_5.png)
+![Một biểu thức căn bậc n với x dưới dấu căn](powerpoint-math-equations_5.png)
 
 ```python
 import jpype
@@ -201,13 +199,13 @@ finally:
     presentation.dispose()
 ```
 
-### **Hiển thị hoặc Ẩn Bậc của Căn bậc hai**
+### **Hiển thị hoặc ẩn bậc của căn bậc hai**
 
-Căn bậc hai có thể hiển thị số 2 rõ ràng hoặc dùng ký hiệu chuẩn √x. Phương thức [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) của [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) điều khiển dạng hiển thị. Cả hai dạng đều giữ nguyên bậc 2 và radicand x trong phương trình có thể chỉnh sửa.
+Căn bậc hai có thể hiển thị một số 2 rõ ràng hoặc dùng ký hiệu chuẩn √x. Phương thức [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) của [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) kiểm soát dạng nào xuất hiện. Cả hai dạng vẫn giữ bậc 2 và radicand x trong phương trình có thể chỉnh sửa.
 
-![Cùng một căn bậc hai với bậc hiển thị ở phía trái và ẩn ở phía phải](square-root-degree.png)
+![Cùng một căn bậc hai với bậc hiển thị ở bên trái và ẩn ở bên phải](square-root-degree.png)
 
-Ví dụ lưu cùng một căn bậc hai hai lần. Trong `visible-degree.pptx`, số 2 hiển thị. Trong `hidden-degree.pptx`, nó bị ẩn.
+Ví dụ lưu cùng một căn bậc hai hai lần. Trong `visible-degree.pptx`, số 2 hiển thị. Trong `hidden-degree.pptx`, nó được ẩn.
 
 ```python
 import jpype
@@ -238,11 +236,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Thêm Hàm và Giới hạn**
+## **Thêm hàm và giới hạn**
 
-Sử dụng [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) hoặc [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) cho các hàm như `sin(x)`, `log(x)`, hoặc tên hàm tùy chỉnh. Đối với giới hạn, đặt `lim` trong một [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) hoặc dùng [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
+Sử dụng [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) hoặc [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) cho các hàm như `sin(x)`, `log(x)`, hoặc tên hàm tùy chỉnh. Đối với giới hạn, đặt `lim` trong một [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) hoặc sử dụng [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
 
-![Giới hạn của x khi x tiến tới vô cùng](powerpoint-math-equations_8.png)
+![Giới hạn của x khi x tiến đến vô cùng](powerpoint-math-equations_8.png)
 
 ```python
 import jpype
@@ -270,7 +268,7 @@ finally:
     presentation.dispose()
 ```
 
-Đối với tên hàm tùy chỉnh, làm cho tên hàm trở thành phần tử hiện tại và gọi [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) với đối số của nó:
+Đối với tên hàm tùy chỉnh, đặt tên hàm làm phần tử hiện tại và gọi [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) với đối số của nó:
 
 ```python
 import jpype
@@ -284,11 +282,11 @@ from asposeslides.api import MathematicalText
 custom_function = MathematicalText("f").function("x + 1")
 ```
 
-## **Thêm Toán tử N-ary và Tích phân**
+## **Thêm toán tử N-ary và tích phân**
 
-Sử dụng [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) cho các phép cộng, hợp, giao và các toán tử lớn khác. Sử dụng [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) cho tích phân. Cả hai phương thức đều cho phép đặt giới hạn dưới và trên.
+Sử dụng [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) cho các tổng, hợp, giao và các toán tử lớn khác. Sử dụng [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) cho tích phân. Cả hai phương thức đều cho phép đặt giới hạn dưới và trên.
 
-![Một phép cộng với giới hạn dưới và trên](powerpoint-math-equations_7.png)
+![Một tổng với giới hạn dưới và trên](powerpoint-math-equations_7.png)
 
 ```python
 import jpype
@@ -319,7 +317,7 @@ finally:
     presentation.dispose()
 ```
 
-Toán tử N-ary dùng cho các toán tử lớn có giới hạn tùy chọn. Các toán tử đơn như `+`, `-`, và `=` thường được thêm dưới dạng [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) và ghép lại thành biểu thức.
+Toán tử N-ary dùng cho các toán tử lớn có giới hạn tùy chọn. Các toán tử đơn như `+`, `-`, và `=` thường được thêm dưới dạng [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) và ghép vào biểu thức.
 
 Đối với tích phân, sử dụng [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral):
 
@@ -337,11 +335,11 @@ integral_base = MathematicalText("x").join(differential)
 integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 ```
 
-## **Tạo Toán tử Hợp nhất**
+## **Tạo toán tử ghép**
 
-Để sử dụng `==` như một toán tử duy nhất giữa hai toán hạng, gọi [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) trên [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) chứa cả hai dấu bằng. Trên đối tượng [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) kết quả, gọi [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) với `True` để nhóm hoạt động như một toán tử toán học. Mặc định là `False`.
+Để sử dụng `==` như một toán tử duy nhất giữa hai toán hạng, gọi [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) trên [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) chứa cả hai dấu bằng. Trên [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) kết quả, gọi [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) với `True` để nhóm hành xử như một toán tử toán học. Mặc định là `False`.
 
-[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) kiểm soát ngắt dòng bên trong hộp. Ví dụ đặt tùy chọn này thành giá trị mặc định `True` để giữ hai dấu bằng cùng nhau. Phần còn lại của phương trình vẫn có thể ngắt dòng.
+[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) kiểm soát ngắt dòng trong hộp. Ví dụ đặt tùy chọn này thành giá trị mặc định `True` để giữ hai dấu bằng cùng nhau. Phần còn lại của phương trình vẫn có thể ngắt dòng.
 
 ```python
 import jpype
@@ -371,9 +369,9 @@ finally:
     presentation.dispose()
 ```
 
-## **Thêm Ma trận**
+## **Thêm ma trận**
 
-Sử dụng [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) cho các hàng và cột. Mặc định ma trận không có dấu ngoặc, vì vậy hãy bao quanh ma trận khi bạn cần dấu ngoặc tròn, vuông hoặc nhọn.
+Sử dụng [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) cho các hàng và cột. Mặc định ma trận không có dấu ngoặc, vì vậy hãy đóng khung ma trận khi cần dấu ngoặc tròn, dấu ngoặc vuông hoặc dấu ngoặc nhọn.
 
 ![Một ma trận toán học hai hàng với một ô trống](powerpoint-math-equations_10.png)
 
@@ -413,13 +411,13 @@ finally:
     presentation.dispose()
 ```
 
-### **Chỉnh sửa Ma trận đã tồn tại**
+### **Chỉnh sửa một ma trận hiện có**
 
-Giả sử một bài học đại số tuyến tính bắt đầu với ma trận hệ số trong `matrix.pptx`, được lưu bởi ví dụ trước. Đối với bài tập tiếp theo, giữ nguyên phương trình đầu tiên, thay thế phương trình thứ hai bằng hai phương trình mới, và sửa đổi tập biến. Mở ma trận hiện có thông qua [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) để giữ lại các hệ số vẫn áp dụng.
+Giả sử một bài học đại số tuyến tính bắt đầu với ma trận hệ số trong `matrix.pptx`, được lưu bởi ví dụ trước. Đối với bài tập tiếp theo, giữ lại phương trình đầu tiên, thay thế phương trình thứ hai bằng hai phương trình mới và chỉnh sửa tập biến. Mở ma trận hiện có qua [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) để giữ nguyên các hệ số vẫn áp dụng.
 
-![Ma trận hệ số hai hàng gốc với các mục 1, x và một ô trống ở hàng đầu, và x, 2, y ở hàng thứ hai](matrix-before-edit.png)
+![Ma trận hệ số hai hàng gốc với các mục 1, x và ô trống ở hàng đầu, và x, 2, y ở hàng thứ hai](matrix-before-edit.png)
 
-Chỉ số hàng và cột bắt đầu từ 0 và tham chiếu tới ma trận tại thời điểm mỗi lần gọi. Chèn một hàng trước chỉ số 1 sẽ đưa hàng thứ hai ban đầu sang chỉ số 2. Chèn sau chỉ số 2 sau đó sẽ thêm một hàng. Xóa hàng 2 sẽ loại bỏ phương trình thứ hai gốc và di chuyển hàng đã thêm lên một vị trí. Các cột cũng dịch chuyển tương tự.
+Các chỉ số hàng và cột bắt đầu từ 0 và tham chiếu tới ma trận tại thời điểm mỗi lần gọi. Chèn một hàng trước chỉ số 1 sẽ đẩy hàng thứ hai gốc sang chỉ số 2. Chèn sau chỉ số 2 sau đó sẽ thêm một hàng. Xóa hàng 2 sẽ xóa phương trình thứ hai gốc và đẩy hàng đã thêm lên một vị trí. Các cột di chuyển tương tự.
 
 ```python
 import jpype
@@ -444,7 +442,7 @@ try:
     matrix.insertColumnAfter(3)
     matrix.deleteColumn(3)
 
-    # Các ô mới ban đầu trống. Đặt các hệ số khác không trước tiên.
+    # Các ô mới ban đầu trống. Đặt các hệ số khác không đầu tiên.
     matrix.set_Item(1, 0, MathematicalText("12"))
     matrix.set_Item(1, 1, MathematicalText("1"))
     matrix.set_Item(2, 2, MathematicalText("10"))
@@ -462,13 +460,13 @@ finally:
     presentation.dispose()
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) căn chỉnh cột đầu tiên sang trái. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) căn chỉnh ba cột còn lại sang phải, bắt đầu từ chỉ số 1. Trong `updated-matrix.pptx`, ma trận có ba phương trình và bốn biến. Các hệ số hàng đầu `1` và `x` giờ xuất hiện ở cột đầu và cột thứ ba.
+[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) căn trái cột đầu tiên. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) căn phải ba cột còn lại, bắt đầu từ chỉ số 1. Trong `updated-matrix.pptx`, ma trận có ba phương trình và bốn biến. Các hệ số hàng đầu `1` và `x` giờ xuất hiện ở cột đầu và cột thứ ba.
 
 ![Ma trận ba hàng đã cập nhật hiển thị các hàng 1, 0, x, 0; 12, 1, 0, 0; và 0, 0, 10, 1](matrix-after-edit.png)
 
-### **Đặt Khoảng cách Hàng và Cột cho Ma trận**
+### **Đặt khoảng cách hàng và cột cho ma trận**
 
-Ví dụ tạo một ma trận 2 × 2 các phân số với chiều rộng cột tối thiểu 48 điểm, khoảng cách cột 12 điểm, và khoảng cách hàng 1,5 dòng.
+Ví dụ tạo một ma trận 2 × 2 của các phân số với độ rộng cột tối thiểu 48 điểm, khoảng cách cột 12 điểm và khoảng cách hàng 1.5 dòng.
 
 ```python
 import jpype
@@ -505,13 +503,13 @@ finally:
     presentation.dispose()
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) thiết lập chiều rộng tối thiểu cho mỗi cột tính bằng twips (20 twips = 1 điểm). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) thêm khoảng cách giữa các cột kề nhau. Cả hai đều đóng góp vào khoảng cách từ đầu một cột tới đầu cột tiếp theo.
+[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) đặt độ rộng tối thiểu của mỗi cột tính bằng twip (20 twip = 1 điểm). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) thêm khoảng cách giữa các cột kề nhau. Cả hai đều góp phần vào khoảng cách từ đầu một cột tới đầu cột tiếp theo.
 
-[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) và [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) chọn giá trị [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) cho mỗi hướng. Với `Exactly`, cả hai giá trị khoảng cách đều được đo bằng twips. Với `Multiple`, mỗi đơn vị truyền vào `setColumnGap` đại diện cho 0,5 em, và mỗi đơn vị truyền vào [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap) đại diện cho nửa dòng. Các quy tắc khoảng cách cột khác bỏ qua giá trị truyền vào `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) và [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) chọn giá trị [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) cho mỗi hướng. Với `Exactly`, cả hai giá trị khoảng cách đều đo bằng twip. Với `Multiple`, mỗi đơn vị truyền vào `setColumnGap` đại diện cho 0.5 em, và mỗi đơn vị truyền vào [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap) đại diện cho nửa dòng. Các quy tắc khoảng cách cột khác bỏ qua giá trị truyền vào `setColumnGap`.
 
-Các cài đặt này áp dụng trong ma trận. Khoảng cách đoạn văn kiểm soát bố cục văn bản xung quanh. Đối với các hàng trong một mảng phương trình, xem [Configure Row Spacing](#configure-row-spacing).
+Các thiết lập này áp dụng trong ma trận. Khoảng cách đoạn văn kiểm soát bố cục văn bản xung quanh. Đối với các hàng trong một mảng phương trình, xem [Configure Row Spacing](#configure-row-spacing).
 
-## **Thêm Mảng Phương trình**
+## **Thêm mảng phương trình**
 
 Sử dụng [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) khi bạn cần các phương trình căn chỉnh hoặc một chồng dọc các biểu thức.
 
@@ -543,11 +541,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Căn chỉnh Mảng với Các Phần tử Xung quanh**
+### **Căn chỉnh mảng với các phần tử xung quanh**
 
-[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) kiểm soát căn dọc của một mảng so với các phần tử toán học bên cạnh nó. Ví dụ dưới đây so sánh căn chỉnh với hàng đầu tiên, trung tâm mảng, và hàng cuối cùng.
+[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) kiểm soát căn chỉnh dọc của một mảng so với các phần tử toán học bên cạnh. Ví dụ dưới đây so sánh căn chỉnh với hàng đầu tiên, trung tâm mảng và hàng cuối cùng.
 
-Ví dụ sau tạo ba mảng giống hệt nhau, mỗi mảng có ba hàng và các phần tử lân cận `A=` và `=B`. Tất cả văn bản toán học đều dùng Cambria Math 24 điểm. Chỉ căn chỉnh mảng thay đổi.
+Ví dụ sau tạo ba mảng giống hệt nhau, mỗi mảng có ba hàng và các phần tử lân cận `A=` và `=B`. Toàn bộ văn bản toán học sử dụng Cambria Math kích thước 24 điểm. Chỉ thay đổi cách căn chỉnh mảng.
 
 ```python
 import jpype
@@ -601,17 +599,17 @@ finally:
     presentation.dispose()
 ```
 
-So sánh sau cho thấy bản trình bày đã lưu trong PowerPoint. Lưu ý vị trí của `A=` và `=B` bên cạnh mỗi mảng.
+So sánh sau đây hiển thị bản trình chiếu đã lưu trong PowerPoint. Lưu ý vị trí của `A=` và `=B` bên cạnh mỗi mảng.
 
-![Mảng phương trình trong PowerPoint với căn trên, giữa và dưới cùng, và các phần tử lân cận giống nhau](equation-array-alignment.png)
+![Mảng phương trình trong PowerPoint với căn Top, Center và Bottom và các phần tử lân cận giống nhau](equation-array-alignment.png)
 
-### **Cấu hình Khoảng cách Hàng**
+### **Cấu hình khoảng cách hàng**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) chọn quy tắc khoảng cách cho các hàng trong mảng. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) cung cấp giá trị số cho một quy tắc khoảng cách cụ thể và bị bỏ qua bởi các quy tắc định sẵn.
+[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) chọn quy tắc khoảng cách cho các hàng trong mảng. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) cung cấp giá trị số cho quy tắc khoảng cách rõ ràng và bị các quy tắc mẫu bỏ qua.
 
-Đối với khoảng cách chính xác, giá trị được đo bằng điểm. Đối với khoảng cách tỉ lệ, nó được đo bằng nửa dòng: giá trị `3` trong ví dụ tương đương 1,5 dòng. Đặt cả hai thuộc tính khi chỉ định giá trị cụ thể; chỉ thay đổi giá trị số mà không chọn quy tắc sẽ không có hiệu lực.
+Đối với khoảng cách chính xác, giá trị đo bằng điểm. Đối với khoảng cách tỷ lệ, đo bằng nửa dòng: giá trị `3` trong ví dụ xác định 1.5 dòng. Khi chỉ định giá trị rõ ràng, cần đặt cả hai thuộc tính; chỉ thay đổi giá trị số mà không chọn quy tắc không có hiệu lực.
 
-Ví dụ dưới đây lưu năm bản trình bày với cùng các phương trình, căn chỉnh và cài đặt phông. Ba bản đầu dùng các thiết lập định sẵn; hai bản cuối hiển thị giá trị cụ thể.
+Ví dụ dưới đây lưu năm bản trình chiếu với cùng các phương trình, căn chỉnh và cài đặt phông. Ba bản đầu sử dụng mẫu; hai bản cuối hiển thị giá trị rõ ràng.
 
 ```python
 import jpype
@@ -655,13 +653,13 @@ for name, rule, spacing in settings:
         presentation.dispose()
 ```
 
-Khoảng cách hàng trong mảng tách biệt với khoảng cách đoạn văn. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) và [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) thêm khoảng cách quanh đoạn văn chứa, không phải giữa các hàng mảng. Tương tự, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) định vị toàn bộ đoạn toán học theo chiều ngang; nó không thay thế cài đặt căn dọc của mảng.
+Khoảng cách hàng trong mảng tách riêng khỏi khoảng cách đoạn văn. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) và [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) thêm không gian quanh đoạn văn chứa, không phải giữa các hàng mảng. Tương tự, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) định vị toàn bộ đoạn toán học theo chiều ngang; nó không thay thế cài đặt căn chỉnh dọc của mảng.
 
-## **Thêm Các Hàm Lượng giác**
+## **Thêm hàm lượng giác**
 
 Sử dụng [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) khi đối số là phần tử hiện tại và tên hàm đã biết.
 
-![Hàm lượng giác cos áp dụng cho 2x](powerpoint-math-equations_6.png)
+![Hàm lượng giác cos được áp dụng cho 2x](powerpoint-math-equations_6.png)
 
 ```python
 import jpype
@@ -689,11 +687,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Thêm Chỉ số và Chỉ mũ**
+## **Thêm chỉ số dưới và chỉ số trên**
 
-Sử dụng các trợ giúp chỉ số và chỉ mũ cho các chỉ mục và lũy thừa. Khi các chỉ số cần xuất hiện phía trái của cơ sở, dùng [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+Sử dụng các trợ giúp cho chỉ số dưới và chỉ số trên cho các chỉ mục và lũy thừa. Khi các chỉ mục phải xuất hiện ở phía trái của cơ số, sử dụng [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
-![Một chữ Y in hoa với chỉ số dưới trái là 1 và chỉ mũ trên trái là n](powerpoint-math-equations_9.png)
+![Chữ Y in hoa với chỉ số dưới bên trái 1 và chỉ số trên n](powerpoint-math-equations_9.png)
 
 ```python
 import jpype
@@ -721,11 +719,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Căn chỉnh Chỉ số và Chỉ mũ bên phải**
+### **Căn chỉnh chỉ số dưới và chỉ số trên bên phải**
 
-Khi một chỉ số và một chỉ mũ chia cùng một cơ sở, sử dụng [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/). Phương thức [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) của nó kiểm soát vị trí ngang của chúng. Với giá trị mặc định `False`, mỗi script theo đường viền của cơ sở. Với `True`, các script bắt đầu tại cùng một vị trí ngang.
+Khi một chỉ số dưới và một chỉ số trên chia sẻ cùng một cơ số, sử dụng [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/). Phương thức [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) của nó kiểm soát vị trí ngang của chúng. Với giá trị mặc định `False`, mỗi script theo đường viền của cơ số. Với `True`, các script bắt đầu tại cùng một vị trí ngang.
 
-Ví dụ này đặt hai bản sao của cùng một biểu thức chỉnh sửa cạnh nhau. Cả hai đều dùng chữ f in nghiêng toán học (U+1D453) với chỉ số dưới 1 và chỉ mũ trên 2 trong Cambria Math 72 điểm. Độ nghiêng của f làm cho sự khác biệt hiển thị trong PowerPoint. Hãy cài đặt Cambria Math trước khi chạy ví dụ.
+Ví dụ này đặt hai bản sao của cùng một biểu thức có thể chỉnh sửa cạnh nhau. Cả hai đều sử dụng ký tự nghiêng toán học f (U+1D453) với chỉ số dưới 1 và chỉ số trên 2 trong Cambria Math 72 điểm. Độ nghiêng của f làm cho sự khác biệt hiển thị trong PowerPoint. Cài đặt Cambria Math trước khi chạy ví dụ.
 
 ```python
 import jpype
@@ -766,15 +764,15 @@ finally:
     presentation.dispose()
 ```
 
-![Hai biểu thức chỉnh sửa trong PowerPoint với setAlignScripts = False bên trái và True bên phải](aligned-scripts.png)
+![Hai biểu thức có thể chỉnh sửa trong PowerPoint với setAlignScripts = False bên trái và True bên phải](aligned-scripts.png)
 
-Ở phía trái, chỉ số dưới bắt đầu xa hơn chỉ mũ trên, theo đường viền của f. Ở phía phải, các cạnh trái của hai script được căn chỉnh.
+Bên trái, chỉ số dưới bắt đầu xa hơn bên trái so với chỉ số trên, theo đường viền của f. Bên phải, các cạnh trái của hai script được căn thẳng hàng.
 
-## **Thêm Dấu Phân cách**
+## **Thêm dấu phân cách**
 
 Sử dụng [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) để đặt một biểu thức bên trong dấu phân cách. Bạn cũng có thể đặt ký tự phân tách cho các biểu thức dấu phân cách chứa nhiều phần tử.
 
-![Một biểu thức dấu phân cách chứa x, y và z ngăn cách nhau bằng các dấu gạch đứng](powerpoint-math-equations_13.png)
+![Biểu thức dấu phân cách chứa x, y và z được ngăn cách bằng các thanh dọc](powerpoint-math-equations_13.png)
 
 ```python
 import jpype
@@ -803,11 +801,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Kích thước và Căn chỉnh Dấu Phân cách**
+### **Kích thước và căn chỉnh dấu phân cách**
 
-Gửi `True` tới [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) để cho phép ngoặc mở rộng quanh một toán hạng cao, hoặc `False` để giữ kích thước bình thường. Dùng [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) với một trong hai giá trị [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` đặt các ngoặc trung tâm trên trục toán học, trục chạy qua giữa dấu bằng. `Match` căn chúng với nội dung bao quanh. Cả hai cài đặt chỉ ảnh hưởng đến dấu phân cách. Biểu thức bên trong không thay đổi.
+Truyền `True` tới [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) để cho ngoặc tăng kích thước quanh một toán hạng cao, hoặc truyền `False` để giữ chúng ở kích thước bình thường. Sử dụng [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) với một trong hai giá trị [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` đặt trung tâm ngoặc trên trục toán học, trục này chạy qua giữa dấu bằng. `Match` căn chúng với nội dung bao quanh. Cả hai thiết lập chỉ ảnh hưởng đến dấu phân cách. Biểu thức bên trong giữ nguyên.
 
-Ví dụ đặt một phân số ở chỉ số mũ của `x` nên biểu thức mở rộng lên phía trên dòng cơ sở hơn phần dưới. Tất cả bốn phương trình dùng cùng một cặp ngoặc và cài đặt phông.
+Ví dụ đặt một phân số làm số mũ của `x` để biểu thức mở rộng cao hơn đường cơ sở hơn phía dưới. Bốn phương trình đều sử dụng cùng một dấu ngoặc và cài đặt phông.
 
 ```python
 import jpype
@@ -840,15 +838,15 @@ finally:
     presentation.dispose()
 ```
 
-Trong PowerPoint, so sánh các hàng để thấy hiệu ứng mở rộng. Ở hàng trên, các ngoặc mở rộng để bao quanh chỉ số mũ và trông giống nhau cho cả hai hình dạng. Ở hàng dưới, tính năng mở rộng tắt. Các dấu ngoặc nhỏ hơn bên trái (`Centered`) căn với dấu bằng, trong khi các dấu ngoặc bên phải (`Match`) nằm cao hơn quanh biểu thức.
+Trong PowerPoint, so sánh các hàng để thấy hiệu ứng tăng. Ở hàng trên, ngoặc tăng để bao quanh số mũ và trông giống nhau cho cả hai hình. Ở hàng dưới, tính năng tăng được tắt. Các ngoặc nhỏ hơn bên trái (`Centered`) căn với dấu bằng, trong khi những ngoặc bên phải (`Match`) ngồi cao hơn quanh biểu thức.
 
-![Bốn phương trình trong PowerPoint với tăng kích thước dấu phân cách bật phía trên và tắt phía dưới, và Centered ở trái và Match ở phải](delimiter-sizing.png)
+![Bốn phương trình trong PowerPoint với dấu phân cách tăng ở trên và tắt ở dưới, và Centered ở bên trái, Match ở bên phải](delimiter-sizing.png)
 
-## **Thêm Hộp Viền**
+## **Thêm khung viền**
 
-Gọi [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) trên một phân số để đóng khung toàn bộ biểu thức. Đối tượng [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) trả về mặc định hiển thị cả bốn cạnh. Sử dụng [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft), và [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) để ẩn từng cạnh riêng lẻ.
+Gọi [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) trên một phân số để bao khung toàn bộ biểu thức. [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) trả về mặc định hiển thị bốn mặt. Sử dụng [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) và [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) để loại bỏ các mặt riêng lẻ.
 
-Ví dụ đặt sáu bản sao của cùng một phân số trên một slide. Để hiển thị việc gỡ bỏ, ẩn cả bốn cạnh và truyền `True` tới [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) cho đường chéo lên (↗) hoặc [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) cho đường chéo xuống (↘). Bạn cũng có thể dùng [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) hoặc [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) với bất kỳ sự kết hợp nào của các cạnh hiển thị.
+Ví dụ đặt sáu bản sao của cùng một phân số trên một slide. Để hiển thị việc hủy, ẩn bốn mặt và truyền `True` tới [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) cho đường chéo lên (↗) hoặc [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) cho đường chéo xuống (↘). Bạn cũng có thể sử dụng [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) hoặc [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) với bất kỳ tổ hợp nào của các mặt hiển thị.
 
 ```python
 import jpype
@@ -895,24 +893,24 @@ finally:
     presentation.dispose()
 ```
 
-![Sáu phân số có thể chỉnh sửa trong PowerPoint. Hàng trên: viền đầy đủ, cạnh dưới và trái, đường chéo lên. Hàng dưới: đường chéo xuống, gạch ngang, gạch dọc với viền đầy đủ](border-box-fractions.png)
+![Sáu phân số có thể chỉnh sửa trong PowerPoint. Hàng trên: viền đầy đủ, mặt dưới và trái, đường chéo lên. Hàng dưới: đường chéo xuống, đường ngang, đường dọc với viền đầy đủ.](border-box-fractions.png)
 
-Trên phân số này, gạch ngang chồng lên thanh phân số. Gạch dọc cắt cả tử và mẫu trong khi viền bao quanh vẫn hiển thị. Những đường này trang trí toàn bộ biểu thức. Gạch ngang thông thường áp dụng cho các ký tự trong một đoạn văn bản. Sau khi mở lại bản trình bày trong PowerPoint, bạn vẫn có thể chỉnh sửa tử và mẫu một cách độc lập.
+Trên phân số này, đường gạch ngang chồng lên thanh phân số. Đường gạch dọc cắt cả tử và mẫu trong khi viền bao quanh vẫn hiển thị. Những đường này trang trí toàn bộ biểu thức. Gạch ngang thông thường áp dụng cho ký tự trong một đoạn văn bản. Sau khi mở lại bản trình chiếu trong PowerPoint, bạn vẫn có thể chỉnh sửa tử và mẫu một cách độc lập.
 
-## **Kiểm soát Khả năng hiển thị và Bố cục với Các Phần tử Ảo**
+## **Kiểm soát hiển thị và bố cục bằng các phần tử Phantom**
 
-Bao bọc một biểu thức trong [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) để kiểm soát khả năng hiển thị và không gian mà nó đóng góp vào một phương trình một cách riêng biệt. Các phương thức của [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) kiểm soát:
+Bao bọc một biểu thức bằng [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) để kiểm soát khả năng hiển thị và không gian nó đóng góp vào một phương trình một cách riêng biệt. Các phương thức của [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) điều khiển những điều sau:
 
-| Phương thức | Hiệu quả |
+| Method | Effect |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Truyền `False` để ẩn biểu thức. Kích thước của nó vẫn đóng góp vào bố cục trừ khi các phương thức tương ứng bên dưới nhận `True`. |
-| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Xem xét chiều rộng ngang của biểu thức là zero, cho phép các phần tử lân cận di chuyển lại gần nhau hơn. |
-| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Xem xét độ lên (ascender) – chiều cao phía trên baseline – là zero. Điều này có thể giảm không gian dành cho phần trên của các phần tử lân cận. |
-| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Xem xét độ xuống (descender) – chiều sâu phía dưới baseline – là zero. Điều này có thể đưa thanh phân số hoặc nội dung khác bên dưới biểu thức gần hơn tới các phần tử lân cận. |
+| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Truyền `False` để ẩn biểu thức. Kích thước của nó vẫn đóng góp vào bố cục trừ khi các phương thức dưới đây nhận `True`. |
+| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Đối xử với chiều rộng ngang của biểu thức như bằng 0, cho phép các phần tử bên cạnh di chuyển gần nhau hơn. |
+| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Đối xử với phần lên trên (ascender) của nó như bằng 0, có thể giảm không gian dành cho phần trên các phần tử bên cạnh. |
+| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Đối xử với phần xuống dưới (descender) của nó như bằng 0, có thể đưa thanh phân số hoặc nội dung khác phía dưới biểu thức gần hơn tới các phần tử bên cạnh. |
 
-Đường baseline là đường tham chiếu mà các ký tự toán học thường ngồi trên. Ẩn nội dung không loại bỏ kích thước của nó, và xem kích thước là zero không xóa bỏ biểu thức. Biểu thức gốc vẫn có thể truy cập qua [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Truyền `True` tới [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) để hiển thị lại; các cài đặt kích thước vẫn giữ nguyên.
+Đường cơ sở là đường tham chiếu mà các ký tự toán học thường ngồi trên đó. Ẩn nội dung không loại bỏ kích thước của nó, và coi một kích thước thành 0 không xóa biểu thức. Biểu thức gốc vẫn có thể truy cập qua [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Truyền `True` tới [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) để hiển thị lại; các cài đặt kích thước vẫn giữ nguyên.
 
-Ví dụ dưới đây tạo năm biến thể đặt cạnh nhau: một phân số hiển thị, một phân số ẩn nhưng vẫn giữ không gian, và ba phân số ẩn với một trong các kích thước được xử lý là zero. Mỗi biến thể dùng cùng một biểu thức bao quanh và Cambria Math 24 điểm. Tất cả các hình dạng phương trình có cùng vị trí trên, được đánh dấu bằng hướng dẫn màu xám. Đặt phantom ở tử của một phân số bên ngoài làm cho các thay đổi bố cục dọc dễ nhìn hơn.
+Ví dụ dưới đây tạo năm biến thể đặt cạnh nhau: một phân số hiển thị, một phân số ẩn nhưng giữ không gian, và ba phân số ẩn với một kích thước được coi là 0. Mỗi biến thể dùng cùng một biểu thức bao quanh và Cambria Math 24 điểm. Tất cả các hình phương trình có cùng vị trí trên cùng, được đánh dấu bằng hướng dẫn màu xám. Đặt phantom trong tử của một phân số bên ngoài giúp dễ quan sát các thay đổi bố cục dọc.
 
 ```python
 import jpype
@@ -984,11 +982,11 @@ finally:
 
 ![Năm phương trình trong PowerPoint so sánh một phân số hiển thị, một phân số ẩn giữ không gian, và các phân số ẩn với ZeroWidth, ZeroAsc hoặc ZeroDesc được bật](math-phantom.png)
 
-## **Nhóm các Thành phần**
+## **Nhóm các thuật ngữ**
 
-Sử dụng [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) để đặt một ký tự nhóm lên trên hoặc dưới một biểu thức. Thêm một giới hạn để gắn nhãn cho các thành phần đã nhóm.
+Sử dụng [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) để đặt ký tự nhóm lên trên hoặc dưới một biểu thức. Thêm một giới hạn để ghi nhãn các thuật ngữ đã nhóm.
 
-![Biểu thức x cộng y được nhóm với nhãn bất kỳ dưới nó](powerpoint-math-equations_15.png)
+![Biểu thức x cộng y được nhóm với nhãn bất kỳ bên dưới](powerpoint-math-equations_15.png)
 
 ```python
 import jpype
@@ -1016,11 +1014,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Định dạng Các Thành phần Toán học**
+## **Định dạng các phần tử toán học**
 
-Chỉ sử dụng các trợ giúp định dạng khi chúng làm rõ công thức. Ví dụ, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) đặt một thanh ngang phía trên một thành phần toán học.
+Chỉ sử dụng các trợ giúp định dạng khi chúng làm rõ công thức. Ví dụ, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) đặt một thanh phía trên một phần tử toán học.
 
-![Một biểu thức toán học ABC với một thanh ngang phía trên](powerpoint-math-equations_14.png)
+![Một biểu thức toán học ABC với một overbar](powerpoint-math-equations_14.png)
 
 ```python
 import jpype
@@ -1048,11 +1046,55 @@ finally:
     presentation.dispose()
 ```
 
-### **Định dạng Văn bản trong Một Phương trình Đã tồn tại**
+### **Sử dụng phông ký hiệu trong một phương trình**
 
-Để định dạng văn bản trong toàn bộ một phương trình đã tồn tại, duyệt cây phần tử của mỗi khối toán học. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) trả về chỉ các nút con trực tiếp, vì vậy cần gọi đệ quy để đến văn bản bên trong các phân số, chỉ số, căn bậc và các cấu trúc lồng nhau khác. Kiểm tra phần tử hiện tại cũng như các nút con để bao gồm phần tử bắt đầu khi nó là [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
+Để chèn một mũi tên Wingdings giữa hai toán hạng, tạo một phần tử [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) riêng cho mũi tên. Gọi [setSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setSymbolFont) trên định dạng trả về bởi [MathematicalText.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat). Điều này chỉ gán phông Wingdings cho mũi tên và giữ nguyên định dạng của cả hai toán hạng.
 
-Ví dụ này giả định rằng `input.pptx` chứa một phương trình như `z = xᵢ / ∛y`, với một phân số chứa chỉ số dưới ở tử và một căn bậc ở mẫu. Chỉ xử lý các phần tử cấp cao nhất của khối sẽ bỏ lỡ văn bản trong phân số. Ví dụ tìm các phần toán học trong khung văn bản slide, truy cập các khối qua [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph), và dùng [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) để đặt kích thước phông chữ thành 28 điểm cho mỗi phần tử văn bản thông qua phương thức [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat).
+Chọn mã ký tự và phông ký hiệu cùng nhau. Wingdings hiển thị `U+F0E0` thành một mũi tên phải. Phông khác có thể hiển thị glyph khác tại điểm mã đó hoặc không có glyph.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FontData, MathBlock, MathematicalText, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+    
+    shape = slide.getShapes().addMathShape(20, 20, 240, 90)
+    math_portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+
+    left = MathematicalText("A")
+    arrow = MathematicalText("\uF0E0")
+    right = MathematicalText("B")
+    arrow.getFormat().setSymbolFont(FontData("Wingdings"))
+
+    block = MathBlock()
+    block.add(left)
+    block.add(arrow)
+    block.add(right)
+    math_portion.getMathParagraph().add(block)
+
+    presentation.save("symbol-font-arrow.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+PowerPoint hiển thị phương trình đã lưu như dưới đây. Ba phần tử đều vẫn có thể chỉnh sửa.
+
+![Phương trình có thể chỉnh sửa với một mũi tên Wingdings phải giữa A và B](symbol-font-arrow.png)
+
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/loadoptions/#setDefaultSymbolFont) cấu hình phông ký hiệu mặc định khi tải bản trình chiếu. Gán phông ký hiệu cho một phần tử riêng lẻ không nhúng phông vào bản trình chiếu. Wingdings phải có sẵn trong môi trường render.
+
+### **Định dạng văn bản trong một phương trình hiện có**
+
+Để định dạng văn bản trong toàn bộ một phương trình hiện có, duyệt cây phần tử của mỗi khối toán học. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) trả về chỉ các con trực tiếp, vì vậy hãy gọi đệ quy để tới văn bản bên trong các phân số, script, căn bậc và các cấu trúc lồng nhau khác. Kiểm tra phần tử hiện tại cũng như các con của nó để bao gồm phần tử bắt đầu khi nó là [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
+
+Ví dụ này giả định rằng `input.pptx` chứa một phương trình như `z = xᵢ / ∛y`, trong đó một phân số chứa chỉ số dưới trong tử và một căn bậc trong mẫu. Xử lý chỉ các phần tử cấp cao nhất của khối sẽ bỏ sót văn bản trong phân số. Ví dụ tìm các phần toán trong khung văn bản slide, truy cập các khối qua [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph), và sử dụng [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) để đặt kích thước phông 28 điểm qua mỗi phần tử văn bản [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat).
 
 ```python
 import jpype
@@ -1093,37 +1135,37 @@ finally:
     presentation.dispose()
 ```
 
-Bản trình bày đã lưu chứa định dạng văn bản cập nhật ở mọi cấp của mỗi phương trình đã xử lý, đồng thời giữ nguyên nội dung văn bản và cấu trúc toán học.
+Bản trình chiếu đã lưu chứa định dạng văn bản cập nhật ở mọi cấp của mỗi phương trình đã xử lý, đồng thời giữ nguyên nội dung văn bản và cấu trúc toán học.
 
-## **Tham khảo Nhanh**
+## **Tham chiếu nhanh**
 
-| Nhiệm vụ | API chính |
+| Task | Main API |
 | --- | --- |
 | Tạo văn bản toán học | [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) |
 | Kết hợp các phần tử | [MathElementBase.join](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#join) |
 | Tạo phân số | [MathElementBase.divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) |
-| Thêm chỉ mũ hoặc chỉ số | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
+| Thêm chỉ số trên hoặc chỉ số dưới | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
 | Thêm hàm | [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function), [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) |
 | Thêm căn bậc | [MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) |
 | Thêm giới hạn | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
-| Thêm chỉ số bên trái | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
+| Thêm script bên trái | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
 | Thêm tổng và tích phân | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
 | Thêm ma trận | [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) |
 | Thêm mảng phương trình | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
 | Thêm dấu phân cách | [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) |
 | Thêm thanh và viền | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
-| Nhóm các thành phần | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
+| Nhóm các thuật ngữ | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
 
 ## **FAQ**
 
-**Tôi có thể chỉnh sửa một phương trình PowerPoint đã tồn tại không?**
+**Tôi có thể chỉnh sửa một phương trình PowerPoint hiện có không?**
 
-Có. Mở bản trình bày, tìm hình chứa một [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), gọi [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph), và cập nhật các khối toán học trong đoạn văn đó.
+Có. Mở bản trình chiếu, tìm hình chứa một [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), gọi [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph), và cập nhật các khối toán học trong đoạn đó.
 
-**Các phương trình có được lưu dưới dạng toán học PowerPoint có thể chỉnh sửa không?**
+**Phương trình có được lưu dưới dạng toán học PowerPoint có thể chỉnh sửa không?**
 
-Có. Khi lưu dưới dạng PPTX, Aspose.Slides ghi phương trình dưới dạng nội dung Office Math có thể chỉnh sửa.
+Có. Khi lưu dưới dạng PPTX, Aspose.Slides ghi phương trình dưới dạng nội dung Office math có thể chỉnh sửa.
 
-**Tôi có thể xuất các phương trình sang LaTeX không?**
+**Tôi có thể xuất phương trình sang LaTeX không?**
 
-Có. Lấy [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) của [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), và gọi [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) để xuất trực tiếp. Đối với ví dụ đầy đủ, xem [Export Math Equations from Presentations in Python](/slides/vi/python-java/exporting-math-equations/#export-math-equations-to-latex).
+Có. Lấy [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) của [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), và gọi [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) để xuất trực tiếp. Đối với một ví dụ đầy đủ, xem [Xuất các phương trình toán học từ bản trình chiếu trong Python](/slides/vi/python-java/exporting-math-equations/#export-math-equations-to-latex).

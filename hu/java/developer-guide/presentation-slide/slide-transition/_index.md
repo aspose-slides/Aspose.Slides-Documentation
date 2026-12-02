@@ -1,5 +1,5 @@
 ---
-title: Diaátmenetek kezelése bemutatókban Java-val
+title: Diaátmenetek kezelése előadásokban Java használatával
 linktitle: Diaátmenet
 type: docs
 weight: 80
@@ -8,26 +8,26 @@ keywords:
 - diaátmenet
 - diaátmenet hozzáadása
 - diaátmenet alkalmazása
-- speciális diaátmenet
+- haladó diaátmenet
 - Morph átmenet
 - átmenet típusa
-- átmeneti hatás
+- átmenet hatása
 - PowerPoint
 - OpenDocument
-- bemutató
+- prezentáció
 - Java
 - Aspose.Slides
-description: "Alkalmazzon diaátmeneteket, konfigurálja a diák automatikus előrehaladását, és testre szabja a Morph és egyéb átmeneti hatásokat az Aspose.Slides for Java segítségével."
+description: "Alkalmazzon diaátmeneteket, konfigurálja az automatikus diaelőrelépést, és testreszabja a Morph és egyéb átmeneti hatásokat az Aspose.Slides for Java segítségével."
 ---
 ## **Áttekintés**
 
-A diaátmenetek szabályozzák, hogyan jelennek meg a diák egy diavetítés során. Az Aspose.Slides for Java segítségével minden diára kiválaszthat egy átmeneti hatást, beállíthatja a haladást egérkattintással vagy időzítővel, és módosíthatja a hatáshoz specifikus beállításokat. Ez a cikk Java példákat használ az átmenetek alkalmazásához, pontos átmeneti időtartamok megadásához, diaidőzítés kezeléséhez és egy Morph átmenet létrehozásához két dia között. A példák bemutatják, hogyan menthetőek a beállítások PPTX fájlba.
+A diaátmenetek szabályozzák, hogyan jelennek meg a diák egy diavetítés során. Az Aspose.Slides for Java segítségével minden diához kiválaszthat egy átmeneti hatást, beállíthatja a továbbhaladást egérkattintással vagy időzítővel, és megadhatja egy adott hatáshoz specifikus beállításokat. Ez a cikk Java példákat használ az átmenetek alkalmazásához, a pontos átmeneti időtartamok beállításához, a diaidőzítés kezeléséhez, valamint két dia közötti Morph átmenet létrehozásához. A példák azt is bemutatják, hogyan lehet a beállításokat PPTX fájlba menteni.
 
 ## **Diaátmenet hozzáadása**
 
-Az átmenet alkalmazásához töltse be a bemutatót a [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) osztállyal, és érje el a dia átmeneti beállításait a [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) segítségével. Használja a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) felsorolásból származó értékkel, majd mentse a bemutatót.
+Átmenet alkalmazásához töltse be a prezentációt a [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) osztállyal, és a dia átmeneti beállításaihoz férjen hozzá a [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) metódussal. Használja a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) felsorolásból származó értékkel, majd mentse a prezentációt.
 
-Az alábbi példa a Circle átmenetet alkalmazza az első diára, a Comb átmenetet a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
+Az alábbi példa egy Circle átmenetet alkalmaz az első diához és egy Comb átmenetet a másodikhoz. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
 
 ```java
 import com.aspose.slides.*;
@@ -47,11 +47,11 @@ try {
 }
 ```
 
-## **Kerék átmenet**
+## **Wheel átmenet**
 
-Az [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) metódusa szabályozza, hány radiális szektor fedje fel a cél diát. Állítsa a dia átmeneti típusát Wheel-re a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) használatával a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) hívása előtt, majd érje el a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) metódust az [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) példányán.
+Az [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) metódusa szabályozza, hány radiális szektor fedje le a céldiát. Állítsa a dia átmeneti típusát Wheel-re a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) segítségével a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) hívásával, mielőtt a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) metódust [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) típusra kérné le.
 
-Ez a példa két azonos dia párost hoz létre: egy fekete diát, majd egy arany téglalapú diát. A cél diák 1 és 8 spur számot használnak, ugyanazzal a sebességgel, amelyet a [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) ad meg, valamint egy 8 000 ms explicit időtartamot a [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) segítségével, hogy a különbség könnyen megfigyelhető legyen.
+Ez a példa két azonos pár diát hoz létre: egy fekete diát, amelyet egy arany téglalappal rendelkező dia követ. A céldiák 1 és 8 szektoros spoke-értékkel rendelkeznek, ugyanazzal a sebességgel, amelyet a [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) metódussal állít be, valamint egy 8 000 ms explicit időtartammal a [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) segítségével, hogy a különbség könnyen megfigyelhető legyen.
 
 ```java
 import java.awt.Color;
@@ -94,11 +94,50 @@ try {
 }
 ```
 
-Nyissa meg a kimeneti bemutatót a PowerPointban, és indítsa el a diavetítést. Haladjon a 1. diáról a 2.-re, majd a 3.-ról a 4.-re. A PowerPoint lejátszásában az 1-es spur szám az egyrészes óramutató járásával megegyező seprést mutat; a 8-as szám nyolc radiális szektort fed le egyszerre. A tartalom és az átmenet időzítése azonos, ezért a különbség a feltáró szektorok száma.
+Nyissa meg a kimeneti prezentációt PowerPointban, és indítsa el a diavetítést. Haladjon a 1. diáról a 2.-re, majd a 3.-ról a 4.-re. PowerPoint lejátszás során az 1-es spoke-érték egy óramutató járásával megegyező mozdulattal fed le a diát; a 8-as érték nyolc radiális szektort fed le egyszerre. A cél tartalom és az átmeneti időzítés azonos, így a különbség a lefedési szektorok száma.
 
-## **Feketen keresztüli halványítás Reveal átmenettel**
+## **Flythrough irány és visszapattanás beállítása**
 
-Állítsa a cél dia átmeneti típusát Reveal-re, majd hívja meg a [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) metódust az [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) beállításain. A példa egy türkiz forrás diát és egy korall cél diát hoz létre, majd mindkettőt klónozza. Minden pár ugyanazt a két másodperces Reveal átmenetet használja. Csak a második pár halványul feketen keresztül.
+A céldián hívja meg a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust a `TransitionType.Flythrough` értékkel, mielőtt a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) eredményét [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/) típusra alakítaná. A kiválasztott típus határozza meg, mely beállítások érhetők el. A [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) `In` vagy `Out` értékét adja át a [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) metódusnak a mozgás irányának kiválasztásához. A [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) metódusnak `true` értéket adva adjon visszapattanást a mozgáshoz.
+
+A példa egy téglalappal ellátott diát és egy körrel ellátott diát hoz létre, majd a párost klónozza. Mindkét átmenet a befelé irányt használja, és két másodpercig tart. Csak a második rendelkezik visszapattanással.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Nyissa meg a `flythrough.pptx` fájlt PowerPointban, és nyomja meg az **F5** billentyűt a diavetítés indításához. Haladjon a 1. diáról a 2.-re, hogy a mozgást visszapattanás nélkül lássa, majd a 3. diáról a 4.-re, hogy a visszapattanással lássa. A statikus dia képek csak a nyugalmi alakzatokat mutatják.
+
+![Egymás mellé helyezett PowerPoint lejátszás a befelé Flythrough átmenetről bal oldalon visszapattanás nélkül és jobb oldalon visszapattanással.](flythrough-bounce.gif)
+
+## **Fade Through Black a Reveal átmenettel**
+
+Állítsa be a céldia átmeneti típusát Reveal-re, majd hívja meg a [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) metódust az [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) beállításain. A példa egy türkiz forrásdiát és egy korall céldiát hoz létre, majd mindkettőt klónozza. Minden pár ugyanazt a kétmásodperces Reveal átmenetet használja. Csak a második pár halványít a fekete színön keresztül.
 
 ```java
 import java.awt.Color;
@@ -142,23 +181,23 @@ try {
 }
 ```
 
-Nyissa meg a mentett bemutatót a PowerPointban, és indítsa el a diavetítést. Haladjon a 1. diáról a 2.-re, hogy a türkiz közvetlenül a korall színbe halványuljon. Ezután haladjon a 3. diáról a 4.-re. A képernyő rövid időre szinte feketére sötétedik, mielőtt a korall dia megjelenik. Mindkét dia megtartja eredeti háttérszínét.
+Nyissa meg a mentett prezentációt PowerPointban, és indítsa el a diavetítést. Haladjon a 1. diáról a 2.-re, hogy a türkiz közvetlenül a korall színre halványítson. Ezután haladjon a 3. diáról a 4.-re. A képernyő röviden majdnem feketévé sötétül, mielőtt a korall dia megjelenik. Mindkét dia megtartja eredeti háttérszínét.
 
-Az alábbi sorok a PowerPoint képkockáit mutatják fél másodperces intervallummal. Hasonlítsa össze az egyes sorok középső képkockáját a hatás megfigyeléséhez.
+Az alábbi sorok a PowerPointből származó képkockákat mutatják fél másodperces intervallumokban. Hasonlítsa össze minden sor középső képkockáját a hatás megfigyeléséhez.
 
-![A PowerPoint lejátszás különböző feketen keresztüli halványítással (felül) és engedélyezett (alul). Csak az alsó sor megy át a közel feketébe.](reveal-through-black.png)
+![PowerPoint lejátszás a fekete áthaladás letiltásával (felül) és engedélyezésével (alul). Csak az alsó sor halad majdnem feketén keresztül.](reveal-through-black.png)
 
-## **Speciális diaátmenet hozzáadása**
+## **Haladó diaátmenet hozzáadása**
 
-Beállíthatja, mennyi ideig marad egy dia a képernyőn, és hogy egérkattintás vagy időzítő haladja-e a diavetítést. Az alábbi metódusok szabályozzák ezt a viselkedést:
+Konfigurálhatja, milyen hosszú ideig marad egy dia a képernyőn, és hogy egérkattintás vagy időzítő léptesse-e a diavetítést. A következő metódusok vezérlik ezt a viselkedést:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) lehetővé teszi, hogy a néző kattintással lépjen tovább.
-- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) engedélyezi az automatikus haladást.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) adja meg a késleltetést az automatikus haladás előtt, ezredmásodpercben.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) lehetővé teszi a nézőnek, hogy egérkattintással léptessen.
+- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) engedélyezi a automatikus továbbhaladást.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) adja meg a késleltetést a automatikus továbbhaladás előtt, ezredmásodpercben.
 
-Kapcsolja be mind a kattintást, mind az időzített haladást, hogy a néző kattintással vagy a váróidő letelte után léphessen tovább. Ha csak az időzítőt szeretné használni, adja át a `false` értéket a [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) metódusnak. A késleltetés szabályozza, mikor lép tovább a diavetítés; nem a vizuális átmenet hatás időtartamát állítja be.
+Aktiválja mind a kattintásos, mind az időzített továbbhaladást, hogy a néző kattintással vagy a várakozással léphessen tovább. Ha csak az időzítőt szeretné használni, adja át a `false` értéket a [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) metódusnak. A késleltetés azt szabályozza, mikor léptet a diavetítés; nem határozza meg a vizuális átmenet időtartamát.
 
-Ez a példa különböző hatásokat rendel az első három diára, és 3, 5 és 7 másodperces automatikus haladást engedélyez mindegyiknél. Egérkattintással is léphet tovább ezeken a diákon. Használjon egy `input.pptx` fájlt, amely legalább három diát tartalmaz.
+Ez a példa más hatásokat rendel az első három diához, és automatikus továbbhaladást engedélyez 3, 5 és 7 másodperc után, mindegyikhez. Egérkattintással is továbbléphet ezekre a diákra. Használjon egy `input.pptx` fájlt, amely legalább három diát tartalmaz.
 
 ```java
 import com.aspose.slides.*;
@@ -193,9 +232,9 @@ try {
 }
 ```
 
-Az időzített haladás engedélyezettségének ellenőrzéséhez hívja meg a [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) metódust. Egy tárolt késleltetés önmagában nem jelzi, hogy az időzítő aktív.
+Az időzített továbbhaladás állapotának ellenőrzéséhez hívja meg a [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) metódust. Egy tárolt késleltetés önmagában nem jelzi, hogy az időzítő aktív.
 
-A következő példa megnyitja a fent mentett fájlt, jelent minden engedélyezett időzítőt, és letiltja az automatikus haladást azoknál a diák esetén, ahol a késleltetés meghaladja a két másodpercet. Ezekhez a diákhoz engedélyezi a kattintást, majd elmenti a frissített beállításokat.
+A következő példa megnyitja a fent mentett fájlt, jelentést készít minden engedélyezett időzítőről, és letiltja az automatikus továbbhaladást azoknál a diákoknál, amelyeknél a késleltetés két másodpercnél nagyobb. Ezeknél a diáknál engedélyezi a kattintást, majd elmenti a módosított beállításokat.
 
 ```java
 import com.aspose.slides.*;
@@ -223,25 +262,25 @@ try {
 
 ## **Az átmeneti időzítés pontos vezérlése**
 
-Használja a [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) metódust egy átmeneti hatás pontos hosszának megadásához ezredmásodpercben. A dia [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) metódusa ezeket a beállításokat az [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/) interfészen keresztül exponálja:
+Használja a [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) metódust a átmeneti hatás pontos hosszának ezredmásodpercben történő megadásához. A dia [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) metódusa exponálja ezeket a beállításokat az [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/) interfészen keresztül:
 
-| Metódus | Cél |
+| Módszer | Cél |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Beállítja az átmeneti hatás tényleges időtartamát ezredmásodpercben. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Beállítja a késleltetést, mielőtt a dia automatikusan továbbhalad, ezredmásodpercben. A [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) hívásával aktiválható ez az időzítő. |
+| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Beállítja magának az átmeneti hatásnak a időtartamát ezredmásodpercben. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Beállítja a késleltetést, mielőtt a dia automatikusan továbbhalad, ezredmásodpercben. Adja át a `true` értéket a [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) metódusnak az időzítő aktiválásához. |
 | [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Kiválaszt egy előre definiált sebességkategóriát a [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) felsorolásból: Slow, Medium vagy Fast. Akkor használatos, ha nincs megadva pontos időtartam. |
 
-A [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) csak az átmeneti hatást szabályozza; nem határozza meg, mennyi ideig marad a dia látható. Az automatikus haladási késleltetést külön kell beállítani. Ha nincs explicit időtartam megadva, az Aspose.Slides a hatás időtartamát a átmenet típusából és a [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) értékéből számítja.
+A [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) csak az átmeneti hatást szabályozza; nem határozza meg, mennyi ideig marad a dia látható. Az automatikus továbbhaladási késleltetést külön kell beállítani. Ha nincs explicit időtartam megadva, az Aspose.Slides a hatás időtartamát a átmeneti típus és a [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) érték alapján számolja.
 
 <!-- visual-explanation:slide-transition:start -->
-[![Az elkülönített sávok a 750 ms átmeneti időtartamot és az 5 000 ms automatikus haladási beállítást azonosítják.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Külön sávok jelzik a 750 ms átmeneti időtartamot és az 5 000 ms automatikus továbbhaladási beállítást.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*A megosztott példa minden diára 750 ms Fade átmenetet ad, és külön engedélyezi az automatikus haladást 5 000 ms után. Az átmeneti időtartam a hatást szabályozza; a haladás azt, mikor hagyja el a diát. Ezek a sávok séma beállítások, nem mérhető kombinált idővonal.*  
+*Az illusztráció minden diához 750 ms Fade átmenetet ad, és külön engedélyezi az automatikus továbbhaladást 5 000 ms után. Az átmeneti időtartam a hatást szabályozza; a továbbhaladás azt, hogy mikor hagyjuk el a diát. Ezek a sávok séma beállítások, nem egy mérő kombinált idővonal.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Azonos időtartam alkalmazása minden diára**
+### **Ugyanazon időtartam alkalmazása minden diára**
 
-Az egységes ritmus érdekében alkalmazzon ugyanazt a hatást és pontos időtartamot minden diára. Ez a példa betölti a `input.pptx` fájlt, a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/)‑ből a Fade‑t választja, és minden átmenetnek 750 ms időtartamot ad. Külön engedélyezi az automatikus haladást 5 000 ms után, és letiltja a kattintásos haladást, majd PPTX‑ként menti az eredményt.
+Az egységes tempó érdekében alkalmazza ugyanazt a hatást és pontos időtartamot minden diára. Ez a példa betölti a `input.pptx` fájlt, a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) enumerációból a Fade értéket választja, és minden átmenetnek 750 ms időtartamot ad. Külön engedélyezi az automatikus továbbhaladást 5 000 ms után, és letiltja a kattintással történő továbbhaladást, majd menti az eredményt PPTXként.
 
 ```java
 import com.aspose.slides.*;
@@ -253,7 +292,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // Állítsa be az automatikus előrehaladást függetlenül az effektus időtartamától.
+        // Állítsa be az automatikus előrelépést az effektus időtartamától függetlenül.
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -265,9 +304,9 @@ try {
 }
 ```
 
-### **Különböző időtartamok beállítása egyedi diákhoz**
+### **Különböző időtartamok beállítása egyes diákhoz**
 
-Különböző diák használhatnak eltérő hatásidőtartamokat. Például egy címdiára rövid átmenetet, egy szakasz bevezető diára hosszabbat alkalmazhat. Ez a példa 500 ms időtartamot állít az első diára és 1 200 ms‑t a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
+Különböző diák különböző hatásidőket használhatnak. Például egy címdia esetében rövid átmenetet, egy szakaszbevezetőnél hosszabbat alkalmazhat. Ez a példa 500 ms időtartamot ad az első diához és 1 200 ms-t a másodikhoz. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
 
 ```java
 import com.aspose.slides.*;
@@ -292,15 +331,15 @@ try {
 }
 ```
 
-### **Az átmenetek összehangolása animált kimenettel**
+### **Átmenetek összehangolása animált kimenettel**
 
-Amikor egy [animated GIF](/slides/hu/java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/hu/java/export-to-html5/) vagy [video](/slides/hu/java/convert-powerpoint-to-video/) készül, állítsa be a pontos átmeneti időtartamokat export előtt, hogy megfeleljenek a kívánt tempónak. Például használjon 600 ms-os fade‑et a jelenetek között, és minden dia haladási késleltetését külön állítsa be, hogy elég idő álljon rendelkezésre a narrációhoz vagy a tartalomhoz.
+Amikor [animált GIF](/slides/hu/java/convert-powerpoint-to-animated-gif/), [HTML5 prezentáció](/slides/hu/java/export-to-html5/) vagy [videó](/slides/hu/java/convert-powerpoint-to-video/) készül, állítsa be a pontos átmeneti időtartamokat az exportálás előtt, hogy megfeleljenek a kívánt tempónak. Például használjon 600 ms fade-et a jelenetek között, és külön állítsa be minden dia továbbhaladási késleltetését, hogy legyen idő a narrációra vagy a tartalomra.
 
-GIF‑nél és videónál az kimeneti képkockasebességet egyeztesse a hatás időtartamával: 600 ms 30 fps‑nél 18 képkockának felel meg. HTML5‑ben engedélyezze az animált átmeneteket az export beállításaiban. Ellenőrizze a kiválasztott exportformátum által támogatott hatásokat és időzítési lehetőségeket, majd ellenőrizze a kimenetet a szinkronizáció megerősítéséhez.
+GIF és videó esetén hangolja össze a kimeneti képkockasebességet a hatás időtartamával: 600 ms 30 fps-nél 18 képkockának felel meg. HTML5-ben engedélyezze az animált átmeneteket az export beállításokban. Ellenőrizze a kiválasztott exportformátum támogatott hatásait és időzítési lehetőségeit, és tekintse meg a kimenetet a szinkronizáció megerősítéséhez.
 
-### **Meglévő átmeneti időtartam olvasása**
+### **Létező átmeneti időtartam kiolvasása**
 
-Módosítás előtt hívja meg a [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) metódust, hogy megállapítsa, tárolt‑e explicit érték. A `-1` érték azt jelzi, hogy nincs explicit időtartam; egy nem negatív érték a tárolt időtartamot ezredmásodpercben adja vissza. A be nem állított érték nem a lejátszási időt jelenti: az Aspose.Slides a átmenet típusát és a [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) értékét használja a hossz meghatározásához. Egy átmeneti típus beállítása inicializálhat egy időtartamot, ezért először vizsgálja meg az eredeti beállításokat.
+Módosítás előtt hívja meg a [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) metódust, hogy megállapítsa, tárolt-e explicit érték. A `-1` érték azt jelenti, hogy nincs explicit időtartam megadva; egy nem negatív érték a tárolt időtartamot adja ezredmásodpercben. A nem beállított érték nem a számított lejátszási idő: az Aspose.Slides a átmeneti típus és a [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) érték alapján határozza meg azt. Egy átmeneti típus beállítása inicializálhat időtartamot, ezért először vizsgálja meg az eredeti beállításokat.
 
 ```java
 import com.aspose.slides.*;
@@ -324,9 +363,9 @@ try {
 
 ## **Morph átmenet**
 
-A Morph átmenet animálja az objektumok változását egymást követő diákon. Egy egyszerű Morph hatás létrehozásához klónozzon egy diát, módosítsa egy objektum helyét vagy méretét a klónon, majd alkalmazza a Morph átmenetet a második diára. Ez lehetővé teszi, hogy az átmenet a megfelelő objektumok között animálja az eredeti és módosított állapotot.
+A Morph átmenet animálja az objektumok változását egymást követő diákon. Egy egyszerű Morph hatás létrehozásához klónozza a diát, mozgassa vagy méretezze az objektumot a klónon, majd alkalmazza a Morph átmenetet a második diára. Így a transzformálandó objektumok között animáció jön létre az eredeti és a módosított állapot között.
 
-Az alábbi példa egy szöveges téglalappal ellátott diát hoz létre, klónozza azt, majd a klónon megváltoztatja a téglalap helyzetét és méretét. Ezután a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) felsorolásból a Morph‑t választja a második diára. Nyissa meg a mentett fájlt egy Morph‑ot támogató bemutató‑megtekintőben, hogy a diavetítés során lássa a hatást.
+Az alábbi példa egy szövegtéglalappal rendelkező diát hoz létre, klónozza, majd a klónon megváltoztatja a téglalap pozícióját és méretét. Ezután a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) enumerációból a Morph-ot választja a második diára. Nyissa meg a mentett fájlt egy olyan prezentációs nézőben, amely támogatja a Morph-ot, hogy lássa a hatást diavetítés során.
 
 ```java
 import com.aspose.slides.*;
@@ -354,15 +393,15 @@ try {
 
 ## **Morph átmenet típusok**
 
-A [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) felsorolás szabályozza, hogyan párosítja és animálja a Morph a tartalmat:
+A [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) enumeráció szabályozza, hogyan párosítja és animálja a Morph a tartalmat:
 
-- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) minden alakzatot egy egész objektumként kezel.
-- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) szavak alapján animálja a szöveget, ahol lehetséges.
-- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) karakterek alapján animálja a szöveget, ahol lehetséges.
+- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) minden alakzatot egészként kezel.
+- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) a szöveget szavak szerint animálja, ahol lehetséges.
+- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) a szöveget karakterek szerint animálja, ahol lehetséges.
 
-Használja a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust a Morph kiválasztásához, mielőtt meghívná a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) metódust. Az érték ezután hozzáférést biztosít az [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/) interfészhez, amelynek a [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) metódusa választja ki a párosítási módot.
+Használja a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust a Morph kiválasztásához, mielőtt a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) metódust meghívná. Az így kapott érték az [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/) interfészt adja, amelynek a [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) metódusa választja ki a párosítási módot.
 
-Ez a példa megnyitja az előző szekcióban létrehozott bemutatót, és a második diát szóalapú Morph animációra állítja be.
+Ez a példa megnyitja az előző szekcióban létrehozott prezentációt, és a második diát szó-alapú Morph animációra konfigurálja.
 
 ```java
 import com.aspose.slides.*;
@@ -391,9 +430,9 @@ try {
 
 ## **Átmeneti hatások beállítása**
 
-Néhány átmenet további opciókat kínál, például irányt vagy azt, hogy a hatás fekete képernyőből induljon. A rendelkezésre álló opciók a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) által kiválasztott átmenettől függenek. Állítsa be először a típust, majd használja a megfelelő interfészt a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) metódusából.
+Néhány átmenet további lehetőségeket is kínál, például irányt vagy azt, hogy a hatás fekete képernyőből induljon-e. Az elérhető lehetőségek a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) által kiválasztott átmenettől függenek. Először állítsa be a típust, majd használja a megfelelő interfészt a [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) hívásával.
 
-Az alábbi példa egy Cut átmenetet alkalmaz az `input.pptx` első diájára. A [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) segítségével meghívja a [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) metódust, hogy az átmenet fekete képernyőből induljon.
+Az alábbi példa egy Cut átmenetet alkalmaz az `input.pptx` első diájára. A [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) metódusát hívja meg, hogy a átmenet fekete képernyőről induljon.
 
 ```java
 import com.aspose.slides.*;
@@ -418,18 +457,18 @@ try {
 
 ## **GYIK**
 
-**Módosíthatom a diaátmenet lejátszási sebességét?**
+**Képes vagyok szabályozni a diaátmenet lejátszási sebességét?**
 
-Igen. Használja a [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) metódust, ha pontos hatásidőt ezredmásodpercben kell megadni. Használja a [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) metódust, ha egy előre definiált [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) kategória – Slow, Medium vagy Fast – elegendő, és nincs explicit időtartam megadva. Ezek a beállítások az átmeneti hatást szabályozzák az automatikus haladási késleltetéstől függetlenül.
+Igen. Használja a [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) metódust, ha pontos hatásidőt szeretne megadni ezredmásodpercben. Ha egy előre definiált [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) kategória – Slow, Medium vagy Fast – elegendő, és nincs explicit időtartam megadva, akkor a [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) megfelelő.
 
-**Csatolhatok hangot az átmenethez, és hagyhatom, hogy ismétlődjön?**
+**Csatolhatok hangot egy átmenethez, és hagyhatom, hogy ismétlődjön?**
 
-Igen. Rendeljen beágyazott hangot a [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) segítségével, adja át a [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) felsorolásból a StartSound értéket a [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-) metódusnak, és engedélyezze a [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) beállítást `true`‑val. A hang a következő hangeseményig ismétlődik a diavetítésben.
+Igen. Ágyazott hangot adjon a [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-) metódussal, adja át a [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) enumerációból a StartSound értéket a [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-) metódusnak, és engedélyezze a [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) metódust `true` értékkel. A hang a következő hangeseményig ismétlődik a diavetítésben.
 
 **Mi a leggyorsabb módja annak, hogy ugyanazt az átmenetet minden diára alkalmazzam?**
 
-Iteráljon a prezentáció [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) gyűjteményén, és minden dia átmenetéhez hívja meg a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust ugyanazzal az értékkel. A időzítést és a hatás opciókat ugyanabban a ciklusban állítsa be, hogy a viselkedés minden dián konzisztens legyen.
+Iteráljon a prezentáció [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) gyűjteményén, és minden dia átmenetéhez hívja meg a [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) metódust azonos értékkel. A timing és a hatás beállításait ugyanabban a ciklusban állítsa be, hogy a viselkedés konzisztens maradjon a diák között.
 
-**Hogyan ellenőrizhetem, hogy milyen átmenet van jelenleg beállítva egy dián?**
+**Hogyan ellenőrizhetem, hogy melyik átmenet van jelenleg egy dián beállítva?**
 
-Hívja meg a [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) metódust a dia [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) eredményén. Ez a [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) felsorolásból egy értéket ad vissza; a None azt jelenti, hogy nincs átmeneti hatás alkalmazva.
+Hívja meg a [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) metódust a dia [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) eredményén. Egy [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) értéket ad vissza; a None azt jelenti, hogy nincs átmeneti hatás alkalmazva.

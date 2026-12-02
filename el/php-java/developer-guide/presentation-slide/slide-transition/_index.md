@@ -1,5 +1,5 @@
 ---
-title: Διαχείριση Μεταβάσεων Διαφάνειας σε Παρουσιάσεις με PHP
+title: Διαχείριση Μεταβάσεων Διαφανειών σε Παρουσιάσεις με PHP
 linktitle: Μετάβαση Διαφάνειας
 type: docs
 weight: 80
@@ -17,11 +17,11 @@ keywords:
 - παρουσίαση
 - PHP
 - Aspose.Slides
-description: "Εφαρμόστε μεταβάσεις διαφάνειας, ρυθμίστε την αυτόματη προώθηση διαφάνειας και προσαρμόστε το Morph και άλλα εφέ μετάβασης με το Aspose.Slides για PHP μέσω Java."
+description: "Εφαρμόστε μεταβάσεις διαφανειών, διαμορφώστε την αυτόματη προώθηση διαφανειών και προσαρμόστε τις μεταβάσεις Morph και άλλες επιδράσεις μετάβασης με το Aspose.Slides για PHP μέσω Java."
 ---
 ## **Επισκόπηση**
 
-Οι μεταβάσεις διαφάνειας ελέγχουν πώς εμφανίζονται οι διαφάνειες κατά τη διάρκεια μιας παρουσίασης. Με το Aspose.Slides για PHP μέσω Java, μπορείτε να επιλέξετε ένα εφέ μετάβασης για κάθε διαφάνεια, να ρυθμίσετε την προώθηση με κλικ του ποντικιού ή χρονομετρητή, και να προσαρμόσετε επιλογές ειδικές για ένα εφέ. Αυτό το άρθρο χρησιμοποιεί παραδείγματα PHP για την εφαρμογή μεταβάσεων, τον ορισμό ακριβών χρόνων μετάβασης, τη διαχείριση του χρόνου διαφάνειας και τη δημιουργία μιας μετάβασης Morph μεταξύ δύο διαφανειών. Τα παραδείγματα δείχνουν επίσης πώς να αποθηκεύσετε τις ρυθμίσεις σε αρχείο PPTX.
+Οι μεταβάσεις διαφάνειας ελέγχουν πώς εμφανίζονται οι διαφάνειες κατά τη διάρκεια μιας παρουσίασης. Με το Aspose.Slides for PHP μέσω Java, μπορείτε να επιλέξετε μια επίδραση μετάβασης για κάθε διαφάνεια, να διαμορφώσετε την προχωρησή της με κλικ του ποντικιού ή χρονοδιακόπτη, και να ρυθμίσετε επιλογές ειδικές για την επίδραση. Αυτό το άρθρο χρησιμοποιεί παραδείγματα PHP για την εφαρμογή μεταβάσεων, τον καθορισμό ακριβών διάρκειών μετάβασης, τη διαχείριση χρονισμού διαφανειών, και τη δημιουργία μιας μετάβασης Morph μεταξύ δύο διαφανειών. Τα παραδείγματα δείχνουν επίσης πώς να αποθηκεύσετε τις ρυθμίσεις σε αρχείο PPTX.
 
 ## **Προσθήκη Μετάβασης Διαφάνειας**
 
@@ -51,9 +51,9 @@ try {
 
 ## **Μετάβαση Τροχού**
 
-Η μέθοδος [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) ελέγχει πόσοι ακτινικοί τομείς αποκαλύπτουν τη διαφάνεια προορισμού. Χρησιμοποιήστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) για να επιλέξετε Wheel από το [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), έπειτα καλέστε το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) για πρόσβαση στις ρυθμίσεις [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/).
+Η μέθοδος [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) ελέγχει πόσοι ακτινικοί τομείς αποκαλύπτουν την προορισμένη διαφάνεια. Χρησιμοποιήστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) για να επιλέξετε Wheel από την [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), έπειτα καλέστε το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) για πρόσβαση στις ρυθμίσεις του [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/).
 
-Το παράδειγμα δημιουργεί δύο ταυτόσπαρτα ζεύγη διαφανειών. Κάθε ζεύγος ξεκινά με μια μαύρη διαφάνεια και τελειώνει με μια διαφάνεια καλυμμένη από ένα χρυσό ορθογώνιο. Η διαφάνεια 2 χρησιμοποιεί ένα τομή και η διαφάνεια 4 χρησιμοποιεί οκτώ. Και οι δύο μεταβάσεις χρησιμοποιούν την ίδια αργή ταχύτητα, ορισμένη με το [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), και μια ρητή διάρκεια 8 000 χιλιοστών του δευτερολέπτου, ορισμένη με το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration).
+Το παράδειγμα δημιουργεί δύο πανομοιότυπα ζεύγη διαφανειών. Κάθε ζεύγος αρχίζει με μια μαύρη διαφάνεια και τελειώνει με μια διαφάνεια που καλύπτεται από ένα χρυσό ορθογώνιο. Η διαφάνεια 2 χρησιμοποιεί ένα spoke και η διαφάνεια 4 χρησιμοποιεί οκτώ. Και οι δύο μεταβάσεις χρησιμοποιούν την ίδια αργή ταχύτητα, ορισμένη με το [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed), και μια ρητή διάρκεια 8 000 χιλιοσκοπικών, ορισμένη με το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration).
 
 ```php
 use aspose\slides\BackgroundType;
@@ -103,11 +103,54 @@ try {
 }
 ```
 
-Ανοίξτε την αποθηκευμένη παρουσίαση στο PowerPoint και ξεκινήστε την παρουσίαση διαφανειών. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2 για να δείτε ένα μοναδικό κυκλικό πέρασμα δεξιόστροφα. Στη συνέχεια προχωρήστε από τη διαφάνεια 3 στη διαφάνεια 4 για να δείτε οκτώ ακτινικούς τομείς να αποκαλύπτουν ταυτόχρονα το ίδιο ορθογώνιο.
+Ανοίξτε την αποθηκευμένη παρουσίαση στο PowerPoint και εκκινήστε τη παρουσίαση. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2 για να δείτε ένα μοναδικό κυκλικό σάρωση. Στη συνέχεια προχωρήστε από τη διαφάνεια 3 στη διαφάνεια 4 για να δείτε οκτώ ακτινικούς τομείς να αποκαλύπτουν το ίδιο ορθογώνιο ταυτόχρονα.
 
-## **Ξεθώριασμα μέσω μαύρου με τη μετάβαση Reveal**
+## **Ορισμός Κατεύθυνσης Περνιέρων και Αναπήδησης**
 
-Ορίστε τον τύπο μετάβασης της διαφάνειας προορισμού σε Reveal, έπειτα καλέστε το [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) στις ρυθμίσεις του [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/). Το παράδειγμα δημιουργεί μια πηγαία διαφάνεια σε τυρκουάζ και μια διαφάνεια προορισμού σε κοραλί, στη συνέχεια κλωνοποιεί και τις δύο. Κάθε ζεύγος χρησιμοποιεί την ίδια μεταβατική Reveal διάρκειας δύο δευτερολέπτων. Μόνο το δεύτερο ζεύγος ξεθωριάζει μέσω μαύρου.
+Στην προορισμένη διαφάνεια, καλέστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) με `TransitionType::Flythrough` πριν καλέσετε το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) για πρόσβαση στις ρυθμίσεις του [FlyThroughTransition](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/). Ο επιλεγμένος τύπος καθορίζει ποιες ρυθμίσεις είναι διαθέσιμες. Περναιτέτε `In` ή `Out` από την [TransitionInOutDirectionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitioninoutdirectiontype/) στο [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setDirection) για να επιλέξετε την κατεύθυνση κίνησης. Δώστε `true` στο [setBounce](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setBounce) για να προσθέσετε αναπήδηση στην κίνηση.
+
+Το παράδειγμα δημιουργεί μια διαφάνεια με ένα ορθογώνιο και μια διαφάνεια με έναν κύκλο, μετά κλωνοποιεί το ζεύγος. Και οι δύο μεταβάσεις χρησιμοποιούν την εσωτερική κατεύθυνση και διαρκούν δύο δευτερόλεπτα. Μόνο η δεύτερη έχει αναπήδηση.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\TransitionInOutDirectionType;
+use aspose\slides\TransitionType;
+
+$presentation = new Presentation();
+try {
+    $source = $presentation->getSlides()->get_Item(0);
+    $destination = $presentation->getSlides()->addEmptySlide($source->getLayoutSlide());
+    $source->getShapes()->addAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+    $destination->getShapes()->addAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+    $presentation->getSlides()->addClone($source);
+    $destinationWithBounce = $presentation->getSlides()->addClone($destination);
+
+    foreach ([$destination, $destinationWithBounce] as $slide) {
+        $transition = $slide->getSlideShowTransition();
+        $transition->setType(TransitionType::Flythrough);
+        $transition->setDuration(2000);
+
+        $flythrough = $transition->getValue();
+        $flythrough->setDirection(TransitionInOutDirectionType::In);
+        $flythrough->setBounce($slide === $destinationWithBounce);
+    }
+
+    $presentation->save("flythrough.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Ανοίξτε το `flythrough.pptx` στο PowerPoint και πατήστε **F5** για να ξεκινήσετε τη παρουσίαση. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2 για να δείτε την κίνηση χωρίς αναπήδηση, μετά από τη διαφάνεια 3 στη διαφάνεια 4 για να τη δείτε με αναπήδηση. Οι στατικές εικόνες διαφανειών δείχνουν μόνο τα σχήματα σε ηρεμία.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Σβήσιμο Μέσα από Μαύρο με τη Μετάβαση Αποκάλυψης**
+
+Ορίστε τον τύπο μετάβασης της προορισμένης διαφάνειας σε Reveal, μετά καλέστε το [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) στις ρυθμίσεις του [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/). Το παράδειγμα δημιουργεί μια τελεφερίδα πηχάλα (teal) ως πηγή και μια κοραλί (coral) ως προορισμό, μετά κλωνοποιεί και τα δύο. Κάθε ζεύγος χρησιμοποιεί την ίδια δύο‑δευτερόλεπτη μετάβαση Reveal. Μόνο το δεύτερο ζεύγος σβήνει μέσω του μαύρου.
 
 ```php
 use aspose\slides\BackgroundType;
@@ -154,23 +197,23 @@ try {
 }
 ```
 
-Ανοίξτε την αποθηκευμένη παρουσίαση στο PowerPoint και ξεκινήστε την παρουσίαση διαφανειών. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2 για να δείτε το τυρκουάζ να ξεθωριάζει απευθείας σε κοραλί. Στη συνέχεια προχωρήστε από τη διαφάνεια 3 στη διαφάνεια 4. Η οθόνη σκοτεινιάζει στιγμιαία σχεδόν στο μαύρο πριν εμφανιστεί η διαφάνεια κοραλί. Και οι δύο διαφάνειες διατηρούν τα αρχικά χρώματα φόντου.
+Ανοίξτε την αποθηκευμένη παρουσίαση στο PowerPoint και ξεκινήστε τη παρουσίαση. Προχωρήστε από τη διαφάνεια 1 στη διαφάνεια 2 για να δείτε το τελεφερίδα πηχάλα να μετατρέπεται άμεσα σε κοραλί. Στη συνέχεια προχωρήστε από τη διαφάνεια 3 στη διαφάνεια 4. Η οθόνη σκοτεινιάζει προσωρινά σχεδόν στο μαύρο πριν εμφανιστεί η διαφάνεια κοραλί. Και οι δύο διαφάνειες διατηρούν τα αρχικά χρώματα φόντου.
 
-Οι σειρές παρακάτω εμφανίζουν καρέ από το PowerPoint σε διαστήματα μισού δευτερολέπτου. Συγκρίνετε το μεσαίο καρέ σε κάθε σειρά για να δείτε το εφέ.
+Οι γραμμές παρακάτω δείχνουν καρέ από το PowerPoint σε διαστήματα μισού δευτερολέπτου. Συγκρίνετε το μεσαίο καρέ σε κάθε σειρά για να δείτε το εφέ.
 
-![Αναπαραγωγή PowerPoint με το ξεθώριασμα μέσω μαύρου απενεργοποιημένο (επάνω) και ενεργοποιημένο (κάτω). Μόνο η κάτω σειρά περνάει κοντά στο μαύρο.](reveal-through-black.png)
+![PowerPoint playback with fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
 ## **Προσθήκη Προηγμένης Μετάβασης Διαφάνειας**
 
-Μπορείτε να ρυθμίσετε πόσο καιρό παραμένει μια διαφάνεια στην οθόνη και αν ένα κλικ του ποντικιού προχωρά την παρουσίαση. Οι παρακάτω μέθοδοι ελέγχουν αυτή τη συμπεριφορά:
+Μπορείτε να διαμορφώσετε πόσο χρόνο παραμένει μια διαφάνεια στην οθόνη και αν ένα κλικ του ποντικιού προχωρά τη παρουσίαση. Οι παρακάτω μέθοδοι ελέγχουν αυτή τη συμπεριφορά:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) επιτρέπει στον θεατή να προχωρήσει κάνοντας κλικ με το ποντίκι.
-- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) ενεργοποιεί την αυτόματη προώθηση.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) καθορίζει την καθυστέρηση πριν την αυτόματη προώθηση, σε χιλιοστά του δευτερολέπτου.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) επιτρέπει στον θεατή να προχωρήσει με κλικ του ποντικιού.
+- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) ενεργοποιεί αυτόματη προχώρηση.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) καθορίζει την καθυστέρηση πριν την αυτόματη προχώρηση, σε χιλιοσκοπικά.
 
-Ενεργοποιήστε τόσο το κλικ όσο και την χρονομετρημένη προώθηση για να επιτρέψετε στον θεατή να προχωρήσει με κλικ ή να περιμένει τον χρονομετρητή. Για να χρησιμοποιήσετε μόνο τον χρονομετρητή, περάστε `false` στο [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Η καθυστέρηση ελέγχει πότε προχωρά η παρουσίαση· δεν ορίζει τη διάρκεια του οπτικού εφέ μετάβασης.
+Ενεργοποιήστε και τα δύο, κλικ και χρονομετρημένη προχώρηση, ώστε ο θεατής να μπορεί να προχωρήσει με κλικ ή να περιμένει τον χρονοδιακόπτη. Για να χρησιμοποιήσετε μόνο το χρονοδιακόπτη, δώστε `false` στο [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Η καθυστέρηση ελέγχει πότε προχωρά η παρουσίαση· δεν ορίζει τη διάρκεια της οπτικής επίδρασης μετάβασης.
 
-Αυτό το παράδειγμα εκχωρεί διαφορετικά εφέ στις πρώτες τρεις διαφάνειες και ενεργοποιεί αυτόματη προώθηση μετά από 3, 5 και 7 δευτερόλεπτα, αντίστοιχα. Τα κλικ του ποντικιού μπορούν επίσης να προωθούν αυτές τις διαφάνειες. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον τρεις διαφάνειες.
+Αυτό το παράδειγμα αναθέτει διαφορετικές επιδράσεις στις πρώτες τρεις διαφάνειες και ενεργοποιεί αυτόματη προχώρηση μετά από 3, 5 και 7 δευτερόλεπτα, αντίστοιχα. Τα κλικ του ποντικιού μπορούν επίσης να προχωρήσουν αυτές τις διαφάνειες. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον τρεις διαφάνειες.
 
 ```php
 use aspose\slides\Presentation;
@@ -207,9 +250,9 @@ try {
 }
 ```
 
-Για να ελέγξετε αν η χρονομετρημένη προώθηση είναι ενεργή, καλέστε το [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Μια αποθηκευμένη καθυστέρηση από μόνη της δεν σημαίνει ότι το χρονομετρημένο είναι ενεργό.
+Για να ελέγξετε εάν η χρονομετρημένη προχώρηση είναι ενεργή, καλέστε το [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Μια αποθηκευμένη καθυστέρηση από μόνη της δεν υποδεικνύει ότι ο χρονοδιακόπτης είναι ενεργός.
 
-Το επόμενο παράδειγμα ανοίγει το αποθηκευμένο παραπάνω αρχείο, αναφέρει κάθε ενεργό χρονομετρητή και απενεργοποιεί την αυτόματη προώθηση για διαφάνειες με καθυστέρηση μεγαλύτερη από δύο δευτερόλεπτα. Ενεργοποιεί κλικ ποντικιού για αυτές τις διαφάνειες και αποθηκεύει τις ενημερωμένες ρυθμίσεις.
+Το επόμενο παράδειγμα ανοίγει το αρχείο που αποθηκεύτηκε παραπάνω, αναφέρει κάθε ενεργό χρονοδιακόπτη και απενεργοποιεί την αυτόματη προχώρηση για διαφάνειες με καθυστέρηση μεγαλύτερη από δύο δευτερόλεπτα. Ενεργοποιεί τα κλικ του ποντικιού για αυτές τις διαφάνειες και αποθηκεύει τις ενημερωμένες ρυθμίσεις.
 
 ```php
 use aspose\slides\Presentation;
@@ -237,27 +280,27 @@ try {
 }
 ```
 
-## **Έλεγχος Χρόνου Μετάβασης με Ακρίβεια**
+## **Ακριβής Έλεγχος Χρόνου Μετάβασης**
 
-Χρησιμοποιήστε το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) για να ορίσετε το ακριβές μήκος ενός εφέ μετάβασης σε χιλιοστά του δευτερολέπτου. Η μέθοδος [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) της διαφάνειας εκθέτει αυτές τις ρυθμίσεις μέσω του [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
+Χρησιμοποιήστε το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) για να καθορίσετε το ακριβές μήκος μιας επίδρασης μετάβασης σε χιλιοσκοπικά. Η μέθοδος [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) της διαφάνειας εκθέτει αυτές τις ρυθμίσεις μέσω του [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
 
 | Μέθοδος | Σκοπός |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | Ορίζει τη διάρκεια του ίδιου του εφέ μετάβασης, σε χιλιοστά του δευτερολέπτου. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Ορίζει την καθυστέρηση πριν η διαφάνεια προχωρήσει αυτόματα, σε χιλιοστά του δευτερολέπτου. Περάστε `true` στο [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) για να ενεργοποιήσετε αυτό το χρονόμετρο. |
-| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | Επιλέγει μια προκαθορισμένη κατηγορία ταχύτητας από το [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium ή Fast. Χρησιμοποιείται όταν δεν ορίζεται ακριβής διάρκεια. |
+| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | Ορίζει τη διάρκεια της ίδιας της επίδρασης μετάβασης, σε χιλιοσκοπικά. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Ορίζει την καθυστέρηση πριν η διαφάνεια προχωρήσει αυτόματα, σε χιλιοσκοπικά. Δώστε `true` στο [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) για να ενεργοποιήσετε αυτόν τον χρονοδιακόπτη. |
+| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | Επιλέγει μια προ‑ορισμένη κατηγορία ταχύτητας από το [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium ή Fast. Χρησιμοποιείται όταν δεν έχει καθοριστεί ακριβής διάρκεια. |
 
-[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) ελέγχει μόνο το εφέ μετάβασης· δεν προσδιορίζει πόσο καιρό παραμένει η διαφάνεια ορατή. Ρυθμίστε την αυτόματη καθυστέρηση προχώρησης ξεχωριστά. Όταν δεν ορίζεται ρητή διάρκεια, η Aspose.Slides υπολογίζει τη διάρκεια του εφέ από τον τύπο της μετάβασης και την τιμή του [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed).
+Το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) ελέγχει μόνο την επίδραση της μετάβασης· δεν καθορίζει πόσο χρόνο παραμένει ορατή η διαφάνεια. Διαμορφώστε την αυτόματη καθυστέρηση προχώρησης ξεχωριστά. Όταν δεν έχει οριστεί ρητή διάρκεια, το Aspose.Slides υπολογίζει τη διάρκεια του εφέ από τον τύπο της μετάβασης και την τιμή του [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
 [![Separate bars identify the 750‑ms transition duration and 5,000‑ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Το κοινό παράδειγμα δίνει σε κάθε διαφάνεια μια μετάβαση Fade 750 ms και ενεργοποιεί ξεχωριστά την αυτόματη προώθηση στα 5 000 ms. Η διάρκεια της μετάβασης ελέγχει το εφέ· η προώθηση ελέγχει πότε θα φύγει η διαφάνεια. Αυτές οι γραμμές είναι σχήματα ρυθμίσεων, όχι μετρητό συνδυαστικό χρονοδιάγραμμα.*
+*The shared example gives each slide a 750‑ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Εφαρμογή της Ίδιας Διάρκειας σε Κάθε Διαφάνεια**
+### **Εφαρμογή της Ίδιας Διάρκειας σε Όλες τις Διαφάνειες**
 
-Για συνεπή ρυθμό, εφαρμόστε το ίδιο εφέ και την ακριβή διάρκεια σε κάθε διαφάνεια. Αυτό το παράδειγμα φορτώνει το `input.pptx`, επιλέγει Fade από το [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), και δίνει σε κάθε μετάβαση διάρκεια 750 χιλιοστών του δευτερολέπτου. Ενεργοποιεί ξεχωριστά αυτόματη προώθηση μετά από 5 000 χιλιοστά του δευτερολέπτου και απενεργοποιεί την προώθηση με κλικ ποντικιού, έπειτα αποθηκεύει το αποτέλεσμα ως PPTX.
+Για συνεπή ρυθμό, εφαρμόστε την ίδια επίδραση και ακριβή διάρκεια σε κάθε διαφάνεια. Αυτό το παράδειγμα φορτώνει το `input.pptx`, επιλέγει Fade από την [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), και δίνει σε κάθε μετάβαση διάρκεια 750 χιλιοσκοπικών. Ενεργοποιεί ξεχωριστά αυτόματη προχώρηση μετά από 5 000 χιλιοσκοπικά και απενεργοποιεί την προχώρηση με κλικ ποντικιού, έπειτα αποθηκεύει το αποτέλεσμα ως PPTX.
 
 ```php
 use aspose\slides\Presentation;
@@ -272,7 +315,7 @@ try {
         $transition->setType(TransitionType::Fade);
         $transition->setDuration(750);
 
-        // Ρύθμιση αυτόματης προώθησης ανεξάρτητα από τη διάρκεια του εφέ.
+        // Διαμόρφωση αυτόματης προώθησης ανεξάρτητα από τη διάρκεια της επίδρασης.
         $transition->setAdvanceAfter(true);
         $transition->setAdvanceAfterTime(5000);
         $transition->setAdvanceOnClick(false);
@@ -284,9 +327,9 @@ try {
 }
 ```
 
-### **Ορισμός Διαφορετικών Διοράσεων για Ατομικές Διαφάνειες**
+### **Ορισμός Διαφορετικών Διάρκειων για Ατομικές Διαφάνειες**
 
-Διάφορες διαφάνειες μπορούν να χρησιμοποιούν διαφορετικές διάρκειες εφέ. Για παράδειγμα, χρησιμοποιήστε μια σύντομη μετάβαση για μια διαφάνεια τίτλου και μια μακρύτερη για μια εισαγωγή ενότητας. Αυτό το παράδειγμα ορίζει 500 χιλιοστά του δευτερολέπτου για την πρώτη διαφάνεια και 1 200 χιλιοστά του δευτερολέπτου για τη δεύτερη. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον δύο διαφάνειες.
+Διαφάνειες μπορούν να έχουν διαφορετικές διάρκειες εφέ. Για παράδειγμα, χρησιμοποιήστε μια σύντομη μετάβαση για μια διαφάνεια τίτλου και μια πιο μακρά για μια εισαγωγή ενότητας. Αυτό το παράδειγμα ορίζει 500 χιλιοσκοπικά για την πρώτη διαφάνεια και 1 200 χιλιοσκοπικά για τη δεύτερη. Χρησιμοποιήστε ένα αρχείο `input.pptx` με τουλάχιστον δύο διαφάνειες.
 
 ```php
 use aspose\slides\Presentation;
@@ -313,15 +356,15 @@ try {
 }
 ```
 
-### **Συντονισμός Μεταβάσεων με την Κινούμενη Έξοδο**
+### **Συντονισμός Μεταβάσεων με Κινούμενη Έξοδο**
 
-Κατά την προετοιμασία ενός [animated GIF](/slides/el/php-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/el/php-java/export-to-html5/), ή [video](/slides/el/php-java/convert-powerpoint-to-video/), ορίστε ακριβείς διάρκειες μεταβάσεων πριν από την εξαγωγή για να ταιριάζουν με τον επιθυμητό ρυθμό. Για παράδειγμα, χρησιμοποιήστε ένα ξεθώριασμα 600 χιλιοστών του δευτερολέπτου μεταξύ σκηνών και προσαρμόστε ξεχωριστά την καθυστέρηση προχώρησης κάθε διαφάνειας ώστε να υπάρχει χρόνο για αφήγηση ή περιεχόμενο.
+Όταν προετοιμάζετε ένα [animated GIF](/slides/el/php-java/convert-powerpoint-to-animated-gif/), μια [HTML5 presentation](/slides/el/php-java/export-to-html5/), ή ένα [video](/slides/el/php-java/convert-powerpoint-to-video/), ορίστε ακριβείς διάρκειες μεταβάσεων πριν την εξαγωγή για να ταιριάζουν με τον επιθυμητό ρυθμό. Για παράδειγμα, χρησιμοποιήστε ένα fade 600 ms μεταξύ σκηνών και προσαρμόστε ξεχωριστά την καθυστέρηση προχώρησης κάθε διαφάνειας ώστε να υπάρχει χρόνος για αφήγηση ή περιεχόμενο.
 
-Για GIF και βίντεο, συντονίστε τον ρυθμό καρέ εξόδου με τη διάρκεια του εφέ: 600 χιλιοστά του δευτερολέπτου αντιστοιχούν σε 18 καρέ στα 30 καρέ ανά δευτερόλεπτο. Σε HTML5, ενεργοποιήστε τις κινούμενες μεταβάσεις στις ρυθμίσεις εξαγωγής. Ελέγξτε τις υποστηριζόμενες εφέ και επιλογές χρονοδικού του επιλεγμένου μορφότυπου εξόδου και προεπισκοπήστε το αποτέλεσμα για επιβεβαίωση του συγχρονισμού.
+Για GIF και βίντεο, συντονίστε το ρυθμό καρέ εξόδου με τη διάρκεια του εφέ: 600 ms αντιστοιχούν σε 18 καρέ στα 30 fps. Στο HTML5, ενεργοποιήστε τις κινούμενες μεταβάσεις στις ρυθμίσεις εξόδου. Ελέγξτε τις υποστηριζόμενες επιδράσεις και επιλογές χρονισμού του επιλεγμένου φορμά εξόδου, και προεπισκοπήστε το αποτέλεσμα για να βεβαιωθείτε για το συγχρονισμό.
 
 ### **Ανάγνωση Υπάρχουσας Διάρκειας Μετάβασης**
 
-Καλέστε το [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) πριν τροποποιήσετε τη μετάβαση για να προσδιορίσετε αν υπάρχει αποθηκευμένη ρητή τιμή. Μία τιμή `-1` σημαίνει ότι δεν έχει οριστεί ρητή διάρκεια· μια μη αρνητική τιμή καθορίζει την αποθηκευμένη διάρκεια σε χιλιοστά του δευτερολέπτου. Η μη ορισμένη τιμή δεν είναι η υπολογισμένη διάρκεια αναπαραγωγής: η Aspose.Slides χρησιμοποιεί τον τύπο της μετάβασης και την τιμή του [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) για να υπολογίσει αυτή τη διάρκεια. Ο ορισμός τύπου μετάβασης μπορεί να ξεκινήσει μια διάρκεια, γι' αυτό πρώτα ελέγξτε τις αρχικές ρυθμίσεις.
+Καλέστε το [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) πριν τροποποιήσετε τη μετάβαση για να διαπιστώσετε εάν αποθηκεύεται ρητή τιμή. Μία τιμή `-1` σημαίνει ότι δεν έχει οριστεί ρητή διάρκεια· μια μη αρνητική τιμή δηλώνει την αποθηκευμένη διάρκεια σε χιλιοσκοπικά. Η μη ορισμένη τιμή δεν είναι η υπολογισμένη διάρκεια αναπαραγωγής: το Aspose.Slides χρησιμοποιεί τον τύπο της μετάβασης και την τιμή του [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) για να προσδιορίσει αυτή τη διάρκεια. Ο καθορισμός ενός τύπου μετάβασης μπορεί να αρχικοποιήσει διάρκεια, γι’ αυτό εξετάστε πρώτα τις αρχικές ρυθμίσεις.
 
 ```php
 use aspose\slides\Presentation;
@@ -346,9 +389,9 @@ try {
 
 ## **Μετάβαση Morph**
 
-Η μετάβαση Morph ανιματοποιεί τις αλλαγές μεταξύ αντικειμένων σε διαδοχικές διαφάνειες. Για να δημιουργήσετε ένα απλό εφέ Morph, κλωνοποιήστε μια διαφάνεια, μετακινήστε ή αλλάξτε το μέγεθος ενός αντικειμένου στην κλωνοποιημένη έκδοση και εφαρμόστε τη μετάβαση Morph στη δεύτερη διαφάνεια. Αυτό παρέχει στα αντίστοιχα αντικείμενα τη δυνατότητα να ανιματοποιηθούν μεταξύ των αρχικών και των τροποποιημένων τους καταστάσεων.
+Η μετάβαση Morph κινούμενες αλλαγές μεταξύ αντικειμένων σε διαδοχικές διαφάνειες. Για να δημιουργήσετε ένα απλό εφέ Morph, κλωνοποιήστε μια διαφάνεια, μετακινήστε ή αλλάξτε το μέγεθος ενός αντικειμένου στο κλώνος, και εφαρμόστε τη μετάβαση Morph στη δεύτερη διαφάνεια. Αυτό δίνει στα αντίστοιχα αντικείμενα την δυνατότητα να κινούνται μεταξύ των αρχικών και τροποποιημένων καταστάσεων.
 
-Το παρακάτω παράδειγμα δημιουργεί μια διαφάνεια με ένα πλεγμένο ορθογώνιο κείμενο, κλωνοποιεί τη διαφάνεια και αλλάζει τη θέση και το μέγεθος του ορθογωνίου στην κλώνη. Στη συνέχεια επιλέγει Morph από το [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) για τη δεύτερη διαφάνεια. Ανοίξτε το αποθηκευμένο αρχείο σε πρόγραμμα προβολής που υποστηρίζει Morph για να δείτε το εφέ κατά τη διάρκεια μιας παρουσίασης.
+Το παρακάτω παράδειγμα δημιουργεί μια διαφάνεια με ένα ορθογώνιο κειμένου, κλωνοποιεί τη διαφάνεια, και αλλάζει τη θέση και το μέγεθος του ορθογωνίου στο κλώνο. Στη συνέχεια επιλέγει Morph από την [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) για τη δεύτερη διαφάνεια. Ανοίξτε το αποθηκευμένο αρχείο σε προβολέα παρουσίασης που υποστηρίζει Morph για να δείτε το εφέ κατά τη διάρκεια της παρουσίασης.
 
 ```php
 use aspose\slides\Presentation;
@@ -379,13 +422,15 @@ try {
 
 ## **Τύποι Μετάβασης Morph**
 
-Η απαρίθμηση [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) ελέγχει πώς το Morph ταιριάζει και ανιματοποιεί το περιεχόμενο:
+Η απαρίθμηση [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) ελέγχει πώς το Morph ταιριάζει και κινεί το περιεχόμενο:
 
-- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) αντιμετωπίζει κάθε σχήμα ως ενιαίο αντικείμενο.
-- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) ανιματοποιεί το κείμενο αντιστοιχίζοντας λέξεις όπου είναι δυνατόν.
-- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) ανιματοποιεί το κείμενο αντιστοιχίζοντας χαρακτήρες όπου είναι δυνατόν.
+- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) αντιμετωπίζει κάθε σχήμα ως ολόκληρο αντικείμενο.
+- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) κινεί το κείμενο ταιριάζοντας λέξεις όπου είναι δυνατόν.
+- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) κινεί το κείμενο ταιριάζοντας χαρακτήρες όπου είναι δυνατόν.
 
-Χρησιμοποιήστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) για να επιλέξετε Morph πριν προσπελάσετε το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). Η τιμή τότε παρέχει ένα αντικείμενο [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/), του οποίου η μέθοδος [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) επιλέγει τη δυνατότητα αντιστοίχισης.
+Χρησιμοποιήστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) για να επιλέξετε Morph πριν προσπελάσετε το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). Η τιμή παρέχει τότε ένα αντικείμενο [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/), του οποίου η μέθοδος [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) επιλέγει τη λειτουργία αντιστοίχισης.
+
+Αυτό το παράδειγμα ανοίγει την παρουσίαση που δημιουργήθηκε στην προηγούμενη ενότητα και διαμορφώνει τη δεύτερη διαφάνεια να χρησιμοποιεί Morph με βάση τις λέξεις.
 
 ```php
 use aspose\slides\Presentation;
@@ -414,9 +459,9 @@ try {
 }
 ```
 
-## **Ορισμός Εφέ Μετάβασης**
+## **Ορισμός Επιπτώσεων Μετάβασης**
 
-Ορισμένες μεταβάσεις εκθέτουν πρόσθετες επιλογές, όπως κατεύθυνση ή αν το εφέ ξεκινά από μια μαύρη οθόνη. Οι διαθέσιμες επιλογές εξαρτώνται από τη μετάβαση που επιλέχθηκε με το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). Ορίστε πρώτα τον τύπο, έπειτα χρησιμοποιήστε το κατάλληλο αντικείμενο μετάβασης από το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
+Κάποιες μεταβάσεις εκθέτουν πρόσθετες επιλογές, όπως κατεύθυνση ή αν η επίδραση ξεκινά από μαύρη οθόνη. Οι διαθέσιμες επιλογές εξαρτώνται από τη μετάβαση που επιλέγεται με το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). Ορίστε πρώτα τον τύπο, μετά χρησιμοποιήστε το κατάλληλο αντικείμενο μετάβασης από το [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
 
 Το παρακάτω παράδειγμα εφαρμόζει μια μετάβαση Cut στην πρώτη διαφάνεια του `input.pptx`. Καλεί το [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) μέσω του [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/) ώστε η μετάβαση να ξεκινά από μαύρη οθόνη.
 
@@ -442,20 +487,20 @@ try {
 }
 ```
 
-## **Συχνές Ερωτήσεις**
+## **ΣΥΧΝΑ ΕΡΩΤΗΜΑΤΑ**
 
 **Μπορώ να ελέγξω την ταχύτητα αναπαραγωγής μιας μετάβασης διαφάνειας;**
 
-Ναι. Προτιμήστε το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) όταν χρειάζεστε ακριβή διάρκεια εφέ σε χιλιοστά του δευτερολέπτου. Χρησιμοποιήστε το [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) όταν μια προκαθορισμένη κατηγορία [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/)—Slow, Medium ή Fast—είναι επαρκής και δεν έχει οριστεί ρητή διάρκεια. Αυτές οι ρυθμίσεις ελέγχουν το εφέ μετάβασης ανεξάρτητα από την καθυστέρηση αυτόματης προώθησης.
+Ναι. Προτιμήστε το [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) όταν χρειάζεστε ακριβή διάρκεια εφέ σε χιλιοσκοπικά. Χρησιμοποιήστε το [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) όταν αρκεί μια προ‑ορισμένη κατηγορία [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) — Slow, Medium ή Fast — και δεν έχει οριστεί ρητή διάρκεια. Αυτές οι ρυθμίσεις ελέγχουν την επίδραση της μετάβασης ανεξάρτητα από την καθυστέρηση αυτόματης προχώρησης.
 
-**Μπορώ να συνδέσω ήχο σε μια μετάβαση και να τον κάνω επανάληψη;**
+**Μπορώ να προσθέσω ήχο σε μια μετάβαση και να τον επαναλαμβάνω;**
 
-Ναι. Εκχωρήστε ενσωματωμένο ήχο με το [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), περάστε το StartSound από την απαρίθμηση [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) στη μέθοδο [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode), και ενεργοποιήστε το [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) με `true`. Ο ήχος επαναλαμβάνεται μέχρι το επόμενο ηχητικό γεγονός στην παρουσίαση.
+Ναι. Ανάθεσε ενσωματωμένο ήχο με το [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), δώσε το StartSound από την απαρίθμηση [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) στο [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode), και ενεργοποίησε το [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) με `true`. Ο ήχος επαναλαμβάνεται μέχρι το επόμενο ηχητικό γεγονός στην παρουσίαση.
 
-**Ποιος είναι ο γρηγορότερος τρόπος να εφαρμόσω την ίδια μετάβαση σε κάθε διαφάνεια;**
+**Ποιος είναι ο γρήγορος τρόπος για να εφαρμόσω την ίδια μετάβαση σε κάθε διαφάνεια;**
 
-Κάντε βρόχο στην συλλογή [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) της παρουσίασης και καλέστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) με την ίδια τιμή για τη μετάβαση κάθε διαφάνειας. Ορίστε τυχόν επιλογές χρονοδίου και εφέ στον ίδιο βρόχο για να διατηρήσετε τη συμπεριφορά συνεπή σε όλες τις διαφάνειες.
+Διέλθετε μέσω της συλλογής [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) της παρουσίασης και καλέστε το [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) με την ίδια τιμή για τη μετάβαση κάθε διαφάνειας. Ορίστε τυχόν χρονικές και εφέ επιλογές στον ίδιο βρόχο για να διατηρήσετε τη συμπεριφορά συνεπή σε όλες τις διαφάνειες.
 
-**Πώς μπορώ να ελέγξω ποια μετάβαση είναι αυτή τη στιγμή ορισμένη σε μια διαφάνεια;**
+**Πώς μπορώ να ελέγξω ποια μετάβαση είναι τρέχουσα σε μια διαφάνεια;**
 
-Καλέστε το [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) στο αποτέλεσμα του [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) της διαφάνειας. Επιστρέφει μια τιμή από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); None σημαίνει ότι δεν έχει εφαρμοστεί κάποιο εφέ μετάβασης.
+Καλέστε το [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) στο αποτέλεσμα του [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) της διαφάνειας. Επιστρέφει μια τιμή από την απαρίθμηση [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); None σημαίνει ότι δεν έχει εφαρμοστεί καμία μετάβαση.

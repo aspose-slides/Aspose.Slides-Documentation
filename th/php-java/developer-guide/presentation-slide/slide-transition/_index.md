@@ -11,21 +11,21 @@ keywords:
 - การเปลี่ยนสไลด์ขั้นสูง
 - การเปลี่ยน Morph
 - ประเภทการเปลี่ยน
-- เอฟเฟกต์การเปลี่ยน
+- เอฟเฟ็กต์การเปลี่ยน
 - PowerPoint
 - OpenDocument
 - การนำเสนอ
 - PHP
 - Aspose.Slides
-description: "ใช้การเปลี่ยนสไลด์, ตั้งค่าการเลื่อนสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ PHP ผ่าน Java."
+description: "ใช้การเปลี่ยนสไลด์ กำหนดการเลื่อนสไลด์อัตโนมัติ และปรับแต่งการเปลี่ยน Morph และเอฟเฟ็กต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ PHP ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-การเปลี่ยนสไลด์ควบคุมวิธีการแสดงสไลด์ระหว่างการแสดงสไลด์โชว์ ด้วย Aspose.Slides สำหรับ PHP ผ่าน Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสไลด์สำหรับแต่ละสไลด์ ตั้งค่าการเลื่อนไปข้างหน้าด้วยการคลิกเมาส์หรือด้วยตัวจับเวลา และปรับตัวเลือกที่เฉพาะเจาะจงต่อเอฟเฟกต์ ตัวอย่างในบทความนี้ใช้ PHP เพื่อประยุกต์ใช้การเปลี่ยนสไลด์ ตั้งค่าระยะเวลาเปลี่ยนอย่างแม่นยำ จัดการการตั้งเวลาสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX
+Slide transitions ควบคุมวิธีที่สไลด์ปรากฏในระหว่างการแสดงสไลด์โชว์ ด้วย Aspose.Slides for PHP via Java คุณสามารถเลือกเอฟเฟ็กต์การเปลี่ยนสไลด์สำหรับแต่ละสไลด์ ตั้งค่าการเลื่อนต่อด้วยการคลิกเมาส์หรือเวลากำหนดเวลา และปรับตัวเลือกเฉพาะของเอฟเฟ็กต์ บทความนี้ใช้ตัวอย่าง PHP เพื่อใช้การเปลี่ยนสไลด์ ตั้งค่าระยะเวลาการเปลี่ยนที่แน่นอน จัดการเวลาของสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าไปยังไฟล์ PPTX
 
 ## **เพิ่มการเปลี่ยนสไลด์**
 
-เพื่อใช้การเปลี่ยนสไลด์ ให้โหลดพรีเซนเทชันด้วยคลาส [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนสไลด์ของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition). ใช้ [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) กับค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) จากนั้นบันทึกพรีเซนเทชัน
+เพื่อใช้การเปลี่ยนสไลด์ ให้โหลดงานนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนสไลด์ของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) ใช้ [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) พร้อมค่าจากการนับจำนวน [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) จากนั้นบันทึกงานนำเสนอ
 
 ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Circle กับสไลด์แรกและการเปลี่ยน Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
@@ -51,9 +51,9 @@ try {
 
 ## **การเปลี่ยน Wheel**
 
-เมธอด [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) ควบคุมจำนวนส่วนรัศมีที่เปิดเผยสไลด์ปลายทาง ใช้ [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Wheel จาก [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), จากนั้นเรียก [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) เพื่อเข้าถึงการตั้งค่า [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/)
+เมธอด [setSpokes](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/#setSpokes) ควบคุมจำนวนส่วนรัศมีที่เผยสไลด์ปลายทาง ใช้ [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Wheel จาก [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) จากนั้นเรียก [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) เพื่อเข้าถึงการตั้งค่า [WheelTransition](https://reference.aspose.com/slides/php-java/aspose.slides/wheeltransition/)
 
-ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่ แต่ละคู่เริ่มต้นด้วยสไลด์สีดำและสิ้นสุดด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์ที่ 2 ใช้ spokes หนึ่งอันและสไลด์ที่ 4 ใช้แปดอัน ทั้งสองการเปลี่ยนใช้ความเร็วช้าเดียวกันที่ตั้งค่าด้วย [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) และระยะเวลาแน่ชัด 8,000 มิลลิวินาทีที่ตั้งค่าด้วย [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration)
+ตัวอย่างสร้างคู่สไลด์ที่เหมือนกันสองคู่ แต่ละคู่เริ่มด้วยสไลด์สีดำและจบด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์ 2 ใช้ศูนย์ 1 เสาและสไลด์ 4 ใช้ศูนย์ 8 ทั้งสองการเปลี่ยนใช้ความเร็วช้าเดียวกัน ซึ่งตั้งค่าด้วย [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) และระยะเวลาที่กำหนดอย่างชัดเจน 8,000 มิลลิวินาที ด้วย [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration)
 
 ```php
 use aspose\slides\BackgroundType;
@@ -103,11 +103,54 @@ try {
 }
 ```
 
-เปิดพรีเซนเทชันที่บันทึกไว้ใน PowerPoint แล้วเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการสแกนทิศทางตามเข็มนาฬิกาเดียว จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 เพื่อดูส่วนรัศมีแปดส่วนเปิดเผยสี่เหลี่ยมเดียวกันพร้อมกัน
+เปิดงานนำเสนอที่บันทึกไว้ใน PowerPoint แล้วเริ่มการแสดงสไลด์ ไปจากสไลด์ 1 ไปยังสไลด์ 2 เพื่อดูการกวาดหนึ่งรอบตามเข็มนาฬิกา จากนั้นไปจากสไลด์ 3 ไปยังสไลด์ 4 เพื่อดูศูนย์รัศมีแปดส่วนเผยสี่เหลี่ยมเดียวกันพร้อมกัน
 
-## **จางผ่านสีดำด้วยการเปลี่ยน Reveal**
+## **ตั้งค่าทิศทาง Flythrough และ Bounce**
 
-ตั้งค่าประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal, แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) บนการตั้งค่า [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/) ตัวอย่างสร้างสไลด์ต้นฉบับสีเทาลมและสไลด์ปลายทางสีฟีโครลา, แล้วทำการโคลนทั้งสอง คู่แต่ละคู่ใช้การเปลี่ยน Reveal ที่ระยะเวลา 2 วินาทีเดียวกัน เพียงคู่ที่สองเท่านั้นที่จางผ่านสีดำ
+บนสไลด์ปลายทาง ให้เรียก [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) ด้วย `TransitionType::Flythrough` ก่อนเรียก [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) เพื่อเข้าถึงการตั้งค่า [FlyThroughTransition](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/) ประเภทที่เลือกจะกำหนดว่าตัวเลือกใดบ้างที่มีให้ใช้ ส่ง `In` หรือ `Out` จาก [TransitionInOutDirectionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitioninoutdirectiontype/) ไปยัง [setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setDirection) เพื่อเลือกทิศทางการเคลื่อนที่ ส่งค่า `true` ไปยัง [setBounce](https://reference.aspose.com/slides/php-java/aspose.slides/flythroughtransition/#setBounce) เพื่อเพิ่มการกระเด้งให้กับการเคลื่อนที่
+
+ตัวอย่างสร้างสไลด์ที่มีสี่เหลี่ยมและสไลด์ที่มีวงกลม แล้วทำสำเนาคู่สไลด์ ทั้งสองการเปลี่ยนใช้ทิศทางเข้าภายในและมีระยะเวลา 2 วินาที เพียงสไลด์ที่สองมีการกระเด้ง
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\TransitionInOutDirectionType;
+use aspose\slides\TransitionType;
+
+$presentation = new Presentation();
+try {
+    $source = $presentation->getSlides()->get_Item(0);
+    $destination = $presentation->getSlides()->addEmptySlide($source->getLayoutSlide());
+    $source->getShapes()->addAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+    $destination->getShapes()->addAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+    $presentation->getSlides()->addClone($source);
+    $destinationWithBounce = $presentation->getSlides()->addClone($destination);
+
+    foreach ([$destination, $destinationWithBounce] as $slide) {
+        $transition = $slide->getSlideShowTransition();
+        $transition->setType(TransitionType::Flythrough);
+        $transition->setDuration(2000);
+
+        $flythrough = $transition->getValue();
+        $flythrough->setDirection(TransitionInOutDirectionType::In);
+        $flythrough->setBounce($slide === $destinationWithBounce);
+    }
+
+    $presentation->save("flythrough.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+เปิด `flythrough.pptx` ใน PowerPoint แล้วกด **F5** เพื่อเริ่มการแสดงสไลด์ ไปจากสไลด์ 1 ไปยังสไลด์ 2 เพื่อดูการเคลื่อนที่โดยไม่มีการกระเด้ง แล้วจากสไลด์ 3 ไปยังสไลด์ 4 เพื่อดูการกระเด้ง รูปภาพสไลด์คงที่จะแสดงเฉพาะรูปร่างที่อยู่ในสภาพนิ่งเท่านั้น
+
+![การแสดง PowerPoint แบบด้านข้างของการเปลี่ยน Flythrough เข้าภายในโดยไม่มีการกระเด้งที่ซ้ายและมีการกระเด้งที่ขวา.](flythrough-bounce.gif)
+
+## **Fade Through Black กับการเปลี่ยน Reveal**
+
+ตั้งค่าประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/#setThroughBlack) บนการตั้งค่า [RevealTransition](https://reference.aspose.com/slides/php-java/aspose.slides/revealtransition/) ตัวอย่างสร้างสไลด์ต้นฉบับสีฟ้าเทาและสไลด์ปลายทางสีปะทุ แล้วทำสำเนาทั้งสอง คู่แต่ละคู่ใช้การเปลี่ยน Reveal ระยะเวลา 2 วินาที เพียงคู่ที่สองจะทำการเฟดผ่านสีดำ
 
 ```php
 use aspose\slides\BackgroundType;
@@ -154,23 +197,23 @@ try {
 }
 ```
 
-เปิดพรีเซนเทชันที่บันทึกไว้ใน PowerPoint แล้วเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูสีเทาลมจางโดยตรงเข้าสีฟีโครลา จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะมืดลงชั่วคราวจนเกือบสีดำก่อนที่สไลด์สีฟีโครลาจะปรากฏ ทั้งสองสไลด์ยังคงสีพื้นหลังเดิม
+เปิดงานนำเสนอที่บันทึกไว้ใน PowerPoint แล้วเริ่มการแสดงสไลด์ ไปจากสไลด์ 1 ไปยังสไลด์ 2 เพื่อดูสีฟ้าเทาเฟดตรงไปยังสีปะทุ จากนั้นไปจากสไลด์ 3 ไปยังสไลด์ 4 หน้าจอจะมืดลงสั้น ๆ ใกล้สีดำก่อนที่สไลด์สีปะทุจะปรากฏ สไลด์ทั้งสองจะคงสีพื้นหลังเดิมของตน
 
-แถวด้านล่างแสดงเฟรมจาก PowerPoint ทุกครึ่งวินาที เปรียบเทียบเฟรมกลางในแต่ละแถวเพื่อดูเอฟเฟกต์
+แถวด้านล่างแสดงเฟรมจาก PowerPoint ทุกครึ่งวินาที ให้เปรียบเทียบเฟรมกลางในแต่ละแถวเพื่อดูเอฟเฟ็กต์
 
-![การเล่น PowerPoint กับการจางผ่านสีดำปิด (บน) และเปิด (ล่าง) ส่วนล่างเท่านั้นที่ผ่านสีดำเกือบเต็ม](reveal-through-black.png)
+![การแสดง PowerPoint ด้วยการ Fade ผ่านสีดำที่ถูกปิด (บน) และเปิด (ล่าง) เฉพาะแถวล่างที่ผ่านสีดำใกล้เคียง.](reveal-through-black.png)
 
 ## **เพิ่มการเปลี่ยนสไลด์ขั้นสูง**
 
-คุณสามารถกำหนดระยะเวลาที่สไลด์แสดงบนหน้าจอและว่าการคลิกเมาส์จะเลื่อนการแสดงสไลด์หรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมนี้:
+คุณสามารถกำหนดระยะเวลาที่สไลด์อยู่บนหน้าจอและว่าการคลิกเมาส์จะเลื่อนการแสดงสไลด์หรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมดังกล่าว:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) อนุญาตให้ผู้ชมกดเมาส์เพื่อเลื่อนสไลด์
-- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เปิดใช้งานการเลื่อนไปอัตโนมัติ
+- [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) ให้ผู้ใช้เลื่อนด้วยการคลิกเมาส์
+- [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เปิดการเลื่อนอัตโนมัติ
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) ระบุความล่าช้าก่อนการเลื่อนอัตโนมัติเป็นมิลลิวินาที
 
-เปิดใช้งานทั้งการคลิกและการเลื่อนตามเวลาที่ตั้งค่าเพื่อให้ผู้ชมสามารถกดคลิกเพื่อเดินหน้าได้หรือรอจนเวลาถึง หากต้องการใช้เฉพาะตัวจับเวลา ให้ส่งค่า `false` ไปยัง [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) ความล่าช้ากำหนดว่าเมื่อไหร่การแสดงสไลด์จะเลื่อนต่อ; ไม่ได้กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนภาพ
+เปิดใช้งานการเลื่อนด้วยคลิกและด้วยเวลาที่กำหนดเพื่อให้ผู้ใช้สามารถเลื่อนได้ด้วยคลิกหรือรอคอยตามเวลาที่ตั้งไว้ หากต้องการใช้เฉพาะตัวจับเวลา ให้ส่งค่า `false` ไปยัง [setAdvanceOnClick](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) ความล่าช้าควบคุมเวลาที่การแสดงสไลด์เดินหน้า; ไม่ได้กำหนดระยะเวลาของเอฟเฟ็กต์การเปลี่ยนที่มองเห็น
 
-ตัวอย่างนี้กำหนดเอฟเฟกต์ต่าง ๆ ให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัติหลังจาก 3, 5 และ 7 วินาทีตามลำดับ โดยสไลด์เหล่านี้ยังสามารถเลื่อนด้วยการคลิกเมาส์ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
+ตัวอย่างนี้กำหนดเอฟเฟ็กต์ที่แตกต่างให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัติหลัง 3, 5, และ 7 วินาที ตามลำดับ การคลิกเมาส์ก็สามารถเลื่อนสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
 
 ```php
 use aspose\slides\Presentation;
@@ -207,9 +250,9 @@ try {
 }
 ```
 
-เพื่อตรวจสอบว่าการเลื่อนตามเวลาถูกเปิดหรือไม่ ให้เรียก [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter) ค่าความล่าช้าที่บันทึกไว้เพียงอย่างเดียวไม่บ่งบอกว่าตัวจับเวลากำลังทำงาน
+เพื่อตรวจสอบว่าการเลื่อนตามเวลาเปิดอยู่หรือไม่ ให้เรียก [getAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getAdvanceAfter) ค่าความล่าช้าที่เก็บไว้เพียงอย่างเดียวไม่ได้บ่งชี้ว่าตัวจับเวลาเปิดอยู่
 
-ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานตัวจับเวลาที่เปิดใช้งานแต่ละอัน และปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีความล่าช้ามากกว่าสองวินาที จากนั้นเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าอัพเดต
+ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานตัวจับเวลาที่เปิดใช้งานแต่ละรายการ แล้วปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีความล่าชุมากกว่าสองวินาที เปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าใหม่
 
 ```php
 use aspose\slides\Presentation;
@@ -237,27 +280,27 @@ try {
 }
 ```
 
-## **ควบคุมการตั้งเวลาเปลี่ยนอย่างแม่นยำ**
+## **ควบคุมเวลาการเปลี่ยนอย่างแม่นยำ**
 
-ใช้ [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) เพื่อระบุความยาวที่แน่นอนของเอฟเฟกต์การเปลี่ยนเป็นมิลลิวินาที เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
+ใช้ [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) เพื่อกำหนดความยาวที่แน่นอนของเอฟเฟ็กต์การเปลี่ยนเป็นมิลลิวินาที เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [SlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/):
 
 | Method | Purpose |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเองเป็นมิลลิวินาที |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | กำหนดความล่าช้าก่อนสไลด์จะเลื่อนอัตโนมัติเป็นมิลลิวินาที ส่งค่า `true` ไปยัง [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เพื่อเปิดใช้งานตัวจับเวลานี้ |
-| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | เลือกหมวดความเร็วที่กำหนดล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/): Slow, Medium หรือ Fast ใช้เมื่อไม่ได้กำหนดระยะเวลาที่แน่นอน |
+| [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) | กำหนดระยะเวลาของเอฟเฟ็กต์การเปลี่ยนเองในมิลลิวินาที |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | กำหนดความล่าช้าก่อนสไลด์เลื่อนอัตโนมัติในมิลลิวินาที ส่งค่า `true` ไปยัง [setAdvanceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เพื่อเปิดใช้งานตัวจับเวลานี้ |
+| [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) : Slow, Medium, หรือ Fast ใช้เมื่อไม่ได้กำหนดระยะเวลาที่ชัดเจน |
 
-[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน; ไม่ได้กำหนดว่ารอบสไลด์จะคงอยู่บนหน้าจอเป็นเวลานานเท่าใด ให้กำหนดความล่าช้าของการเลื่อนอัตโนมัติแยกต่างหาก เมื่อไม่มีการตั้งค่าระยะเวลาที่ชัดเจน Aspose.Slides จะกำหนดระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าของ [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed)
+[setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) ควบคุมเฉพาะเอฟเฟ็กต์การเปลี่ยน; ไม่ได้กำหนดระยะเวลาที่สไลด์คงอยู่บนหน้าจอ กำหนดความล่าช้าการเลื่อนอัตโนมัติแยกต่างหาก หากไม่ได้กำหนดระยะเวลาที่ชัดเจน Aspose.Slides จะคำนวณระยะเวลาเอฟเฟ็กต์จากประเภทการเปลี่ยนและค่าที่ได้จาก [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed)
 
 <!-- visual-explanation:slide-transition:start -->
-[![แถบแยกแสดงระยะเวลาการเปลี่ยน 750 มิลลิวินาทีและการตั้งค่าการเลื่อนอัตโนมัติ 5,000 มิลลิวินาที](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![บาร์แยกแสดงระยะเวลา 750 ms ของการเปลี่ยนและการเลื่อนอัตโนมัติ 5,000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*ตัวอย่างร่วมนี้กำหนดให้แต่ละสไลด์มีการเปลี่ยน Fade 750 มิลลิวินาทีและเปิดใช้งานการเลื่อนอัตโนมัติที่ 5,000 มิลลิวินาทีอย่างแยกกัน ระยะเวลาการเปลี่ยนควบคุมเอฟเฟกต์; การเลื่อนควบคุมเวลาที่จะออกจากสไลด์ แถบเหล่านี้เป็นการตั้งค่าเชิงโครงร่าง ไม่ใช่ไทม์ไลน์รวมที่วัดได้*
+*ตัวอย่างร่วมให้สไลด์แต่ละอันมีการเปลี่ยน Fade 750 ms และเปิดการเลื่อนอัตโนมัติที่ 5,000 ms แยกกัน บาร์เหล่านี้เป็นการตั้งค่าเชิงสเกม ไม่ใช่ไทม์ไลน์ที่วัดจริง*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **ใช้ระยะเวลาเดียวกันกับทุกสไลด์**
 
-เพื่อให้จังหวะสอดคล้องกัน ใช้เอฟเฟกต์และระยะเวลาที่แน่นอนเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx`, เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/), และกำหนดระยะเวลา 750 มิลลิวินาทีให้กับแต่ละการเปลี่ยน อีกทั้งเปิดใช้งานการเลื่อนอัตโนมัติหลังจาก 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยการคลิกเมาส์ แล้วบันทึกผลเป็น PPTX
+เพื่อให้จังหวะสม่ำเสมอ ให้ใช้เอฟเฟ็กต์และระยะเวลาที่แน่นอนเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) แล้วตั้งค่าระยะเวลา 750 มิลลิวินาทีให้กับการเปลี่ยนแต่ละอัน แยกเปิดการเลื่อนอัตโนมัติหลัง 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยคลิกเมาส์ แล้วบันทึกเป็น PPTX
 
 ```php
 use aspose\slides\Presentation;
@@ -272,7 +315,7 @@ try {
         $transition->setType(TransitionType::Fade);
         $transition->setDuration(750);
 
-        // กำหนดการเลื่อนอัตโนมัติอย่างอิสระจากระยะเวลาเอฟเฟกต์
+        // กำหนดการเลื่อนอัตโนมัติโดยอิสระจากระยะเวลาเอฟเฟ็กต์.
         $transition->setAdvanceAfter(true);
         $transition->setAdvanceAfterTime(5000);
         $transition->setAdvanceOnClick(false);
@@ -284,9 +327,9 @@ try {
 }
 ```
 
-### **กำหนดระยะเวลาที่แตกต่างสำหรับสไลด์แต่ละอัน**
+### **ตั้งค่าระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
 
-สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่แตกต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับสไลด์แนะนำส่วน ตัวอย่างนี้ตั้งค่า 500 มิลลิวินาทีให้สไลด์แรกและ 1,200 มิลลิวินาทีให้สไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟ็กต์ที่แตกต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับการแนะนำส่วน ตัวอย่างนี้ตั้งค่า 500 ms ให้กับสไลด์แรกและ 1,200 ms ให้กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```php
 use aspose\slides\Presentation;
@@ -313,15 +356,15 @@ try {
 }
 ```
 
-### **ประสานการเปลี่ยนกับผลลัพธ์แบบเคลื่อนไหว**
+### **ประสานการเปลี่ยนกับผลลัพธ์แบบแอนิเมชัน**
 
-เมื่อต้องเตรียม [animated GIF](/slides/th/php-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/php-java/export-to-html5/), หรือ [video](/slides/th/php-java/convert-powerpoint-to-video/), ให้ตั้งค่าระยะเวลาการเปลี่ยนอย่างแม่นยำก่อนส่งออกเพื่อให้สอดคล้องกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 มิลลิวินาทีระหว่างฉาก และปรับความล่าช้าการเลื่อนของแต่ละสไลด์แยกต่างหากเพื่อให้มีเวลาพูดบรรยายหรือเนื้อหา
+เมื่อต้องเตรียม [animated GIF](/slides/th/php-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/php-java/export-to-html5/), หรือ [video](/slides/th/php-java/convert-powerpoint-to-video/), ตั้งค่าระยะเวลาการเปลี่ยนอย่างแม่นยำก่อนส่งออกเพื่อให้สอดคล้องกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การเฟด 600 ms ระหว่างฉาก และปรับความล่าช้าการเลื่อนของแต่ละสไลด์แยกกันเพื่อให้มีเวลาสำหรับการบรรยายหรือเนื้อหา
 
-สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 มิลลิวินาทีเท่ากับ 18 เฟรมที่ 30 เฟรมต่อวินาที ใน HTML5 ให้เปิดการเปลี่ยนแบบเคลื่อนไหวในตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาในรูปแบบการส่งออกที่เลือกและแสดงตัวอย่างผลลัพธ์เพื่อยืนยันการซิงโครไนซ์
+สำหรับ GIF และวิดีโอ ควรประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟ็กต์: 600 ms ตรงกับ 18 เฟรมที่ 30 fps ใน HTML5 ให้เปิดการเปลี่ยนแบบแอนิเมชันในการตั้งค่าการส่งออก ตรวจสอบว่าประเภทไฟล์ส่งออกที่เลือกสนับสนุนเอฟเฟ็กต์และตัวเลือกเวลา และตรวจสอบผลลัพธ์เพื่อยืนยันความสอดคล้อง
 
-### **อ่านระยะเวลาการเปลี่ยนที่มีอยู่**
+### **อ่านระยะเวลาเปลี่ยนที่มีอยู่**
 
-เรียก [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) ก่อนแก้ไขการเปลี่ยนเพื่อกำหนดว่ามีค่าระยะเวลาที่ชัดเจนถูกจัดเก็บหรือไม่ ค่า `-1` หมายถึงไม่มีการตั้งค่าระยะเวลาที่ชัดเจน; ค่าที่เป็นจำนวนเต็มบวกหรือศูนย์ระบุระยะเวลาที่จัดเก็บเป็นมิลลิวินาที ค่าที่ไม่ได้ตั้งค่านี้ไม่ใช่ระยะเวลาการเล่นที่คำนวนได้: Aspose.Slides จะใช้ประเภทการเปลี่ยนและค่าของ [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) เพื่อกำหนดระยะเวลานั้น การตั้งค่าชนิดการเปลี่ยนอาจทำให้ระยะเวลาเริ่มต้นได้ ดังนั้นควรตรวจสอบการตั้งค่าเดิมก่อน
+เรียก [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getDuration) ก่อนแก้ไขการเปลี่ยนเพื่อดูว่ามีค่าที่กำหนดไว้หรือไม่ ค่า `-1` หมายถึงไม่มีการกำหนดระยะเวลาเฉพาะ; ค่าที่ไม่เป็นลบแสดงระยะเวลาที่เก็บไว้ในมิลลิวินาที ค่าที่ไม่ได้ตั้งนี้ไม่ใช่ระยะเวลาการเล่นที่คำนวณ: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่า [getSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getSpeed) เพื่อคำนวณระยะเวลานั้น การตั้งค่าประเภทการเปลี่ยนอาจกำหนดค่าเริ่มต้นของระยะเวลา ดังนั้นตรวจสอบการตั้งค่าเดิมก่อน
 
 ```php
 use aspose\slides\Presentation;
@@ -346,9 +389,9 @@ try {
 
 ## **การเปลี่ยน Morph**
 
-การเปลี่ยน Morph ทำให้วัตถุระหว่างสไลด์ต่อเนื่องแอนิเมชั่น เพื่อสร้างเอฟเฟกต์ Morph แบบง่าย ให้โคลนสไลด์, ย้ายหรือปรับขนาดวัตถุบนสไลด์โคลน, แล้วใส่การเปลี่ยน Morph กับสไลด์ที่สอง วิธีนี้จะทำให้วัตถุตรงกันที่ต้องแอนิเมชั่นระหว่างสถานะเดิมและสถานะที่แก้ไข
+การเปลี่ยน Morph ทำแอนิเมชันการเปลี่ยนแปลงระหว่างวัตถุบนสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟ็กต์ Morph ง่าย ๆ ให้ทำสำเนาสไลด์ ย้ายหรือปรับขนาดวัตถุบนสำเนา แล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง จะทำให้วัตถุที่ตรงกันถูกแอนิเมชันจากสภาพเดิมไปสภาพใหม่
 
-ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ, โคลนสไลด์, แล้วเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสไลด์โคลน จากนั้นเลือก Morph จาก enumeration [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกไว้ในโปรแกรมดูพรีเซนเทชันที่สนับสนุน Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
+ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ ทำสำเนาสไลด์และเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสำเนา จากนั้นเลือก Morph จากการนับจำนวน [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกไว้ในโปรแกรมชมงานนำเสนอที่รองรับ Morph เพื่อดูเอฟเฟ็กต์ระหว่างการแสดงสไลด์
 
 ```php
 use aspose\slides\Presentation;
@@ -379,15 +422,15 @@ try {
 
 ## **ประเภทการเปลี่ยน Morph**
 
-enumeration [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) ควบคุมว่าการจับคู่และแอนิเมชั่นเนื้อหาอย่างไร:
+การนับจำนวน [TransitionMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และแอนิเมตเนื้อหา:
 
-- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) ถือแต่ละรูปทรงเป็นวัตถุหนึ่งทั้งหมด
-- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) ทำแอนิเมชั่นข้อความโดยจับคู่คำที่เป็นไปได้
-- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) ทำแอนิเมชั่นข้อความโดยจับคู่อักขระที่เป็นไปได้
+- [ByObject](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByObject) ปฏิบัติเช่นรูปทรงแต่ละอันเป็นวัตถุเดียว
+- [ByWord](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByWord) แอนิเมตข้อความโดยจับคู่คำหากเป็นไปได้
+- [ByChar](https://reference.aspose.com/slides/php-java/aspose.slides/transitionmorphtype/#ByChar) แอนิเมตข้อความโดยจับคู่อักขระหากเป็นไปได้
 
-ใช้ [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue). ค่าที่ได้จะเป็นอ็อบเจ็กต์ [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) เลือกโหมดการจับคู่
+ใช้ [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue) ค่าเหล่านั้นจะให้วัตถุ [MorphTransition](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/php-java/aspose.slides/morphtransition/#setMorphType) เลือกโหมดการจับคู่
 
-ตัวอย่างนี้เปิดพรีเซนเทชันที่สร้างในส่วนก่อนหน้าและตั้งค่าสไลด์ที่สองให้ใช้แอนิเมชั่น Morph แบบตามคำ
+ตัวอย่างนี้เปิดงานนำเสนอที่สร้างในส่วนก่อนหน้าและกำหนดสไลด์ที่สองให้ใช้แอนิเมชัน Morph ตามคำ
 
 ```php
 use aspose\slides\Presentation;
@@ -416,11 +459,11 @@ try {
 }
 ```
 
-## **ตั้งค่าเอฟเฟกต์การเปลี่ยน**
+## **ตั้งค่าผลกระทบการเปลี่ยน**
 
-บางการเปลี่ยนเผยตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์จะเริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType). ตั้งค่าชนิดก่อน, แล้วใช้วัตถุการเปลี่ยนที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue).
+บางการเปลี่ยนเปิดตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟ็กต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) ตั้งค่าประเภทก่อน แล้วใช้วัตถุกลุ่มการเปลี่ยนที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getValue)
 
-ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx`. มันเรียก [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) ผ่าน [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
+ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` เรียก [setFromBlack](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/#setFromBlack) ผ่าน [OptionalBlackTransition](https://reference.aspose.com/slides/php-java/aspose.slides/optionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
 
 ```php
 use aspose\slides\Presentation;
@@ -444,20 +487,20 @@ try {
 }
 ```
 
-## **คำถามที่พบบ่อย**
+## **FAQ**
 
-**ฉันสามารถควบคุมความเร็วการเล่นของการเปลี่ยนสไลด์ได้หรือไม่?**
+**ฉันสามารถควบคุมความเร็วการเล่นของการเปลี่ยนสไลด์ได้ไหม?**
 
-ใช่. ให้ใช้ [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แน่นอนเป็นมิลลิวินาที ใช้ [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) เมื่อหมวดความเร็วที่กำหนดล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) — Slow, Medium หรือ Fast — พอใ
+ได้. แนะนำให้ใช้ [setDuration](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setDuration) เมื่อคุณต้องการระยะเวลาเอฟเฟ็กต์ที่แน่นอนเป็นมิลลิวินาที ใช้ [setSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSpeed) เมื่อต้องการใช้หมวดความเร็วที่กำหนดไว้ล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/php-java/aspose.slides/transitionspeed/) (Slow, Medium, หรือ Fast) และไม่ได้กำหนดระยะเวลาที่ชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟ็กต์การเปลี่ยนโดยอิสระจากความล่าช้าการเลื่อนอัตโนมัติ
 
-**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้วนซ้ำได้หรือไม่?**
+**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้ลูปได้ไหม?**
 
-ใช่. กำหนดเสียงฝังด้วย [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound), ส่งค่า StartSound จาก enumeration [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) ไปยัง [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode), แล้วเปิด [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) ด้วย `true`. เสียงจะวนซ้ำจนกว่าจะมีเหตุการณ์เสียงต่อไปในการแสดงสไลด์
+ได้. ทำการกำหนดเสียงฝังด้วย [setSound](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSound) ส่งค่า `StartSound` จากการนับจำนวน [TransitionSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/transitionsoundmode/) ไปยัง [setSoundMode](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundMode) และเปิด [setSoundLoop](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setSoundLoop) ด้วย `true` เสียงจะลูปจนกว่าจะมีเหตุการณ์เสียงถัดไปในการแสดงสไลด์
 
 **วิธีที่เร็วที่สุดในการใช้การเปลี่ยนเดียวกันกับทุกสไลด์คืออะไร?**
 
-วนลูปผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) ของพรีเซนเทชันและเรียก [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) ด้วยค่เดียวกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟกต์ในลูปเดียวเพื่อให้พฤติกรรมสอดคล้องกันทุกสไลด์
+วนลูปผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides) ของงานนำเสนอและเรียก [setType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#setType) ด้วยค่าเดียวกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟ็กต์ในลูปเดียวกันเพื่อให้พฤติกรรมสม่ำเสมอในทุกสไลด์
 
-**ฉันจะตรวจสอบการเปลี่ยนที่ตั้งอยู่ในสไลด์ปัจจุบันได้อย่างไร?**
+**ฉันจะตรวจสอบว่าการเปลี่ยนใดตั้งอยู่บนสไลด์ปัจจุบันได้อย่างไร?**
 
-เรียก [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) บนผลลัพธ์ของ [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์ นั้น มันจะคืนค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/); ค่า None หมายถึงไม่มีการใช้เอฟเฟกต์การเปลี่ยนใด ๆ
+เรียก [getType](https://reference.aspose.com/slides/php-java/aspose.slides/slideshowtransition/#getType) บนผลลัพธ์ของ [getSlideShowTransition](https://reference.aspose.com/slides/php-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์ จะคืนค่าจากการนับจำนวน [TransitionType](https://reference.aspose.com/slides/php-java/aspose.slides/transitiontype/) ; None หมายถึงไม่มีการใช้เอฟเฟ็กต์การเปลี่ยน.

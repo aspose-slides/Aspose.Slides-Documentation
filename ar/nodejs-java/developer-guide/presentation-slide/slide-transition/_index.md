@@ -18,17 +18,17 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "قم بتطبيق انتقالات الشرائح، وتكوين التقدم التلقائي للشرائح، وتخصيص انتقال Morph وتأثيرات الانتقال الأخرى باستخدام Aspose.Slides لـ Node.js عبر Java."
+description: "تطبيق انتقالات الشرائح، تكوين التقدم التلقائي للشرائح، وتخصيص انتقال Morph وغيرها من تأثيرات الانتقال باستخدام Aspose.Slides للـ Node.js عبر Java."
 ---
 ## **نظرة عامة**
 
-تتحكم انتقالات الشرائح في طريقة ظهور الشرائح أثناء عرض الشرائح. باستخدام Aspose.Slides لـ Node.js عبر Java، يمكنك اختيار تأثير انتقال لكل شريحة، وتكوين التقدم بالنقر بالماوس أو المؤقت، وضبط الخيارات الخاصة بكل تأثير. يستخدم هذا المقال أمثلة JavaScript لتطبيق الانتقالات، وتحديد مدة الانتقال بدقة، وإدارة توقيت الشريحة، وإنشاء انتقال Morph بين شريحتين. تُظهر الأمثلة أيضًا كيفية حفظ الإعدادات في ملف PPTX.
+تتحكم انتقالات الشرائح في كيفية ظهور الشرائح أثناء عرض الشرائح. باستخدام Aspose.Slides للـ Node.js عبر Java، يمكنك اختيار تأثير انتقال لكل شريحة، وتكوين التقدم عبر نقرة الفأرة أو المؤقت، وضبط الخيارات الخاصة بالتأثير. يستخدم هذا المقال أمثلة JavaScript لتطبيق الانتقالات، وتعيين مدد الانتقال الدقيقة، وإدارة توقيت الشرائح، وإنشاء انتقال Morph بين شريحتين. تُظهر الأمثلة أيضًا كيفية حفظ الإعدادات إلى ملف PPTX.
 
-## **إضافة انتقال الشريحة**
+## **إضافة انتقال شريحة**
 
-لتطبيق انتقال، قم بتحميل عرض تقديمي باستخدام الفئة [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) والوصول إلى إعدادات انتقال الشريحة عبر [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition). استخدم [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) مع قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) ثم احفظ العرض التقديمي.
+لتطبيق انتقال، قم بتحميل عرض تقديمي باستخدام الفئة [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) وادخل إلى إعدادات انتقال الشريحة عبر [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition). استخدم [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) مع قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) ، ثم احفظ العرض التقديمي.
 
-المثال التالي يطبق انتقال Circle على الشريحة الأولى وانتقال Comb على الشريحة الثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
+تطبق المثال التالي انتقال Circle على الشريحة الأولى وانتقال Comb على الشريحة الثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -50,9 +50,9 @@ try {
 
 ## **انتقال العجلة**
 
-طريقة [setSpokes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/#setSpokes) الخاصة بـ [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/) تتحكم في عدد القطاعات الشعاعية التي تكشف الشريحة الهدف. اضبط نوع انتقال الشريحة إلى Wheel من خلال [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) باستخدام [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) قبل الوصول إلى [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue) كـ [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/).
+تتحكم طريقة [setSpokes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/#setSpokes) في فئة [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/) في عدد القطاعات الشعاعية التي تكشف الشريحة الوجهة. اضبط نوع انتقال الشريحة إلى Wheel من [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) باستخدام [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) قبل الوصول إلى [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue) كـ [WheelTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/wheeltransition/).
 
-هذا المثال ينشئ زوجين متطابقين من الشرائح: شريحة سوداء تليها شريحة بها مستطيل ذهبي. الشرائح الهدف تستخدم عدد الأشعة 1 و 8، مع ضبط السرعة نفسها عبر [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) ومدة صريحة قدرها 8,000 مللي ثانية من خلال [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) لجعل الفرق سهل الملاحظة.
+ينشئ هذا المثال زوجين متطابقين من الشرائح: شريحة سوداء تليها شريحة ذات مستطيل ذهبي. تستخدم الشرائح الوجهة عدد أسنان 1 و8، مع ضبط السرعة نفسها عبر [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) ومدة صريحة قدرها 8000 مللي ثانية عبر [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) لتسهيل ملاحظة الفرق.
 
 ```javascript
 const java = require("java");
@@ -96,11 +96,50 @@ try {
 }
 ```
 
-افتح العرض الناتج في PowerPoint وشغّل عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2، ثم من الشريحة 3 إلى الشريحة 4. في تشغيل PowerPoint، عدد الأشعة المؤكد 1 يكشف الشريحة بعملية دوران واحدة مع عقارب الساعة؛ وعدد الأشعة المؤكد 8 يكشفها عبر ثمان قطاعات شعاعية في آن واحد. محتوى الوجهة وتوقيت الانتقال متطابقان، لذا الفرق هو عدد قطاعات الكشف.
+افتح العرض التقديمي الناتج في PowerPoint وشغّل عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2، ثم من الشريحة 3 إلى الشريحة 4. في تشغيل PowerPoint، عدد الأسنان المؤكد 1 يكشف الشريحة بلفة واحدة مع اتجاه عقارب الساعة؛ وعدد الأسنان 8 يكشفها عبر ثماني قطاعات شعاعية في آن واحد. محتوى الوجهة وتوقيت الانتقال متطابقان، لذا الفرق هو عدد قطاعات الكشف.
+
+## **تعيين اتجاه Flythrough والارتداد**
+
+في الشريحة الوجهة، استدعِ [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) مع `slides.TransitionType.Flythrough` قبل استخدام [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue) للوصول إلى إعدادات [FlyThroughTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/flythroughtransition/). يحدد النوع المختار الإعدادات المتاحة. مرّر `In` أو `Out` من [TransitionInOutDirectionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitioninoutdirectiontype/) إلى [setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/flythroughtransition/#setDirection) لاختيار اتجاه الحركة. مرّر `true` إلى [setBounce](https://reference.aspose.com/slides/nodejs-java/aspose.slides/flythroughtransition/#setBounce) لإضافة ارتداد إلى الحركة.
+
+ينشئ المثال شريحة تحتوي على مستطيل وشريحة أخرى تحتوي على دائرة، ثم ينسخ الزوج. يستخدم كلا الانتقالين الاتجاه الداخلي وتستغرقان ثانيتين. فقط الثانية تحتوي على ارتداد.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+
+const presentation = new slides.Presentation();
+try {
+    const source = presentation.getSlides().get_Item(0);
+    const destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(slides.ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(slides.ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    const destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (const slide of [destination, destinationWithBounce]) {
+        const transition = slide.getSlideShowTransition();
+        transition.setType(slides.TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        const flythrough = transition.getValue();
+        flythrough.setDirection(slides.TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide === destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+افتح `flythrough.pptx` في PowerPoint واضغط **F5** لبدء عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لرؤية الحركة بدون ارتداد، ثم من الشريحة 3 إلى الشريحة 4 لرؤيتها مع ارتداد. تُظهر صور الشرائح الثابتة الأشكال فقط في وضع السكون.
+
+![تشغيل PowerPoint جنبًا إلى جنب للانتقال Flythrough الداخلي بدون ارتداد على اليسار ومع ارتداد على اليمين.](flythrough-bounce.gif)
 
 ## **تلاشي عبر الأسود باستخدام انتقال Reveal**
 
-اضبط نوع انتقال الشريحة الوجهة إلى Reveal، ثم استدعِ [setThroughBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/#setThroughBlack) على إعدادات [RevealTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/). هذا المثال ينشئ شريحة مصدر بلون الفيروز وشريحة وجهة باللون المرجاني، ثم يستنسخهما. كل زوج يستخدم نفس انتقال Reveal لمدة ثانيتين. فقط الزوج الثاني يطبق التلاشي عبر الأسود.
+اضبط نوع انتقال الشريحة الوجهة إلى Reveal، ثم استدعِ [setThroughBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/#setThroughBlack) على إعدادات [RevealTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/revealtransition/). ينشئ هذا المثال شريحة مصدر باللون الفيروزي وشريحة وجهة باللون المرجاني، ثم ينسخ كلاهما. كل زوج يستخدم نفس انتقال Reveal لمدة ثانيتين. فقط الزوج الثاني يتلاشى عبر الأسود.
 
 ```javascript
 const java = require("java");
@@ -144,23 +183,22 @@ try {
 }
 ```
 
-افتح العرض المحفوظ في PowerPoint وابدأ عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لترى الفيروز يتلاشى مباشرة إلى المرجاني. ثم انتقل من الشريحة 3 إلى الشريحة 4. الشاشة تغتم briefly لتقترب من الأسود قبل ظهور شريحة المرجاني. كلا الشريحتين تحافظان على ألوان الخلفية الأصلية.
+افتح العرض التقديمي المحفوظ في PowerPoint وابدأ عرض الشرائح. انتقل من الشريحة 1 إلى الشريحة 2 لرؤية الفيروزي يتلاشى مباشرة إلى المرجاني. ثم انتقل من الشريحة 3 إلى الشريحة 4. تُظلم الشاشة مؤقتًا لتصبح شبه سوداء قبل ظهور شريحة المرجاني. تحتفظ كلتا الشريحتين بألوان الخلفية الأصلية.
 
-الصفوف أدناه تُظهر إطارات من PowerPoint بفواصل نصف ثانية. قارن الإطار الأوسط في كل صف لرؤية التأثير.
+تعرض الصفوف أدناه إطارات من PowerPoint بفواصل نصف ثانية. قارن الإطار الأوسط في كل صف لرؤية التأثير.
 
-![تشغيل PowerPoint مع تعطيل التلاشي عبر الأسود (أعلى) وتمكينه (أسفل). الصف الأسفل فقط يمر عبر الأسود تقريبًا.](reveal-through-black.png)
+![تشغيل PowerPoint مع إلغاء تمكين التلاشي عبر الأسود (الأعلى) وتمكينه (الأسفل). فقط الصف الأسفل يمر عبر شبه أسود.](reveal-through-black.png)
 
 ## **إضافة انتقال شريحة متقدم**
 
-يمكنك تكوين مدة بقاء الشريحة على الشاشة وما إذا كان النقر بالماوس يقدّم عرض الشرائح. الطرق التالية تتحكم في هذا السلوك:
-
-- [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) يسمح للمشاهد بالتقدم بالنقر بالماوس.
+يمكنك تكوين مدة بقاء الشريحة على الشاشة وما إذا كانت نقرة الفأرة تتقدم بعرض الشرائح. تتحكم الطرق التالية في هذا السلوك:
+- [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) يسمح للمشاهد بالتقدم عبر نقرة الفأرة.
 - [setAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfter) يفعّل التقدم التلقائي.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) يحدد التأخير قبل التقدم التلقائي، بالمللي ثانية.
 
-فعّل كل من التقدم بالنقر والتقدم المؤقت للسماح للمشاهد بالانتقال بالنقر أو الانتظار للمؤقت. لاستخدام المؤقت فقط، مرّر `false` إلى [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). يتحكم التأخير في موعد تقدم عرض الشرائح؛ ولا يحدد مدة تأثير الانتقال البصري.
+فعّل كل من النقر والتقدم الزمني للسماح للمشاهد بالمتابعة بنقرة أو الانتظار للمؤقت. لاستخدام المؤقت فقط، مرّر `false` إلى [setAdvanceOnClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). يتحكم التأخير في وقت تقدم عرض الشرائح؛ لا يضبط مدة تأثير الانتقال البصري.
 
-هذا المثال يعيّن تأثيرات مختلفة للشرائح الثلاث الأولى ويفعّل التقدم التلقائي بعد 3 و5 و7 ثوانٍ على التوالي. يمكن للنقرات بالماوس أيضًا تقدم هذه الشرائح. استخدم ملف `input.pptx` يحتوي على ثلاث شرائح على الأقل.
+يعين هذا المثال تأثيرات مختلفة للشرائح الثلاث الأولى ويفعل التقدم التلقائي بعد 3، 5، و7 ثوانٍ على التوالي. يمكن للنقرات الفأرة أيضًا تقدّم هذه الشرائح. استخدم ملف `input.pptx` يحتوي على ثلاث شرائح على الأقل.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -195,9 +233,9 @@ try {
 }
 ```
 
-للتحقق مما إذا كان التقدم المؤقت مفعّلاً، استدعِ [getAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getAdvanceAfter). التخزين المتأخر وحده لا يدل على أن المؤقت نشط.
+للتحقق مما إذا كان التقدم الزمني مفعَّلًا، استدعِ [getAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getAdvanceAfter). مجرد وجود تأخير مخزن لا يدل على أن المؤقت نشط.
 
-المثال التالي يفتح الملف المحفوظ أعلاه، يبلغ عن كل مؤقت مفعّل، ويعطل التقدم التلقائي للشرائح التي لديها تأخير أعلى من ثانيتين. يفعّل النقر بالماوس لتلك الشرائح ويحفظ الإعدادات المحدَّثة.
+يفتح المثال التالي الملف المحفوظ أعلاه، ويبلغ عن كل مؤقت مفعَّل، ويعطل التقدم التلقائي للشرائح التي لديها تأخير أكثر من ثانيتين. يفعّل نقرات الفأرة لتلك الشرائح ويحفظ الإعدادات المحدثة.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -224,27 +262,25 @@ try {
 }
 ```
 
-## **التحكم في توقيت الانتقال بدقة**
+## **التحكم بدقة في توقيت الانتقال**
 
-استخدم [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) لتحديد الطول الدقيق لتأثير الانتقال بالمللي ثانية. طريقة [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) للشرائح تكشف هذه الإعدادات عبر [SlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/):
+استخدم [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) لتحديد الطول الدقيق لتأثير الانتقال بالمللي ثانية. تُظهر طريقة الشريحة [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) هذه الإعدادات عبر [SlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/):
 
-| Method | Purpose |
+| الطريقة | الغرض |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) | يحدد مدة تأثير الانتقال نفسه، بالمللي ثانية. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | يحدد التأخير قبل تقدم الشريحة تلقائيًا، بالمللي ثانية. مرّر `true` إلى [setAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfter) لتفعيل هذا المؤقت. |
-| [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) | يختار فئة سرعة معرفة مسبقًا من [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/): Slow أو Medium أو Fast. يُستخدم عندما لا يتم تحديد مدة دقيقة. |
+| [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) | يضبط مدة تأثير الانتقال نفسه، بالمللي ثانية. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | يضبط التأخير قبل تقدم الشريحة تلقائيًا، بالمللي ثانية. مرّر `true` إلى [setAdvanceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setAdvanceAfter) لتفعيل هذا المؤقت. |
+| [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) | يختار فئة سرعة معرفة مسبقًا من [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/): Slow، Medium، أو Fast. تُستخدم عندما لا يتم تحديد مدة دقيقة. |
 
-[setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) يتحكم فقط في تأثير الانتقال؛ ولا يحدد مدة بقاء الشريحة مرئية. قم بتكوين تأخير التقدم التلقائي بشكل منفصل. عندما لا يتم تحديد مدة صريحة، تقوم Aspose.Slides بتحديد مدة التأثير بناءً على نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed).
+[setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) يتحكم فقط في تأثير الانتقال؛ لا يحدد مدة بقاء الشريحة مرئية. اضبط تأخير التقدم التلقائي بشكل منفصل. عندما لا تُحدَّد مدة صريحة، يحدد Aspose.Slides مدة التأثير بناءً على نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed).
 
-<!-- visual-explanation:slide-transition:start -->
 [![أشرطة منفصلة تحدد مدة الانتقال 750 مللي ثانية وإعداد التقدم التلقائي 5,000 مللي ثانية.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*المثال المشترك يمنح كل شريحة انتقال Fade مدته 750 مللي ثانية ويفعل التقدم التلقائي بشكل منفصل عند 5,000 مللي ثانية. مدة الانتقال تتحكم في التأثير؛ والتقدم يتحكم في متى تُترك الشريحة. هذه الأشرطة هي إعدادات تخطيطية، ليست مخططًا زمنيًا مُقاسًا مجمعًا.*
-<!-- visual-explanation:slide-transition:end -->
+*يعطي المثال المشترك كل شريحة انتقال Fade لمدة 750 مللي ثانية ويفعل التقدم التلقائي بشكل منفصل عند 5,000 مللي ثانية. تتحكم مدة الانتقال في التأثير؛ والتحكم في التقدم يحدد وقت مغادرة الشريحة. هذه الأشرطة تمثل إعدادات تخطيطية، ليست زمنًا مقيسًا مدمجًا.*
 
 ### **تطبيق نفس المدة على كل شريحة**
 
-لتحقيق وتيرة ثابتة، طبق نفس التأثير والمدة الدقيقة على كل شريحة. هذا المثال يحمل `input.pptx`، يختار Fade من [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/)، ويعطي كل انتقال مدة 750 مللي ثانية. يفعل التقدم التلقائي بعد 5,000 مللي ثانية ويعطل التقدم بالنقر بالماوس، ثم يحفظ النتيجة كملف PPTX.
+للحصول على وتيرة متسقة، طبق نفس التأثير والمدة الدقيقة على كل شريحة. يحمل هذا المثال `input.pptx`، يختار Fade من [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/)، ويعطي كل انتقال مدة 750 مللي ثانية. يفعّل التقدم التلقائي بشكل منفصل بعد 5,000 مللي ثانية ويعطل التقدم عبر نقرة الفأرة، ثم يحفظ النتيجة كملف PPTX.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -269,9 +305,9 @@ try {
 }
 ```
 
-### **تحديد مدد مختلفة للشرائح الفردية**
+### **تعيين مدد مختلفة للشرائح الفردية**
 
-يمكن للشرائح المختلفة استخدام مدد تأثير مختلفة. على سبيل المثال، استخدم انتقالًا قصيرًا لشريحة العنوان وانتقالًا أطول لمقدمة القسم. هذا المثال يحدد 500 مللي ثانية للشرحة الأولى و1,200 مللي ثانية للثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
+يمكن للشرائح المختلفة استخدام مدد تأثير مختلفة. على سبيل المثال، استخدم انتقالًا قصيرًا لشريحة العنوان وانتقالًا أطول لمقدمة القسم. يحدد هذا المثال 500 مللي ثانية للشريحة الأولى و1,200 مللي ثانية للشريحة الثانية. استخدم ملف `input.pptx` يحتوي على شريحتين على الأقل.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -298,13 +334,11 @@ try {
 
 ### **تنسيق الانتقالات مع المخرجات المتحركة**
 
-عند إعداد [GIF متحرك](/slides/ar/nodejs-java/convert-powerpoint-to-animated-gif/)، [عرض تقديمي HTML5](/slides/ar/nodejs-java/export-to-html5/)، أو [فيديو](/slides/ar/nodejs-java/convert-powerpoint-to-video/)، اضبط مدد الانتقالات بدقة قبل التصدير لتتناسب مع الوتيرة المقصودة. على سبيل المثال، استخدم تلاشيًا مدته 600 مللي ثانية بين المشاهد، وعدّل تأخير تقدم كل شريحة بشكل منفصل لإتاحة الوقت للسرد أو المحتوى الخاص بها.
+عند إعداد [GIF متحرك](/slides/ar/nodejs-java/convert-powerpoint-to-animated-gif/)، [عرض تقديمي HTML5](/slides/ar/nodejs-java/export-to-html5/)، أو [فيديو](/slides/ar/nodejs-java/convert-powerpoint-to-video/)، ضع مدد انتقال دقيقة قبل التصدير لتتناسب مع الوتيرة المطلوبة. على سبيل المثال، استخدم تلاشيًا مدته 600 مللي ثانية بين المشاهد، واضبط تأخير تقدم كل شريحة بشكل منفصل لتوفير الوقت للسرد أو المحتوى الخاص بها. بالنسبة إلى GIF والفيديو، نسق معدل الإطارات الناتج مع مدة التأثير: 600 مللي ثانية تعادل 18 إطارًا عند 30 إطارًا في الثانية. في HTML5، فعّل الانتقالات المتحركة في إعدادات التصدير. تحقق من التأثيرات وخيارات التوقيت المدعومة في تنسيق التصدير المختار، واعرض المخرجات مسبقًا للتأكد من التزامن.
 
-في GIF والفيديو، نسق معدل الإطارات الناتج مع مدة التأثير: 600 مللي ثانية تعادل 18 إطارًا عند 30 إطارًا في الثانية. في HTML5، فعّل الانتقالات المتحركة في إعدادات التصدير. تحقق من التأثيرات وخيارات التوقيت المدعومة في تنسيق التصدير المختار، واستعرض المخرج لتأكيد التزامن.
+### **قراءة مدة الانتقال الموجودة**
 
-### **قراءة مدة انتقال موجودة**
-
-استدعِ [getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getDuration) قبل تعديل الانتقال لتحديد ما إذا كانت قيمة صريحة مخزّنة. القيمة `-1` تعني عدم تعيين مدة صريحة؛ والقيمة غير السالبة تحدد المدة المخزنة بالمللي ثانية. القيمة غير المعينة ليست مدة التشغيل المحسوبة: تستخدم Aspose.Slides نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed) لتحديد تلك المدة. ضبط نوع الانتقال يمكن أن يهيء مدة، لذا افحص الإعدادات الأصلية أولاً.
+استدعِ [getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getDuration) قبل تعديل الانتقال لتحديد ما إذا كانت قيمة صريحة مخزنة. القيمة `-1` تعني عدم تعيين مدة صريحة؛ والقيمة غير السالبة تحدد المدة المخزنة بالمللي ثانية. القيمة غير المعيَّنة ليست مدة التشغيل المحسوبة: يستخدم Aspose.Slides نوع الانتقال وقيمة [getSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getSpeed) لتحديد تلك المدة. قد يinitialise الضبط نوع الانتقال مدة، لذا افحص الإعدادات الأصلية أولاً.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -329,9 +363,9 @@ try {
 
 ## **انتقال Morph**
 
-انتقال Morph يحمُّل التغييرات بين الكائنات في الشرائح المتتابعة. لإنشاء تأثير Morph بسيط، استنسخ شريحة، انقل أو غيّر حجم كائن على النسخة، ثم طبّق انتقال Morph على الشريحة الثانية. يمنح ذلك الانتقال الكائنات المتطابقة لتتحرك بين حالتها الأصلية والمعدّلة.
+يقوم انتقال Morph بتحريك التغييرات بين الكائنات في الشرائح المتتالية. لإنشاء تأثير Morph بسيط، انسخ شريحة، حرّك أو غيّر حجم كائن على النسخة، ثم طبّق انتقال Morph على الشريحة الثانية. يسمح ذلك للانتقال بتحريك الكائنات المطابقة بين حالتها الأصلية والمعدّلة.
 
-المثال التالي ينشئ شريحة فيها مستطيل نصي، يستنسخ الشريحة، ويغيّر موقع وحجم المستطيل في النسخة. ثم يختار Morph من تعداد [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) للشريحة الثانية. افتح الملف المحفوظ في عارض عروض يدعم Morph لرؤية التأثير أثناء عرض الشرائح.
+ينشئ المثال التالي شريحة تحتوي على مستطيل نصي، ينسخ الشريحة، ويغيّر موضع وحجم المستطيل على النسخة. ثم يختار Morph من تعداد [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/) للشريحة الثانية. افتح الملف المحفوظ في عارض عروض يدعم Morph لرؤية التأثير أثناء عرض الشرائح.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -359,15 +393,12 @@ try {
 
 ## **أنواع انتقال Morph**
 
-تعداد [TransitionMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/) يتحكم في طريقة مطابقة وتحريك المحتوى بواسطة Morph:
+يتحكم تعداد [TransitionMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/) في طريقة مطابقة وتحريك المحتوى بواسطة Morph:
+- [ByObject](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByObject) يعتبر كل شكل ككائن كامل.
+- [ByWord](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByWord) يحرك النص بمطابقة الكلمات حيثما كان ذلك ممكنًا.
+- [ByChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByChar) يحرك النص بمطابقة الأحرف حيثما كان ذلك ممكنًا.
 
-- [ByObject](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByObject) يعامل كل شكل ككائن كامل.
-- [ByWord](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByWord) يحرك النص بمطابقة الكلمات حيثما أمكن.
-- [ByChar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionmorphtype/#ByChar) يحرك النص بمطابقة الأحرف حيثما أمكن.
-
-استخدم [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) لاختيار Morph قبل الوصول إلى [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue). ثم تُعطي القيمة كائنًا من نوع [MorphTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/)، حيث تختار طريقة [setMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/#setMorphType) وضع المطابقة.
-
-هذا المثال يفتح العرض التقديمي الذي أُنشئ في القسم السابق ويضبط الشريحة الثانية لاستخدام حركة Morph قائمة على الكلمات.
+استخدم [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) لاختيار Morph قبل الوصول إلى [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue). ثم توفر القيمة كائن [MorphTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/)، حيث تختار طريقة [setMorphType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/morphtransition/#setMorphType) وضع المطابقة.
 
 ```javascript
 const java = require("java");
@@ -396,9 +427,9 @@ try {
 
 ## **تعيين تأثيرات الانتقال**
 
-بعض الانتقالات تتيح خيارات إضافية، مثل الاتجاه أو ما إذا كان التأثير يبدأ من شاشة سوداء. الخيارات المتاحة تعتمد على الانتقال المختار عبر [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType). اضبط النوع أولاً، ثم استخدم كائن الانتقال المناسب من [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue).
+تُظهر بعض الانتقالات خيارات إضافية، مثل الاتجاه أو ما إذا كان التأثير يبدأ من شاشة سوداء. تعتمد الخيارات المتاحة على الانتقال المختار باستخدام [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType). اضبط النوع أولاً، ثم استخدم كائن الانتقال المناسب من [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getValue).
 
-المثال التالي يطبق انتقال Cut على الشريحة الأولى من `input.pptx`. يستدعي [setFromBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/#setFromBlack) عبر [OptionalBlackTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/) بحيث يبدأ الانتقال من شاشة سوداء.
+يطبق المثال التالي انتقال Cut على الشريحة الأولى من `input.pptx`. يستدعي [setFromBlack](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/#setFromBlack) عبر [OptionalBlackTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/optionalblacktransition/) لجعل الانتقال يبدأ من شاشة سوداء.
 
 ```javascript
 const java = require("java");
@@ -425,16 +456,16 @@ try {
 
 **هل يمكنني التحكم في سرعة تشغيل انتقال الشريحة؟**
 
-نعم. يفضّل استخدام [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) عندما تحتاج إلى مدة تأثير دقيقة بالمللي ثانية. استخدم [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) عندما تكون فئة [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/) معرفة مسبقًا—Slow أو Medium أو Fast—كافية ولا توجد مدة صريحة محددة. تتحكم هذه الإعدادات في تأثير الانتقال بشكل مستقل عن تأخير التقدم التلقائي.
+نعم. يُفضَّل استخدام [setDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setDuration) عندما تحتاج إلى مدة تأثير دقيقة بالمللي ثانية. استخدم [setSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSpeed) عندما تكون فئة [TransitionSpeed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionspeed/) معرفة مسبقًا—Slow، Medium، أو Fast—كافية ولا تُحدَّد مدة صريحة. تتحكم هذه الإعدادات في تأثير الانتقال بشكل مستقل عن تأخير التقدم التلقائي.
 
-**هل يمكنني إرفاق صوت بالانتقال وجعله يتكرّر؟**
+**هل يمكنني إرفاق صوت بانتقال وجعله يتكرر؟**
 
-نعم. عيّن صوتًا مدمجًا باستخدام [setSound](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSound)، مرّر StartSound من تعداد [TransitionSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionsoundmode/) إلى [setSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundMode)، وفعل [setSoundLoop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundLoop) بالقيمة `true`. يتكرّر الصوت حتى حدث الصوت التالي في عرض الشرائح.
+نعم. قم بتعيين صوت مضمّن باستخدام [setSound](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSound)، مرّر StartSound من تعداد [TransitionSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitionsoundmode/) إلى [setSoundMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundMode)، وفعل [setSoundLoop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setSoundLoop) بالقيمة `true`. يتكرر الصوت حتى حدث الصوت التالي في عرض الشرائح.
 
 **ما هي أسرع طريقة لتطبيق نفس الانتقال على كل شريحة؟**
 
-قم بالتكرار عبر مجموعة [getSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getSlides) في العرض التقديمي واستدعِ [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) بنفس القيمة لكل شريحة. اضبط أي توقيت وخيارات تأثير في نفس الحلقة للحفاظ على سلوك متسق عبر الشرائح.
+تجول في مجموعة [getSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getSlides) للعرض التقديمي واستدعِ [setType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#setType) بنفس القيمة لكل انتقال شريحة. اضبط أي إعدادات توقيت وتأثير في الحلقة نفسها للحفاظ على سلوك متسق عبر الشرائح.
 
-**كيف يمكنني التحقق من أي انتقال مُعيّن حاليًا على شريحة؟**
+**كيف يمكنني التحقق من الانتقال الحالي المُعيّن على شريحة؟**
 
-استدعِ [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getType) على نتيجة [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) للشفرة. سيُعيد قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/); القيمة None تعني عدم تطبيق أي تأثير انتقال.
+استدعِ [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slideshowtransition/#getType) على نتيجة [getSlideShowTransition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getSlideShowTransition) الخاصة بالشريحة. تُعيد قيمة من تعداد [TransitionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/transitiontype/); None يعني أنه لا يوجد تأثير انتقال مُطبق.

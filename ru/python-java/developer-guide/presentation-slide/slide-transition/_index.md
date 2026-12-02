@@ -1,5 +1,5 @@
 ---
-title: Управление переходами слайдов в презентациях с помощью Python через Java
+title: Управление переходами слайдов в презентациях с использованием Python через Java
 linktitle: Переход слайда
 type: docs
 weight: 80
@@ -18,17 +18,17 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Применяйте переходы слайдов, настраивайте автоматическое продвижение слайдов и кастомизируйте Morph и другие эффекты переходов с помощью Aspose.Slides для Python через Java."
+description: "Применяйте переходы слайдов, настраивайте автоматическое продвижение слайдов и настраивайте Morph и другие эффекты переходов с помощью Aspose.Slides для Python через Java."
 ---
 ## **Обзор**
 
-Переходы слайдов управляют тем, как слайды появляются во время демонстрации. С помощью Aspose.Slides for Python via Java вы можете выбрать эффект перехода для каждого слайда, настроить переход по щелчку мыши или таймеру и изменить параметры, специфичные для эффекта. В этой статье используются примеры на Python для применения переходов, установки точной длительности перехода, управления временем показа слайда и создания перехода Morph между двумя слайдами. Примеры также показывают, как сохранить настройки в файл PPTX.
+Переходы слайдов управляют тем, как слайды отображаются во время показа. С помощью Aspose.Slides for Python via Java вы можете выбрать эффект перехода для каждого слайда, настроить переход по щелчку мыши или таймеру и изменить параметры, характерные для конкретного эффекта. В этой статье используются примеры на Python для применения переходов, установки точных длительностей переходов, управления временем показа слайдов и создания перехода Morph между двумя слайдами. Примеры также показывают, как сохранить настройки в файл PPTX.
 
-## **Добавить переход слайда**
+## **Добавление перехода слайда**
 
 Чтобы применить переход, загрузите презентацию с помощью класса [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) и получите настройки перехода слайда через [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition). Используйте [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) со значением из перечисления [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/), затем сохраните презентацию.
 
-В следующем примере к первому слайду применяется переход Circle, а ко второму — Comb. Используйте файл `input.pptx` с как минимум двумя слайдами.
+В следующем примере к первому слайду применяется переход Circle, а ко второму — Comb. Используйте файл `input.pptx` с минимум двумя слайдами.
 
 ```python
 import jpype
@@ -52,14 +52,14 @@ finally:
     presentation.dispose()
 ```
 
-## **Wheel Transition**
+## **Переход Wheel**
 
-Используйте [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType), чтобы выбрать Wheel из [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). Затем вызовите [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue), чтобы получить настройки [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/). Его метод [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) управляет количеством радиальных секторов, раскрывающих целевой слайд.
+Используйте [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType), чтобы выбрать Wheel из [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). Затем вызовите [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue), чтобы получить настройки [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/). Его метод [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) задаёт количество радиальных секторов, раскрывающих целевой слайд.
 
-Пример создает две одинаковые пары слайдов. Каждая пара начинается чёрным слайдом и заканчивается золотым прямоугольником на весь слайд. Оба целевых слайда используют одинаковую медленную скорость, установленную через [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed), и одинаковую явную длительность 8 000 миллисекунд, установленную через [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration). Меняется только количество спиц.
+Пример создаёт две одинаковые пары слайдов. Каждая пара начинается с чёрного слайда и заканчивается золотым прямоугольником, покрывающим весь слайд. Обе целевые слайды используют одинаковую медленную скорость, установленную через [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed), и одинаковую явную длительность — 8 000 мс, задаваемую через [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration). Меняется только количество спиц.
 
 ```python
-import jpype
+import jpime
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -102,11 +102,55 @@ finally:
     presentation.dispose()
 ```
 
-Откройте `wheel-transitions.pptx` в PowerPoint и запустите показ слайдов. Перейдите со слайда 1 на слайд 2, чтобы увидеть одно вращающееся раскрытие золотого прямоугольника. Затем перейдите со слайда 3 на слайд 4, чтобы увидеть восемь радиальных секторов, раскрывающих тот же прямоугольник одновременно.
+Откройте `wheel-transitions.pptx` в PowerPoint и запустите показ слайдов. Перейдите со слайда 1 на слайд 2, чтобы увидеть, как один сектор по часовой стрелке раскрывает золотой прямоугольник. Затем перейдите со слайда 3 на слайд 4, чтобы увидеть восемь радиальных секторов, раскрывающих тот же прямоугольник одновременно.
 
-## **Fade Through Black with the Reveal Transition**
+## **Установка направления Flythrough и отскока**
 
-Установите тип перехода целевого слайда в Reveal, затем вызовите [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) у его настроек [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/). Пример создаёт бирюзовый исходный слайд и коралловый целевой слайд, после чего клонирует их. Каждая пара использует один и тот же двухсекундный переход Reveal. Только вторая пара затемняется через чёрный цвет.
+На целевом слайде вызовите [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) с [TransitionType.Flythrough](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/#Flythrough) перед вызовом [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue), чтобы получить настройки [FlyThroughTransition](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/). Выбранный тип определяет, какие параметры доступны. Передайте `In` или `Out` из [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitioninoutdirectiontype/) в [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setDirection), чтобы выбрать направление движения. Передайте `True` в [setBounce](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setBounce), чтобы добавить отскок к перемещению.
+
+Пример создаёт слайд с прямоугольником и слайд с кругом, затем клонирует пару. Оба перехода используют inward‑direction и длятся две секунды. Отскок присутствует только у второго.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, SaveFormat, ShapeType, TransitionInOutDirectionType, TransitionType
+
+presentation = Presentation()
+try:
+    slides = presentation.getSlides()
+    source = slides.get_Item(0)
+    destination = slides.addEmptySlide(source.getLayoutSlide())
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150)
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200)
+
+    slides.addClone(source)
+    destination_with_bounce = slides.addClone(destination)
+
+    for slide in (destination, destination_with_bounce):
+        transition = slide.getSlideShowTransition()
+        transition.setType(TransitionType.Flythrough)
+        transition.setDuration(2000)
+
+        flythrough = transition.getValue()
+        flythrough.setDirection(TransitionInOutDirectionType.In)
+        flythrough.setBounce(slide is destination_with_bounce)
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Откройте `flythrough.pptx` в PowerPoint и нажмите **F5**, чтобы запустить показ. Перейдите со слайда 1 на слайд 2, чтобы увидеть движение без отскока, затем со слайда 3 на слайд 4 — с отскоком. Статические изображения слайдов показывают лишь формы в состоянии покоя.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Fade Through Black с переходом Reveal**
+
+Установите тип перехода целевого слайда в Reveal, затем вызовите [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) у его настроек [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/). Пример создаёт слайд‑источник цвета teal и целевой слайд цвета coral, затем клонирует обе части. Каждая пара использует одинаковый двухсекундный переход Reveal. Только вторая пара выполняет fade through black.
 
 ```python
 import jpype
@@ -155,23 +199,23 @@ finally:
     presentation.dispose()
 ```
 
-Откройте `reveal-transitions.pptx` в PowerPoint и запустите показ слайдов. Перейдите со слайда 1 на слайд 2, чтобы увидеть плавный переход бирюзового в коралловый. Затем перейдите со слайда 3 на слайд 4. Экран на мгновение затемняется почти до чёрного, после чего появляется коралловый слайд. Оба слайда сохраняют исходные цвета фона.
+Откройте `reveal-transitions.pptx` в PowerPoint и запустите показ. Перейдите со слайда 1 на слайд 2, чтобы увидеть плавный переход от teal к coral. Затем перейдите со слайда 3 на слайд 4. Экран кратковременно затемняется почти до чёрного, после чего появляется coral‑слайд. Оба слайда сохраняют свои исходные цвета фона.
 
-Ниже показаны кадры PowerPoint с интервалом полсекунды. Сравните средний кадр в каждой строке, чтобы увидеть эффект.
+Ниже показаны кадры PowerPoint с полусекундным интервалом. Сравните средний кадр каждой строки, чтобы увидеть эффект.
 
-![Воспроизведение PowerPoint с отключённым (вверху) и включённым (внизу) затемнением через чёрный. Только нижняя строка проходит через почти чёрный.](reveal-through-black.png)
+![PowerPoint playback with fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
-## **Add Advanced Slide Transition**
+## **Добавление расширенного перехода слайда**
 
-Вы можете настроить, как долго слайд остаётся на экране и будет ли щелчок мышью переключать показ слайдов. Следующие методы управляют этим поведением:
+Вы можете настроить, как долго слайд остаётся на экране и будет ли щелчок мышью продвигать показ. Следующие методы контролируют это поведение:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) позволяет зрителю продвигать показ щелчком мыши.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) позволяет зрителю переходить по щелчку мыши.
 - [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) включает автоматический переход.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) задаёт задержку перед автоматическим переходом в миллисекундах.
 
-Включите как щелчок, так и таймер, чтобы зритель мог перейти по щелчку или ждать таймера. Чтобы использовать только таймер, передайте `False` в [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Задержка управляет моментом перехода показом; она не задаёт длительность визуального эффекта перехода.
+Включите оба способа — по щелчку и по таймеру, чтобы зритель мог перейти вручную или дождаться завершения таймера. Чтобы использовать только таймер, передайте `False` в [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Задержка управляет моментом перехода; она не задаёт длительность самого визуального эффекта перехода.
 
-Этот пример назначает разные эффекты первым трём слайдам и включает автоматический переход через 3, 5 и 7 секунд соответственно. Щелчки мыши также могут продвигать эти слайды. Используйте файл `input.pptx` с как минимум тремя слайдами.
+В этом примере первым трём слайдам назначаются разные эффекты, а автоматический переход включается через 3, 5 и 7 секунд соответственно. По щелчку мыши также можно перейти к этим слайдам. Используйте файл `input.pptx` с минимум тремя слайдами.
 
 ```python
 import jpype
@@ -212,7 +256,7 @@ finally:
 
 Чтобы проверить, включён ли таймер, вызовите [getAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Сохранённая задержка сама по себе не указывает, активен ли таймер.
 
-Следующий пример открывает файл, сохранённый выше, выводит каждый включённый таймер и отключает автоматический переход для слайдов с задержкой более двух секунд. Для этих слайдов включаются щелчки мыши, после чего настройки сохраняются.
+В следующем примере открывается файл, сохранённый выше, выводятся все включённые таймеры и отключается автоматический переход для слайдов с задержкой более двух секунд. Для этих слайдов включается переход по щелчку, после чего сохраняются обновлённые настройки.
 
 ```python
 import jpype
@@ -240,27 +284,27 @@ finally:
     presentation.dispose()
 ```
 
-## **Control Transition Timing Precisely**
+## **Точное управление временем перехода**
 
-Используйте [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration), чтобы задать точную продолжительность эффекта перехода в миллисекундах. Метод слайда [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) раскрывает эти настройки через класс [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
+Используйте [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration), чтобы задать точную длину эффекта перехода в миллисекундах. Метод [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) слайда раскрывает эти настройки через класс [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
 
-| Метод | Описание |
+| Метод | Назначение |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) | Устанавливает длительность самого эффекта перехода в миллисекундах. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Задает задержку перед автоматическим переходом слайда в миллисекундах. Передайте `True` в [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter), чтобы активировать этот таймер. |
-| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | Выбирает предопределённую категорию скорости из [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow, Medium или Fast. Используется, когда точная длительность не указана. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Устанавливает задержку перед автоматическим переходом слайда в миллисекундах. Передайте `True` в [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter), чтобы активировать этот таймер. |
+| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | Выбирает предопределённую категорию скорости из [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow, Medium или Fast. Применяется, когда точная длительность не указана. |
 
-[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) управляет только эффектом перехода; он не определяет, как долго слайд остаётся видимым. Настройте задержку автоматического перехода отдельно. Когда явная длительность не указана, Aspose.Slides определяет её исходя из типа перехода и значения [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed).
+[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) контролирует только эффект перехода; он не определяет, как долго слайд остаётся видимым. Настройте задержку автоматического перехода отдельно. Если явная длительность не задана, Aspose.Slides определяет её исходя из типа перехода и значения [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Отдельные полосы указывают длительность перехода 750 мс и настройку автоматического перехода 5 000 мс.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Пример показывает, как каждому слайду задаётся 750‑мс переход Fade и отдельно включается автоматический переход через 5 000 мс. Длительность перехода управляет эффектом; автоматический переход — моментом выхода со слайда. Эти полосы являются схематичными настройками, а не измеренной общей шкалой времени.*
+*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Применить одинаковую длительность ко всем слайдам**
 
-Для обеспечения одинакового темпа примените один и тот же эффект и точную длительность ко всем слайдам. Этот пример загружает `input.pptx`, выбирает Fade из [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) и задаёт каждой смене длительность 750 мс. Он отдельно включает автоматический переход после 5 000 мс и отключает переход по щелчку мыши, затем сохраняет результат в PPTX.
+Для согласованного темпа применяйте один и тот же эффект и точную длительность ко всем слайдам. Этот пример загружает `input.pptx`, выбирает Fade из [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/), задаёт каждой переходу длительность 750 мс, отдельно включает автоматический переход через 5 000 мс и отключает переход по щелчку, затем сохраняет результат в PPTX.
 
 ```python
 import jpype
@@ -288,9 +332,9 @@ finally:
     presentation.dispose()
 ```
 
-### **Установить разные длительности для отдельных слайдов**
+### **Установка разных длительностей для отдельных слайдов**
 
-Разные слайды могут использовать разные длительности эффекта. Например, короткий переход для титульного слайда и более длительный для вводного раздела. Этот пример задаёт 500 мс для первого слайда и 1 200 мс для второго. Используйте файл `input.pptx` с как минимум двумя слайдами.
+Разные слайды могут иметь разные длительности эффектов. Например, короткий переход для титульного слайда и более длительный — для введения раздела. В этом примере для первого слайда задаётся 500 мс, а для второго — 1 200 мс. Используйте файл `input.pptx` с минимум двумя слайдами.
 
 ```python
 import jpype
@@ -319,15 +363,15 @@ finally:
     presentation.dispose()
 ```
 
-### **Скоординировать переходы с анимированным выводом**
+### **Координация переходов с анимированным выводом**
 
-При подготовке [animated GIF](/slides/ru/python-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/ru/python-java/export-to-html5/) или [video](/slides/ru/python-java/convert-powerpoint-to-video/) задайте точные длительности переходов перед экспортом, чтобы соответствовать задуманному темпу. Например, используйте 600‑мс затухание между сценами и задайте отдельную задержку перехода каждого слайда, позволяя времени для озвучки или содержимого.
+При подготовке [animated GIF](/slides/ru/python-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/ru/python-java/export-to-html5/) или [video](/slides/ru/python-java/convert-powerpoint-to-video/), задайте точные длительности переходов перед экспортом, чтобы они соответствовали задуманному темпу. Например, используйте 600‑мс затухание между сценами и отдельно регулируйте задержку автоматического перехода каждого слайда, чтобы было время для озвучки или контента.
 
-Для GIF и видео согласуйте частоту кадров вывода с длительностью эффекта: 600 мс соответствуют 18 кадрам при 30 fps. В HTML5 включите анимированные переходы в настройках экспорта. Проверьте поддерживаемые эффекты и параметры времени выбранного формата и просмотрите результат для подтверждения синхронизации.
+Для GIF и видео согласуйте частоту кадров с длительностью эффекта: 600 мс ≈ 18 кадров при 30 fps. В HTML5 включите анимированные переходы в настройках экспорта. Проверьте, какие эффекты и параметры времени поддерживает выбранный формат, и предварительно просмотрите результат для подтверждения синхронности.
 
-### **Прочитать существующую длительность перехода**
+### **Чтение существующей длительности перехода**
 
-Вызовите [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) перед изменением перехода, чтобы определить, хранится ли явное значение. Значение `-1` означает, что явная длительность не задана; неотрицательное значение указывает сохранённую длительность в миллисекундах. Неустановленное значение не является рассчитанной длительностью воспроизведения: Aspose.Slides использует тип перехода и значение [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) для определения этой длительности. Установка типа перехода может инициализировать длительность, поэтому сначала изучите оригинальные настройки.
+Вызовите [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) перед изменением перехода, чтобы узнать, сохранено ли явное значение. Значение `-1` означает, что явная длительность не задана; неотрицательное значение указывает сохранённую длительность в миллисекундах. Неустановленное значение ≠ вычисленная длительность воспроизведения: Aspose.Slides использует тип перехода и значение [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) для её расчёта. Установка типа перехода может инициализировать длительность, поэтому сначала проверьте оригинальные настройки.
 
 ```python
 import jpype
@@ -352,11 +396,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Morph Transition**
+## **Переход Morph**
 
-Переход Morph анимирует изменения объектов между последовательными слайдами. Чтобы создать простой эффект Morph, склонируйте слайд, переместите или измените размер объекта на копии и примените переход Morph ко второму слайду. Это позволяет анимировать соответствующие объекты между их исходным и изменённым состоянием.
+Переход Morph анимирует изменения между объектами на последовательных слайдах. Чтобы создать простой эффект Morph, клонируйте слайд, переместите или измените размер объекта на копии и примените к второму слайду переход Morph. Это даёт возможность анимировать соответствующие объекты между их исходным и изменённым состояниями.
 
-Следующий пример создаёт слайд с текстовым прямоугольником, клонирует его и меняет позицию и размер прямоугольника в копии. Затем для второго слайда выбирается Morph из перечисления [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). Откройте сохранённый файл в просмотрщике презентаций, поддерживающем Morph, чтобы увидеть эффект во время показа слайдов.
+В следующем примере создаётся слайд с текстовым прямоугольником, клонируется, а на копии меняются позиция и размер прямоугольника. Затем для второго слайда выбирается Morph из перечисления [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). Откройте сохранённый файл в просмотрщике презентаций, поддерживающем Morph, чтобы увидеть эффект во время показа.
 
 ```python
 import jpype
@@ -387,17 +431,17 @@ finally:
     presentation.dispose()
 ```
 
-## **Morph Transition Types**
+## **Типы перехода Morph**
 
-Перечисление [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) управляет тем, как Morph сопоставляет и анимирует содержимое:
+Перечисление [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) управляет тем, как Morph сопоставляет и анимирует контент:
 
 - [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) рассматривает каждую форму как единый объект.
 - [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) анимирует текст, сопоставляя слова, где это возможно.
 - [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) анимирует текст, сопоставляя символы, где это возможно.
 
-Используйте [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType), чтобы выбрать Morph перед получением [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue). Полученное значение будет экземпляром класса [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/), чей метод [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType) выбирает режим сопоставления.
+Используйте [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType), чтобы выбрать Morph, затем получите [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue). Возвращаемый объект будет экземпляром класса [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/), у которого метод [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType) задаёт режим сопоставления.
 
-Этот пример открывает презентацию, созданную в предыдущем разделе, и настраивает второй слайд для анимации Morph по словам.
+Этот пример открывает презентацию, созданную в предыдущем разделе, и настраивает второй слайд на анимацию Morph по словам.
 
 ```python
 import jpype
@@ -427,11 +471,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Set Transition Effects**
+## **Установка эффектов переходов**
 
-Некоторые переходы раскрывают дополнительные параметры, такие как направление или начало эффекта с чёрного экрана. Доступные параметры зависят от перехода, выбранного с помощью [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType). Сначала задайте тип, затем используйте соответствующий класс, получаемый через [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue).
+Некоторые переходы раскрывают дополнительные параметры, такие как направление или начало эффекта с чёрного экрана. Доступные параметры зависят от выбранного с помощью [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) перехода. Сначала задайте тип, затем используйте соответствующий класс, полученный через [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue).
 
-В следующем примере применяется переход Cut к первому слайду `input.pptx`. Он вызывает [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) через класс [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/), чтобы переход начинался с чёрного экрана.
+В следующем примере к первому слайду `input.pptx` применяется переход Cut. Через класс [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) вызывается [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack), чтобы переход начинался с чёрного экрана.
 
 ```python
 import jpype
@@ -462,16 +506,16 @@ finally:
 
 **Можно ли управлять скоростью воспроизведения перехода слайда?**
 
-Да. Предпочтительно используйте [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration), когда требуется точная длительность эффекта в миллисекундах. Используйте [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed), если достаточно предопределённой категории [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) — Slow, Medium или Fast — и явная длительность не задаётся. Эти настройки управляют эффектом перехода независимо от задержки автоматического перехода.
+Да. Предпочтительно использовать [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration), когда требуется точная длительность эффекта в миллисекундах. Используйте [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed), если достаточна предопределённая категория [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) — Slow, Medium или Fast, и явная длительность не задаётся. Эти настройки управляют только эффектом перехода, независимо от задержки автоматического перехода.
 
-**Можно ли прикрепить звук к переходу и заставить его зацикливаться?**
+**Можно ли добавить аудио к переходу и включить его зацикливание?**
 
-Да. Назначьте встроенный звук с помощью [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound), передайте `StartSound` из перечисления [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) в [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode) и включите [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) со значением `True`. Звук будет зацикливаться до следующего звукового события в показе слайдов.
+Да. Присвойте встроенный звук через [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound), передайте `StartSound` из перечисления [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) в [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode) и включите зацикливание через [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) с `True`. Звук будет повторяться до следующего звукового события в показе.
 
-**Какой самый быстрый способ применить один и тот же переход ко всем слайдам?**
+**Как быстрее всего применить одинаковый переход ко всем слайдам?**
 
-Пройдитесь циклом по коллекции [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) презентации и вызовите [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) с одинаковым значением для перехода каждого слайда. Установите любые параметры времени и эффекта в том же цикле, чтобы поведение было одинаковым для всех слайдов.
+Пройдитесь циклом по коллекции [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) презентации и вызовите [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) с одинаковым значением для каждого слайда. В том же цикле задайте любые параметры времени и эффекта, чтобы поведение было одинаковым на всех слайдах.
 
-**Как проверить, какой переход установлен в данный момент на слайде?**
+**Как проверить, какой переход установлен на текущем слайде?**
 
-Вызовите [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) у результата [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) слайда. Он возвращает значение из перечисления [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/); `None_` означает, что переход не применён.
+Вызовите [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) у результата [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) слайда. Он вернёт значение из перечисления [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/); `None_` означает, что переход не задан.

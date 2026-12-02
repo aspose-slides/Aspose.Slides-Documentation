@@ -14,21 +14,21 @@ keywords:
 - เอฟเฟกต์การเปลี่ยน
 - PowerPoint
 - OpenDocument
-- งานนำเสนอ
+- การนำเสนอ
 - Python
 - Java
 - Aspose.Slides
-description: "ใช้การเปลี่ยนสไลด์, ตั้งค่าการดำเนินการสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ Python ผ่าน Java."
+description: "ใช้การเปลี่ยนสไลด์, กำหนดการเลื่อนสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ Python ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-การเปลี่ยนสไลด์ควบคุมวิธีที่สไลด์ปรากฏระหว่างการแสดงสไลด์ ด้วย Aspose.Slides for Python via Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสำหรับแต่ละสไลด์ ตั้งค่าการดำเนินการต่อด้วยการคลิกเมาส์หรือไทม์เมอร์ และปรับตัวเลือกเฉพาะของเอฟเฟกต์ได้ บทความนี้ใช้ตัวอย่าง Python เพื่อใช้การเปลี่ยน ตั้งค่าขนาดระยะเวลาอันทันทีกของการเปลี่ยน จัดการเวลาแสดงสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX
+การเปลี่ยนสไลด์ควบคุมวิธีที่สไลด์ปรากฏขึ้นระหว่างการแสดงสไลด์โชว์ ด้วย Aspose.Slides for Python via Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสำหรับแต่ละสไลด์ กำหนดการเลื่อนโดยการคลิกเมาส์หรือโดยตัวนับเวลา และปรับตัวเลือกที่เฉพาะเจาะจงสำหรับเอฟเฟกต์นั้น บทความนี้ใช้ตัวอย่าง Python เพื่อใช้การเปลี่ยนสไลด์ ตั้งค่าระยะเวลาเปลี่ยนที่แน่นอน จัดการเวลาแสดงสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเหล่านี้เป็นไฟล์ PPTX
 
 ## **เพิ่มการเปลี่ยนสไลด์**
 
-เพื่อใช้การเปลี่ยนภาพ, โหลดการนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) ใช้ [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) กับค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) แล้วบันทึกการนำเสนอ
+เพื่อใช้การเปลี่ยน ให้โหลดงานนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนของสไลด์ผ่านเมธอด [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) ใช้เมธอด [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) พร้อมค่าจากการนับประเภท [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) จากนั้นบันทึกงานนำเสนอ
 
-ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Circle กับสไลด์แรกและการเปลี่ยน Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Circle สำหรับสไลด์แรกและการเปลี่ยน Comb สำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```python
 import jpype
@@ -54,9 +54,9 @@ finally:
 
 ## **การเปลี่ยนแบบ Wheel**
 
-ใช้ [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Wheel จาก [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) แล้วเรียก [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) เพื่อเข้าถึงการตั้งค่า [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/) วิธี [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) ควบคุมจำนวนเซกเตอร์รัศมีที่เปิดเผยสไลด์ปลายทาง
+ใช้เมธอด [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Wheel จาก [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) จากนั้นเรียกเมธอด [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) เพื่อเข้าถึงการตั้งค่า [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/) เมธอด [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) ควบคุมจำนวนเซกเตอร์รัศมีที่เปิดเผยสไลด์เป้าหมาย
 
-ตัวอย่างสร้างคู่สไลด์ที่เหมือนกันสองคู่ แต่ละคู่เริ่มด้วยสไลด์สีดำและจบด้วยสี่เหลี่ยมทองเต็มสไลด์ ทั้งสไลด์ปลายทางใช้ความเร็วช้าเดียวกันที่ตั้งด้วย [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) และระยะเวลา 8,000 มิลลิวินาทีที่ตั้งด้วย [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) เพียงจำนวนเส้นศูนย์เปลี่ยนเท่านั้น
+ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่ แต่ละคู่เริ่มด้วยสไลด์สีดำและจบด้วยสไลด์สี่เหลี่ยมสีทองเต็มหน้าจอ ทั้งสไลด์เป้าหมายใช้ความเร็วช้าที่ตั้งด้วยเมธอด [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) และระยะเวลาแน่นอน 8,000 มิลลิวินาทีที่ตั้งด้วยเมธอด [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) มีเพียงจำนวน spoke ที่แตกต่างกัน
 
 ```python
 import jpype
@@ -102,11 +102,55 @@ finally:
     presentation.dispose()
 ```
 
-เปิด `wheel-transitions.pptx` ใน PowerPoint แล้วเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการสแกนตามเข็มนาฬิกาที่เปิดเผยสี่เหลี่ยมทอง จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 เพื่อดูแปดเซกเตอร์รัศมีเปิดเผยสี่เหลี่ยมเดียวกันพร้อมกัน
+เปิดไฟล์ `wheel-transitions.pptx` ใน PowerPoint แล้วเริ่มการแสดงสไลด์ ไปจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการสแกนตามเข็มนาฬิกาที่เผยสี่เหลี่ยมสีทอง จากนั้นไปจากสไลด์ 3 ไปสไลด์ 4 เพื่อดูแปดเซกเตอร์รัศมีเปิดเผยสี่เหลี่ยมเดียวกันพร้อมกัน
 
-## **Fade Through Black with the Reveal Transition**
+## **ตั้งค่าทิศทาง Flythrough และ Bounce**
 
-ตั้งค่าประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) บนการตั้งค่า [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/) ตัวอย่างสร้างสไลด์แหล่งสีเทาและสไลด์ปลายทางสีโครล แล้วทำสำเนาทั้งสอง คู่แต่ละคู่ใช้การเปลี่ยน Reveal 2 วินาที คู่ที่สองจะค่อย ๆ จางผ่านสีดำ
+บนสไลด์เป้าหมาย ให้เรียกเมธอด [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) พร้อมค่า [TransitionType.Flythrough](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/#Flythrough) ก่อนเรียกเมธอด [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) เพื่อเข้าถึงการตั้งค่า [FlyThroughTransition](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/) ประเภทที่เลือกจะกำหนดว่าตัวเลือกใดบ้างที่พร้อมใช้งาน ส่งค่า `In` หรือ `Out` จาก [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitioninoutdirectiontype/) ไปยังเมธอด [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setDirection) เพื่อเลือกทิศทางการเคลื่อนที่ ส่งค่า `True` ไปยังเมธอด [setBounce](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setBounce) เพื่อเพิ่มการกระเด้งให้กับการเคลื่อนไหว
+
+ตัวอย่างนี้สร้างสไลด์ที่มีสี่เหลี่ยมและสไลด์ที่มีวงกลม จากนั้นคัดลอกคู่สไลด์ ทั้งสองการเปลี่ยนใช้ทิศทางเข้าและใช้เวลาสองวินาที เพียงสไลด์ที่สองเท่านั้นมีการกระเด้ง
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, SaveFormat, ShapeType, TransitionInOutDirectionType, TransitionType
+
+presentation = Presentation()
+try:
+    slides = presentation.getSlides()
+    source = slides.get_Item(0)
+    destination = slides.addEmptySlide(source.getLayoutSlide())
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150)
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200)
+
+    slides.addClone(source)
+    destination_with_bounce = slides.addClone(destination)
+
+    for slide in (destination, destination_with_bounce):
+        transition = slide.getSlideShowTransition()
+        transition.setType(TransitionType.Flythrough)
+        transition.setDuration(2000)
+
+        flythrough = transition.getValue()
+        flythrough.setDirection(TransitionInOutDirectionType.In)
+        flythrough.setBounce(slide is destination_with_bounce)
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+เปิดไฟล์ `flythrough.pptx` ใน PowerPoint แล้วกด **F5** เพื่อเริ่มการแสดงสไลด์ ไปจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการเคลื่อนที่โดยไม่มีการกระเด้ง แล้วไปจากสไลด์ 3 ไปสไลด์ 4 เพื่อดูการกระเด้ง ภาพสไลด์คงที่แสดงเฉพาะรูปทรงในสภาพนิ่ง
+
+![การเล่น PowerPoint ข้างกันของการเปลี่ยน Flythrough เข้าภายในโดยไม่มีการกระเด้งทางซ้ายและมีการกระเด้งทางขวา](flythrough-bounce.gif)
+
+## **ทำให้จางผ่านสีดำด้วยการเปลี่ยน Reveal**
+
+ตั้งค่าประเภทการเปลี่ยนของสไลด์เป้าหมายเป็น Reveal จากนั้นเรียกเมธอด [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) บนการตั้งค่า [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/) ตัวอย่างนี้สร้างสไลด์ต้นแบบสีเขียวเทาและสไลด์เป้าหมายสีโค랄 แล้วคัดลอกทั้งสองคู่ แต่ละคู่ใช้การเปลี่ยน Reveal สองวินาที เพียงคู่ที่สองทำให้จางผ่านสีดำ
 
 ```python
 import jpype
@@ -155,23 +199,23 @@ finally:
     presentation.dispose()
 ```
 
-เปิด `reveal-transitions.pptx` ใน PowerPoint แล้วเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูสีเทาจางตรงเข้าสู่สีโครล จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะมืดลงเป็นสีดำใกล้เคียงก่อนที่สไลด์โครลจะปรากฏ สไลด์ทั้งสองยังคงสีพื้นหลังเดิม
+เปิดไฟล์ `reveal-transitions.pptx` ใน PowerPoint แล้วเริ่มการแสดงสไลด์ ไปจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูสีเขียวเทาจางโดยตรงไปยังสีโค랄 จากนั้นไปจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะมืดลงชั่วคราวจนเกือบสีดำก่อนที่สไลด์โค랄จะปรากฏ ทั้งสองสไลด์ยังคงสีพื้นหลังเดิมของตน
 
-แถวด้านล่างแสดงเฟรมจาก PowerPoint ทีละครึ่งวินาที เปรียบเทียบเฟรมกลางในแต่ละแถวเพื่อดูเอฟเฟกต์
+แถวด้านล่างแสดงเฟรมจาก PowerPoint ทุกครึ่งวินาที เปรียบเทียบเฟรมกลางในแต่ละแถวเพื่อเห็นเอฟเฟกต์
 
-![PowerPoint playback with fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![การเล่น PowerPoint ที่มีการจางผ่านสีดำปิด (บน) และเปิด (ล่าง) เฉพาะแถวล่างผ่านสีดำเกือบดำ](reveal-through-black.png)
 
 ## **เพิ่มการเปลี่ยนสไลด์ขั้นสูง**
 
-คุณสามารถกำหนดว่าภาพสไลด์อยู่บนหน้าจอนานเท่าใดและว่าการคลิกเมาส์จะดำเนินการต่อหรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมนี้:
+คุณสามารถกำหนดระยะเวลาที่สไลด์คงอยู่บนหน้าจอและว่าการคลิกเมาส์จะเลื่อนการแสดงสไลด์หรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมดังกล่าว:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) อนุญาตให้ผู้ชมดำเนินการต่อโดยคลิกเมาส์
-- [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เปิดใช้งานการดำเนินการอัตโนมัติ
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) ระบุความล่าช้าก่อนการดำเนินการอัตโนมัติ, หน่วยเป็นมิลลิวินาที
+- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) อนุญาตให้ผู้ชมเลื่อนโดยคลิกเมาส์
+- [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เปิดการเลื่อนอัตโนมัติ
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) ระบุความล่าช้าก่อนการเลื่อนอัตโนมัติ (มิลลิวินาที)
 
-เปิดใช้งานทั้งการคลิกและการดำเนินการตามเวลาเพื่อให้ผู้ชมสามารถดำเนินการต่อด้วยการคลิกหรือรอไทม์เมอร์ หากต้องการใช้เฉพาะไทม์เมอร์ ให้ส่งค่า `False` ไปยัง [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) ความล่าช้ากำหนดเวลาเมื่อการแสดงสไลด์ดำเนินการต่อ; มันไม่กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนภาพ
+เปิดใช้งานทั้งการคลิกและการเลื่อนตามเวลาเพื่อให้ผู้ชมสามารถกดคลิกเพื่อดำเนินการต่อหรือรอจนตัวนับเวลาถึง หากต้องการใช้เฉพาะตัวนับเวลา ให้ส่งค่า `False` ไปยังเมธอด [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) ความล่าช้าควบคุมเวลาที่การแสดงสไลด์จะเลื่อนไป; มันไม่ได้กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเอง
 
-ตัวอย่างนี้กำหนดเอฟเฟกต์ต่างกันให้กับสไลด์สามอันแรกและเปิดการดำเนินการอัตโนมัติหลัง 3, 5 และ 7 วินาทีตามลำดับ การคลิกเมาส์ยังสามารถดำเนินการต่อสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
+ตัวอย่างนี้กำหนดเอฟเฟกต์ที่แตกต่างให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัติหลังจาก 3, 5, และ 7 วินาที ตามลำดับ การคลิกเมาส์ก็สามารถเลื่อนสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
 
 ```python
 import jpype
@@ -210,9 +254,9 @@ finally:
     presentation.dispose()
 ```
 
-เพื่อเช็คว่าการดำเนินการตามเวลาถูกเปิดหรือไม่ ให้เรียก [getAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getAdvanceAfter) ค่าความล่าช้าที่เก็บไว้เพียงอย่างเดียวไม่บ่งบอกว่าไทม์เมอร์กำลังทำงาน
+เพื่อตรวจสอบว่าการเลื่อนตามเวลาถูกเปิดหรือไม่ ให้เรียกเมธอด [getAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getAdvanceAfter) ค่าที่เก็บไว้เพียงอย่างเดียวไม่ได้บ่งบอกว่าตัวจับเวลามีการทำงาน
 
-ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานไทม์เมอร์ที่เปิดใช้แต่ละอัน และปิดการดำเนินการอัตโนมัติสำหรับสไลด์ที่มีความล่าชุมากกว่าสองวินาที แล้วเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าใหม่
+ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานตัวจับเวลาที่เปิดใช้งานแต่ละรายการ และปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีความล่าชุมากกว่าสองวินาที พร้อมเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าอัปเดต
 
 ```python
 import jpype
@@ -242,28 +286,28 @@ finally:
 
 ## **ควบคุมเวลาการเปลี่ยนอย่างแม่นยำ**
 
-ใช้ [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) เพื่อระบุความยาวที่แน่นอนของเอฟเฟกต์การเปลี่ยนเป็นมิลลิวินาที เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
+ใช้เมธอด [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) เพื่อระบุความยาวที่แน่นอนของเอฟเฟกต์การเปลี่ยน (มิลลิวินาที) เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์เผยให้เห็นการตั้งค่าเหล่านี้ผ่านคลาส [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
 
-| เมธอด | วัตถุประสงค์ |
+| เมธอด | จุดประสงค์ |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) | กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเอง, หน่วยเป็นมิลลิวินาที |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | กำหนดความล่าช้าก่อนสไลด์ดำเนินการต่ออัตโนมัติ, หน่วยเป็นมิลลิวินาที ส่งค่า `True` ไปยัง [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เพื่อเปิดใช้งานไทม์เมอร์นี้ |
-| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow, Medium หรือ Fast ใช้เมื่อไม่ได้ระบุระยะเวลาอย่างชัดเจน |
+| [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) | กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเอง (มิลลิวินาที) |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | กำหนดความล่าช้าก่อนสไลด์เลื่อนอัตโนมัติ (มิลลิวินาที) ส่งค่า `True` ไปยัง [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) เพื่อเปิดใช้งานตัวจับเวลา |
+| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจากการนับประเภท [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) : Slow, Medium หรือ Fast ใช้เมื่อไม่ได้กำหนดระยะเวลาอย่างเจาะจง |
 
-[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน; มันไม่ได้กำหนดระยะเวลาที่สไลด์คงอยู่บนจอ ตั้งค่าความล่าช้าการดำเนินการอัตโนมัติแยกต่างหาก เมื่อไม่มีการระบุระยะเวลาอย่างชัดเจน Aspose.Slides จะกำหนดระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าที่ได้จาก [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed)
+[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน; มันไม่ได้กำหนดว่าสไลด์จะคงอยู่บนหน้าจอนานเท่าใด ให้กำหนดความล่าช้าการเลื่อนอัตโนมัติแยกต่างหาก เมื่อไม่มีการตั้งค่าระยะเวลาอย่างชัดเจน Aspose.Slides จะกำหนดระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าจากเมธอด [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed)
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![แถบแยกแสดงระยะเวลาเปลี่ยน 750 ms และการเลื่อนอัตโนมัติ 5 000 ms](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*ตัวอย่างร่วมให้แต่ละสไลด์มีการเปลี่ยน Fade 750 ms และเปิดการดำเนินการอัตโนมัติที่ 5,000 ms แยกกัน ระยะเวลาการเปลี่ยนควบคุมเอฟเฟกต์; การดำเนินการควบคุมเมื่อออกจากสไลด์ แถบเหล่านี้เป็นการตั้งค่าเชิงสเกม ไม่ใช่ไทม์ไลน์ที่วัดได้จริง*
+*ตัวอย่างที่แชร์มอบการเปลี่ยน Fade เวลา 750 ms ให้กับแต่ละสไลด์และเปิดการเลื่อนอัตโนมัติแยกที่ 5 000 ms ระยะเวลาเปลี่ยนควบคุมเอฟเฟกต์; การเลื่อนควบคุมเวลาที่จะออกจากสไลด์ แถบเหล่านี้เป็นการตั้งค่าเชิงแนวคิด ไม่ใช่ไทม์ไลน์ที่วัดได้จริง*
 <!-- visual-explanation:slide-transition:end -->
 
-### **ใช้ระยะเวลาเดียวกับทุกสไลด์**
+### **ใช้ระยะเวลาเดียวกันกับทุกสไลด์**
 
-เพื่อความเร็วที่สม่ำเสมอ ใช้เอฟเฟกต์และระยะเวลาที่เท่ากันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) และกำหนดระยะเวลา 750 ms ให้แต่ละการเปลี่ยน อีกทั้งเปิดการดำเนินการอัตโนมัติหลัง 5,000 ms และปิดการดำเนินการด้วยการคลิกเมาส์ แล้วบันทึกเป็นไฟล์ PPTX
+เพื่อให้จังหวะสม่ำเสมอ ให้ใช้เอฟเฟกต์และระยะเวลาเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลดไฟล์ `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) และกำหนดระยะเวลาเปลี่ยนเป็น 750 มิลลิวินาที พร้อมเปิดการเลื่อนอัตโนมัติหลัง 5 000 มิลลิวินาทีและปิดการเลื่อนโดยคลิกเมาส์ จากนั้นบันทึกผลเป็น PPTX
 
 ```python
-import jpype
+import jpage
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -288,9 +332,9 @@ finally:
     presentation.dispose()
 ```
 
-### **กำหนดระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
+### **ตั้งค่าระยะเวลาต่างกันสำหรับสไลด์แต่ละอัน**
 
-สไลด์ต่างกันสามารถใช้ระยะเวลาเอฟเฟกต์ที่ต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับสไลด์บทนำ ตัวอย่างตั้งค่า 500 ms ให้สไลด์แรกและ 1,200 ms ให้สไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่ต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้นสำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวสำหรับสไลด์แนะนำส่วน ตัวอย่างนี้ตั้งค่า 500 มิลลิวินาทีสำหรับสไลด์แรกและ 1 200 มิลลิวินาทีสำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```python
 import jpype
@@ -319,15 +363,15 @@ finally:
     presentation.dispose()
 ```
 
-### **ปรับการเปลี่ยนให้สอดคล้องกับเอาต์พุตแบบแอนิเมชัน**
+### **ประสานการเปลี่ยนกับผลลัพธ์แบบเคลื่อนไหว**
 
-เมื่อเตรียม [animated GIF](/slides/th/python-java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/python-java/export-to-html5/), หรือ [video](/slides/th/python-java/convert-powerpoint-to-video/), ตั้งค่าระยะเวลาการเปลี่ยนอย่างแม่นยำก่อนส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 ms ระหว่างฉาก และปรับความล่าช้าการดำเนินการของแต่ละสไลด์แยกต่างหากเพื่อให้มีเวลาสำหรับการบรรยายหรือเนื้อหา
+เมื่อต้องเตรียม [GIF เคลื่อนไหว](/slides/th/python-java/convert-powerpoint-to-animated-gif/), [การนำเสนอ HTML5](/slides/th/python-java/export-to-html5/) หรือ [วิดีโอ](/slides/th/python-java/convert-powerpoint-to-video/), ให้ตั้งค่าระยะเวลาเปลี่ยนอย่างแม่นยำก่อนการส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การจาง 600 มิลลิวินาทีระหว่างฉากและปรับความล่าช้าการเลื่อนของแต่ละสไลด์แยกกันเพื่อให้มีเวลาสำหรับคำบรรยายหรือเนื้อหา
 
-สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของเอาต์พุตกับระยะเวลาเอฟเฟกต์: 600 ms เท่ากับ 18 เฟรมที่ 30 fps ใน HTML5 ให้เปิดการเปลี่ยนแบบแอนิเมชันในการตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาในการส่งออกที่รองรับของรูปแบบที่เลือกและทำการพรีวิวเพื่อยืนยันการซิงโครไนซ์
+สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 มิลลิวินาทีเทียบกับ 18 เฟรมที่ 30 fps ใน HTML5 ให้เปิดใช้งานการเปลี่ยนเคลื่อนไหวในการตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาในรูปแบบการส่งออกที่เลือกและตรวจสอบผลลัพธ์เพื่อยืนยันการซิงโครไนซ์
 
-### **อ่านระยะเวลาการเปลี่ยนที่มีอยู่**
+### **อ่านระยะเวลาเปลี่ยนที่มีอยู่**
 
-เรียก [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) ก่อนแก้ไขการเปลี่ยนเพื่อดูว่ามีค่าระยะเวลาที่กำหนดไว้หรือไม่ ค่า `-1` หมายถึงไม่มีการตั้งค่าระยะเวลาอย่างชัดเจน; ค่าที่ไม่เป็นลบระบุระยะเวลาที่เก็บไว้เป็นมิลลิวินาที ค่าที่ไม่ได้ตั้งไม่ได้หมายถึงระยะเวลาการเล่นที่คำนวณ: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่า [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) เพื่อกำหนดระยะเวลานั้น การตั้งค่าประเภทการเปลี่ยนอาจเริ่มต้นค่าระยะเวลา ดังนั้นตรวจสอบการตั้งค่าเดิมก่อน
+เรียกเมธอด [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) ก่อนแก้ไขการเปลี่ยนเพื่อกำหนดว่ามีการเก็บค่าระยะเวลาอย่างชัดเจนหรือไม่ ค่า `-1` หมายถึงไม่มีการตั้งค่าระยะเวลาแบบชัดเจน; ค่าที่เป็นศูนย์หรือบวกบ่งบอกระยะเวลาที่เก็บไว้ (มิลลิวินาที) ค่าที่ไม่ได้ตั้งค่าไม่ใช่ระยะเวลาการเล่นที่คำนวณ: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่าจากเมธอด [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) เพื่อคำนวณระยะเวลาดังกล่าว การตั้งค่าประเภทการเปลี่ยนอาจกำหนดค่าเริ่มต้นของระยะเวลา จึงควรตรวจสอบการตั้งค่าเดิมก่อน
 
 ```python
 import jpype
@@ -352,11 +396,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Morph Transition**
+## **การเปลี่ยน Morph**
 
-การเปลี่ยน Morph ทำให้วัตถุเปลี่ยนแปลงระหว่างสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟกต์ Morph ง่าย ๆ ให้ทำสำเนาสไลด์ ย้ายหรือปรับขนาดวัตถุบนสำเนา แล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง จะทำให้วัตถุที่สอดคล้องกันแอนิเมตจากสภาพเดิมไปสภาพที่แก้ไข
+การเปลี่ยน Morph ทำให้วัตถุบนสไลด์ต่อเนื่องแอนิเมชันระหว่างสไลด์ที่ต่อกัน เพื่อสร้างเอฟเฟกต์ Morph อย่างง่าย ให้คัดลอกสไลด์ ย้ายหรือปรับขนาดวัตถุบนสำเนา แล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง การเปลี่ยนนี้จะทำให้วัตถุที่สอดคล้องกันแอนิเมชันจากสภาพเดิมไปยังสภาพที่แก้ไข
 
-ตัวอย่างต่อไปสร้างสไลด์ที่มีสี่เหลี่ยมข้อความ ทำสำเนาสไลด์ และเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสำเนา จากนั้นเลือก Morph จาก enumeration [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกในโปรแกรมแสดงสไลด์ที่รองรับ Morph เพื่อดูเอฟเฟกต์ขณะแสดงสไลด์
+ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ คัดลอกสไลด์และเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสำเนา จากนั้นเลือก Morph จากการนับประเภท [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกในตัวชมงานนำเสนอที่รองรับ Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
 
 ```python
 import jpype
@@ -389,15 +433,15 @@ finally:
 
 ## **ประเภท Morph Transition**
 
-enumeration [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และแอนิเมตเนื้อหา:
+การนับประเภท [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และแอนิเมชันเนื้อหา:
 
-- [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) จัดการแต่ละรูปร่างเป็นวัตถุทั้งหมด
-- [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) แอนิเมตข้อความโดยจับคู่คำเมื่อเป็นไปได้
-- [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) แอนิเมตข้อความโดยจับคู่ตัวอักษรเมื่อเป็นไปได้
+- [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) ปฏิบัติวัตถุแต่ละรูปเป็นวัตถุทั้งหมด
+- [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) แอนิเมชันข้อความโดยจับคู่คำเมื่อเป็นไปได้
+- [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) แอนิเมชันข้อความโดยจับคู่อักขระเมื่อเป็นไปได้
 
-ใช้ [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) ค่าที่ได้จะเป็นอินสแตนซ์ของคลาส [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType) จะเลือกโหมดการจับคู่นั้น
+ใช้เมธอด [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) เพื่อเลือก Morph ก่อนเข้าถึงเมธอด [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) ค่าที่ได้จะเป็นอินสเตนซ์ของคลาส [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType) เลือกโหมดการจับคู่
 
-ตัวอย่างนี้เปิดงานนำเสนอที่สร้างในส่วนก่อนหน้านี้และตั้งค่าสไลด์ที่สองให้ใช้การแอนิเมต Morph ตามคำ
+ตัวอย่างนี้เปิดงานนำเสนอที่สร้างในส่วนก่อนหน้าและกำหนดให้สไลด์ที่สองใช้แอนิเมชัน Morph ตามคำ
 
 ```python
 import jpype
@@ -427,11 +471,11 @@ finally:
     presentation.dispose()
 ```
 
-## **ตั้งค่าเอฟเฟกต์การเปลี่ยน**
+## **ตั้งค่าการเปลี่ยนเอฟเฟกต์**
 
-บางการเปลี่ยนเปิดเผยตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) ตั้งค่าประเภทก่อน แล้วใช้คลาสที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue)
+บางการเปลี่ยนเปิดเผยตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์เริ่มจากหน้าจอดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วยเมธอด [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) ตั้งค่าประเภทก่อน แล้วใช้คลาสที่เหมาะสมจากเมธอด [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue)
 
-ตัวอย่างต่อไปใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` เรียก [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) ผ่าน [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
+ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` เรียกเมธอด [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) ผ่านคลาส [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
 
 ```python
 import jpype
@@ -462,16 +506,16 @@ finally:
 
 **ฉันสามารถควบคุมความเร็วการเล่นของการเปลี่ยนสไลด์ได้หรือไม่?**
 
-ได้. ควรใช้ [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แน่นอนเป็นมิลลิวินาที หรือใช้ [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) เมื่อหมวดความเร็วที่กำหนดไว้ล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) (Slow, Medium, Fast) เพียงพอและไม่มีการกำหนดระยะเวลาชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนแยกจากความล่าช้าการดำเนินการอัตโนมัติ
+ได้ค่ะ แนะนำให้ใช้เมธอด [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แม่นยำเป็นมิลลิวินาที ใช้เมธอด [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) เมื่อหมวดความเร็วที่กำหนดไว้ล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) — Slow, Medium หรือ Fast — เพียงพอและไม่มีการกำหนดระยะเวลาอย่างชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนแยกจากความล่าช้าการเลื่อนอัตโนมัติ
 
-**ฉันสามารถแนบเสียงเข้ากับการเปลี่ยนและทำให้วนซ้ำได้หรือไม่?**
+**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้มันวนซ้ำได้หรือไม่?**
 
-ได้. กำหนดเสียงฝังด้วย [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound) ส่งค่า StartSound จาก enumeration [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) ไปยัง [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode) และเปิดใช้งาน [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) ด้วย `True` เสียงจะวนซ้ำจนกว่าจะมีเหตุการณ์เสียงต่อไปในการแสดงสไลด์
+ได้ค่ะ กำหนดเสียงฝังด้วยเมธอด [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound) ส่งค่า `StartSound` จากการนับประเภท [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) ไปยังเมธอด [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode) และเปิดใช้งานเมธอด [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) ด้วยค่า `True` เสียงจะวนจนกว่าจะมีเหตุการณ์เสียงต่อไปในการแสดงสไลด์
 
-**วิธีที่เร็วที่สุดในการใส่การเปลี่ยนเดียวกันให้กับทุกสไลด์คืออะไร?**
+**วิธีที่เร็วที่สุดในการใช้การเปลี่ยนเดียวกันกับทุกสไลด์คืออะไร?**
 
-วนลูปผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) ของงานนำเสนอและเรียก [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) ด้วยค่าที่เหมือนกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันทั่วทั้งสไลด์
+วนลูปผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) ของงานนำเสนอและเรียกเมธอด [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) ด้วยค่าที่เหมือนกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันทั่วทั้งสไลด์
 
-**ฉันจะตรวจสอบว่าตอนนี้สไลด์ใช้การเปลี่ยนอะไรอยู่ได้อย่างไร?**
+**ฉันจะตรวจสอบว่าใส่การเปลี่ยนใดไว้บนสไลด์ในขณะนี้ได้อย่างไร?**
 
-เรียก [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) บนผลลัพธ์ของเมธอด [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์ จะได้ค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) ค่าที่เป็น None_ หมายถึงไม่มีการใช้เอฟเฟกต์การเปลี่ยนใด ๆ
+เรียกเมธอด [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) บนผลลัพธ์ของเมธอด [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) ของสไลด์ จะคืนค่าจากการนับประเภท [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) ; ค่า `None_` หมายถึงไม่มีการตั้งค่าการเปลี่ยนใด ๆ บนสไลด์นั้น.

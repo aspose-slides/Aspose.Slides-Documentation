@@ -9,7 +9,7 @@ keywords:
 - dia‑overgang toevoegen
 - dia‑overgang toepassen
 - geavanceerde dia‑overgang
-- Morph‑overgang
+- morph‑overgang
 - overgangstype
 - overgangseffect
 - PowerPoint
@@ -17,17 +17,17 @@ keywords:
 - presentatie
 - Python
 - Aspose.Slides
-description: "Pas dia‑overgangen toe, configureer automatische dia‑voortzetting en pas Morph en andere overgangseffecten aan met Aspose.Slides for Python via .NET."
+description: "Dia‑overgangen toepassen, automatische dia‑voortgang configureren en Morph en andere overgangseffecten aanpassen met Aspose.Slides voor Python via .NET."
 ---
 ## **Overzicht**
 
-Dia‑overgangen bepalen hoe dia’s verschijnen tijdens een diavoorstelling. Met Aspose.Slides for Python via .NET kun je een overgangseffect voor elke dia kiezen, de voortgang per muisklik of timer configureren en opties die specifiek zijn voor een effect aanpassen. Dit artikel gebruikt Python‑voorbeelden om overgangen toe te passen, exacte overgangsduren in te stellen, diatiming te beheren en een Morph‑overgang tussen twee dia’s te maken. De voorbeelden laten ook zien hoe je de instellingen opslaat in een PPTX‑bestand.
+Dia‑overgangen bepalen hoe dia’s verschijnen tijdens een diavoorstelling. Met Aspose.Slides voor Python via .NET kun je voor elke dia een overgangseffect kiezen, de voortgang via muisklik of timer configureren en opties aanpassen die specifiek zijn voor een effect. Dit artikel gebruikt Python‑voorbeelden om overgangen toe te passen, exacte overgangsduren in te stellen, dia‑timing te beheren en een Morph‑overgang tussen twee dia’s te maken. De voorbeelden laten ook zien hoe je de instellingen in een PPTX‑bestand opslaat.
 
 ## **Dia‑overgang toevoegen**
 
-Om een overgang toe te passen, laad je een presentatie met de [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/)‑klasse en krijg je toegang tot de eigenschap van de dia [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/). Stel de [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) in op een waarde uit de [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑enumeratie en sla vervolgens de presentatie op.
+Om een overgang toe te passen, laad je een presentatie met de [Presentation](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/) klasse en krijg je toegang tot de dia’s [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) eigenschap. Stel zijn [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) in op een waarde uit de [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) enumeratie, en sla vervolgens de presentatie op.
 
-Het volgende voorbeeld past een Circle‑overgang toe op de eerste dia en een Comb‑overgang op de tweede. Gebruik een bestand `input.pptx` met minimaal twee dia’s.
+Het volgende voorbeeld past een Circle‑overgang toe op de eerste dia en een Comb‑overgang op de tweede. Gebruik een `input.pptx`‑bestand met ten minste twee dia’s.
 
 ```python
 import aspose.slides as slides
@@ -42,11 +42,11 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least two slides.")
 ```
 
-## **Wheel‑overgang**
+## **Wiel‑overgang**
 
-De eigenschap [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) van [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) bepaalt het aantal radiale sectoren dat de bestemmingsdia onthult. Stel het [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) van de dia‑overgang in op WHEEL vanuit [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) voordat je toegang krijgt tot [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) als [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/).
+De [spokes](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/spokes/) eigenschap van [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/) bepaalt het aantal radiale sectoren dat de doeldia onthult. Stel de dia‑overgang [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) in op WHEEL vanuit [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) voordat je toegang krijgt tot [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) als [WheelTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/wheeltransition/).
 
-Dit voorbeeld maakt twee identieke dia‑paren: een zwarte dia gevolgd door een dia met een gouden rechthoek. De bestemmingsdia’s gebruiken respectievelijk 1 en 8 spaken, met dezelfde [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) en een expliciete [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) van 8 000 ms om het verschil duidelijk waar te nemen.
+Dit voorbeeld maakt twee identieke paar dia’s: een zwarte dia gevolgd door een dia met een gouden rechthoek. De doeldia’s gebruiken respectievelijk 1 en 8 spaken, dezelfde [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) en een expliciete [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) van 8 000 milliseconden zodat het verschil duidelijk observeerbaar is.
 
 ```python
 import aspose.slides as slides
@@ -82,11 +82,45 @@ with slides.Presentation() as presentation:
     presentation.save("wheel-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Open de uitvoer‑presentatie in PowerPoint en start de diavoorstelling. Ga van dia 1 naar dia 2 en vervolgens van dia 3 naar dia 4. In de PowerPoint‑weergave onthult de geverifieerde spraakinstelling van 1 de dia met één klokrichting‑vegen; de geverifieerde instelling van 8 onthult deze via acht radiale sectoren tegelijk. De inhoud van de bestemmingsdia´s en de timing van de overgang zijn identiek, dus het verschil zit in het aantal onthullingssectoren.
+Open de uitvoerpresentatie in PowerPoint en start de diavoorstelling. Ga van dia 1 naar dia 2 en vervolgens van dia 3 naar dia 4. In PowerPoint‑afspeelmodus onthult de geverifieerde spakencount van 1 de dia met één klokwijzer‑beweging; de count van 8 onthult hem via acht radiale sectoren tegelijk. De inhoud en overgangstiming van de doel‑dia’s zijn identiek, dus het verschil zit in het aantal onthullingssectoren.
 
-## **Fade Through Black met de Reveal‑overgang**
+## **Vlieg‑richting en bounce instellen**
 
-Stel het [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) van de bestemmingsdia in op Reveal en zet vervolgens [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) op het resulterende [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/)‑object. Het voorbeeld maakt een teal‑brondia en een coral‑bestemmingsdia, waarna het paar wordt gekloond. Beide paren gebruiken dezelfde twee‑seconden Reveal‑overgang. Alleen het tweede paar vervaagt via zwart.
+Stel op de doeldia de overgang [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) in op [TransitionType.FLYTHROUGH](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) voordat je toegang krijgt tot zijn [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/) als een [FlyThroughTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/). Het geselecteerde type bepaalt welke instellingen beschikbaar zijn. Stel [direction](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/direction/) in op `IN` of `OUT` vanuit [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitioninoutdirectiontype/) om de reisrichting te kiezen. Schakel [has_bounce](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/flythroughtransition/has_bounce/) in om een bounce aan de beweging toe te voegen.
+
+Het voorbeeld maakt een dia met een rechthoek en een dia met een cirkel, en kloont vervolgens het paar. Beide overgangen gebruiken de naar‑binnen richting en duren twee seconden. Alleen de tweede heeft een bounce.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    source = presentation.slides[0]
+    destination = presentation.slides.add_empty_slide(source.layout_slide)
+    source.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 50, 100, 240, 150)
+    destination.shapes.add_auto_shape(slides.ShapeType.ELLIPSE, 380, 200, 200, 200)
+
+    presentation.slides.add_clone(source)
+    destination_with_bounce = presentation.slides.add_clone(destination)
+
+    for slide, has_bounce in ((destination, False), (destination_with_bounce, True)):
+        transition = slide.slide_show_transition
+        transition.type = slides.slideshow.TransitionType.FLYTHROUGH
+        transition.duration = 2000
+
+        flythrough = transition.value
+        flythrough.direction = slides.slideshow.TransitionInOutDirectionType.IN
+        flythrough.has_bounce = has_bounce
+
+    presentation.save("flythrough.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Open `flythrough.pptx` in PowerPoint en druk op **F5** om de diavoorstelling te starten. Ga van dia 1 naar dia 2 om de beweging zonder bounce te zien, en vervolgens van dia 3 naar dia 4 om deze met bounce te zien. Statische dia‑afbeeldingen tonen alleen de vormen in rust.
+
+![Zij-naast-zij PowerPoint‑afspeelweergave van de naar binnen gerichte Flythrough‑overgang zonder bounce links en met bounce rechts.](flythrough-bounce.gif)
+
+## **Vervagen via zwart met de Reveal‑overgang**
+
+Stel het [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) van de doeldia‑overgang in op Reveal, en stel vervolgens [through_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/through_black/) in op het resulterende [RevealTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/revealtransition/) object. Het voorbeeld maakt een teal‑bron‑dia en een coral‑doeldia, en kloont vervolgens het paar. Beide paren gebruiken dezelfde tweeseconden Reveal‑overgang. Alleen het tweede paar vervaagt via zwart.
 
 ```python
 import aspose.slides as slides
@@ -123,23 +157,23 @@ with slides.Presentation() as presentation:
     presentation.save("reveal-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Open `reveal-transitions.pptx` in PowerPoint en start de diavoorstelling. Ga van dia 1 naar dia 2 om teal rechtstreeks in coral te laten vervagen. Ga vervolgens van dia 3 naar dia 4. Het scherm wordt kort donker tot bijna zwart voordat de coral‑dia verschijnt. Beide dia’s behouden hun oorspronkelijke achtergrondkleuren.
+Open `reveal-transitions.pptx` in PowerPoint en start de diavoorstelling. Ga van dia 1 naar dia 2 om teal direct in coral te laten vervagen. Ga vervolgens van dia 3 naar dia 4. Het scherm wordt kort donker tot bijna zwart voordat de coral‑dia verschijnt. Beide dia’s behouden hun oorspronkelijke achtergrondkleuren.
 
-De rijen hieronder tonen frames uit PowerPoint met tussenpozen van een halve seconde. Vergelijk het middelste frame in elke rij om het effect van de instelling te zien.
+De rijen hieronder tonen frames uit PowerPoint met intervallen van een halve seconde. Vergelijk het middelste frame in elke rij om het effect van de instelling te zien.
 
-![PowerPoint‑weergave met through_black uitgeschakeld (boven) en ingeschakeld (onder). Alleen de onderste rij gaat door bijna zwart.](reveal-through-black.png)
+![PowerPoint‑afspeelweergave met through_black uitgeschakeld (boven) en ingeschakeld (onder). Alleen de onderste rij gaat bijna zwart voorbij.](reveal-through-black.png)
 
 ## **Geavanceerde dia‑overgang toevoegen**
 
-Je kunt configureren hoe lang een dia op het scherm blijft en of een muisklik de diavoorstelling voortzet. De volgende eigenschappen regelen dit gedrag:
+Je kunt configureren hoe lang een dia op het scherm blijft en of een muisklik de diavoorstelling voortzet. De volgende eigenschappen sturen dit gedrag:
 
-- [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) stelt de kijker in staat om door te klikken.
-- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) maakt automatische voortzetting mogelijk.
-- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) bepaalt de wachttijd vóór automatische voortzetting, in milliseconden.
+- [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) staat de kijker toe om door te gaan door op de muis te klikken.
+- [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) schakelt automatische voortgang in.
+- [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) specificeert de vertraging vóór automatische voortgang, in milliseconden.
 
-Schakel zowel klik‑ als timer‑voortzetting in zodat de kijker kan doorgaan met een klik of wachten op de timer. Om alleen de timer te gebruiken, zet je [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) op `False`. De wachttijd bepaalt wanneer de diavoorstelling voortgaat; hij stelt de duur van het visuele overgangseffect niet in.
+Schakel zowel klik‑ als timer‑voortgang in zodat de kijker kan doorgaan met een klik of kan wachten op de timer. Om alleen de timer te gebruiken, zet je [advance_on_click](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_on_click/) op `False`. De vertraging bepaalt wanneer de diavoorstelling voortschrijdt; hij stelt niet de duur van het visuele overgangseffect in.
 
-Dit voorbeeld kent verschillende effecten toe aan de eerste drie dia’s en schakelt automatische voortzetting in na respectievelijk 3, 5 en 7 seconden. Muisklikken kunnen deze dia’s ook voortzetten. Gebruik een bestand `input.pptx` met ten minste drie dia’s.
+Dit voorbeeld kent verschillende effecten toe aan de eerste drie dia’s en schakelt automatische voortgang in na respectievelijk 3, 5 en 7 seconden. Muisklikken kunnen deze dia’s ook voortzetten. Gebruik een `input.pptx`‑bestand met ten minste drie dia’s.
 
 ```python
 import aspose.slides as slides
@@ -169,9 +203,9 @@ with slides.Presentation("input.pptx") as presentation:
         print("The input presentation must contain at least three slides.")
 ```
 
-Om te controleren of timer‑voortzetting is ingeschakeld, lees je [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). Een opgeslagen wachttijd alleen geeft niet aan dat de timer actief is.
+Om te controleren of timer‑voortgang is ingeschakeld, lees je [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/). Een opgeslagen vertraging alleen geeft niet aan dat de timer actief is.
 
-Het volgende voorbeeld opent het hierboven opgeslagen bestand, meldt elke ingeschakelde timer en schakelt automatische voortzetting uit voor dia’s met een wachttijd groter dan twee seconden. Het schakelt muisklikken in voor die dia’s en slaat de bijgewerkte instellingen op.
+Het volgende voorbeeld opent het hierboven opgeslagen bestand, meldt elke ingeschakelde timer en schakelt automatische voortgang uit voor dia’s met een vertraging groter dan twee seconden. Het schakelt muisklikken in voor die dia’s en slaat de bijgewerkte instellingen op.
 
 ```python
 import aspose.slides as slides
@@ -192,26 +226,25 @@ with slides.Presentation("advanced-transitions.pptx") as presentation:
 
 ## **Overgangstiming nauwkeurig regelen**
 
-Gebruik [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) om de exacte lengte van een overgangseffect in milliseconden te specificeren. De eigenschap [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) van de dia exposeert deze instellingen via [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/):
+Gebruik [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) om de exacte lengte van een overgangseffect in milliseconden op te geven. De dia‑eigenschap [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) maakt deze instellingen beschikbaar via [SlideShowTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/):
 
 | Eigenschap | Doel |
 | --- | --- |
 | [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) | Stelt de duur van het overgangseffect zelf in, in milliseconden. |
-| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Stelt de wachttijd in voordat de dia automatisch wordt voortgezet, in milliseconden. Schakel [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) in om deze timer te activeren. |
-| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Selecteert een vooraf gedefinieerde snelheidscategorie uit [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM of FAST. Wordt gebruikt wanneer geen exacte duur is opgegeven. |
+| [advance_after_time](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after_time/) | Stelt de vertraging in voordat de dia automatisch wordt voortgezet, in milliseconden. Schakel [advance_after](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/advance_after/) in om deze timer te activeren. |
+| [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) | Selecteert een vooraf gedefinieerde snelheidscategorie uit [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/): SLOW, MEDIUM, of FAST. Wordt gebruikt wanneer geen exacte duur is opgegeven. |
 
-[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) regelt alleen het overgangseffect; hij bepaalt niet hoe lang de dia zichtbaar blijft. Configureer de automatische voortzettings‑wachttijd apart. Wanneer geen expliciete duur is opgegeven, bepaalt Aspose.Slides de effectduur op basis van het overgangstype en de [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/)‑waarde.
-
+[duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) regelt alleen het overgangseffect; hij bepaalt niet hoe lang de dia zichtbaar blijft. Configureer de automatische voortgangs‑vertraging apart. Wanneer geen expliciete duur is ingesteld, bepaalt Aspose.Slides de effectduur op basis van het overgangstype en de [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) waarde.
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750‑ms transition duration and 5,000‑ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Aparte balken geven de overgangsduur van 750 ms en de automatische voortgang van 5 000 ms weer.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*Het gedeelde voorbeeld geeft elke dia een 750‑ms Fade‑overgang en schakelt apart automatische voortzetting in op 5 000 ms. De overgangsduur regelt het effect; de voortzetting regelt wanneer de dia wordt verlaten. Deze balken zijn schematische instellingen, niet een gemeten gecombineerde tijdlijn.*
+*Het gedeelde voorbeeld geeft elke dia een Fade‑overgang van 750 ms en schakelt apart automatische voortgang in na 5 000 ms. De duur van de overgang bepaalt het effect; de voortgang bepaalt wanneer de dia wordt verlaten. Deze balken zijn schematische instellingen, geen gemeten gecombineerde tijdlijn.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Dezelfde duur toepassen op elke dia**
 
-Voor een consistent tempo, gebruik je hetzelfde effect en dezelfde exacte duur op elke dia. Dit voorbeeld laadt `input.pptx`, selecteert Fade vanuit [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), en geeft elke overgang een duur van 750 milliseconden. Het schakelt automatisch voortzetten in na 5 000 milliseconden en schakelt voortzetten per muisklik uit, vervolgens wordt het resultaat opgeslagen als PPTX.
+Voor een consistente timing kun je hetzelfde effect en dezelfde exacte duur op elke dia toepassen. Dit voorbeeld laadt `input.pptx`, kiest Fade vanuit [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/), en geeft elke overgang een duur van 750 milliseconden. Het schakelt apart automatische voortgang in na 5 000 milliseconden en schakelt voortgang via muisklik uit, waarna het resultaat als PPTX wordt opgeslagen.
 
 ```python
 import aspose.slides as slides
@@ -222,7 +255,7 @@ with slides.Presentation("input.pptx") as presentation:
         transition.type = slides.slideshow.TransitionType.FADE
         transition.duration = 750
 
-        # Configureer automatische voortzetting onafhankelijk van de effectduur.
+        # Configureer automatische voortgang onafhankelijk van de effectduur.
         transition.advance_after = True
         transition.advance_after_time = 5000
         transition.advance_on_click = False
@@ -230,9 +263,9 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("precise-transitions.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Verschillende duur per individuele dia instellen**
+### **Verschillende duurinstellingen voor individuele dia's**
 
-Verschillende dia’s kunnen verschillende effectduren hebben. Bijvoorbeeld, gebruik een korte overgang voor een titel­dia en een langere overgang voor een sectie‑introductie. Dit voorbeeld stelt 500 ms in voor de eerste dia en 1 200 ms voor de tweede. Gebruik een `input.pptx`‑bestand met ten minste twee dia’s.
+Verschillende dia’s kunnen verschillende effectduren gebruiken. Bijvoorbeeld, een korte overgang voor een titel‑dia en een langere voor een sectie‑introductie. Dit voorbeeld stelt 500 milliseconden in voor de eerste dia en 1 200 milliseconden voor de tweede. Gebruik een `input.pptx`‑bestand met ten minste twee dia’s.
 
 ```python
 import aspose.slides as slides
@@ -254,13 +287,13 @@ with slides.Presentation("input.pptx") as presentation:
 
 ### **Overgangen coördineren met geanimeerde output**
 
-Bij het voorbereiden van een [animated GIF](/slides/nl/python-net/convert-powerpoint-to-animated-gif/), een [HTML5 presentation](/slides/nl/python-net/export-to-html5/) of een [video](/slides/nl/python-net/convert-powerpoint-to-video/), stel je exacte overgangsduren in vóór export om het beoogde tempo te laten overeenkomen. Gebruik bijvoorbeeld een vervaging van 600 ms tussen scènes en pas elke dia‑voortzettings‑vertraging apart aan zodat er tijd is voor de bijbehorende voice‑over of inhoud.
+Wanneer je een [animated GIF](/slides/nl/python-net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/nl/python-net/export-to-html5/), of [video](/slides/nl/python-net/convert-powerpoint-to-video/) voorbereidt, stel dan exacte overgangsduren in vóór export om de beoogde timing te laten overeenkomen. Bijvoorbeeld, gebruik een fade van 600 ms tussen scènes, en pas elke dia‑voortgangs‑vertraging apart aan om tijd te geven aan de voice‑over of inhoud.
 
-Voor GIF‑ en video‑output, stem de framesnelheid af op de effectduur: 600 ms komt overeen met 18 frames bij 30 fps. In HTML5, schakel geanimeerde overgangen in de exportinstellingen in. Controleer welke effecten en timingopties de gekozen export‑indeling ondersteunt en bekijk een voorbeeld van de output om synchronisatie te bevestigen.
+Voor GIF en video stem je de output‑framerate af op de effectduur: 600 ms komt overeen met 18 frames bij 30 fps. In HTML5 schakel je geanimeerde overgangen in de exportinstellingen in. Controleer de ondersteunde effecten en timingopties van het gekozen exportformaat en bekijk een preview om synchronisatie te bevestigen.
 
-### **Een bestaande overgangsduur uitlezen**
+### **Bestaande overgangsduur lezen**
 
-Lees [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) uit voordat je de overgang wijzigt om te bepalen of er een expliciete waarde is opgeslagen. Een waarde van `-1` betekent dat er geen expliciete duur is ingesteld; een niet‑negatieve waarde geeft de opgeslagen duur in milliseconden aan. De niet‑ingestelde waarde is niet de berekende afspeelduur: Aspose.Slides gebruikt het overgangstype en de [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) om die duur te bepalen. Het instellen van een overgangstype kan een duur initialiseren, dus inspecteer eerst de oorspronkelijke instellingen.
+Lees de [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) voordat je de overgang aanpast om te bepalen of er een expliciete waarde is opgeslagen. Een waarde van `-1` betekent dat er geen expliciete duur is ingesteld; een niet‑negatieve waarde geeft de opgeslagen duur in milliseconden weer. De niet‑ingestelde waarde is niet de berekende afspeelduur: Aspose.Slides gebruikt het overgangstype en de [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) om die duur te bepalen. Het instellen van een overgangstype kan een duur initialiseren, dus inspecteer eerst de oorspronkelijke instellingen.
 
 ```python
 import aspose.slides as slides
@@ -278,9 +311,9 @@ with slides.Presentation("input.pptx") as presentation:
 
 ## **Morph‑overgang**
 
-De Morph‑overgang animeert wijzigingen tussen objecten op opeenvolgende dia’s. Om een eenvoudige Morph‑effect te maken, kloon je een dia, verplaats of wijzig je de grootte van een object op de kloon, en pas je de Morph‑overgang toe op de tweede dia. Dit geeft de overgang bijbehorende objecten om te animeren tussen hun originele en gewijzigde toestand.
+De Morph‑overgang animeert veranderingen tussen objecten op opeenvolgende dia’s. Om een eenvoudige Morph‑effect te maken, kloon je een dia, verplaats of wijzig je de grootte van een object op de kloon, en pas je de Morph‑overgang toe op de tweede dia. Dit geeft de overgang overeenkomstige objecten om te animeren tussen hun oorspronkelijke en gewijzigde toestand.
 
-Het volgende voorbeeld maakt een dia met een tekst‑rechthoek, kloont de dia, en verandert de positie en grootte van de rechthoek op de kloon. Vervolgens selecteert het Morph vanuit de [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑enumeratie voor de tweede dia. Open het opgeslagen bestand in een presentatie‑viewer die Morph ondersteunt om het effect tijdens een diavoorstelling te zien.
+Het volgende voorbeeld maakt een dia met een tekst‑rechthoek, kloont de dia, en verandert de positie en grootte van de rechthoek op de kloon. Vervolgens selecteert het Morph vanuit de [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) enumeratie voor de tweede dia. Open het opgeslagen bestand in een presenter die Morph ondersteunt om het effect tijdens een diavoorstelling te zien.
 
 ```python
 import aspose.slides as slides
@@ -304,13 +337,13 @@ with slides.Presentation() as presentation:
 
 ## **Morph‑overgangstypen**
 
-De enumeratie [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) bepaalt hoe Morph inhoud overeenstemt en animeert:
+De [TransitionMorphType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) enumeratie bepaalt hoe Morph inhoud koppelt en animeert:
 
 - [BY_OBJECT](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) behandelt elke vorm als één geheel.
-- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animeert tekst door woorden waar mogelijk te koppelen.
-- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animeert tekst door karakters waar mogelijk te koppelen.
+- [BY_WORD](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animeert tekst door woorden te koppelen waar mogelijk.
+- [BY_CHAR](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionmorphtype/) animeert tekst door tekens te koppelen waar mogelijk.
 
-Stel het [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) van de overgang in op Morph voordat je toegang krijgt tot de [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/). De waarde levert dan het [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/)‑object, waarvan de eigenschap [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) de te kiezen overeenkomende modus bepaalt.
+Stel de overgang [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) in op Morph voordat je toegang krijgt tot zijn [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/). De waarde levert vervolgens het [MorphTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/) object, waarvan de [morph_type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/morphtransition/morph_type/) eigenschap de matching‑modus selecteert.
 
 Dit voorbeeld opent de presentatie die in de vorige sectie is gemaakt en configureert de tweede dia om woord‑gebaseerde Morph‑animatie te gebruiken.
 
@@ -334,9 +367,9 @@ with slides.Presentation("morph-transition.pptx") as presentation:
 
 ## **Overgangseffecten instellen**
 
-Sommige overgangen bieden extra opties, zoals richting of of het effect start vanaf een zwart scherm. De beschikbare opties hangen af van het geselecteerde [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/). Stel eerst het type in en gebruik vervolgens het juiste overgangsobject via zijn [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/).
+Sommige overgangen bieden extra opties, zoals richting of of het effect start vanaf een zwart scherm. De beschikbare opties hangen af van het geselecteerde overgang [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/). Stel eerst het type in, en gebruik daarna het juiste overgangsobject vanuit zijn [value](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/value/).
 
-Het volgende voorbeeld past een Cut‑overgang toe op de eerste dia van `input.pptx`. Het stelt [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) in via [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/) zodat de overgang start vanaf een zwart scherm.
+Het volgende voorbeeld past een Cut‑overgang toe op de eerste dia van `input.pptx`. Het zet [from_black](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/from_black/) via [OptionalBlackTransition](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/optionalblacktransition/) zodat de overgang start vanaf een zwart scherm.
 
 ```python
 import aspose.slides as slides
@@ -357,16 +390,16 @@ with slides.Presentation("input.pptx") as presentation:
 
 **Kan ik de afspeelsnelheid van een dia‑overgang regelen?**
 
-Ja. Geef de voorkeur aan [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) wanneer je een exacte effectduur in milliseconden nodig hebt. Gebruik [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) wanneer een vooraf gedefinieerde [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/)‑categorie — SLOW, MEDIUM of FAST — voldoende is en er geen expliciete duur is ingesteld. Deze instellingen regelen het overgangseffect onafhankelijk van de automatische voortzettings‑vertraging.
+Ja. Geef de voorkeur aan [duration](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/duration/) wanneer je een exacte effectduur in milliseconden nodig hebt. Gebruik [speed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/speed/) wanneer een vooraf gedefinieerde [TransitionSpeed](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionspeed/)‑categorie — SLOW, MEDIUM of FAST — voldoende is en er geen expliciete duur is ingesteld. Deze instellingen regelen het overgangseffect onafhankelijk van de automatische voortgangs‑vertraging.
 
-**Kan ik audio aan een overgang toevoegen en laten herhalen?**
+**Kan ik audio aan een overgang koppelen en laten herhalen?**
 
-Ja. Koppel ingebouwde audio aan [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/), stel [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/) in op START_SOUND vanuit de [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/)‑enumeratie, en activeer [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/). Het geluid blijft herhalen tot het volgende geluid‑evenement in de diavoorstelling.
+Ja. Ken ingesloten audio toe aan [sound](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound/), stel [sound_mode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_mode/) in op START_SOUND vanuit de [TransitionSoundMode](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitionsoundmode/) enumeratie, en schakel [sound_loop](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/sound_loop/) in. Het geluid wordt herhaald tot het volgende geluidsevenement in de diavoorstelling.
 
 **Wat is de snelste manier om dezelfde overgang op elke dia toe te passen?**
 
-Loop door de [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/)‑collectie van de presentatie en stel de [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) van elke dia‑overgang in op dezelfde waarde. Stel eventuele timing‑ en effectopties in dezelfde lus in om het gedrag consistent te houden over alle dia’s.
+Loop door de [slides](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/slides/) collectie van de presentatie en stel voor elke dia het overgangs‑[type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) in op dezelfde waarde. Stel timing‑ en effectopties in dezelfde lus in om het gedrag consistent te houden over alle dia’s.
 
 **Hoe kan ik controleren welke overgang momenteel op een dia is ingesteld?**
 
-Lees de [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/)‑eigenschap van de [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/) van de dia. Deze retourneert een waarde uit de [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/)‑enumeratie; NONE betekent dat er geen overgangseffect is toegepast.
+Lees de [type](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/slideshowtransition/type/) eigenschap van de dia’s [slide_show_transition](https://reference.aspose.com/slides/python-net/aspose.slides/slide/slide_show_transition/). Deze retourneert een waarde uit de [TransitionType](https://reference.aspose.com/slides/python-net/aspose.slides.slideshow/transitiontype/) enumeratie; NONE betekent dat er geen overgangseffect is toegepast.

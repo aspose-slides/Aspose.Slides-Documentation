@@ -9,7 +9,7 @@ keywords:
 - добавить переход слайда
 - применить переход слайда
 - расширенный переход слайда
-- Morph переход
+- переход Morph
 - тип перехода
 - эффект перехода
 - PowerPoint
@@ -17,17 +17,17 @@ keywords:
 - презентация
 - Java
 - Aspose.Slides
-description: "Применяйте переходы слайдов, настраивайте автоматическое переключение слайдов и настраивайте Morph и другие эффекты переходов с помощью Aspose.Slides для Java."
+description: "Применяйте переходы слайдов, настраивайте автоматическое продвижение слайдов и кастомизируйте Morph и другие эффекты переходов с помощью Aspose.Slides для Java."
 ---
 ## **Обзор**
 
-Переходы слайдов управляют тем, как слайды появляются во время показа. С помощью Aspose.Slides for Java вы можете выбирать эффект перехода для каждого слайда, настраивать переключение по щелчку мыши или таймеру и задавать параметры, характерные для конкретного эффекта. В этой статье используются примеры на Java для применения переходов, установки точных длительностей переходов, управления временем показа слайдов и создания перехода Morph между двумя слайдами. Примеры также показывают, как сохранить настройки в файл PPTX.
+Переходы слайдов управляют тем, как слайды появляются во время показа. С помощью Aspose.Slides for Java вы можете выбрать эффект перехода для каждого слайда, настроить переход по щелчку мыши или таймеру и изменить параметры, характерные для конкретного эффекта. В этой статье приведены примеры на Java, демонстрирующие применение переходов, установку точных длительностей переходов, управление таймингом слайдов и создание перехода Morph между двумя слайдами. Примеры также показывают, как сохранить настройки в файл PPTX.
 
 ## **Добавление перехода слайда**
 
-Чтобы применить переход, загрузите презентацию с помощью класса [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) и получите доступ к настройкам перехода слайда через [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Используйте [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) со значением из перечисления [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), затем сохраните презентацию.
+Чтобы применить переход, загрузите презентацию с помощью класса [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) и получите настройки перехода слайда через [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Используйте [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) с значением из перечисления [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), затем сохраните презентацию.
 
-В следующем примере применяется переход Circle к первому слайду и переход Comb ко второму. Используйте файл `input.pptx` с минимум двумя слайдами.
+В следующем примере к первому слайду применяется переход Circle, а ко второму — Comb. Используйте файл `input.pptx` с минимум двумя слайдами.
 
 ```java
 import com.aspose.slides.*;
@@ -49,9 +49,9 @@ try {
 
 ## **Переход «Колесо»**
 
-Метод [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) интерфейса [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) управляет числом радиальных секторов, открывающих целевой слайд. Установите тип перехода слайда в Wheel с помощью [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) из [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), затем получите значение через [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) как [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/).
+Метод [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) интерфейса [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) управляет числом радиальных секторов, раскрывающих целевой слайд. Установите тип перехода слайда на Wheel из [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) с помощью [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-), затем получите значение через [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) как [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/).
 
-Этот пример создает две одинаковые пары слайдов: черный слайд, за которым следует слайд с золотым прямоугольником. В целевых слайдах количество спиц — 1 и 8, одинаковая скорость задается через [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-), а явная длительность — 8 000 мс, установленная через [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-), чтобы разницу было легко заметить.
+В этом примере создаются две одинаковые пары слайдов: черный слайд, за которым следует слайд с золотым прямоугольником. На целевых слайдах количество спиц равно 1 и 8, с одинаковой скоростью, установленной через [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-), и явно заданной длительностью 8 000 мс через [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-), чтобы различие было легко заметить.
 
 ```java
 import java.awt.Color;
@@ -94,19 +94,110 @@ try {
 }
 ```
 
-Откройте полученную презентацию в PowerPoint и запустите показ. Перейдите со слайда 1 на слайд 2, затем со слайда 3 на слайд 4. При воспроизведении в PowerPoint проверенное значение спиц 1 открывает слайд одним вращением по часовой стрелке; значение 8 открывает его через восемь радиальных секторов одновременно. Содержимое назначения и время перехода одинаковы, различие только в числе секторов раскрытия.
+Откройте получившуюся презентацию в PowerPoint и запустите показ. Перейдите со слайда 1 на слайд 2, затем со слайда 3 на слайд 4. При воспроизведении в PowerPoint проверенное значение спиц 1 раскрывает слайд одним вращением по часовой стрелке; значение 8 — восемью радиальными секторами одновременно. Содержимое целевых слайдов и тайминг перехода одинаковы, различие только в числе раскрывающих секторов.
 
-## **Продвинутый переход слайда**
+## **Установка направления Flythrough и отскока**
 
-Вы можете задать, как долго слайд остаётся на экране и будет ли переход осуществляться щелчком мыши. Следующие методы управляют этим поведением:
+На целевом слайде вызовите [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) с `TransitionType.Flythrough` перед приведением результата [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) к [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/). Выбранный тип определяет доступные настройки. Передайте `In` или `Out` из [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) в [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) для выбора направления перемещения. Передайте `true` в [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) для добавления отскока.
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) позволяет зрителю перейти по щелчку мыши.  
-- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) включает автоматическое переключение.  
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) задаёт задержку перед автоматическим переключением в миллисекундах.
+В примере создаются слайд с прямоугольником и слайд с кругом, затем пара клонируется. Оба перехода используют направление внутрь и продолжаются две секунды. Отскок присутствует только у второй пары.
 
-Включите одновременно переключение по щелчку и по таймеру, чтобы зритель мог перейти кликом или дождаться таймера. Чтобы использовать только таймер, передайте `false` в [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Задержка определяет, когда показы переключаются; она не задаёт длительность визуального эффекта перехода.
+```java
+import com.aspose.slides.*;
 
-В этом примере разным первым трём слайдам назначаются разные эффекты и включается автоматическое переключение через 3, 5 и 7 секунд соответственно. По щелчку мыши эти слайды также могут переключаться. Используйте файл `input.pptx` с минимум тремя слайдами.
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Откройте `flythrough.pptx` в PowerPoint и нажмите **F5**, чтобы запустить показ. Перейдите со слайда 1 на слайд 2, чтобы увидеть движение без отскока, затем со слайда 3 на слайд 4 — с отскоком. Статичные изображения слайдов показывают только формы в покое.
+
+![Сравнительное воспроизведение PowerPoint перехода Flythrough внутрь без отскока слева и с отскоком справа.](flythrough-bounce.gif)
+
+## **Затемнение до черного с переходом Reveal**
+
+Установите тип перехода целевого слайда на Reveal, затем вызовите [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) у его настроек [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/). Пример создает бирюзовый исходный слайд и коралловый целевой слайд, затем клонирует обе. Каждая пара использует одинаковый двухсекундный переход Reveal. Только вторая пара затемняет до черного.
+
+```java
+import java.awt.Color;
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addClone(source);
+    ISlide[] slides = { source, destination };
+    Color[] backgrounds = { new Color(0, 128, 128), new Color(255, 127, 80) };
+    String[] labels = { "Source", "Destination" };
+
+    for (int i = 0; i < slides.length; i++) {
+        ISlide slide = slides[i];
+        slide.getBackground().setType(BackgroundType.OwnBackground);
+        slide.getBackground().getFillFormat().setFillType(FillType.Solid);
+        slide.getBackground().getFillFormat().getSolidFillColor().setColor(backgrounds[i]);
+
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 160, 180, 400, 130);
+        shape.getTextFrame().setText(labels[i]);
+        shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(44);
+    }
+
+    presentation.getSlides().addClone(source);
+    ISlide clonedDestination = presentation.getSlides().addClone(destination);
+    for (ISlide slide : new ISlide[] { destination, clonedDestination }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Reveal);
+        transition.setSpeed(TransitionSpeed.Slow);
+        transition.setDuration(2000);
+
+        IRevealTransition reveal = (IRevealTransition) transition.getValue();
+        reveal.setDirection(TransitionLeftRightDirectionType.Left);
+        reveal.setThroughBlack(slide == clonedDestination);
+    }
+
+    presentation.save("reveal-transitions.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Откройте сохраненную презентацию в PowerPoint и запустите показ. Перейдите со слайда 1 на слайд 2, чтобы увидеть прямое плавное появление бирюзы в коралл. Затем со слайда 3 на слайд 4. Экран коротко темнеет почти до черного, после чего появляется коралловый слайд. Оба слайда сохраняют свои исходные цвета фона.
+
+Ниже показаны кадры PowerPoint с интервалом полсекунды. Сравните средний кадр в каждой строке, чтобы увидеть эффект.
+
+![Воспроизведение PowerPoint с отключенным (верх) и включенным (низ) затемнением до черного. Только нижняя строка проходит через почти черный цвет.](reveal-through-black.png)
+
+## **Добавление расширенных переходов слайда**
+
+Вы можете настроить, как долго слайд остается на экране и будет ли щелчок мыши переводить показ дальше. Следующие методы управляют этим поведением:
+
+- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) позволяет зрителю перейти по щелчку мыши.
+- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) включает автоматический переход.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) задает задержку перед автоматическим переходом в миллисекундах.
+
+Включите оба способа, чтобы зритель мог перейти щелчком или дождаться таймера. Чтобы использовать только таймер, передайте `false` в [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). Задержка определяет момент перехода показом; она не задает длительность визуального эффекта перехода.
+
+В примере различным слайдам назначаются разные эффекты, а автоматический переход включен через 3, 5 и 7 секунд соответственно. По щелчку мыши эти слайды также могут переходить. Используйте файл `input.pptx` минимум с тремя слайдами.
 
 ```java
 import com.aspose.slides.*;
@@ -141,9 +232,9 @@ try {
 }
 ```
 
-Чтобы проверить, включено ли автоматическое переключение по таймеру, вызовите [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Хранимая задержка сама по себе не указывает, активен ли таймер.
+Чтобы проверить, включен ли автоматический переход, вызовите [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Хранение задержки само по себе не означает, что таймер активен.
 
-Следующий пример открывает сохранённый выше файл, сообщает о каждом включённом таймере и отключает автоматическое переключение для слайдов с задержкой более двух секунд. Для этих слайдов включается переключение по щелчку, после чего настройки сохраняются.
+Следующий пример открывает файл, сохраненный выше, выводит информацию о каждом включенном таймере и отключает автоматический переход у слайдов с задержкой более двух секунд. Для этих слайдов включаются щелчки мыши, после чего настройки сохраняются.
 
 ```java
 import com.aspose.slides.*;
@@ -171,25 +262,25 @@ try {
 
 ## **Точное управление временем перехода**
 
-Используйте [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) для задания точной длительности эффекта перехода в миллисекундах. Метод [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) слайда раскрывает эти настройки через интерфейс [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
+Используйте [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) для указания точной длительности эффекта перехода в миллисекундах. Метод [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) у слайда раскрывает эти настройки через интерфейс [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
 
 | Метод | Назначение |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | Устанавливает длительность самого эффекта перехода в миллисекундах. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Задаёт задержку перед автоматическим переключением слайда в миллисекундах. Передайте `true` в [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) для активации таймера. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Задает задержку перед автоматическим переходом слайда в миллисекундах. Передайте `true` в [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) для активации таймера. |
 | [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Выбирает предопределённую категорию скорости из [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium или Fast. Используется, когда точная длительность не указана. |
 
-[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) управляет только эффектом перехода; он не определяет, как долго слайд остаётся видимым. Задержку автоматического переключения необходимо настраивать отдельно. Когда явная длительность не указана, Aspose.Slides вычисляет её из типа перехода и значения [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--).
+[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) управляет только эффектом перехода; она не определяет, как долго слайд остаётся видимым. Задержку автоматического перехода конфигурируйте отдельно. Если явная длительность не задана, Aspose.Slides рассчитывает её исходя из типа перехода и значения [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Отдельные полосы указывают длительность перехода 750 мс и настройку автоматического переключения 5 000 мс.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Отдельные полосы показывают длительность 750 мс перехода и 5 000 мс автоматического перехода.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*В примере каждому слайду задаётся 750‑мс переход Fade, а автоматическое переключение включено через 5 000 мс. Длительность перехода контролирует эффект; переключение определяет, когда покидать слайд. Эти полосы являются схематичными настройками, а не измеренной комбинированной шкалой времени.*
+*Пример демонстрирует, что каждому слайду задан 750‑мс переход Fade, а автоматически переход происходит через 5 000 мс. Длительность перехода управляет эффектом, а автоматический переход – моментом выхода со слайда. Эти полосы являются схематическими настройками, а не измеренной общей шкалой времени.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Применить одинаковую длительность ко всем слайдам**
+### **Применение одинаковой длительности ко всем слайдам**
 
-Для единообразного темпа примените одинаковый эффект и точную длительность ко всем слайдам. В этом примере загружается `input.pptx`, выбирается Fade из [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), каждому переходу задаётся длительность 750 мс, автоматически включается переключение через 5 000 мс и отключается переключение по щелчку, после чего результат сохраняется как PPTX.
+Для согласованного темпа применяйте один и тот же эффект и точную длительность к каждому слайду. В этом примере загружается `input.pptx`, выбирается Fade из [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/), каждой трансформации задаётся длительность 750 мс. Автоматический переход включён после 5 000 мс, а переход по щелчку мыши отключён; затем результат сохраняется в PPTX.
 
 ```java
 import com.aspose.slides.*;
@@ -201,7 +292,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // Настройте автоматическое переключение независимо от длительности эффекта.
+        // Настройте автоматическое продвижение независимо от длительности эффекта.
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -213,9 +304,9 @@ try {
 }
 ```
 
-### **Установить разные длительности для отдельных слайдов**
+### **Установка разных длительностей для отдельных слайдов**
 
-Разные слайды могут иметь разные длительности эффектов. Например, использовать короткий переход для титульного слайда и более длительный для введения раздела. В этом примере первой слайд получает 500 мс, а второй — 1 200 мс. Используйте файл `input.pptx` с минимум двумя слайдами.
+Разные слайды могут иметь разные длительности эффектов. Например, короткий переход для заглавного слайда и более длительный для вводного раздела. В примере первой слайд получает 500 мс, второй — 1 200 мс. Используйте файл `input.pptx` минимум с двумя слайдами.
 
 ```java
 import com.aspose.slides.*;
@@ -240,15 +331,15 @@ try {
 }
 ```
 
-### **Координация переходов с анимированным выводом**
+### **Согласование переходов с анимированным выводом**
 
-При подготовке [animated GIF](/slides/ru/java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/ru/java/export-to-html5/) или [video](/slides/ru/java/convert-powerpoint-to-video/) задайте точные длительности переходов перед экспортом, чтобы соответствовать задуманному темпу. Например, используйте 600‑мс плавный переход между сценами и отдельно настраивайте задержку переключения каждого слайда, чтобы обеспечить время для озвучки или контента.
+При подготовке [анимированного GIF](/slides/ru/java/convert-powerpoint-to-animated-gif/), [HTML5‑презентации](/slides/ru/java/export-to-html5/) или [видео](/slides/ru/java/convert-powerpoint-to-video/) задавайте точные длительности переходов до экспорта, чтобы соответствовать требуемому темпу. Например, используйте 600‑мс плавное исчезновение между сценами и отдельную задержку автоматического перехода для каждого слайда, чтобы обеспечить время для озвучки или контента.
 
-Для GIF и видео согласуйте частоту кадров вывода с длительностью эффекта: 600 мс ≈ 18 кадров при 30 fps. В HTML5 включите анимированные переходы в настройках экспорта. Проверьте поддерживаемые эффекты и параметры времени выбранного формата и предварительно просмотрите результат для подтверждения синхронизации.
+Для GIF и видео согласуйте частоту кадров с длительностью эффекта: 600 мс соответствует 18 кадрам при 30 fps. В HTML5 включите анимированные переходы в настройках экспорта. Проверьте поддерживаемые эффекты и параметры тайминга выбранного формата и просмотрите результат для подтверждения синхронизации.
 
 ### **Чтение существующей длительности перехода**
 
-Вызовите [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) перед изменением перехода, чтобы определить, хранится ли явное значение. Значение `-1` означает, что явная длительность не задана; неотрицательное значение указывает сохранённую длительность в миллисекундах. Неустановленное значение — это не рассчитанная длительность воспроизведения: Aspose.Slides использует тип перехода и значение [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) для её определения. Установка типа перехода может инициализировать длительность, поэтому сначала изучите исходные настройки.
+Вызовите [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) до изменения перехода, чтобы определить, хранится ли явное значение. Значение `-1` означает, что явная длительность не задана; неотрицательное значение указывает сохранённую длительность в миллисекундах. Неустановленное значение не является рассчитанной длительностью воспроизведения: Aspose.Slides использует тип перехода и значение [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) для её вычисления. Установка типа перехода может инициализировать длительность, поэтому сначала изучите оригинальные настройки.
 
 ```java
 import com.aspose.slides.*;
@@ -272,9 +363,9 @@ try {
 
 ## **Переход Morph**
 
-Переход Morph анимирует изменения между объектами на последовательных слайдах. Чтобы создать простой эффект Morph, клонируйте слайд, переместите или измените размер объекта в клоне и примените переход Morph ко второму слайду. Это даёт анимацию соответствующих объектов между их исходным и изменённым состоянием.
+Переход Morph анимирует изменения между объектами на последовательных слайдах. Чтобы создать простой эффект Morph, клонируйте слайд, переместите или измените размер объекта в копии и примените переход Morph ко второму слайду. Это позволяет анимировать соответствующие объекты между их исходным и изменённым состоянием.
 
-В следующем примере создаётся слайд с текстовым прямоугольником, клонируется, а в клоне меняются позиция и размер прямоугольника. Затем для второго слайда выбирается Morph из перечисления [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/). Откройте сохранённый файл в просмотрщике презентаций, поддерживающем Morph, чтобы увидеть эффект во время показа.
+В примере создаётся слайд с текстовым прямоугольником, клонируется, а в копии изменяется позиция и размер прямоугольника. Затем для второго слайда выбирается Morph из перечисления [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/). Откройте сохранённый файл в среде просмотра, поддерживающей Morph, чтобы увидеть эффект во время показа.
 
 ```java
 import com.aspose.slides.*;
@@ -304,13 +395,13 @@ try {
 
 Перечисление [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) определяет, как Morph сопоставляет и анимирует содержимое:
 
-- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) рассматривает каждую форму как целый объект.  
-- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) анимирует текст, сопоставляя слова, где это возможно.  
-- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) анимирует текст, сопоставляя отдельные символы.
+- [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) рассматривает каждую форму как единый объект.
+- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) анимирует текст, сопоставляя слова, где это возможно.
+- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) анимирует текст, сопоставляя символы, где это возможно.
 
-Используйте [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-), чтобы выбрать Morph, затем обратитесь к [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) для получения интерфейса [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/), чей метод [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) задаёт режим сопоставления.
+Для выбора Morph вызовите [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) до доступа к [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--). Полученное значение предоставляет интерфейс [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/), у которого метод [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) выбирает режим сопоставления.
 
-В этом примере открывается презентация, созданная в предыдущем разделе, и настраивается второй слайд для использования анимации Morph по словам.
+В примере открывается презентация, созданная в предыдущем разделе, и для второго слайда настраивается анимация Morph по словам.
 
 ```java
 import com.aspose.slides.*;
@@ -337,11 +428,11 @@ try {
 }
 ```
 
-## **Установить эффекты перехода**
+## **Установка параметров переходов**
 
-Некоторые переходы раскрывают дополнительные параметры, такие как направление или начало эффекта с чёрного экрана. Доступные параметры зависят от выбранного через [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) типа. Сначала задайте тип, затем используйте соответствующий интерфейс, полученный через [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--).
+Некоторые переходы раскрывают дополнительные параметры, такие как направление или начало эффекта с черного экрана. Доступные параметры зависят от выбранного через [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) перехода. Сначала задайте тип, затем используйте соответствующий интерфейс, полученный через [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--).
 
-В следующем примере к первому слайду `input.pptx` применяется переход Cut. Через [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) вызывается [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-), чтобы переход начинался с чёрного экрана.
+В примере к первому слайду `input.pptx` применяется переход Cut. Через [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) вызывается [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-), чтобы переход начинался с черного экрана.
 
 ```java
 import com.aspose.slides.*;
@@ -368,16 +459,16 @@ try {
 
 **Можно ли управлять скоростью воспроизведения перехода слайда?**
 
-Да. Предпочтительно использовать [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-), когда требуется точная длительность эффекта в миллисекундах. Используйте [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-), если достаточно предопределённой категории [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) — Slow, Medium или Fast, и явная длительность не задаётся. Эти настройки управляют только эффектом перехода, независимо от задержки автоматического переключения.
+Да. Предпочтительно использовать [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-), когда нужна точная длительность эффекта в миллисекундах. Используйте [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-), если достаточно предопределённой категории [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) — Slow, Medium или Fast — и явная длительность не задаётся. Эти настройки управляют только эффектом перехода, независимо от задержки автоматического перехода.
 
-**Можно ли прикрепить звук к переходу и сделать его зацикленным?**
+**Можно ли добавить звук к переходу и сделать его зацикленным?**
 
-Да. Назначьте встроенный звук через [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), передайте `StartSound` из перечисления [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) в [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), и включите [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) со значением `true`. Звук будет повторяться до следующего звукового события в показе.
+Да. Присвойте встроенный звук через [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), передайте `StartSound` из перечисления [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) в [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), и включите [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) со значением `true`. Звук будет повторяться до следующего звукового события в показе.
 
 **Как быстрее всего применить один и тот же переход ко всем слайдам?**
 
-Пройдитесь циклом по коллекции [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) презентации и вызовите [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) с тем же значением для перехода каждого слайда. В том же цикле задайте любые параметры времени и эффекта, чтобы поведение оставалось одинаковым на всех слайдах.
+Пройдите цикл по коллекции [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) презентации и вызовите [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) с одинаковым значением для каждого слайда. Установите любые параметры тайминга и эффекта в том же цикле, чтобы обеспечить единообразное поведение.
 
-**Как проверить, какой переход установлен на текущем слайде?**
+**Как проверить, какой переход установлен на конкретном слайде?**
 
-Вызовите [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) у результата [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) слайда. Метод вернёт значение из перечисления [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); `None` означает, что переход не установлен.
+Вызовите [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) у результата [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) слайда. Он вернёт значение из перечисления [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); `None` означает, что переход не задан.

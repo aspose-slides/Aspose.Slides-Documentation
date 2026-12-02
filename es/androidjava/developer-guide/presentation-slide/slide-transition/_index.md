@@ -6,7 +6,7 @@ weight: 80
 url: /es/androidjava/slide-transition/
 keywords:
 - transición de diapositiva
-- añadir transición de diapositiva
+- agregar transición de diapositiva
 - aplicar transición de diapositiva
 - transición de diapositiva avanzada
 - transición Morph
@@ -20,15 +20,15 @@ keywords:
 - Aspose.Slides
 description: "Aplicar transiciones de diapositivas, configurar el avance automático de diapositivas y personalizar Morph y otros efectos de transición con Aspose.Slides para Android mediante Java."
 ---
-## **Visión general**
+## **Descripción general**
 
-Las transiciones de diapositiva controlan cómo aparecen las diapositivas durante una presentación. Con Aspose.Slides for Android via Java, puedes elegir un efecto de transición para cada diapositiva, configurar el avance mediante clic del ratón o temporizador, y ajustar opciones específicas de un efecto. Este artículo utiliza ejemplos en Java para aplicar transiciones, establecer duraciones exactas de transición, gestionar el tiempo de las diapositivas y crear una transición Morph entre dos diapositivas. Los ejemplos también muestran cómo guardar la configuración en un archivo PPTX.
+Las transiciones de diapositivas controlan cómo aparecen las diapositivas durante una presentación. Con Aspose.Slides for Android a través de Java, puede elegir un efecto de transición para cada diapositiva, configurar el avance mediante clic del ratón o temporizador, y ajustar opciones específicas de un efecto. Este artículo utiliza ejemplos en Java para aplicar transiciones, establecer duraciones exactas de transición, gestionar el tiempo de las diapositivas y crear una transición Morph entre dos diapositivas. Los ejemplos también muestran cómo guardar la configuración en un archivo PPTX.
 
-## **Añadir transición de diapositiva**
+## **Agregar transición de diapositiva**
 
-Para aplicar una transición, carga una presentación con la clase [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) y accede a la configuración de transición de la diapositiva mediante [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Usa [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) con un valor del enumerado [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/), luego guarda la presentación.
+Para aplicar una transición, cargue una presentación con la clase [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) y acceda a la configuración de transición de la diapositiva mediante [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--). Use [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) con un valor del enumerado [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/), y luego guarde la presentación.
 
-El siguiente ejemplo aplica una transición Circle a la primera diapositiva y una transición Comb a la segunda. Utiliza un archivo `input.pptx` con al menos dos diapositivas.
+El siguiente ejemplo aplica una transición Circle a la primera diapositiva y una transición Comb a la segunda. Utilice un archivo `input.pptx` con al menos dos diapositivas.
 
 ```java
 import com.aspose.slides.*;
@@ -50,9 +50,9 @@ try {
 
 ## **Transición de rueda**
 
-El método [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) de [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) controla el número de sectores radiales que revelan la diapositiva de destino. Establece el tipo de transición de la diapositiva a Wheel mediante [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) usando [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) antes de acceder a [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) como [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/).
+El método [setSpokes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/#setSpokes-long-) de [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/) controla el número de sectores radiales que revelan la diapositiva de destino. Establezca el tipo de transición de la diapositiva a Wheel desde [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) usando [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) antes de acceder a [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) como [IWheelTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iwheeltransition/).
 
-Este ejemplo crea dos pares idénticos de diapositivas: una diapositiva negra seguida de una diapositiva con un rectángulo dorado. Las diapositivas de destino usan recuentos de radios de 1 y 8, con la misma velocidad establecida mediante [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) y una duración explícita de 8 000 milisegundos establecida mediante [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) para que la diferencia sea fácil de observar.
+Este ejemplo crea dos pares idénticos de diapositivas: una diapositiva negra seguida de una diapositiva con un rectángulo dorado. Las diapositivas de destino utilizan recuentos de radios de 1 y 8, con la misma velocidad establecida mediante [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) y una duración explícita de 8 000 ms establecida mediante [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) para que la diferencia sea fácil de observar.
 
 ```java
 import android.graphics.Color;
@@ -95,11 +95,50 @@ try {
 }
 ```
 
-Abre la presentación resultante en PowerPoint y ejecuta la presentación. Avanza de la diapositiva 1 a la diapositiva 2, luego de la diapositiva 3 a la 4. En la reproducción de PowerPoint, el recuento verificado de 1 radios revela la diapositiva con una barrida horaria; el recuento verificado de 8 la revela mediante ocho sectores radiales simultáneos. El contenido de destino y el tiempo de transición son idénticos, por lo que la diferencia está en el número de sectores de revelado.
+Abra la presentación de salida en PowerPoint y ejecute la presentación de diapositivas. Avance de la diapositiva 1 a la 2, luego de la 3 a la 4. En la reproducción de PowerPoint, el recuento verificado de 1 radios revela la diapositiva con una barrida horaria; el recuento verificado de 8 la revela mediante ocho sectores radiales simultáneamente. El contenido de destino y el tiempo de transición son idénticos, por lo que la diferencia está en el número de sectores de revelado.
 
-## **Desvanecer a negro con la transición Reveal**
+## **Establecer dirección y rebote de Flythrough**
 
-Establece el tipo de transición de la diapositiva de destino a Reveal, luego llama a [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) en su configuración de [IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/). El ejemplo crea una diapositiva origen color teal y una diapositiva destino color coral, y luego clona ambas. Cada par usa la misma transición Reveal de dos segundos. Solo el segundo par se desvanece a través del negro.
+En la diapositiva de destino, llame a [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) con `TransitionType.Flythrough` antes de convertir el resultado de [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--) a [IFlyThroughTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/). El tipo seleccionado determina qué configuraciones están disponibles. Pase `In` o `Out` desde [TransitionInOutDirectionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitioninoutdirectiontype/) a [setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setDirection-int-) para elegir la dirección del desplazamiento. Pase `true` a [setBounce](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) para añadir un rebote al movimiento.
+
+El ejemplo crea una diapositiva con un rectángulo y una diapositiva con un círculo, y luego clona el par. Ambas transiciones usan la dirección hacia adentro y duran dos segundos. Sólo la segunda tiene rebote.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Abra `flythrough.pptx` en PowerPoint y pulse **F5** para iniciar la presentación. Avance de la diapositiva 1 a la 2 para ver el movimiento sin rebote, luego de la 3 a la 4 para verlo con rebote. Las imágenes estáticas de las diapositivas muestran sólo las formas en reposo.
+
+![Reproducción en PowerPoint lado a lado de la transición Flythrough hacia adentro sin rebote a la izquierda y con rebote a la derecha.](flythrough-bounce.gif)
+
+## **Desvanecimiento a negro con la transición Reveal**
+
+Establezca el tipo de transición de la diapositiva de destino a Reveal, luego llame a [setThroughBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) en su configuración [IRevealTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irevealtransition/). El ejemplo crea una diapositiva de origen en color teal y una diapositiva de destino coral, y luego clona ambas. Cada par usa la misma transición Reveal de dos segundos. Sólo el segundo par se desvanece a negro.
 
 ```java
 import android.graphics.Color;
@@ -143,23 +182,23 @@ try {
 }
 ```
 
-Abre la presentación guardada en PowerPoint y comienza la presentación. Avanza de la diapositiva 1 a la 2 para ver cómo el teal se desvanece directamente en coral. Luego avanza de la diapositiva 3 a la 4. La pantalla se oscurece brevemente casi hasta negro antes de que aparezca la diapositiva coral. Ambas diapositivas conservan sus colores de fondo originales.
+Abra la presentación guardada en PowerPoint e inicie la presentación de diapositivas. Avance de la diapositiva 1 a la 2 para ver el teal desvanecerse directamente en coral. Luego avance de la diapositiva 3 a la 4. La pantalla se oscurece brevemente casi hasta negro antes de que aparezca la diapositiva coral. Ambas diapositivas conservan sus colores de fondo originales.
 
-Las filas siguientes muestran fotogramas de PowerPoint en intervalos de medio segundo. Compara el fotograma central de cada fila para ver el efecto.
+Las filas siguientes muestran fotogramas de PowerPoint a intervalos de medio segundo. Compare el fotograma del medio en cada fila para ver el efecto.
 
-![Reproducción en PowerPoint con el desvanecimiento a negro desactivado (arriba) y activado (abajo). Solo la fila inferior pasa por casi negro.](reveal-through-black.png)
+![Reproducción en PowerPoint con el desvanecimiento a negro desactivado (arriba) y activado (abajo). Sólo la fila inferior pasa por un negro casi total.](reveal-through-black.png)
 
-## **Añadir transición de diapositiva avanzada**
+## **Agregar transición de diapositiva avanzada**
 
-Puedes configurar cuánto tiempo permanece una diapositiva en pantalla y si un clic del ratón avanza la presentación. Los siguientes métodos controlan este comportamiento:
+Puede configurar cuánto tiempo permanece una diapositiva en pantalla y si un clic del ratón avanza la presentación. Los siguientes métodos controlan este comportamiento:
 
 - [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) permite al espectador avanzar haciendo clic con el ratón.
 - [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) habilita el avance automático.
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) especifica el retraso antes del avance automático, en milisegundos.
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) especifica la demora antes del avance automático, en milisegundos.
 
-Activa tanto el avance por clic como el cronometrado para que el espectador pueda pasar a la siguiente diapositiva con un clic o esperar al temporizador. Para usar solo el temporizador, pasa `false` a [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). El retraso controla cuándo avanza la presentación; no establece la duración del efecto visual de transición.
+Active tanto el avance por clic como el cronometrado para que el espectador pueda avanzar con un clic o esperar al temporizador. Para usar solo el temporizador, pase `false` a [setAdvanceOnClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). La demora controla cuándo avanza la presentación; no establece la duración del efecto visual de transición.
 
-Este ejemplo asigna diferentes efectos a las tres primeras diapositivas y habilita el avance automático después de 3, 5 y 7 segundos, respectivamente. Los clics del ratón también pueden avanzar estas diapositivas. Usa un archivo `input.pptx` con al menos tres diapositivas.
+Este ejemplo asigna diferentes efectos a las tres primeras diapositivas y habilita el avance automático después de 3, 5 y 7 segundos, respectivamente. Los clics del ratón también pueden avanzar estas diapositivas. Utilice un archivo `input.pptx` con al menos tres diapositivas.
 
 ```java
 import com.aspose.slides.*;
@@ -194,9 +233,9 @@ try {
 }
 ```
 
-Para comprobar si el avance temporizado está habilitado, llama a [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Un retraso almacenado por sí solo no indica que el temporizador esté activo.
+Para comprobar si el avance cronometrado está habilitado, llame a [getAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). Un retraso almacenado por sí solo no indica que el temporizador esté activo.
 
-El siguiente ejemplo abre el archivo guardado anteriormente, informa de cada temporizador habilitado y deshabilita el avance automático para las diapositivas con un retraso superior a dos segundos. Habilita los clics del ratón para esas diapositivas y guarda la configuración actualizada.
+El siguiente ejemplo abre el archivo guardado arriba, informa de cada temporizador habilitado y desactiva el avance automático para las diapositivas con un retraso superior a dos segundos. Habilita los clics del ratón para esas diapositivas y guarda la configuración actualizada.
 
 ```java
 import com.aspose.slides.*;
@@ -222,27 +261,27 @@ try {
 }
 ```
 
-## **Controlar el tiempo de transición con precisión**
+## **Controlar el tiempo de la transición con precisión**
 
-Utiliza [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) para especificar la longitud exacta de un efecto de transición en milisegundos. El método [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) de la diapositiva expone esta configuración a través de [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/):
+Utilice [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) para especificar la longitud exacta de un efecto de transición en milisegundos. El método [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) de la diapositiva expone estas configuraciones a través de [ISlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/):
 
-| Método | Propósito |
+| Method | Purpose |
 | --- | --- |
 | [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) | Establece la duración del propio efecto de transición, en milisegundos. |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Establece el retraso antes de que la diapositiva avance automáticamente, en milisegundos. Pasa `true` a [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) para activar este temporizador. |
-| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Selecciona una categoría de velocidad predefinida de [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/): Slow, Medium o Fast. Se utiliza cuando no se especifica una duración exacta. |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | Establece la demora antes de que la diapositiva avance automáticamente, en milisegundos. Pase `true` a [setAdvanceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) para activar este temporizador. |
+| [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) | Selecciona una categoría de velocidad predefinida de [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/): Slow, Medium o Fast. Se usa cuando no se especifica una duración exacta. |
 
-[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) controla solo el efecto de transición; no determina cuánto tiempo permanece visible la diapositiva. Configura por separado el retraso de avance automático. Cuando no se establece una duración explícita, Aspose.Slides determina la duración del efecto a partir del tipo de transición y del valor de [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--).
+[setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) controla solo el efecto de transición; no determina cuánto tiempo permanece visible la diapositiva. Configure la demora de avance automático por separado. Cuando no se establece una duración explícita, Aspose.Slides determina la duración del efecto a partir del tipo de transición y del valor de [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Barras separadas identifican la duración de 750 ms de la transición y el ajuste de avance automático de 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Barras separadas identifican la duración de transición de 750 ms y el ajuste de avance automático de 5 000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*El ejemplo compartido asigna a cada diapositiva una transición Fade de 750 ms y habilita por separado el avance automático a los 5 000 ms. La duración de la transición controla el efecto; el avance controla cuándo abandonar la diapositiva. Estas barras son ajustes esquemáticos, no una línea de tiempo combinada medida.*
+*El ejemplo compartido asigna a cada diapositiva una transición Fade de 750 ms y habilita por separado el avance automático a los 5 000 ms. La duración de la transición controla el efecto; el avance controla cuándo abandonar la diapositiva. Estas barras son configuraciones esquemáticas, no una línea de tiempo combinada medida.*
 <!-- visual-explanation:slide-transition:end -->
 
-### **Aplicar la misma duración a cada diapositiva**
+### **Aplicar la misma duración a todas las diapositivas**
 
-Para mantener un ritmo constante, aplica el mismo efecto y la misma duración exacta a todas las diapositivas. Este ejemplo carga `input.pptx`, selecciona Fade de [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/), y asigna a cada transición una duración de 750 milisegundos. Habilita por separado el avance automático después de 5 000 milisegundos y deshabilita el avance mediante clic del ratón, luego guarda el resultado como PPTX.
+Para mantener un ritmo constante, aplique el mismo efecto y la misma duración exacta a cada diapositiva. Este ejemplo carga `input.pptx`, selecciona Fade de [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) y asigna a cada transición una duración de 750 ms. Habilita por separado el avance automático después de 5 000 ms y desactiva el avance mediante clic del ratón, y luego guarda el resultado como PPTX.
 
 ```java
 import com.aspose.slides.*;
@@ -266,9 +305,9 @@ try {
 }
 ```
 
-### **Establecer diferentes duraciones para diapositivas individuales**
+### **Establecer duraciones diferentes para diapositivas individuales**
 
-Las distintas diapositivas pueden usar duraciones de efecto diferentes. Por ejemplo, usa una transición breve para una diapositiva de título y una transición más larga para la introducción de una sección. Este ejemplo establece 500 milisegundos para la primera diapositiva y 1 200 milisegundos para la segunda. Utiliza un archivo `input.pptx` con al menos dos diapositivas.
+Las distintas diapositivas pueden usar duraciones de efecto diferentes. Por ejemplo, use una transición breve para una diapositiva de título y una transición más larga para la introducción de una sección. Este ejemplo establece 500 ms para la primera diapositiva y 1 200 ms para la segunda. Utilice un archivo `input.pptx` con al menos dos diapositivas.
 
 ```java
 import com.aspose.slides.*;
@@ -295,13 +334,13 @@ try {
 
 ### **Coordinar transiciones con salida animada**
 
-Al preparar un [animated GIF](/slides/es/androidjava/convert-powerpoint-to-animated-gif/), una [presentación HTML5](/slides/es/androidjava/export-to-html5/) o un [video](/slides/es/androidjava/convert-powerpoint-to-video/), establece duraciones exactas de transición antes de la exportación para que coincidan con el ritmo previsto. Por ejemplo, usa un fundido de 600 milisegundos entre escenas y ajusta el retraso de avance de cada diapositiva por separado para permitir tiempo a su narración o contenido.
+Al preparar un [animated GIF](/slides/es/androidjava/convert-powerpoint-to-animated-gif/), una [HTML5 presentation](/slides/es/androidjava/export-to-html5/) o un [video](/slides/es/androidjava/convert-powerpoint-to-video/), establezca duraciones de transición exactas antes de la exportación para que coincidan con el ritmo deseado. Por ejemplo, use un fundido de 600 ms entre escenas y ajuste cada demora de avance de diapositiva por separado para permitir tiempo a la narración o al contenido.
 
-Para GIF y video, coordina la velocidad de fotogramas de salida con la duración del efecto: 600 milisegundos corresponden a 18 fotogramas a 30 fotogramas por segundo. En HTML5, habilita transiciones animadas en la configuración de exportación. Consulta los efectos y opciones de tiempo admitidos por el formato de exportación elegido y previsualiza la salida para confirmar la sincronía.
+Para GIF y video, coordine la velocidad de fotogramas de salida con la duración del efecto: 600 ms corresponden a 18 fotogramas a 30 fps. En HTML5, habilite transiciones animadas en la configuración de exportación. Compruebe los efectos y opciones de temporización compatibles con el formato de exportación elegido y previsualice la salida para confirmar la sincronización.
 
-### **Leer una duración de transición existente**
+### **Leer la duración de una transición existente**
 
-Llama a [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) antes de modificar la transición para determinar si se almacena un valor explícito. Un valor de `-1` indica que no se ha establecido una duración explícita; un valor no negativo especifica la duración almacenada en milisegundos. El valor no establecido no es la duración de reproducción calculada: Aspose.Slides utiliza el tipo de transición y el valor de [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) para determinar esa duración. Establecer un tipo de transición puede inicializar una duración, por lo que conviene inspeccionar primero la configuración original.
+Llame a [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getDuration--) antes de modificar la transición para determinar si se almacena un valor explícito. Un valor de `-1` indica que no se ha establecido una duración explícita; un valor no negativo especifica la duración almacenada en milisegundos. El valor no establecido no es la duración de reproducción calculada: Aspose.Slides utiliza el tipo de transición y el valor de [getSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getSpeed--) para determinar esa duración. Establecer un tipo de transición puede inicializar una duración, por lo que conviene inspeccionar primero la configuración original.
 
 ```java
 import com.aspose.slides.*;
@@ -325,9 +364,9 @@ try {
 
 ## **Transición Morph**
 
-La transición Morph anima los cambios entre objetos en diapositivas consecutivas. Para crear un efecto Morph sencillo, clona una diapositiva, mueve o redimensiona un objeto en la clonación y aplica la transición Morph a la segunda diapositiva. Esto da a la transición los objetos correspondientes para animar entre sus estados original y modificado.
+La transición Morph anima los cambios entre objetos en diapositivas consecutivas. Para crear un efecto Morph sencillo, clone una diapositiva, mueva o cambie el tamaño de un objeto en la copia y aplique la transición Morph a la segunda diapositiva. Esto proporciona a la transición los objetos correspondientes para animar entre sus estados original y modificado.
 
-El siguiente ejemplo crea una diapositiva con un rectángulo de texto, clona la diapositiva y cambia la posición y el tamaño del rectángulo en la clonación. Luego selecciona Morph del enumerado [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) para la segunda diapositiva. Abre el archivo guardado en un visor de presentaciones que admita Morph para ver el efecto durante una presentación.
+El siguiente ejemplo crea una diapositiva con un rectángulo de texto, clona la diapositiva y cambia la posición y el tamaño del rectángulo en la copia. Luego selecciona Morph del enumerado [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/) para la segunda diapositiva. Abra el archivo guardado en un visor de presentaciones que admita Morph para ver el efecto durante una presentación de diapositivas.
 
 ```java
 import com.aspose.slides.*;
@@ -358,12 +397,12 @@ try {
 El enumerado [TransitionMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/) controla cómo Morph empareja y anima el contenido:
 
 - [ByObject](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByObject) trata cada forma como un objeto completo.
-- [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) anima el texto emparejando palabras cuando sea posible.
-- [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) anima el texto emparejando caracteres cuando sea posible.
+- [ByWord](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByWord) anima el texto emparejando palabras cuando es posible.
+- [ByChar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionmorphtype/#ByChar) anima el texto emparejando caracteres cuando es posible.
 
-Usa [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) para seleccionar Morph antes de acceder a [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--). El valor devuelve entonces la interfaz [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/), cuyo método [setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) elige el modo de emparejamiento.
+Use [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) para seleccionar Morph antes de acceder a [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--). El valor devuelve entonces la interfaz [IMorphTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/), cuyo método [setMorphType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imorphtransition/#setMorphType-int-) selecciona el modo de emparejamiento.
 
-Este ejemplo abre la presentación creada en la sección anterior y configura la segunda diapositiva para que use animación Morph basada en palabras.
+Este ejemplo abre la presentación creada en la sección anterior y configura la segunda diapositiva para usar animación Morph basada en palabras.
 
 ```java
 import com.aspose.slides.*;
@@ -392,7 +431,7 @@ try {
 
 ## **Establecer efectos de transición**
 
-Algunas transiciones exponen opciones adicionales, como dirección o si el efecto comienza desde una pantalla negra. Las opciones disponibles dependen de la transición seleccionada con [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-). Establece primero el tipo y luego usa la interfaz adecuada obtenida mediante [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--).
+Algunas transiciones exponen opciones adicionales, como la dirección o si el efecto comienza desde una pantalla negra. Las opciones disponibles dependen de la transición seleccionada con [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-). Establezca primero el tipo y luego use la interfaz apropiada obtenida mediante [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getValue--).
 
 El siguiente ejemplo aplica una transición Cut a la primera diapositiva de `input.pptx`. Llama a [setFromBlack](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) a través de [IOptionalBlackTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioptionalblacktransition/) para que la transición comience desde una pantalla negra.
 
@@ -421,16 +460,16 @@ try {
 
 **¿Puedo controlar la velocidad de reproducción de una transición de diapositiva?**
 
-Sí. Prefiere [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) cuando necesites una duración exacta del efecto en milisegundos. Usa [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) cuando una categoría predefinida de [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) —Slow, Medium o Fast— sea suficiente y no se haya establecido una duración explícita. Estas configuraciones controlan el efecto de transición independientemente del retraso de avance automático.
+Sí. Prefiera [setDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setDuration-int-) cuando necesite una duración exacta del efecto en milisegundos. Use [setSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSpeed-int-) cuando una categoría predefinida de [TransitionSpeed](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionspeed/) — Slow, Medium o Fast — sea suficiente y no se establezca una duración explícita. Estas configuraciones controlan el efecto de transición independientemente de la demora del avance automático.
 
-**¿Puedo adjuntar audio a una transición y hacer que se repita?**
+**¿Puedo adjuntar audio a una transición y hacer que se repita en bucle?**
 
-Sí. Asigna audio incrustado con [setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), pasa StartSound del enumerado [TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) a [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-), y habilita [setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) con `true`. El audio se repite hasta el siguiente evento de sonido en la presentación.
+Sí. Asigne audio incrustado con [setSound](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), pase StartSound desde el enumerado [TransitionSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitionsoundmode/) a [setSoundMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundMode-int-), y habilite [setSoundLoop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) con `true`. El audio se repetirá en bucle hasta el siguiente evento de sonido en la presentación.
 
 **¿Cuál es la forma más rápida de aplicar la misma transición a todas las diapositivas?**
 
-Recorre la colección [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) de la presentación y llama a [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) con el mismo valor para la transición de cada diapositiva. Establece cualquier opción de tiempo y efecto en el mismo bucle para mantener el comportamiento coherente en todas las diapositivas.
+Itere a través de la colección [getSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#getSlides--) de la presentación y llame a [setType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#setType-int-) con el mismo valor para la transición de cada diapositiva. Establezca cualquier temporización y opciones de efecto en el mismo bucle para mantener el comportamiento coherente en todas las diapositivas.
 
-**¿Cómo puedo comprobar qué transición está configurada actualmente en una diapositiva?**
+**¿Cómo puedo comprobar qué transición está establecida actualmente en una diapositiva?**
 
-Llama a [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) sobre el resultado de [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) de la diapositiva. Devuelve un valor del enumerado [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/); None indica que no se ha aplicado ningún efecto de transición.
+Llame a [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islideshowtransition/#getType--) sobre el resultado de [getSlideShowTransition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getSlideShowTransition--) de la diapositiva. Devuelve un valor del enumerado [TransitionType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/transitiontype/); None indica que no se ha aplicado ningún efecto de transición.

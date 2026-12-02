@@ -1,6 +1,6 @@
 ---
-title: Quản lý chuyển đổi slide trong bài thuyết trình trên .NET
-linktitle: Chuyển đổi slide
+title: Quản lý chuyển đổi slide trong các bài thuyết trình bằng .NET
+linktitle: Chuyển đổi Slide
 type: docs
 weight: 90
 url: /vi/net/slide-transition/
@@ -18,17 +18,17 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Áp dụng chuyển đổi slide, cấu hình tự động chuyển tiếp slide, và tùy chỉnh Morph và các hiệu ứng chuyển đổi khác với Aspose.Slides cho .NET."
+description: "Áp dụng chuyển đổi slide, cấu hình tiến trình slide tự động và tùy chỉnh Morph cùng các hiệu ứng chuyển đổi khác với Aspose.Slides cho .NET."
 ---
 ## **Tổng quan**
 
-Slide transitions control how slides appear during a slide show. With Aspose.Slides for .NET, you can choose a transition effect for each slide, configure advancement by mouse click or timer, and adjust options specific to an effect. This article uses C# examples to apply transitions, set exact transition durations, manage slide timing, and create a Morph transition between two slides. The examples also show how to save the settings to a PPTX file.
+Các chuyển đổi slide điều khiển cách các slide xuất hiện trong buổi trình chiếu. Với Aspose.Slides for .NET, bạn có thể chọn hiệu ứng chuyển đổi cho mỗi slide, cấu hình việc tiến tới bằng cú nhấp chuột hoặc bộ hẹn giờ, và điều chỉnh các tùy chọn riêng cho mỗi hiệu ứng. Bài viết này sử dụng các ví dụ C# để áp dụng chuyển đổi, đặt thời lượng chuyển đổi chính xác, quản lý thời gian slide, và tạo chuyển đổi Morph giữa hai slide. Các ví dụ cũng cho thấy cách lưu cài đặt vào tệp PPTX.
 
-## **Thêm chuyển đổi slide**
+## **Thêm Chuyển Đổi Slide**
 
-To apply a transition, load a presentation with the [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) class and access the slide's [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) property. Set its [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) to a value from the [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) enumeration, then save the presentation.
+Để áp dụng một chuyển đổi, tải một bài thuyết trình bằng lớp [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) và truy cập thuộc tính [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) của slide. Đặt [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) của nó thành một giá trị từ liệt kê [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/), sau đó lưu bài thuyết trình.
 
-The following example applies a Circle transition to the first slide and a Comb transition to the second. Use an `input.pptx` file with at least two slides.
+Ví dụ sau áp dụng chuyển đổi Circle cho slide đầu tiên và chuyển đổi Comb cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
 
 ```csharp
 using System;
@@ -51,11 +51,11 @@ else
 }
 ```
 
-## **Chuyển đổi Wheel**
+## **Chuyển Đổi Wheel**
 
-The [Spokes](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/spokes/) property of [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/) controls the number of radial sectors that reveal the destination slide. Set the slide's transition [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) to Wheel from [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) before accessing [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) as [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/).
+Thuộc tính [Spokes](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/spokes/) của [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/) kiểm soát số sector tia radial sẽ hiển thị slide đích. Đặt [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) của slide thành Wheel từ [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) trước khi truy cập [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) dưới dạng [IWheelTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iwheeltransition/).
 
-This example creates two identical pairs of slides: a black slide followed by a slide with a gold rectangle. The destination slides use spoke counts of 1 and 8, with the same [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) and an explicit [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) of 8,000 milliseconds to make the difference easy to observe.
+Ví dụ này tạo hai cặp slide giống hệt nhau: một slide đen theo sau là một slide có hình chữ nhật màu vàng. Các slide đích dùng số spoke là 1 và 8, với cùng một [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) và một [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) là 8.000 mili giây để dễ quan sát sự khác biệt.
 
 ```csharp
 using System.Drawing;
@@ -96,11 +96,50 @@ for (var i = 0; i < spokeCounts.Length; i++)
 presentation.Save("wheel-transitions.pptx", SaveFormat.Pptx);
 ```
 
-Open the output presentation in PowerPoint and run the slide show. Advance from slide 1 to slide 2, then from slide 3 to slide 4. In PowerPoint playback, the verified spoke count of 1 reveals the slide with one clockwise sweep; the verified count of 8 reveals it through eight radial sectors simultaneously. The destination content and transition timing are identical, so the difference is the number of reveal sectors.
+Mở bản trình bày kết quả trong PowerPoint và chạy buổi trình chiếu. Tiến từ slide 1 sang slide 2, rồi từ slide 3 sang slide 4. Trong chế độ phát lại của PowerPoint, số spoke được xác thực là 1 sẽ hiển thị slide bằng một vòng quay theo chiều kim đồng hồ; số 8 sẽ hiển thị slide qua tám sector radial đồng thời. Nội dung và thời gian chuyển đổi của các slide đích là giống nhau, vì vậy sự khác biệt duy nhất là số sector hiển thị.
 
-## **Mờ qua màu đen với chuyển đổi Reveal**
+## **Đặt Hướng Flythrough và Bounce**
 
-Set the destination slide's transition type to Reveal, then use [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) to set [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/). The example creates a teal source slide and a coral destination slide, then clones both so you can compare the same two-second transition with the fade disabled and enabled.
+Trên slide đích, đặt [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) thành `TransitionType.Flythrough` trước khi truy cập [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/) dưới dạng [IFlyThroughTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/). Kiểu đã chọn sẽ quyết định các cài đặt nào khả dụng. Đặt [Direction](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/direction/) thành `In` hoặc `Out` từ [TransitionInOutDirectionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitioninoutdirectiontype/) để chọn hướng di chuyển. Bật [HasBounce](https://reference.aspose.com/slides/net/aspose.slides.slideshow/iflythroughtransition/hasbounce/) để thêm độ nảy cho chuyển động.
+
+Ví dụ tạo một slide có hình chữ nhật và một slide có hình tròn, sau đó sao chép cặp này. Cả hai chuyển đổi đều dùng hướng vào và kéo dài hai giây. Chỉ slide thứ hai có bounce.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.SlideShow;
+
+using var presentation = new Presentation();
+
+var source = presentation.Slides[0];
+var destination = presentation.Slides.AddEmptySlide(source.LayoutSlide);
+source.Shapes.AddAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+destination.Shapes.AddAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+presentation.Slides.AddClone(source);
+var destinationWithBounce = presentation.Slides.AddClone(destination);
+
+foreach (var slide in new[] { destination, destinationWithBounce })
+{
+    var transition = slide.SlideShowTransition;
+    transition.Type = TransitionType.Flythrough;
+    transition.Duration = 2000;
+    
+    var flythrough = (IFlyThroughTransition)transition.Value;
+    flythrough.Direction = TransitionInOutDirectionType.In;
+    flythrough.HasBounce = slide == destinationWithBounce;
+}
+
+presentation.Save("flythrough.pptx", SaveFormat.Pptx);
+```
+
+Mở `flythrough.pptx` trong PowerPoint và nhấn **F5** để bắt đầu buổi trình chiếu. Tiến từ slide 1 sang slide 2 để xem chuyển động không có bounce, rồi từ slide 3 sang slide 4 để xem có bounce. Hình ảnh tĩnh của slide chỉ hiển thị các hình dạng ở trạng thái nghỉ.
+
+![Side-by-side PowerPoint playback of the inward Flythrough transition without a bounce on the left and with a bounce on the right.](flythrough-bounce.gif)
+
+## **Fade Through Black với Chuyển Đổi Reveal**
+
+Đặt loại chuyển đổi của slide đích thành Reveal, sau đó dùng [IRevealTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/) để đặt [ThroughBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/irevealtransition/throughblack/). Ví dụ tạo một slide nguồn màu xanh ngọc và một slide đích màu san hô, sau đó sao chép cả hai để bạn có thể so sánh cùng một chuyển đổi hai giây với chế độ mờ đen bật và tắt.
 
 ```csharp
 using System.Drawing;
@@ -143,23 +182,23 @@ void StyleSlide(ISlide slide, Color background, string label)
 }
 ```
 
-In a PowerPoint slide show, advance from slide 1 to slide 2. Teal fades directly into coral. Then advance from slide 3 to slide 4. The screen briefly darkens to near black before the coral slide appears. Both slides keep their original background colors.
+Trong buổi trình chiếu PowerPoint, tiến từ slide 1 sang slide 2. Màu xanh ngọc mờ dần vào màu san hô. Sau đó tiến từ slide 3 sang slide 4. Màn hình sẽ tạm thời tối xuống gần màu đen trước khi slide san hô xuất hiện. Cả hai slide đều giữ màu nền gốc của chúng.
 
-The rows below show frames from PowerPoint at half-second intervals. Compare the middle frame in each row to see the effect of the setting.
+Các hàng dưới đây hiển thị các khung hình từ PowerPoint mỗi nửa giây. So sánh khung hình giữa mỗi hàng để thấy hiệu ứng của cài đặt.
 
-![Phát lại PowerPoint với ThroughBlack bị tắt (trên) và bật (dưới). Chỉ hàng dưới chuyển sang gần màu đen.](reveal-through-black.png)
+![PowerPoint playback with ThroughBlack disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
 
-## **Thêm chuyển đổi slide nâng cao**
+## **Thêm Chuyển Đổi Slide Nâng Cao**
 
-You can configure how long a slide remains on screen and whether a mouse click advances the slide show. The following properties control this behavior:
+Bạn có thể cấu hình thời gian một slide ở trên màn hình và liệu một cú nhấp chuột có tiến tới buổi trình chiếu hay không. Các thuộc tính sau kiểm soát hành vi này:
 
-- [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) cho phép người xem chuyển tiếp bằng cách nhấp chuột.
-- [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) cho phép chuyển tiếp tự động.
-- [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceaftertime/) chỉ định độ trễ trước khi slide tự động chuyển tiếp, tính bằng mili giây.
+- [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) cho phép người xem tiến tới bằng cách nhấp chuột.
+- [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) bật tiến tới tự động.
+- [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceaftertime/) xác định độ trễ trước khi tiến tới tự động, tính bằng mili giây.
 
-Enable both click and timed advancement to let the viewer move on with a click or wait for the timer. To use only the timer, set [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) to `false`. The delay controls when the slide show advances; it does not set the duration of the visual transition effect.
+Bật cả tiến tới bằng cú nhấp và bằng bộ hẹn giờ để cho phép người xem chuyển sang bằng một cú nhấp hoặc chờ timer. Để chỉ dùng timer, đặt [AdvanceOnClick](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceonclick/) thành `false`. Độ trễ kiểm soát thời điểm buổi trình chiếu tiến tới; nó không xác định thời lượng của hiệu ứng chuyển đổi trực quan.
 
-This example assigns different effects to the first three slides and enables automatic advancement after 3, 5, and 7 seconds, respectively. Mouse clicks can also advance these slides. Use an `input.pptx` file with at least three slides.
+Ví dụ này gán các hiệu ứng khác nhau cho ba slide đầu tiên và bật tiến tới tự động sau 3, 5 và 7 giây tương ứng. Các slide cũng có thể được tiến tới bằng cú nhấp chuột. Sử dụng tệp `input.pptx` có ít nhất ba slide.
 
 ```csharp
 using System;
@@ -197,9 +236,9 @@ else
 }
 ```
 
-To check whether timed advancement is enabled, read [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/). A stored delay alone does not indicate that the timer is active.
+Để kiểm tra xem tiến tới bằng timer có được bật hay không, đọc [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/). Một độ trễ được lưu không đồng nghĩa với việc timer đang hoạt động.
 
-The next example opens the file saved above, reports each enabled timer, and disables automatic advancement for slides with a delay greater than two seconds. It enables mouse clicks for those slides and saves the updated settings.
+Ví dụ tiếp theo mở tệp đã lưu ở trên, báo cáo mỗi timer được bật, và tắt tiến tới tự động cho các slide có độ trễ lớn hơn hai giây. Nó bật cú nhấp chuột cho các slide đó và lưu các cài đặt đã cập nhật.
 
 ```csharp
 using System;
@@ -227,21 +266,21 @@ foreach (var slide in presentation.Slides)
 presentation.Save("adjusted-transitions.pptx", SaveFormat.Pptx);
 ```
 
-## **Kiểm soát thời gian chuyển đổi một cách chính xác**
+## **Kiểm Soát Thời Gian Chuyển Đổi Một Cách Chính Xác**
 
-Use [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) to specify the exact length of a transition effect in milliseconds. The slide's [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) property exposes these settings through [ISlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/):
+Sử dụng [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) để chỉ định độ dài chính xác của một hiệu ứng chuyển đổi tính bằng mili giây. Thuộc tính [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) của slide cung cấp các cài đặt này qua [ISlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/):
 
-| Thuộc tính | Mục đích |
+| Property | Purpose |
 | --- | --- |
-| [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) | Đặt thời lượng của hiệu ứng chuyển đổi tính bằng mili giây. |
-| [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/advanceaftertime/) | Đặt độ trễ trước khi slide tự động chuyển tiếp, tính bằng mili giây. Bật [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) để kích hoạt bộ hẹn giờ này. |
-| [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) | Chọn một danh mục tốc độ đã định nghĩa trước từ [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/): Slow, Medium, hoặc Fast. Được sử dụng khi không chỉ định thời lượng chính xác. |
+| [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) | Đặt thời lượng của chính hiệu ứng chuyển đổi, tính bằng mili giây. |
+| [AdvanceAfterTime](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/advanceaftertime/) | Đặt độ trễ trước khi slide tự động tiến tới, tính bằng mili giây. Bật [AdvanceAfter](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/advanceafter/) để kích hoạt timer này. |
+| [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) | Chọn một danh mục tốc độ được định nghĩa sẵn từ [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/): Slow, Medium hoặc Fast. Nó được dùng khi không có thời lượng chính xác được chỉ định. |
 
-[Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) controls only the transition effect; it does not determine how long the slide remains visible. Configure the automatic advancement delay separately. When no explicit duration is set, Aspose.Slides determines the effect duration from the transition type and [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) value.
+[Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) chỉ điều khiển hiệu ứng chuyển đổi; nó không xác định thời gian slide còn hiển thị. Cấu hình độ trễ tiến tới tự động riêng biệt. Khi không có thời lượng cụ thể, Aspose.Slides sẽ xác định thời lượng hiệu ứng dựa trên loại chuyển đổi và giá trị [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/).
 
-### **Áp dụng cùng một thời lượng cho mọi slide**
+### **Áp Dụng Cùng Một Thời Lượng Cho Mọi Slide**
 
-For consistent pacing, apply the same effect and exact duration to every slide. This example loads `input.pptx`, selects Fade from [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/), and gives each transition a duration of 750 milliseconds. It separately enables automatic advancement after 5,000 milliseconds and disables advancement by mouse click, then saves the result as PPTX.
+Để duy trì tốc độ đồng đều, áp dụng cùng một hiệu ứng và thời lượng chính xác cho mọi slide. Ví dụ này tải `input.pptx`, chọn Fade từ [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/), và đặt thời lượng mỗi chuyển đổi là 750 mili giây. Nó cũng bật tiến tới tự động sau 5.000 mili giây và tắt tiến tới bằng cú nhấp chuột, sau đó lưu kết quả dưới dạng PPTX.
 
 ```csharp
 using Aspose.Slides;
@@ -256,7 +295,7 @@ foreach (var slide in presentation.Slides)
     transition.Type = TransitionType.Fade;
     transition.Duration = 750;
 
-    // Cấu hình chuyển tiếp tự động độc lập với thời lượng hiệu ứng.
+    // Cấu hình tiến trình tự động độc lập với thời lượng hiệu ứng.
     transition.AdvanceAfter = true;
     transition.AdvanceAfterTime = 5000;
     transition.AdvanceOnClick = false;
@@ -265,9 +304,9 @@ foreach (var slide in presentation.Slides)
 presentation.Save("precise-transitions.pptx", SaveFormat.Pptx);
 ```
 
-### **Đặt thời lượng khác nhau cho từng slide**
+### **Đặt Thời Lượng Khác Nhau Cho Các Slide Riêng Lẻ**
 
-Different slides can use different effect durations. For example, use a brief transition for a title slide and a longer transition for a section introduction. This example sets 500 milliseconds for the first slide and 1,200 milliseconds for the second. Use an `input.pptx` file with at least two slides.
+Các slide khác nhau có thể dùng thời lượng hiệu ứng khác nhau. Ví dụ, dùng chuyển đổi nhanh cho slide tiêu đề và chuyển đổi lâu hơn cho phần giới thiệu chương. Ví dụ này đặt 500 mili giây cho slide đầu tiên và 1.200 mili giây cho slide thứ hai. Sử dụng tệp `input.pptx` có ít nhất hai slide.
 
 ```csharp
 using System;
@@ -295,15 +334,15 @@ else
 }
 ```
 
-### **Điều phối chuyển đổi với đầu ra hoạt hình**
+### **Phối Hợp Chuyển Đổi Với Đầu Ra Được Hoạt Họa**
 
-When preparing an [animated GIF](/slides/vi/net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/vi/net/export-to-html5/), or [video](/slides/vi/net/convert-powerpoint-to-video/), set exact transition durations before export to match the intended pacing. For example, use a 600-millisecond fade between scenes, and adjust each slide's advancement delay separately to allow time for its narration or content.
+Khi chuẩn bị một [animated GIF](/slides/vi/net/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/vi/net/export-to-html5/) hoặc [video](/slides/vi/net/convert-powerpoint-to-video/), đặt thời lượng chuyển đổi chính xác trước khi xuất để khớp nhịp độ mong muốn. Ví dụ, dùng fade 600 mili giây giữa các cảnh, và điều chỉnh mỗi độ trễ tiến tới slide riêng biệt để cho phép thời gian cho lời thuyết minh hoặc nội dung.
 
-For GIF and video, coordinate the output frame rate with the effect duration: 600 milliseconds corresponds to 18 frames at 30 frames per second. In HTML5, enable animated transitions in the export settings. Check the chosen export format's supported effects and timing options, and preview the output to confirm synchronization.
+Đối với GIF và video, phối hợp tốc độ khung hình đầu ra với thời lượng hiệu ứng: 600 mili giây tương đương 18 khung hình ở 30 khung hình mỗi giây. Trong HTML5, bật chuyển đổi hoạt hình trong cài đặt xuất. Kiểm tra các hiệu ứng và tùy chọn thời gian được hỗ trợ bởi định dạng xuất đã chọn, và xem trước đầu ra để xác nhận đồng bộ.
 
-### **Đọc thời lượng chuyển đổi hiện có**
+### **Đọc Thời Lượng Chuyển Đổi Đã Tồn Tại**
 
-Read [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) before modifying the transition to determine whether an explicit value is stored. A value of `-1` means no explicit duration is set; a nonnegative value specifies the stored duration in milliseconds. The unset value is not the calculated playback duration: Aspose.Slides uses the transition type and [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) to determine that duration. Setting a transition type can initialize a duration, so inspect the original settings first.
+Đọc [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) trước khi sửa đổi chuyển đổi để xác định liệu đã có giá trị rõ ràng được lưu hay chưa. Giá trị `-1` có nghĩa là không có thời lượng rõ ràng; một giá trị không âm chỉ thời lượng đã lưu tính bằng mili giây. Giá trị chưa đặt không phải là thời lượng phát lại được tính toán: Aspose.Slides sử dụng loại chuyển đổi và [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) để xác định thời lượng đó. Đặt một loại chuyển đổi có thể khởi tạo thời lượng, vì vậy hãy kiểm tra các cài đặt gốc trước.
 
 ```csharp
 using System;
@@ -327,11 +366,11 @@ foreach (var slide in presentation.Slides)
 }
 ```
 
-## **Chuyển đổi Morph**
+## **Chuyển Đổi Morph**
 
-The Morph transition animates changes between objects on consecutive slides. To create a simple Morph effect, clone a slide, move or resize an object on the clone, and apply the Morph transition to the second slide. This gives the transition corresponding objects to animate between their original and modified states.
+Chuyển đổi Morph hoạt ảnh các thay đổi giữa các đối tượng trên các slide liên tiếp. Để tạo một hiệu ứng Morph đơn giản, sao chép một slide, di chuyển hoặc thay đổi kích thước một đối tượng trên bản sao, và áp dụng chuyển đổi Morph cho slide thứ hai. Điều này cung cấp cho các đối tượng tương ứng để hoạt ảnh giữa trạng thái gốc và đã thay đổi.
 
-The following example creates a slide with a text rectangle, clones the slide, and changes the rectangle's position and size on the clone. It then selects Morph from the [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) enumeration for the second slide. Open the saved file in a presentation viewer that supports Morph to see the effect during a slide show.
+Ví dụ sau tạo một slide có hình chữ nhật chứa văn bản, sao chép slide, và thay đổi vị trí và kích thước của hình chữ nhật trên bản sao. Sau đó chọn Morph từ liệt kê [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) cho slide thứ hai. Mở tệp đã lưu trong một trình xem hỗ trợ Morph để thấy hiệu ứng trong buổi trình chiếu.
 
 ```csharp
 using Aspose.Slides;
@@ -356,17 +395,17 @@ secondSlide.SlideShowTransition.Type = TransitionType.Morph;
 presentation.Save("morph-transition.pptx", SaveFormat.Pptx);
 ```
 
-## **Các loại chuyển đổi Morph**
+## **Các Loại Morph Transition**
 
-The [TransitionMorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) enumeration controls how Morph matches and animates content:
+Liệt kê [TransitionMorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) quyết định cách Morph khớp và hoạt ảnh nội dung:
 
-- [ByObject](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) treats each shape as a whole object.
-- [ByWord](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) animates text by matching words where possible.
-- [ByChar](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) animates text by matching characters where possible.
+- [ByObject](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) coi mỗi hình dạng như một đối tượng toàn bộ.
+- [ByWord](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) hoạt ảnh văn bản bằng cách khớp các từ khi có thể.
+- [ByChar](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionmorphtype/) hoạt ảnh văn bản bằng cách khớp các ký tự khi có thể.
 
-Set the transition [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) to Morph before accessing its [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/). The value then provides the [IMorphTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/) interface, whose [MorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/morphtype/) property selects the matching mode.
+Đặt [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) thành Morph trước khi truy cập [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/). Giá trị sau đó cung cấp giao diện [IMorphTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/), thuộc tính [MorphType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/imorphtransition/morphtype/) của nó chọn chế độ khớp.
 
-This example opens the presentation created in the previous section and configures the second slide to use word-based Morph animation.
+Ví dụ này mở bài thuyết trình đã tạo ở phần trước và cấu hình slide thứ hai để sử dụng hoạt ảnh Morph dựa trên từ.
 
 ```csharp
 using System;
@@ -398,16 +437,16 @@ else
 ```
 
 <!-- visual-explanation:slide-transition:start -->
-[![Các đơn vị khớp Morph được hiển thị dưới dạng hình dạng toàn bộ, các từ riêng lẻ và các ký tự riêng lẻ.](visual-slide-transition-76bdbee41cb7.svg)](visual-slide-transition-76bdbee41cb7.svg)
+[![Morph matching units shown as a whole shape, individual words, and individual characters.](visual-slide-transition-76bdbee41cb7.svg)](visual-slide-transition-76bdbee41cb7.svg)
 
-*Morph có thể khớp toàn bộ hình dạng, từ hoặc ký tự khi có thể. Những hộp này xác định các đơn vị khớp thay vì chuyển động quan sát được. Ví dụ chọn ByWord trên slide thứ hai.*
+*Morph có thể khớp toàn bộ hình dạng, từ hoặc ký tự khi có thể. Những hình vuông này xác định các đơn vị khớp thay vì chuyển động quan sát được. Ví dụ chọn ByWord trên slide thứ hai.*
 <!-- visual-explanation:slide-transition:end -->
 
-## **Đặt hiệu ứng chuyển đổi**
+## **Đặt Các Hiệu Ứng Chuyển Đổi**
 
-Some transitions expose additional options, such as direction or whether the effect starts from a black screen. The available options depend on the selected transition [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/). Set the type first, then use the appropriate interface from its [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/).
+Một số chuyển đổi cung cấp các tùy chọn bổ sung, chẳng hạn hướng hoặc việc hiệu ứng bắt đầu từ màn hình đen. Các tùy chọn khả dụng phụ thuộc vào [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) đã chọn. Đặt loại trước, sau đó sử dụng giao diện thích hợp từ [Value](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/value/).
 
-The following example applies a Cut transition to the first slide of `input.pptx`. It sets [FromBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/fromblack/) through [IOptionalBlackTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/) so that the transition starts from a black screen.
+Ví dụ sau áp dụng chuyển đổi Cut cho slide đầu tiên của `input.pptx`. Nó đặt [FromBlack](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/fromblack/) qua [IOptionalBlackTransition](https://reference.aspose.com/slides/net/aspose.slides.slideshow/ioptionalblacktransition/) để chuyển đổi bắt đầu từ màn hình đen.
 
 ```csharp
 using System;
@@ -430,20 +469,20 @@ else
 }
 ```
 
-## **Câu hỏi thường gặp**
+## **Câu Hỏi Thường Gặp**
 
 **Tôi có thể kiểm soát tốc độ phát lại của một chuyển đổi slide không?**
 
-Yes. Prefer [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) when you need an exact effect duration in milliseconds. Use [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) when a predefined [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/) category—Slow, Medium, or Fast—is sufficient and no explicit duration is set. These settings control the transition effect independently of the automatic advancement delay.
+Có. Ưu tiên sử dụng [Duration](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/duration/) khi bạn cần thời lượng hiệu ứng chính xác tính bằng mili giây. Dùng [Speed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/slideshowtransition/speed/) khi một danh mục [TransitionSpeed](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionspeed/) đã định sẵn—Slow, Medium hoặc Fast—đủ và không có thời lượng cụ thể được đặt. Các cài đặt này kiểm soát hiệu ứng chuyển đổi độc lập với độ trễ tiến tới tự động.
 
 **Tôi có thể gắn âm thanh vào một chuyển đổi và lặp lại nó không?**
 
-Yes. Assign embedded audio to [Sound](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/sound/), set [SoundMode](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundmode/) to StartSound from the [TransitionSoundMode](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionsoundmode/) enumeration, and enable [SoundLoop](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundloop/). The audio loops until the next sound event in the slide show.
+Có. Gán âm thanh nhúng cho [Sound](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/sound/), đặt [SoundMode](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundmode/) thành StartSound từ liệt kê [TransitionSoundMode](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitionsoundmode/), và bật [SoundLoop](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/soundloop/). Âm thanh sẽ lặp lại cho đến sự kiện âm thanh tiếp theo trong buổi trình chiếu.
 
 **Cách nhanh nhất để áp dụng cùng một chuyển đổi cho mọi slide là gì?**
 
-Loop through the presentation's [Slides](https://reference.aspose.com/slides/net/aspose.slides/presentation/slides/) collection and set each slide's transition [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) to the same value. Set any timing and effect options in the same loop to keep the behavior consistent across slides.
+Duyệt qua bộ sưu tập [Slides](https://reference.aspose.com/slides/net/aspose.slides/presentation/slides/) của bài thuyết trình và đặt [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) của mỗi slide thành cùng một giá trị. Đặt bất kỳ cài đặt thời gian và hiệu ứng nào trong cùng một vòng lặp để giữ hành vi nhất quán giữa các slide.
 
-**Làm thế nào để kiểm tra chuyển đổi hiện tại trên một slide?**
+**Làm sao kiểm tra chuyển đổi nào hiện đang được đặt trên một slide?**
 
-Read the [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) property from the slide's [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/). It returns a value from the [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/) enumeration; None means that no transition effect is applied.
+Đọc thuộc tính [Type](https://reference.aspose.com/slides/net/aspose.slides/islideshowtransition/type/) từ [SlideShowTransition](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/slideshowtransition/) của slide. Nó trả về một giá trị từ liệt kê [TransitionType](https://reference.aspose.com/slides/net/aspose.slides.slideshow/transitiontype/); None có nghĩa là không có hiệu ứng chuyển đổi nào được áp dụng.

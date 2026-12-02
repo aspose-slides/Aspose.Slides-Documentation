@@ -1,6 +1,6 @@
 ---
-title: Diaátmenetek kezelése prezentációkban C++ használatával
-linktitle: Diaátmenet
+title: Diák átmenetek kezelése prezentációkban C++-ban
+linktitle: Dia átmenet
 type: docs
 weight: 80
 url: /hu/cpp/slide-transition/
@@ -9,25 +9,25 @@ keywords:
 - diaátmenet hozzáadása
 - diaátmenet alkalmazása
 - haladó diaátmenet
-- morph átmenet
-- átmenet típusa
-- átmeneti hatás
+- Morph átmenet
+- átmenettípus
+- átmeneti effektus
 - PowerPoint
 - OpenDocument
 - prezentáció
 - C++
 - Aspose.Slides
-description: "Diaátmenetek alkalmazása, automatikus diák előrehaladásának beállítása, valamint a Morph és egyéb átmeneti hatások testreszabása az Aspose.Slides for C++ segítségével."
+description: "Alkalmazza a diaátmeneteket, állítsa be a diák automatikus előrehaladását, és testreszabja a Morph és egyéb átmeneti effektusokat az Aspose.Slides for C++ segítségével."
 ---
 ## **Áttekintés**
 
-A diaátmenetek szabályozzák, hogyan jelennek meg a diák egy diavetítés során. Az Aspose.Slides for C++-val minden diára kiválaszthat egy átmeneti hatást, konfigurálhatja a haladást egérkattintással vagy időzítővel, és beállíthatja a hatáshoz specifikus opciókat. Ez a cikk C++ példákat használ az átmenetek alkalmazásához, a pontos átmeneti időtartamok beállításához, a diaidőzítés kezeléséhez, és egy Morph átmenet létrehozásához két dia között. A példák azt is bemutatják, hogyan lehet a beállításokat PPTX fájlba menteni.
+A diavetítések átmenetei szabályozzák, hogyan jelennek meg a diák a diavetítés során. Az Aspose.Slides for C++ segítségével minden diához kiválaszthat egy átmenet‑effektust, beállíthatja a továbbhaladást egérkattintással vagy időzítővel, és testre szabhatja az effektusra jellemző beállításokat. Ez a cikk C++ példákat használ az átmenetek alkalmazására, a pontos átmeneti időtartamok beállítására, a diák időzítésének kezelésére és egy Morph átmenet létrehozására két dia között. A példák bemutatják, hogyan menthetők a beállítások PPTX fájlba.
 
-## **Diaátmenet hozzáadása**
+## **Diavetítés‑átmenet hozzáadása**
 
-Az átmenet alkalmazásához töltse be a bemutatót a [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) osztállyal, és a dia átmeneti beállításaihoz férjen hozzá a [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) metóduson keresztül. Hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból származó értékkel, majd mentse a bemutatót.
+Az átmenet alkalmazásához töltse be a prezentációt a [Presentation](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/) osztállyal, és érje el egy dia átmeneti beállításait a [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) segítségével. Hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból származó értékkel, majd mentse a prezentációt.
 
-A következő példa körkörös (Circle) átmenetet alkalmaz az első diára, és Comb átmenetet a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
+Az alábbi példa egy Circle átmenetet alkalmaz az első diára, és egy Comb átmenetet a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -60,11 +60,11 @@ else
 presentation->Dispose();
 ```
 
-## **Kerék átmenet**
+## **Kerék‑átmenet**
 
-A [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) metódus a [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) felületén szabályozza a sugárirányú szektorok számát, amelyek felfedik a cél diát. Hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust a Wheel értékkel a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból, mielőtt a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) metódust [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) típusként hívná meg.
+Az [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) [set_Spokes](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/set_spokes/) metódusa szabályozza a cél dia feltárásához szükséges sugárirányú szektorok számát. Hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust a Wheel értékkel a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból, mielőtt elérné a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) metódust az [IWheelTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iwheeltransition/) felületén.
 
-Ez a példa két azonos diapárt hoz létre: egy fekete diát, amelyet egy arany téglalapot tartalmazó dia követ. A cél diák 1 és 8 kerékpárna számot használnak, ugyanazzal a sebességgel, amelyet a [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) metódussal állítanak be, és egy 8 000 ezredmásodperces explicit időtartammal a [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) segítségével, hogy a különbség könnyen megfigyelhető legyen.
+Ez a példa két azonos diapárt hoz létre: egy fekete diát, amelyet egy arany téglalapú dia követ. A cél diák 1 és 8 szegmensű spoke‑számot használnak, ugyanazzal a sebességgel, amelyet a [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) állít be, valamint egy 8 000 ms explicit időtartammal a [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) segítségével, hogy a különbség könnyen megfigyelhető legyen.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -132,11 +132,68 @@ presentation->Save(u"wheel-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Nyissa meg a kimeneti prezentációt a PowerPointban, és indítsa el a diavetítést. Lépjen az 1. diáról a 2. diára, majd a 3. diáról a 4. diára. A PowerPoint lejátszásában az 1-es kerékpárna szám egy óramutató járásával megegyező körrel fed fel a diát; a 8-as szám nyolc sugárirányú szektorral egyszerre. A cél tartalom és az átmenet időzítése azonos, ezért a különbség a felfedő szektorok száma.
+Nyissa meg a kimeneti prezentációt a PowerPointban, és indítsa el a diavetítést. Lépjen át az 1‑es diáról a 2‑esre, majd a 3‑asról a 4‑esre. A PowerPoint lejátszásában az 1‑es szegmensű spoke‑szám egy óramutató járásával megegyező körbeforgást mutat; a 8‑as szegmens egyidejűleg nyolc sugárirányú szektort tár fel. A tartalom és az átmeneti időzítés azonos, a különbség csak a feltáró szektorok száma.
 
-## **Feketénen keresztüli átmenet a Reveal átmenettel**
+## **Flythrough irány és visszapattanás beállítása**
 
-Állítsa be a cél dia átmenet típusát Reveal-re, majd hívja meg a [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) metódust a [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) felületen. A példa egy türkiz forrásdiát és egy korall cél diát hoz létre, majd mindkettőt klónozza, így összehasonlíthatja ugyanazt a kétmásodperces átmenetet a feketénen keresztüli elhalványítás ki- és bekapcsolásával.
+A cél dián hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust a `TransitionType::Flythrough` értékkel, mielőtt elérné a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) által visszaadott [IFlyThroughTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/) felületet. A kiválasztott típus határozza meg, mely beállítások érhetők el. Hívja meg a [set_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_direction/) metódust az [TransitionInOutDirectionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitioninoutdirectiontype/) `In` vagy `Out` értékével a mozgás irányának kiválasztásához. Hívja meg a [set_HasBounce](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/iflythroughtransition/set_hasbounce/) metódust `true` értékkel, hogy visszapattanást adjon a mozgáshoz.
+
+A példa egy téglalappal és egy körrel ellátott diát hoz létre, majd klónozza a párost. Mindkét átmenet a belső irányt használja, és két másodpercig tart. Csak a második rendelkezik visszapattanással.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/ISlideShowTransition.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideShowTransition/IFlyThroughTransition.h>
+#include <DOM/SlideShowTransition/ITransitionValueBase.h>
+#include <DOM/SlideShowTransition/TransitionInOutDirectionType.h>
+#include <DOM/SlideShowTransition/TransitionType.h>
+#include <Export/SaveFormat.h>
+#include <system/object_ext.h>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::SlideShow;
+
+auto presentation = MakeObject<Presentation>();
+
+auto source = presentation->get_Slide(0);
+auto destination = presentation->get_Slides()->AddEmptySlide(source->get_LayoutSlide());
+source->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 50, 100, 240, 150);
+destination->get_Shapes()->AddAutoShape(ShapeType::Ellipse, 380, 200, 200, 200);
+
+presentation->get_Slides()->AddClone(source);
+auto destinationWithBounce = presentation->get_Slides()->AddClone(destination);
+
+for (const auto& slide : { destination, destinationWithBounce })
+{
+    auto transition = slide->get_SlideShowTransition();
+    transition->set_Type(TransitionType::Flythrough);
+    transition->set_Duration(2000);
+
+    auto flythrough = ExplicitCast<IFlyThroughTransition>(transition->get_Value());
+    flythrough->set_Direction(TransitionInOutDirectionType::In);
+    flythrough->set_HasBounce(slide == destinationWithBounce);
+}
+
+presentation->Save(u"flythrough.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Nyissa meg a `flythrough.pptx` fájlt a PowerPointban, és nyomja meg az **F5**‑öt a diavetítés indításához. Lépjen át az 1‑es diáról a 2‑esre, hogy a visszapattanás nélküli mozgást lássa, majd a 3‑asról a 4‑esre, hogy a visszapattanással rendelkező mozgást lássa. A statikus diaképek csak a nyugalmi alakzatokat mutatják.
+
+![Mellékelt kép a bal oldalon a visszapattanás nélküli belső Flythrough átmenetet, a jobb oldalon a visszapattanással együtt.](flythrough-bounce.gif)
+
+## **Fekete átsötétítés a Reveal átmenettel**
+
+Állítsa be a cél dia átmeneti típusát Reveal‑re, majd hívja meg a [set_ThroughBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/set_throughblack/) metódust az [IRevealTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/irevealtransition/) felületen. A példa egy türkiz forrás diát és egy korall cél diát hoz létre, majd mindkettőt klónozza, hogy összehasonlíthassa a két másodperces átmenetet a fekete átsötétítés ki‑ és bekapcsolásával.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -208,23 +265,23 @@ presentation->Save(u"reveal-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-PowerPoint diavetítése során lépjen az 1. diáról a 2. diára. A türkiz közvetlenül a korallba halványul. Ezután lépjen a 3. diáról a 4. diára. A képernyő röviden majdnem feketévé válik, mielőtt a korall dia megjelenik. Mindkét dia megtartja eredeti háttérszínét.
+PowerPoint diavetítésben lépjen át az 1‑es diáról a 2‑esre. A türkiz közvetlenül a korallra halványul. Ezután lépjen át a 3‑as diáról a 4‑esre. A képernyő röviden majdnem feketére sötétül, mielőtt a korall dia megjelenik. Mindkét dia megtartja eredeti háttérszínét.
 
-Az alábbi sorok a PowerPoint képkockáit mutatják félmásodperces intervallumokban. Hasonlítsa össze minden sor középső képkockáját, hogy lássa a beállítás hatását.
+Az alábbi sorok fél másodperces intervallumokban mutatják a PowerPoint képkockáit. Hasonlítsa össze az egyes sorok középső képkockáját a beállítás hatását láthatja.
 
-![PowerPoint lejátszás ThroughBlack letiltva (felső) és engedélyezve (alsó). Csak az alsó sor halad közel feketén keresztül.](reveal-through-black.png)
+![PowerPoint lejátszás a ThroughBlack kikapcsolva (felül) és bekapcsolva (alul). Csak az alsó sor megy át a közel fekete állapoton.](reveal-through-black.png)
 
-## **Haladó diaátmenet hozzáadása**
+## **Haladó diavetítés‑átmenet hozzáadása**
 
-Konfigurálhatja, mennyi ideig marad a dia a képernyőn, és hogy egy egérkattintás előreviszi-e a diavetítést. A következő módszerek szabályozzák ezt a viselkedést:
+Beállíthatja, mennyi ideig marad egy dia a képernyőn, valamint hogy egérkattintás vagy időzítés lépteti‑e előre a diavetítést. Az alábbi metódusok szabályozzák ezt a viselkedést:
 
-- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) lehetővé teszi, hogy a néző a kattintással lépjen tovább.
-- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) engedi az automatikus előrehaladást.
-- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) megadja a késleltetést az automatikus előrehaladás előtt, ezredmásodpercben.
+- [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) lehetővé teszi, hogy a néző egérkattintással lépjen tovább.
+- [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) engedélyezi az automatikus előrehaladást.
+- [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) adja meg a késleltetést automatikus előrehaladás előtt, ezredmásodpercben.
 
-Engedélyezze egyszerre a kattintást és az időzített előrehaladást, hogy a néző kattintással vagy a timerrel léphessen tovább. Ha csak a timert szeretné használni, hívja meg a [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) metódust `false` értékkel. A késleltetés szabályozza, mikor lép tovább a diavetítés; nem állítja be a vizuális átmenet effektus időtartamát.
+Engedélyezze mind a kattintásos, mind az időzített előrehaladást, hogy a néző kattintással vagy a várakozási idő letelte után léphessen tovább. Ha csak az időzítőt szeretné használni, hívja meg a [set_AdvanceOnClick](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceonclick/) metódust `false` értékkel. A késleltetés azt szabályozza, mikor lép tovább a diavetítés; nem állítja be a vizuális átmenet időtartamát.
 
-Ez a példa különböző hatásokat rendel az első három diára, és automatikus előrehaladást engedélyez 3, 5 és 7 másodperc után, illetve a kattintás is előreléphet ezekkel a diákkal. Használjon egy `input.pptx` fájlt, amely legalább három diát tartalmaz.
+Ez a példa különböző effektusokat rendel az első három diához, és automatikus előrehaladást állít be 3, 5 és 7 másodpercre. Egérkattintással is léphet tovább ezeken a diákon. Használjon egy `input.pptx` fájlt, amely legalább három diát tartalmaz.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -272,9 +329,9 @@ else
 presentation->Dispose();
 ```
 
-A timed előrehaladás engedélyezését a [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) metódussal ellenőrizheti. A tárolt késleltetés önmagában nem jelzi, hogy a timer aktív-e.
+Az időzített előrehaladás ellenőrzéséhez hívja meg a [get_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_advanceafter/) metódust. A tárolt késleltetés önmagában nem jelzi, hogy az időzítő aktív.
 
-A következő példa megnyitja a fent mentett fájlt, jelentést készít minden engedélyezett timerről, és letiltja az automatikus előrehaladást azoknál a diáknál, amelyek késleltetése nagyobb mint két másodperc. Ezeknél a diáknál engedélyezi a kattintást, és elmenti a módosított beállításokat.
+A következő példa megnyitja a fent mentett fájlt, jelentést készít minden engedélyezett időzítőről, és letiltja az automatikus előrehaladást azoknál a diákon, amelyeknek késleltetése több mint két másodperc. Ezeknek a diáknak engedélyezi a kattintást, majd elmenti a módosított beállításokat.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -313,25 +370,25 @@ presentation->Dispose();
 
 ## **Az átmeneti időzítés pontos szabályozása**
 
-Használja a [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) metódust, hogy pontosan megadja egy átmeneti effektus hosszát ezredmásodpercben. A dia [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) metódusa ezeket a beállításokat a [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) felületen keresztül teszi elérhetővé:
+Használja a [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) metódust egy átmeneti effektus pontos hosszatartamának (ezredmásodpercben) megadásához. A dia [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) metódusa ezeket a beállításokat a [ISlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/) felületen keresztül teszi elérhetővé:
 
 | Módszer | Cél |
 | --- | --- |
-| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Beállítja az átmenet effektus időtartamát, ezredmásodpercben. |
-| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Beállítja a késleltetést, mielőtt a dia automatikusan előrehalad, ezredmásodpercben. Hívja meg a [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) metódust `true` értékkel a timer aktiválásához. |
-| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Kiválaszt egy előre definiált sebességkategóriát a [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) felsorolásból: Slow, Medium vagy Fast. Akkor használja, ha nincs megadva pontos időtartam. |
+| [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) | Beállítja magának az átmeneti effektusnak a időtartamát ezredmásodpercben. |
+| [set_AdvanceAfterTime](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceaftertime/) | Beállítja a késleltetést, mielőtt a dia automatikusan továbblép, ezredmásodpercben. Hívja meg a [set_AdvanceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_advanceafter/) metódust `true`‑val az időzítő aktiválásához. |
+| [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) | Kiválaszt egy előre definiált sebességkategóriát a [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) felsorolásból: Slow, Medium vagy Fast. Akkor használatos, ha nincs megadva pontos időtartam. |
 
-A [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) csak az átmeneti effektust szabályozza; nem határozza meg, mennyi ideig látható a dia. Az automatikus előrehaladási késleltetést külön kell konfigurálni. Ha nincs explicit időtartam beállítva, az Aspose.Slides a átmenet típusából és a [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) által visszaadott értékből határozza meg az effektus időtartamát.
+A [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) csak az átmeneti effektust szabályozza; nem határozza meg, mennyi ideig marad a dia látható. A automatikus előrehaladás késleltetését külön kell beállítani. Ha nincs explicit időtartam megadva, az Aspose.Slides a átmeneti típus és a [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) visszatérési értéke alapján számítja ki a hatás időtartamát.
 
 <!-- visual-explanation:slide-transition:start -->
-[![Különálló sávok mutatják a 750 ms átmeneti időtartamot és az 5 000 ms automatikus előrehaladási beállítást.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![A különálló sávok 750 ms átmeneti időt és 5 000 ms automatikus előrehaladási beállítást jelölik.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*A megosztott példa minden diához 750 ms Fade átmenetet ad, és külön engedélyezi az automatikus előrehaladást 5 000 ms-re. Az átmeneti időtartam az effektust szabályozza; az előrehaladás azt, mikor hagyja el a diát. Ezek a sávok vázlatos beállítások, nem egy mért kombinált idővonal.*
+*Az egyes példák minden diára 750 ms Fade átmenetet adnak, és külön engedélyezik az automatikus előrehaladást 5 000 ms‑nél. Az átmeneti időtartam a hatást szabályozza; az előrehaladás azt, mikor kell elhagyni a diát. Ezek a sávok szimbolikus beállítások, nem mért kombinált idővonal.*  
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Azonos időtartam alkalmazása minden diára**
 
-A konzisztens tempó érdekében alkalmazza ugyanazt a hatást és pontos időtartamot minden diára. Ez a példa betölti a `input.pptx` fájlt, a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásából a Fade-et választja, és minden átmenetnek 750 ms időtartamot ad. Külön engedélyezi az automatikus előrehaladást 5 000 ms után, letiltja a kattintással történő előrehaladást, majd menti az eredményt PPTX formátumban.
+A konzisztens ütemezéshez alkalmazzon minden diára ugyanazt az effektust és pontos időtartamot. Ez a példa betölti az `input.pptx` fájlt, a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/)‑ból kiválasztott Fade‑et használ, és minden átmenetnek 750 ms időtartamot ad. Emellett külön engedélyezi az automatikus előrehaladást 5 000 ms után, és letiltja a kattintásos előrehaladást, majd PPTX‑ként menti az eredményt.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -365,9 +422,9 @@ presentation->Save(u"precise-transitions.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-### **Különböző időtartamok beállítása egyes diákhoz**
+### **Eltérő időtartamok beállítása egyedi diákhoz**
 
-Az egyes diák különböző átmeneti időtartamokat használhatnak. Például egy cím diához rövid átmenetet, egy szekció bevezetőhöz hosszabb átmenetet lehet alkalmazni. Ez a példa 500 ms időtartamot állít be az első diára, és 1 200 ms-et a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
+Különböző diák eltérő átmeneti időtartamokat használhatnak. Például egy címdiára rövid átmenetet, egy szekcióbevezetőre hosszabbat állíthat be. Ez a példa 500 ms‑t állít be az első diára, és 1 200 ms‑t a másodikra. Használjon egy `input.pptx` fájlt, amely legalább két diát tartalmaz.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -405,15 +462,15 @@ else
 presentation->Dispose();
 ```
 
-### **Átmenetek koordinálása animált kimenetben**
+### **Átmenetek összehangolása animált kimenettel**
 
-Animált [animált GIF](/slides/hu/cpp/convert-powerpoint-to-animated-gif/), [HTML5 prezentáció](/slides/hu/cpp/export-to-html5/) vagy [videó](/slides/hu/cpp/convert-powerpoint-to-video/) készítésekor állítsa be a pontos átmeneti időtartamokat exportálás előtt, hogy megfeleljenek a kívánt tempónak. Például használjon 600 ms-os fade-ot a jelenetek között, és minden dia előrehaladási késleltetését külön szabályozza, hogy elegendő idő legyen a narrációnak vagy a tartalomnak.
+Animált [GIF](/slides/hu/cpp/convert-powerpoint-to-animated-gif/), [HTML5 prezentáció](/slides/hu/cpp/export-to-html5/) vagy [videó](/slides/hu/cpp/convert-powerpoint-to-video/) készítésekor állítsa be a pontos átmeneti időtartamokat az export előtt, hogy a kívánt ritmust elérje. Például 600 ms‑os fade‑et használhat a jelenetek között, és minden dia előrehaladási késleltetését külön szabályozhatja, hogy legyen idő a narrációra vagy a tartalomra.
 
-GIF és videó esetén hangolja össze a kimeneti képkockasebességet az effektus időtartamával: 600 ms 18 képkockának felel meg 30 fps-nél. HTML5-ben engedélyezze az animált átmeneteket az exportbeállításokban. Ellenőrizze a kiválasztott exportformátum támogatott hatásait és időzítési beállításait, és tekintse meg a kimenetet, hogy megbizonyosodjon a szinkronról.
+GIF‑nél és videónál szinkronizálja a kimeneti képkockasebességet a hatás időtartamával: 600 ms 30 fps‑nél 18 képkockának felel meg. HTML5‑ben engedélyezze az animált átmeneteket az exportbeállításokban. Ellenőrizze a választott exportformátum támogatott effektjeit és időzítési opcióit, és tekintse meg az előzetes megjelenítést a szinkronizáció megerősítéséhez.
 
-### **Meglévő átmeneti időtartam beolvasása**
+### **Meglévő átmeneti időtartam olvasása**
 
-Hívja meg a [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) metódust az átmenet módosítása előtt, hogy meghatározza, tárolt-e explicit érték. A `-1` érték azt jelenti, hogy nincs explicit időtartam beállítva; egy nem negatív érték a tárolt ezredmásodpercben megadott időtartamot jelenti. A be nem állított érték nem az számított lejátszási idő: az Aspose.Slides a átmenet típusából és a [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) által visszaadott értékből határozza meg ezt az időtartamot. Egy átmenet típus beállítása inicializálhat egy időtartamot, ezért először vizsgálja meg az eredeti beállításokat.
+Módosítás előtt hívja meg a [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_duration/) metódust, hogy megállapítsa, tárolt-e explicit érték. A `-1` érték azt jelenti, hogy nincs explicit időtartam megadva; egy nem negatív érték a tárolt ezredmásodpercet adja meg. A nem beállított érték nem a lejátszási időt jelenti: az Aspose.Slides a típus és a [get_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_speed/) visszatérési értéke alapján számítja ki. Egy átmeneti típus beállítása inicializálhat időtartamot, ezért először ellenőrizze az eredeti beállításokat.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -449,9 +506,9 @@ presentation->Dispose();
 
 ## **Morph átmenet**
 
-A Morph átmenet animálja az objektumok változását egymást követő diákon. Egy egyszerű Morph effektus létrehozásához klónozzon egy diát, módosítsa vagy átméretezze egy objektumot a klónon, és alkalmazza a Morph átmenetet a második diára. Ez biztosítja, hogy az átmenet a megfelelő objektumok között animálja az eredeti és a módosított állapotot.
+A Morph átmenet animálja a tárgyak változását egymást követő diákon. Egy egyszerű Morph effektus létrehozásához klónozzon egy diát, mozdítsa vagy méretezze át a tárgyat a klónon, és alkalmazza a Morph átmenetet a második diára. Így az átmenet az eredeti és a módosított állapot közötti megfelelő objektumokat animálja.
 
-A következő példa egy szöveges téglalappal rendelkező diát hoz létre, klónozza a diát, és a klónon megváltoztatja a téglalap helyzetét és méretét. Ezután a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból a Morph-ot választja a második diára. Nyissa meg a mentett fájlt egy olyan prezentációs nézőben, amely támogatja a Morph-ot, hogy lássa a hatást a diavetítés során.
+Az alábbi példa egy szöveges téglalappal ellátott diát hoz létre, klónozza azt, és a klónon megváltoztatja a téglalap helyzetét és méretét. Ezután a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból a Morph‑ot választja a második diára. Nyissa meg a mentett fájlt egy Morph‑ot támogató prezentációs nézőben, hogy lássa a hatást a diavetítés során.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -493,13 +550,15 @@ presentation->Dispose();
 
 ## **Morph átmenet típusok**
 
-A [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) felsorolás szabályozza, hogyan párosítja és animálja a Morph a tartalmat:
+A [TransitionMorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) felsorolás szabályozza, hogy a Morph hogyan párosítja és animálja a tartalmat:
 
-- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) az egyes alakzatokat egészként kezeli.
-- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) a szöveget szavak alapján animálja, ahol lehetséges.
-- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) a szöveget karakterek alapján animálja, ahol lehetséges.
+- [ByObject](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) minden alakzatot egy egész objektumként kezel.
+- [ByWord](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) szöveget animál szavak szerinti párosítással, ahol lehetséges.
+- [ByChar](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionmorphtype/) szöveget karakterek szerinti párosítással animál.
 
-Hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust Morph értékkel, mielőtt a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) metódust hívná. A visszakapott érték a [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/) felületet adja, amelynek a [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) metódusa választja ki a párosítási módot.
+Hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust Morph‑val, mielőtt elérné a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) által visszaadott [IMorphTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/) felületet, amelynek a [set_MorphType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/imorphtransition/set_morphtype/) metódusa kiválasztja a párosítási módot.
+
+Ez a példa megnyitja az előző részben létrehozott prezentációt, és a második diát szó‑alapú Morph animációra állítja.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -545,11 +604,11 @@ else
 presentation->Dispose();
 ```
 
-## **Átmeneti hatások beállítása**
+## **Átmeneti effektusok beállítása**
 
-Egyes átmenetek további opciókat tesznek elérhetővé, például irányt vagy azt, hogy az effektus fekete képernyőn indul-e. A rendelkezésre álló opciók a kiválasztott átmenet típustól függenek. Először állítsa be a típust, majd használja a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) által visszaadott megfelelő felületet.
+Néhány átmenet további opciókat tesz elérhetővé, például az irányt vagy azt, hogy a hatás fekete képernyőből indul‑e. A rendelkezésre álló beállítások az adott átmeneti típustól függenek. Először állítsa be a típust, majd használja a [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_value/) által visszaadott megfelelő felületet.
 
-A következő példa egy Cut átmenetet alkalmaz a `input.pptx` első diájára. A [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) felületén keresztül meghívja a [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) metódust `true` értékkel, hogy az átmenet fekete képernyőn induljon.
+Az alábbi példa a Cut átmenetet alkalmazza az `input.pptx` első diájára. A [IOptionalBlackTransition](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/) felületen keresztül a [set_FromBlack](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/ioptionalblacktransition/set_fromblack/) metódust `true`‑val hívja, hogy az átmenet fekete képernyőből induljon.
 
 ```cpp
 #include <DOM/Presentation.h>
@@ -588,18 +647,18 @@ presentation->Dispose();
 
 ## **GYIK**
 
-**Kezelhetem a diaátmenet lejátszási sebességét?**
+**Szabályozhatom-e egy diavetítési átmenet lejátszási sebességét?**
 
-Igen. Használja a [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/) metódust, ha pontos effektus időtartamot szeretne ezredmásodpercben megadni. Ha egy előre definiált [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) kategória – Slow, Medium vagy Fast – elegendő, és nem állított be explicit időtartamot, használja a [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/) metódust. Ezek a beállítások az átmeneti effektust szabályozzák az automatikus előrehaladási késleltetéstől függetlenül.
+Igen. Használja a [set_Duration](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_duration/)‑t, ha pontos effektusidőre van szüksége ezredmásodpercben. Ha egy előre definiált [TransitionSpeed](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionspeed/) kategória – Slow, Medium vagy Fast – elegendő, és nincs explicit időtartam megadva, használja a [set_Speed](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_speed/)‑t. Ezek a beállítások a átmeneti hatást szabályozzák, függetlenül az automatikus előrehaladás késleltetésétől.
 
-**Csatolhatok hangot az átmenethez, és ismételhetem?**
+**Csatolhatok hangot egy átmenethez, és ismételhetők legyenek?**
 
-Igen. A [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/) metódussal állíthat be beágyazott hangot, a [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/) metódussal a [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) felsorolásból a StartSound értéket használja, és a [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/) metódussal engedélyezheti az ismétlést. A hang a következő hangeseményig ismétlődik a diavetítésben.
+Igen. Ágyazott hangot adhat a [set_Sound](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_sound/)‑nel, a [set_SoundMode](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundmode/)‑t pedig a [TransitionSoundMode](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitionsoundmode/) felsorolásból származó `StartSound` értékkel állíthatja be, illetve a [set_SoundLoop](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_soundloop/)‑nel engedélyezheti a ciklikus lejátszást. A hang addig ismétlődik, amíg a diavetítés következő hangeseménye meg nem jön.
 
-**Mi a leggyorsabb módja ugyanazon átmenet alkalmazásának minden diára?**
+**Mi a leggyorsabb módja, hogy ugyanazt az átmenetet minden diára alkalmazzam?**
 
-Iteráljon végig a prezentáció [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) metódusával visszaadott gyűjteményen, és minden dia átmenetére hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/) metódust ugyanazzal az értékkel. A időzítési és effektus beállításokat ugyanabban a ciklusban állítsa be, hogy a viselkedés minden dián konzisztens legyen.
+Iteráljon a prezentáció [get_Slides](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_slides/) metódusa által visszaadott gyűjteményen, és minden dia átmenetéhez hívja meg a [set_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/set_type/)‑t ugyanazzal az értékkel. A időzítési és effektus‑opciókat ugyanabban a ciklusban állítsa be, hogy a viselkedés minden dián konzisztens legyen.
 
-**Hogyan ellenőrizhetem, hogy melyik átmenet van beállítva egy dián?**
+**Hogyan ellenőrizhetem, melyik átmenet van jelenleg beállítva egy dián?**
 
-Hívja meg a [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/) metódust a dia [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) által visszaadott átmeneten. Ez egy értéket ad vissza a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból; a None érték azt jelenti, hogy nincs alkalmazva átmeneti hatás.
+Hívja meg a dia [get_SlideShowTransition](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_slideshowtransition/) metódusával kapott átmeneten a [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides/islideshowtransition/get_type/)‑t. Ez a [TransitionType](https://reference.aspose.com/slides/cpp/aspose.slides.slideshow/transitiontype/) felsorolásból ad vissza egy értéket; a `None` azt jelenti, hogy nincs alkalmazva átmeneti effektus.

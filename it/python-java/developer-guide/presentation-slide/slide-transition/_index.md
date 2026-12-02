@@ -6,8 +6,8 @@ weight: 80
 url: /it/python-java/slide-transition/
 keywords:
 - transizione diapositiva
-- aggiungere transizione diapositiva
-- applicare transizione diapositiva
+- aggiungi transizione diapositiva
+- applica transizione diapositiva
 - transizione diapositiva avanzata
 - transizione morph
 - tipo di transizione
@@ -22,13 +22,13 @@ description: "Applica transizioni alle diapositive, configura l'avanzamento auto
 ---
 ## **Panoramica**
 
-Le transizioni delle diapositive controllano come le diapositive appaiono durante una presentazione. Con Aspose.Slides per Python via Java, è possibile scegliere un effetto di transizione per ogni diapositiva, configurare l'avanzamento tramite clic del mouse o timer e regolare le opzioni specifiche di un effetto. Questo articolo utilizza esempi in Python per applicare le transizioni, impostare durate di transizione esatte, gestire la temporizzazione delle diapositive e creare una transizione Morph tra due diapositive. Gli esempi mostrano anche come salvare le impostazioni in un file PPTX.
+Le transizioni delle diapositive controllano come le diapositive appaiono durante una presentazione. Con Aspose.Slides per Python via Java, è possibile scegliere un effetto di transizione per ogni diapositiva, configurare l'avanzamento tramite clic del mouse o timer e regolare le opzioni specifiche di un effetto. Questo articolo utilizza esempi Python per applicare le transizioni, impostare durate esatte delle transizioni, gestire il timing delle diapositive e creare una transizione Morph tra due diapositive. Gli esempi mostrano anche come salvare le impostazioni in un file PPTX.
 
-## **Aggiungi transizione alla diapositiva**
+## **Aggiungi transizione diapositiva**
 
-Per applicare una transizione, carica una presentazione con la classe [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) e accedi alle impostazioni di transizione della diapositiva tramite [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition). Usa [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) con un valore dell'enumerazione [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/), quindi salva la presentazione.
+Per applicare una transizione, carica una presentazione con la classe [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) e accedi alle impostazioni di transizione della diapositiva tramite [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition). Usa [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) con un valore dall'enumerazione [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) , quindi salva la presentazione.
 
-Il seguente esempio applica una transizione Circle alla prima diapositiva e una transizione Comb alla seconda. Usa un file `input.pptx` con almeno due diapositive.
+L'esempio seguente applica una transizione Circle alla prima diapositiva e una transizione Comb alla seconda. Utilizza un file `input.pptx` con almeno due diapositive.
 
 ```python
 import jpype
@@ -52,11 +52,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Transizione a ruota**
+## **Transizione ruota**
 
-Usa [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) per selezionare Wheel da [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). Quindi chiama [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) per accedere alle impostazioni di [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/). Il suo metodo [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) controlla quante settori radiali rivelano la diapositiva di destinazione.
+Usa [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) per selezionare Wheel da [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/). Quindi chiama [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) per accedere alle impostazioni di [WheelTransition](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/). Il suo metodo [setSpokes](https://reference.aspose.com/slides/python-java/aspose.slides/wheeltransition/#setSpokes) controlla quante sezioni radiali rivelano la diapositiva di destinazione.
 
-L'esempio crea due coppie identiche di diapositive. Ogni coppia inizia con una diapositiva nera e termina con un rettangolo dorato a tutta larghezza. Entrambe le diapositive di destinazione usano la stessa velocità lenta impostata con [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) e la stessa durata esplicita di 8.000 millisecondi impostata con [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration). Solo il conteggio dei raggi cambia.
+L'esempio crea due coppie identiche di diapositive. Ogni coppia inizia con una diapositiva nera e termina con un rettangolo dorato a tutta diapositiva. Entrambe le diapositive di destinazione usano la stessa velocità lenta impostata con [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) e la stessa durata esplicita di 8.000 millisecondi impostata con [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration). Solo il conteggio dei raggi cambia.
 
 ```python
 import jpype
@@ -102,11 +102,55 @@ finally:
     presentation.dispose()
 ```
 
-Apri `wheel-transitions.pptx` in PowerPoint e avvia la presentazione. Avanza dalla diapositiva 1 alla diapositiva 2 per vedere una sweep oraria rivelare il rettangolo dorato. Poi avanza dalla diapositiva 3 alla diapositiva 4 per vedere otto settori radiali rivelare contemporaneamente lo stesso rettangolo.
+Apri `wheel-transitions.pptx` in PowerPoint e avvia la presentazione. Avanza dalla diapositiva 1 alla diapositiva 2 per vedere una scansione in senso orario che rivela il rettangolo dorato. Poi avanza dalla diapositiva 3 alla diapositiva 4 per vedere otto settori radiali che rivelano simultaneamente lo stesso rettangolo.
 
-## **Dissolvenza attraverso il nero con la transizione Reveal**
+## **Imposta direzione Flythrough e rimbalzo**
 
-Imposta il tipo di transizione della diapositiva di destinazione su Reveal, quindi chiama [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) sulle impostazioni di [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/). L'esempio crea una diapositiva sorgente turchese e una diapositiva di destinazione corallo, poi clona entrambe. Ogni coppia usa la stessa transizione Reveal di due secondi. Solo la seconda coppia sfuma attraverso il nero.
+Nella diapositiva di destinazione, chiama [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) con [TransitionType.Flythrough](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/#Flythrough) prima di chiamare [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue) per accedere alle impostazioni di [FlyThroughTransition](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/). Il tipo selezionato determina quali impostazioni sono disponibili. Passa `In` o `Out` da [TransitionInOutDirectionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitioninoutdirectiontype/) a [setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setDirection) per scegliere la direzione del movimento. Passa `True` a [setBounce](https://reference.aspose.com/slides/python-java/aspose.slides/flythroughtransition/#setBounce) per aggiungere un rimbalzo al movimento.
+
+L'esempio crea una diapositiva con un rettangolo e una diapositiva con un cerchio, quindi clona la coppia. Entrambe le transizioni usano la direzione verso l'interno e durano due secondi. Solo la seconda ha un rimbalzo.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, SaveFormat, ShapeType, TransitionInOutDirectionType, TransitionType
+
+presentation = Presentation()
+try:
+    slides = presentation.getSlides()
+    source = slides.get_Item(0)
+    destination = slides.addEmptySlide(source.getLayoutSlide())
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150)
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200)
+
+    slides.addClone(source)
+    destination_with_bounce = slides.addClone(destination)
+
+    for slide in (destination, destination_with_bounce):
+        transition = slide.getSlideShowTransition()
+        transition.setType(TransitionType.Flythrough)
+        transition.setDuration(2000)
+
+        flythrough = transition.getValue()
+        flythrough.setDirection(TransitionInOutDirectionType.In)
+        flythrough.setBounce(slide is destination_with_bounce)
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Apri `flythrough.pptx` in PowerPoint e premi **F5** per avviare la presentazione. Avanza dalla diapositiva 1 alla diapositiva 2 per vedere il movimento senza rimbalzo, poi dalla diapositiva 3 alla diapositiva 4 per vederlo con rimbalzo. Le immagini statiche delle diapositive mostrano solo le forme a riposo.
+
+![Riproduzione PowerPoint affiancata della transizione Flythrough verso l'interno senza rimbalzo a sinistra e con rimbalzo a destra.](flythrough-bounce.gif)
+
+## **Dissolvenza nera con la transizione Reveal**
+
+Imposta il tipo di transizione della diapositiva di destinazione su Reveal, quindi chiama [setThroughBlack](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/#setThroughBlack) sulle sue impostazioni di [RevealTransition](https://reference.aspose.com/slides/python-java/aspose.slides/revealtransition/). L'esempio crea una diapositiva sorgente teal e una diapositiva di destinazione coral, poi clona entrambe. Ogni coppia utilizza la stessa transizione Reveal di due secondi. Solo la seconda coppia sfuma verso il nero.
 
 ```python
 import jpype
@@ -155,23 +199,23 @@ finally:
     presentation.dispose()
 ```
 
-Apri `reveal-transitions.pptx` in PowerPoint e avvia la presentazione. Avanza dalla diapositiva 1 alla diapositiva 2 per vedere il turchese sfumare direttamente nel corallo. Poi avanza dalla diapositiva 3 alla diapositiva 4. Lo schermo si scurisce brevemente quasi fino al nero prima che appaia la diapositiva corallo. Entrambe le diapositive mantengono i loro colori di sfondo originali.
+Apri `reveal-transitions.pptx` in PowerPoint e avvia la presentazione. Avanza dalla diapositiva 1 alla diapositiva 2 per vedere il teal sfumare direttamente nel coral. Poi avanza dalla diapositiva 3 alla diapositiva 4. Lo schermo si oscura brevemente quasi al nero prima che la diapositiva coral appaia. Entrambe le diapositive mantengono i loro colori di sfondo originali.
 
-Le righe sottostanti mostrano fotogrammi di PowerPoint a intervalli di mezzo secondo. Confronta il fotogramma centrale in ogni riga per vedere l'effetto.
+Le righe seguenti mostrano fotogrammi di PowerPoint a intervalli di mezzo secondo. Confronta il fotogramma centrale in ciascuna riga per vedere l'effetto.
 
-![Riproduzione PowerPoint con dissolvenza tramite nero disattivata (in alto) e abilitata (in basso). Solo la riga inferiore passa attraverso quasi il nero.](reveal-through-black.png)
+![Riproduzione PowerPoint con dissolvenza nera disabilitata (in alto) e abilitata (in basso). Solo la riga inferiore passa attraverso il quasi nero.](reveal-through-black.png)
 
-## **Aggiungi transizione avanzata alla diapositiva**
+## **Aggiungi transizione diapositiva avanzata**
 
-Puoi configurare quanto tempo una diapositiva rimane sullo schermo e se un clic del mouse avanza la presentazione. I seguenti metodi controllano questo comportamento:
+Puoi configurare per quanto tempo una diapositiva rimane sullo schermo e se un clic del mouse avanza la presentazione. I seguenti metodi controllano questo comportamento:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) consente allo spettatore di avanzare facendo clic del mouse.
+- [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick) consente allo spettatore di avanzare facendo clic con il mouse.
 - [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) abilita l'avanzamento automatico.
 - [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) specifica il ritardo prima dell'avanzamento automatico, in millisecondi.
 
-Abilita sia il clic che l'avanzamento temporizzato per permettere allo spettatore di procedere con un clic o di attendere il timer. Per usare solo il timer, passa `False` a [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Il ritardo controlla quando la presentazione avanza; non imposta la durata dell'effetto di transizione visivo.
+Abilita sia il clic che l'avanzamento temporizzato per consentire allo spettatore di proseguire con un clic o attendere il timer. Per usare solo il timer, passa `False` a [setAdvanceOnClick](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceOnClick). Il ritardo controlla quando la presentazione avanza; non imposta la durata dell'effetto di transizione visiva.
 
-Questo esempio assegna effetti diversi alle prime tre diapositive e abilita l'avanzamento automatico dopo 3, 5 e 7 secondi, rispettivamente. Anche i clic del mouse possono avanzare queste diapositive. Usa un file `input.pptx` con almeno tre diapositive.
+Questo esempio assegna effetti diversi alle prime tre diapositive e abilita l'avanzamento automatico dopo 3, 5 e 7 secondi, rispettivamente. I clic del mouse possono anche far avanzare queste diapositive. Usa un file `input.pptx` con almeno tre diapositive.
 
 ```python
 import jpype
@@ -212,7 +256,7 @@ finally:
 
 Per verificare se l'avanzamento temporizzato è abilitato, chiama [getAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getAdvanceAfter). Un ritardo memorizzato da solo non indica che il timer sia attivo.
 
-L'esempio successivo apre il file salvato sopra, segnala ogni timer abilitato e disabilita l'avanzamento automatico per le diapositive con un ritardo superiore a due secondi. Abilita i clic del mouse per quelle diapositive e salva le impostazioni aggiornate.
+Il prossimo esempio apre il file salvato sopra, riporta ogni timer abilitato e disabilita l'avanzamento automatico per le diapositive con un ritardo superiore a due secondi. Abilita i clic del mouse per quelle diapositive e salva le impostazioni aggiornate.
 
 ```python
 import jpype
@@ -240,27 +284,27 @@ finally:
     presentation.dispose()
 ```
 
-## **Controlla con precisione il tempo della transizione**
+## **Controlla con precisione il timing della transizione**
 
 Usa [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) per specificare la lunghezza esatta di un effetto di transizione in millisecondi. Il metodo [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) della diapositiva espone queste impostazioni tramite [SlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/):
 
 | Metodo | Scopo |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) | Imposta la durata dell'effetto di transizione, in millisecondi. |
+| [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) | Imposta la durata dell'effetto di transizione stesso, in millisecondi. |
 | [setAdvanceAfterTime](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfterTime) | Imposta il ritardo prima che la diapositiva avanzi automaticamente, in millisecondi. Passa `True` a [setAdvanceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setAdvanceAfter) per attivare questo timer. |
-| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | Seleziona una categoria di velocità predefinita da [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow, Medium o Fast. Viene utilizzata quando non è specificata una durata esatta. |
+| [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) | Seleziona una categoria di velocità predefinita da [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/): Slow, Medium o Fast. Viene usata quando non è specificata una durata esatta. |
 
-[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) controlla solo l'effetto di transizione; non determina quanto tempo la diapositiva rimane visibile. Configura separatamente il ritardo di avanzamento automatico. Quando non è impostata una durata esplicita, Aspose.Slides determina la durata dell'effetto dal tipo di transizione e dal valore di [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed).
+[setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) controlla solo l'effetto di transizione; non determina per quanto tempo la diapositiva rimane visibile. Configura separatamente il ritardo dell'avanzamento automatico. Quando non è impostata una durata esplicita, Aspose.Slides determina la durata dell'effetto dal tipo di transizione e dal valore di [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed).
 
 <!-- visual-explanation:slide-transition:start -->
-[![Barre separate identificano la durata della transizione di 750 ms e l'impostazione di avanzamento automatico di 5.000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![Separate bars identify the 750-ms transition duration and 5,000-ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*L'esempio condiviso assegna a ogni diapositiva una transizione Dissolvenza di 750 ms e abilita separatamente l'avanzamento automatico a 5.000 ms. La durata della transizione controlla l'effetto; l'avanzamento controlla quando lasciare la diapositiva. Queste barre sono impostazioni schematiche, non una timeline combinata misurata.* 
+*The shared example gives each slide a 750-ms Fade transition and separately enables automatic advancement at 5,000 ms. Transition duration controls the effect; advancement controls when to leave the slide. These bars are schematic settings, not a measured combined timeline.*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **Applica la stessa durata a ogni diapositiva**
 
-Per una cadenza costante, applica lo stesso effetto e la stessa durata esatta a tutte le diapositive. Questo esempio carica `input.pptx`, seleziona Fade da [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) e assegna a ogni transizione una durata di 750 millisecondi. Attiva separatamente l'avanzamento automatico dopo 5.000 millisecondi e disabilita l'avanzamento tramite clic del mouse, quindi salva il risultato come PPTX.
+Per una cadenza coerente, applica lo stesso effetto e la stessa durata esatta a ogni diapositiva. Questo esempio carica `input.pptx`, seleziona Fade da [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/), e assegna a ciascuna transizione una durata di 750 millisecondi. Abilita separatamente l'avanzamento automatico dopo 5.000 millisecondi e disabilita l'avanzamento tramite clic del mouse, quindi salva il risultato come PPTX.
 
 ```python
 import jpype
@@ -290,7 +334,7 @@ finally:
 
 ### **Imposta durate diverse per diapositive individuali**
 
-Diapositive diverse possono usare durate di effetto diverse. Ad esempio, usa una transizione breve per una diapositiva titolo e una più lunga per l'introduzione di una sezione. Questo esempio imposta 500 millisecondi per la prima diapositiva e 1.200 millisecondi per la seconda. Usa un file `input.pptx` con almeno due diapositive.
+Diapositive diverse possono usare durate di effetto differenti. Ad esempio, usa una transizione breve per una diapositiva titolo e una più lunga per l'introduzione di una sezione. Questo esempio imposta 500 millisecondi per la prima diapositiva e 1.200 millisecondi per la seconda. Usa un file `input.pptx` con almeno due diapositive.
 
 ```python
 import jpype
@@ -321,13 +365,13 @@ finally:
 
 ### **Coordina le transizioni con l'output animato**
 
-Quando si prepara un [animated GIF](/slides/it/python-java/convert-powerpoint-to-animated-gif/), una [HTML5 presentation](/slides/it/python-java/export-to-html5/) o un [video](/slides/it/python-java/convert-powerpoint-to-video/), imposta durate di transizione esatte prima dell'esportazione per corrispondere alla cadenza desiderata. Per esempio, usa una dissolvenza di 600 millisecondi tra le scene e regola separatamente il ritardo di avanzamento di ciascuna diapositiva per consentire il tempo alla narrazione o al contenuto.
+Durante la preparazione di un [animated GIF](/slides/it/python-java/convert-powerpoint-to-animated-gif/), di una [HTML5 presentation](/slides/it/python-java/export-to-html5/), o di un [video](/slides/it/python-java/convert-powerpoint-to-video/), imposta durate di transizione esatte prima dell'esportazione per corrispondere al ritmo desiderato. Ad esempio, usa una dissolvenza di 600 millisecondi tra le scene e regola separatamente il ritardo di avanzamento di ciascuna diapositiva per consentire tempo alla narrazione o al contenuto.
 
-Per GIF e video, coordina il frame rate di output con la durata dell'effetto: 600 millisecondi corrispondono a 18 fotogrammi a 30 fps. In HTML5, abilita le transizioni animate nelle impostazioni di esportazione. Verifica gli effetti e le opzioni di temporizzazione supportati dal formato di esportazione scelto e visualizza un'anteprima dell'output per confermare la sincronizzazione.
+Per GIF e video, coordina la frequenza dei fotogrammi di output con la durata dell'effetto: 600 millisecondi corrispondono a 18 fotogrammi a 30 fotogrammi al secondo. In HTML5, abilita le transizioni animate nelle impostazioni di esportazione. Verifica gli effetti e le opzioni di timing supportati dal formato di esportazione scelto e visualizza un'anteprima dell'output per confermare la sincronizzazione.
 
 ### **Leggi la durata di una transizione esistente**
 
-Chiama [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) prima di modificare la transizione per determinare se è memorizzata una durata esplicita. Un valore di `-1` significa che nessuna durata esplicita è impostata; un valore non negativo specifica la durata memorizzata in millisecondi. Il valore non impostato non è la durata di riproduzione calcolata: Aspose.Slides utilizza il tipo di transizione e il valore di [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) per determinare quella durata. Impostare un tipo di transizione può inizializzare una durata, quindi ispeziona prima le impostazioni originali.
+Chiama [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getDuration) prima di modificare la transizione per determinare se è memorizzato un valore esplicito. Un valore di `-1` indica che non è impostata nessuna durata esplicita; un valore non negativo specifica la durata memorizzata in millisecondi. Il valore non impostato non è la durata di riproduzione calcolata: Aspose.Slides utilizza il tipo di transizione e il valore di [getSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getSpeed) per determinare tale durata. Impostare un tipo di transizione può inizializzare una durata, quindi controlla prima le impostazioni originali.
 
 ```python
 import jpype
@@ -354,9 +398,9 @@ finally:
 
 ## **Transizione Morph**
 
-La transizione Morph anima le modifiche tra oggetti su diapositive consecutive. Per creare un semplice effetto Morph, clona una diapositiva, sposta o ridimensiona un oggetto nella copia e applica la transizione Morph alla seconda diapositiva. Questo fornisce agli oggetti corrispondenti la possibilità di animare dallo stato originale a quello modificato.
+La transizione Morph anima le modifiche tra gli oggetti su diapositive consecutive. Per creare un effetto Morph semplice, clona una diapositiva, sposta o ridimensiona un oggetto sulla copia e applica la transizione Morph alla seconda diapositiva. Questo fornisce alla transizione gli oggetti corrispondenti da animare tra lo stato originale e quello modificato.
 
-L'esempio seguente crea una diapositiva con un rettangolo di testo, clona la diapositiva e cambia posizione e dimensione del rettangolo nella copia. Poi seleziona Morph dall'enumerazione [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) per la seconda diapositiva. Apri il file salvato in un visualizzatore di presentazioni che supporta Morph per vedere l'effetto durante la presentazione.
+L'esempio seguente crea una diapositiva con un rettangolo di testo, clona la diapositiva e modifica la posizione e le dimensioni del rettangolo sulla copia. Quindi seleziona Morph dall'enumerazione [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/) per la seconda diapositiva. Apri il file salvato in un visualizzatore di presentazioni che supporta Morph per vedere l'effetto durante una presentazione.
 
 ```python
 import jpype
@@ -389,11 +433,11 @@ finally:
 
 ## **Tipi di transizione Morph**
 
-L'enumerazione [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) controlla come Morph abbina e anima il contenuto:
+L'enumerazione [TransitionMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/) controlla come Morph corrisponde e anima il contenuto:
 
-- [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) tratta ogni forma come un unico oggetto.
-- [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) anima il testo abbinando le parole quando possibile.
-- [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) anima il testo abbinando i caratteri quando possibile.
+- [ByObject](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByObject) tratta ogni forma come un singolo oggetto.
+- [ByWord](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByWord) anima il testo facendo corrispondere le parole, dove possibile.
+- [ByChar](https://reference.aspose.com/slides/python-java/aspose.slides/transitionmorphtype/#ByChar) anima il testo facendo corrispondere i caratteri, dove possibile.
 
 Usa [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) per selezionare Morph prima di accedere a [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue). Il valore è quindi un'istanza della classe [MorphTransition](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/), il cui metodo [setMorphType](https://reference.aspose.com/slides/python-java/aspose.slides/morphtransition/#setMorphType) seleziona la modalità di corrispondenza.
 
@@ -425,11 +469,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Imposta gli effetti di transizione**
+## **Imposta effetti di transizione**
 
-Alcune transizioni espongono opzioni aggiuntive, come la direzione o se l'effetto inizia da una schermata nera. Le opzioni disponibili dipendono dalla transizione selezionata con [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType). Imposta prima il tipo, poi usa la classe appropriata da [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue).
+Alcune transizioni espongono opzioni aggiuntive, come la direzione o se l'effetto inizia da uno schermo nero. Le opzioni disponibili dipendono dalla transizione selezionata con [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType). Imposta prima il tipo, poi utilizza la classe appropriata da [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getValue).
 
-L'esempio seguente applica una transizione Cut alla prima diapositiva di `input.pptx`. Chiama [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) tramite [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) in modo che la transizione inizi da una schermata nera.
+L'esempio seguente applica una transizione Cut alla prima diapositiva di `input.pptx`. Chiama [setFromBlack](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/#setFromBlack) tramite [OptionalBlackTransition](https://reference.aspose.com/slides/python-java/aspose.slides/optionalblacktransition/) in modo che la transizione inizi da uno schermo nero.
 
 ```python
 import jpype
@@ -458,18 +502,18 @@ finally:
 
 ## **FAQ**
 
-**Posso controllare la velocità di riproduzione di una transizione della diapositiva?**
+**Posso controllare la velocità di riproduzione di una transizione diapositiva?**
 
-Sì. Preferisci [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) quando hai bisogno di una durata esatta dell'effetto in millisecondi. Usa [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) quando una categoria predefinita di [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) — Slow, Medium o Fast — è sufficiente e non è impostata una durata esplicita. Queste impostazioni controllano l'effetto di transizione in modo indipendente dal ritardo di avanzamento automatico.
+Sì. Preferisci [setDuration](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setDuration) quando hai bisogno di una durata esatta dell'effetto in millisecondi. Usa [setSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSpeed) quando è sufficiente una categoria predefinita di [TransitionSpeed](https://reference.aspose.com/slides/python-java/aspose.slides/transitionspeed/) — Slow, Medium o Fast — e non è impostata una durata esplicita. Queste impostazioni controllano l'effetto di transizione indipendentemente dal ritardo di avanzamento automatico.
 
-**Posso allegare un audio a una transizione e farlo ripetere in loop?**
+**Posso allegare audio a una transizione e farlo ripetere in loop?**
 
-Sì. Assegna audio incorporato con [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound), passa StartSound dall'enumerazione [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) a [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode) e abilita [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) con `True`. L'audio si ripete in loop fino al prossimo evento sonoro nella presentazione.
+Sì. Assegna l'audio incorporato con [setSound](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSound), passa StartSound dall'enumerazione [TransitionSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/transitionsoundmode/) a [setSoundMode](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundMode) e abilita [setSoundLoop](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setSoundLoop) con `True`. L'audio si ripete in loop fino al prossimo evento sonoro nella presentazione.
 
-**Qual è il modo più rapido per applicare la stessa transizione a ogni diapositiva?**
+**Qual è il modo più rapido per applicare la stessa transizione a tutte le diapositive?**
 
-Itera la collezione [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) della presentazione e chiama [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) con lo stesso valore per la transizione di ciascuna diapositiva. Imposta eventuali opzioni di temporizzazione e di effetto nello stesso ciclo per mantenere il comportamento coerente tra le diapositive.
+Itera la collezione [getSlides](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getSlides) della presentazione e chiama [setType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#setType) con lo stesso valore per la transizione di ciascuna diapositiva. Imposta eventuali opzioni di timing ed effetto nello stesso ciclo per mantenere un comportamento coerente tra le diapositive.
 
 **Come posso verificare quale transizione è attualmente impostata su una diapositiva?**
 
-Chiama [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) sul risultato di [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) della diapositiva. Restituisce un valore dell'enumerazione [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/); None_ indica che nessun effetto di transizione è applicato.
+Chiama [getType](https://reference.aspose.com/slides/python-java/aspose.slides/slideshowtransition/#getType) sul risultato di [getSlideShowTransition](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getSlideShowTransition) della diapositiva. Restituisce un valore dell'enumerazione [TransitionType](https://reference.aspose.com/slides/python-java/aspose.slides/transitiontype/); None_ indica che non è applicato alcun effetto di transizione.

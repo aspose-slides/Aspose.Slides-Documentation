@@ -17,17 +17,17 @@ keywords:
 - งานนำเสนอ
 - Java
 - Aspose.Slides
-description: "ใช้การเปลี่ยนสไลด์, กำหนดค่าการเลื่อนสไลด์อัตโนมัติ, และปรับแต่ง Morph รวมถึงเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides สำหรับ Java."
+description: "ใช้การเปลี่ยนสไลด์, กำหนดการเลื่อนสไลด์อัตโนมัติ, และปรับแต่ง Morph และเอฟเฟกต์การเปลี่ยนอื่น ๆ ด้วย Aspose.Slides for Java."
 ---
 ## **ภาพรวม**
 
-การเปลี่ยนสไลด์ควบคุมวิธีการที่สไลด์ปรากฏระหว่างการแสดงสไลด์ ด้วย Aspose.Slides for Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสำหรับแต่ละสไลด์ ตั้งค่าการเลื่อนไปข้างหน้าด้วยการคลิกเมาส์หรือด้วยตัวจับเวลา และปรับตัวเลือกเฉพาะของเอฟเฟกต์ได้ บทความนี้ใช้ตัวอย่าง Java เพื่อทำการเปลี่ยนสไลด์ ตั้งค่าความยาวของการเปลี่ยนอย่างแม่นยำ จัดการเวลาสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเหล่านี้เป็นไฟล์ PPTX
+การเปลี่ยนสไลด์ควบคุมวิธีการที่สไลด์ปรากฏระหว่างการแสดงสไลด์โชว์ ด้วย Aspose.Slides for Java คุณสามารถเลือกเอฟเฟกต์การเปลี่ยนสำหรับแต่ละสไลด์ ตั้งค่าการเลื่อนหน้าด้วยการคลิกเมาส์หรือโดยใช้ตัวตั้งเวลา และปรับตัวเลือกที่เฉพาะเจาะจงต่อเอฟเฟกต์ บทความนี้ใช้ตัวอย่าง Java เพื่อทำการเปลี่ยนสไลด์ ตั้งค่าระยะเวลาการเปลี่ยนที่แน่นอน จัดการการตั้งเวลาสไลด์ และสร้างการเปลี่ยน Morph ระหว่างสองสไลด์ ตัวอย่างยังแสดงวิธีบันทึกการตั้งค่าเป็นไฟล์ PPTX
 
 ## **เพิ่มการเปลี่ยนสไลด์**
 
-ในการใช้การเปลี่ยน ให้โหลดไฟล์พรีเซนเทชันด้วยคลาส [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). ใช้ [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) กับค่าที่มาจากการ enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) จากนั้นบันทึกพรีเซนเทชัน
+เพื่อใช้การเปลี่ยนสไลด์ โหลดงานนำเสนอด้วยคลาส [Presentation](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) และเข้าถึงการตั้งค่าการเปลี่ยนของสไลด์ผ่าน [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--). ใช้ [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) พร้อมค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) จากนั้นบันทึกงานนำเสนอ
 
-ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Circle กับสไลด์แรกและการเปลี่ยน Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+ตัวอย่างต่อไปนี้ใช้การเปลี่ยนแบบ Circle กับสไลด์แรกและการเปลี่ยนแบบ Comb กับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```java
 import com.aspose.slides.*;
@@ -47,11 +47,11 @@ try {
 }
 ```
 
-## **การเปลี่ยนแบบล้อ**
+## **การเปลี่ยนแบบ Wheel**
 
-เมธอด [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) ของ [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) ควบคุมจำนวนส่วนรัศมีที่เปิดเผยสไลด์ปลายทาง ตั้งประเภทการเปลี่ยนของสไลด์เป็น Wheel จาก [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) ด้วย [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) ของ [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/)
+เมธอด [setSpokes](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/#setSpokes-long-) ของ [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/) ควบคุมจำนวนส่วนรัศมีที่เปิดเผยสไลด์ปลายทาง ตั้งค่าประเภทการเปลี่ยนของสไลด์เป็น Wheel จาก [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) โดยใช้ [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) เป็น [IWheelTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iwheeltransition/)
 
-ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่: สไลด์สีดำตามด้วยสไลด์ที่มีสี่เหลี่ยมทอง สไลด์ปลายทางใช้จำนวน spoke 1 และ 8 โดยความเร็วเดียวกันตั้งผ่าน [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) และกำหนดระยะเวลาเฉพาะ 8,000 มิลลิวินาทีด้วย [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อให้สังเกตความแตกต่างได้ง่าย
+ตัวอย่างนี้สร้างคู่สไลด์ที่เหมือนกันสองคู่: สไลด์สีดำตามด้วยสไลด์ที่มีสี่เหลี่ยมสีทอง สไลด์ปลายทางใช้จำนวน spoke เป็น 1 และ 8 โดยใช้ความเร็วเดียวกันผ่าน [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) และระยะเวลาที่กำหนดเป็น 8,000 มิลลิวินาทีผ่าน [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อให้ง่ายต่อการสังเกตความแตกต่าง
 
 ```java
 import java.awt.Color;
@@ -94,11 +94,50 @@ try {
 }
 ```
 
-เปิดพรีเซนเทชันผลลัพธ์ใน PowerPoint และรันการแสดงสไลด์ เลื่อนไปจากสไลด์ 1 ไปสไลด์ 2 แล้วจากสไลด์ 3 ไปสไลด์ 4 ในการเล่น PowerPoint จำนวน spoke ที่ตรวจสอบได้ 1 จะเปิดเผยสไลด์ด้วยการสวิงตามเข็มนาฬิกาหนึ่งครั้ง; จำนวน 8 จะเปิดเผยด้วยส่วนรัศมีแปดส่วนพร้อมกัน เนื้อหาและเวลาการเปลี่ยนของสไลด์ปลายทางเหมือนกัน ดังนั้นความแตกต่างคือจำนวนส่วนการเปิดเผย
+เปิดงานนำเสนอผลลัพธ์ใน PowerPoint และรันการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 แล้วจากสไลด์ 3 ไปสไลด์ 4 ในการเล่นของ PowerPoint จำนวน spoke ที่ตรวจสอบได้ 1 จะเปิดเผยสไลด์ด้วยการกวาดหนึ่งครั้งตามเข็มน時計; จำนวนที่ตรวจสอบได้ 8 จะเปิดเผยโดยผ่านแถบรัศมีแปดส่วนพร้อมกัน เนื้อหาและการตั้งค่าเวลาในการเปลี่ยนของสไลด์ปลายทางเหมือนกัน ดังนั้นความแตกต่างจึงอยู่ที่จำนวนส่วนที่เปิดเผย
 
-## **Fade Through Black กับการเปลี่ยน Reveal**
+## **ตั้งค่าทิศทาง Flythrough และ Bounce**
 
-ตั้งประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) บนการตั้งค่า [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) ตัวอย่างนี้สร้างสไลด์ต้นทางสีเทาลมและสไลด์ปลายทางสีปะการัง จากนั้นทำสำเนาทั้งสอง ทุกคู่ใช้การเปลี่ยน Reveal ระยะสองวินาที เพียงคู่ที่สองเท่านั้นจะทำ fade ผ่านสีดำ
+บนสไลด์ปลายทางเรียก [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ด้วย `TransitionType.Flythrough` ก่อนแคสผลลัพธ์ของ [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) เป็น [IFlyThroughTransition](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/). ประเภทที่เลือกกำหนดว่าจะมีการตั้งค่าใดบ้าง ส่งค่า `In` หรือ `Out` จาก [TransitionInOutDirectionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitioninoutdirectiontype/) ไปยัง [setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setDirection-int-) เพื่อเลือกทิศทางการเคลื่อนที่ ส่งค่า `true` ไปยัง [setBounce](https://reference.aspose.com/slides/java/com.aspose.slides/iflythroughtransition/#setBounce-boolean-) เพื่อเพิ่มการ bounce ให้กับการเคลื่อนที่
+
+ตัวอย่างสร้างสไลด์ที่มีสี่เหลี่ยมและสไลด์ที่มีวงกลม แล้วทำการคลอนคู่ทั้งสอง การเปลี่ยนทั้งสองใช้ทิศทางเข้าภายในและมีระยะเวลาสองวินาที เฉพาะสไลด์ที่สองมี bounce
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide source = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(source.getLayoutSlide());
+    source.getShapes().addAutoShape(ShapeType.Rectangle, 50, 100, 240, 150);
+    destination.getShapes().addAutoShape(ShapeType.Ellipse, 380, 200, 200, 200);
+
+    presentation.getSlides().addClone(source);
+    ISlide destinationWithBounce = presentation.getSlides().addClone(destination);
+
+    for (ISlide slide : new ISlide[] { destination, destinationWithBounce }) {
+        ISlideShowTransition transition = slide.getSlideShowTransition();
+        transition.setType(TransitionType.Flythrough);
+        transition.setDuration(2000);
+
+        IFlyThroughTransition flythrough = (IFlyThroughTransition) transition.getValue();
+        flythrough.setDirection(TransitionInOutDirectionType.In);
+        flythrough.setBounce(slide == destinationWithBounce);
+    }
+
+    presentation.save("flythrough.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+เปิด `flythrough.pptx` ใน PowerPoint และกด **F5** เพื่อเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูการเคลื่อนที่โดยไม่มี bounce แล้วจากสไลด์ 3 ไปสไลด์ 4 เพื่อดูการเคลื่อนที่พร้อม bounce ภาพสไลด์คงที่แสดงเฉพาะรูปร่างที่หยุดนิ่ง
+
+![การเล่น PowerPoint ฝั่งเคียงกันของการเปลี่ยน Flythrough เข้าภายในโดยไม่มี bounce ด้านซ้ายและมี bounce ด้านขวา.](flythrough-bounce.gif)
+
+## **Fade Through Black ด้วยการเปลี่ยน Reveal**
+
+ตั้งประเภทการเปลี่ยนของสไลด์ปลายทางเป็น Reveal แล้วเรียก [setThroughBlack](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/#setThroughBlack-boolean-) บนการตั้งค่า [IRevealTransition](https://reference.aspose.com/slides/java/com.aspose.slides/irevealtransition/) ตัวอย่างสร้างสไลด์ต้นทางสีฟ้าเขียวและสไลด์ปลายทางสีโครัล แล้วทำการคลอนทั้งสอง คู่แต่ละคู่ใช้การเปลี่ยน Reveal สองวินาทีเดียวกัน เพียงคู่ที่สองจะ fade ผ่านสีดำ
 
 ```java
 import java.awt.Color;
@@ -142,23 +181,23 @@ try {
 }
 ```
 
-เปิดพรีเซนเทชันที่บันทึกไว้ใน PowerPoint และเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูสีเทา fade ตรงไปยังสีปะการัง จากนั้นเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะมืดลงสู่สีดำใกล้เคียงก่อนที่สไลด์สีปะการังจะปรากฏ สไลด์ทั้งสองยังคงสีพื้นหลังเดิมของตน
+เปิดงานนำเสนอที่บันทึกไว้ใน PowerPoint และเริ่มการแสดงสไลด์ เลื่อนจากสไลด์ 1 ไปสไลด์ 2 เพื่อดูสีฟ้าเขียวเฟดโดยตรงเข้าสีโครัล แล้วเลื่อนจากสไลด์ 3 ไปสไลด์ 4 หน้าจอจะซีดลงเป็นสีดำเกือบทั้งหมดก่อนที่สไลด์โครัลจะปรากฏ ทั้งสองสไลด์รักษาสีพื้นหลังดั้งเดิมไว้
 
-แถวต่อไปแสดงเฟรมจาก PowerPoint แบบครึ่งวินาทีต่อเฟรม เปรียบเทียบเฟรมตรงกลางของแต่ละแถวเพื่อดูเอฟเฟกต์
+แถวด้านล่างแสดงเฟรมจาก PowerPoint ทุกครึ่งวินาที เปรียบเทียบเฟรมตรงกลางของแต่ละแถวเพื่อสังเกตเอฟเฟกต์
 
-![PowerPoint playback with the fade through black disabled (top) and enabled (bottom). Only the bottom row passes through near black.](reveal-through-black.png)
+![การเล่น PowerPoint กับการ fade ผ่านสีดำที่ปิด (บน) และเปิด (ล่าง). เฉพาะแถวล่างผ่านสีดำเกือบเต็ม.](reveal-through-black.png)
 
 ## **เพิ่มการเปลี่ยนสไลด์ขั้นสูง**
 
-คุณสามารถกำหนดระยะเวลาที่สไลด์อยู่บนหน้าจอและว่าการคลิกเมาส์จะเลื่อนไปข้างหน้าหรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมดังกล่าว:
+คุณสามารถกำหนดว่าสไลด์จะค้างอยู่บนหน้าจอนานเท่าใดและว่าการคลิกเมาส์จะทำให้การแสดงสไลด์เดินหน้าได้หรือไม่ วิธีต่อไปนี้ควบคุมพฤติกรรมดังกล่าว:
 
-- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) อนุญาตให้ผู้ชมเลื่อนไปข้างหน้าด้วยการคลิกเมาส์
-- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เปิดการเลื่อนอัตโนมัติ
-- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) ระบุดีเลย์ก่อนการเลื่อนอัตโนมัติ หน่วยเป็นมิลลิวินาที
+- [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ให้ผู้ชมเลื่อนหน้าด้วยการคลิกเมาส์
+- [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เปิดใช้งานการเลื่อนอัตโนมัติ
+- [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) กำหนดความหน่วงก่อนการเลื่อนอัตโนมัติ หน่วยเป็นมิลลิวินาที
 
-เปิดใช้งานทั้งการคลิกและการเลื่อนตามเวลาเพื่อให้ผู้ชมเลือกคลิกหรือรอเวลา หากต้องการใช้เฉพาะตัวจับเวลา ให้ส่งค่า `false` ไปยัง [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-) ดีเลย์จะกำหนดว่าเมื่อไหร่การแสดงสไลด์จะเลื่อนไปข้างหน้า; แต่ไม่กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนภาพ
+เปิดใช้งานทั้งการเลื่อนด้วยคลิกและการเลื่อนตามเวลาเพื่อให้ผู้ชมสามารถกดคลิกเพื่อดำเนินต่อหรือรอจนถึงเวลาที่ตั้งไว้ หากต้องการใช้เฉพาะตัวตั้งเวลา ให้ส่งค่า `false` ไปยัง [setAdvanceOnClick](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceOnClick-boolean-). ความหน่วงกำหนดว่าเมื่อใดการแสดงสไลด์จะเดินหน้า; ไม่ได้กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนที่มองเห็นได้
 
-ตัวอย่างนี้กำหนดเอฟเฟกต์ต่าง ๆ ให้กับสามสไลด์แรกและเปิดการเลื่อนอัตโนมัตหลัง 3, 5, และ 7 วินาทีตามลำดับ การคลิกเมาส์ก็สามารถเลื่อนสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
+ตัวอย่างนี้กำหนดเอฟเฟกต์ที่แตกต่างให้กับสามสไลด์แรกและเปิดใช้งานการเลื่อนอัตโนมัติหลังจาก 3, 5 และ 7 วินาที ตามลำดับ การคลิกเมาส์ก็สามารถเลื่อนสไลด์เหล่านี้ได้ ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสามสไลด์
 
 ```java
 import com.aspose.slides.*;
@@ -193,9 +232,9 @@ try {
 }
 ```
 
-เพื่อตรวจสอบว่าการเลื่อนตามเวลาถูกเปิดหรือไม่ ให้เรียก [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--) ค่าดีเลย์ที่เก็บไว้เพียงอย่างเดียวไม่ได้ระบุว่าตัวจับเวลากำลังทำงาน
+เพื่อตรวจสอบว่าการเลื่อนตามเวลาถูกเปิดใช้งานหรือไม่ ให้เรียก [getAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getAdvanceAfter--). ค่าความหน่วงที่เก็บไว้เพียงอย่างเดียวไม่ได้หมายความว่าตัวตั้งเวลาใช้งานอยู่
 
-ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ข้างต้น รายงานแต่ละตัวจับเวลาที่เปิดใช้งาน และปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีดีเลย์มากกว่าสองวินาที จากนั้นเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าอัปเดต
+ตัวอย่างต่อไปเปิดไฟล์ที่บันทึกไว้ด้านบน รายงานตัวตั้งเวลาแต่ละตัวที่เปิดใช้งานและปิดการเลื่อนอัตโนมัติสำหรับสไลด์ที่มีความหน่วงมากกว่าสองวินาที จากนั้นเปิดการคลิกเมาส์สำหรับสไลด์เหล่านั้นและบันทึกการตั้งค่าอัพเดต
 
 ```java
 import com.aspose.slides.*;
@@ -221,27 +260,27 @@ try {
 }
 ```
 
-## **ควบคุมเวลาการเปลี่ยนอย่างแม่นยำ**
+## **ควบคุมระยะเวลาในการเปลี่ยนอย่างแม่นยำ**
 
-ใช้ [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อระบุความยาวของเอฟเฟกต์การเปลี่ยนเป็นมิลลิวินาที วิธี [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์เผยการตั้งค่าเหล่านี้ผ่านอินเทอร์เฟซ [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
+ใช้ [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) เพื่อกำหนดความยาวที่แน่นอนของเอฟเฟกต์การเปลี่ยนเป็นมิลลิวินาที เมธอด [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์เปิดเผยการตั้งค่าเหล่านี้ผ่าน [ISlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/):
 
-| Method | วัตถุประสงค์ |
+| เมธอด | วัตถุประสงค์ |
 | --- | --- |
-| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | กำหนดระยะเวลาของเอฟเฟกต์การเปลี่ยนเองเป็นมิลลิวินาที |
-| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | กำหนดดีเลย์ก่อนสไลด์จะเลื่อนไปอัตโนมัติเป็นมิลลิวินาที ส่งค่า `true` ไปยัง [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เพื่อเปิดตัวจับเวลา |
-| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium, หรือ Fast จะใช้เมื่อไม่กำหนดระยะเวลาอย่างชัดเจน |
+| [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) | ตั้งค่าระยะเวลาของเอฟเฟกต์การเปลี่ยนเองเป็นมิลลิวินาที |
+| [setAdvanceAfterTime](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfterTime-long-) | ตั้งค่าความหน่วงก่อนสไลด์จะเลื่อนอัตโนมัติเป็นมิลลิวินาที ส่งค่า `true` ไปยัง [setAdvanceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setAdvanceAfter-boolean-) เพื่อเปิดใช้งานตัวตั้งเวลา |
+| [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) | เลือกหมวดความเร็วที่กำหนดไว้ล่วงหน้าจาก [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/): Slow, Medium หรือ Fast ใช้เมื่อไม่มีการกำหนดระยะเวลาที่แน่นอน |
 
-[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน; ไม่กำหนดระยะเวลาที่สไลด์ยังคงแสดงอยู่ จัดการดีเลย์การเลื่อนอัตโนมัติแยกต่างหาก เมื่อไม่มีการกำหนดระยะเวลาอย่างชัดเจน Aspose.Slides จะคำนวณระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าของ [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--)
+[setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) ควบคุมเฉพาะเอฟเฟกต์การเปลี่ยน; ไม่ได้กำหนดว่าสตรีย์จะค้างอยู่บนหน้าจอนานเท่าใด ตั้งค่าความหน่วงของการเลื่อนอัตโนมัติแยกต่างหาก เมื่อไม่มีการกำหนดระยะเวลาที่ชัดเจน Aspose.Slides จะคำนวนระยะเวลาเอฟเฟกต์จากประเภทการเปลี่ยนและค่าจาก [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) 
 
 <!-- visual-explanation:slide-transition:start -->
-[![Separate bars identify the 750‑ms transition duration and 5,000‑ms automatic advancement setting.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
+[![แถบแยกแสดงระยะเวลาเปลี่ยน 750 ms และการเลื่อนไปอัตโนมัติ 5,000 ms.](visual-slide-transition-1f705a740cf6.svg)](visual-slide-transition-1f705a740cf6.svg)
 
-*ตัวอย่างร่วมนี้ให้แต่ละสไลด์มีการเปลี่ยน Fade 750 ms และเปิดการเลื่อนอัตโนมัติที่ 5,000 ms แถบเหล่านี้เป็นการตั้งค่าแบบเชิงสัญลักษณ์ ไม่ได้เป็นไทม์ไลน์ที่วัดได้จริง*
+*ตัวอย่างที่ใช้ร่วมกันให้สไลด์แต่ละอันมีการเปลี่ยน Fade 750 ms และเปิดการเลื่อนอัตโนมัติที่ 5,000 ms แยกกัน ระยะเวลาเปลี่ยนควบคุมเอฟเฟกต์; การเลื่อนควบคุมเวลาที่ออกจากสไลด์ แถบเหล่านี้เป็นการตั้งค่าแบบแผน ไม่ใช่ไทม์ไลน์ที่วัดได้จริง*
 <!-- visual-explanation:slide-transition:end -->
 
 ### **ใช้ระยะเวลาเดียวกันกับทุกสไลด์**
 
-เพื่อให้จังหวะสม่ำเสมอ ใช้เอฟเฟกต์และระยะเวลาเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) และให้แต่ละการเปลี่ยนระยะเวลา 750 มิลลิวินาที เปิดการเลื่อนอัตโนมัติหลัง 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยการคลิกเมาส์ แล้วบันทึกเป็น PPTX
+เพื่อให้จังหวะสอดคล้อง ให้ใช้เอฟเฟกต์และระยะเวลาที่แน่นอนเดียวกันกับทุกสไลด์ ตัวอย่างนี้โหลด `input.pptx` เลือก Fade จาก [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) และกำหนดระยะเวลาให้แต่ละการเปลี่ยนเป็น 750 มิลลิวินาที แยกเปิดการเลื่อนอัตโนมัติหลังจาก 5,000 มิลลิวินาทีและปิดการเลื่อนด้วยคลิกเมาส์ จากนั้นบันทึกเป็น PPTX
 
 ```java
 import com.aspose.slides.*;
@@ -253,7 +292,7 @@ try {
         transition.setType(TransitionType.Fade);
         transition.setDuration(750);
 
-        // กำหนดการเลื่อนไปอัตโนมัติตามเวลาโดยอิสระจากระยะเวลาเอฟเฟกต์.
+        // กำหนดการเลื่อนอัตโนมัติแยกจากระยะเวลาเอฟเฟกต์.
         transition.setAdvanceAfter(true);
         transition.setAdvanceAfterTime(5000);
         transition.setAdvanceOnClick(false);
@@ -267,7 +306,7 @@ try {
 
 ### **กำหนดระยะเวลาที่แตกต่างสำหรับสไลด์แต่ละอัน**
 
-สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่แตกต่างกันได้ ตัวอย่างเช่น ให้สไลด์หัวเรื่องใช้การเปลี่ยนสั้น ๆ และสไลด์ส่วนบทนำใช้การเปลี่ยนยาวกว่า ตัวอย่างนี้กำหนด 500 ms ให้สไลด์แรกและ 1,200 ms ให้สไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
+สไลด์ต่าง ๆ สามารถใช้ระยะเวลาเอฟเฟกต์ที่แตกต่างกันได้ ตัวอย่างเช่น ใช้การเปลี่ยนสั้น ๆ สำหรับสไลด์หัวเรื่องและการเปลี่ยนยาวกว่าสำหรับส่วนแนะนำของหัวข้อ ตัวอย่างนี้ตั้งค่า 500 มิลลิวินาทีสำหรับสไลด์แรกและ 1,200 มิลลิวินาทีสำหรับสไลด์ที่สอง ใช้ไฟล์ `input.pptx` ที่มีอย่างน้อยสองสไลด์
 
 ```java
 import com.aspose.slides.*;
@@ -292,15 +331,15 @@ try {
 }
 ```
 
-### **ประสานการเปลี่ยนกับผลลัพธ์ที่เป็นภาพเคลื่อนไหว**
+### **ประสานการเปลี่ยนกับผลลัพธ์แอนิเมชัน**
 
-เมื่อเตรียม [animated GIF](/slides/th/java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/java/export-to-html5/), หรือ [video](/slides/th/java/convert-powerpoint-to-video/) ให้ตั้งระยะเวลาเอฟเฟกต์ให้แน่นอนก่อนส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การ fade 600 ms ระหว่างฉากต่าง ๆ และปรับดีเลย์การเลื่อนของแต่ละสไลด์แยกกันเพื่อให้มีเวลาพูดบรรยายหรือแสดงเนื้อหา
+เมื่อเตรียม [animated GIF](/slides/th/java/convert-powerpoint-to-animated-gif/), [HTML5 presentation](/slides/th/java/export-to-html5/), หรือ [video](/slides/th/java/convert-powerpoint-to-video/) ให้ตั้งระยะเวลาเปลี่ยนที่แน่นอนก่อนส่งออกเพื่อให้ตรงกับจังหวะที่ต้องการ ตัวอย่างเช่น ใช้การ fade 600 มิลลิวินาทีระหว่างฉาก และปรับความหน่วงของการเลื่อนแต่ละสไลด์แยกต่างหากเพื่อให้มีเวลาสำหรับการบรรยายหรือเนื้อหา
 
-สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 ms เท่ากับ 18 เฟรมที่ 30 fps ใน HTML5 ให้เปิดใช้งานการเปลี่ยนภาพเคลื่อนไหวในตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาที่สนับสนุนโดยฟอร์แมตการส่งออกที่เลือกและดูตัวอย่างผลลัพธ์เพื่อยืนยันความสอดคล้อง
+สำหรับ GIF และวิดีโอ ให้ประสานอัตราเฟรมของผลลัพธ์กับระยะเวลาเอฟเฟกต์: 600 มิลลิวินาทีเท่ากับ 18 เฟรมที่ 30 fps ใน HTML5 ให้เปิดใช้งานการเปลี่ยนแอนิเมชันในตั้งค่าการส่งออก ตรวจสอบเอฟเฟกต์และตัวเลือกเวลาที่รองรับของรูปแบบการส่งออกที่เลือกและทำการพรีวิวผลลัพธ์เพื่อยืนยันการซิงค์
 
-### **อ่านระยะเวลาเอฟเฟกต์ที่มีอยู่**
+### **อ่านระยะเวลาการเปลี่ยนที่มีอยู่**
 
-เรียก [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) ก่อนแก้ไขการเปลี่ยนเพื่อดูว่ามีการเก็บค่าความยาวอย่างชัดเจนหรือไม่ ค่า `-1` หมายความว่าไม่ได้กำหนดระยะเวลาอย่างชัดเจน; ค่าไม่เป็นลบจะเป็นระยะเวลาที่เก็บไว้เป็นมิลลิวินาที ค่าที่ไม่ได้ตั้งนี้ไม่ใช่ระยะเวลาการเล่นที่คำนวณได้: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่าของ [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) เพื่อกำหนดระยะเวลานั้น การตั้งค่าประเภทการเปลี่ยนอาจทำให้มีค่าเริ่มต้นของระยะเวลา ดังนั้นตรวจสอบการตั้งค่าเดิมก่อน
+เรียก [getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getDuration--) ก่อนแก้ไขการเปลี่ยนเพื่อดูว่ามีค่าที่ระบุไว้หรือไม่ ค่าที่เป็น `-1` หมายถึงไม่มีการกำหนดระยะเวลาที่แน่นอน; ค่าที่ไม่เป็นลบบ่งบอกระยะเวลาที่เก็บไว้เป็นมิลลิวินาที ค่าที่ไม่ได้ตั้งไว้ไม่ใช่ระยะเวลาการเล่นที่คำนวน: Aspose.Slides ใช้ประเภทการเปลี่ยนและค่าจาก [getSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getSpeed--) เพื่อคำนวนระยะเวลา การตั้งค่าประเภทการเปลี่ยนอาจทำให้มีการกำหนดระยะเวลาโดยอัตโนมัติ ดังนั้นควรตรวจสอบการตั้งค่าเดิมก่อน
 
 ```java
 import com.aspose.slides.*;
@@ -322,11 +361,11 @@ try {
 }
 ```
 
-## **Morph Transition**
+## **การเปลี่ยน Morph**
 
-การเปลี่ยน Morph ทำให้วัตถุเปลี่ยนแปลงระหว่างสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟกต์ Morph อย่างง่าย ให้ทำสำเนาสไลด์ ย้ายหรือปรับขนาดวัตถุบนสำเนาแล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง จะทำให้วัตถุที่ตรงกันทำการเคลื่อนที่จากสถานะเดิมไปยังสถานะที่แก้ไข
+การเปลี่ยน Morph ทำแอนิเมชันการเปลี่ยนแปลงระหว่างวัตถุบนสไลด์ต่อเนื่อง เพื่อสร้างเอฟเฟกต์ Morph อย่างง่าย ให้คลอนสไลด์ ย้ายหรือปรับขนาดวัตถุบนคลอน แล้วใช้การเปลี่ยน Morph กับสไลด์ที่สอง ทำให้วัตถุตรงกันที่ต้องแอนิเมตระหว่างสถานะเดิมและปรับเปลี่ยน
 
-ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ ทำสำเนาสไลด์และเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนสำเนา จากนั้นเลือก Morph จาก enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกไว้ด้วยโปรแกรมแสดงผลที่รองรับ Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
+ตัวอย่างต่อไปนี้สร้างสไลด์ที่มีสี่เหลี่ยมข้อความ คลอนสไลด์ แล้วเปลี่ยนตำแหน่งและขนาดของสี่เหลี่ยมบนคลอน จากนั้นเลือก Morph จาก enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/) สำหรับสไลด์ที่สอง เปิดไฟล์ที่บันทึกไว้ในโปรแกรมดูงานนำเสนอที่สนับสนุน Morph เพื่อดูเอฟเฟกต์ระหว่างการแสดงสไลด์
 
 ```java
 import com.aspose.slides.*;
@@ -352,17 +391,17 @@ try {
 }
 ```
 
-## **ประเภท Morph Transition**
+## **ประเภทการเปลี่ยน Morph**
 
-enumeration [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และเคลื่อนไหวเนื้อหา:
+enumeration [TransitionMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/) ควบคุมวิธีที่ Morph จับคู่และแอนิเมตเนื้อหา:
 
 - [ByObject](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByObject) พิจารณาแต่ละรูปร่างเป็นวัตถุทั้งหมด
-- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) เคลื่อนไหวข้อความโดยจับคู่คำเมื่อเป็นไปได้
-- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) เคลื่อนไหวข้อความโดยจับคู่อักขระเมื่อเป็นไปได้
+- [ByWord](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByWord) แอนิเมตข้อความโดยจับคู่คำเมื่อเป็นไปได้
+- [ByChar](https://reference.aspose.com/slides/java/com.aspose.slides/transitionmorphtype/#ByChar) แอนิเมตข้อความโดยจับคู่อักขระเมื่อเป็นไปได้
 
-ใช้ [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) ค่าที่ได้จะเป็นอินเทอร์เฟซ [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) จะเลือกโหมดการจับคู่
+ใช้ [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) เพื่อเลือก Morph ก่อนเข้าถึง [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--) ค่าที่ได้ให้ interface [IMorphTransition](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/) ซึ่งเมธอด [setMorphType](https://reference.aspose.com/slides/java/com.aspose.slides/imorphtransition/#setMorphType-int-) เลือกโหมดการจับคู่
 
-ตัวอย่างนี้เปิดพรีเซนเทชันที่สร้างในส่วนก่อนหน้าและกำหนดสไลด์ที่สองให้ใช้การเคลื่อนไหว Morph ตามคำ
+ตัวอย่างนี้เปิดงานนำเสนอที่สร้างในส่วนก่อนหน้าและกำหนดให้สไลด์ที่สองใช้แอนิเมชัน Morph แบบตามคำ
 
 ```java
 import com.aspose.slides.*;
@@ -391,7 +430,7 @@ try {
 
 ## **ตั้งค่าเอฟเฟกต์การเปลี่ยน**
 
-บางการเปลี่ยนเปิดเผยตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ตั้งประเภทก่อน แล้วใช้อินเทอร์เฟซที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--)
+บางการเปลี่ยนเผยตัวเลือกเพิ่มเติม เช่น ทิศทางหรือว่าเอฟเฟกต์เริ่มจากหน้าจอสีดำ ตัวเลือกที่ใช้ได้ขึ้นอยู่กับการเปลี่ยนที่เลือกด้วย [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ตั้งประเภทก่อนแล้วใช้ interface ที่เหมาะสมจาก [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getValue--)
 
 ตัวอย่างต่อไปนี้ใช้การเปลี่ยน Cut กับสไลด์แรกของ `input.pptx` เรียก [setFromBlack](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/#setFromBlack-boolean-) ผ่าน [IOptionalBlackTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ioptionalblacktransition/) เพื่อให้การเปลี่ยนเริ่มจากหน้าจอสีดำ
 
@@ -418,18 +457,18 @@ try {
 
 ## **คำถามที่พบบ่อย**
 
-**ฉันสามารถควบคุมความเร็วของการเล่นการเปลี่ยนสไลด์ได้หรือไม่?**
+**ฉันสามารถควบคุมความเร็วการเล่นของการเปลี่ยนสไลด์ได้หรือไม่?**
 
-ได้. ให้ใช้ [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แม่นยำเป็นมิลลิวินาที ใช้ [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) เมื่อหมวดความเร็วที่กำหนดไว้ล่วงหน้าใน [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) (Slow, Medium, Fast) เพียงพอและไม่มีการกำหนดระยะเวลาอย่างชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนโดยอิสระจากดีเลย์การเลื่อนอัตโนมัติ
+ใช่ ให้ใช้ [setDuration](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setDuration-int-) เมื่อคุณต้องการระยะเวลาเอฟเฟกต์ที่แน่นอนเป็นมิลลิวินาที ใช้ [setSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSpeed-int-) เมื่อหมวดความเร็วจาก [TransitionSpeed](https://reference.aspose.com/slides/java/com.aspose.slides/transitionspeed/) — Slow, Medium หรือ Fast — เพียงพอและไม่มีการกำหนดระยะเวลาที่ชัดเจน การตั้งค่าเหล่านี้ควบคุมเอฟเฟกต์การเปลี่ยนโดยอิสระจากความหน่วงของการเลื่อนอัตโนมัติ
 
-**ฉันสามารถแนบเสียงกับการเปลี่ยนและทำให้เสียงวนต่อเนื่องได้หรือไม่?**
+**ฉันสามารถแนบเสียงกับการเปลี่ยนและให้วนซ้ำได้หรือไม่?**
 
-ได้. กำหนดเสียงฝังด้วย [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), ส่งค่า StartSound จาก enumeration [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) ไปยัง [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), และเปิดใช้งาน [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) ด้วย `true` เสียงจะวนจนกว่าจะมีเหตุการณ์เสียงถัดไปในพรีเซนเทชัน
+ใช่ กำหนดเสียงฝังด้วย [setSound](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSound-com.aspose.slides.IAudio-), ส่งค่า StartSound จาก enumeration [TransitionSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/transitionsoundmode/) ไปยัง [setSoundMode](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundMode-int-), และเปิด [setSoundLoop](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setSoundLoop-boolean-) ด้วย `true` เสียงจะวนซ้ำจนกว่าจะมีเหตุการณ์เสียงถัดไปในการแสดงสไลด์
 
 **วิธีที่เร็วที่สุดในการใช้การเปลี่ยนเดียวกันกับทุกสไลด์คืออะไร?**
 
-วนผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) ของพรีเซนเทชันและเรียก [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ด้วยค่าที่เหมือนกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าตารางเวลาและตัวเลือกเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมสอดคล้องกันทั่วทั้งสไลด์
+วนลูปผ่านคอลเลกชัน [getSlides](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/#getSlides--) ของงานนำเสนอและเรียก [setType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#setType-int-) ด้วยค่าที่เดียวกันสำหรับการเปลี่ยนของแต่ละสไลด์ ตั้งค่าการเวลาและตัวเลือกเอฟเฟกต์ในลูปเดียวกันเพื่อให้พฤติกรรมคงที่ทั่วทั้งสไลด์
 
-**ฉันจะตรวจสอบว่าการเปลี่ยนใดถูกตั้งอยู่ในสไลด์ปัจจุบันได้อย่างไร?**
+**ฉันจะตรวจสอบว่าการเปลี่ยนใดถูกตั้งค่าอยู่บนสไลด์ปัจจุบันได้อย่างไร?**
 
-เรียก [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) บนผลลัพธ์ของ [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์นั้น จะคืนค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); ค่า None หมายถึงไม่มีการตั้งค่าเอฟเฟกต์การเปลี่ยนใด ๆ.
+เรียก [getType](https://reference.aspose.com/slides/java/com.aspose.slides/islideshowtransition/#getType--) บนผลลัพธ์ของ [getSlideShowTransition](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideShowTransition--) ของสไลด์ จะคืนค่าจาก enumeration [TransitionType](https://reference.aspose.com/slides/java/com.aspose.slides/transitiontype/); ค่า None หมายถึงไม่มีการเปลี่ยนสไลด์ใด ๆ ถูกนำไปใช้.
