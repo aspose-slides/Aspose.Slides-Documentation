@@ -322,9 +322,41 @@ with slides.Presentation() as presentation:
     presentation.save("matrix.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Show or Hide Placeholders in Empty Matrix Cells**
+
+By default, [MathMatrix.hide_placeholders](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/hide_placeholders/) is `False`. PowerPoint shows a dotted box in each empty cell while you edit the slide. Set the property to `True` to hide those boxes.
+
+The following example opens the 2×2 matrix in [diagonal-matrix.pptx](diagonal-matrix.pptx) and places a copy beside it. Each matrix has `a` and `b` on the diagonal. The other two cells are left `None`.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("diagonal-matrix.pptx") as presentation:
+    slide = presentation.slides[0]
+    original = slide.shapes[0]
+
+    copy = slide.shapes.add_clone(original)
+    copy.x = 360
+
+    for shape, hide in ((original, False), (copy, True)):
+        portion = shape.text_frame.paragraphs[0].portions[0]
+        matrix = portion.math_paragraph[0][0]
+        matrix.hide_placeholders = hide
+
+    presentation.save("matrix-placeholders.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Open `matrix-placeholders.pptx` in PowerPoint's Normal view. Click inside either equation to edit it, then click a blank area of the slide to compare both matrices.
+
+| `hide_placeholders = False` | `hide_placeholders = True` |
+|:---:|:---:|
+| ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
+
+Hiding the placeholders keeps every row and column intact. Both matrices remain 2×2, and the empty cells remain `None` without acquiring a zero value. The dotted boxes are editing guides in PowerPoint.
+
 ### **Edit an Existing Matrix**
 
-Suppose a linear algebra lesson starts with the coefficient matrix in `matrix.pptx`, saved by the preceding example. For the next exercise, keep the first equation, replace the second with two new equations, and revise the set of variables. Access the existing matrix as a [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) to keep the coefficients that still apply.
+Suppose a linear algebra lesson starts with the coefficient matrix in `matrix.pptx`, saved by the [Add Matrices](#add-matrices) example. For the next exercise, keep the first equation, replace the second with two new equations, and revise the set of variables. Access the existing matrix as a [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) to keep the coefficients that still apply.
 
 ![Original two-row coefficient matrix with entries 1, x, and an empty cell in the first row and x, 2, and y in the second](matrix-before-edit.png)
 

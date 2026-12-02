@@ -414,6 +414,48 @@ finally:
     presentation.dispose()
 ```
 
+### **Show or Hide Placeholders in Empty Matrix Cells**
+
+By default, [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#getHidePlaceholders) returns `False`. PowerPoint shows a dotted box in each empty cell while you edit the slide. Call [setHidePlaceholders](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setHidePlaceholders) with `True` to hide those boxes.
+
+The following example places two 2×2 matrices side by side. Each has `a` and `b` on the diagonal. The other two cells are left `None`.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathBlock, MathMatrix, MathematicalText, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    for hide in (False, True):
+        matrix = MathMatrix(2, 2)
+        matrix.set_Item(0, 0, MathematicalText("a"))
+        matrix.set_Item(1, 1, MathematicalText("b"))
+        matrix.setHidePlaceholders(hide)
+
+        shape = slide.getShapes().addMathShape(360 if hide else 80, 150, 220, 120)
+        portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+        portion.getMathParagraph().add(MathBlock(matrix))
+
+    presentation.save("matrix-placeholders.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Open `matrix-placeholders.pptx` in PowerPoint's Normal view. Click inside either equation to edit it, then click a blank area of the slide to compare both matrices.
+
+| `setHidePlaceholders(False)` | `setHidePlaceholders(True)` |
+|:---:|:---:|
+| ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
+
+Hiding the placeholders keeps every row and column intact. Both matrices remain 2×2, and the empty cells remain `None` without acquiring a zero value. The dotted boxes are editing guides in PowerPoint.
+
 ### **Edit an Existing Matrix**
 
 Suppose a linear algebra lesson starts with the coefficient matrix in `matrix.pptx`, saved by the preceding example. For the next exercise, keep the first equation, replace the second with two new equations, and revise the set of variables. Open the existing matrix through [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) to keep the coefficients that still apply.

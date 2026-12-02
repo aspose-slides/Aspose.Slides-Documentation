@@ -354,6 +354,48 @@ try {
 }
 ```
 
+### **Show or Hide Placeholders in Empty Matrix Cells**
+
+By default, [MathMatrix::getHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#getHidePlaceholders) returns `false`. PowerPoint shows a dotted box in each empty cell while you edit the slide. Call [setHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setHidePlaceholders) with `true` to hide those boxes.
+
+The following example places two 2×2 matrices side by side. Each has `a` and `b` on the diagonal. The other two cells are left `null`.
+
+```php
+use aspose\slides\MathBlock;
+use aspose\slides\MathematicalText;
+use aspose\slides\MathMatrix;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    foreach ([false, true] as $hide) {
+        $matrix = new MathMatrix(2, 2);
+        $matrix->set_Item(0, 0, new MathematicalText("a"));
+        $matrix->set_Item(1, 1, new MathematicalText("b"));
+        $matrix->setHidePlaceholders($hide);
+
+        $shape = $slide->getShapes()->addMathShape($hide ? 360 : 80, 150, 220, 120);
+        $portion = $shape->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0);
+        $portion->getMathParagraph()->add(new MathBlock($matrix));
+    }
+
+    $presentation->save("matrix-placeholders.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+Open `matrix-placeholders.pptx` in PowerPoint's Normal view. Click inside either equation to edit it, then click a blank area of the slide to compare both matrices.
+
+| `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
+|:---:|:---:|
+| ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
+
+Hiding the placeholders keeps every row and column intact. Both matrices remain 2×2, and the empty cells remain `null` without acquiring a zero value. The dotted boxes are editing guides in PowerPoint.
+
 ### **Edit an Existing Matrix**
 
 Suppose a linear algebra lesson starts with the coefficient matrix in `matrix.pptx`, saved by the preceding example. For the next exercise, keep the first equation, replace the second with two new equations, and revise the set of variables. Open the existing matrix through [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) to keep the coefficients that still apply.
