@@ -60,6 +60,51 @@ with slides.Presentation("input.pptx") as presentation:
 
 If a file uses multiple masters, do not assume that every slide has the same effective theme. Inspect the master associated with the slide, and use the effective-theme workflow shown later in this article when layout or slide overrides may be present.
 
+### **Get Effective Fill and Line Styles for a Specific Color**
+
+To compare theme styles without applying them to shapes, call [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) on the slide's theme manager. Use the resulting theme's [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) to call [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) and [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/).
+
+Both methods use `style_color` to resolve colors that depend on the supplied value. The theme can apply transformations to produce lighter or darker shades. Fixed colors can remain unchanged.
+
+The following example compares the fill and line styles of a new presentation's default theme using red and blue.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+In the default theme, switching from red to blue changes the solid fill colors, gradient stop colors, and line colors. The line widths stay the same at 0.75, 2, and 3 points. Other themes may produce different results.
+
+These methods inspect effective theme styles without changing the theme or assigning styles to shapes. Local formatting can override those styles. To inspect a shape's final appearance, see [Shape Effective Properties](/slides/python-net/shape-effective-properties/).
+
 ## **Change Theme Colors**
 
 Theme-aware fills, lines, and text can refer to a logical color from the [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) enumeration. When you change the corresponding entry in the theme's [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/), all objects that still reference that theme color are resolved against the new value. Objects that use a direct RGB color are not changed by a theme-color update.
