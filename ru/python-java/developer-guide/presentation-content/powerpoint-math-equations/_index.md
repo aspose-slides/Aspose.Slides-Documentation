@@ -1,5 +1,5 @@
 ---
-title: Добавить математические уравнения в презентации PowerPoint на Python
+title: Добавление математических уравнений в презентации PowerPoint на Python
 linktitle: Математические уравнения PowerPoint
 type: docs
 weight: 80
@@ -18,35 +18,35 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Вставляйте и редактируйте математические уравнения в PowerPoint PPT и PPTX с помощью Aspose.Slides for Python via Java, поддерживая OMML, контроль форматирования и понятные примеры кода на Python."
+description: "Вставляйте и редактируйте математические уравнения в PowerPoint PPT и PPTX с помощью Aspose.Slides for Python via Java, поддерживая OMML, инструменты форматирования и понятные примеры кода на Python."
 ---
 ## **Обзор**
 
-PowerPoint хранит уравнения в формате Office Math Markup Language (OMML). С помощью Aspose.Slides for Python via Java вы можете программно создавать такой же математический контент: дроби, радикалы, функции, пределы, n-арные операторы, матрицы, массивы и форматированные блоки Math.
+PowerPoint хранит формулы в виде Office Math Markup Language (OMML). С помощью Aspose.Slides for Python via Java вы можете программно создавать такой же математический контент: дроби, радикалы, функции, пределы, n-арные операторы, матрицы, массивы и отформатированные блоки формул.
 
-В PowerPoint пользователи обычно добавляют уравнения через **Insert > Equation**:
+В PowerPoint пользователи обычно добавляют формулы через **Вставка > Формула**:
 
-![Вкладка Insert в PowerPoint с выбранной командой Equation](powerpoint-math-equations_1.png)
+![Вкладка Вставка PowerPoint с выбранной командой Формула](powerpoint-math-equations_1.png)
 
-В результате появляется редактируемый математический текст на слайде:
+Результат — редактируемый математический текст на слайде:
 
-![Слайд PowerPoint, содержащий редактируемое математическое уравнение](powerpoint-math-equations_2.png)
+![Слайд PowerPoint, содержащий редактируемую математическую формулу](powerpoint-math-equations_2.png)
 
-Aspose.Slides создает этот математический текст через три основных объекта:
+Aspose.Slides создает этот математический текст с помощью трёх основных объектов:
 
-- Math‑shape, создаваемый с помощью [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), представляет собой форму, содержащую уравнение.
-- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) хранит математический контент внутри текстового фрейма формы.
-- [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) содержит один или несколько объектов [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/).
+- Math‑shape, создаваемый с помощью [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), — это фигура, содержащая формулу.
+- [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) — хранит математическое содержимое внутри текстового фрейма фигуры.
+- [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) — содержит один или несколько объектов [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/).
 
-Большинство примеров ниже используют [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) и «фонтанные» методы из [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) для сокращения и удобочитаемости кода.
+Большинство примеров ниже используют [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) и " fluent "‑методы из [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) для упрощения и читаемости кода.
 
-Для сценариев экспорта в MathML см. [Export Math Equations from Presentations in Python](/slides/ru/python-java/exporting-math-equations/).
+Для сценариев экспорта MathML смотрите [Export Math Equations from Presentations in Python](/slides/ru/python-java/exporting-math-equations/).
 
-## **Создать уравнение**
+## **Создать формулу**
 
 В этом примере используется [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) для создания math‑shape и добавления теоремы Пифагора:
 
-![Уравнение c² = a² + b²](powerpoint-math-equations_3.png)
+![Формула c² = a² + b²](powerpoint-math-equations_3.png)
 
 ```python
 import jpype
@@ -76,12 +76,12 @@ finally:
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) создает форму, которая уже содержит MathParagraph. Получите первый [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) и добавьте в него Math‑blocks или Math‑elements.
+[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) создает фигуру, уже содержащую math‑paragraph. Получите первый [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) и добавьте к нему блоки формул или элементы формул.
 {{% /alert %}}
 
-### **Объединить Math‑blocks**
+### **Объединить блоки формул**
 
-Когда части уравнения создаются независимо как объекты [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/), используйте [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) для их объединения. Пример собирает `c² =` в левом блоке и `a² + b²` в правом. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) создает редактируемые надстрочные степени для всех трёх выражений.
+Когда части формулы строятся независимо как объекты [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/), используйте [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) для их объединения. Пример создает `c² =` в левом блоке и `a² + b²` в правом. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) создаёт редактируемые надстрочные индексы для всех трёх степеней.
 
 ```python
 import jpype
@@ -117,15 +117,15 @@ finally:
     presentation.dispose()
 ```
 
-[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) возвращает сам `left_block`, который теперь содержит обе части в порядке, а `right_block` становится пустым. Добавьте объединённый блок в [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) только один раз. После повторного открытия `equation.pptx` абзац будет содержать один блок, представляющий `c² = a² + b²`, при этом все три степени сохраняются как надстрочные.
+[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) возвращает сам `left_block`, теперь содержащий обе части подряд, а `right_block` остаётся пустым. Добавьте объединённый блок в [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) только один раз. После повторного открытия `equation.pptx` параграф содержит один блок, представляющий `c² = a² + b²`, при этом все три степени сохраняются как надстрочные индексы.
 
-Вызов [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) как `left_block.add(right_block)` вместо этого пытается вложить один блок непосредственно в другой и приводит к `InvalidOperationException`.
+Вызов [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) как `left_block.add(right_block)` пытается вложить один блок в другой и вызывает `InvalidOperationException`.
 
 ## **Добавить дроби**
 
-Используйте [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) для создания дроби. Вы можете выбрать стиль дроби с помощью [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/).
+Используйте [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) для создания дроби. Можно выбрать стиль дроби с помощью [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/).
 
-![Наклонённая математическая дробь, показывающая один делённое на x](powerpoint-math-equations_4.png)
+![Скосованная математическая дробь, показывающая один делённый на x](powerpoint-math-equations_4.png)
 
 ```python
 import jpype
@@ -153,7 +153,7 @@ finally:
     presentation.dispose()
 ```
 
-Для «stacked» дроби используйте [MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar):
+Для дроби со штриховой линией используйте [MathFractionTypes.Bar](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/#Bar):
 
 ```python
 import jpype
@@ -169,7 +169,7 @@ stacked_fraction = MathematicalText("x + 1").divide("y - 1", MathFractionTypes.B
 
 ## **Добавить радикалы**
 
-Используйте [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) для создания квадратного, кубического или другого корня. Текущий элемент становится основанием, а аргумент – степенью.
+Используйте [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) для создания квадратного, кубического или другого корня. Текущий элемент становится основанием, а аргумент — степенью.
 
 ![Выражение n‑го корня с x под радикалом](powerpoint-math-equations_5.png)
 
@@ -201,9 +201,9 @@ finally:
 
 ### **Показать или скрыть степень квадратного корня**
 
-Квадратный корень может отображать явную 2 или использовать традиционную нотацию √x. Метод [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) класса [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) управляет отображаемой формой. Обе формы сохраняют степень 2 и радиканд x в редактируемом уравнении.
+Квадратный корень может отображать явную 2 или использовать традиционную запись √x. Метод [setHideDegree](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/#setHideDegree) класса [MathRadical](https://reference.aspose.com/slides/python-java/aspose.slides/mathradical/) управляет отображаемой формой. Оба варианта сохраняют степень 2 и подкоренное x в редактируемой формуле.
 
-![Тот же квадратный корень: степень видна слева и скрыта справа](square-root-degree.png)
+![Тот же квадратный корень: слева степень видна, справа скрыта](square-root-degree.png)
 
 Пример сохраняет один и тот же квадратный корень дважды. В `visible-degree.pptx` степень 2 видна. В `hidden-degree.pptx` она скрыта.
 
@@ -238,9 +238,9 @@ finally:
 
 ## **Добавить функции и пределы**
 
-Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) или [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) для функций вроде `sin(x)`, `log(x)` или пользовательских имён функций. Для пределов поместите `lim` в [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) или используйте [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
+Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) или [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) для функций вроде `sin(x)`, `log(x)` или пользовательских имён функций. Для пределов поместите `lim` в [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) или примените [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
 
-![Предел x при x → ∞](powerpoint-math-equations_8.png)
+![Предел x при стремлении к бесконечности](powerpoint-math-equations_8.png)
 
 ```python
 import jpype
@@ -268,7 +268,7 @@ finally:
     presentation.dispose()
 ```
 
-Для пользовательского имени функции сделайте текущим элементом имя функции и вызовите [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) с её аргументом:
+Для пользовательского имени функции сделайте имя функции текущим элементом и вызовите [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) с его аргументом:
 
 ```python
 import jpype
@@ -284,9 +284,9 @@ custom_function = MathematicalText("f").function("x + 1")
 
 ## **Добавить n‑арные операторы и интегралы**
 
-Используйте [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) для сумм, объединений, пересечений и других больших операторов. Для интегралов используйте [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral). Оба метода позволяют задавать нижние и верхние пределы.
+Используйте [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) для сумм, объединений, пересечений и других крупных операторов. Используйте [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) для интегралов. Оба метода позволяют задавать нижние и верхние пределы.
 
-![Сумма с нижним и верхним пределом](powerpoint-math-equations_7.png)
+![Сумма с нижним и верхним пределами](powerpoint-math-equations_7.png)
 
 ```python
 import jpype
@@ -317,7 +317,7 @@ finally:
     presentation.dispose()
 ```
 
-n‑арные операторы предназначены для больших операторов с необязательными пределами. Простые операторы вроде `+`, `-` и `=` обычно добавляются как [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) и объединяются в выражение.
+n‑арные операторы — это крупные операторы с необязательными пределами. Простые операторы вроде `+`, `-` и `=` обычно добавляются как [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) и объединяются в выражение.
 
 Для интеграла используйте [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral):
 
@@ -337,16 +337,16 @@ integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 
 ## **Создать составной оператор**
 
-Чтобы использовать `==` как один оператор между двумя операндами, вызовите [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) у [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/), содержащего оба знака равенства. На полученном [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) вызовите [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) с `True`, чтобы группа действовала как математический оператор. По умолчанию значение `False`.
+Чтобы использовать `==` как один оператор между двумя операндами, вызовите [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) у [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/), содержащего оба знака равенства. На полученном [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) вызовите [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) со значением `True`, чтобы группа вела себя как математический оператор. По умолчанию — `False`.
 
-[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) управляет переносами строк внутри коробки. В примере явно задаётся значение по умолчанию `True`, чтобы два знака равенства оставались вместе. Остальная часть уравнения всё ещё может переноситься.
+[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) управляет переносами строк внутри коробки. В примере это свойство явно устанавливается в значение по умолчанию `True`, чтобы два знака равенства оставались вместе. Остальная часть формулы по‑прежнему может переноситься.
 
 ```python
-import jpype
+import jpime
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+if not jpime.isJVMStarted():
+    jpime.startJVM()
 
 from asposeslides.api import MathematicalText, Presentation, SaveFormat
 
@@ -371,9 +371,9 @@ finally:
 
 ## **Добавить матрицы**
 
-Используйте [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) для работы со строками и столбцами. По умолчанию матрицы не включают скобки, поэтому окружайте их, если нужны круглые, квадратные скобки или фигурные фигурные скобки.
+Используйте [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) для работы со строками и столбцами. По умолчанию матрицы не включают скобки, поэтому при необходимости окружайте их круглыми, квадратными скобками или фигурными фигурными скобками.
 
-![Матрица Math с двумя строками и одной пустой ячейкой](powerpoint-math-equations_10.png)
+![Матрица с двумя строками, одна пустая ячейка](powerpoint-math-equations_10.png)
 
 ```python
 import jpype
@@ -411,13 +411,55 @@ finally:
     presentation.dispose()
 ```
 
+### **Показать или скрыть заполнители в пустых ячейках матрицы**
+
+По умолчанию [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#getHidePlaceholders) возвращает `False`. PowerPoint отображает пунктирный квадрат в каждой пустой ячейке во время редактирования. Вызовите [setHidePlaceholders](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setHidePlaceholders) со значением `True`, чтобы скрыть эти квадраты.
+
+В следующем примере две матрицы 2×2 размещаются рядом. В каждой диагонали находятся `a` и `b`. Остальные две ячейки оставлены `None`.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathBlock, MathMatrix, MathematicalText, Presentation, SaveFormat
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    for hide in (False, True):
+        matrix = MathMatrix(2, 2)
+        matrix.set_Item(0, 0, MathematicalText("a"))
+        matrix.set_Item(1, 1, MathematicalText("b"))
+        matrix.setHidePlaceholders(hide)
+
+        shape = slide.getShapes().addMathShape(360 if hide else 80, 150, 220, 120)
+        portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+        portion.getMathParagraph().add(MathBlock(matrix))
+
+    presentation.save("matrix-placeholders.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Откройте `matrix-placeholders.pptx` в обычном (Normal) виде PowerPoint. Щёлкните внутри любой формулы для её редактирования, затем щёлкните пустую область слайда, чтобы сравнить обе матрицы.
+
+| `setHidePlaceholders(False)` | `setHidePlaceholders(True)` |
+|:---:|:---:|
+| ![PowerPoint показывает пунктирные квадраты в двух пустых ячейках.](matrix-placeholders-visible.png) | ![PowerPoint показывает только диагональные элементы a и b.](matrix-placeholders-hidden.png) |
+
+Сокрытие заполнителей сохраняет каждую строку и столбец без изменений. Обе матрицы остаются 2×2, а пустые ячейки остаются `None`, не приобретая нулевого значения. Пунктирные квадраты служат лишь подсказками при редактировании в PowerPoint.
+
 ### **Редактировать существующую матрицу**
 
-Предположим, что урок линейной алгебры начинается с коэффициентной матрицы в `matrix.pptx`, сохранённой в предыдущем примере. Для следующего упражнения сохраните первое уравнение, замените второе двумя новыми уравнениями и измените набор переменных. Откройте существующую матрицу через [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/), чтобы сохранить применимые коэффициенты.
+Предположим, что в уроке линейной алгебры используется коэффициентная матрица из `matrix.pptx`, созданная предыдущим примером. Для следующего упражнения сохраните первую формулу, замените вторую двумя новыми формулами и измените набор переменных. Откройте существующую матрицу через [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/), чтобы сохранить те коэффициенты, которые всё ещё применимы.
 
-![Исходная матрица коэффициентов с двумя строками, первая строка : 1, x, (пустая ячейка); вторая : x, 2, y](matrix-before-edit.png)
+![Исходная двухстрочная коэффициентная матрица с элементами 1, x и пустой ячейкой в первой строке, а также x, 2 и y во второй](matrix-before-edit.png)
 
-Индексы строк и столбцов начинаются с нуля и относятся к текущему состоянию матрицы. Вставка строки перед индексом 1 перемещает оригинальную вторую строку к индексу 2. Вставка после индекса 2 добавляет строку в конец. Удаление строки 2 убирает оригинальное второе уравнение и перемещает добавленную строку вверх. Столбцы сдвигаются аналогично.
+Индексы строк и столбцов нумеруются с нуля и относятся к текущему состоянию матрицы при каждом вызове. Вставка строки перед индексом 1 перемещает исходную вторую строку в индекс 2. Вставка после индекса 2 добавляет новую строку в конец. Удаление строки 2 убирает исходную вторую формулу и перемещает добавленную строку вверх. Столбцы смещаются аналогично.
 
 ```python
 import jpype
@@ -460,13 +502,13 @@ finally:
     presentation.dispose()
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) выравнивает первый столбец по левому краю. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) выравнивает остальные три столбца по правому краю, начиная с индекса 1. В `updated-matrix.pptx` матрица содержит три уравнения и четыре переменные. Коэффициенты первой строки `1` и `x` теперь находятся в первом и третьем столбцах.
+[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) выравнивает первый столбец по левому краю. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) выравнивает оставшиеся три столбца по правому краю, начиная с индекса 1. В `updated-matrix.pptx` матрица содержит три формулы и четыре переменные. Коэффициенты первой строки `1` и `x` теперь находятся в первом и третьем столбцах.
 
-![Обновлённая матрица с тремя строками: 1, 0, x, 0; 12, 1, 0, 0; 0, 0, 10, 1](matrix-after-edit.png)
+![Обновленная трехстрочная матрица, показывающая строки 1, 0, x, 0; 12, 1, 0, 0; и 0, 0, 10, 1](matrix-after-edit.png)
 
 ### **Установить интервалы между строками и столбцами матрицы**
 
-Пример создаёт матрицу 2 × 2 из дробей с минимальной шириной столбца 48 pt, промежутком между столбцами 12 pt и промежутком между строками 1,5 строки.
+Пример создаёт матрицу 2 × 2 из дробей с минимальной шириной столбца 48 пунктов, интервалом между столбцами 12 пунктов и интервалом между строками 1,5 строки.
 
 ```python
 import jpype
@@ -503,17 +545,17 @@ finally:
     presentation.dispose()
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) задаёт минимальную ширину каждого столбца в твипсах (20 twips = 1 pt). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) добавляет пространство между соседними столбцами. Оба параметра влияют на расстояние от начала одного столбца до начала следующего.
+[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) задаёт минимальную ширину каждого столбца в твипсах (20 твипсов = 1 пункт). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) добавляет пространство между соседними столбцами. Оба параметра влияют на расстояние от начала одного столбца до начала следующего.
 
-[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) и [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) выбирают значение [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) для каждого направления. При `Exactly` оба значения измеряются в твипсах. При `Multiple` единица, передаваемая в `setColumnGap`, представляет 0,5 em, а единица, передаваемая в [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap), — половину строки. Другие правила столбцовых интервалов игнорируют значение, переданное в `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) и [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) выбирают значение [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) для каждого направления. При `Exactly` оба интервала измеряются в твипсах. При `Multiple` каждый параметр, переданный в `setColumnGap`, представляет 0,5 em, а каждый параметр, переданный в [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap), — полстроки. Другие правила интервалов столбцов игнорируют значение, переданное в `setColumnGap`.
 
-Эти настройки применяются внутри матрицы. Расстояния абзаца контролируют расположение окружающего текста. Для строк внутри массива уравнений см. [Configure Row Spacing](#configure-row-spacing).
+Эти настройки применяются внутри матрицы. Интервалы абзацев контролируют внешний макет текста. Для строк внутри массива формул смотрите раздел [Configure Row Spacing](#configure-row-spacing).
 
-## **Добавить массивы уравнений**
+## **Добавить массивы формул**
 
-Используйте [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray), когда нужны выровненные уравнения или вертикальный стек выражений.
+Используйте [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray), когда нужны выровненные формулы или вертикальная стековка выражений.
 
-![Вертикальный массив Math с x сверху y снизу](powerpoint-math-equations_11.png)
+![Вертикальный массив формул с x над y](powerpoint-math-equations_11.png)
 
 ```python
 import jpype
@@ -543,9 +585,9 @@ finally:
 
 ### **Выровнять массив относительно соседних элементов**
 
-[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) управляет вертикальным выравниванием массива относительно соседних математических элементов. В примере ниже сравнивается выравнивание по первой строке, по центру массива и по последней строке.
+[setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification) управляет вертикальным выравниванием массива относительно находящихся рядом математических элементов. В примере ниже сравниваются выравнивания по первой строке, центру массива и последней строке.
 
-Следующий пример создаёт три одинаковых массива, каждый из трёх рядов, с соседними элементами `A=` и `=B`. Весь математический текст использует Cambria Math 24 pt. Меняется только выравнивание массива.
+Следующий пример создаёт три одинаковых массива, каждый с тремя строками и соседними элементами `A=` и `=B`. Весь математический текст использует Cambria Math 24 пт. Меняется только выравнивание массива.
 
 ```python
 import jpype
@@ -599,17 +641,17 @@ finally:
     presentation.dispose()
 ```
 
-Сравнительная картинка показывает презентацию в PowerPoint. Обратите внимание на положение `A=` и `=B` рядом с каждым массивом.
+Сравнение отображается в PowerPoint. Обратите внимание на положение `A=` и `=B` рядом с каждым массивом.
 
-![Массивы уравнений в PowerPoint с выравниванием Top, Center и Bottom и одинаковыми соседними элементами](equation-array-alignment.png)
+![Массивы формул в PowerPoint с выравниванием сверху, по центру и снизу и одинаковыми соседними элементами](equation-array-alignment.png)
 
-### **Настроить интервалы строк**
+### **Настроить интервалы между строками массива**
 
 [setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) выбирает правило интервала для строк внутри массива. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) задаёт числовое значение для явного правила и игнорируется предустановленными правилами.
 
-Для точного интервала значение измеряется в пунктах. Для пропорционального — в полустроках: значение `3` в примере соответствует 1,5 строки. Устанавливайте оба свойства, когда задаёте явное значение; изменение только числового значения не меняет правило интервала.
+Для точного интервала значение измеряется в пунктах. Для пропорционального — в полстроках: значение `3` в примере соответствует 1,5 строки. При указании явного значения необходимо задать оба свойства; изменение только числового значения не выбирает правило интервала.
 
-Ниже пример сохраняет пять презентаций с одинаковыми уравнениями, выравниванием и настройками шрифта. Первые три используют предустановки; последние два — явные значения.
+Ниже пример сохраняет пять презентаций с одинаковыми формулами, выравниванием и шрифтом. Первые три используют предустановки; последние два показывают явные значения.
 
 ```python
 import jpype
@@ -653,11 +695,11 @@ for name, rule, spacing in settings:
         presentation.dispose()
 ```
 
-Интервалы строк массива отделены от интервалов абзаца. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) и [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) добавляют пространство вокруг содержащего абзаца, а не между строками массива. Аналогично, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) позиционирует весь математический абзац горизонтально; он не заменяет вертикальное выравнивание массива.
+Интервал строк массива отделён от интервалов абзаца. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) и [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) добавляют пространство вокруг содержащего абзаца, а не между строками массива. Аналогично, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) позиционирует весь math‑paragraph по горизонтали; он не заменяет вертикальное выравнивание массива.
 
 ## **Добавить тригонометрические функции**
 
-Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction), когда аргумент является текущим элементом, а имя функции известно.
+Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction), когда аргумент — текущий элемент, а имя функции известно.
 
 ![Тригонометрическая функция cos, применённая к 2x](powerpoint-math-equations_6.png)
 
@@ -687,11 +729,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Добавить индексы и степени**
+## **Добавить индексы и надстрочные индексы**
 
-Используйте вспомогательные методы для индексов и степеней. Когда индексы должны располагаться слева от основания, используйте [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+Используйте вспомогательные функции для индексов и степеней. Когда индексы должны располагаться слева от основания, используйте [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
-![Заглавная Y с левосторонним индексом 1 и степенью n](powerpoint-math-equations_9.png)
+![Заглавная Y с левым индексом 1 и надстрочным n](powerpoint-math-equations_9.png)
 
 ```python
 import jpype
@@ -719,11 +761,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Выровнять правосторонние индексы и степени**
+### **Выровнять правые индексы и надстрочные индексы**
 
-Когда индекс и степень используют одно основание, примените [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/). Его метод [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) управляет их горизонтальными позициями. При значении `False` (по умолчанию) каждый надстрочный/подстрочный элемент следует контуру основания. При `True` оба скрипта начинают с одинаковой горизонтальной позиции.
+Когда индекс и надстрочный индекс имеют одно основание, используйте [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/). Его метод [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) управляет их горизонтальными позициями. При значении `False` (по умолчанию) каждый скрипт следует контуру основания. При `True` скрипты начинают с одинаковой горизонтальной позиции.
 
-В примере два одинаковых редактируемых выражения расположены рядом. Оба используют математический курсивный f (U+1D453) с индексом 1 и степенью 2 в Cambria Math 72 pt. Наклон f делает разницу заметной в PowerPoint. Перед запуском примера установите Cambria Math.
+В примере две копии одинакового редактируемого выражения размещаются рядом. Оба используют математический курсивный f (U+1D453) с индексом 1 и надстрочным 2 в 72‑пт Cambria Math. Наклон f делает разницу видимой в PowerPoint. Установите Cambria Math перед запуском примера.
 
 ```python
 import jpype
@@ -766,13 +808,13 @@ finally:
 
 ![Два редактируемых выражения в PowerPoint: слева setAlignScripts = False, справа = True](aligned-scripts.png)
 
-Слева индекс начинается левее степени, следуя контуру f. Справа левые края индекса и степени выровнены.
+Слева нижний индекс начинается левее надстрочного, следуя контуру f. Справа левый край обоих скриптов совпадает.
 
-## **Добавить разделители**
+## **Добавить ограничители**
 
-Используйте [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) для помещения выражения в разделители. Можно также задать символ‑разделитель для выражений, содержащих несколько элементов.
+Используйте [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) для помещения выражения в ограничители. Можно также задать разделительный символ для ограничителей, содержащих несколько элементов.
 
-![Выражение с разделителями, содержащее x, y и z, разделённые вертикальными чертами](powerpoint-math-equations_13.png)
+![Выражение‑ограничитель с x, y и z, разделёнными вертикальными чертами](powerpoint-math-equations_13.png)
 
 ```python
 import jpype
@@ -801,11 +843,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Размер и выравнивание разделителей**
+### **Размер и выравнивание ограничителей**
 
-Передайте `True` в [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight), чтобы скобки увеличивались вокруг высокого операнда, или `False`, чтобы оставить их обычного размера. Используйте [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) с одним из значений [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` центрирует скобки относительно математической оси, проходящей через середину знака равенства. `Match` выравнивает их по содержимому. Оба параметра влияют только на скобки; выражение внутри остаётся без изменений.
+Передайте `True` в [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight), чтобы скобки расширялись вокруг высокого операнда, или `False`, чтобы оставить их обычного размера. Используйте [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) с одной из двух величин [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` центрирует скобки по математической оси, проходящей через середину знака равенства. `Match` выравнивает их по содержимому. Оба параметра влияют только на ограничители; внутреннее выражение остаётся без изменений.
 
-Пример помещает дробь в показатель степени `x`, поэтому выражение выступает выше базовой линии, чем ниже. Все четыре уравнения используют одни и те же скобки и настройки шрифта.
+Пример помещает дробь в степень `x`, поэтому выражение поднимается выше базовой линии, чем ниже. Все четыре формулы используют одинаковые скобки и настройки шрифта.
 
 ```python
 import jpype
@@ -838,15 +880,15 @@ finally:
     presentation.dispose()
 ```
 
-В PowerPoint сравните строки, чтобы увидеть эффект роста. В верхней строке скобки растут, охватывая показатель, и выглядят одинаково для обеих форм. В нижней строке рост отключён. Меньшие скобки слева (`Centered`) выравнены с знаком равенства, а правые (`Match`) находятся выше вокруг выражения.
+В PowerPoint сравните строки, чтобы увидеть эффект роста. В верхней строке скобки растут, охватывая степень, и выглядят одинаково для обеих форм. В нижней строке рост отключён. Меньшие скобки слева (`Centered`) выравниваются по знаку равенства, а справа (`Match`) расположены выше вокруг выражения.
 
-![Четыре уравнения в PowerPoint: рост скобок включён сверху и отключён снизу; слева – Centered, справа – Match](delimiter-sizing.png)
+![Четыре формулы в PowerPoint с включённым ростом ограничителей в верхней строке и отключённым в нижней; слева — Centered, справа — Match](delimiter-sizing.png)
 
-## **Добавить ограничивающую рамку**
+## **Добавить рамку‑коробку**
 
-Вызовите [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) у дроби, чтобы обрамить всё выражение. Возвращаемый [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) по умолчанию отображает все четыре стороны. Используйте [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) и [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight), чтобы скрыть отдельные стороны.
+Вызовите [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) у дроби, чтобы обрамить всё выражение. Возвращаемый [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) по умолчанию отображает все четыре стороны. С помощью [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) и [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) можно скрыть отдельные стороны.
 
-В примере шесть копий одной и той же дроби размещены на одном слайде. Чтобы показать отмену, скройте все четыре стороны и передайте `True` в [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) для восходящей диагонали (↗) или в [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) для нисходящей диагонали (↘). Можно также использовать [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) или [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) с любой комбинацией видимых сторон.
+Пример размещает шесть копий одной и той же дроби на одном слайде. Чтобы показать зачёркивание, скрывают все четыре стороны и вызывают [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) со `True` для восходящей диагонали (↗) или [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) для нисходящей (↘). Можно также использовать [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) или [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) с любой комбинацией видимых сторон.
 
 ```python
 import jpype
@@ -893,24 +935,24 @@ finally:
     presentation.dispose()
 ```
 
-![Шесть редактируемых дробей в PowerPoint. Верхняя строка: полная рамка, нижняя и левая стороны, восходящая диагональ. Нижняя строка: нисходящая диагональ, горизонтальная черта, вертикальная черта с полной рамкой](border-box-fractions.png)
+![Шесть редактируемых дробей в PowerPoint: верхняя строка — полная рамка, нижняя и левая стороны, восходящая диагональ; нижняя строка — нисходящая диагональ, горизонтальное зачёркивание, вертикальное зачёркивание с полной рамкой](border-box-fractions.png)
 
-На этой дроби горизонтальная черта перекрывает черту дроби. Вертикальная черта пересекает и числитель, и знаменатель, при этом окружающая рамка остаётся видимой. Эти линии украшают всё выражение. Обычное зачеркивание текста применяется к символам в текстовом блоке. После повторного открытия презентации в PowerPoint вы всё ещё можете редактировать числитель и знаменатель независимо.
+На этой дроби горизонтальное зачёркивание перекрывает черту дроби. Вертикальное зачёркивание проходит через числитель и знаменатель, при этом рамка остаётся видимой. Эти линии украшают всё выражение. Обычное зачёркивание текста применяется к символам в текстовом фрагменте. После повторного открытия презентации в PowerPoint вы всё равно можете независимо редактировать числитель и знаменатель.
 
-## **Управление видимостью и расположением с помощью Phantom‑элементов**
+## **Управление видимостью и макетом с помощью phantom‑элементов**
 
-Оборачивайте выражение в [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/), чтобы независимо контролировать его видимость и пространство, которое оно занимает в уравнении. Методы [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) управляют следующими параметрами:
+Оборачивайте выражение в [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/), чтобы управлять его видимостью и занимаемым им пространством независимо. Методы [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) управляют следующим:
 
 | Метод | Эффект |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Передайте `False`, чтобы скрыть выражение. Его размеры всё равно учитываются при раскладке, если нижеперечисленные методы не получат `True`. |
-| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Рассматривать горизонтальную ширину выражения как нуль, позволяя соседним элементам приблизиться друг к другу. |
-| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Рассматривать подъём (высоту над базовой линией) как нуль, уменьшая пространство сверху соседних элементов. |
-| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Рассматривать спуск (глубину ниже базовой линии) как нуль, позволяя, например, черте дроби опуститься ближе к соседям. |
+| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Передайте `False`, чтобы скрыть выражение. Его размеры всё равно участвуют в раскладке, если ниже не указано `True`. |
+| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Считает горизонтальную ширину выражения нулевой, позволяя соседним элементам приблизиться. |
+| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Считает восхождение (высоту над базовой линией) нулевым, уменьшая пространство над соседними элементами. |
+| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Считает нисхождение (глубину под базовой линией) нулевым, приближая, например, черту дроби к соседям. |
 
-Базовая линия — это справочная линия, на которой размещаются обычные математические символы. Скрытие контента не удаляет его размеры, а установка размера в нуль не удаляет выражение. Исходное выражение остаётся доступным через [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Передайте `True` в [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow), чтобы снова отобразить его; настройки размеров сохраняются.
+Базовая линия — это справочная линия, на которой размещаются обычные математические символы. Скрытие содержимого не удаляет его размеры, а установка размера в 0 не удаляет выражение. Само выражение остаётся доступным через [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Передайте `True` в [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow), чтобы отобразить его снова; настройки размеров сохраняются.
 
-Ниже пример создаёт пять вариантов рядом: видимая дробь, скрытая дробь, сохраняющая место, и три скрытые дроби, у каждой из которых один параметр установлен в нуль. Все варианты используют одинаковое окружающее выражение и Cambria Math 24 pt. Все формы уравнений находятся на одной высоте, отмеченной серой направляющей. Помещение phantom‑элемента в числитель внешней дроби упрощает визуализацию вертикальных изменений.
+Ниже пример создаёт пять вариантов рядом: видимая дробь, скрытая дробь, сохраняющая место, и три скрытые дроби, у каждой из которых одна из размеров сведена к 0. Все варианты используют одно и то же окружающее выражение и Cambria Math 24 пт. Все фигуры формул находятся на одинаковой высоте, отмеченной серой направляющей. Размещение phantom‑элемента в числителе внешней дроби делает вертикальные изменения макета более заметными.
 
 ```python
 import jpype
@@ -980,13 +1022,13 @@ finally:
     presentation.dispose()
 ```
 
-![Пять уравнений в PowerPoint: видимая дробь, скрытая дробь, сохраняющая место, и скрытые дроби с ZeroWidth, ZeroAsc или ZeroDesc](math-phantom.png)
+![Пять формул в PowerPoint, сравнивающих видимую дробь, скрытую дробь, сохраняющую место, и скрытые дроби с ZeroWidth, ZeroAsc или ZeroDesc](math-phantom.png)
 
-## **Группировать термы**
+## **Группировать термины**
 
-Используйте [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group), чтобы разместить символ группировки над или под выражением. Добавьте предел, чтобы подписать сгруппированные термы.
+Используйте [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group), чтобы разместить группирующий символ над или под выражением. Добавьте предел, чтобы обозначить сгруппированные термины.
 
-![Выражение x + y, сгруппировано с подписью любой текст снизу](powerpoint-math-equations_15.png)
+![Выражение x + y, сгруппированное с подписью любой текст снизу](powerpoint-math-equations_15.png)
 
 ```python
 import jpype
@@ -1014,11 +1056,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Форматировать математические элементы**
+## **Форматировать элементы формул**
 
-Применяйте вспомогательные методы форматирования только там, где они повышают читаемость формулы. Например, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) ставит линию над элементом Math.
+Применяйте вспомогательные функции форматирования только там, где они делают формулу яснее. Например, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) помещает полосу над элементом формулы.
 
-![Математическое выражение ABC с надчеркиванием](powerpoint-math-equations_14.png)
+![Математическое выражение ABC с надстрочной чертой](powerpoint-math-equations_14.png)
 
 ```python
 import jpype
@@ -1046,11 +1088,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Использовать символический шрифт в уравнении**
+### **Использовать шрифт‑символы в формуле**
 
-Чтобы вставить стрелку Wingdings между двумя операндами, создайте отдельный элемент [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) для стрелки. Вызовите [setSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setSymbolFont) у формата, полученного через [MathematicalText.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat). Это задаёт шрифт Wingdings только для стрелки, сохраняя форматирование обоих операндов.
+Чтобы вставить стрелку Wingdings между двумя операндами, создайте отдельный элемент [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) для стрелки. Вызовите [setSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setSymbolFont) у формата, возвращаемого [MathematicalText.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat). Это применит шрифт Wingdings только к стрелке, оставив форматирование обоих операндов без изменений.
 
-Выберите код символа и шрифт одновременно. Wingdings отображает `U+F0E0` как правую стрелку. Другой шрифт может отобразить иной глиф по тому же коду или вовсе не иметь глифа.
+Выберите код символа и шрифт одновременно. Wingdings отображает `U+F0E0` как правую стрелку. Другой шрифт может отобразить иной глиф по тому же коду или не иметь глифа вовсе.
 
 ```python
 import jpype
@@ -1084,17 +1126,17 @@ finally:
     presentation.dispose()
 ```
 
-PowerPoint показывает сохранённое уравнение, как на скриншоте ниже. Все три элемента остаются редактируемыми.
+PowerPoint отображает сохранённую формулу, как показано ниже. Все три элемента остаются редактируемыми.
 
-![Редактируемое уравнение с правой стрелкой Wingdings между A и B](symbol-font-arrow.png)
+![Редактируемая формула с правой стрелкой Wingdings между A и B](symbol-font-arrow.png)
 
-[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/loadoptions/#setDefaultSymbolFont) задаёт шрифт символов по умолчанию при загрузке презентации. Присвоение символического шрифта отдельному элементу не встраивает шрифт в презентацию. Wingdings должен быть доступен в среде рендеринга.
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/loadoptions/#setDefaultSymbolFont) задаёт шрифт‑символ по умолчанию при загрузке презентации. Присвоение шрифта‑символа отдельному элементу не встраивает шрифт в презентацию. Wingdings должен быть доступен в среде рендеринга.
 
-### **Форматировать текст в существующем уравнении**
+### **Форматировать текст в существующей формуле**
 
-Чтобы отформатировать текст во всём существующем уравнении, пройдите дерево элементов каждого Math‑block. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) возвращает только непосредственных детей, поэтому вызывайте его рекурсивно, чтобы добраться до текста внутри дробей, надстрочных/подстрочных элементов, радикалов и других вложенных структур. Проверяйте текущий элемент и его детей, включая начальный элемент, если он является [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
+Чтобы отформатировать текст во всей существующей формуле, пройдите дерево элементов каждого math‑block. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) возвращает только непосредственных потомков, поэтому вызывайте его рекурсивно, чтобы достичь текста внутри дробей, индексов, радикалов и других вложенных структур. Проверяйте текущий элемент и его детей, включая начальный элемент, если он является [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
 
-Пример предполагает, что `input.pptx` содержит уравнение вроде `z = xᵢ / ∛y`, где дробь имеет подстрочный индекс в числителе и радикал в знаменателе. Обработка только верхних элементов блока упустит текст внутри дроби. Пример ищет математические части в текстовых фреймах слайдов, получает их блоки через [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) и использует [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight), чтобы установить высоту шрифта = 28 pt для каждого элемента текста через его метод [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat).
+В примере предполагается, что `input.pptx` содержит формулу типа `z = xᵢ / ∛y`, где дробь имеет подстрочный индекс в числителе и радикал в знаменателе. Обработка только верхнего уровня блоков пропустила бы текст внутри дроби. Пример ищет математические части в текстовых фреймах слайдов, получает их блоки через [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) и использует [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight), чтобы установить размер шрифта 28 пт у каждого текстового элемента через его метод [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat).
 
 ```python
 import jpype
@@ -1135,37 +1177,37 @@ finally:
     presentation.dispose()
 ```
 
-Сохранённая презентация содержит обновлённое форматирование текста на каждом уровне каждой обработанной формулы, при этом сохраняет её текстовое содержание и математическую структуру.
+Сохранённая презентация содержит обновлённое форматирование текста на каждом уровне каждой обработанной формулы, при этом сохраняет её содержимое и математическую структуру.
 
-## **Быстрая справка**
+## **Краткое справочное руководство**
 
 | Задача | Основной API |
 | --- | --- |
 | Создать математический текст | [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) |
 | Объединить элементы | [MathElementBase.join](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#join) |
 | Создать дроби | [MathElementBase.divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) |
-| Добавить надстрочный или подстрочный элемент | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
+| Добавить надстрочный или нижний индекс | [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript), [setSubscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubscript) |
 | Добавить функции | [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function), [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) |
 | Добавить радикалы | [MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) |
 | Добавить пределы | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
-| Добавить левосторонние скрипты | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
+| Добавить левосторонние индексы | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
 | Добавить суммы и интегралы | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
 | Добавить матрицы | [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) |
-| Добавить массивы уравнений | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
-| Добавить разделители | [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) |
-| Добавить линии и рамки | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
-| Группировать термы | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
+| Добавить массивы формул | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
+| Добавить ограничители | [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) |
+| Добавить полосы и рамки | [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar), [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) |
+| Группировать термины | [group](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#group) |
 
 ## **FAQ**
 
-**Можно ли редактировать существующее уравнение PowerPoint?**
+**Можно ли редактировать существующую формулу PowerPoint?**
 
-Да. Откройте презентацию, найдите форму, содержащую [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) и обновите Math‑blocks в этом абзаце.
+Да. Откройте презентацию, найдите фигуру, содержащую [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) и обновите math‑blocks в этом параграфе.
 
-**Сохраняются ли уравнения как редактируемый математический контент PowerPoint?**
+**Сохраняются ли формулы как редактируемый математический контент PowerPoint?**
 
-Да. При сохранении в PPTX Aspose.Slides записывает уравнение как редактируемый Office Math‑контент.
+Да. При сохранении в PPTX Aspose.Slides записывает формулу как редактируемый Office‑math контент.
 
-**Можно ли экспортировать уравнения в LaTeX?**
+**Можно ли экспортировать формулы в LaTeX?**
 
-Да. Получите [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) из его [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), затем вызовите [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) для прямого экспорта. Полный пример см. в [Export Math Equations from Presentations in Python](/slides/ru/python-java/exporting-math-equations/#export-math-equations-to-latex).
+Да. Получите [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) из его [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) и вызовите [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) для прямого экспорта. Полный пример см. в разделе [Export Math Equations from Presentations in Python](/slides/ru/python-java/exporting-math-equations/#export-math-equations-to-latex).

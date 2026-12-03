@@ -1,51 +1,49 @@
 ---
-title: Lägg till matematiska ekvationer i PowerPoint-presentationer i Python
-linktitle: PowerPoint-matematikekvationer
+title: Lägg till matematiska ekvationer i PowerPoint‑presentationer i Python
+linktitle: PowerPoint‑matteekvationer
 type: docs
 weight: 80
 url: /sv/python-net/powerpoint-math-equations/
 keywords:
 - matematisk ekvation
-- matematisk symbol
+- matematiskt symbol
 - matematisk formel
 - matematisk text
-- lägg till matematikekvation
-- lägg till matematiksymbol
-- lägg till matematikformel
-- lägg till matematiktext
+- lägg till matematisk ekvation
+- lägg till matematiskt symbol
+- lägg till matematisk formel
+- lägg till matematisk text
 - PowerPoint
 - presentation
 - Python
 - Aspose.Slides
-description: "Infoga och redigera matematiska ekvationer i PowerPoint PPT och PPTX med Aspose.Slides för Python via .NET, med stöd för OMML, formateringskontroller och tydliga Python-kodexempel."
+description: "Infoga och redigera matematiska ekvationer i PowerPoint PPT och PPTX med Aspose.Slides för Python via .NET, med stöd för OMML, formateringskontroller och tydliga Python‑kodexempel."
 ---
 ## **Översikt**
 
-PowerPoint lagrar ekvationer som Office Math Markup Language (OMML). Med Aspose.Slides för Python via .NET kan du programatiskt skapa samma typ av matematiskt innehåll: bråk, radikaler, funktioner, gränser, N-ary-operatorer, matriser, arrayer och formaterade matematiska block.
+PowerPoint lagrar ekvationer som Office Math Markup Language (OMML). Med Aspose.Slides för Python via .NET kan du skapa samma typ av matematiskt innehåll programatiskt: bråk, radikaler, funktioner, gränser, N-ary‑operatorer, matriser, arrayer och formaterade matteblock.
 
-I PowerPoint lägger användare vanligtvis till ekvationer via **Infoga > Ekvation**:
+I PowerPoint lägger användare normalt till ekvationer via **Infoga > Ekvation**:
 
-![PowerPoint-fliken Infoga med kommandot Ekvation valt](powerpoint-math-equations_1.png)
+![PowerPoint‑fliken Infoga med kommandot Ekvation valt](powerpoint-math-equations_1.png)
 
-Resultatet är redigerbar matematisk text på bilden:
-
-![En PowerPoint-bild som innehåller en redigerbar matematisk ekvation](powerpoint-math-equations_2.png)
+![En PowerPoint‑bild som innehåller en redigerbar matematisk ekvation](powerpoint-math-equations_2.png)
 
 Aspose.Slides bygger den matematiska texten genom tre huvudobjekt:
 
-- En matematikform, skapad med [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/), är formen som innehåller ekvationen.
+- En matteform, skapad med [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/), är formen som innehåller ekvationen.
 - [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/) lagrar matematiskt innehåll i formens textruta.
 - [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) innehåller ett eller flera [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/)-objekt.
 
-De flesta exempel nedan använder [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) och de flytande metoderna från [MathElementBase](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/) för att hålla koden kort och läsbar.
+De flesta exempel nedan använder [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) och de flödande metoderna från [MathElementBase](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/) för att hålla koden kort och läsbar.
 
 För MathML‑exportscenarier, se [Exportera matematiska ekvationer från presentationer i Python via .NET](/slides/sv/python-net/exporting-math-equations/).
 
 ## **Skapa en ekvation**
 
-Detta exempel använder [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) för att skapa en matematikform och lägger till Pythagoras sats:
+Det här exemplet använder [add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) för att skapa en matteform och lägger till Pythagoras sats:
 
-![Ekvationen c kvadrat lika med a kvadrat plus b kvadrat](powerpoint-math-equations_3.png)
+![Ekvationen c² = a² + b²](powerpoint-math-equations_3.png)
 
 ```py
 import aspose.slides as slides
@@ -72,10 +70,10 @@ with slides.Presentation() as presentation:
 ```
 
 {{% alert color="info" title="Note" %}}
-[add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) skapar en form som redan innehåller ett matematikstycke. Hämta den första [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), få dess [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), och lägg till matematikblock eller matematikelement till den.
+[add_math_shape](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_math_shape/) skapar en form som redan innehåller ett matte‑stycke. Hämta den första [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), få dess [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), och lägg till matteblock eller mattelement i den.
 {{% /alert %}}
 
-### **Kombinera matematikblock**
+### **Kombinera matteblock**
 
 När delar av en ekvation byggs oberoende som [MathBlock](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/)-objekt, använd [join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) för att kombinera dem. Exemplet bygger `c² =` i det vänstra blocket och `a² + b²` i det högra blocket. [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/) skapar redigerbara matematiska exponenter för alla tre potenser.
 
@@ -104,15 +102,15 @@ with slides.Presentation() as presentation:
     presentation.save("equation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-[join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) returnerar själva `left_block`, nu innehållande båda delarna i ordning, och lämnar `right_block` tomt. Lägg till det kombinerade blocket i [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) endast en gång. Efter att ha öppnat om `equation.pptx` innehåller stycket ett block som representerar `c² = a² + b²`, med alla tre potenser bevarade som matematiska exponenter.
+[join_block](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/join_block/) återför `left_block` själv, som nu innehåller båda delarna i ordning, och lämnar `right_block` tomt. Lägg till det kombinerade blocket i [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) bara en gång. Efter att ha öppnat om `equation.pptx` innehåller stycket ett block som representerar `c² = a² + b²`, med alla tre potenser bevarade som matematiska exponenter.
 
-Att anropa [add](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/add/) som `left_block.add(right_block)` försöker istället nästla ett block direkt i ett annat och kastar ett `RuntimeError` som omsluter ett .NET `InvalidOperationException`.
+Att anropa [add](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathblock/add/) som `left_block.add(right_block)` försöker i stället att nästla ett block direkt i ett annat och kastar ett `RuntimeError` som omsluter ett .NET `InvalidOperationException`.
 
 ## **Lägg till bråk**
 
 Använd [divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) för att skapa ett bråk. Du kan välja en bråkstil med [MathFractionTypes](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathfractiontypes/).
 
-![Ett skevt matematiskt bråk som visar ett delat med x](powerpoint-math-equations_4.png)
+![Ett snedvridet matematiskt bråk som visar ett delat med x](powerpoint-math-equations_4.png)
 
 ```py
 import aspose.slides as slides
@@ -143,7 +141,7 @@ stacked_fraction = math.MathematicalText("x + 1").divide("y - 1", math.MathFract
 
 Använd [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) för att skapa en kvadratrot, kubrot eller annan rot. Det aktuella elementet blir basen, och argumentet blir graden.
 
-![Ett n:te rotuttryck med x under radikaltecknet](powerpoint-math-equations_5.png)
+![Ett n‑te rotuttryck med x under radikaltecknet](powerpoint-math-equations_5.png)
 
 ```py
 import aspose.slides as slides
@@ -162,9 +160,9 @@ with slides.Presentation() as presentation:
     presentation.save("radical.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Visa eller dölja graden av en kvadratrot**
+### **Visa eller dölja graden för en kvadratrot**
 
-En kvadratrot kan visa en explicit 2 eller använda den konventionella √x‑notationen. [hide_degree](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/hide_degree/)‑egenskapen för [MathRadical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/) styr vilken form som visas. Båda formerna behåller graden 2 och radikanden x i den redigerbara ekvationen.
+En kvadratrot kan visa en explicit 2 eller använda den konventionella √x‑notationen. Egenskapen [hide_degree](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/hide_degree/) för [MathRadical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathradical/) styr vilken form som visas. Båda formerna behåller graden 2 och radikanden x i den redigerbara ekvationen.
 
 ![Kvadratroten av x med graden 2 synlig till vänster och dold till höger](square-root-degree.png)
 
@@ -194,7 +192,7 @@ with slides.Presentation() as presentation:
 
 Använd [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) eller [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) för funktioner såsom `sin(x)`, `log(x)` eller egna funktionsnamn. För gränser, placera `lim` i ett [MathLimit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathlimit/) eller använd [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/).
 
-![Gränsvärdet för x när x går mot oändligheten](powerpoint-math-equations_8.png)
+![Gränsen för x när x närmar sig oändligheten](powerpoint-math-equations_8.png)
 
 ```py
 import aspose.slides as slides
@@ -217,7 +215,7 @@ with slides.Presentation() as presentation:
     presentation.save("functions-and-limits.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-För ett eget funktionsnamn gör funktionsnamnet till det aktuella elementet och anropa [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) med dess argument:
+För ett eget funktionsnamn, gör funktionsnamnet till det aktuella elementet och anropa [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/) med dess argument:
 
 ```py
 import aspose.slides.mathtext as math
@@ -225,11 +223,11 @@ import aspose.slides.mathtext as math
 custom_function = math.MathematicalText("f").function("x + 1")
 ```
 
-## **Lägg till N-ary-operatorer och integraler**
+## **Lägg till N‑ary‑operatorer och integraler**
 
-Använd [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/) för summor, unioner, snitt och andra stora operatorer. Använd [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) för integraler. Båda metoderna låter dig ange lägre och övre gränser.
+Använd [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/) för summor, unioner, snitt och andra stora operatorer. Använd [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) för integraler. Båda metoderna låter dig ange nedre och övre gränser.
 
-![En summa med lägre och övre gränser](powerpoint-math-equations_7.png)
+![En summa med nedre och övre gränser](powerpoint-math-equations_7.png)
 
 ```py
 import aspose.slides as slides
@@ -254,7 +252,7 @@ with slides.Presentation() as presentation:
     presentation.save("nary-operators.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-N-ary-operatorer är för stora operatorer med valfria gränser. Enkla operatorer såsom `+`, `-` och `=` läggs vanligtvis till som [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) och slås ihop i uttrycket.
+N‑ary‑operatorer är för stora operatorer med valfria gränser. Enkla operatorer såsom `+`, `-` och `=` läggs vanligtvis till som [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) och förenas i uttrycket.
 
 För en integral, använd [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/):
 
@@ -269,7 +267,7 @@ integral = integral_base.integral(math.MathIntegralTypes.SIMPLE, "0", "1")
 
 För att använda `==` som en enda operator mellan två operander, anropa [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) på den [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) som innehåller båda likhetstecknen. På den resulterande [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/) sätt [operator_emulator](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/operator_emulator/) till `True` så att gruppen fungerar som en matematisk operator. Standardvärdet är `False`.
 
-[no_break](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/no_break/) styr radbrytningar inom rutan. Exemplet sätter explicit värdet till standardvärdet `True` för att hålla de två likhetstecknen ihop. Resten av ekvationen kan fortfarande radbrytas.
+[no_break](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/no_break/) styr radbrytningar inne i rutan. Exemplet sätter uttryckligen detta till standardvärdet `True` för att hålla de två likhetstecknen tillsammans. Resterande av ekvationen kan fortfarande radbrytas.
 
 ```py
 import aspose.slides as slides
@@ -293,9 +291,9 @@ with slides.Presentation() as presentation:
 
 ## **Lägg till matriser**
 
-Använd [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) för rader och kolumner. Matriser inkluderar inte hakparenteser som standard, så omge matrisen när du behöver parenteser, hakparenteser eller måsvingar.
+Använd [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) för rader och kolumner. Matriser innehåller som standard inga hakparenteser, så omslut matrisen när du behöver parenteser, hakparenteser eller måsvingar.
 
-![En matris med två rader och en tom cell](powerpoint-math-equations_10.png)
+![En tvåradig mattematris med en tom cell](powerpoint-math-equations_10.png)
 
 ```py
 import aspose.slides as slides
@@ -319,13 +317,45 @@ with slides.Presentation() as presentation:
     presentation.save("matrix.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Visa eller dölja platshållare i tomma matrisceller**
+
+Som standard är [MathMatrix.hide_placeholders](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/hide_placeholders/) `False`. PowerPoint visar en prickad ruta i varje tom cell medan du redigerar bilden. Sätt egenskapen till `True` för att dölja dessa rutor.
+
+Följande exempel öppnar 2 × 2‑matrisen i [diagonal-matrix.pptx](diagonal-matrix.pptx) och placerar en kopia bredvid. Varje matris har `a` och `b` på diagonalen. De två andra cellerna är kvar `None`.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("diagonal-matrix.pptx") as presentation:
+    slide = presentation.slides[0]
+    original = slide.shapes[0]
+
+    copy = slide.shapes.add_clone(original)
+    copy.x = 360
+
+    for shape, hide in ((original, False), (copy, True)):
+        portion = shape.text_frame.paragraphs[0].portions[0]
+        matrix = portion.math_paragraph[0][0]
+        matrix.hide_placeholders = hide
+
+    presentation.save("matrix-placeholders.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Öppna `matrix-placeholders.pptx` i PowerPoints Normal‑vy. Klicka inuti någon av ekvationerna för att redigera den, klicka sedan på ett tomt område på bilden för att jämföra båda matriserna.
+
+| `hide_placeholders = False` | `hide_placeholders = True` |
+|:---:|:---:|
+| ![PowerPoint visar prickade rutor i de två tomma cellerna.](matrix-placeholders-visible.png) | ![PowerPoint visar bara diagonalposter, a och b.](matrix-placeholders-hidden.png) |
+
+Att dölja platshållare behåller varje rad och kolumn intakt. Båda matriserna förblir 2 × 2, och de tomma cellerna förblir `None` utan att anta nollvärde. De prickade rutorna är redigeringshjälp i PowerPoint.
+
 ### **Redigera en befintlig matris**
 
-Anta att en lektion i linjär algebra börjar med koefficientmatrisen i `matrix.pptx`, sparad av föregående exempel. För nästa övning behåll den första ekvationen, ersätt den andra med två nya ekvationer och revidera variabeluppsättningen. Hämta den befintliga matrisen som en [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) för att behålla koefficienterna som fortfarande gäller.
+Anta att en lektion i linjär algebra startar med koefficientmatrisen i `matrix.pptx`, sparad av exemplet [Lägg till matriser](#add-matrices). För nästa övning, behåll den första ekvationen, ersätt den andra med två nya ekvationer och ändra variabeluppsättningen. Hämta den befintliga matrisen som en [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) för att behålla de koefficienter som fortfarande gäller.
 
-![Ursprunglig två-raders koefficientmatris med posterna 1, x och en tom cell i första raden samt x, 2 och y i den andra](matrix-before-edit.png)
+![Original tvåradig koefficientmatris med posterna 1, x och en tom cell i första raden samt x, 2 och y i andra raden](matrix-before-edit.png)
 
-Rad‑ och kolumnindex startar på noll och refererar till matrisen i dess aktuella skick vid varje anrop. Att infoga en rad före index 1 flyttar den ursprungliga andra raden till index 2. Att infoga efter index 2 lägger sedan till en rad. Att ta bort rad 2 tar bort den ursprungliga andra ekvationen och flyttar den tillagda raden upp en position. Kolumner skiftar på samma sätt.
+Rad‑ och kolumnindex börjar på noll och avser matrisen i dess aktuella tillstånd vid varje anrop. Att infoga en rad före index 1 flyttar den ursprungliga andra raden till index 2. Att infoga efter index 2 lägger sedan till en rad. Att ta bort rad 2 tar bort den ursprungliga andra ekvationen och flyttar den tillagda raden upp en position. Kolumnerna skiftar på samma sätt.
 
 ```py
 import aspose.slides as slides
@@ -359,11 +389,11 @@ with slides.Presentation("matrix.pptx") as presentation:
     presentation.save("updated-matrix.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-[set_column_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_column_alignment/) justerar den första kolumnen åt vänster. [set_columns_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_columns_alignment/) justerar tre på varandra följande kolumner åt höger, med start på index 1. I `updated-matrix.pptx` har matrisen tre ekvationer och fyra variabler. De ursprungliga koefficienterna `1` och `x` i första raden visas nu i den första och tredje kolumnen.
+[set_column_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_column_alignment/) justerar den första kolumnen åt vänster. [set_columns_alignment](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/set_columns_alignment/) justerar tre på varandra följande kolumner åt höger, med start på index 1. I `updated-matrix.pptx` har matrisen tre ekvationer och fyra variabler. De ursprungliga första‑radens koefficienter `1` och `x` visas nu i den första och tredje kolumnen.
 
-![Uppdaterad matris med tre rader som visar raderna 1, 0, x, 0; 12, 1, 0, 0; och 0, 0, 10, 1](matrix-after-edit.png)
+![Uppdaterad tre‑radig matris som visar raderna 1, 0, x, 0; 12, 1, 0, 0; och 0, 0, 10, 1](matrix-after-edit.png)
 
-### **Ställ in rad- och kolumnavstånd för matris**
+### **Ställ in rad‑ och kolumnavstånd för matris**
 
 Exemplet öppnar 2 × 2‑matrisen med bråk i [fraction-matrix.pptx](fraction-matrix.pptx) och sätter en minsta kolumnbredd på 48 punkter, ett kolumnavstånd på 12 punkter och ett radavstånd på 1,5 rader.
 
@@ -385,17 +415,17 @@ with slides.Presentation("fraction-matrix.pptx") as presentation:
     presentation.save("matrix-spacing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-[min_column_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/min_column_width/) sätter den minsta bredden för varje kolumn i twips (20 twips = 1 punkt). [column_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap/) lägger till utrymme mellan intilliggande kolumner. Båda bidrar till avståndet från början av en kolumn till början av nästa.
+[min_column_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/min_column_width/) anger minsta bredd för varje kolumn i twips (20 twips = 1 punkt). [column_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap/) lägger till avstånd mellan intilliggande kolumner. Båda bidrar till avståndet från början av en kolumn till början av nästa.
 
-[column_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap_rule/) och [row_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap_rule/) väljer [MathSpacingRules](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathspacingrules/)‑värdet för respektive riktning. Med `EXACTLY` mäts båda avståndsvärdena i twips. Med `MULTIPLE` motsvarar varje enhet av `column_gap` 0,5 em och varje enhet av [row_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap/) en halv rad. De andra kolumnavståndsreglerna ignorerar `column_gap`.
+[column_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/column_gap_rule/) och [row_gap_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap_rule/) väljer [MathSpacingRules](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathspacingrules/)‑värde för respektive riktning. Med `EXACTLY` mäts båda avståndsvärdena i twips. Med `MULTIPLE` motsvarar varje enhet av `column_gap` 0,5 em, och varje enhet av [row_gap](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/row_gap/) en halv rad. De andra kolumnavståndsreglerna ignorerar `column_gap`.
 
-Dessa inställningar gäller inom matrisen. Avstånd för stycke styr den omgivande textlayouten. För rader i en ekvationsarray, se [Configure Row Spacing](#configure-row-spacing).
+Dessa inställningar gäller inom matrisen. Styckeavstånd styr den omgivande textlayouten. För rader i en ekvationsarray, se [Konfigurera radavstånd](#configure-row-spacing).
 
 ## **Lägg till ekvationsarrayer**
 
 Använd [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) när du behöver justerade ekvationer eller en vertikal stapel av uttryck.
 
-![En vertikal matematikarray med x ovanför y](powerpoint-math-equations_11.png)
+![En vertikal mattearray med x ovanför y](powerpoint-math-equations_11.png)
 
 ```py
 import aspose.slides as slides
@@ -420,9 +450,9 @@ with slides.Presentation() as presentation:
 
 ### **Justera en array med omgivande element**
 
-[MathArray.base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/) styr den vertikala justeringen av en array i förhållande till de matematiska elementen bredvid den. Exemplet nedan jämför justering med den första raden, mitten av arrayen och den sista raden.
+[MathArray.base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/) styr den vertikala justeringen av en array relativt de matematiska elementen bredvid den. Exemplet nedan jämför justering med den första raden, mitten av arrayen och den sista raden.
 
-Följande exempel skapar tre identiska arrayer, var och en med tre rader och de omgivande elementen `A=` och `=B`. All matematisk text använder Cambria Math 24 punkter. Endast arrayens justering ändras.
+Följande exempel skapar tre identiska arrayer, vardera med tre rader och de intilliggande elementen `A=` och `=B`. All matematisk text använder Cambria Math i 24 punkter. Endast array‑justeringen förändras.
 
 ```py
 import aspose.slides as slides
@@ -468,17 +498,17 @@ with slides.Presentation() as presentation:
     presentation.save("equation-array-alignment.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Jämförelsen visar den sparade presentationen i PowerPoint. Lägg märke till positionen för `A=` och `=B` bredvid varje array.
+Jämförelsen visar den sparade presentationen i PowerPoint. Lägg märke till placeringen av `A=` och `=B` bredvid varje array.
 
-![Ekvationsarrayer i PowerPoint med över-, mitten- och nedjustering och identiska grannämnen](equation-array-alignment.png)
+![Ekvationsarrayer i PowerPoint med Top, Center och Bottom‑justering och identiska intilliggande element](equation-array-alignment.png)
 
 ### **Konfigurera radavstånd**
 
-[row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) väljer avståndsregeln för rader inom arrayen. [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/) ger ett numeriskt värde för en explicit regel och ignoreras av förinställda regler.
+[row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) väljer avståndsregel för rader inom arrayen. [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/) anger ett numeriskt värde för en explicit avståndsregel och ignoreras av förinställda regler.
 
-För exakt avstånd mäts värdet i punkter. För proportionellt avstånd mäts det i halvrader: värdet `3` i exemplet betyder 1,5 rad. Ställ in båda egenskaperna när du anger ett explicit värde; att bara ändra det numeriska värdet väljer inte en avståndsregel.
+För exakt avstånd mäts värdet i punkter. För proportionellt avstånd mäts det i halvrader: värdet `3` i exemplet motsvarar 1,5 rad. Sätt båda egenskaperna när du specificerar ett explicit värde; att bara ändra det numeriska värdet väljer inte en avståndsregel.
 
-Exemplet nedan sparar fem presentationer med samma ekvationer, justering och teckensnitt. De första tre använder förinställningar; de sista två visar explicita värden.
+Exemplet nedan sparar fem presentationer med samma ekvationer, justering och teckensnitt. De första tre använder förinställningar; de två sista visar explicita värden.
 
 ```py
 import aspose.slides as slides
@@ -523,13 +553,13 @@ for rule, spacing in settings:
         presentation.save(file_name, slides.export.SaveFormat.PPTX)
 ```
 
-Arrayradavstånd är separerat från styckeavstånd. [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) och [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) lägger till utrymme runt det omgivande stycket, inte mellan arrayrader. På samma sätt positionerar [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) hela matematikstycket horisontellt; det ersätter inte arrayens vertikala justeringsinställning.
+Array‑radavstånd är separat från styckeavstånd. [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) och [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) lägger till avstånd runt det omgivande stycket, inte mellan array‑rader. På samma sätt placerar [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) hela matte‑stycket horisontellt; den ersätter inte arrayens vertikala justeringsinställning.
 
 ## **Lägg till trigonometriska funktioner**
 
 Använd [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) när argumentet är det aktuella elementet och funktionsnamnet är känt.
 
-![Den trigonometriska funktionen cos tillämpad på 2x](powerpoint-math-equations_6.png)
+![Den trigonometriska funktionen cos applicerad på 2x](powerpoint-math-equations_6.png)
 
 ```py
 import aspose.slides as slides
@@ -550,11 +580,11 @@ with slides.Presentation() as presentation:
     presentation.save("trigonometric-function.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Lägg till index och exponenter**
+## **Lägg till nedsänkningar och upphöjningar**
 
-Använd hjälparfunktionerna för index och exponenter för indeks och potenser. När indexen måste visas på vänster sida av basen, använd [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/).
+Använd hjälparfunktionerna för nedsänkning och upphöjning för index och potenser. När indexen måste visas på vänster sida av basen, använd [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/).
 
-![En stor bokstav Y med vänstersidigt index 1 och exponent n](powerpoint-math-equations_9.png)
+![Ett versalt Y med vänstersides‑nedsänkning 1 och upphöjning n](powerpoint-math-equations_9.png)
 
 ```py
 import aspose.slides as slides
@@ -573,11 +603,11 @@ with slides.Presentation() as presentation:
     presentation.save("subscript-superscript.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Justera högra index och exponenter**
+### **Justera högra nedsänkningar och upphöjningar**
 
-När båda script tillhör samma bas, använd [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/). Dess [align_scripts](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/align_scripts/)‑egenskap styr deras horisontella positioner: `False` (standard) låter dem följa basens kontur, medan `True` justerar scripten horisontellt med varandra.
+När båda skripten hör till samma bas, använd [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/). Dess egenskap [align_scripts](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathrightsubsuperscriptelement/align_scripts/) styr deras horisontella positioner: `False` (standard) låter dem följa basens kontur, medan `True` justerar skripten horisontellt med varandra.
 
-Exemplet placerar två kopior av samma redigerbara uttryck sida vid sida. Båda använder matematiskt kursivt f (U+1D453), ett underindex 1, ett överindex 2 och Cambria Math 72 punkter. Den sluttande basen gör skillnaden synlig i PowerPoint. Installera Cambria Math innan du kör exemplet.
+Detta exempel placerar två kopior av samma redigerbara uttryck sida vid sida. Båda använder matematiskt kursivt f (U+1D453), en nedsänkt 1, en upphöjd 2 och Cambria Math i 72 punkter. Den lutande basen gör skillnaden synlig i PowerPoint. Installera Cambria Math innan du kör exemplet.
 
 ```py
 import aspose.slides as slides
@@ -611,13 +641,13 @@ with slides.Presentation() as presentation:
 
 ![Två redigerbara uttryck i PowerPoint med align_scripts satt till False till vänster och True till höger](aligned-scripts.png)
 
-På vänster sida startar underindexet längre åt vänster än överindexet och följer basens kontur. På höger sida är de två scripten horisontellt justerade med varandra.
+Till vänster startar den nedsänkta skriptet längre till vänster än den upphöjda, enligt basens kontur. Till höger är de två skripten horisontellt justerade med varandra.
 
 ## **Lägg till avgränsare**
 
-Använd [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) för att omsluta ett uttryck med avgränsare. Du kan också sätta ett separator‑tecken för avgränsningsuttryck som innehåller flera element.
+Använd [enclose](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/enclose/) för att sätta ett uttryck inom avgränsare. Du kan också sätta ett avgränsartecken för uttryck som innehåller flera element.
 
-![Ett avgränsningsexprssion som innehåller x, y och z separerade med vertikala streck](powerpoint-math-equations_13.png)
+![Ett avgränsningsuttryck som innehåller x, y och z separerade med vertikala staplar](powerpoint-math-equations_13.png)
 
 ```py
 import aspose.slides as slides
@@ -644,7 +674,7 @@ with slides.Presentation() as presentation:
 
 ### **Storlek och justering av avgränsare**
 
-Sätt [grow_to_match_operand_height](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/grow_to_match_operand_height/) till `True` för att låta parenteserna växa runt en hög operand, eller till `False` för att hålla dem i normal storlek. [delimiter_shape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/delimiter_shape/) tar ett av två [MathDelimiterShape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimitershape/)-värden. `CENTERED` centrerar parenteserna på matematikaxeln, som går genom mittpunkten av likhetstecknet. `MATCH` justerar dem efter det omslutna innehållet. Båda inställningarna påverkar endast avgränsarna. Uttrycket inuti förblir detsamma.
+Sätt [grow_to_match_operand_height](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/grow_to_match_operand_height/) till `True` för att låta parenteserna växa runt en hög operand, eller till `False` för att hålla dem i normal storlek. [delimiter_shape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimiter/delimiter_shape/) tar ett av två [MathDelimiterShape](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathdelimitershape/)-värden. `CENTERED` centrerar parenteserna på matematikaxeln, som går genom mitten av likhetstecknet. `MATCH` justerar dem med det omgivna innehållet. Båda inställningarna påverkar endast avgränsarna. Uttrycket innanför förblir oförändrat.
 
 Exemplet placerar ett bråk i exponenten till `x` så att uttrycket sträcker sig längre ovanför baslinjen än under den. Alla fyra ekvationer använder samma parenteser och teckensnitt.
 
@@ -677,15 +707,15 @@ with slides.Presentation() as presentation:
     presentation.save("delimiter-sizing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-I PowerPoint, jämför raderna för att se effekten av tillväxt. På översta raden växer parenteserna för att omfatta exponenten och ser likadana ut för båda formerna. På nedersta raden är tillväxt avstängd. De mindre parenteserna till vänster (`CENTERED`) är i linje med likhetstecknet, medan de till höger (`MATCH`) sitter högre kring uttrycket.
+I PowerPoint, jämför raderna för att se effekten av tillväxt. I den översta raden växer parenteserna för att omfatta exponenten och ser lika ut för båda formerna. I den nedersta raden är tillväxt avstängd. De mindre parenteserna till vänster (`CENTERED`) linjerar med likhetstecknet, medan de på höger (`MATCH`) sitter högre runt uttrycket.
 
-![Fyra ekvationer i PowerPoint med avgränsartillväxt påslagen ovanför och avstängd nedanför, samt Centered till vänster och Match till höger](delimiter-sizing.png)
+![Fyra ekvationer i PowerPoint med avgränsningstillväxt påslagen ovan och avstängd nedan, och Centered till vänster och Match till höger](delimiter-sizing.png)
 
 ## **Lägg till en ramruta**
 
-Anropa [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) på ett bråk för att rama in hela uttrycket. Den returnerade [MathBorderBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/) visar alla fyra sidor som standard. Använd [hide_top](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_top/), [hide_bottom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_bottom/), [hide_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_left/) och [hide_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_right/) för att ta bort enskilda sidor.
+Anropa [to_border_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_border_box/) på ett bråk för att rama in hela uttrycket. Den returnerade [MathBorderBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/) visar som standard alla fyra sidor. Använd [hide_top](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_top/), [hide_bottom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_bottom/), [hide_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_left/) och [hide_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/hide_right/) för att ta bort enskilda sidor.
 
-Exemplet placerar sex kopior av samma bråk på en bild. För att visa avbokning, dölj alla fyra sidor och sätt [strikethrough_bottom_left_to_top_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_bottom_left_to_top_right/) för en stigande diagonal (↗) eller [strikethrough_top_left_to_bottom_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_top_left_to_bottom_right/) för en fallande diagonal (↘). Du kan också använda [strikethrough_horizontal](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_horizontal/) eller [strikethrough_vertical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_vertical/) med vilken kombination av synliga sidor som helst.
+Exemplet placerar sex kopior av samma bråk på en bild. För att visa avbokning, dölj alla fyra sidor och sätt [strikethrough_bottom_left_to_top_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_bottom_left_to_top_right/) för en stigande diagonal (↗) eller [strikethrough_top_left_to_bottom_right](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_top_left_to_bottom_right/) för en fallande diagonal (↘). Du kan också använda [strikethrough_horizontal](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_horizontal/) eller [strikethrough_vertical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathborderbox/strikethrough_vertical/) med valfri kombination av synliga sidor.
 
 ```py
 import aspose.slides as slides
@@ -722,22 +752,24 @@ with slides.Presentation() as presentation:
     presentation.save("border-box.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-![Sex redigerbara bråk i PowerPoint. Övre raden: full ram, botten- och vänstersidor, stigande diagonal. Nedre raden: fallande diagonal, horisontell genomstrykning, vertikal genomstrykning med full ram.](border-box-fractions.png)
+![Sex redigerbara bråk i PowerPoint. Översta raden: full ram, botten‑ och vänstersida, stigande diagonal. Nedre raden: fallande diagonal, horisontell streckning, vertikal streckning med full ram](border-box-fractions.png)
 
-På detta bråk överlappar den horisontella strecket bråkstrecket. Den vertikala strecket går igenom både täljaren och nämnaren medan den omgivande ramen förblir synlig. Dessa linjer dekorerar hela uttrycket. Vanlig textgenomstrykning gäller tecken i ett textsegment. Efter att ha öppnat presentationen igen i PowerPoint kan du fortfarande redigera täljare och nämnare separat.
+På detta bråk överlappar den horisontella streckningen bråklinjen. Den vertikala streckningen korsar både täljaren och nämnaren medan den omgivande ramen förblir synlig. Dessa linjer dekorerar hela uttrycket. Vanlig text‑streckning gäller tecken i ett textsegment. Efter att ha öppnat om presentationen i PowerPoint kan du fortfarande redigera täljaren och nämnaren oberoende.
 
-## **Styr synlighet och layout med Phantom‑element**
+## **Styr synlighet och layout med phantom‑element**
 
 Omslut ett uttryck i [MathPhantom](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/) för att kontrollera dess synlighet och det utrymme det bidrar med till en ekvation oberoende. Dess egenskaper styr följande:
 
 | Property | Effect |
 | --- | --- |
-| [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) | Sätt till `False` för att dölja uttrycket. Dess dimensioner bidrar fortfarande till layouten om inte motsvarande egenskaper nedan är `True`. |
+| [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) | Sätt till `False` för att dölja uttrycket. Dess dimensioner bidrar fortfarande till layouten såvida inte motsvarande egenskaper nedan är `True`. |
 | [zero_width](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_width/) | Behandla uttryckets horisontella bredd som noll, så att intilliggande element kan komma närmare varandra. |
-| [zero_asc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_asc/) | Behandla dess höjd ovanför baslinjen som noll. Detta kan minska utrymmet reserverat ovanför intilliggande element. |
+| [zero_asc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_asc/) | Behandla dess höjd över baslinjen som noll. Detta kan minska utrymmet ovanför intilliggande element. |
 | [zero_desc](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/zero_desc/) | Behandla dess djup under baslinjen som noll. Detta kan föra en bråklinje eller annat innehåll under uttrycket närmare sina grannar. |
 
-Baslinjen är referenslinjen som vanliga matematiska tecken vilar på. Att dölja innehåll tar inte bort dess dimensioner, och att behandla en dimension som noll tar inte bort uttrycket. Det underliggande uttrycket finns fortfarande tillgängligt via [base](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/base/). Sätt [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) tillbaka till `True` för att visa det igen; dimensioninställningarna förblir oförändrade.
+Baslinjen är referenslinjen som vanliga matematiska bokstäver vilar på. Att dölja innehåll tar inte bort dess dimensioner, och att behandla en dimension som noll tar inte bort uttrycket. Det underliggande uttrycket förblir tillgängligt via [base](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/base/). Sätt [show](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathphantom/show/) tillbaka till `True` för att visa det igen; dimensionseinställningarna förblir oförändrade.
+
+Exemplet nedan skapar fem sid‑vid‑sid‑varianter: ett synligt bråk, ett dolt bråk som reserverar utrymme, och tre dolda bråk med en dimension behandlad som noll. Varje variant använder samma omgivande uttryck och Cambria Math i 24 punkter. Alla ekvationsformer har samma övre position, markerad av den grå guiden. Att placera phantom‑elementet i täljaren för ett yttre bråk gör de vertikala layoutförändringarna lättare att se.
 
 ```py
 import aspose.slides as slides
@@ -796,12 +828,11 @@ with slides.Presentation() as presentation:
 
 ![Fem ekvationer i PowerPoint som jämför ett synligt bråk, ett dolt bråk som reserverar utrymme, och dolda bråk med ZeroWidth, ZeroAsc eller ZeroDesc aktiverade](math-phantom.png)
 
-
 ## **Gruppera termer**
 
-Använd [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) för att placera ett gruppera tecken ovanför eller under ett uttryck. Lägg till en gräns för att märka de grupperade termerna.
+Använd [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) för att placera ett grupperingstecken ovanför eller under ett uttryck. Lägg till en gräns för att märka de grupperade termerna.
 
-![Uttrycket x plus y grupperat med etiketten någon text nedanför](powerpoint-math-equations_15.png)
+![Uttrycket x + y grupperat med etiketten någon text under](powerpoint-math-equations_15.png)
 
 ```py
 import aspose.slides as slides
@@ -824,11 +855,11 @@ with slides.Presentation() as presentation:
     presentation.save("grouped-terms.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Formatera matematikelement**
+## **Formatera matte‑element**
 
-Använd formateringshjälpare endast där de klargör formeln. Till exempel, [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) placerar ett streck ovanför ett matematikelement.
+Använd formateringshjälpare bara där de klargör formeln. Till exempel placerar [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) en linje över ett matte‑element.
 
-![Ett matematiskt uttryck ABC med en overbar](powerpoint-math-equations_14.png)
+![Ett matte‑uttryck ABC med en överlinje](powerpoint-math-equations_14.png)
 
 ```py
 import aspose.slides as slides
@@ -849,9 +880,9 @@ with slides.Presentation() as presentation:
 
 ### **Använd ett symbolteckensnitt i en ekvation**
 
-För att infoga en Wingdings‑pil mellan två operander, skapa ett separat [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/)‑element för pilen. Sätt dess [symbol_font](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/symbol_font/) via [MathematicalText.format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/). Detta ger endast pilen Wingdings‑teckensnittet och bevarar formateringen för båda operanderna.
+För att infoga en Wingdings‑pil mellan två operander, skapa ett separat [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/)‑element för pilen. Sätt dess [symbol_font](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/symbol_font/) via [MathematicalText.format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/). Detta ger bara pilen Wingdings‑teckensnittet och bevarar formateringen för båda operanderna.
 
-Välj teckenkod och symbolteckensnitt tillsammans. Wingdings visar `U+F0E0` som en högerpil. Ett annat teckensnitt kan visa en annan glyf på samma kodpunkt eller sakna en glyf helt.
+Välj teckenkod och symbolteckensnitt tillsammans. Wingdings visar `U+F0E0` som en högerpil. Ett annat teckensnitt kan visa en annan glyf för samma kodpunkt eller sakna en glyf helt.
 
 ```py
 import aspose.slides as slides
@@ -877,17 +908,17 @@ with slides.Presentation() as presentation:
     presentation.save("symbol-font-arrow.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-PowerPoint visar den sparade ekvationen som nedan. Alla tre element förblir redigerbara.
+PowerPoint visar den sparade ekvationen som visas nedan. Alla tre element förblir redigerbara.
 
-![Redigerbar ekvation med en Wingdings-högerpil mellan A och B](symbol-font-arrow.png)
+![Redigerbar ekvation med en Wingdings‑högerpil mellan A och B](symbol-font-arrow.png)
 
-[LoadOptions.default_symbol_font](https://reference.aspose.com/slides/python-net/aspose.slides/loadoptions/default_symbol_font/) konfigurerar standard‑symbolteckensnittet när en presentation läses in. Att tilldela ett symbolteckensnitt till ett enskilt element bäddar inte in teckensnittet i presentationen. Wingdings måste finnas tillgängligt i renderingsmiljön.
+[LoadOptions.default_symbol_font](https://reference.aspose.com/slides/python-net/aspose.slides/loadoptions/default_symbol_font/) konfigurerar standardsymbolteckensnittet vid inläsning av en presentation. Att tilldela ett symbolteckensnitt till ett enskilt element bäddar inte in teckensnittet i presentationen. Wingdings måste finnas tillgängligt i renderingsmiljön.
 
 ### **Formatera text i en befintlig ekvation**
 
-För att formatera text i hela en befintlig ekvation, gå igenom varje math‑blocks elementträd. [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) returnerar bara de omedelbara barnen, så anropa den rekursivt för att nå text i bråk, script, radikaler och annan nästlad struktur. Kontrollera både det aktuella elementet och dess barn för att inkludera start‑elementet när det är [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/).
+För att formatera text genom hela en befintlig ekvation, traversera varje matteblocks elementträd. [MathElementBase.get_children](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/get_children/) returnerar endast omedelbara barn, så anropa den rekursivt för att nå text inuti bråk, skript, radikaler och andra nästlade strukturer. Kontrollera både det aktuella elementet och dess barn för att inkludera start‑elementet när det är [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/).
 
-Detta exempel förutsätter att `input.pptx` innehåller en ekvation såsom `z = xᵢ / ∛y`, med ett bråk som innehåller ett underindex i täljaren och en radikal i nämnaren. Att bara bearbeta blockens toppnivåelement skulle missa texten i bråket. Exemplet hittar matematiska portioner i bildtextrutor, får deras block via [MathPortion.math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), och sätter [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) till 28 punkter genom varje text‑elements [format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/)-egenskap.
+Detta exempel förutsätter att `input.pptx` innehåller en ekvation såsom `z = xᵢ / ∛y`, med ett bråk som innehåller en nedsänkning i täljaren och en radikal i nämnaren. Att bara bearbeta blockens top‑nivåelement skulle missa texten i bråket. Exemplet hittar matematiska delar i bildens textramar, hämtar deras block via [MathPortion.math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), och sätter [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) till 28 punkter genom varje text‑elements [format](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/format/)-egenskap.
 
 ```py
 import aspose.slides as slides
@@ -921,16 +952,16 @@ Den sparade presentationen innehåller den uppdaterade textformateringen på var
 
 ## **Snabbreferens**
 
-| Uppgift | Huvud‑API |
+| Task | Main API |
 | --- | --- |
-| Skapa matematiktext | [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) |
+| Skapa mattetext | [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) |
 | Kombinera element | [MathElementBase.join](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/join/) |
 | Skapa bråk | [MathElementBase.divide](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/divide/) |
-| Lägg till exponent eller index | [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/), [set_subscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_subscript/) |
+| Lägg till upphöjning eller nedsänkning | [set_superscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_superscript/), [set_subscript](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_subscript/) |
 | Lägg till funktioner | [function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/function/), [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) |
 | Lägg till radikaler | [radical](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/radical/) |
 | Lägg till gränser | [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/), [set_upper_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_upper_limit/) |
-| Lägg till script på vänster sida | [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) |
+| Lägg till skript på vänster sida | [set_sub_superscript_on_the_left](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_sub_superscript_on_the_left/) |
 | Lägg till summor och integraler | [nary](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/nary/), [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) |
 | Lägg till matriser | [MathMatrix](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathmatrix/) |
 | Lägg till ekvationsarrayer | [to_math_array](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_math_array/) |
@@ -942,7 +973,7 @@ Den sparade presentationen innehåller den uppdaterade textformateringen på var
 
 **Kan jag redigera en befintlig PowerPoint‑ekvation?**
 
-Ja. Öppna presentationen, hitta formen som innehåller en [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), hämta dess [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), och uppdatera math‑blocken i det stycket.
+Ja. Öppna presentationen, hitta formen som innehåller en [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), hämta dess [math_paragraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/math_paragraph/), och uppdatera matteblocket i det stycket.
 
 **Sparas ekvationer som redigerbar PowerPoint‑matematik?**
 
@@ -950,4 +981,4 @@ Ja. När du sparar till PPTX skriver Aspose.Slides ekvationen som redigerbart Of
 
 **Kan jag exportera ekvationer till LaTeX?**
 
-Ja. Hämta ekvationens [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) från dess [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), och anropa [MathParagraph.to_latex](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/to_latex/) för att exportera den direkt. För ett komplett exempel, se [Exportera matematiska ekvationer från presentationer i Python via .NET](/slides/sv/python-net/exporting-math-equations/#export-math-equations-to-latex).
+Ja. Hämta ekvationens [MathParagraph](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/) från dess [MathPortion](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathportion/), och anropa [MathParagraph.to_latex](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/to_latex/) för att exportera den direkt. För ett komplett exempel, se [Export Math Equations from Presentations in Python via .NET](/slides/sv/python-net/exporting-math-equations/#export-math-equations-to-latex).

@@ -1,49 +1,47 @@
 ---
-title: PowerPoint Sunumlarına Java’da Matematik Denklemleri Ekleme
+title: Java'da PowerPoint Sunumlarına Matematik Denklemleri Ekleme
 linktitle: PowerPoint Matematik Denklemleri
 type: docs
 weight: 80
 url: /tr/java/powerpoint-math-equations/
 keywords:
 - matematik denklemi
-- matematik sembolü
+- matematik simgesi
 - matematik formülü
 - matematik metni
 - matematik denklemi ekle
-- matematik sembolü ekle
+- matematik simgesi ekle
 - matematik formülü ekle
 - matematik metni ekle
 - PowerPoint
 - sunum
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java ile PowerPoint PPT ve PPTX dosyalarına matematik denklemleri ekleyin ve düzenleyin; OMML desteği, biçimlendirme kontrolleri ve anlaşılır Java kod örnekleri sunar."
+description: "Aspose.Slides for Java ile PowerPoint PPT ve PPTX dosyalarına matematik denklemleri ekleyin ve düzenleyin; OMML desteği, biçimlendirme kontrolleri ve net Java kod örnekleri sunar."
 ---
 ## **Genel Bakış**
 
-PowerPoint, denklemleri Office Math Markup Language (OMML) olarak saklar. Aspose.Slides for Java ile aynı türde matematik içeriğini programlı olarak oluşturabilirsiniz: kesirler, kökler, fonksiyonlar, limitler, N‑ary operatörler, matrisler, diziler ve biçimlendirilmiş matematik blokları.
+PowerPoint, denklemleri Office Math Markup Language (OMML) olarak depolar. Aspose.Slides for Java ile aynı tipte matematik içeriğini programlı olarak oluşturabilirsiniz: kesirler, kökler, işlevler, limitler, N-li operatörler, matrisler, diziler ve biçimlendirilmiş matematik blokları.
 
-PowerPoint’te kullanıcılar genellikle **Ekle > Denklem** menüsünden denklemler ekler:
+PowerPoint'ta kullanıcılar genellikle **Insert > Equation** üzerinden denklemler ekler:
 
-![PowerPoint Ekle sekmesinde Denklem komutu seçili](powerpoint-math-equations_1.png)
+![PowerPoint Ekle sekmesinde Denklemler komutu seçili](powerpoint-math-equations_1.png)
 
-Sonuç, slaytta düzenlenebilir bir matematik metnidir:
+![Düzenlenebilir bir matematik denklemi içeren bir PowerPoint slaytı](powerpoint-math-equations_2.png)
 
-![Düzenlenebilir bir matematik denklemi içeren bir PowerPoint slaydı](powerpoint-math-equations_2.png)
+Aspose.Slides bu matematik metnini üç ana nesne aracılığıyla oluşturur:
 
-Aspose.Slides bu matematik metnini üç temel nesne üzerinden oluşturur:
+- Matematik şekli, [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) ile oluşturulur ve denklemi içerir.
+- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) şekil metin çerçevesi içinde matematik içeriğini depolar.
+- [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) bir veya daha fazla [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/) nesnesi içerir.
 
-- `[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-)` ile oluşturulan bir matematik şekli, denklemi içerir.
-- `[MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/)` şeklin metin çerçevesi içinde matematik içeriğini depolar.
-- `[MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/)` bir veya daha fazla `[MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/)` nesnesi içerir.
+Aşağıdaki çoğu örnek, kodu kısa ve okunabilir tutmak için [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) ve [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) nesnelerinin akıcı yöntemlerini kullanır.
 
-Aşağıdaki çoğu örnek, kodu kısa ve okunabilir tutmak için `[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)` ve `[IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/)`’den gelen akıcı yöntemleri kullanır.
-
-MathML dışa aktarım senaryoları için **[Export Math Equations from Presentations in Java](/slides/tr/java/exporting-math-equations/)** bölümüne bakın.
+MathML dışa aktarma senaryoları için, [Sunumlardan Matematik Denklemlerinin Dışa Aktarımı (Java)](/slides/tr/java/exporting-math-equations/) bölümüne bakın.
 
 ## **Bir Denklem Oluşturma**
 
-Bu örnek, bir matematik şekli oluşturmak için `[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-)` kullanır ve Pisagor teoremini ekler:
+Bu örnek, bir matematik şekli oluşturmak için [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) kullanır ve Pisagor teoremini ekler:
 
 ![c² = a² + b² denklemi](powerpoint-math-equations_3.png)
 
@@ -73,15 +71,13 @@ try {
 }
 ```
 
-{{% alert color="info" title="Not" %}}
-
-`[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-)` zaten bir matematik paragrafı içeren bir şekil oluşturur. İlk `[MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/)`’a erişin, `[getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--)`’ı çağırın ve ona matematik blokları veya matematik öğeleri ekleyin.
-
+{{% alert color="info" title="Note" %}}
+[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) zaten bir matematik paragrafı içeren bir şekil oluşturur. İlk [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) öğesine erişin, [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) yöntemini çağırın ve ona matematik blokları ya da öğeleri ekleyin.
 {{% /alert %}}
 
 ### **Matematik Bloklarını Birleştirme**
 
-Bir denklemin parçaları bağımsız olarak `[IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/)` nesneleri olarak oluşturulduğunda, bunları birleştirmek için `[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-)` kullanın. Örnekte, sol blokta `c² =` ve sağ blokta `a² + b²` oluşturulur. `[setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-)` üç üssün tamamını düzenlenebilir matematik üst simgeleri olarak oluşturur.
+Bir denklemin parçaları bağımsız olarak [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) nesneleri olarak oluşturulduğunda, bunları birleştirmek için [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) kullanın. Örnekte sol blokta `c² =` ve sağ blokta `a² + b²` oluşturulur. [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) üç güç için düzenlenebilir matematik üst simgeleri oluşturur.
 
 ```java
 import com.aspose.slides.*;
@@ -112,15 +108,15 @@ try {
 }
 ```
 
-`[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-)` `leftBlock`’u kendisi olarak döndürür; artık her iki parçayı sırayla içerir ve `rightBlock` boş kalır. Birleştirilmiş bloğu `[IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/)`’a sadece bir kez ekleyin. `equation.pptx` yeniden açıldığında paragraf, `c² = a² + b²` ifadesini tek bir blokta tutar ve üç üs de matematik üst simgesi olarak korunur.
+[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) `leftBlock` nesnesini kendisi olarak döndürür; artık iki parçayı sırayla içinde tutar ve `rightBlock` boş kalır. Birleştirilmiş bloğu yalnızca bir kez [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) içine ekleyin. `equation.pptx` dosyasını yeniden açtığınızda paragraf, `c² = a² + b²` ifadesini temsil eden tek bir blok içerir; üç güç de matematik üst simgesi olarak korunur.
 
-`[add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-)` metodunu `leftBlock.add(rightBlock)` şeklinde çağırmak, bir bloğu doğrudan diğerinin içine yerleştirmeye çalışır ve `InvalidOperationException` hatası fırlatır.
+[add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) yöntemini `leftBlock.add(rightBlock)` şeklinde kullanmak, bir bloğu doğrudan diğerinin içine yerleştirmeye çalışır ve `InvalidOperationException` hatası fırlatır.
 
 ## **Kesir Ekleme**
 
-Kesir oluşturmak için `[divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-)` kullanın. Kesir stilini `[MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/)` ile seçebilirsiniz.
+Bir kesir oluşturmak için [divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) kullanın. Kesir stilini [MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/) ile seçebilirsiniz.
 
-![x’in bir bölümü olduğu bir eğik kesir](powerpoint-math-equations_4.png)
+![x'e bölünmüş bir kesiri gösteren eğik bir matematik kesiri](powerpoint-math-equations_4.png)
 
 ```java
 import com.aspose.slides.*;
@@ -144,7 +140,7 @@ try {
 }
 ```
 
-Üst üste bir kesir için `[MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar)` kullanın:
+Yığılmış bir kesir için, [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar) kullanın:
 
 ```java
 import com.aspose.slides.*;
@@ -154,9 +150,9 @@ IMathFraction stackedFraction = new MathematicalText("x + 1").divide("y - 1", Ma
 
 ## **Kökler Ekleme**
 
-Karekök, küpkök veya diğer kökleri oluşturmak için `[radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-)` kullanın. Geçerli öğe temel, argüman ise derecedir.
+[radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) kullanarak karekök, küpkök veya diğer kökleri oluşturabilirsiniz. Geçerli öğe taban olur, argüman ise derece olur.
 
-![x altında radikal işareti bulunan n‑inci kök ifadesi](powerpoint-math-equations_5.png)
+![Kök işareti altında x bulunan n’inci kök ifadesi](powerpoint-math-equations_5.png)
 
 ```java
 import com.aspose.slides.*;
@@ -180,11 +176,11 @@ try {
 }
 ```
 
-### **Karekök Derecesini Görüntüleme veya Gizleme**
+### **Kare Kökün Derecesini Gösterme veya Gizleme**
 
-Karekökte açıkça “2” gösterilebilir veya geleneksel √x notasyonu kullanılabilir. `[IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/)`’ın `[setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-)` yöntemi hangi biçimin görüneceğini kontrol eder. Her iki biçim de derecesi 2 ve radikandı x’i düzenlenebilir denklemde tutar.
+Bir karekök, açık bir 2 gösterebilir ya da geleneksel √x gösterimini kullanabilir. [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) içindeki [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) yöntemi hangi biçimin görüneceğini kontrol eder. Her iki biçim de derece 2 ve radikand x’i düzenlenebilir denklemde tutar.
 
-![Solda derecesi gösterilen, sağda gizlenmiş aynı kareköklü ifade](square-root-degree.png)
+![Sol tarafta derecesi görünür, sağ tarafta gizli aynı karekök](square-root-degree.png)
 
 Örnek aynı karekökü iki kez kaydeder. `visible-degree.pptx` dosyasında 2 görünür, `hidden-degree.pptx` dosyasında gizlidir.
 
@@ -213,9 +209,9 @@ try {
 
 ## **Fonksiyonlar ve Limitler Ekleme**
 
-`sin(x)`, `log(x)` gibi fonksiyonlar için `[asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-)` veya `[function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-)` kullanın. Limitler için `lim` öğesini bir `[MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/)` içine koyun veya `[setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-)` kullanın.
+[asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) veya [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) kullanarak `sin(x)`, `log(x)` gibi fonksiyonlar ya da özel fonksiyon adları ekleyebilirsiniz. Limitler için, bir [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) içine `lim` koyun ya da [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-) kullanın.
 
-![x’in limit değeri ∞’ye yaklaşırken gösteren limit ifadesi](powerpoint-math-equations_8.png)
+![x'in sonsuza giderken limiti](powerpoint-math-equations_8.png)
 
 ```java
 import com.aspose.slides.*;
@@ -240,7 +236,7 @@ try {
 }
 ```
 
-Özel bir fonksiyon adı için, fonksiyon adını geçerli öğe yapın ve argümanıyla birlikte `[function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-)` çağırın:
+Özel bir fonksiyon adı için, fonksiyon adını geçerli öğe yapın ve argümanıyla birlikte [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) metodunu çağırın:
 
 ```java
 import com.aspose.slides.*;
@@ -248,11 +244,11 @@ import com.aspose.slides.*;
 IMathFunction customFunction = new MathematicalText("f").function("x + 1");
 ```
 
-## **N‑ary Operatörler ve İntegraller Ekleme**
+## **N-ary Operatörler ve İntegraller Ekleme**
 
-Toplamalar, birleşimler, kesişimler ve diğer büyük operatörler için `[nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)` kullanın. İntegraller için `[integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)` kullanın. Her iki yöntem de alt ve üst limitler ayarlamayı sağlar.
+Toplamalar, birleşimler, kesişimler ve diğer büyük operatörler için [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) kullanın. İntegraller için [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) kullanın. Her iki yöntem de alt ve üst limitleri ayarlamanıza olanak tanır.
 
-![Alt ve üst limitli bir toplam ifadesi](powerpoint-math-equations_7.png)
+![Alt ve üst limitli bir toplam](powerpoint-math-equations_7.png)
 
 ```java
 import com.aspose.slides.*;
@@ -279,9 +275,9 @@ try {
 }
 ```
 
-N‑ary operatörler, isteğe bağlı limitli büyük operatörler içindir. `+`, `-`, `=` gibi basit operatörler genellikle `[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)` ile eklenir ve ifadeye katılır.
+N-ary operatörler, isteğe bağlı limitleri olan büyük operatörler içindir. `+`, `-` ve `=` gibi basit operatörler genellikle [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) ile eklenir ve ifadeye katılır.
 
-Bir integral için `[integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)` kullanın:
+İntegral örneği için [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) kullanın:
 
 ```java
 import com.aspose.slides.*;
@@ -292,9 +288,9 @@ IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0"
 
 ## **Birleşik Operatör Oluşturma**
 
-`==` operatörünü iki operand arasında tek bir operatör olarak kullanmak için, iki eşittir işaretini içeren `[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)` üzerinde `[toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--)` çağırın. Ortaya çıkan `[IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/)` üzerinde `[setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-)`’ı `true` yapın; grup artık bir matematik operatörü gibi davranır. Varsayılan değer `false`’tur.
+İki işlenen arasında tek bir operatör olarak `==` kullanmak için, iki eşittir işaretini içeren [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) üzerine [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) çağırın. Ortaya çıkan [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) üzerinde [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) özelliğini `true` yapın; böylece grup bir matematik operatörü gibi davranır. Varsayılan değer `false`dır.
 
-`[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-)` kutunun içindeki satır sonlarını kontrol eder. Örnek, bu seçeneği varsayılan `true` değeriyle ayarlayarak iki eşittir işaretinin birlikte kalmasını sağlar. Denklemin geri kalan kısmı hâlâ satır sonu alabilir.
+[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) kutu içindeki satır kırılmalarını kontrol eder. Örnek, iki eşittir işaretini bir arada tutmak için bu seçeneği `true` (varsayılan) olarak ayarlar. Denklemin geri kalan kısmı hâlâ kayabilir.
 
 ```java
 import com.aspose.slides.*;
@@ -321,9 +317,9 @@ try {
 
 ## **Matrisler Ekleme**
 
-Satır ve sütunlar için `[MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/)` kullanın. Matrisler varsayılan olarak köşeli parantez içermez; parantez, köşeli parantez veya süslü parantez eklemek istediğinizde matrisi kendiniz sarın.
+Satır ve sütunlar için [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) kullanın. Matrisler varsayılan olarak köşeli parantez içermez; parantez, köşeli ya da süslü parantez gerektiğinde matrisi kendiniz sarın.
 
-![Bir boş hücreli iki satırlı matris](powerpoint-math-equations_10.png)
+![Bir boş hücreli iki satırlı matematik matrisi](powerpoint-math-equations_10.png)
 
 ```java
 import com.aspose.slides.*;
@@ -351,13 +347,51 @@ try {
 }
 ```
 
-### **Mevcut Bir Matrisi Düzenleme**
+### **Boş Matris Hücrelerindeki Yer Tutucuları Gösterme veya Gizleme**
 
-Diyelim ki bir lineer cebir dersi, önceki örnekle kaydedilen `matrix.pptx` dosyasındaki katsayı matrisini içeriyor. Sonraki alıştırmada, ilk denklemi koruyun, ikinciyi iki yeni denklemle değiştirin ve değişken setini güncelleyin. Mevcut matrisi `[IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/)` üzerinden açarak hâlâ geçerli katsayıları koruyabilirsiniz.
+Varsayılan olarak, [IMathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#getHidePlaceholders--) `false` döndürür. PowerPoint, düzenleme sırasında her boş hücrede noktalı bir kutu gösterir. Bu kutuları gizlemek için [setHidePlaceholders](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setHidePlaceholders-boolean-) yöntemini `true` olarak çağırın.
 
-![İlk satırda 1, x ve boş hücre; ikinci satırda x, 2, y bulunan orijinal iki satırlı katsayı matrisi](matrix-before-edit.png)
+Aşağıdaki örnek iki adet 2×2 matrisi yan yana yerleştirir. Her birinde köşegen üzerinde `a` ve `b` bulunur. Diğer iki hücre `null` bırakılır.
 
-Satır ve sütun indeksleri sıfırdan başlar ve her çağrıda matrisin o anki durumuna göre değerlendirilir. İndeks 1’den önce bir satır eklemek, orijinal ikinci satırı indeks 2’ye taşır. İndeks 2’den sonra eklemek yeni bir satır ekler. Satır 2’yi silmek, orijinal ikinci denklemi kaldırır ve eklenen satırı bir konum yukarı kaydırır. Sütunlar da aynı şekilde kayar.
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    for (boolean hide : new boolean[] { false, true }) {
+        IMathMatrix matrix = new MathMatrix(2, 2);
+        matrix.set_Item(0, 0, new MathematicalText("a"));
+        matrix.set_Item(1, 1, new MathematicalText("b"));
+        matrix.setHidePlaceholders(hide);
+
+        IAutoShape shape = slide.getShapes().addMathShape(hide ? 360 : 80, 150, 220, 120);
+        IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().add(new MathBlock(matrix));
+    }
+
+    presentation.save("matrix-placeholders.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+`matrix-placeholders.pptx` dosyasını PowerPoint’in Normal görünümünde açın. Her iki denklemi de düzenlemek için birine tıklayın, ardından slaytın boş bir noktasına tıklayarak iki matrisi karşılaştırın.
+
+| `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
+|:---:|:---:|
+| ![İki boş hücrede noktalı kutular gösterilir.](matrix-placeholders-visible.png) | ![Sadece köşegen girişleri, a ve b gösterilir.](matrix-placeholders-hidden.png) |
+
+Yer tutucuları gizlemek her satır ve sütunun bütünlüğünü korur. Her iki matris de 2×2 kalır ve boş hücreler `null` olarak kalır; sıfır değerine dönüşmez. Noktalı kutular PowerPoint’te düzenleme kılavuzudur.
+
+### **Var Olan Bir Matrisi Düzenleme**
+
+Diyelim ki lineer cebir dersi, önceki örnekle kaydedilen `matrix.pptx` dosyasındaki katsayı matrisini kullanıyor. Sonraki alıştırmada ilk denklemi tutun, ikincisini iki yeni denkleme değiştirin ve değişken setini güncelleyin. Hâlen geçerli katsayıları korumak için mevcut matrise [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) aracılığıyla erişin.
+
+![İlk satırda 1, x ve boş bir hücre, ikinci satırda x, 2 ve y içeren iki satırlı katsayı matrisi](matrix-before-edit.png)
+
+Satır ve sütun dizinleri sıfırdan başlar ve her çağrı anındaki matrisi gösterir. İndeks 1’den önce bir satır eklemek, orijinal ikinci satırı indeks 2’ye taşır. İndeks 2’den sonra eklemek bir satır ekler. Satır 2’yi silmek, orijinal ikinci denklemi kaldırır ve eklenen satırı bir konuma yükseltir. Sütunlar da aynı şekilde kayar.
 
 ```java
 import com.aspose.slides.*;
@@ -376,7 +410,7 @@ try {
     matrix.insertColumnAfter(3);
     matrix.deleteColumn(3);
 
-    // Yeni hücreler başlangıçta null'dur. Önce sıfır olmayan katsayıları ayarlayın.
+    // Yeni hücreler başlangıçta null. Öncelikle sıfır olmayan katsayıları ayarlayın.
     matrix.set_Item(1, 0, new MathematicalText("12"));
     matrix.set_Item(1, 1, new MathematicalText("1"));
     matrix.set_Item(2, 2, new MathematicalText("10"));
@@ -398,13 +432,13 @@ try {
 }
 ```
 
-`[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-)` ilk sütunu sola hizalar. `[setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-)` üç ardışık sütunu sağa hizalar; başlangıç indeksi 1’dir. `updated-matrix.pptx` dosyasında matris üç denklem ve dört değişken içerir. Orijinal birinci satır katsayıları `1` ve `x` artık birinci ve üçüncü sütunlarda yer alır.
+[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) ilk sütunu sola hizalar. [setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) üç ardışık sütunu sağa hizalar; başlangıç indeksi 1’dir. `updated-matrix.pptx` dosyasında matris üç denkleme ve dört değişkene sahiptir. Orijinal birinci satır katsayıları `1` ve `x` artık birinci ve üçüncü sütunlarda görünür.
 
-![Güncellenmiş üç satırlı matris; satırlar: 1, 0, x, 0; 12, 1, 0, 0; ve 0, 0, 10, 1](matrix-after-edit.png)
+![Güncellenmiş üç satırlı matris, satırlar 1, 0, x, 0; 12, 1, 0, 0; ve 0, 0, 10, 1 olarak gösterilir](matrix-after-edit.png)
 
 ### **Matris Satır ve Sütun Boşluklarını Ayarlama**
 
-Örnek, minimum sütun genişliği 48 puan, sütun aralığı 12 puan ve satır aralığı 1,5 satır olan 2 × 2 bir kesir matrisi oluşturur.
+Örnek, minimum sütun genişliği 48 puan, sütun boşluğu 12 puan ve satır boşluğu 1,5 satır olan 2 × 2 bir kesir matrisi oluşturur.
 
 ```java
 import com.aspose.slides.*;
@@ -436,17 +470,17 @@ try {
 }
 ```
 
-`[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-)` her sütunun minimum genişliğini twip (20 twip = 1 puan) cinsinden ayarlar. `[setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-)` bitişik sütunlar arasına boşluk ekler. Her iki ayar da bir sütundan sonraki sütunun başlangıç konumunu belirler.
+[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) her sütunun minimum genişliğini twip cinsinden ayarlar (20 twip = 1 puan). [setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-) komşu sütunlar arasında boşluk ekler. İkisi de bir sütunun başlangıcından sonraki sütunun başlangıcına olan mesafeye katkıda bulunur.
 
-`[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-)` ve `[setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-)` her yön için `[MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/)` değerini seçer. `Exactly` ile iki boşluk değeri twip olarak ölçülür. `Multiple` ile `setColumnGap` birimi 0,5 em, `[setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-)` birimi ise yarım satırdır. Diğer sütun boşluk kuralları `setColumnGap` değerini yoksayar.
+[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) ve [setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-) her yön için [MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/) değerini seçer. `Exactly` seçildiğinde her iki boşluk da twip cinsindendir. `Multiple` seçildiğinde `setColumnGap`e verilen bir birim 0,5 em, [setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-)e verilen bir birim ise yarım satırdır. Diğer sütun boşluk kuralları `setColumnGap` değerini yoksayar.
 
-Bu ayarlar yalnızca matris içinde geçerlidir. Paragraf boşluğu dış metin düzenini kontrol eder. Denklem dizileri içindeki satır boşlukları için **[Satır Boşluğunu Yapılandır](#configure-row-spacing)** bölümüne bakın.
+Bu ayarlar sadece matris içinde geçerlidir. Paragraf boşlukları dış metnin yerleşimini kontrol eder. Denklem dizileri içinde satır boşluğu için [Configure Row Spacing](#configure-row-spacing) bölümüne bakın.
 
 ## **Denklem Dizileri Ekleme**
 
-Yatay hizalanmış denklemlere ya da dikey bir ifade yığınına ihtiyacınız olduğunda `[toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--)` kullanın.
+Yatay hizalanmış denklemler ya da dikey yığılmış ifadeler gerektiğinde [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) kullanın.
 
-![x’in üstünde y bulunan dikey bir matematik dizisi](powerpoint-math-equations_11.png)
+![x üstünde y olan dikey bir matematik dizisi](powerpoint-math-equations_11.png)
 
 ```java
 import com.aspose.slides.*;
@@ -471,11 +505,11 @@ try {
 }
 ```
 
-### **Diziyi Çevreleyen Öğelerle Hizalama**
+### **Diziyi Çevredeki Öğelerle Hizalama**
 
-`[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-)` bir dizinin, yanındaki matematik öğelere göre dikey hizalamasını kontrol eder. Aşağıdaki örnek, ilk satır, dizinin ortası ve son satır hizalamalarını karşılaştırır.
+[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) bir dizinin, yanındaki matematik öğelerine göre dikey hizalamasını kontrol eder. Aşağıdaki örnek, ilk satır, dizinin ortası ve son satır hizalamasını karşılaştırır.
 
-Aşağıdaki örnek üç aynı diziyi oluşturur; her biri üç satır ve komşu öğeler `A=` ve `=B` içerir. Tüm matematik metni Cambria Math, 24 puan boyutunda. Sadece dizi hizalaması değişir.
+Aşağıdaki örnek, üç aynı diziyi oluşturur; her biri üç satır ve komşu öğeler `A=` ve `=B` içerir. Tüm matematik metni Cambria Math 24 puan boyutunda. Yalnızca dizi hizalaması değişir.
 
 ```java
 import com.aspose.slides.*;
@@ -531,17 +565,17 @@ try {
 }
 ```
 
-Aşağıdaki karşılaştırma, PowerPoint’te kaydedilen sunumu gösterir. `A=` ve `=B` konumlarına dikkat edin.
+Aşağıdaki karşılaştırma, PowerPoint’te kaydedilmiş sunumu gösterir. Her dizinin yanındaki `A=` ve `=B` konumuna dikkat edin.
 
-![PowerPoint’te üst, orta ve alt hizalama ve aynı komşu öğelerle gösterilen denklem dizileri](equation-array-alignment.png)
+![Üst, orta ve alt hizalama ile aynı komşu öğelere sahip PowerPoint denklem dizileri](equation-array-alignment.png)
 
 ### **Satır Boşluğunu Yapılandırma**
 
-`[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-)` dizinin içindeki satırların boşluk kuralını seçer. `[setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-)` açık bir boşluk kuralı için sayısal değer sağlar ve önceden tanımlı kurallar tarafından yoksayılır.
+[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) dizi içindeki satırlar için boşluk kuralını seçer. [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) belirli bir boşluk kuralı için sayısal değer sağlar ve ön ayar kuralları tarafından göz ardı edilir.
 
-Kesin boşlukta değer puan cinsindendir. Orantısal boşlukta ise yarım satır cinsindendir: örnekteki `3` değeri 1,5 satır demektir. Açık bir değer belirtirken her iki özelliği de ayarlamalısınız; yalnızca sayısal değeri değiştirmek kural seçimini etkilemez.
+Kesin boşluk için değer puan cinsindendir. Orantılı boşluk için değer yarım satır cinsindendir: örnekteki `3` değeri 1,5 satır anlamına gelir. Açık bir değer belirtirken her iki özelliği de ayarlayın; sadece sayısal değeri değiştirmek boşluk kuralını seçmez.
 
-Aşağıdaki örnek aynı denklemler, hizalama ve font ayarlarıyla beş sunum kaydeder. İlk üçü ön tanımlı, son ikisi açık değerleri gösterir.
+Aşağıdaki örnek aynı denklemler, hizalama ve yazı tipi ayarlarıyla beş sunum kaydeder. İlk üçü ön ayarlar kullanır; son ikisi açık değerler gösterir.
 
 ```java
 import com.aspose.slides.*;
@@ -590,11 +624,11 @@ for (int i = 0; i < rules.length; i++) {
 }
 ```
 
-Dizi satır boşluğu, paragraf boşluğundan ayrı yönetilir. `[setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-)` ve `[setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-)` sadece kapsayan paragrafın etrafına boşluk ekler, dizi satırları arasına değil. Aynı şekilde, `[IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-)` tüm matematik paragrafını yatay konumlandırır; dizi dikey hizalama ayarını değiştirmez.
+Dizi satır boşluğu paragraf boşluğundan ayrıdır. [setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) ve [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) içeren paragrafın etrafına boşluk ekler, dizi satırları arasına değil. Benzer şekilde, [IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) tüm matematik paragrafını yatay olarak konumlandırır; dizi dikey hizalama ayarını değiştirmez.
 
 ## **Trigonometrik Fonksiyonlar Ekleme**
 
-Argüman mevcut öğe olduğunda ve fonksiyon adı biliniyorsa `[asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-)` kullanın.
+Argüman geçerli öğe olduğunda ve fonksiyon adı bilindiğinde [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) kullanın.
 
 ![2x üzerine uygulanmış cos trigonometrik fonksiyonu](powerpoint-math-equations_6.png)
 
@@ -620,11 +654,11 @@ try {
 }
 ```
 
-## **Alt ve Üst Simge Ekleme**
+## **Alt Simge ve Üst Simge Ekleme**
 
-İndeksler ve üsler için alt ve üst simge yardımcılarını kullanın. İndekslerin temel öğenin sol tarafında olması gerektiğinde `[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)` kullanın.
+İndeks ve üsler için alt ve üst simge yardımcılarını kullanın. İndeksler tabanın sol tarafında görünmeli ise [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) yöntemini kullanın.
 
-![Sol tarafı alt simge 1 ve üst simge n olan büyük Y harfi](powerpoint-math-equations_9.png)
+![Sol tarafta alt simge 1 ve üst simge n bulunan büyük Y harfi](powerpoint-math-equations_9.png)
 
 ```java
 import com.aspose.slides.*;
@@ -648,11 +682,11 @@ try {
 }
 ```
 
-### **Sağ Alt ve Üst Simge Hizalama**
+### **Sağ Alt ve Üst Simgeyi Hizalama**
 
-İki simge aynı temel üzerine ait olduğunda `[MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/)` kullanın. `[setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-)` yöntemi yatay konumlarını kontrol eder: `false` (varsayılan) temel konturunu takip eder, `true` ise simgeleri yatay olarak hizalar.
+Aynı tabana ait iki simgeyi hizalamak için [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/) kullanın. [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) yöntemi yatay konumlarını kontrol eder: `false` (varsayılan) tabanın konturunu izlerken, `true` simgeleri yatay olarak birbiriyle hizalar.
 
-Bu örnek aynı düzenlenebilir ifadeyi iki yan yana koyar. İkisi de matematik italik f (U+1D453), alt simge 1, üst simge 2 ve Cambria Math, 72 puan kullanır. Eğimli temel, farkı PowerPoint’te görünür kılar. Örneği çalıştırmadan önce Cambria Math yükleyin.
+Bu örnek aynı düzenlenebilir ifadeyi iki kopya olarak yan yana getirir. İkisi de matematik eğik f (U+1D453), alt simge 1, üst simge 2 ve Cambria Math 72 puan kullanır. Eğimli taban farkı PowerPoint’te gösterir. Örneği çalıştırmadan önce Cambria Math’ı yükleyin.
 
 ```java
 import com.aspose.slides.*;
@@ -688,15 +722,15 @@ try {
 }
 ```
 
-![Sol tarafta setAlignScripts false, sağ tarafta true olan iki düzenlenebilir ifade](aligned-scripts.png)
+![Sol tarafta setAlignScripts false, sağ tarafta true olarak ayarlanmış iki düzenlenebilir ifade](aligned-scripts.png)
 
-Sol tarafta alt simge, üst simgeye göre daha sola başlar ve temel konturunu takip eder. Sağ tarafta iki simge yatay olarak hizalanır.
+Sol tarafta alt simge, üst simgeye göre daha sola başlar ve tabanın konturunu izler. Sağ tarafta iki simge yatay olarak hizalanır.
 
 ## **Sınırlayıcılar Ekleme**
 
-Bir ifadeyi sınırlayıcının içine koymak için `[enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-)` kullanın. Birden çok öğe içeren sınırlayıcı ifadeler için bir ayırıcı karakter de belirleyebilirsiniz.
+[enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) kullanarak bir ifadeyi sınırlayıcılar içine alabilirsiniz. Birden fazla öğe içeren sınırlayıcı ifadeler için ayracı bir karakter olarak da ayarlayabilirsiniz.
 
-![x, y ve z öğeleri dikey çubuklarla ayrılmış bir sınırlayıcı ifadesi](powerpoint-math-equations_13.png)
+![x, y ve z’yi dikey çubuklarla ayıran bir sınırlayıcı ifade](powerpoint-math-equations_13.png)
 
 ```java
 import com.aspose.slides.*;
@@ -725,9 +759,9 @@ try {
 
 ### **Sınırlayıcıları Boyutlandırma ve Hizalama**
 
-Parantezlerin yüksek bir operanda göre büyümesini isterseniz `[setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-)` metoduna `true` geçin; normal boyutta kalmasını isterseniz `false` geçin. `[setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-)` ile iki `[MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/)` değerinden birini seçin. `Centered` parantezleri matematik eksenine göre ortalar; `Match` içeriğe göre hizalar. Bu ayarlar yalnızca sınırlayıcıları etkiler; içteki ifade aynı kalır.
+Parantezlerin yüksek bir operand etrafında büyümesi için [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) metoduna `true` gönderin; normal boyutta kalması için `false` gönderin. [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) ile iki [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) değerinden birini seçin. `Centered` parantezleri matematik ekseninde ortalar; `Match` içerikle hizalar. Her iki ayar yalnızca sınırlayıcıları etkiler; içteki ifade aynı kalır.
 
-Örnek, `x` üst üste bir kesiri üslü olarak koyar; böylece ifade tabana göre daha yukarı çıkar. Dört denklem aynı parantez ve font ayarlarını kullanır.
+Örnek, `x` üst üste bir kesir koyarak ifadenin tabandan daha yüksek bir üstte uzamasını sağlar. Dört denklem aynı parantez ve yazı tipi ayarlarını kullanır.
 
 ```java
 import com.aspose.slides.*;
@@ -756,15 +790,15 @@ try {
 }
 ```
 
-PowerPoint’te satırları karşılaştırarak büyüme etkisini görebilirsiniz. Üst satırda parantezler üslüyü kapsayacak şekilde büyür ve iki şekil de aynı görünür. Alt satırda büyüme kapalıdır. Sol taraftaki daha küçük parantez (`Centered`) eşittir işaretine göre hizalanırken, sağ taraftaki (`Match`) ifadeyi daha yüksek tutar.
+PowerPoint’te satırları karşılaştırarak büyüme etkisini görün. Üst satırda parantezler üst ifadeyi kapsayacak şekilde büyür ve iki şekil de benzer görünür. Alt satırda büyüme kapalıdır; soldaki daha küçük parantez (`Centered`) eşittir işaretine hizalanırken, sağdaki (`Match`) ifade etrafında daha yukarı oturur.
 
-![Üstte büyüme açık, altta kapalı dört denklem; sol tarafta Centered, sağ tarafta Match](delimiter-sizing.png)
+![Üstte büyüme açık, altta kapalı ve solda Centered, sağda Match olan dört denklem](delimiter-sizing.png)
 
-## **Köşe Kutusu Ekleme**
+## **Sınır Kutusu Ekleme**
 
-Kesir üzerine `[toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--)` çağırarak tüm ifadeyi çerçevelendirin. Dönen `[IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/)` varsayılan olarak dört kenarı gösterir. Tek tek kenarları kaldırmak için `[setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-)`, `[setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-)`, `[setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-)` ve `[setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-)` kullanın.
+Bir kesir üzerine [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) çağırarak tüm ifadeyi çerçeveleyin. Dönen [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) varsayılan olarak dört kenarı gösterir. Bireysel kenarları kaldırmak için [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-), [setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-), [setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-), [setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) kullanın.
 
-Örnek aynı kesiri bir slaytta altı kez koyar. İptal göstermesi için tüm kenarları gizleyip, yükselen çapraz (`↗`) için `[setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-)` ya da düşen çapraz (`↘`) için `[setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-)` geçin. Ayrıca, görünür kenarlarla birlikte `[setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-)` veya `[setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-)` kombinasyonlarını da kullanabilirsiniz.
+Örnek aynı kesirin altı kopyasını bir slayta yerleştirir. İptal göstermek için tüm dört kenarı gizleyin ve `true` parametresiyle [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) (yükselen diyagonal ↗) ya da [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) (düşen diyagonal ↘) kullanın. Ayrıca görünür kenarlar ile herhangi bir kombinasyonda [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) veya [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) uygulanabilir.
 
 ```java
 import com.aspose.slides.*;
@@ -809,24 +843,24 @@ try {
 }
 ```
 
-![Altı düzenlenebilir kesir; üst satır: tam kenarlık, alt ve sol kenarlar, yükselen çapraz. Alt satır: düşen çapraz, yatay kesik, dikey kesik ve tam kenarlık](border-box-fractions.png)
+![Üst satır: tam kenarlık, alt ve sol kenarlar, yükselen diyagonal. Alt satır: düşen diyagonal, yatay çizgi, dikey çizgi ve tam kenarlık](border-box-fractions.png)
 
-Bu kesirde yatay kesik, kesir çubuğunun üzerine binmektedir. Dikey kesik, pay ve payda her ikisini de keserken çevre kenar hâlâ görünür. Bu çizgiler tüm ifadeyi süsler. Normal metin üzerindeki üstü çizme, bir metin çalıştırısındaki karakterlere uygulanır. Sunum PowerPoint’te yeniden açıldığında pay ve payda bağımsız olarak hâlâ düzenlenebilir.
+Bu kesirde yatay çizgi kesir çubuğu üzerine çıkar. Dikey çizgi hem payı hem paydası keser, çevre kenarı ise görünür kalır. Bu çizgiler tüm ifadeyi süsler. Normal metin üzerindeki üzeri çizme karakterleri sadece metin koşullarına uygulanır. Sunumu PowerPoint’te yeniden açtığınızda pay ve payda hâlâ bağımsız olarak düzenlenebilir.
 
-## **Hayalet Öğelerle Görünürlük ve Yerleşimi Kontrol Etme**
+## **Phantom Öğelerle Görünürlük ve Düzeni Kontrol Etme**
 
-Bir ifadeyi `[MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/)` içinde sararak görünürlüğünü ve denklemde kapladığı alanı bağımsız olarak kontrol edebilirsiniz. `[IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/)` yöntemleri şunları yönetir:
+Bir ifadeyi [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) içine sararak, görünürlüğünü ve denkleme katkı sağladığı alanı bağımsız olarak kontrol edebilirsiniz. [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) yöntemleri aşağıdakileri denetler:
 
 | Yöntem | Etki |
 | --- | --- |
-| `[setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-)` | `false` geçirerek ifadeyi gizleyin. Boyutları düzen içinde hâlâ yer kaplar, aşağıdaki yöntemler `true` almazsa. |
-| `[setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-)` | İfadenin yatay genişliğini sıfır olarak kabul eder, komşu öğelerin daha yakın gelmesini sağlar. |
-| `[setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-)` | Üst boşluk (baseline üzerindeki yükseklik) sıfır kabul edilir, üstteki alanı azaltır. |
-| `[setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-)` | Alt boşluk (baseline altındaki derinlik) sıfır kabul edilir, örneğin bir kesir çubuğunun altındaki içeriği yaklaştırır. |
+| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | `false` vererek ifadeyi gizleyin. Boyutları hâlâ yerleşime katkıda bulunur; aşağıdaki yöntemler `true` alırsa bu etkilenir. |
+| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | İfadenin yatay genişliğini sıfır olarak kabul eder, komşu öğelerin daha yakın gelmesini sağlar. |
+| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | Üst kenarı (baseline üzerindeki yükseklik) sıfır kabul eder; bu, üstteki öğeler için ayrılan boşluğu azaltabilir. |
+| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | Alt kenarı (baseline altındaki derinlik) sıfır kabul eder; bu, bir kesir çubuğu ya da diğer içeriklerin altındaki boşluğu komşulara yaklaştırabilir. |
 
-Baseline, normal matematik harflerinin oturduğu referans çizgidir. İçeriği gizlemek boyutları silmez; bir boyutu sıfır yapmak ifadeyi silmez. Temel ifade, `[getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--)` ile hâlâ erişilebilir. Tekrar göstermek için `[setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-)`a `true` geçin; boyut ayarları değişmeden kalır.
+Baseline, sıradan matematik karakterlerinin oturduğu referans çizgisidir. İçeriği gizlemek boyutları kaldırmaz; bir boyutu sıfır yapmak ifadeyi silmez. Temel ifade, [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--) üzerinden hâlâ erişilebilir. Tekrar göstermek için [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) `true` yapılır; boyut ayarları değişmez.
 
-Aşağıdaki örnek beş yan yana varyant oluşturur: görünen kesir, boşluk tutan gizli kesir ve bir boyutu sıfır olarak ayarlanan üç gizli kesir. Her varyant aynı çevresel ifadeyi ve Cambria Math, 24 puan kullanır. Tüm denklem şekilleri aynı üst konumda; gri kılavuzla işaretlenmiştir. Hayalet, dış kesirin payına yerleştirildiğinde dikey yerleşim değişiklikleri daha net görülür.
+Aşağıdaki örnek beş yan yana varyant oluşturur: görünür bir kesir, alanı saklayan ancak yer tutan bir gizli kesir ve bir boyutu sıfır olan üç gizli kesir. Her varyant aynı çevre ifadesi ve Cambria Math 24 puan kullanır. Tüm denklem şekilleri aynı üst konuma sahiptir; gri kılavuz bu konumu gösterir. Phantom’u dış kesirin payına koymak, dikey yerleşim değişikliklerini daha iyi gösterir.
 
 ```java
 import com.aspose.slides.*;
@@ -895,13 +929,13 @@ try {
 }
 ```
 
-![Görünür kesir, boşluk tutan gizli kesir ve ZeroWidth, ZeroAsc, ZeroDesc etkin hale getirilen üç gizli kesiri karşılaştıran beş denklem](math-phantom.png)
+![Görünür kesir, alanı saklayan gizli kesir ve ZeroWidth, ZeroAsc ya da ZeroDesc etkin olan üç gizli kesiri karşılaştıran beş denklem](math-phantom.png)
 
 ## **Terimleri Gruplama**
 
-`[group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-)` ile bir ifadenin üzerine ya da altına bir grup karakteri koyun. Gruplanmış terimleri etiketlemek için bir limit ekleyin.
+İfadeyi bir grup karakteriyle üstüne ya da altına yerleştirmek için [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) kullanın. Gruplanan terimleri etiketlemek için bir limit ekleyin.
 
-![x + y ifadesi altında “any text” etiketiyle gruplanmış](powerpoint-math-equations_15.png)
+![x + y ifadesi, altında “any text” etiketiyle gruplanmış](powerpoint-math-equations_15.png)
 
 ```java
 import com.aspose.slides.*;
@@ -928,9 +962,9 @@ try {
 
 ## **Matematik Öğelerini Biçimlendirme**
 
-Yalnızca formülü netleştirdiği durumlarda biçimlendirme yardımcılarını kullanın. Örneğin, `[overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--)` bir öğenin üstüne bir çubuk koyar.
+Formülü açıklığa kavuşturduğu yerlerde sadece biçimlendirme yardımcılarını kullanın. Örneğin, [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) bir matematik öğesinin üstüne çubuk ekler.
 
-![Üstte bir çubuk bulunan ABC matematik ifadesi](powerpoint-math-equations_14.png)
+![Üstü çubuklu ABC matematik ifadesi](powerpoint-math-equations_14.png)
 
 ```java
 import com.aspose.slides.*;
@@ -953,11 +987,11 @@ try {
 }
 ```
 
-### **Deneklerde Sembol Fontu Kullanma**
+### **Bir Denklemde Sembol Yazı Tipi Kullanma**
 
-İki operand arasında bir Wingdings oku eklemek için ok için ayrı bir `[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)` öğesi oluşturun. `[MathematicalText.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--)` tarafından döndürülen formatta `[setSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-)` metodunu çağırın. Böylece sadece ok Wingdings fontunu alır ve iki operandın biçimlendirmesi korunur.
+İki operand arasında bir Wingdings ok eklemek için, ok için ayrı bir [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) öğesi oluşturun. [MathematicalText.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) tarafından döndürülen biçimdeki [setSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) metodunu çağırın. Böylece sadece ok Wingdings yazı tipini alır, iki operand’ın biçimi korunur.
 
-Karakter kodunu ve sembol fontunu birlikte seçin. Wingdings, `U+F0E0` kodunu sağ ok olarak gösterir. Başka bir font aynı kod noktasında farklı bir glif gösterebilir ya da hiç göstermez.
+Karakter kodunu ve sembol yazı tipini birlikte seçin. Wingdings `U+F0E0` kodunu sağ ok olarak gösterir. Başka bir yazı tipi aynı kod noktasında farklı bir karakter gösterebilir ya da hiç karakter bulunmayabilir.
 
 ```java
 import com.aspose.slides.*;
@@ -986,19 +1020,17 @@ try {
 }
 ```
 
-PowerPoint, kaydedilen denklemi aşağıda gösterildiği gibi gösterir. Üç öğenin tümü hâlâ düzenlenebilir.
+PowerPoint, kaydedilen denklemi aşağıdaki gibi gösterir. Üç öğe de düzenlenebilir kalır.
 
-![A ve B arasında Wingdings sağ ok bulunan düzenlenebilir denklem](symbol-font-arrow.png)
+![A ve B arasına Wingdings sağ ok eklenmiş düzenlenebilir denklem](symbol-font-arrow.png)
 
-`[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-)` sunum yüklenirken varsayılan sembol fontunu ayarlar. Bireysel öğeye sembol fontu atamak, fontu sunuma gömme
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) bir sunum yüklenirken varsayılan sembol yazı tipini yapılandırır. Tek bir öğeye sembol yazı tipi atamak, fontu sunuma gömmez. Wingdings, render ortamında mevcut olmalıdır.
 
-z̧emez. Wingdings, render ortamında bulunmalıdır.
+### **Mevcut Bir Denklemin Metnini Biçimlendirme**
 
-### **Varolan Bir Denklemi Biçimlendirme**
+Mevcut bir denklemin metnini tüm seviyelerde biçimlendirmek için, her matematik bloğunun öğe ağacını dolaşın. [IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) sadece doğrudan çocukları döndürür; bu yüzden kesir, alt/üst simgeler, kökler ve diğer iç içe yapılar içinde metni yakalamak için yöntem rekürsif olarak çağrılmalıdır. Başlangıç öğesi de [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) olduğunda da kontrol edin.
 
-Varolan bir denklemi bütün olarak biçimlendirmek için her matematik bloğunun öğe ağacını dolaşın. `[IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--)` yalnızca doğrudan çocukları döndürür; bu yüzden kesirler, üst/alt simgeler, kökler ve diğer iç içe yapılar içindeki metne ulaşmak için yöntemi özyinelemeli olarak çağırın. Başlangıç öğesi de, eğer `[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)` ise, dahil edilmelidir.
-
-Bu örnek, `input.pptx` içinde `z = xᵢ / ∛y` gibi bir denklem olduğunu varsayar; bir kesir, payda içinde bir alt simge ve payda içinde bir kök bulunur. Yalnızca bloğun üst‑seviye öğelerini işlemek, kesir içindeki metni kaçırır. Örnek, slayt metin çerçevelerindeki matematik bölümlerini bulur, bloklarına `[IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--)` ile erişir ve `[setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-)` ile her metin öğesinin `[getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--)` metodunda font boyutunu 28 puan olarak ayarlar.
+Bu örnek, `input.pptx` dosyasının `z = xᵢ / ∛y` gibi bir denklem içerdiğini varsayar; payda bir kesir, payda bir kök ve payda içinde bir alt simge vardır. Yalnızca bloğun üst düzey öğelerini işlemek, kesir içindeki metni kaçırır. Örnek, slayt metin çerçevelerindeki matematik bölümlerini bulur, [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) üzerinden bloklarına erişir ve her metin öğesinin [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) yöntemine [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) uygulayarak yazı boyutunu 28 puana ayarlar.
 
 ```java
 import com.aspose.slides.*;
@@ -1049,37 +1081,37 @@ try {
 }
 ```
 
-Kaydedilen sunum, işlenen her denklemin her seviyesinde güncellenmiş metin biçimlendirmesini içerir; metin içeriği ve matematik yapısı korunur.
+Kaydedilen sunum, işlenen her denklemde tüm seviyelerde güncellenmiş metin biçimlendirmesini tutar; metin içeriği ve matematik yapısı korunur.
 
 ## **Hızlı Başvuru**
 
 | Görev | Ana API |
 | --- | --- |
-| Matematik metni oluşturma | `[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/)` |
-| Öğeleri birleştirme | `[IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-)` |
-| Kesir oluşturma | `[IMathElement.divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-)` |
-| Üst/alt simge ekleme | `[setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-)`, `[setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-)` |
-| Fonksiyon ekleme | `[function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-)`, `[asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-)` |
-| Kök ekleme | `[IMathElement.radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-)` |
-| Limit ekleme | `[setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-)`, `[setUpperLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-)` |
-| Sol‑taraflı simgeler ekleme | `[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)` |
-| Toplam ve integral ekleme | `[nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)`, `[integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-)` |
-| Matris ekleme | `[MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/)` |
-| Denklem dizileri ekleme | `[toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--)` |
-| Sınırlayıcılar ekleme | `[enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-)` |
-| Çubuk ve kenarlık ekleme | `[overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--)`, `[toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--)` |
-| Terimleri gruplama | `[group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-)` |
+| Matematik metni oluşturma | [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) |
+| Öğeleri birleştirme | [IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) |
+| Kesir oluşturma | [IMathElement.divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) |
+| Üst ya da alt simge ekleme | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
+| Fonksiyon ekleme | [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-), [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) |
+| Kök ekleme | [IMathElement.radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) |
+| Limit ekleme | [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-), [setUpperLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-) |
+| Sol taraflı simgeler ekleme | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
+| Toplam ve integral ekleme | [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-), [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
+| Matris ekleme | [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) |
+| Denklem dizileri ekleme | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
+| Sınırlayıcı ekleme | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
+| Çubuk ve kenarlık ekleme | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
+| Terimleri gruplama | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
 
 ## **SSS**
 
 **Mevcut bir PowerPoint denklemine düzenleme yapabilir miyim?**
 
-Evet. Sunumu açın, bir `[MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/)` içeren şekli bulun, `[getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--)` çağırın ve o paragraftaki matematik bloklarını güncelleyin.
+Evet. Sunumu açın, içinde bir [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) bulunan şekli bulun, [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) metodunu çağırın ve o paragraftaki matematik bloklarını güncelleyin.
 
-**Denklemler düzenlenebilir PowerPoint math olarak kaydediliyor mu?**
+**Denklikler düzenlenebilir PowerPoint matematiği olarak kaydediliyor mu?**
 
-Evet. PPTX olarak kaydettiğinizde Aspose.Slides, denklemi düzenlenebilir Office math içeriği olarak yazar.
+Evet. PPTX olarak kaydettiğinizde Aspose.Slides denklemi düzenlenebilir Office math içeriği olarak yazar.
 
 **Denklikleri LaTeX’e dışa aktarabilir miyim?**
 
-Evet. Denklemin `[IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/)`’ını `[IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/)` üzerinden alın ve `[IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--)` metodunu çağırarak doğrudan dışa aktarın. Tam örnek için **[Export Math Equations from Presentations in Java](/slides/tr/java/exporting-math-equations/#export-math-equations-to-latex)** bölümüne bakın.
+Evet. Denklemin [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) nesnesini, [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/) üzerinden alın ve doğrudan dışa aktarmak için [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) metodunu çağırın. Tam bir örnek için [Export Math Equations from Presentations in Java](/slides/tr/java/exporting-math-equations/#export-math-equations-to-latex) bölümüne bakın.
