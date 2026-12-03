@@ -633,6 +633,67 @@ for (int i = 0; i < rules.length; i++) {
 
 Array row spacing is separate from paragraph spacing. [setSpaceBefore](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) and [setSpaceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) add space around the containing paragraph, not between array rows. Likewise, [IMathParagraph.setJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/#setJustification-int-) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
 
+### **Distribute Equation Columns Horizontally**
+
+Use [setMaximumDistribution](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setMaximumDistribution-boolean-) to expand an equation array to the width available in its container, such as a text frame. Use [setObjectDistribution](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setObjectDistribution-boolean-) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [setBaseJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setBaseJustification-int-). For vertical spacing between rows, use [setRowSpacingRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setRowSpacingRule-int-) and [setRowSpacing](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setRowSpacing-long-).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```java
+import com.aspose.slides.*;
+
+class RowFactory {
+    MathematicalText createRow(String expression) {
+        MathematicalText text = new MathematicalText(expression);
+        text.getFormat().setFontHeight(20);
+        return text;
+    }
+}
+
+RowFactory factory = new RowFactory();
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 440, SlideSizeScaleType.DoNotScale);
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    String[] labels = { "Both off", "Maximum only", "Object only", "Both on" };
+    boolean[] maximumDistribution = { false, true, false, true };
+    boolean[] objectDistribution = { false, false, true, true };
+
+    int y = 5;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape label = shapes.addAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+        label.getTextFrame().setText(labels[i]);
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17);
+
+        IAutoShape frame = shapes.addMathShape(155, y, 550, 104);
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(TextAutofitType.None);
+
+        IMathPortion portion = (IMathPortion) frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().setJustification(MathJustification.LeftJustified);
+
+        MathematicalText firstRow = factory.createRow("x&=1&y&=2");
+        MathematicalText secondRow = factory.createRow("a+b+c&=12&z&=u+v");
+        MathematicalText thirdRow = factory.createRow("k&=0&t&=3");
+        MathArray array = new MathArray(firstRow);
+        array.getArguments().add(secondRow);
+        array.getArguments().add(thirdRow);
+        array.setMaximumDistribution(maximumDistribution[i]);
+        array.setObjectDistribution(objectDistribution[i]);
+
+        portion.getMathParagraph().add(new MathBlock(array));
+        y += 108;
+    }
+    presentation.save("equation-array-distribution.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
 ## **Add Trigonometric Functions**
 
 Use [asArgumentOfFunction](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) when the argument is the current element and the function name is known.
