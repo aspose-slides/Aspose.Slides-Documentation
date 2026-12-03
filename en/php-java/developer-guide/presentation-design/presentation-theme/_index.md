@@ -64,6 +64,72 @@ try {
 
 If a file uses multiple masters, do not assume that every slide has the same effective theme. Inspect the master associated with the slide, and use the effective-theme workflow shown later in this article when layout or slide overrides may be present.
 
+### **Get Effective Fill and Line Styles for a Specific Color**
+
+To compare theme styles without applying them to shapes, call [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective) on the slide's theme manager. Use the resulting theme's `getFormatScheme` to call `getFillStyles` and `getLineStyles`.
+
+Both methods use `styleColor` to resolve colors that depend on the supplied value. The theme can apply transformations to produce lighter or darker shades. Fixed colors can remain unchanged.
+
+The following example compares the fill and line styles of a new presentation's default theme using red and blue.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $theme = $slide->getThemeManager()->createThemeEffective();
+    $scheme = $theme->getFormatScheme();
+
+    foreach ([java("java.awt.Color")->RED, java("java.awt.Color")->BLUE] as $styleColor) {
+        echo "Style color: " . $styleColor . PHP_EOL;
+
+        $fillIterator = $scheme->getFillStyles($styleColor)->iterator();
+        while (java_values($fillIterator->hasNext())) {
+            $fill = $fillIterator->next();
+            $fillType = java_values($fill->getFillType());
+            echo "Fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+
+        $lineIterator = $scheme->getLineStyles($styleColor)->iterator();
+        while (java_values($lineIterator->hasNext())) {
+            $line = $lineIterator->next();
+            $fill = $line->getFillFormat();
+            $fillType = java_values($fill->getFillType());
+            echo "Line width: " . java_values($line->getWidth()) . " pt, fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+In the default theme, switching from red to blue changes the solid fill colors, gradient stop colors, and line colors. The line widths stay the same at 0.75, 2, and 3 points. Other themes may produce different results.
+
+These methods inspect effective theme styles without changing the theme or assigning styles to shapes. Local formatting can override those styles. To inspect a shape's final appearance, see [Shape Effective Properties](/slides/php-java/shape-effective-properties/).
+
 ## **Change Theme Colors**
 
 Theme-aware fills, lines, and text can refer to a logical color from the [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) enumeration. When you change the corresponding entry in the [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/), all objects that still reference that theme color are resolved against the new value. Objects that use a direct RGB color are not changed by a theme-color update.

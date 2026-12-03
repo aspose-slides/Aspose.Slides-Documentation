@@ -75,6 +75,79 @@ Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_
 
 If a file uses multiple masters, do not assume that every slide has the same effective theme. Inspect the master associated with the slide, and use the effective-theme workflow shown later in this article when layout or slide overrides may be present.
 
+### **Get Effective Fill and Line Styles for a Specific Color**
+
+To compare theme styles without applying them to shapes, call [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) on the slide's theme manager. Use the resulting theme's [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) to call [GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) and [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/).
+
+Both methods use `styleColor` to resolve colors that depend on the supplied value. The theme can apply transformations to produce lighter or darker shades. Fixed colors can remain unchanged.
+
+The following example compares the fill and line styles of a new presentation's default theme using red and blue.
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+In the default theme, switching from red to blue changes the solid fill colors, gradient stop colors, and line colors. The line widths stay the same at 0.75, 2, and 3 points. Other themes may produce different results.
+
+These methods inspect effective theme styles without changing the theme or assigning styles to shapes. Local formatting can override those styles. To inspect a shape's final appearance, see [Shape Effective Properties](/slides/cpp/shape-effective-properties/).
+
 ## **Change Theme Colors**
 
 Theme-aware fills, lines, and text can refer to a logical color from the [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) enumeration. When you change the corresponding entry in the theme's [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/), all objects that still reference that theme color are resolved against the new value. Objects that use a direct RGB color are not changed by a theme-color update.

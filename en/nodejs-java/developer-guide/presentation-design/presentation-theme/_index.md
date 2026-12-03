@@ -31,7 +31,7 @@ description: "Master presentation themes in JavaScript with Aspose.Slides for No
 
 A presentation theme defines a coordinated set of colors, fonts, background styles, fills, lines, and effects. Theme-aware objects refer to these shared definitions instead of storing every visual property as a fixed value, so a theme change can update many objects at once.
 
-In Aspose.Slides, the presentation-level theme is available through [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getmastertheme/). A presentation can also contain theme overrides at lower levels. A master can override the presentation theme through [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterthememanager/), while a layout or an individual slide can override its inherited theme through [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). In practice, the effective theme for a slide is resolved through this inheritance chain: presentation theme, master override, layout override, and slide override.
+In Aspose.Slides, the presentation-level theme is available through [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getMasterTheme). A presentation can also contain theme overrides at lower levels. A master can override the presentation theme through [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterthememanager/), while a layout or an individual slide can override its inherited theme through [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). In practice, the effective theme for a slide is resolved through this inheritance chain: presentation theme, master override, layout override, and slide override.
 
 ![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
@@ -65,6 +65,73 @@ try {
 ```
 
 If a file uses multiple masters, do not assume that every slide has the same effective theme. Inspect the master associated with the slide, and use the effective-theme workflow shown later in this article when layout or slide overrides may be present.
+
+### **Get Effective Fill and Line Styles for a Specific Color**
+
+To compare theme styles without applying them to shapes, call [createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/#createThemeEffective) on the slide's theme manager. Use the resulting theme's [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) to call [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) and [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-).
+
+Both methods use `styleColor` to resolve colors that depend on the supplied value. The theme can apply transformations to produce lighter or darker shades. Fixed colors can remain unchanged.
+
+The following example compares the fill and line styles of a new presentation's default theme using red and blue.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const theme = slide.getThemeManager().createThemeEffective();
+    const scheme = theme.getFormatScheme();
+
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    for (const styleColor of [red, blue]) {
+        console.log("Style color: " + styleColor);
+
+        const fills = scheme.getFillStyles(styleColor);
+        for (let i = 0; i < fills.size(); i++) {
+            const fill = fills.get_Item(i);
+            console.log("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() === aspose.slides.FillType.Solid) {
+                console.log("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() === aspose.slides.FillType.Gradient) {
+                const stops = fill.getGradientFormat().getGradientStops();
+                for (let i = 0; i < stops.size(); i++) {
+                    const stop = stops.get_Item(i);
+                    console.log("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        const lines = scheme.getLineStyles(styleColor);
+        for (let i = 0; i < lines.size(); i++) {
+            const line = lines.get_Item(i);
+            const fill = line.getFillFormat();
+            console.log("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() === aspose.slides.FillType.Solid) {
+                console.log("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() === aspose.slides.FillType.Gradient) {
+                const stops = fill.getGradientFormat().getGradientStops();
+                for (let i = 0; i < stops.size(); i++) {
+                    const stop = stops.get_Item(i);
+                    console.log("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+In the default theme, switching from red to blue changes the solid fill colors, gradient stop colors, and line colors. The line widths stay the same at 0.75, 2, and 3 points. Other themes may produce different results.
+
+These methods inspect effective theme styles without changing the theme or assigning styles to shapes. Local formatting can override those styles. To inspect a shape's final appearance, see [Shape Effective Properties](/slides/nodejs-java/shape-effective-properties/).
 
 ## **Change Theme Colors**
 
@@ -535,7 +602,7 @@ For shapes that reference these slots, the first theme line style becomes red, t
 
 ## **Select Theme Fill and Line Styles for a Shape**
 
-A shape can select its fill and outline independently through [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/setfillstyleindex/) and [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/setlinestyleindex/). For either method, index `1` selects the first entry in the corresponding theme collection (`get_Item(0)`), and index `2` selects the second (`get_Item(1)`).
+A shape can select its fill and outline independently through [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setFillStyleIndex) and [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setLineStyleIndex). For either method, index `1` selects the first entry in the corresponding theme collection (`get_Item(0)`), and index `2` selects the second (`get_Item(1)`).
 
 The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
 
@@ -704,7 +771,7 @@ try {
 }
 ```
 
-Use effective data for rendering diagnostics, validation, and comparisons. If you inspect only [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getmastertheme/), you can miss a master, layout, slide, or shape override that changes the final appearance.
+Use effective data for rendering diagnostics, validation, and comparisons. If you inspect only [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getMasterTheme), you can miss a master, layout, slide, or shape override that changes the final appearance.
 
 ## **FAQ**
 
