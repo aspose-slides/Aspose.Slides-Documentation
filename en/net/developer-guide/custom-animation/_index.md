@@ -101,9 +101,9 @@ presentation.Save("scale.pptx", SaveFormat.Pptx);
 
 ### **Color**
 
-Use [CreateColorEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) to change the fill from blue to orange. [From](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/from/) and [To](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/to/) are colors; [By](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/by/) is a color offset. [IBehavior.Properties](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/properties/) identifies the attribute being animated.
+Choose how PowerPoint interpolates between the [From](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/from/) and [To](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/to/) fill colors with [IColorEffect.ColorSpace](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/colorspace/). [ColorSpace.RGB](https://reference.aspose.com/slides/net/aspose.slides.animation/colorspace/) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [IColorEffect.Direction](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/direction/) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/net/aspose.slides.animation/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+The example uses [CreateColorEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```csharp
 using System.Drawing;
@@ -114,24 +114,44 @@ using Aspose.Slides.Export;
 using var presentation = new Presentation();
 var slide = presentation.Slides[0];
 
-var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-shape.FillFormat.FillType = FillType.Solid;
-shape.FillFormat.SolidFillColor.Color = Color.Blue;
-
-var effect = slide.Timeline.MainSequence.AddEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-effect.Behaviors.Clear();
-
 IBehaviorFactory factory = new BehaviorFactory();
-var color = factory.CreateColorEffect();
-color.Properties.Add(BehaviorProperty.FillColor);
-color.From.Color = Color.Blue;
-color.To.Color = Color.Orange;
-color.Timing.Duration = 2f;
 
-effect.Behaviors.Add(color);
+var settings = new[]
+{
+    ("RGB", ColorSpace.RGB, ColorDirection.Clockwise),
+    ("HSL clockwise", ColorSpace.HSL, ColorDirection.Clockwise),
+    ("HSL counterclockwise", ColorSpace.HSL, ColorDirection.CounterClockwise)
+};
 
-presentation.Save("color.pptx", SaveFormat.Pptx);
+int x = 30;
+foreach (var (label, space, direction) in settings)
+{
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+    shape.AddTextFrame(label);
+    shape.FillFormat.FillType = FillType.Solid;
+    shape.FillFormat.SolidFillColor.Color = Color.Red;
+
+    var effect = slide.Timeline.MainSequence.AddEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+    effect.Behaviors.Clear();
+
+    var color = factory.CreateColorEffect();
+    color.Properties.Add(BehaviorProperty.FillColor);
+    color.From.Color = Color.Red;
+    color.To.Color = Color.Blue;
+    color.ColorSpace = space;
+    color.Direction = direction;
+    color.Timing.Duration = 6f;
+    effect.Behaviors.Add(color);
+    
+    x += 225;
+}
+
+presentation.Save("color-spaces.pptx", SaveFormat.Pptx);
 ```
+
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
 ### **Filter**
 

@@ -106,9 +106,9 @@ try {
 
 ### **Color**
 
-Use [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) to change the fill from blue to orange. [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) and [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) are colors; [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getBy) is a color offset. [Behavior.getProperties](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getProperties) identifies the attribute being animated.
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) and [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) fill colors with [ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+The example uses [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -118,28 +118,45 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
+
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
 ### **Filter**
 

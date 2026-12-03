@@ -38,7 +38,7 @@ Call [Sequence.add_effect](https://reference.aspose.com/slides/python-net/aspose
 
 ### **Rotation**
 
-Use [create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) to create a rotation. [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) specifies a relative angle in degrees; [from_address](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_address/) and [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) specify endpoints.
+Use [create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) to create a rotation. [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) specifies a relative angle in degrees; [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_/) and [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) specify endpoints.
 
 The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
@@ -67,12 +67,11 @@ with slides.Presentation() as presentation:
 
 ### **Scale**
 
-Use [create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) with X/Y percentages: [from_address](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_address/) and [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) describe the starting and ending size, while [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) describes a relative change. Here, 100 means the original size.
+Use [create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) with X/Y percentages: [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_/) and [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) describe the starting and ending size, while [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) describes a relative change. Here, 100 means the original size.
 
 The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
@@ -85,8 +84,8 @@ with slides.Presentation() as presentation:
 
     factory = slides.animation.BehaviorFactory()
     scale = factory.create_scale_effect()
-    scale.from_address = draw.PointF(100, 100)
-    scale.to = draw.PointF(125, 125)
+    scale.from_ = slides.PointF(100, 100)
+    scale.to = slides.PointF(125, 125)
     scale.timing.duration = 2
 
     effect.behaviors.add(scale)
@@ -96,35 +95,51 @@ with slides.Presentation() as presentation:
 
 ### **Color**
 
-Use [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) to change the fill from blue to orange. [from_address](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_address/) and [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) are colors; [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/by/) is a color offset. [Behavior.properties](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/properties/) identifies the attribute being animated.
+Choose how PowerPoint interpolates between the [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_/) and [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) fill colors with [ColorEffect.color_space](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/color_space/). [ColorSpace.RGB](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colorspace/) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [ColorEffect.direction](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/direction/) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+The example uses [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 100, 160, 80)
-    shape.fill_format.fill_type = slides.FillType.SOLID
-    shape.fill_format.solid_fill_color.color = draw.Color.blue
-
-    effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.ON_CLICK)
-    effect.behaviors.clear()
-
     factory = slides.animation.BehaviorFactory()
-    color = factory.create_color_effect()
-    color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
-    color.from_address.color = draw.Color.blue
-    color.to.color = draw.Color.orange
-    color.timing.duration = 2
 
-    effect.behaviors.add(color)
+    settings = [
+        ("RGB", slides.animation.ColorSpace.RGB, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL clockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL counterclockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.COUNTER_CLOCKWISE),
+    ]
 
-    presentation.save("color.pptx", slides.export.SaveFormat.PPTX)
+    x = 30
+    for label, space, direction in settings:
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 190, 210, 120)
+        shape.add_text_frame(label)
+        shape.fill_format.fill_type = slides.FillType.SOLID
+        shape.fill_format.solid_fill_color.color = slides.Color.red
+
+        effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.WITH_PREVIOUS)
+        effect.behaviors.clear()
+
+        color = factory.create_color_effect()
+        color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
+        color.from_.color = slides.Color.red
+        color.to.color = slides.Color.blue
+        color.color_space = space
+        color.direction = direction
+        color.timing.duration = 6
+        effect.behaviors.add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
 ### **Filter**
 
@@ -157,7 +172,7 @@ with slides.Presentation() as presentation:
 
 ### **Property**
 
-Use [create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) to animate opacity. [from_address](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_address/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/), and [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) are strings interpreted using [value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) and [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/). Choose endpoints or a relative offset rather than setting all three indiscriminately.
+Use [create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) to animate opacity. [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/), and [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) are strings interpreted using [value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) and [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
 Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
@@ -177,7 +192,7 @@ with slides.Presentation() as presentation:
     property_behavior.properties.add(slides.animation.BehaviorProperty.style_opacity.value)
     property_behavior.value_type = slides.animation.PropertyValueType.NUMBER
     property_behavior.calc_mode = slides.animation.PropertyCalcModeType.LINEAR
-    property_behavior.from_address = "0.25"
+    property_behavior.from_ = "0.25"
     property_behavior.to = "1"
     property_behavior.timing.duration = 2
 
@@ -308,7 +323,7 @@ Other repeat policies include [repeat_duration](https://reference.aspose.com/sli
 
 ## **Build a Motion Path**
 
-Use [create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) to create motion. Its [from_address](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_address/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/), and [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) and assign it to [MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/). [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) stores the path commands.
+Use [create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) to create motion. Its [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/), and [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) and assign it to [MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/). [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) stores the path commands.
 
 [MotionCommandPathType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncommandpathtype/) selects the operation:
 
