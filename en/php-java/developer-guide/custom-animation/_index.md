@@ -28,17 +28,17 @@ An animation is organized as **Timeline → Sequence → Effect → Behaviors**:
 - Each slide has a timeline containing its main sequence and interactive sequences.
 - A [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) contains effects, potentially targeting different shapes.
 - An [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) identifies a target shape, preset, subtype, and effect timing.
-- The collection returned by [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/getbehaviors/) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
+- The collection returned by [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
 
 ## **Create Individual Behaviors**
 
-Call [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/addeffect/) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/getbehaviors/) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/clear/) when deliberately replacing them.
+Call [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) when deliberately replacing them.
 
 [BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its imports and assumes that the PHP/Java Bridge and the Aspose.Slides PHP library have been loaded. Later editing examples state which output file they use.
 
 ### **Rotation**
 
-Use [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createrotationeffect/) to create a rotation. [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/getby/) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/getfrom/) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/getto/) specify endpoints.
+Use [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect) to create a rotation. [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) specify endpoints.
 
 The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
@@ -79,7 +79,7 @@ try {
 
 ### **Scale**
 
-Use [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createscaleeffect/) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/getfrom/) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/getto/) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/getby/) describes a relative change. Here, 100 means the original size.
+Use [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) describes a relative change. Here, 100 means the original size.
 
 The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
@@ -122,13 +122,15 @@ try {
 
 ### **Color**
 
-Use [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createcoloreffect/) to change the fill from blue to orange. [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/getfrom/) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/getto/) are colors; [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/getby/) is a color offset. The behavior's [BehaviorPropertyCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorpropertycollection/) identifies the attribute being animated.
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo) fill colors with [ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+The example uses [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -139,38 +141,54 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **Filter**
 
-Use [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createfiltereffect/) to select a wipe. [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/gettype/), [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/getsubtype/), and [getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/getreveal/) specify the filter, direction, and whether to reveal or hide the shape.
+Use [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect) to select a wipe. [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype), and [getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) specify the filter, direction, and whether to reveal or hide the shape.
 
 This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
 
@@ -214,7 +232,7 @@ try {
 
 ### **Property**
 
-Use [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) to animate opacity. [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/getfrom/), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/getto/), and [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/getby/) are strings interpreted using [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/getvaluetype/) and [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/getcalcmode/). Choose endpoints or a relative offset rather than setting all three indiscriminately.
+Use [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect) to animate opacity. [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo), and [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) are strings interpreted using [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) and [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
 Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
@@ -260,7 +278,7 @@ try {
 
 ### **Set**
 
-Use [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createseteffect/) to assign visibility through [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/getto/). A set behavior does not interpolate between endpoints.
+Use [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect) to assign visibility through [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo). A set behavior does not interpolate between endpoints.
 
 The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
 
@@ -300,7 +318,7 @@ try {
 
 ### **Command**
 
-Use [createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createcommandeffect/) and configure [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/gettype/), [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/getcommandstring/), and [getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/getshapetarget/). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addaudioframeembedded/) and attaches a play command to the audio frame.
+Use [createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) and configure [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString), and [getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) and attaches a play command to the audio frame.
 
 The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
 
@@ -348,7 +366,7 @@ Saving stores the command in `command.pptx`; it does not play the recording. Pla
 
 ## **Manage the Behavior Collection**
 
-[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) supports [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/remove/), and [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/removeat/). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) supports [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove), and [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
 
 The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
 
@@ -393,11 +411,11 @@ The output is `ScaleEffect`: only scaling remains. Collection order does not, by
 
 ## **Configure Behavior Timing**
 
-A behavior has its own [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/), independent of the timing returned by [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/gettiming/). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
+A behavior has its own [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/), independent of the timing returned by [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
 
 ### **Set Duration, Delay, Repetition, and Acceleration**
 
-Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getduration/)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/gettriggerdelaytime/)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/setrepeatcount/). [getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getaccelerate/) and [getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getdecelerate/) are fractions of the duration; keep their sum at most 1.
+Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate) and [getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate) are fractions of the duration; keep their sum at most 1.
 
 The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
 
@@ -426,11 +444,11 @@ try {
 
 The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
 
-Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getrepeatduration/), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getrepeatuntilendslide/), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getrepeatuntilnextclick/); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/getautoreverse/) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
+Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
 
 ## **Build a Motion Path**
 
-Use [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/createmotioneffect/) to create motion. Its [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/getfrom/), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/getto/), and [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/getby/) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) and assign it with [MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/setpath/). [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) stores the path commands.
+Use [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect) to create motion. Its [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo), and [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) and assign it with [MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) stores the path commands.
 
 [MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/) selects the operation:
 
@@ -444,11 +462,11 @@ Use [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.sli
 
 [MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/getorigin/), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/getpatheditmode/), which controls how the path moves when the shape is moved.
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode), which controls how the path moves when the shape is moved.
 
 ### **Create a Straight Path**
 
-Create a motion behavior with a starting point, one straight segment, and an end command. [MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/add/) takes the command type, its points, the point type, and a relative-coordinate flag.
+Create a motion behavior with a starting point, one straight segment, and an end command. [MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add) takes the command type, its points, the point type, and a relative-coordinate flag.
 
 The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
@@ -570,7 +588,7 @@ The path in `curve.pptx` still has three commands; its middle command now define
 
 ## **Inspect and Edit a Saved Path**
 
-Each [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/getpoints/), [getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/getcommandtype/), [getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/getpointstype/), and [isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/isrelative/). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
+Each [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType), and [isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
 
 ### **Read Commands and Coordinates**
 
@@ -640,7 +658,7 @@ The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unch
 
 ### **Replace a Segment**
 
-Use [insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/insert/) and [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/removeat/) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
+Use [insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) and [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
 This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
@@ -729,7 +747,7 @@ The output is `Rotation preserved: true`. Apply the same type-checking pattern t
 
 The order in [BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/) and [accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/) settings. Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [Shape Animation](/slides/php-java/shape-animation/).
 
-The effect's [getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/gettype/) and [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/getsubtype/) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
+The effect's [getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType) and [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
 ## **Format Compatibility**
 

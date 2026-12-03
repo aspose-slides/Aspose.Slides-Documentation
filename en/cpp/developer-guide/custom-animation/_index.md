@@ -142,13 +142,15 @@ presentation->Dispose();
 
 ### **Color**
 
-Use [CreateColorEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) to change the fill from blue to orange. [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_from/) and [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_to/) are colors; [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_by/) is a color offset. [IBehavior::get_Properties](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_properties/) identifies the attribute being animated.
+Choose how PowerPoint interpolates between the [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_from/) and [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_to/) fill colors with [IColorEffect::get_ColorSpace](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_colorspace/). [ColorSpace::RGB](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colorspace/) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [IColorEffect::get_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_direction/) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+The example uses [CreateColorEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
 #include <DOM/Animation/BehaviorProperty.h>
+#include <DOM/Animation/ColorDirection.h>
+#include <DOM/Animation/ColorSpace.h>
 #include <DOM/Animation/EffectSubtype.h>
 #include <DOM/Animation/EffectTriggerType.h>
 #include <DOM/Animation/EffectType.h>
@@ -179,26 +181,52 @@ using namespace System::Drawing;
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-shape->get_FillFormat()->set_FillType(FillType::Solid);
-shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Blue());
-
-auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-effect->get_Behaviors()->Clear();
-
 auto factory = MakeObject<BehaviorFactory>();
-auto color = factory->CreateColorEffect();
-color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
-color->get_From()->set_Color(Color::get_Blue());
-color->get_To()->set_Color(Color::get_Orange());
-color->get_Timing()->set_Duration(2.0f);
 
-effect->get_Behaviors()->Add(color);
+struct ColorSetting
+{
+    String label;
+    ColorSpace space;
+    ColorDirection direction;
+};
+const ColorSetting settings[] =
+{
+    {u"RGB", ColorSpace::RGB, ColorDirection::Clockwise},
+    {u"HSL clockwise", ColorSpace::HSL, ColorDirection::Clockwise},
+    {u"HSL counterclockwise", ColorSpace::HSL, ColorDirection::CounterClockwise}
+};
 
-presentation->Save(u"color.pptx", SaveFormat::Pptx);
+auto x = 30;
+for (const auto& setting : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 190, 210, 120);
+    shape->AddTextFrame(setting.label);
+    shape->get_FillFormat()->set_FillType(FillType::Solid);
+    shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Red());
+
+    auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+    effect->get_Behaviors()->Clear();
+
+    auto color = factory->CreateColorEffect();
+    color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
+    color->get_From()->set_Color(Color::get_Red());
+    color->get_To()->set_Color(Color::get_Blue());
+    color->set_ColorSpace(setting.space);
+    color->set_Direction(setting.direction);
+    color->get_Timing()->set_Duration(6.0f);
+    effect->get_Behaviors()->Add(color);
+
+    x += 225;
+}
+
+presentation->Save(u"color-spaces.pptx", SaveFormat::Pptx);
 
 presentation->Dispose();
 ```
+
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
 ### **Filter**
 
