@@ -666,6 +666,72 @@ foreach ($settings as $name => [$rule, $spacing]) {
 
 Array row spacing is separate from paragraph spacing. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) and [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) add space around the containing paragraph, not between array rows. Likewise, [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
 
+### **Distribute Equation Columns Horizontally**
+
+Use [setMaximumDistribution](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setMaximumDistribution) to expand an equation array to the width available in its container, such as a text frame. Use [setObjectDistribution](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setObjectDistribution) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification). For vertical spacing between rows, use [setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) and [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```php
+use aspose\slides\MathArray;
+use aspose\slides\MathBlock;
+use aspose\slides\MathJustification;
+use aspose\slides\MathematicalText;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+use aspose\slides\TextAutofitType;
+
+$createRow = static function (string $expression) {
+    $text = new MathematicalText($expression);
+    $text->getFormat()->setFontHeight(20);
+    return $text;
+};
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 440, SlideSizeScaleType::DoNotScale);
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $labels = ["Both off", "Maximum only", "Object only", "Both on"];
+    $maximumDistribution = [false, true, false, true];
+    $objectDistribution = [false, false, true, true];
+
+    $y = 5;
+    foreach ($labels as $i => $labelText) {
+        $label = $shapes->addAutoShape(ShapeType::Rectangle, 5, $y, 145, 104);
+        $label->getTextFrame()->setText($labelText);
+        $label->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0)->getPortionFormat()->setFontHeight(17);
+
+        $frame = $shapes->addMathShape(155, $y, 550, 104);
+        $frame->getTextFrame()->getTextFrameFormat()->setAutofitType(TextAutofitType::None);
+
+        $mathParagraph = $frame->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0)->getMathParagraph();
+        $mathParagraph->setJustification(MathJustification::LeftJustified);
+
+        $firstRow = $createRow("x&=1&y&=2");
+        $secondRow = $createRow("a+b+c&=12&z&=u+v");
+        $thirdRow = $createRow("k&=0&t&=3");
+        $array = new MathArray($firstRow);
+        $array->getArguments()->add($secondRow);
+        $array->getArguments()->add($thirdRow);
+        $array->setMaximumDistribution($maximumDistribution[$i]);
+        $array->setObjectDistribution($objectDistribution[$i]);
+
+        $mathParagraph->add(new MathBlock($array));
+        $y += 108;
+    }
+    $presentation->save("equation-array-distribution.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
 ## **Add Trigonometric Functions**
 
 Use [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) when the argument is the current element and the function name is known.

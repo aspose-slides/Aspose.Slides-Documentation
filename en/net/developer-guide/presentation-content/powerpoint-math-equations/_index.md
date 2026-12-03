@@ -593,6 +593,63 @@ MathematicalText CreateText(string value)
 Array row spacing is separate from paragraph spacing. [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) and [SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) add space around the containing paragraph, not between array rows. Likewise, [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
 
 
+### **Distribute Equation Columns Horizontally**
+
+Use [MaximumDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/maximumdistribution/) to expand an equation array to the width available in its container, such as a text frame. Use [ObjectDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/objectdistribution/) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/). For vertical spacing between rows, use [RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) and [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 440, SlideSizeScaleType.DoNotScale);
+var shapes = presentation.Slides[0].Shapes;
+
+var settings = new (string Label, bool Maximum, bool Object)[] {
+    ("Both off", false, false),
+    ("Maximum only", true, false),
+    ("Object only", false, true),
+    ("Both on", true, true)
+};
+
+int y = 5;
+foreach (var setting in settings)
+{
+    var label = shapes.AddAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+    label.TextFrame.Text = setting.Label;
+    label.TextFrame.Paragraphs[0].Portions[0].PortionFormat.FontHeight = 17;
+
+    var frame = shapes.AddMathShape(155, y, 550, 104);
+    frame.TextFrame.TextFrameFormat.AutofitType = TextAutofitType.None;
+
+    var portion = (IMathPortion)frame.TextFrame.Paragraphs[0].Portions[0];
+    portion.MathParagraph.Justification = MathJustification.LeftJustified;
+
+    var rows = new[] { Row("x&=1&y&=2"), Row("a+b+c&=12&z&=u+v"), Row("k&=0&t&=3") };
+    var array = new MathArray(rows);
+    array.MaximumDistribution = setting.Maximum;
+    array.ObjectDistribution = setting.Object;
+
+    portion.MathParagraph.Add(new MathBlock(array));
+    y += 108;
+}
+presentation.Save("equation-array-distribution.pptx", SaveFormat.Pptx);
+
+MathematicalText Row(string expression)
+{
+    var text = new MathematicalText(expression);
+    text.Format.FontHeight = 20;
+    return text;
+}
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
 ## **Add Trigonometric Functions**
 
 Use [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) when the argument is the current element and the function name is known.

@@ -880,6 +880,95 @@ for (const auto& setting : settings)
 
 Array row spacing is separate from paragraph spacing. [set_SpaceBefore](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_spacebefore/) and [set_SpaceAfter](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_spaceafter/) add space around the containing paragraph, not between array rows. Likewise, [IMathParagraph::set_Justification](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathparagraph/set_justification/) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
 
+### **Distribute Equation Columns Horizontally**
+
+Use [set_MaximumDistribution](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imatharray/set_maximumdistribution/) to expand an equation array to the width available in its container, such as a text frame. Use [set_ObjectDistribution](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imatharray/set_objectdistribution/) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [set_BaseJustification](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imatharray/set_basejustification/). For vertical spacing between rows, use [set_RowSpacingRule](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imatharray/set_rowspacingrule/) and [set_RowSpacing](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imatharray/set_rowspacing/).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```cpp
+#include <system/array.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IPortion.h>
+#include <DOM/IPortionFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideSize.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/ITextFrameFormat.h>
+#include <DOM/MathText/IMathParagraph.h>
+#include <DOM/MathText/MathArray.h>
+#include <DOM/MathText/MathBlock.h>
+#include <DOM/MathText/MathJustification.h>
+#include <DOM/MathText/MathPortion.h>
+#include <DOM/MathText/MathematicalText.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <DOM/SlideSizeScaleType.h>
+#include <DOM/TextAutofitType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::MathText;
+
+auto presentation = System::MakeObject<Presentation>();
+presentation->get_SlideSize()->SetSize(720, 440, SlideSizeScaleType::DoNotScale);
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+struct DistributionSettings
+{
+    System::String label;
+    bool maximum;
+    bool object;
+};
+
+DistributionSettings settings[] = {
+    {u"Both off", false, false},
+    {u"Maximum only", true, false},
+    {u"Object only", false, true},
+    {u"Both on", true, true}
+};
+
+auto createRow = [](System::String expression)
+{
+    auto text = System::MakeObject<MathematicalText>(expression);
+    text->get_Format()->set_FontHeight(20);
+    return text;
+};
+
+auto y = 5;
+for (const auto& setting : settings)
+{
+    auto label = shapes->AddAutoShape(ShapeType::Rectangle, 5, y, 145, 104);
+    label->get_TextFrame()->set_Text(setting.label);
+    label->get_TextFrame()->get_Paragraph(0)->get_Portion(0)->get_PortionFormat()->set_FontHeight(17);
+
+    auto frame = shapes->AddMathShape(155, y, 550, 104);
+    frame->get_TextFrame()->get_TextFrameFormat()->set_AutofitType(TextAutofitType::None);
+
+    auto portion = System::ExplicitCast<MathPortion>(frame->get_TextFrame()->get_Paragraph(0)->get_Portion(0));
+    auto mathParagraph = portion->get_MathParagraph();
+    mathParagraph->set_Justification(MathJustification::LeftJustified);
+
+    auto rows = System::MakeArray<System::SharedPtr<IMathElement>>({createRow(u"x&=1&y&=2"), createRow(u"a+b+c&=12&z&=u+v"), createRow(u"k&=0&t&=3")});
+    auto equationArray = System::MakeObject<MathArray>(rows);
+    equationArray->set_MaximumDistribution(setting.maximum);
+    equationArray->set_ObjectDistribution(setting.object);
+
+    auto block = System::MakeObject<MathBlock>(equationArray);
+    mathParagraph->Add(block);
+    y += 108;
+}
+presentation->Save(u"equation-array-distribution.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
 ## **Add Trigonometric Functions**
 
 Use [AsArgumentOfFunction](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/asargumentoffunction/) when the argument is the current element and the function name is known.

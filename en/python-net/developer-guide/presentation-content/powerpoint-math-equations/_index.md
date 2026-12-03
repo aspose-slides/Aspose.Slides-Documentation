@@ -560,6 +560,61 @@ for rule, spacing in settings:
 
 Array row spacing is separate from paragraph spacing. [space_before](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_before/) and [space_after](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_after/) add space around the containing paragraph, not between array rows. Likewise, [MathParagraph.justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathparagraph/justification/) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
 
+### **Distribute Equation Columns Horizontally**
+
+Use [maximum_distribution](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/maximum_distribution/) to expand an equation array to the width available in its container, such as a text frame. Use [object_distribution](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/object_distribution/) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [base_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/base_justification/). For vertical spacing between rows, use [row_spacing_rule](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing_rule/) and [row_spacing](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/matharray/row_spacing/).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+
+def create_row(expression):
+    text = math.MathematicalText(expression)
+    text.format.font_height = 20
+    return text
+
+
+with slides.Presentation() as presentation:
+    presentation.slide_size.set_size(720, 440, slides.SlideSizeScaleType.DO_NOT_SCALE)
+    shapes = presentation.slides[0].shapes
+
+    settings = [
+        ("Both off", False, False),
+        ("Maximum only", True, False),
+        ("Object only", False, True),
+        ("Both on", True, True),
+    ]
+
+    y = 5
+    for label_text, maximum_distribution, object_distribution in settings:
+        label = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 5, y, 145, 104)
+        label.text_frame.text = label_text
+        label.text_frame.paragraphs[0].portions[0].portion_format.font_height = 17
+
+        frame = shapes.add_math_shape(155, y, 550, 104)
+        frame.text_frame.text_frame_format.autofit_type = slides.TextAutofitType.NONE
+
+        math_paragraph = frame.text_frame.paragraphs[0].portions[0].math_paragraph
+        math_paragraph.justification = math.MathJustification.LEFT_JUSTIFIED
+
+        rows = [create_row("x&=1&y&=2"), create_row("a+b+c&=12&z&=u+v"), create_row("k&=0&t&=3")]
+        equation_array = math.MathArray(rows)
+        equation_array.maximum_distribution = maximum_distribution
+        equation_array.object_distribution = object_distribution
+
+        math_paragraph.add(math.MathBlock(equation_array))
+        y += 108
+
+    presentation.save("equation-array-distribution.pptx", slides.export.SaveFormat.PPTX)
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
 ## **Add Trigonometric Functions**
 
 Use [as_argument_of_function](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/as_argument_of_function/) when the argument is the current element and the function name is known.

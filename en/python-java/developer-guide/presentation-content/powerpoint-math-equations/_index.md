@@ -700,6 +700,69 @@ for name, rule, spacing in settings:
 
 Array row spacing is separate from paragraph spacing. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) and [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) add space around the containing paragraph, not between array rows. Likewise, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
 
+### **Distribute Equation Columns Horizontally**
+
+Use [setMaximumDistribution](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setMaximumDistribution) to expand an equation array to the width available in its container, such as a text frame. Use [setObjectDistribution](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setObjectDistribution) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification). For vertical spacing between rows, use [setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) and [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathArray, MathBlock, MathJustification, MathematicalText, Presentation, SaveFormat, ShapeType, SlideSizeScaleType, TextAutofitType
+
+def create_row(expression):
+    text = MathematicalText(expression)
+    text.getFormat().setFontHeight(20)
+    return text
+
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 440, SlideSizeScaleType.DoNotScale)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    labels = ("Both off", "Maximum only", "Object only", "Both on")
+    maximum_distribution = (False, True, False, True)
+    object_distribution = (False, False, True, True)
+
+    y = 5
+    for i, caption in enumerate(labels):
+        label = shapes.addAutoShape(ShapeType.Rectangle, 5, y, 145, 104)
+        label.getTextFrame().setText(caption)
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17)
+
+        frame = shapes.addMathShape(155, y, 550, 104)
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(TextAutofitType.None_)
+
+        portion = frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+        portion.getMathParagraph().setJustification(MathJustification.LeftJustified)
+
+        first_row = create_row("x&=1&y&=2")
+        second_row = create_row("a+b+c&=12&z&=u+v")
+        third_row = create_row("k&=0&t&=3")
+        equation_array = MathArray(first_row)
+        equation_array.getArguments().add(second_row)
+        equation_array.getArguments().add(third_row)
+        equation_array.setMaximumDistribution(maximum_distribution[i])
+        equation_array.setObjectDistribution(object_distribution[i])
+
+        portion.getMathParagraph().add(MathBlock(equation_array))
+        y += 108
+
+    presentation.save("equation-array-distribution.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
 ## **Add Trigonometric Functions**
 
 Use [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) when the argument is the current element and the function name is known.
