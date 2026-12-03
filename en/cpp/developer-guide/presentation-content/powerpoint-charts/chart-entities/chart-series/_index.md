@@ -363,6 +363,47 @@ The resulting series name is `Product A 2026`, with a space between the two cell
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
+### **Get the Source Cells of Series Names**
+
+To find out where a series name comes from, read [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/) and check its [get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/). For `Worksheet`, [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) returns the address of the cells that supply the name. This address excludes the series' numeric values and does not represent the chart's full data range.
+
+For other source types, the method returns an empty string. A series can still have a name, such as a string literal, even when no worksheet address is available.
+
+The following example assumes that the first shape on the first slide of `sample.pptx` is a chart. Some series names come from worksheet cells, and one is a string literal. The example prints each name, its source type, and its worksheet address when available.
+
+```cpp
+#include <DOM/Chart/DataSourceType.h>
+#include <DOM/Chart/IChartData.h>
+#include <DOM/Chart/IChartSeries.h>
+#include <DOM/Chart/IChartSeriesCollection.h>
+#include <DOM/Chart/IStringChartValue.h>
+#include <DOM/IChart.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <system/console.h>
+#include <system/enum.h>
+#include <system/shared_ptr.h>
+#include <system/string.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Charts;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
+auto chart = AsCast<IChart>(presentation->get_Slide(0)->get_Shape(0));
+
+auto series = chart->get_ChartData()->get_Series();
+for (auto i = 0; i < series->get_Count(); ++i)
+{
+    auto name = series->idx_get(i)->get_Name();
+    auto address = name->GetCellsAddressInWorkbook();
+
+    Console::WriteLine(u"Series name: " + name->ToString());
+    Console::WriteLine(u"Data source: " + Enum<DataSourceType>::GetName(name->get_DataSourceType()));
+    Console::WriteLine(String::IsNullOrEmpty(address) ? u"No worksheet address is available for this source type." : u"Worksheet address: " + address);
+}
+```
+
 ## **Get the Automatic Series Fill Color**
 
 [IChartSeries::GetAutomaticSeriesColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/getautomaticseriescolor/) returns the color calculated from the series index and the chart style. This is the color used when the series fill has not been explicitly defined. Calling the method reads the calculated color; it does not assign a new fill.

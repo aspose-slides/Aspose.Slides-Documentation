@@ -230,6 +230,29 @@ The resulting series name is `Product A 2026`, with a space between the two cell
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
+### **Get the Source Cells of Series Names**
+
+To find out where a series name comes from, read [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) and check its [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/). For `WORKSHEET`, [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) returns the address of the cells that supply the name. This address excludes the series' numeric values and does not represent the chart's full data range.
+
+For other source types, the method returns an empty string. A series can still have a name, such as a string literal, even when no worksheet address is available.
+
+The following example assumes that the first shape on the first slide of `sample.pptx` is a chart. Some series names come from worksheet cells, and one is a string literal. The example prints each name, its source type, and its worksheet address when available.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
+
 ## **Get the Automatic Series Fill Color**
 
 [ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) returns the color calculated from the series index and the chart style. This is the color used when the series fill has not been explicitly defined. Calling the method reads the calculated color; it does not assign a new fill.
