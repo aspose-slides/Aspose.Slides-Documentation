@@ -18,33 +18,33 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "إدراج وتحرير المعادلات الرياضية في ملفات PowerPoint PPT و PPTX باستخدام Aspose.Slides لـ Android، مع دعم OMML، والتحكم في التنسيق، وأمثلة شفرة Java واضحة."
+description: "إدراج وتحرير المعادلات الرياضية في عروض PowerPoint بصيغ PPT و PPTX باستخدام Aspose.Slides للـ Android، مع دعم OMML، أدوات تنسيق، وأمثلة كود Java واضحة."
 ---
 ## **نظرة عامة**
 
-PowerPoint يخزن المعادلات بصيغة Office Math Markup Language (OMML). مع Aspose.Slides for Android via Java، يمكنك إنشاء نفس نوع محتوى الرياضيات برمجيًا: كسور، جذور، دوال، حدود، عمليات N-ary، مصفوفات، مصفوفات (arrays)، وكتل رياضية منسقة.
+PowerPoint يخزن المعادلات بصيغة Office Math Markup Language (OMML). مع Aspose.Slides for Android عبر Java، يمكنك إنشاء نفس نوع محتوى الرياضيات برمجياً: الكسور، الجذور، الدوال، الحدود، المشغّلات N-ary، المصفوفات، المصفوفات المتعددة، وكتل الرياضيات المنسقة.
 
 في PowerPoint، يضيف المستخدمون عادة المعادلات من **Insert > Equation**:
 
-![علامة تبويب Insert في PowerPoint مع أمر Equation محدد](powerpoint-math-equations_1.png)
+![شريط إدراج PowerPoint مع تحديد أمر Equation](powerpoint-math-equations_1.png)
 
-الناتج هو نص رياضي قابل للتحرير على الشريحة:
+النتيجة هي نص رياضي قابل للتحرير على الشريحة:
 
 ![شريحة PowerPoint تحتوي على معادلة رياضية قابلة للتحرير](powerpoint-math-equations_2.png)
 
-Aspose.Slides يبني هذا النص الرياضي من خلال ثلاثة كائنات رئيسية:
+Aspose.Slides يبني ذلك النص الرياضي عبر ثلاثة كائنات رئيسية:
 
-- شكل رياضي، يُنشأ بـ [addMathShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/)، وهو الشكل الذي يحتوي على المعادلة.
-- [MathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathportion/) يخزن محتوى الرياضيات داخل إطار نص الشكل.
-- [MathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathparagraph/) يحتوي على واحد أو أكثر من كائنات [MathBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathblock/).
+- شكل رياضي، يُنشأ باستخدام [addMathShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/)، وهو الشكل الذي يحتوي المعادلة.
+- [MathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathportion/) يخزن محتوى الرياضيات داخل إطار النص الخاص بالشكل.
+- [MathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathparagraph/) يحتوي على كائن واحد أو أكثر من كائنات [MathBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathblock/).
 
-معظم الأمثلة أدناه تستخدم [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) والطرق السلسة من [IMathElement](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) للحفاظ على كود مختصر وسهل القراءة.
+معظم الأمثلة أدناه تستخدم [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) والطرق المتسلسلة من [IMathElement](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) لجعل الشيفرة قصيرة وسهلة القراءة.
 
-للحالات المتعلقة بتصدير MathML، راجع [Export Math Equations from Presentations on Android](/slides/ar/androidjava/exporting-math-equations/).
+للحالات التي تحتاج إلى تصدير MathML، راجع [Export Math Equations from Presentations on Android](/slides/ar/androidjava/exporting-math-equations/).
 
 ## **إنشاء معادلة**
 
-هذا المثال يستخدم [addMathShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) لإنشاء شكل رياضي ويضيف نظرية فيثاغورث:
+تستخدم هذه العينة [addMathShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) لإنشاء شكل رياضي وتضيف نظرية فيثاغورس:
 
 ![المعادلة c² = a² + b²](powerpoint-math-equations_3.png)
 
@@ -74,13 +74,15 @@ try {
 }
 ```
 
-{{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) يُنشئ شكلًا يحتوي مسبقًا على فقرة رياضية. الوصول إلى أول [MathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathportion/)، استدعاء [getMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/#getMathParagraph--)، وإضافة كتل رياضية أو عناصر رياضية إليها.
+{{% alert color="info" title="ملاحظة" %}}
+
+[addMathShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) ينشئ شكلاً يحتوي بالفعل على فقرة رياضية. احصل على أول [MathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathportion/)، استدعِ [getMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/#getMathParagraph--)، وأضف كتل أو عناصر رياضية إليها.
+
 {{% /alert %}}
 
 ### **دمج كتل الرياضيات**
 
-عند بناء أجزاء من معادلة بشكل مستقل ككائنات [IMathBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathblock/)، استخدم [joinBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) لدمجها. المثال يُنشئ `c² =` في الكتلة اليسرى و `a² + b²` في الكتلة اليمنى. [setSuperscript](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) يُنشئ أسسًا رياضية قابلة للتحرير لجميع القوي الثلاثة.
+عند بناء أجزاء المعادلة بشكل مستقل ككائنات [IMathBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathblock/)، استخدم [joinBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) لدمجها. تُنشئ العينة `c² =` في الكتلة اليسرى و`a² + b²` في الكتلة اليمنى. [setSuperscript](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) ينشئ أسس رياضية قابلة للتحرير للثلاث قوى.
 
 ```java
 import com.aspose.slides.*;
@@ -111,15 +113,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) تُعيد `leftBlock` نفسها، الآن تحتوي على الجزئين بالترتيب، وتترك `rightBlock` فارغًا. أضف الكتلة المدمجة إلى [IMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/) مرة واحدة فقط. بعد إعادة فتح `equation.pptx`، تحتوي الفقرة على كتلة واحدة تمثل `c² = a² + b²`، مع الحفاظ على الأسس الثلاثة كأسس رياضية.
+[joinBlock](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) يُعيد `leftBlock` نفسه، الآن يحتوي على الجزأين بالترتيب، ويترك `rightBlock` فارغًا. أضف الكتلة المدمجة إلى [IMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/) مرة واحدة فقط. بعد إعادة فتح `equation.pptx`، تحتوي الفقرة على كتلة واحدة تمثل `c² = a² + b²`، مع الحفاظ على جميع الأسس الثلاثة كأُسوف رياضية.
 
-استدعاء [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) كـ `leftBlock.add(rightBlock)` يحاول إدراج كتلة داخل أخرى مباشرةً ويسكب `InvalidOperationException`.
+استدعاء [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) كـ `leftBlock.add(rightBlock)` يحاول وضع كتلة داخل أخرى مباشرةً ويرمي `InvalidOperationException`.
 
 ## **إضافة كسور**
 
-استخدم [divide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) لإنشاء كسر. يمكنك اختيار نمط الكسر عبر [MathFractionTypes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathfractiontypes/).
+استخدم [divide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) لإنشاء كسر. يمكنك اختيار نمط الكسر باستخدام [MathFractionTypes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathfractiontypes/).
 
-![كسر مائل يُظهر 1 مقسومًا على x](powerpoint-math-equations_4.png)
+![كسر مائل يظهر 1 مقسوماً على x](powerpoint-math-equations_4.png)
 
 ```java
 import com.aspose.slides.*;
@@ -143,7 +145,7 @@ try {
 }
 ```
 
-للحصول على كسر مكدس، استخدم [MathFractionTypes.Bar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathfractiontypes/#Bar):
+لإنشاء كسر مكدس، استخدم [MathFractionTypes.Bar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathfractiontypes/#Bar):
 
 ```java
 import com.aspose.slides.*;
@@ -153,9 +155,9 @@ IMathFraction stackedFraction = new MathematicalText("x + 1").divide("y - 1", Ma
 
 ## **إضافة جذور**
 
-استخدم [radical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) لإنشاء جذر تربيعي أو مكعبي أو أي جذر آخر. العنصر الحالي يصبح القاعدة، والوسيط يصبح الدرجة.
+استخدم [radical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) لإنشاء جذر مربع، جذر مكعب، أو جذور أخرى. العنصر الحالي يصبح الأساس، والوسيطة تصبح الدرجة.
 
-![تعبير جذر n‑th مع x تحت علامة الجذر](powerpoint-math-equations_5.png)
+![تعبير جذري من الدرجة n مع x تحت علامة الجذر](powerpoint-math-equations_5.png)
 
 ```java
 import com.aspose.slides.*;
@@ -179,13 +181,13 @@ try {
 }
 ```
 
-### **إظهار أو إخفاء درجة الجذر التربيعي**
+### **إظهار أو إخفاء درجة الجذر المربع**
 
-يمكن للجذر التربيعي إظهار 2 صريحة أو استخدام الصيغة التقليدية √x. طريقة [setHideDegree](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathradical/#setHideDegree-boolean-) في [IMathRadical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathradical/) تتحكم في الشكل الظاهر. كلا الشكلين يحتفظان بالدرجة 2 والقاعدة x في المعادلة القابلة للتحرير.
+يمكن أن يُظهر الجذر المربع رقم 2 صراحةً أو يستخدم الصيغة التقليدية √x. طريقة [setHideDegree](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathradical/#setHideDegree-boolean-) في [IMathRadical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathradical/) تتحكم في الشكل الظاهر. كلا الشكلين يحتفظان بالدرجة 2 والجذر x في المعادلة القابلة للتحرير.
 
-![نفس الجذر التربيعي مع الدرجة مرئية على اليسار ومخفية على اليمين](square-root-degree.png)
+![نفس الجذر المربع مع الدرجة مرئية على اليسار ومخفية على اليمين](square-root-degree.png)
 
-المثال يحفظ الجذر التربيعي نفسه مرتين. في `visible-degree.pptx` تكون الدرجة مرئية. في `hidden-degree.pptx` تكون مخفية.
+العينة تحفظ نفس الجذر المربع مرتين. في `visible-degree.pptx`، يكون الرقم 2 مرئياً. في `hidden-degree.pptx` يكون مخفياً.
 
 ```java
 import com.aspose.slides.*;
@@ -212,7 +214,7 @@ try {
 
 ## **إضافة دوال وحدود**
 
-استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) أو [function](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) للدوال مثل `sin(x)`, `log(x)`, أو لأسماء دوال مخصصة. للحدود، ضع `lim` داخل [MathLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathlimit/) أو استخدم [setLowerLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-).
+استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) أو [function](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) للدوال مثل `sin(x)`, `log(x)`, أو أسماء دوال مخصصة. للحدود، ضع `lim` في [MathLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathlimit/) أو استخدم [setLowerLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-).
 
 ![حد x عندما يقترب x من اللانهاية](powerpoint-math-equations_8.png)
 
@@ -239,7 +241,7 @@ try {
 }
 ```
 
-لإنشاء اسم دالة مخصص، اجعل اسم الدالة هو العنصر الحالي واستدعِ [function](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) مع وسيطه:
+لإنشاء دالة باسم مخصص، اجعل اسم الدالة هو العنصر الحالي واستدعِ [function](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) مع وسيطتها:
 
 ```java
 import com.aspose.slides.*;
@@ -247,11 +249,11 @@ import com.aspose.slides.*;
 IMathFunction customFunction = new MathematicalText("f").function("x + 1");
 ```
 
-## **إضافة عمليات N‑ary وتكاملات**
+## **إضافة مشغّلات N-ary وتكاملات**
 
-استخدم [nary](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) للمجاميع، الاتحاد، التقاطع، وغيرها من العمليات الكبيرة. استخدم [integral](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) للتكاملات. كلا الطريقتين تسمحان بتحديد الحدود السفلية والعلوية.
+استخدم [nary](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) للمجاميع، الاتحاد، التقاطع، وغيرها من المشغّلات الكبيرة. استخدم [integral](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) للتكاملات. كلا الطريقتين تتيحان ضبط الحدود السفلية والعليا.
 
-![جمع مع حدود سفلية وعلوية](powerpoint-math-equations_7.png)
+![مجموع مع حدود سفلية وعليا](powerpoint-math-equations_7.png)
 
 ```java
 import com.aspose.slides.*;
@@ -278,9 +280,9 @@ try {
 }
 ```
 
-العمليات N‑ary مخصصة للعمليات الكبيرة مع حدود اختيارية. العمليات البسيطة مثل `+`, `-`, `=` عادةً تُضاف كـ [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) وتُدمج في التعبير.
+المشغّلات N-ary مخصصة للمشغّلات الكبيرة ذات حدود اختيارية. المشغّلات البسيطة مثل `+`, `-`, و`=` تُضاف عادةً كـ [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) وتدمج في التعبير.
 
-للتكامل، استخدم [integral](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-):
+لإنشاء تكامل، استخدم [integral](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-):
 
 ```java
 import com.aspose.slides.*;
@@ -289,11 +291,11 @@ IMathBlock integralBase = new MathematicalText("x").join(new MathematicalText("d
 IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
-## **إنشاء عامل مركب**
+## **إنشاء مشغّل مركب**
 
-لاستخدام `==` كعامل واحد بين معاملتين، استدعِ [toBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toBox--) على [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) التي تحتوي على علامتي المساواة. على [IMathBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathbox/) الناتج، استدعِ [setOperatorEmulator](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) بالـ `true` حتى يتصرف التجميع كعامل رياضي. القيمة الافتراضية هي `false`.
+لإستخدام `==` كمشغّل واحد بين عاملين، استدعِ [toBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toBox--) على [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) الذي يحتوي على علامتي المساواة. على [IMathBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathbox/) الناتج، استدعِ [setOperatorEmulator](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) بالقيمة `true` لجعل المجموعة تعمل كمشغّل رياضي. القيمة الافتراضية هي `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathbox/#setNoBreak-boolean-) يتحكم في فواصل السطر داخل الصندوق. المثال يضبط هذا الخيار صراحةً إلى قيمته الافتراضية `true` لإبقاء علامتي المساواة معًا. ما تبقى من المعادلة ما زال قادرًا على الالتفاف.
+[setNoBreak](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathbox/#setNoBreak-boolean-) يتحكم في فواصل الأسطر داخل الصندوق. العينة تضبط هذا الخيار صراحةً إلى قيمته الافتراضية `true` لإبقاء علامتي المساواة معاً. يمكن لباقي المعادلة أن يلتف.
 
 ```java
 import com.aspose.slides.*;
@@ -320,9 +322,9 @@ try {
 
 ## **إضافة مصفوفات**
 
-استخدم [MathMatrix](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathmatrix/) للصفوف والأعمدة. المصفوفات لا تشمل الأقواس بشكل افتراضي، لذا يجب إحاطة المصفوفة بالأقواس أو القوسين أو الأقواس المعقوفة عند الحاجة.
+استخدم [MathMatrix](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathmatrix/) للصفوف والأعمدة. المصفوفات لا تتضمن أقواس بشكل افتراضي، لذا احرص على وضع الأقواس أو القوسين أو الأقواس المعقوفة عندما تحتاجها.
 
-![مصفوفة رياضية من صفّين مع خلية فارغة واحدة](powerpoint-math-equations_10.png)
+![مصفوفة رياضية بصفين وخلية فارغة واحدة](powerpoint-math-equations_10.png)
 
 ```java
 import com.aspose.slides.*;
@@ -350,13 +352,51 @@ try {
 }
 ```
 
+### **إظهار أو إخفاء العناصر النائبة في خلايا المصفوفة الفارغة**
+
+بشكل افتراضي، تُعيد [IMathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#getHidePlaceholders--) القيمة `false`. PowerPoint يُظهر صندوقاً منقطاً في كل خلية فارغة أثناء تحرير الشريحة. استدعِ [setHidePlaceholders](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setHidePlaceholders-boolean-) بالقيمة `true` لإخفاء تلك الصناديق.
+
+العينة التالية تُظهر مصفوفتين 2×2 جانباً إلى جانب. كل منهما يحتوي على `a` و `b` في القطر. الخانتان الأخريان يظلان `null`.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    for (boolean hide : new boolean[] { false, true }) {
+        IMathMatrix matrix = new MathMatrix(2, 2);
+        matrix.set_Item(0, 0, new MathematicalText("a"));
+        matrix.set_Item(1, 1, new MathematicalText("b"));
+        matrix.setHidePlaceholders(hide);
+
+        IAutoShape shape = slide.getShapes().addMathShape(hide ? 360 : 80, 150, 220, 120);
+        IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().add(new MathBlock(matrix));
+    }
+
+    presentation.save("matrix-placeholders.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+افتح `matrix-placeholders.pptx` في وضع العرض العادي في PowerPoint. انقر داخل أي معادلة لتعديلها، ثم انقر على مساحة فارغة في الشريحة لمقارنة المصفوفتين.
+
+| `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
+|:---:|:---:|
+| ![PowerPoint يعرض صناديق منقطة في الخليتين الفارغتين.](matrix-placeholders-visible.png) | ![PowerPoint يظهر فقط القيم القطرية a و b.](matrix-placeholders-hidden.png) |
+
+إخفاء العناصر النائبة يحافظ على كل صف وعمود دون تغيير. كلا المصفوفتين يظل حجمهما 2×2، وتظل الخلايا الفارغة `null` دون أن تُصبح صفرًا. الصناديق المنقطة هي أدوات تحرير في PowerPoint.
+
 ### **تحرير مصفوفة موجودة**
 
-افترض أن درس الجبر الخطي يبدأ بـ مصفوفة المعاملات في `matrix.pptx`، التي تم حفظها بواسطة المثال السابق. للتمرين التالي، احتفظ بالمعادلة الأولى، استبدل الثانية بمعادلتين جديدتين، وعدّل مجموعة المتغيرات. افتح المصفوفة الموجودة عبر [IMathMatrix](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/) للحفاظ على المعاملات التي لا تزال صالحة.
+افترض أن درس الجبر الخطي يبدأ بمصفوفة المعاملات في `matrix.pptx`، التي تم حفظها بواسطة العينة السابقة. للتمرين التالي، احتفظ بالمعادلة الأولى، واستبدل الثانية بمعادلتين جديدتين، وغيّر مجموعة المتغيرات. افتح المصفوفة الموجودة عبر [IMathMatrix](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/) للحفاظ على المعاملات التي لا تزال صالحة.
 
-![مصفوفة معاملية ذات صفّين الأصلية مع القيم 1، x، وخلية فارغة في الصف الأول، و x، 2، y في الصف الثاني](matrix-before-edit.png)
+![المصفوفة الأصلية ذات الصفين مع قيم 1، x، وخلية فارغة في الصف الأول، وx، 2، وy في الصف الثاني](matrix-before-edit.png)
 
-مؤشرات الصفوف والأعمدة تبدأ من الصفر وتشير إلى المصفوفة كما هي عند كل استدعاء. إدراج صف قبل الفهرس 1 ينقل الصف الثاني الأصلي إلى الفهرس 2. الإدراج بعد الفهرس 2 يضيف صفًا. حذف الصف 2 يزيل المعادلة الثانية الأصلية وينقل الصف المضاف إلى الأعلى. الأعمدة تتحرك بنفس الطريقة.
+مؤشرات الصف والعمود تبدأ من الصفر وتشير إلى المصفوفة كما هي عند كل استدعاء. إدراج صف قبل الفهرس 1 ينقل الصف الثاني الأصلي إلى الفهرس 2. الإدراج بعد الفهرس 2 يُضيف صفًا. حذف الصف 2 يزيل المعادلة الثانية الأصلية ويحرك الصف المضاف للأعلى موضعًا واحدًا. الأعمدة تتحرك بنفس الطريقة.
 
 ```java
 import com.aspose.slides.*;
@@ -397,13 +437,13 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) يساوي العمود الأول إلى اليسار. [setColumnsAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) يساوي ثلاثة أعمدة متتالية إلى اليمين، بدءًا من الفهرس 1. في `updated-matrix.pptx`، تحتوي المصفوفة على ثلاثة معادلات وأربعة متغيرات. الآن تظهر المعاملات `1` و `x` في العمودين الأول والثالث.
+[setColumnAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) يَضبط-align للعمود الأول إلى اليسار. [setColumnsAlignment](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) يَضبط-align لثلاثة أعمدة متتالية إلى اليمين، بدءًا من الفهرس 1. في `updated-matrix.pptx`، تحتوي المصفوفة على ثلاث معادلات وأربعة متغيّرات. معاملات الصف الأول الأصلية `1` و `x` تظهر الآن في العمودين الأول والثالث.
 
-![مصفوفة محدثة بثلاث صفوف تُظهر الصفوف 1، 0، x، 0؛ 12، 1، 0، 0؛ و 0، 0، 10، 1](matrix-after-edit.png)
+![مصفوفة محدثة بثلاثة صفوف تظهر الصفوف 1,0,x,0؛ 12,1,0,0؛ و0,0,10,1](matrix-after-edit.png)
 
-### **تحديد تباعد الصفوف والأعمدة للمصفوفة**
+### **ضبط تباعد صفوف وأعمدة المصفوفة**
 
-المثال يُنشئ مصفوفة 2 × 2 من الكسور بعرض عمود حد أدنى 48 نقطة، وفجوة عمود 12 نقطة، وفجوة صف 1.5 سطر.
+العينة تُنشئ مصفوفة 2 × 2 من الكسور بعرض عمود أدنى 48 نقطة، وفجوة عمود 12 نقطة، وفجوة صف 1.5 سطر.
 
 ```java
 import com.aspose.slides.*;
@@ -435,17 +475,17 @@ try {
 }
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) يحدد الحد الأدنى لعرض كل عمود بوحدة الـ twips (20 twips = 1 point). [setColumnGap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnGap-long-) يضيف مساحة بين الأعمدة المتجاورة. كِلاهما يساهم في المسافة من بداية عمود إلى بداية العمود التالي.
+[setMinColumnWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) يحدد الحد الأدنى لعرض كل عمود بوحدة twips (20 twips = 1 نقطة). [setColumnGap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnGap-long-) يضيف مساحة بين الأعمدة المتجاورة. كلاهما يساهم في المسافة من بداية عمود إلى بداية العمود التالي.
 
-[setColumnGapRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) و [setRowGapRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setRowGapRule-int-) يحددان قيمة [MathSpacingRules](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathspacingrules/) لكل اتجاه. مع `Exactly` تُقاس القيم بوحدة الـ twips. مع `Multiple` كل وحدة تُمرَّر إلى `setColumnGap` تمثل 0.5 em، وكل وحدة تُمرَّر إلى [setRowGap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setRowGap-long-) تمثل نصف سطر. قواعد التباعد الأخرى تتجاهل القيمة الممرَّرة إلى `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) و[setRowGapRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setRowGapRule-int-) يحددان قيمة [MathSpacingRules](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathspacingrules/) لكل اتجاه. مع `Exactly` تُقاس القيم بوحدة twips. مع `Multiple` كل وحدة تُمرّر إلى `setColumnGap` تمثل 0.5 em، وكل وحدة تُمرّر إلى [setRowGap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathmatrix/#setRowGap-long-) تمثل نصف سطر. قواعد تباعد الأعمدة الأخرى تتجاهل القيمة الممرّرة إلى `setColumnGap`.
 
-هذه الإعدادات تُطبق داخل المصفوفة. تباعد الفقرة يتحكم في تخطيط النص المحيط. للصفوف داخل مصفوفة المعادلات، راجع [Configure Row Spacing](#configure-row-spacing).
+تطبق هذه الإعدادات داخل المصفوفة. يتحكم تباعد الفقرات في تخطيط النص المحيط. لصفوف داخل مصفوفة معادلات، راجع [Configure Row Spacing](#configure-row-spacing).
 
 ## **إضافة مصفوفات معادلات**
 
-استخدم [toMathArray](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toMathArray--) عندما تحتاج إلى معادلات مُحاذاة أو مجموعة عمودية من التعبيرات.
+استخدم [toMathArray](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toMathArray--) عندما تحتاج إلى معادلات محاذاة أو مجموعة رأسية من التعبيرات.
 
-![مصفوفة معادلات عمودية؛ x فوق y](powerpoint-math-equations_11.png)
+![مصفوفة رياضية رأسية مع x فوق y](powerpoint-math-equations_11.png)
 
 ```java
 import com.aspose.slides.*;
@@ -470,11 +510,11 @@ try {
 }
 ```
 
-### **محاذاة المصفوفة مع العناصر المجاورة**
+### **محاذاة مصفوفة مع العناصر المجاورة**
 
-[setBaseJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setBaseJustification-int-) يتحكم في محاذاة المصفوفة عموديًا بالنسبة إلى العناصر الرياضية التي بجوارها. المثال أدناه يقارن المحاذاة مع الصف الأول، وسط المصفوفة، والصف الأخير.
+[setBaseJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setBaseJustification-int-) يتحكم في محاذاة المصفوفة رأسياً بالنسبة للعناصر الرياضية المجاورة. العينة أدناه تقارن المحاذاة مع الصف الأول، وسط المصفوفة، والصف الأخير.
 
-المثال التالي يُنشئ ثلاث مصفوفات متطابقة، كل واحدة بثلاث صفوف والعناصر المجاورة `A=` و `=B`. جميع النصوص الرياضية تستخدم Cambria Math بحجم 24 نقطة. يتغير فقط محاذاة المصفوفة.
+المثال التالي يُنشئ ثلاث مصفوفات متطابقة، كل واحدة بثلاث صفوف والعناصر المجاورة `A=` و `=B`. كل النص الرياضي يستخدم خط Cambria Math بحجم 24 نقطة. تتغيّر محاذاة المصفوفة فقط.
 
 ```java
 import com.aspose.slides.*;
@@ -530,17 +570,17 @@ try {
 }
 ```
 
-المقارنة التالية تُظهر العرض المحفوظ في PowerPoint. لاحظ موضع `A=` و `=B` بجوار كل مصفوفة.
+المقارنة التالية تُظهر العرض المحفوظ في PowerPoint. لاحظ موضع `A=` و `=B` بجانب كل مصفوفة.
 
-![مصفوفات معادلات في PowerPoint مع محاذاة أعلى، وسط، وأسفل وعناصر مجاورة متماثلة](equation-array-alignment.png)
+![مصفوفات معادلات في PowerPoint مع محاذاة أعلى، وسط، وأسفل، وعناصر مجاورة متطابقة](equation-array-alignment.png)
 
 ### **تكوين تباعد الصفوف**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setRowSpacingRule-int-) يحدد قاعدة التباعد للصفوف داخل المصفوفة. [setRowSpacing](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setRowSpacing-long-) يزود قيمة عددية لقاعدة تباعد صريحة وتُهملها القواعد المسبقة.
+[setRowSpacingRule](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setRowSpacingRule-int-) يحدّد قاعدة تباعد الصفوف داخل المصفوفة. [setRowSpacing](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imatharray/#setRowSpacing-long-) يزود قيمة رقمية لقاعدة تباعد صريحة ويتم تجاهلها من قبل القواعد المُعرفة مسبقًا.
 
-للتباعد الدقيق، تُقاس القيمة بالنقاط. للتباعد النسبي، تُقاس بالنصف سطر: القيمة `3` في المثال تعني 1.5 سطر. حدِّد كلتا الخاصيتين عند تحديد قيمة صريحة؛ تغيير القيمة العددية فقط لا يختار قاعدة تباعد.
+للتباعد الدقيق، تُقاس القيمة بالنقاط. للتباعد النسبي، تُقاس بنصف سطر: القيمة `3` في المثال تُحدد 1.5 سطر. عيّن الخصيتين معًا عندما تُحدّد قيمة صريحة؛ تغيير القيمة الرقمية فقط لا يختار قاعدة تباعد.
 
-المثال أدناه يحفظ خمس عروض تقديمية بنفس المعادلات، المحاذاة، وإعدادات الخط. الثلاثة الأولى تستخدم القواعد المسبقة؛ الأخيران يُظهران قيمًا صريحة.
+العينة أدناه تحفظ خمس عروض تقديمية بنفس المعادلات، والمحاذاة، وإعدادات الخط. الثلاثة الأولى تستخدم قواعد مُعرّفة مسبقًا؛ الأخيرة تُظهر قيم صريحة.
 
 ```java
 import com.aspose.slides.*;
@@ -589,13 +629,13 @@ for (int i = 0; i < rules.length; i++) {
 }
 ```
 
-تباعد صفوف المصفوفة منفصل عن تباعد الفقرة. [setSpaceBefore](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) و [setSpaceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) يضيفان مساحة حول الفقرة المحتوية، وليس بين صفوف المصفوفة. بالمثل، [IMathParagraph.setJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/#setJustification-int-) يضع الفقرة الرياضية بأكملها أفقياً؛ لا يُستبدل ذلك بإعداد محاذاة المصفوفة العمودية.
+تباعد صفوف المصفوفة منفصل عن تباعد الفقرات. [setSpaceBefore](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) و[setSpaceAfter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) يضيفان مساحة حول الفقرة المحتوية، وليس بين صفوف المصفوفة. بالمثل، [IMathParagraph.setJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/#setJustification-int-) يحدد موضع الفقرة الرياضية بأكملها أفقياً؛ ولا يُستبدل بإعداد محاذاة المصفوفة الرأسية.
 
 ## **إضافة دوال مثلثية**
 
-استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) عندما يكون الوسيط هو العنصر الحالي ويُعرف اسم الدالة.
+استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) عندما يكون الوسيط هو العنصر الحالي وتكون اسم الدالة معروفًا.
 
-![الدالة المثلثية cos مطبقة على 2x](powerpoint-math-equations_6.png)
+![دالة مثلثية cos مُطبقة على 2x](powerpoint-math-equations_6.png)
 
 ```java
 import com.aspose.slides.*;
@@ -619,11 +659,11 @@ try {
 }
 ```
 
-## **إضافة مؤشرات سفليّة وعلياّة**
+## **إضافة مؤشرات عليا وسفلى**
 
-استخدم المساعدين للمؤشرات والسفليات للمؤشرات والرفع للرتب. عندما يجب أن تظهر المؤشرات على الجانب الأيسر من القاعدة، استخدم [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-).
+استخدم المساعدين للمؤشرات العلوية والسفلية للفهارس والأسس. عندما يجب أن تظهر المؤشرات على الجانب الأيسر من الأساس، استخدم [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-).
 
-![حرف Y كبير مع مؤشر سفلي 1 ومؤشر عليا n على اليسار](powerpoint-math-equations_9.png)
+![حرف Y كبير مع مؤشر سفلي 1 ومؤشر علوي n على اليسار](powerpoint-math-equations_9.png)
 
 ```java
 import com.aspose.slides.*;
@@ -647,11 +687,11 @@ try {
 }
 ```
 
-### **محاذاة المؤشرات السفلية والعليا إلى اليمين**
+### **محاذاة المؤشرات اليمنى العلوية والسفلية**
 
-عند انتماء كلا المؤشرين إلى نفس القاعدة، استخدم [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathrightsubsuperscriptelement/). طريقة [setAlignScripts](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) تتحكم في مواضعهما الأفقية: `false` (الإعداد الافتراضي) يسمح لهما باتباع شكل القاعدة، بينما `true` يوازيهما أفقياً.
+عندما تنتمي المؤشرات كلاهما إلى نفس الأساس، استخدم [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathrightsubsuperscriptelement/). تُحدّد طريقة [setAlignScripts](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) موضعها الأفقي: `false` (الافتراضي) يتركهما يتبعان شكل الأساس، بينما `true` يُحاذيهما أفقياً معًا.
 
-هذا المثال يضع نسختين من نفس التعبير القابل للتحرير جنبًا إلى جنب. كلاهما يستخدم الحرف المائل الرياضي f (U+1D453)، مؤشر سفلي 1، مؤشر عليا 2، وCambria Math بحجم 72 نقطة. القاعدة المائلة تجعل الفرق واضحًا في PowerPoint. ثبّت Cambria Math قبل تشغيل المثال.
+توفر هذه العينة نسختين من نفس التعبير القابل للتحرير جنبًا إلى جنب. كلاهما يستخدم الحرف المائل الرياضي f (U+1D453)، مؤشر سفلي 1، مؤشر علوي 2، وخط Cambria Math بحجم 72 نقطة. القاعدة المائلة تجعل الفارق واضحًا في PowerPoint. ثبّت خط Cambria Math قبل تشغيل العينة.
 
 ```java
 import com.aspose.slides.*;
@@ -687,15 +727,15 @@ try {
 }
 ```
 
-![تعبيران قابلان للتحرير في PowerPoint مع setAlignScripts مضبوطة على false في اليسار وtrue في اليمين](aligned-scripts.png)
+![تعبيران قابلان للتحرير في PowerPoint مع setAlignScripts = false على اليسار و = true على اليمين](aligned-scripts.png)
 
-على اليسار، يبدأ المؤشر السفلي أقرب اليسار من المؤشر العلوي، متبعًا شكل القاعدة. على اليمين، يُحاذى المؤشران أفقياً معًا.
+في الجهة اليسرى، يبدأ المؤشر السفلي أكثر إلى اليسار من المؤشر العلوي، متّبعًا شكل الأساس. في الجهة اليمنى، يُحاذي المؤشران أفقياً معًا.
 
 ## **إضافة محددات**
 
-استخدم [enclose](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#enclose-char-char-) لوضع تعبير داخل محددات. يمكنك أيضًا تحديد حرف فاصل لتعبيرات المحدد التي تحتوي على عدة عناصر.
+استخدم [enclose](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#enclose-char-char-) لوضع تعبير داخل محددات. يمكنك أيضًا تحديد حرف فاصل لتعبير يحتوي على عدة عناصر.
 
-![تعبير محدد يحتوي على x و y و z مفصولين بأعمدة رأسية](powerpoint-math-equations_13.png)
+![تعبير محدد يحتوي على x، y، و z مفصولًا بأعمدة رأسية](powerpoint-math-equations_13.png)
 
 ```java
 import com.aspose.slides.*;
@@ -722,11 +762,11 @@ try {
 }
 ```
 
-### **تحجيم وت محاذاة المحددات**
+### **حجم وتحديد موضع المحددات**
 
-مرّر `true` إلى [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) لجعل الأقواس تنمو حول عامل مرتفع، أو `false` لإبقائها بالحجم الطبيعي. استخدم [setDelimiterShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) مع إحدى قيمتي [MathDelimiterShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathdelimitershape/). `Centered` يوسّط الأقواس على محور الرياضيات، وهو المحور الذي يمر عبر وسط علامة المساواة. `Match` يطابقها مع المحتوى المُحاط. كلا الإعدادين يؤثران فقط على المحددات. يبقى التعبير داخلها كما هو.
+مرّر `true` إلى [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) للسماح للأقواس بالنمو حول معامل طويل، أو `false` لإبقائها بالحجم الطبيعي. استخدم [setDelimiterShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) مع إحدى قيمتي [MathDelimiterShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathdelimitershape/). ‎`Centered`‎ يُوسِّط الأقواس على محور الرياضيات، الذي يمر عبر وسط علامة المساواة. ‎`Match`‎ يُحاذيها مع المحتوى المحاط. كلا الإعدادين يؤثران فقط على المحددات. يبقى التعبير الداخلي كما هو.
 
-المثال يضع كسرًا في أس الفعل `x` بحيث يمتد التعبير أعلى من خط القاعدة أكثر من أسفله. جميع المعادلات الأربعة تستخدم نفس الأقواس وإعدادات الخط.
+العينة تضع كسرًا في أسس `x` بحيث يمتد التعبير أعلى من خط القاعدة أكثر من أسفه. جميع المعادلات الأربعة تستخدم نفس الأقواس وإعدادات الخط.
 
 ```java
 import com.aspose.slides.*;
@@ -755,15 +795,15 @@ try {
 }
 ```
 
-في PowerPoint، قارن الصفوف لرؤية تأثير النمو. في الصف العلوي، تنمو الأقواس لتضمّن الأس وتتشابه الشكلين. في الصف السفلي، النمو معطل. الأقواس الصغيرة على اليسار (`Centered`) تُوسّط مع علامة المساواة، بينما الأقواس على اليمين (`Match`) تتوضع أعلى حول التعبير.
+في PowerPoint، قارن الصفوف لترى تأثير النمو. في الصف العلوي، تنمو الأقواس لتحتوي الأسس وتبدو متشابهة لكلا الشكلين. في الصف السفلي، النمو معطل. الأقواس الأصغر على اليسار (`Centered`) تُوسِّط مع علامة المساواة، بينما الأقواس على اليمين (`Match`) تُحاذى أعلى حول التعبير.
 
-![أربع معادلات في PowerPoint مع تمكين نمو المحددات فوق وتعطيلها أسفل، وCentered على اليسار وMatch على اليمين](delimiter-sizing.png)
+![أربع معادلات في PowerPoint مع تمكين نمو المحددات أعلى وتعطيله أسفل، و`Centered` على اليسار و`Match` على اليمين](delimiter-sizing.png)
 
-## **إضافة صندوق حدّ**
+## **إضافة صندوق حد**
 
-استدعِ [toBorderBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toBorderBox--) على كسر لتأطير التعبير بأكمله. [IMathBorderBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/) المُرجع يظهر جميع الجوانب الأربعة افتراضيًا. استخدم [setHideTop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideTop-boolean-)، [setHideBottom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideBottom-boolean-)، [setHideLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideLeft-boolean-)، و [setHideRight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideRight-boolean-) لإزالة جوانب معينة.
+استدعِ [toBorderBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#toBorderBox--) على كسر لتؤطّر كامل التعبير. الصندوق [IMathBorderBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/) المُرجَع يعرض جميع الجوانب الأربعة افتراضيًا. استخدم [setHideTop](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideTop-boolean-)، [setHideBottom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideBottom-boolean-)، [setHideLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideLeft-boolean-)، و[setHideRight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setHideRight-boolean-) لإزالة جوانب محددة.
 
-المثال يضع ست نسخ من نفس الكسر على شريحة واحدة. لإظهار الإلغاء، أخفِ جميع الجوانب الأربعة ومرّر `true` إلى [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) للحصول على قُطر صاعد (↗) أو [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) لقُطر هابط (↘). يمكنك أيضًا استعمال [setStrikethroughHorizontal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) أو [setStrikethroughVertical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) مع أي تركيبة من الجوانب المرئية.
+العينة تضع ست نسخ من نفس الكسر على شريحة واحدة. لإظهار الإلغاء، أخفِ جميع الجوانب الأربعة ومرّر `true` إلى [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) للحصول على قطري صاعد (↗) أو إلى [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) للحصول على قطري هابط (↘). يمكنك أيضًا استخدام [setStrikethroughHorizontal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) أو [setStrikethroughVertical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) مع أي تركيبة من الجوانب المرئية.
 
 ```java
 import com.aspose.slides.*;
@@ -808,24 +848,24 @@ try {
 }
 ```
 
-![ستة كسور قابلة للتحرير في PowerPoint. الصف العلوي: حد كامل، الجوانب السفلية واليسرى، قُطر صاعد. الصف السفلي: قُطر هابط، خط أفقي، خط عمودي مع حد كامل](border-box-fractions.png)
+![ستة كسور قابلة للتحرير في PowerPoint. الصف العلوي: حد كامل، الجوانب السفلية واليسرى، قطري صاعد. الصف السفلي: قطري هابط، شطب أفقي، شطب عمودي مع حد كامل.](border-box-fractions.png)
 
-على هذا الكسر، يتقاطع الخط الأفقي مع شريط الكسر. الخط العمودي يقطع البسط والمقام بينما يبقى الحد المحيط مرئيًا. هذه الخطوط تُزيّن التعبير بأكمله. خط إلغاء النص العادي يُطبّق على الأحرف داخل مقطع نصي. بعد إعادة فتح العرض في PowerPoint، لا يزال بإمكانك تحرير البسط والمقام بشكل مستقل.
+في هذا الكسر، يتقاطع الشطب الأفقي مع شريط الكسر. الشطب العمودي يقطع كلًا من البسط والمقام بينما يبقى الحد المحيط مرئيًا. تُزيّن هذه الخطوط التعبير بالكامل. شطب النص العادي يؤثر على الأحرف داخل مقطع النص. بعد إعادة فتح العرض في PowerPoint، لا يزال بإمكانك تعديل البسط والمقام بشكل مستقل.
 
-## **التحكم في الرؤية والتخطيط باستخدام عناصر Phantom**
+## **التحكم في الرؤية وتخطيط العناصر الوهمية (Phantom)**
 
-إحاطِ التعبير بـ [MathPhantom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathphantom/) للتحكم في رؤيته والمساحة التي يضيفها إلى المعادلة بشكل مستقل. طرق [IMathPhantom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/) تتحكم فيما يلي:
+احطِ التعبير بـ [MathPhantom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathphantom/) للتحكم في رؤية التعبير والمسافة التي يساهم بها في المعادلة بصورة مستقلة. تُتحكم طرق [IMathPhantom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/) في ما يلي:
 
-| Method | Effect |
+| الطريقة | التأثير |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setShow-boolean-) | مرّر `false` لإخفاء التعبير. أبعاده ما زال يساهم في التخطيط ما لم تستقبل الطرق التالية `true`. |
-| [setZeroWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | اعتبر العرض الأفقي للتعبير صفرًا، مما يسمح للعناصر المجاورة بالاقتراب. |
-| [setZeroAsc](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | اعتبر ارتفاعه فوق الخط الأساسي صفرًا. هذا قد يقلل المسافة المحجوزة فوق العناصر المجاورة. |
-| [setZeroDesc](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | اعتبر ارتفاعه تحت الخط الأساسي صفرًا. هذا قد يقرب شريط الكسر أو محتوى آخر أسفل التعبير من جيرانه. |
+| [setShow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setShow-boolean-) | مرّر `false` لإخفاء التعبير. أبعاده لا تزال تُساهم في التخطيط ما لم تُعيّن الطرق أدناه إلى `true`. |
+| [setZeroWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | عالج العرض الأفقي للتعبير كصفر، مما يسمح للعناصر المجاورة بالاقتراب أكثر. |
+| [setZeroAsc](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | عالج ارتفاع الصعود (الجزء فوق الخط القاعدي) كصفر. يمكن أن يقلل هذا من المسافة المحجوزة فوق العناصر المجاورة. |
+| [setZeroDesc](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | عالج انخفاض النزول (الجزء أسفل الخط القاعدي) كصفر. يمكن أن يقرب شريط الكسر أو أي محتوى آخر أسفل التعبير من جاره. |
 
-الخط الأساسي هو الخط المرجعي الذي تجلس عليه الأحرف الرياضية العادية. إخفاء المحتوى لا يزيل أبعاده، وتعامل البُعد كصفر لا يحذف التعبير. يبقى التعبير الأصلي متاحًا عبر [getBase](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#getBase--). مرّر `true` إلى [setShow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setShow-boolean-) لإظهاره مرة أخرى؛ تبقى إعدادات الأبعاد كما هي.
+الخط القاعدي هو الخط المرجعي الذي تجلس عليه الحروف الرياضية العادية. إخفاء المحتوى لا يزيل أبعاده، ومعاملة بُعد كصفر لا تُحذف التعبير. يبقى التعبير الأساسي متاحًا عبر [getBase](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#getBase--). مرّر `true` إلى [setShow](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathphantom/#setShow-boolean-) لإظهاره مرة أخرى؛ تبقى إعدادات الأبعاد كما هي.
 
-المثال أدناه يُنشئ خمس متغيّرات جنبًا إلى جنب: كسر مرئي، كسر مخفي يحتفظ بالمسافة، وثلاثة كسور مخفية مع اعتبار بعد واحد صفرًا. كل متغيّر يستخدم نفس التعبير المحيط وCambria Math بحجم 24 نقطة. جميع أشكال المعادلات لها نفس الموضع العلوي، موضحًا بالدليل الرمادي. وضع الـ phantom في البسط لكسر خارجي يُسهّل رؤية تغييرات التخطيط العمودي.
+العينة أدناه تُنشئ خمس متغيّرات جنبًا إلى جنب: كسر مرئي، كسر مخفي يحتفظ بالمسافة، وثلاثة كسور مخفيّة مع بُعد واحد مُعامَل كصفر. كل متغيّر يستخدم نفس التعبير المحيط وخط Cambria Math بحجم 24 نقطة. جميع أشكال المعادلات لها نفس الموضع العلوي، محددًا بدليل رمادي. وضع الـ phantom في بسط كسر خارجي يجعل تغييرات التخطيط العمودي أكثر وضوحًا.
 
 ```java
 import com.aspose.slides.*;
@@ -894,13 +934,13 @@ try {
 }
 ```
 
-![خمسة معادلات في PowerPoint تُقارن كسرًا مرئيًا، كسرًا مخفيًا يحتفظ بالمسافة، وكسرًا مخفيًا مع ZeroWidth أو ZeroAsc أو ZeroDesc مفعّلة](math-phantom.png)
+![خمسة معادلات في PowerPoint تقارن كسرًا مرئيًا، كسرًا مخفيًا يحتفظ بالمسافة، وكسرًا مخفيًا مع ZeroWidth، ZeroAsc، أو ZeroDesc مفعّلة](math-phantom.png)
 
-## **تجميع المصطلحات**
+## **تجميع العناصر**
 
-استخدم [group](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#group-char-int-int-) لوضع حرف تجميع فوق أو تحت تعبير. أضف حدًا لتسمية المصطلحات المجمعة.
+استخدم [group](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#group-char-int-int-) لوضع رمز تجميع فوق أو تحت تعبير. أضف حدًا لتسمية العناصر المُجمَّعة.
 
-![التعبير x plus y مُجمّع مع التسمية أي نص أسفله](powerpoint-math-equations_15.png)
+![تعبير x + y مُجمَّع مع تسمية أي نص أسفله](powerpoint-math-equations_15.png)
 
 ```java
 import com.aspose.slides.*;
@@ -927,9 +967,9 @@ try {
 
 ## **تنسيق عناصر الرياضيات**
 
-استخدم مساعدات التنسيق فقط حيث توضح الصيغة. على سبيل المثال، [overbar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#overbar--) يضع شريطًا فوق عنصر رياضي.
+استخدم مساعدات التنسيق فقط عندما تُوضّح الصيغة. على سبيل المثال، [overbar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#overbar--) يضع شريطًا فوق عنصر رياضي.
 
-![تعبير رياضي ABC مع خط فوقه](powerpoint-math-equations_14.png)
+![تعبير رياضي ABC مع شريط فوقه](powerpoint-math-equations_14.png)
 
 ```java
 import com.aspose.slides.*;
@@ -952,11 +992,11 @@ try {
 }
 ```
 
-### **استخدام خط رموز في معادلة**
+### **استخدام خط رمزي داخل معادلة**
 
-لإدراج سهم Wingdings بين معاملتين، أنشئ عنصر [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) منفصل للسهم. استدعِ [setSymbolFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) على التنسيق الذي تُعيده [MathematicalText.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/#getFormat--). هذا يمنح السهم فقط خط Wingdings ويحافظ على تنسيق المعاملتين.
+لإدراج سهم Wingdings بين عاملين، أنشئ عنصرًا منفصلاً من نوع [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) للسهم. استدعِ [setSymbolFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) على التنسيق الذي تُعيده [MathematicalText.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/#getFormat--). هذا يمنح السهم فقط خط Wingdings ويحافظ على تنسيق كلا العاملين.
 
-اختر رمزًا وخطًا رمزيًا معًا. Wingdings يعرض `U+F0E0` كسهم يمين. قد يُظهر خط آخر رمزًا مختلفًا أو لا يعرض أي رمز لهذا الكود.
+اختر رمز الخط ورمز الخط معًا. Wingdings يعرض `U+F0E0` كسهم يميني. قد يعرض خط آخر رمزا مختلفًا عند نفس نقطة الشفرة أو لا يعرض رمزًا لها.
 
 ```java
 import com.aspose.slides.*;
@@ -987,15 +1027,15 @@ try {
 
 PowerPoint يعرض المعادلة المحفوظة كما هو موضح أدناه. جميع العناصر الثلاثة لا تزال قابلة للتحرير.
 
-![معادلة قابلة للتحرير مع سهم Wingdings يمينًا بين A و B](symbol-font-arrow.png)
+![معادلة قابلة للتحرير مع سهم Wingdings يميني بين A و B](symbol-font-arrow.png)
 
-[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) يُكوّن خط الرمز الافتراضي عند تحميل عرض تقديمي. تعيين خط رمز لعنصر منفرد لا يضمّن الخط في العرض. يجب توفر Wingdings في بيئة العرض.
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/androidjava/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) يضبط خط الرموز الافتراضي عند تحميل عرض تقديمي. تعيين خط رمزي لعنصر فردي لا يُضمّن الخط في العرض. يجب أن يكون Wingdings متوفرًا في بيئة العرض.
 
 ### **تنسيق النص في معادلة موجودة**
 
-لتنسيق النص في معادلة موجودة، تجول شجرة عناصر كل كتلة رياضية. [IMathElement.getChildren](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#getChildren--) تُعيد الأطفال الفوريين فقط، لذا استدعها بصورة تعاودية للوصول إلى النص داخل الكسور، المؤشرات، الجذور، والهياكل المتداخلة الأخرى. افحص العنصر الحالي وكذلك أطفاله لتضمين العنصر الابتدائي إذا كان [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/).
+لتنسيق النص في معادلة موجودة، استعرض شجرة عناصر كل كتلة رياضية. [IMathElement.getChildren](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#getChildren--) تُعيد فقط الأطفال المباشرين، لذا استدعِها بصورة متكررة للوصول إلى النص داخل الكسور، المؤشرات، الجذور، والهياكل المتداخلة الأخرى. تحقّق من العنصر الحالي وكذلك أطفاله لتشمل العنصر البدئي عندما يكون [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/).
 
-يفترض هذا المثال أن `input.pptx` يحتوي على معادلة مثل `z = xᵢ / ∛y`، مع كسر يحتوي على مؤشر سفلي في البسط وجذر في المقام. معالجة العناصر العلوية فقط سيفقد النص داخل الكسر. المثال يجد الأجزاء الرياضية في إطارات نص الشرائح، يَصل إلى كتلها عبر [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/#getMathParagraph--)، ويستعمل [setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseportionformat/#setFontHeight-float-) لتعيين حجم الخط إلى 28 نقطة عبر طريقة [getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/#getFormat--) لكل عنصر نصي.
+تفترض هذه العينة أن `input.pptx` يحتوي على معادلة مثل `z = xᵢ / ∛y`، مع كسر يحتوي على مؤشر سفلي في البسط وجذر في المقام. معالجة العناصر العليا للكتلة فقط سيتجاوز النص داخل الكسر. العينة تجد أجزاء رياضية في إطارات نص الشرائح، وتصل إلى كتلها عبر [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/#getMathParagraph--)، وتستدعي [setFontHeight](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseportionformat/#setFontHeight-float-) لتعيين حجم الخط إلى 28 نقطة عبر طريقة [getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/#getFormat--) لكل عنصر نصي.
 
 ```java
 import com.aspose.slides.*;
@@ -1046,37 +1086,37 @@ try {
 }
 ```
 
-العرض المحفوظ يحتوي على تنسيق النص المحدث في كل مستوى من كل معادلة مُعالجة، مع الحفاظ على محتوى النص والهيكل الرياضي.
+العرض المحفوظ يحتوي على تنسيق نص محدث في كل مستوى من كل معادلة تم معالجتها، مع الحفاظ على محتوى النص والهيكل الرياضي.
 
 ## **مرجع سريع**
 
-| Task | Main API |
+| المهمة | API الرئيسي |
 | --- | --- |
 | إنشاء نص رياضي | [MathematicalText](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathematicaltext/) |
-| دمج عناصر | [IMathElement.join](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
+| دمج العناصر | [IMathElement.join](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إنشاء كسور | [IMathElement.divide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
-| إضافة أس عُلوي أو سفلي | [setSuperscript](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [setSubscript](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
+| إضافة أس أعلى أو أس سفلي | [setSuperscript](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [setSubscript](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إضافة دوال | [function](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [asArgumentOfFunction](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إضافة جذور | [IMathElement.radical](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إضافة حدود | [setLowerLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [setUpperLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
-| إضافة مؤشرات على اليسار | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
-| إضافة جمع وتكامل | [nary](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [integral](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
+| إضافة مؤشرات على الجانب الأيسر | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
+| إضافة مجاميع وتكاملات | [nary](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [integral](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إضافة مصفوفات | [MathMatrix](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathmatrix/) |
 | إضافة مصفوفات معادلات | [toMathArray](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إضافة محددات | [enclose](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 | إضافة أشرطة وحدود | [overbar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/), [toBorderBox](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
-| تجميع المصطلحات | [group](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
+| تجميع العناصر | [group](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/) |
 
 ## **الأسئلة الشائعة**
 
 **هل يمكن تعديل معادلة PowerPoint موجودة؟**
 
-نعم. افتح العرض، اعثر على الشكل الذي يحتوي على [MathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathportion/)، استدعِ [getMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/#getMathParagraph--)، وقم بتحديث كتل الرياضيات في تلك الفقرة.
+نعم. افتح العرض، ابحث عن الشكل الذي يحتوي على [MathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mathportion/)، استدعِ [getMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/#getMathParagraph--)، وقم بتحديث كتل الرياضيات في تلك الفقرة.
 
 **هل تُحفظ المعادلات كرياضيات PowerPoint قابلة للتحرير؟**
 
-نعم. عند الحفظ إلى PPTX، يكتب Aspose.Slides المعادلة ك محتوى Office Math قابل للتحرير.
+نعم. عند حفظ الملف كـ PPTX، يكتب Aspose.Slides المعادلة كـ Office Math محتوى قابل للتحرير.
 
 **هل يمكن تصدير المعادلات إلى LaTeX؟**
 
-نعم. احصل على [IMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/) من [IMathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/)، واستدعي [IMathParagraph.toLatex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/#toLatex--) لتصديره مباشرة. لمثال كامل، راجع [Export Math Equations from Presentations in Android via Java](/slides/ar/androidjava/exporting-math-equations/#export-math-equations-to-latex).
+نعم. احصل على [IMathParagraph](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/) للمعادلة من خلال [IMathPortion](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathportion/)، واستدعِ [IMathParagraph.toLatex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathparagraph/#toLatex--) لتصديره مباشرة. لمثال كامل، راجع [Export Math Equations from Presentations in Android via Java](/slides/ar/androidjava/exporting-math-equations/#export-math-equations-to-latex).

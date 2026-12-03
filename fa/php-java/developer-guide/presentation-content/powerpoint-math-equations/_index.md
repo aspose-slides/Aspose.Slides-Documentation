@@ -1,5 +1,5 @@
 ---
-title: افزودن معادلات ریاضی به ارائه‌های PowerPoint در PHP
+title: اضافه کردن معادلات ریاضی به ارائه‌های PowerPoint در PHP
 linktitle: معادلات ریاضی PowerPoint
 type: docs
 weight: 80
@@ -9,43 +9,43 @@ keywords:
 - نماد ریاضی
 - فرمول ریاضی
 - متن ریاضی
-- افزودن معادله ریاضی
-- افزودن نماد ریاضی
-- افزودن فرمول ریاضی
-- افزودن متن ریاضی
+- اضافه کردن معادله ریاضی
+- اضافه کردن نماد ریاضی
+- اضافه کردن فرمول ریاضی
+- اضافه کردن متن ریاضی
 - PowerPoint
 - ارائه
 - PHP
 - Aspose.Slides
-description: در PowerPoint (PPT و PPTX) معادلات ریاضی را با Aspose.Slides برای PHP از طریق Java وارد و ویرایش کنید؛ از پشتیبانی OMML، کنترل‌های قالب‌بندی و نمونه‌های واضح کد PHP بهره ببرید.
+description: "درج و ویرایش معادلات ریاضی در فایل‌های PowerPoint PPT و PPTX با Aspose.Slides برای PHP از طریق Java، پشتیبانی از OMML، کنترل‌های قالب‌بندی، و نمونه‌های کد واضح PHP."
 ---
-## **نمای کلی**
+## **بررسی کلی**
 
-PowerPoint معادلات را به صورت Office Math Markup Language (OMML) ذخیره می‌کند. با Aspose.Slides برای PHP از طریق Java، می‌توانید همان نوع محتویات ریاضی را به‌صورت برنامه‌نویسانی ایجاد کنید: کسرها، رادیکال‌ها، توابع، حدها، عملگرهای N-ary، ماتریس‌ها، آرایه‌ها و بلوک‌های ریاضی قالب‌بندی‌شده.
+PowerPoint معادلات را به صورت Office Math Markup Language (OMML) ذخیره می‌کند. با Aspose.Slides برای PHP از طریق Java، می‌توانید همان نوع محتویات ریاضی را به‌صورت برنامه‌نویسی ایجاد کنید: کسرها، رادیکال‌ها، توابع، حدها، عملگرهای N-ary، ماتریس‌ها، آرایه‌ها و بلوک‌های ریاضی قالب‌بندی‌شده.
 
 در PowerPoint، کاربران معمولاً معادلات را از **Insert > Equation** اضافه می‌کنند:
 
-![زبانه Insert در PowerPoint با فرمان Equation انتخاب شده](powerpoint-math-equations_1.png)
+![تب Insert در PowerPoint با فرمان Equation انتخاب‌شده](powerpoint-math-equations_1.png)
 
-نتیجه، متن ریاضی قابل ویرایش بر روی اسلاید است:
+نتیجه متن ریاضی قابل ویرایش در اسلاید است:
 
-![اسلاید PowerPoint حاوی یک معادله ریاضی قابل ویرایش](powerpoint-math-equations_2.png)
+![یک اسلاید PowerPoint شامل معادله ریاضی قابل ویرایش](powerpoint-math-equations_2.png)
 
-Aspose.Slides این متن ریاضی را از طریق سه شیء اصلی می‌سازد:
+Aspose.Slides این متن ریاضی را از طریق سه شی اصلی می‌سازد:
 
-- یک شکل ریاضی، که با [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) ایجاد می‌شود، شکل حاوی معادله است.
-- [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) محتویات ریاضی را داخل چارچوب متن شکل ذخیره می‌کند.
-- [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) یک یا چند شیء [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) را شامل می‌شود.
+- یک شکل ریاضی، که با [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) ایجاد می‌شود، شکلی است که معادله را در خود دارد.
+- [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) محتویات ریاضی را داخل قاب متن شکل ذخیره می‌کند.
+- [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) شامل یک یا چند شی [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) است.
 
-اکثر مثال‌های زیر از [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) و روش‌های روان [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) برای کوتاه و خوانا نگه‌داشتن کد استفاده می‌کنند.
+اکثر مثال‌های زیر از [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) و روش‌های fluent از [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) برای کوتاه و قابل خواندن نگه داشتن کد استفاده می‌کنند.
 
-برای صحنه‌های خروجی MathML، به [Export Math Equations from Presentations in PHP via Java](/slides/fa/php-java/exporting-math-equations/) مراجعه کنید.
+برای سناریوهای خروجی MathML، به [Export Math Equations from Presentations in PHP via Java](/slides/fa/php-java/exporting-math-equations/) مراجعه کنید.
 
 ## **ایجاد یک معادله**
 
-این مثال از [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) برای ایجاد یک شکل ریاضی استفاده می‌کند و قانون فیثاغورث را اضافه می‌نماید:
+این مثال از [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) برای ساخت یک شکل ریاضی استفاده می‌کند و قضیه فیثاغورث را اضافه می‌کند:
 
-![معادله c مربع برابر a مربع به‌اضافه b مربع](powerpoint-math-equations_3.png)
+![معادله c² = a² + b²](powerpoint-math-equations_3.png)
 
 ```php
 $presentation = new Presentation();
@@ -74,14 +74,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-
-[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) شکلی ایجاد می‌کند که از پیش شامل یک پاراگراف ریاضی است. اولین [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) را دریافت کنید، [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) را فراخوانی کنید و بلوک‌ها یا عناصر ریاضی را به آن اضافه کنید.
-
+[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) یک شکل ایجاد می‌کند که از قبل شامل یک MathParagraph است. اولین [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) را دسترسی بگیرید، [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) را فراخوانی کنید و بلوک‌های ریاضی یا عناصر ریاضی را به آن اضافه کنید.
 {{% /alert %}}
 
 ### **ترکیب بلوک‌های ریاضی**
 
-وقتی بخش‌های یک معادله به‌صورت مستقل به‌عنوان شیءهای [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) ساخته می‌شوند، از [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) برای ترکیب آن‌ها استفاده کنید. این مثال `c² =` را در بلوک چپ و `a² + b²` را در بلوک راست می‌سازد. [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) برای سه توان، ابرنویس (superscript) ریاضی قابل ویرایش ایجاد می‌کند.
+زمانی که بخش‌های یک معادله به‌صورت مستقل به‌عنوان شی‌های [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) ساخته می‌شوند، از [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) برای ترکیب آن‌ها استفاده کنید. مثال `c² =` را در بلوک سمت چپ و `a² + b²` را در بلوک سمت راست می‌سازد. [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) برای تمام سه توان، علامت‌های بالانویس قابل ویرایش ایجاد می‌کند.
 
 ```php
 use aspose\slides\MathBlock;
@@ -115,15 +113,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) خود `$leftBlock` را برمی‌گرداند که اکنون هر دو بخش را به ترتیب دارد و `$rightBlock` را خالی می‌گذارد. بلوک ترکیب‌شده را فقط یک بار به [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) اضافه کنید. پس از بازکردن دوباره `equation.pptx`، پاراگراف شامل یک بلوک است که `c² = a² + b²` را نشان می‌دهد و هر سه توان به‌صورت ابرنویس حفظ می‌شوند.
+[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) خود `$leftBlock` را برمی‌گرداند که اکنون هر دو بخش را به ترتیب در خود دارد و `$rightBlock` را خالی می‌گذارد. بلوک ترکیبی را فقط یک بار به [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) اضافه کنید. پس از بازکردن دوباره `equation.pptx`، پاراگراف شامل یک بلوک است که `c² = a² + b²` را نشان می‌دهد و همهٔ سه توان به‌عنوان بالانویس‌های ریاضی حفظ می‌شوند.
 
-فراخوانی [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) به شکل `$leftBlock->add($rightBlock)` سعی می‌کند یک بلوک را مستقیماً داخل دیگری تو در تو کند و `InvalidOperationException` صادر می‌کند.
+فراخوانی [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) به صورت `$leftBlock->add($rightBlock)` سعی می‌کند یک بلوک را مستقیماً داخل بلوک دیگر تو در تو کند و `InvalidOperationException` را پرتاب می‌کند.
 
-## **افزودن کسرها**
+## **اضافه کردن کسرها**
 
-از [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) برای ایجاد یک کسر استفاده کنید. می‌توانید سبک کسری را با [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/) انتخاب کنید.
+از [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) برای ایجاد یک کسر استفاده کنید. می‌توانید سبک کسر را با [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/) انتخاب کنید.
 
-![یک کسر ریاضی مایل که یک بر x تقسیم می‌شود](powerpoint-math-equations_4.png)
+![یک کسر ریاضی مایل نشان‌دهنده یک تقسیم بر x](powerpoint-math-equations_4.png)
 
 ```php
 $presentation = new Presentation();
@@ -147,17 +145,17 @@ try {
 }
 ```
 
-برای یک کسر به‌صورت عمودی، از [MathFractionTypes::Bar](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/#Bar) استفاده کنید:
+برای یک کسر پشته‌ای، از [MathFractionTypes::Bar](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/#Bar) استفاده کنید:
 
 ```php
 $stackedFraction = (new MathematicalText("x + 1"))->divide("y - 1", MathFractionTypes::Bar);
 ```
 
-## **افزودن رادیکال‌ها**
+## **اضافه کردن رادیکال‌ها**
 
-از [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) برای ایجاد رادیکال درجه دو، سه یا دیگر رادیکال‌ها استفاده کنید. عنصر جاری به عنوان پایه می‌شود و آرگومان به‌عنوان درجه.
+از [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) برای ایجاد رادیکال درجه دوم، سوم یا دیگر رادیکال‌ها استفاده کنید. عنصر جاری به‌عنوان پایه و آرگومان به‌عنوان درجه در نظر گرفته می‌شود.
 
-![عبارت رادیکالی nام با x زیر علامت رادیکال](powerpoint-math-equations_5.png)
+![عبارت رادیکال درجه n با x زیر علامت رادیکال](powerpoint-math-equations_5.png)
 
 ```php
 $presentation = new Presentation();
@@ -181,13 +179,13 @@ try {
 }
 ```
 
-### **نمایش یا مخفی کردن درجه رادیکال درجه دو**
+### **نمایش یا مخفی‌سازی درجه رادیکال درجه دوم**
 
-یک رادیکال درجه دو می‌تواند عدد ۲ صریح را نمایش دهد یا از نماد متعارف √x استفاده کند. روش [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) در [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) تعیین می‌کند کدام شکل ظاهر شود. هر دو شکل، درجه ۲ و radicand x را در معادله قابل ویرایش حفظ می‌کنند.
+یک رادیکال درجه دوم می‌تواند عدد ۲ را به‌صورت صریح نشان دهد یا از نماد متعارف √x استفاده کند. متد [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) از [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) تعیین می‌کند که کدام فرم ظاهر شود. هر دو فرم عدد ۲ و radicand x را در معادلهٔ قابل ویرایش حفظ می‌کنند.
 
-![یک رادیکال با درجه نمایان در سمت چپ و مخفی در سمت راست](square-root-degree.png)
+![یک رادیکال درجه دوم با درجه قابل مشاهده در سمت چپ و مخفی در سمت راست](square-root-degree.png)
 
-این مثال همان رادیکال را دو بار ذخیره می‌کند. در `visible-degree.pptx` عدد ۲ نمایان است. در `hidden-degree.pptx` مخفی است.
+مثال همان رادیکال را دو بار ذخیره می‌کند. در `visible-degree.pptx`، عدد ۲ قابل مشاهده است. در `hidden-degree.pptx`، مخفی است.
 
 ```php
 use aspose\slides\MathBlock;
@@ -215,11 +213,11 @@ try {
 }
 ```
 
-## **افزودن توابع و حدود**
+## **اضافه کردن توابع و حدها**
 
-از [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) یا [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) برای توابعی مانند `sin(x)`، `log(x)` یا نام‌های تابع سفارشی استفاده کنید. برای حدود، `lim` را در یک [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) بگذارید یا از [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit) استفاده کنید.
+از [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) یا [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) برای توابعی مثل `sin(x)`، `log(x)` یا نام‌های توابع سفارشی استفاده کنید. برای حدها، `lim` را در یک [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) بگذارید یا از [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit) استفاده کنید.
 
-![حد x زمانی که x به بی‌نهایت میل می‌کند](powerpoint-math-equations_8.png)
+![حد x هنگامی که x به سمت بی‌نهایت می‌رود](powerpoint-math-equations_8.png)
 
 ```php
 $presentation = new Presentation();
@@ -244,17 +242,17 @@ try {
 }
 ```
 
-برای یک نام تابع سفارشی، نام تابع را عنصر جاری کنید و [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) را با آرگومان آن فراخوانی کنید:
+برای نام توابع سفارشی، نام تابع را عنصر جاری کنید و سپس [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) را با آرگومانش فراخوانی کنید:
 
 ```php
 $customFunction = (new MathematicalText("f"))->function("x + 1");
 ```
 
-## **افزودن عملگرهای N-ary و انتگرال‌ها**
+## **اضافه کردن عملگرهای N-ary و انتگرال‌ها**
 
-از [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) برای جمع‌ها، اجتماع‌ها، اشتراک‌ها و دیگر عملگرهای بزرگ استفاده کنید. از [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) برای انتگرال‌ها استفاده کنید. هر دو روش امکان تنظیم حدهای پایین و بالا را می‌دهند.
+از [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) برای جمع‌ها، اتحادها، اشتراک‌ها و سایر عملگرهای بزرگ استفاده کنید. از [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) برای انتگرال‌ها استفاده کنید. هر دو متد اجازه تنظیم حد پایین و حد بالا را می‌دهند.
 
-![جمع با حدهای پایین و بالا](powerpoint-math-equations_7.png)
+![یک جمع با حد پایین و حد بالا](powerpoint-math-equations_7.png)
 
 ```php
 $presentation = new Presentation();
@@ -281,7 +279,7 @@ try {
 }
 ```
 
-عملگرهای N-ary برای عملگرهای بزرگ با حدهای اختیاری هستند. عملگرهای ساده مثل `+`، `-` و `=` معمولاً به‌عنوان [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) اضافه می‌شوند و به عبارت ترکیب می‌گردند.
+عملگرهای N-ary برای عملگرهای بزرگ با حدهای اختیاری هستند. عملگرهای ساده مثل `+`، `-` و `=` معمولاً به‌عنوان [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) اضافه می‌شوند و به‌صورت ترکیبی در عبارت قرار می‌گیرند.
 
 برای یک انتگرال، از [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) استفاده کنید:
 
@@ -292,9 +290,9 @@ $integral = $integralBase->integral(MathIntegralTypes::Simple, "0", "1");
 
 ## **ایجاد یک عملگر ترکیبی**
 
-برای استفاده از `==` به‌عنوان یک عملگر واحد بین دو عملوند، بر روی [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) که شامل هر دو علامت مساوی است، [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox) را فراخوانی کنید. بر روی [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) حاصل، [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) را با مقدار `true` تنظیم کنید تا گروه به‌عنوان یک عملگر ریاضی عمل کند. مقدار پیش‌فرض `false` است.
+برای استفاده از `==` به‌عنوان یک عملگر واحد بین دو عملوند، بر روی [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) که شامل هر دو علامت مساوی است، [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox) را فراخوانی کنید. روی [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) حاصل، [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) را با مقدار `true` تنظیم کنید تا گروه به‌عنوان یک عملگر ریاضی رفتار کند. مقدار پیش‌فرض `false` است.
 
-[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) کنترل شکست خط داخل جعبه را انجام می‌دهد. این مثال این گزینه را به مقدار پیش‌فرض `true` تنظیم می‌کند تا دو علامت مساوی با هم باقی بمانند. بقیه معادله می‌تواند همچنان به‌صورت خودکار بسته شود.
+[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) شکسته شدن خطوط داخل جعبه را کنترل می‌کند. مثال به‌صورت صریح این گزینه را به مقدار پیش‌فرض `true` برای نگه داشتن دو علامت مساوی کنار هم تنظیم می‌کند. بقیه معادله همچنان می‌تواند بسته شود.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -321,9 +319,9 @@ try {
 }
 ```
 
-## **افزودن ماتریس‌ها**
+## **اضافه کردن ماتریس‌ها**
 
-از [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) برای ردیف‌ها و ستون‌ها استفاده کنید. به‌صورت پیش‌فرض ماتریس‌ها شامل پرانتز نیستند، بنابراین وقتی نیاز به پرانتز، کروشه یا آکلند دارید، آن را دور ماتریس بپیچید.
+از [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) برای ردیف‌ها و ستون‌ها استفاده کنید. به‌ طور پیش‌فرض ماتریس‌ها پرانتز ندارند، بنابراین برای نیاز به پرانتز، کروشه یا آکولاد، ماتریس را درون آن‌ها بپوشانید.
 
 ![یک ماتریس ریاضی دو ردیفی با یک سلول خالی](powerpoint-math-equations_10.png)
 
@@ -353,13 +351,55 @@ try {
 }
 ```
 
+### **نمایش یا مخفی‌سازی جای‌گیرها در سلول‌های خالی ماتریس**
+
+به‌ طور پیش‌فرض، [MathMatrix::getHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#getHidePlaceholders) مقدار `false` برمی‌گرداند. PowerPoint یک جعبه نقطه‌دار در هر سلول خالی نشان می‌دهد. با فراخوانی [setHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setHidePlaceholders) با مقدار `true` این جعبه‌ها را مخفی کنید.
+
+مثال زیر دو ماتریس ۲×۲ را کنار هم قرار می‌دهد. هر کدام دارای `a` و `b` در قطر هستند. دو سلول دیگر `null` باقی می‌مانند.
+
+```php
+use aspose\slides\MathBlock;
+use aspose\slides\MathematicalText;
+use aspose\slides\MathMatrix;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    foreach ([false, true] as $hide) {
+        $matrix = new MathMatrix(2, 2);
+        $matrix->set_Item(0, 0, new MathematicalText("a"));
+        $matrix->set_Item(1, 1, new MathematicalText("b"));
+        $matrix->setHidePlaceholders($hide);
+
+        $shape = $slide->getShapes()->addMathShape($hide ? 360 : 80, 150, 220, 120);
+        $portion = $shape->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0);
+        $portion->getMathParagraph()->add(new MathBlock($matrix));
+    }
+
+    $presentation->save("matrix-placeholders.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+`matrix-placeholders.pptx` را در نمای Normal PowerPoint باز کنید. روی هر معادله کلیک کنید تا ویرایش کنید، سپس برای مقایسه هر دو ماتریس، روی یک ناحیه خالی اسلاید کلیک کنید.
+
+| `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
+|:---:|:---:|
+| ![PowerPoint جعبه‌های نقطه‌دار را در دو سلول خالی نشان می‌دهد.](matrix-placeholders-visible.png) | ![PowerPoint فقط ورودی‌های قطر، a و b، را نشان می‌دهد.](matrix-placeholders-hidden.png) |
+
+مخفی‌سازی جای‌گیرها هر ردیف و ستون را دست نخورده نگه می‌دارد. هر دو ماتریس ۲×۲ می‌مانند و سلول‌های خالی همچنان `null` هستند بدون اینکه مقدار صفر بگیرند. جعبه‌های نقطه‌دار تنها راهنمای ویرایش در PowerPoint هستند.
+
 ### **ویرایش یک ماتریس موجود**
 
-فرض کنید یک درس جبر خطی با ماتریس ضرایب در `matrix.pptx` که توسط مثال قبلی ذخیره شده، آغاز می‌شود. برای تمرین بعدی، معادله اول را نگه‌دارید، معادله دوم را با دو معادله جدید جایگزین کنید و مجموعه متغیرها را اصلاح کنید. ماتریس موجود را از طریق [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) باز کنید تا ضرایبی که هنوز معتبرند حفظ شوند.
+فرض کنید یک درس جبر خطی با ماتریس ضریب در `matrix.pptx` که توسط مثال قبلی ذخیره شده، آغاز می‌شود. برای تمرین بعدی، معادلهٔ اول را نگه داشته، معادلهٔ دوم را با دو معادلهٔ جدید جایگزین کنید و مجموعه متغیرها را بازنگری کنید. برای حفظ ضریب‌های معتبر، ماتریس موجود را از طریق [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) باز کنید.
 
-![ماتریس ضرایب دو ردیفی اولیه با مقادیر 1، x و یک سلول خالی در ردیف اول و x، 2، y در ردیف دوم](matrix-before-edit.png)
+![ماتریس ضریب دو ردیفی اصلی با ورودی‌های 1، x، و یک سلول خالی در ردیف اول و x، 2، و y در ردیف دوم](matrix-before-edit.png)
 
-اندیس‌های ردیف و ستون از صفر شروع می‌شوند و به ماتریس در هر فراخوانی اشاره می‌کنند. درج یک ردیف قبل از اندیس 1، ردیف دوم اصلی را به اندیس 2 جابجا می‌کند. درج پس از اندیس 2 سپس یک ردیف اضافه می‌کند. حذف ردیف 2، معادله دوم اصلی را حذف کرده و ردیف افزوده شده را یک موقعیت به بالا می‌برد. ستون‌ها به همان شکل جابجا می‌شوند.
+اندیس‌های ردیف و ستون از صفر شروع می‌شوند و به ماتریسی که در هر فراخوانی وجود دارد ارجاع می‌دهند. درج یک ردیف پیش از اندیس 1 ردیف دوم اصلی را به اندیس 2 منتقل می‌کند. درج پس از اندیس 2 سپس یک ردیف اضافه می‌کند. حذف ردیف 2 معادلهٔ دوم اصلی را حذف می‌کند و ردیف افزوده شده را یک موقعیت به‌بالا می‌برد. ستون‌ها به‌طور مشابه جابجا می‌شوند.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -382,7 +422,7 @@ try {
     $matrix->insertColumnAfter(3);
     $matrix->deleteColumn(3);
 
-    // سلول‌های جدید در ابتدا null هستند. ابتدا ضرایب غیر صفر را تنظیم کنید.
+    // سلول‌های جدید در ابتدا null هستند. ابتدا ضرایب غیرصفر را تنظیم کنید.
     $matrix->set_Item(1, 0, new MathematicalText("12"));
     $matrix->set_Item(1, 1, new MathematicalText("1"));
     $matrix->set_Item(2, 2, new MathematicalText("10"));
@@ -407,13 +447,13 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) ستون اول را به سمت چپ تراز می‌کند. [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) سه ستون متوالی را از اندیس 1 به سمت راست تراز می‌کند. در `updated-matrix.pptx`، ماتریس شامل سه معادله و چهار متغیر است. ضرایب ردیف اول اولیه `1` و `x` اکنون در ستون‌های اول و سوم ظاهر می‌شوند.
+[setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) اولین ستون را به چپ تراز می‌کند. [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) سه ستون متوالی را از اندیس 1 به راست تراز می‌کند. در `updated-matrix.pptx`، ماتریس شامل سه معادله و چهار متغیر است. ضرایب ردیف اول `1` و `x` اکنون در ستون‌های اول و سوم ظاهر می‌شوند.
 
-![ماتریس سه ردیفی به‌روزرسانی‌شده که ردیف‌ها به شکل 1، 0، x، 0؛ 12، 1، 0، 0؛ و 0، 0، 10، 1 را نشان می‌دهد](matrix-after-edit.png)
+![ماتریس سه ردیفی به‌روز شده با ردیف‌های 1، 0، x، 0؛ 12، 1، 0، 0؛ و 0، 0، 10، 1](matrix-after-edit.png)
 
-### **تنظیم فاصله ردیف و ستون ماتریس**
+### **تنظیم فاصلهٔ ردیف و ستون ماتریس**
 
-این مثال یک ماتریس ۲×۲ از کسرها با حداقل عرض ستون ۴۸ نقطه، فاصله ستون ۱۲ نقطه و فاصله ردیف ۱٫۵ خط ایجاد می‌کند.
+مثال یک ماتریس ۲ × ۲ از کسرها را با حداقل عرض ستون ۴۸ پوینت، فاصلهٔ ستون ۱۲ پوینت و فاصلهٔ ردیف ۱٫۵ خط می‌سازد.
 
 ```php
 use aspose\slides\MathBlock;
@@ -450,17 +490,17 @@ try {
 }
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) حداقل عرض هر ستون را بر حسب تویپ (۲۰ تویپ = ۱ نقطه) تنظیم می‌کند. [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) فضای بین ستون‌های مجاور را اضافه می‌کند. هر دو به فاصلهٔ شروع یک ستون تا شروع ستون بعدی کمک می‌کنند.
+[setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) حداقل عرض هر ستون را به twip (۲۰ twip = ۱ پوینت) تنظیم می‌کند. [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) فضای بین ستون‌های مجاور را اضافه می‌کند. هر دو به فاصلهٔ شروع یک ستون تا شروع ستون بعدی کمک می‌کنند.
 
-[setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) و [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) مقدار [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) را برای هر جهت انتخاب می‌کنند. با `Exactly`، هر دو مقدار فاصله بر حسب تویپ محاسبه می‌شوند. با `Multiple`، هر واحد داده‌شده به `setColumnGap` برابر ۰٫۵ ام و هر واحد به [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap) نصف یک خط است. قوانین دیگر فاصلهٔ ستون مقدار `setColumnGap` را نادیده می‌گیرند.
+[setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) و [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) مقدار [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) را برای هر جهت انتخاب می‌کنند. با `Exactly`، هر دو مقدار فاصله بر حسب twip اندازه‌گیری می‌شوند. با `Multiple`، هر واحدی که به `setColumnGap` پاس می‌شود برابر ۰٫۵ em است و هر واحدی که به [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap) پاس می‌شود برابر نصف یک خط است. قواعد دیگر فاصلهٔ ستون مقدار پاس شده به `setColumnGap` را نادیده می‌گیرند.
 
-این تنظیمات فقط داخل ماتریس اعمال می‌شوند. فاصلهٔ پاراگراف کنترل layout متن پیرامون را بر عهده دارد. برای ردیف‌های داخل یک آرایهٔ معادلات، به بخش [Configure Row Spacing](#configure-row-spacing) مراجعه کنید.
+این تنظیمات درون ماتریس اعمال می‌شوند. فاصلهٔ پاراگراف تنظیمات چیدمان متن اطراف را کنترل می‌کند. برای ردیف‌های داخل یک آرایهٔ معادله، به بخش [Configure Row Spacing](#configure-row-spacing) مراجعه کنید.
 
-## **افزودن آرایه‌های معادله**
+## **اضافه کردن آرایه‌های معادله**
 
-وقتی به معادلات تراز‌شده یا یک پشتهٔ عمودی از عبارات نیاز دارید، از [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray) استفاده کنید.
+از [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray) وقتی نیاز به معادلات تراز شده یا پشته‌ای عمودی از عبارات دارید، استفاده کنید.
 
-![آرایهٔ ریاضی عمودی با x بالای y](powerpoint-math-equations_11.png)
+![یک آرایهٔ ریاضی عمودی با x بالای y](powerpoint-math-equations_11.png)
 
 ```php
 $presentation = new Presentation();
@@ -487,9 +527,9 @@ try {
 
 ### **تراز یک آرایه با عناصر اطراف**
 
-[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) تراز عمودی یک آرایه نسبت به عناصر ریاضی کناری را کنترل می‌کند. مثال زیر تراز را با ردیف اول، مرکز آرایه و ردیف آخر مقایسه می‌کند.
+[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) تراز عمودی یک آرایه نسبت به عناصر ریاضی مجاور را کنترل می‌کند. مثال زیر تراز را با ردیف اول، مرکز آرایه و ردیف آخر مقایسه می‌کند.
 
-مثال زیر سه آرایهٔ یکسان با هر سه ردیف و عناصر همسایهٔ `A=` و `=B` ایجاد می‌کند. تمام متن‌های ریاضی از Cambria Math با اندازهٔ ۲۴ نقطه استفاده می‌کنند. فقط تراز آرایه تغییر می‌کند.
+مثال زیر سه آرایهٔ یکسان با هر سه ردیف و عناصر همسایه `A=` و `=B` ایجاد می‌کند. تمام متن ریاضی از Cambria Math با اندازه ۲۴ پوینت استفاده می‌کند. فقط تراز آرایه تغییر می‌کند.
 
 ```php
 use aspose\slides\FillType;
@@ -553,17 +593,17 @@ try {
 }
 ```
 
-مقایسهٔ زیر ارائهٔ ذخیره‌شده در PowerPoint را نشان می‌دهد. به موقعیت `A=` و `=B` در کنار هر آرایه دقت کنید.
+مقایسهٔ زیر ارائهٔ ذخیره‌شده در PowerPoint را نشان می‌دهد. به موقعیت `A=` و `=B` در کنار هر آرایه توجه کنید.
 
-![آرایه‌های معادله در PowerPoint با تراز بالا، مرکز و پایین و عناصر همسایهٔ یکسان](equation-array-alignment.png)
+![آرایه‌های معادله در PowerPoint با تراز‌های Top، Center و Bottom و عناصر همسایهٔ یکسان](equation-array-alignment.png)
 
-### **پیکربندی فاصلهٔ ردیف‌ها**
+### **پیکربندی فاصلهٔ ردیف**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) قانون فاصلهٔ ردیف‌ها داخل آرایه را انتخاب می‌کند. [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) مقدار عددی برای یک قانون صریح فراهم می‌کند و توسط قوانین پیش‌تنظیم نادیده گرفته می‌شود.
+[setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) قاعدهٔ فاصلهٔ ردیف‌ها را درون آرایه انتخاب می‌کند. [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) مقدار عددی برای یک قاعدهٔ فاصلهٔ صریح فراهم می‌کند و توسط قواعد پیش‌تنظیم نادیده گرفته می‌شود.
 
-برای فاصلهٔ دقیق، مقدار بر حسب نقطه اندازه‌گیری می‌شود. برای فاصلهٔ نسبی، بر حسب نصف خط اندازه‌گیری می‌شود: مقدار `3` در مثال معادل ۱٫۵ خط است. هر دو ویژگی باید هنگام تعیین مقدار صریح تنظیم شوند؛ تغییر فقط مقدار عددی قانون فاصله را انتخاب نمی‌کند.
+برای فاصلهٔ دقیق، مقدار بر حسب پوینت اندازه‌گیری می‌شود. برای فاصلهٔ نسبی، بر حسب نصف‌خط‌ها اندازه‌گیری می‌شود: مقدار `3` در مثال برابر ۱٫۵ خط است. هنگام تعیین مقدار صریح، هر دو ویژگی را تنظیم کنید؛ تغییر فقط مقدار عددی، قاعدهٔ فاصله را انتخاب نمی‌کند.
 
-مثال زیر پنج ارائه با همان معادلات، تراز و تنظیمات قلم ذخیره می‌کند. سه مورد اول از پیش‌تنظیم‌ها استفاده می‌کنند؛ دو مورد آخر مقادیر صریح را نشان می‌دهند.
+مثال زیر پنج ارائه را با معادلات، تراز و تنظیمات قلم یکسان ذخیره می‌کند. سه مورد اول از پیش‌تنظیم‌ها استفاده می‌کنند؛ دو مورد آخر مقادیر صریح را نشان می‌دهند.
 
 ```php
 use aspose\slides\FontData;
@@ -621,11 +661,11 @@ foreach ($settings as $name => [$rule, $spacing]) {
 }
 ```
 
-فاصلهٔ ردیف آرایه جدا از فاصلهٔ پاراگراف است. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) و [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) فضای اطراف پاراگراف حاوی را اضافه می‌کنند، نه بین ردیف‌های آرایه. به همین ترتیب، [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) تمام پاراگراف ریاضی را افقی موقعیت می‌دهد؛ تنظیم تراز عمودی آرایه را جایگزین نمی‌کند.
+فاصلهٔ ردیف آرایه جدا از فاصلهٔ پاراگراف است. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) و [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) فضای اطراف پاراگراف حاوی آرایه را اضافه می‌کنند، نه بین ردیف‌های آرایه. به‌ همان ترتیب، [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) پاراگراف ریاضی را افقی موقعیت می‌دهد؛ تنظیمات تراز عمودی آرایه را جایگزین نمی‌کند.
 
-## **افزودن توابع مثلثاتی**
+## **اضافه کردن توابع مثلثاتی**
 
-وقتی آرگومان عنصر جاری است و نام تابع شناخته شده، از [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) استفاده کنید.
+از [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) وقتی آرگومان عنصر جاری است و نام تابع شناخته شده است، استفاده کنید.
 
 ![تابع مثلثاتی cos اعمال‌شده بر ۲x](powerpoint-math-equations_6.png)
 
@@ -651,11 +691,11 @@ try {
 }
 ```
 
-## **افزودن زیرنویس و فوق‌نویس**
+## **اضافه کردن زیرنویس‌ها و بالانویس‌ها**
 
-از ابزارهای زیرنویس و فوق‌نویس برای اندیس‌ها و توان‌ها استفاده کنید. وقتی اندیس‌ها باید در سمت چپ پایه ظاهر شوند، از [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) استفاده کنید.
+از کمک‌کننده‌های زیرنویس و بالانویس برای ایندکس‌ها و توان‌ها استفاده کنید. وقتی ایندکس‌ها باید در سمت چپ پایه ظاهر شوند، از [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) استفاده کنید.
 
-![حرف بزرگ Y با زیرنویس ۱ در سمت چپ و فوق‌نویس n](powerpoint-math-equations_9.png)
+![یک حرف Y بزرگ با زیرنویس چپ ۱ و بالانویس n](powerpoint-math-equations_9.png)
 
 ```php
 $presentation = new Presentation();
@@ -679,11 +719,11 @@ try {
 }
 ```
 
-### **تراز زیرنویس و فوق‌نویس راست**
+### **تراز زیرنویس‌ها و بالانویس‌های سمت راست**
 
-وقتی هر دو اسکریپت به یک پایه تعلق دارند، از [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/) استفاده کنید. روش [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) موقعیت افقی آن‌ها را کنترل می‌کند: `false` (پیش‌فرض) باعث می‌شود آن‌ها پیروی از قالب پایه کنند، در حالی که `true` آن‌ها را به‌صورت افقی با هم تراز می‌کند.
+زمانی که هر دو اسکریپت به همان پایه تعلق دارند، از [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/) استفاده کنید. متد [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) موقعیت افقی آن‌ها را کنترل می‌کند: `false` (پیش‌فرض) آن‌ها را بر پایه دنبال می‌کند، در حالی که `true` اسکریپت‌ها را افقی با یکدیگر هم‌تراز می‌کند.
 
-این مثال دو نسخهٔ یک عبارت قابل ویرایش را به‌صورت کنار هم نشان می‌دهد. هر دو از حرف ریاضی ایتالیک f (U+1D453)، زیرنویس ۱، فوق‌نویس ۲ و Cambria Math با اندازهٔ ۷۲ نقطه استفاده می‌کنند. پایهٔ مایل تفاوت را در PowerPoint نشان می‌دهد. قبل از اجرای مثال Cambria Math را نصب کنید.
+این مثال دو نسخهٔ یکسان از عبارت قابل ویرایش را کنار هم قرار می‌دهد. هر دو از f ایتالیک ریاضی (U+1D453)، زیرنویس ۱، بالانویس ۲ و Cambria Math با اندازه ۷۲ پوینت استفاده می‌کنند. پایهٔ متقاطع تفاوت را در PowerPoint قابل مشاهده می‌کند. قبل از اجرای مثال Cambria Math را نصب کنید.
 
 ```php
 use aspose\slides\FontData;
@@ -730,11 +770,11 @@ try {
 
 ![دو عبارت قابل ویرایش در PowerPoint با setAlignScripts برابر false در سمت چپ و true در سمت راست](aligned-scripts.png)
 
-در سمت چپ، زیرنویس پایین‌تر نسبت به فوق‌نویس شروع می‌شود و قالب پایه را دنبال می‌کند. در سمت راست، دو اسکریپت افقی با هم تراز شده‌اند.
+در سمت چپ، زیرنویس پایین‌تر نسبت به بالانویس سمت چپ شروع می‌شود و به شکل پایه متقاطع می‌پیچد. در سمت راست، دو اسکریپت افقی با یکدیگر هم‌تراز هستند.
 
-## **افزودن جداسازها**
+## **اضافه کردن جداسازها**
 
-از [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) برای قرار دادن یک عبارت داخل جداسازها استفاده کنید. همچنین می‌توانید برای عبارات شامل چند عنصر، کاراکتر جداکننده‌ای تعیین کنید.
+از [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) برای قرار دادن یک عبارت داخل جداسازها استفاده کنید. همچنین می‌توانید یک کاراکتر جداکننده برای عبارات جداساز که شامل چند عنصر هستند، تنظیم کنید.
 
 ![عبارت جداساز شامل x، y و z که با خطوط عمودی جدا شده‌اند](powerpoint-math-equations_13.png)
 
@@ -765,9 +805,9 @@ try {
 
 ### **اندازه و تراز جداسازها**
 
-به [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) مقدار `true` بدهید تا پرانتزها برای یک عملوند بلند بزرگ شوند، یا `false` بدهید تا اندازهٔ عادیشان حفظ شود. از [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) همراه با یکی از دو مقدار [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/) استفاده کنید. `Centered` پرانتزها را بر محور ریاضی (وسط علامت مساوی) متمرکز می‌کند. `Match` آن‌ها را با محتویات محاط تراز می‌کند. هر دو تنظیم فقط بر جداسازها اثر دارند؛ عبارت داخل بدون تغییر می‌ماند.
+`true` را به [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) پاس کنید تا پرانتزها به‌سوی یک عملوند بلند رشد کنند، یا `false` پاس کنید تا اندازهٔ طبیعی خود را حفظ کنند. از [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) با یکی از دو مقدار [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/) استفاده کنید. `Centered` پرانتزها را در محور ریاضی (که از وسط علامت مساوی می‌گذرد) مرکز می‌کند. `Match` آن‌ها را با محتویات محصور هم‌تراز می‌کند. هر دو تنظیم تنها بر جداسازها تأثیر می‌گذارند؛ عبارت داخل بدون تغییر می‌ماند.
 
-مثال یک کسر را در توان `x` می‌گذارد تا عبارت بالاتر از خط پایه بسط یابد. چهار معادله از یک پرانتز و تنظیمات قلم یکسان استفاده می‌کنند.
+مثال یک کسر را در توان `x` قرار می‌دهد تا عبارت بالاتر از خط پایه نسبت به پایین‌تر گسترش یابد. هر چهار معادله از همان پرانتزها و تنظیمات قلم استفاده می‌کنند.
 
 ```php
 use aspose\slides\MathDelimiterShape;
@@ -801,15 +841,15 @@ try {
 }
 ```
 
-در PowerPoint، سطرها را مقایسه کنید تا تأثیر رشد را ببینید. در سطر بالا، پرانتزها برای بستن توان رشد می‌کنند و برای هر دو شکل یک‌گونه به‌نظر می‌رسند. در سطر پایین، رشد غیرفعال است. پرانتزهای کوچکتر در سمت چپ (`Centered`) با علامت مساوی هم‌سطح هستند، در حالی که آن‌های راست (`Match`) بالاتر دور عبارت قرار دارند.
+در PowerPoint، ردیف‌ها را برای مشاهدهٔ تأثیر رشد مقایسه کنید. در ردیف بالایی، پرانتزها برای محصور کردن توان رشد می‌کنند و برای هر دو شکل یکسان به‌نظر می‌رسند. در ردیف پایینی، رشد غیرفعال است. پرانتزهای کوچکتر در سمت چپ (`Centered`) با علامت مساوی هم‌تراز می‌شوند، در حالی که آن‌های سمت راست (`Match`) بالاتر حول عبارت می‌نشینند.
 
-![چهار معادله در PowerPoint با رشد جداساز فعال در بالا و غیرفعال در پایین، و Centered در چپ و Match در راست](delimiter-sizing.png)
+![چهار معادله در PowerPoint با فعال/غیرفعال کردن رشد جداساز؛ `Centered` در چپ و `Match` در راست](delimiter-sizing.png)
 
-## **افزودن جعبهٔ حاشیه‌ای**
+## **اضافه کردن جعبهٔ حاشیه‌ای**
 
-روی یک کسر [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) فراخوانی کنید تا کل عبارت قاب‌بندی شود. [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) بازگشتی به‌صورت پیش‌فرض چهار طرف را نشان می‌دهد. از [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop)، [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom)، [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) و [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) برای حذف طرف‌های جداگانه استفاده کنید.
+روی یک کسر [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) را فراخوانی کنید تا کل عبارت قاب‌گذاری شود. [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) به‌صورت پیش‌فرض همهٔ چهار طرف را نشان می‌دهد. برای حذف طرف‌های جداگانه از [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop)، [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom)، [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) و [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) استفاده کنید.
 
-مثال شش نسخهٔ یک کسر را روی یک اسلاید قرار می‌دهد. برای نشان دادن لغو، چهار طرف را مخفی کنید و به [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) مقدار `true` بدهید تا یک قطر صعودی (↗) ایجاد شود یا به [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) مقدار `true` بدهید تا یک قطر نزولی (↘) باشد. همچنین می‌توانید از [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) یا [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) همراه با ترکیبی دلخواه از طرف‌های قابل مشاهده استفاده کنید.
+مثال شش نسخهٔ یکسان از همان کسر را بر روی یک اسلاید قرار می‌دهد. برای نشان دادن حذف، هر چهار طرف را مخفی کنید و `true` را به [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) برای یک قطر صعودی (↗) یا به [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) برای یک قطر نزولی (↘) پاس کنید. می‌توانید همچنین از [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) یا [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) به‌همراه ترکیبی از طرف‌های قابل مشاهده استفاده کنید.
 
 ```php
 use aspose\slides\MathBlock;
@@ -856,24 +896,24 @@ try {
 }
 ```
 
-![شش کسر قابل ویرایش در PowerPoint. سطر بالا: حاشیه کامل، سمت پایین و چپ، قطر صعودی. سطر پایین: قطر نزولی، خط افقی، خط عمودی با حاشیه کامل](border-box-fractions.png)
+![شش کسر قابل ویرایش در PowerPoint. ردیف بالا: حاشیه کامل، سمت پایین و چپ، قطر صعودی. ردیف پایین: قطر نزولی، خط افقی، خط عمودی با حاشیه کامل.](border-box-fractions.png)
 
-در این کسر، خط افقی روی خط کسر هم‌پوشانی می‌کند. خط عمودی هر دو صورت و مخرج را می‌پوشاند در حالی که حاشیهٔ اطراف همچنان دیده می‌شود. این خطوط تمام عبارت را تزئین می‌کنند. خط تیرهٔ معمولی فقط برای کاراکترهای داخل یک ران متن اعمال می‌شود. پس از بازکردن ارائه در PowerPoint، همچنان می‌توانید صورت و مخرج را به‌صورت جداگانه ویرایش کنید.
+در این کسر، خط افقی روی خط کسر می‌چسبد. خط عمودی هر دو صورت و مخرج را می‌گذرد در حالی که حاشیهٔ اطراف قابل مشاهده می‌ماند. این خطوط کل عبارت را تزئین می‌کنند. خط‌خطی متن معمولی فقط بر روی کاراکترهای یک اجرای متنی اعمال می‌شود. پس از باز کردن دوباره‌ی ارائه در PowerPoint، می‌توانید هنوز صورت و مخرج را به‌صورت مستقل ویرایش کنید.
 
-## **کنترل نمایش و چیدمان با عناصر فانتوم**
+## **کنترل قابلیت مشاهده و چیدمان با عناصر شبحی**
 
-یک عبارت را در [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) بپیچید تا نمایش آن و فضایی که به معادله اضافه می‌کند را به‌صورت مستقل کنترل کنید. روش‌های [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) موارد زیر را تنظیم می‌کنند:
+عبارتی را در [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) بپیچید تا قابلیت مشاهده آن و فضایی که به معادله اضافه می‌کند را به‌صورت مستقل کنترل کنید. متدهای [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) موارد زیر را تنظیم می‌کنند:
 
-| Method | Effect |
+| متد | اثر |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | مقدار `false` باعث مخفی شدن عبارت می‌شود. ابعاد آن همچنان در طرح‌بندی مشارکت می‌کند مگر اینکه روش‌های زیر مقدار `true` بگیرند. |
-| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | عرض افقی عبارت را صفر درنظر می‌گیرد تا عناصر همسایه نزدیک‌تر شوند. |
-| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | ارتفاع بالای خط (ascender) را صفر می‌کند؛ این می‌تواند فضای محفوظ بالای عناصر همسایه را کاهش دهد. |
-| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | عمق زیر خط (descender) را صفر می‌کند؛ این می‌تواند نوار کسر یا محتویات زیرین را به عناصر همسایه نزدیک‌تر کند. |
+| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | `false` را پاس کنید تا عبارت مخفی شود. ابعاد آن هنوز در چیدمان مشارکت می‌کند مگر آن‌که متدهای زیر با `true` تنظیم شوند. |
+| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | عرض افقی عبارت را صفر در نظر بگیرد تا عناصر همسایه نزدیک‌تر شوند. |
+| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | ارتفاع بالا (ascender) را صفر در نظر بگیرد؛ این می‌تواند فضای بالای عناصر همسایه را کاهش دهد. |
+| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | عمق پایین (descender) را صفر در نظر بگیرد؛ این می‌تواند خط کسر یا محتوای دیگر زیر عبارت را به همسایگان نزدیک‌تر کند. |
 
-خط پایه مرجع خطی است که حروف ریاضی معمولی روی آن قرار می‌گیرند. مخفی کردن محتوا ابعاد آن را حذف نمی‌کند و صفر کردن یک بعد ابعاد را حذف نمی‌سازد. عبارت زیرین از طریق [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase) در دسترس است. برای نمایش دوباره، به [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) مقدار `true` بدهید؛ تنظیمات بعدی بدون تغییر باقی می‌مانند.
+خط پایه مرجع خطی است که حروف ریاضی عادی روی آن قرار می‌گیرند. مخفی کردن محتوا ابعاد آن را حذف نمی‌کند و درنظر گرفتن یک اندازه به‌عنوان صفر، عبارت را حذف نمی‌کند. عبارت پایه از طریق [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase) در دسترس باقی می‌ماند. برای نمایش دوبارهٔ آن، `true` را به [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) پاس کنید؛ تنظیمات بعدی ابعاد بدون تغییر می‌مانند.
 
-مثال زیر پنج گونهٔ جانبی را به‌صورت کنار هم ایجاد می‌کند: یک کسر قابل مشاهده، یک کسر مخفی که فضای خود را حفظ می‌کند و سه کسر مخفی که یک بعد از آن صفر شده است. هر گونه از همان عبارت پیرامونی و Cambria Math با اندازهٔ ۲۴ نقطه استفاده می‌کند. تمام اشکال معادله موقعیت بالایی یکسانی دارند که توسط راهنمای خاکستری مشخص شده است. قرار دادن فانتوم در صورت یک کسر بیرونی باعث می‌شود تغییرات چیدمان عمودی واضح‌تر دیده شوند.
+مثال زیر پنج گونهٔ کنار هم را ایجاد می‌کند: یک کسر قابل مشاهده، یک کسر مخفی که فضای خود را محفوظ می‌دارد و سه کسر مخفی که یکی از ابعادش به‌عنوان صفر در نظر گرفته شده است. هر گونه از همان عبارت اطراف و Cambria Math با اندازه ۲۴ پوینت استفاده می‌کند. تمام شکل‌های معادله موقعیت بالا یکسانی دارند که با راهنمای خاکستری علامت‌گذاری شده است. قرار دادن شبح در صورت یک کسر خارجی، تغییرات چیدمان عمودی را قابل مشاهده‌تر می‌کند.
 
 ```php
 use aspose\slides\FillType;
@@ -949,13 +989,13 @@ try {
 }
 ```
 
-![پنج معادله در PowerPoint که یک کسر قابل مشاهده، یک کسر مخفی که فضای خود را حفظ می‌کند و کسرهای مخفی با ZeroWidth، ZeroAsc یا ZeroDesc فعال را مقایسه می‌کند](math-phantom.png)
+![پنج معادله در PowerPoint مقایسه‌کننده یک کسر قابل مشاهده، یک کسر مخفی که فضای خود را حفظ می‌کند و کسرهای مخفی با ZeroWidth، ZeroAsc یا ZeroDesc فعال](math-phantom.png)
 
 ## **گروه‌بندی عبارات**
 
-برای قرار دادن یک کاراکتر گروه‌بندی بالا یا پایین یک عبارت از [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group) استفاده کنید. برای برچسب‌گذاری عبارات گروه‌بندی‌شده، یک حد اضافه کنید.
+از [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group) برای قرار دادن یک کاراکتر گروه‌بندی بالا یا پایین یک عبارت استفاده کنید. برای برچسب‌گذاری عبارات گروه‌بندی‌شده یک حد اضافه کنید.
 
-![عبارتی x به‌اضافه y که با برچسب متن دلخواه زیر آن گروه‌بندی شده است](powerpoint-math-equations_15.png)
+![عبارت x + y که با برچسب any text زیر آن گروه‌بندی شده است](powerpoint-math-equations_15.png)
 
 ```php
 $presentation = new Presentation();
@@ -982,9 +1022,9 @@ try {
 
 ## **قالب‌بندی عناصر ریاضی**
 
-از ابزارهای قالب‌بندی فقط در جایی استفاده کنید که فرمول را روشن‌تر می‌کند. به‌عنوان مثال، [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) یک نوار بالای یک عنصر ریاضی می‌گذارد.
+از کمک‌کننده‌های قالب‌بندی فقط در جایی که معادله را واضح‌تر می‌کند استفاده کنید. برای مثال، [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) یک خط بالا بر روی یک عنصر ریاضی می‌گذارد.
 
-![عبارت ریاضی ABC با یک خط بالایی](powerpoint-math-equations_14.png)
+![یک عبارت ریاضی ABC با یک overbar](powerpoint-math-equations_14.png)
 
 ```php
 $presentation = new Presentation();
@@ -1007,11 +1047,11 @@ try {
 }
 ```
 
-### **استفاده از فونت نماد در یک معادله**
+### **استفاده از فونت Symbol در یک معادله**
 
-برای وارد کردن یک پیکان Wingdings بین دو عملوند، یک عنصر جداگانه [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) برای پیکان ایجاد کنید. بر روی قالبی که توسط [MathematicalText::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) بازگردانده می‌شود، [setSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setSymbolFont) را فراخوانی کنید. این کار فقط به پیکان فونت Wingdings می‌دهد و قالب هر دو عملوند حفظ می‌شود.
+برای وارد کردن یک پیکان Wingdings بین دو عملوند، یک عنصر [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) جداگانه برای پیکان ایجاد کنید. روی قالبی که توسط [MathematicalText::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) برگردانده می‌شود، [setSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setSymbolFont) را فراخوانی کنید. این فقط به پیکان فونت Wingdings اختصاص می‌دهد و قالب‌بندی هر دو عملوند را حفظ می‌کند.
 
-کد کاراکتر و فونت نماد را باهم انتخاب کنید. Wingdings `U+F0E0` را به‌عنوان پیکان راست نمایش می‌دهد. فونت دیگر ممکن است گلیف متفاوتی در آن نقطه کد داشته باشد یا اصلاً گلیف نداشته باشد.
+کد کاراکتر و فونت Symbol را با هم انتخاب کنید. Wingdings `U+F0E0` را به‌عنوان یک پیکان راست نشان می‌دهد. فونت دیگر ممکن است گلیف متفاوتی در همان نقطه داشته باشد یا گلیف نداشته باشد.
 
 ```php
 use aspose\slides\FontData;
@@ -1044,17 +1084,17 @@ try {
 }
 ```
 
-PowerPoint معادلهٔ ذخیره‌شده را همان‌گونه که در زیر نشان داده شده نمایش می‌دهد. هر سه عنصر همچنان قابل ویرایش هستند.
+PowerPoint معادلهٔ ذخیره‌شده را همان‌طور که در زیر نشان داده شده است، نمایش می‌دهد. هر سه عنصر همچنان قابل ویرایش هستند.
 
-![معادلهٔ قابل ویرایش با یک پیکان Wingdings راست بین A و B](symbol-font-arrow.png)
+![معادله قابل ویرایش با یک پیکان راست Wingdings بین A و B](symbol-font-arrow.png)
 
-[LoadOptions::setDefaultSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/loadoptions/#setDefaultSymbolFont) فونت نماد پیش‌فرض را هنگام بارگذاری یک ارائه تنظیم می‌کند. اختصاص فونت نماد به یک عنصر جداگانه، فونت را در ارائه جاساز نمی‌کند. Wingdings باید در محیط رندر موجود باشد.
+[LoadOptions::setDefaultSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/loadoptions/#setDefaultSymbolFont) فونت Symbol پیش‌فرض را هنگام بارگذاری یک ارائه پیکربندی می‌کند. اختصاص یک فونت Symbol به یک عنصر منفرد فونت را در ارائه جاسازی نمی‌کند. Wingdings باید در محیط رندر موجود باشد.
 
-### **قالب‌بندی متن در یک معادلهٔ موجود**
+### **قالب‌بندی متن در یک معادله موجود**
 
-برای قالب‌بندی متن در تمام یک معادلهٔ موجود، درخت عنصر هر بلوک ریاضی را پیمایش کنید. [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) تنها فرزندان مستقیم را برمی‌گرداند، بنابراین برای دسترسی به متن داخل کسرها، اسکریپت‌ها، رادیکال‌ها و ساختارهای تو در تو دیگر باید به‌صورت بازگشتی فراخوانی شود. عنصر جاری و فرزندان آن را بررسی کنید تا عنصر شروع [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) نیز شامل شود.
+برای قالب‌بندی متن در تمام معادلهٔ موجود، درخت عنصر هر بلوک ریاضی را پیمایش کنید. [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) تنها فرزندان مستقیم را برمی‌گرداند، بنابراین برای دسترسی به متن داخل کسرها، اسکریپت‌ها، رادیکال‌ها و سایر ساختارهای تو در تو به‌صورت بازگشتی فراخوانی کنید. عنصر جاری و فرزندان آن را نیز بررسی کنید تا عنصر شروع [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) نیز در برگیرد.
 
-این مثال فرض می‌کند `input.pptx` شامل معادله‌ای مانند `z = xᵢ / ∛y` باشد که یک کسر با زیرنویس در صورت و رادیکال در مخرج دارد. پردازش فقط عناصر سطح بالای بلوک متن را از دست می‌دهد. مثال بخش‌های ریاضی در فریم‌های متن اسلاید را پیدا می‌کند، بلوک‌های آن‌ها را از طریق [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) دسترسی می‌کند و با [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) اندازه قلم را به ۲۸ نقطه برای هر عنصر متنی از طریق [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) تنظیم می‌کند.
+این مثال فرض می‌کند `input.pptx` شامل معادله‌ای مانند `z = xᵢ / ∛y` است که یک کسر شامل زیرنویس در صورت و یک رادیکال در مخرج دارد. پردازش فقط عناصر سطح بالای بلوک متن را از دست می‌دهد. مثال بخش‌های ریاضی در فریم‌های متن اسلاید را پیدا می‌کند، بلوک‌هایشان را از طریق [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) دسترسی می‌دهد و با استفاده از [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) اندازهٔ قلم را به ۲۸ پوینت برای هر عنصر متنی که از [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) دریافت می‌کند، تنظیم می‌کند.
 
 ```php
 use aspose\slides\Presentation;
@@ -1110,37 +1150,37 @@ try {
 }
 ```
 
-ارائهٔ ذخیره‌شده متن قالب‌بندی‌شده را در هر سطح هر معادلهٔ پردازش‌شده حفظ می‌کند، در حالی که محتوا و ساختار ریاضی آن دست نخورده می‌ماند.
+ارائهٔ ذخیره‌شده حاوی قالب‌بندی متن به‌روز شده در هر سطح از هر معادلهٔ پردازش‌شده است، در حالی که محتوای متن و ساختار ریاضی آن را حفظ می‌کند.
 
-## **مرجع سریع**
+## **راهنمای سریع**
 
-| Task | Main API |
+| کار | API اصلی |
 | --- | --- |
-| Create math text | [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) |
-| Combine elements | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Create fractions | [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add superscript or subscript | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add functions | [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add radicals | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add limits | [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add left-side scripts | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add summations and integrals | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add matrices | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
-| Add equation arrays | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add delimiters | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add bars and borders | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Group terms | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| ایجاد متن ریاضی | [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) |
+| ترکیب عناصر | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| ایجاد کسرها | [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن بالانویس یا زیرنویس | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن توابع | [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن رادیکال‌ها | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن حدها | [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن اسکریپت‌های سمت چپ | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن جمع‌ها و انتگرال‌ها | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن ماتریس‌ها | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
+| افزودن آرایه‌های معادله | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن جداسازها | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| افزودن خط‌ها و حاشیه‌ها | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| گروه‌بندی عبارات | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 
-## **پرسش‌های متداول**
+## **سوالات متداول**
 
-**آیا می‌توانم یک معادلهٔ PowerPoint موجود را ویرایش کنم؟**
+**آیا می‌توانم یک معادلهٔ موجود در PowerPoint را ویرایش کنم؟**
 
-بله. ارائه را باز کنید، شکل حاوی یک [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) را پیدا کنید، [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) را فراخوانی کنید و بلوک‌های ریاضی داخل آن پاراگراف را به‌روزرسانی کنید.
+بله. ارائه را باز کنید، شکلی که شامل یک [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) است پیدا کنید، [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) را فراخوانی کنید و بلوک‌های ریاضی در آن پاراگراف را به‌روز کنید.
 
 **آیا معادلات به‌صورت ریاضی قابل ویرایش PowerPoint ذخیره می‌شوند؟**
 
-بله. هنگام ذخیره به PPTX، Aspose.Slides معادله را به‌عنوان محتوای Office Math قابل ویرایش می‌نویسد.
+بله. هنگام ذخیره به PPTX، Aspose.Slides معادله را به‌صورت محتوای ریاضی Office قابل ویرایش می‌نویسد.
 
 **آیا می‌توانم معادلات را به LaTeX صادر کنم؟**
 
-بله. [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) معادله را از [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) دریافت کنید و [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex) را فراخوانی کنید تا مستقیماً صادر شود. برای مثال کامل، به [Export Math Equations from Presentations in PHP via Java](/slides/fa/php-java/exporting-math-equations/#export-math-equations-to-latex) مراجعه کنید.
+بله. [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) معادله را از [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) دریافت کنید و متد [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex) را برای صادرات مستقیم فراخوانی کنید. برای یک مثال کامل، به [Export Math Equations from Presentations in PHP via Java](/slides/fa/php-java/exporting-math-equations/#export-math-equations-to-latex) مراجعه کنید.
