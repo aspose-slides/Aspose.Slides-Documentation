@@ -474,6 +474,83 @@ In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. A
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
+## **Check Effective Shape Effects**
+
+A shape can inherit effects from its theme even when it has no local effects. To check for effects assigned directly to a shape, call [isNoEffects](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#isNoEffects) on the object returned by the shape's [getEffectFormat](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getEffectFormat). To include inherited effects, call [getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getEffective) and call `isNoEffects` on the returned object.
+
+The following example applies a glow directly to the first rectangle. The second rectangle inherits an outer shadow because the call to [setEffectStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setEffectStyleIndex) selects the third effect style in the default presentation theme. An index of 0 keeps the first and third rectangles from inheriting theme effects.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, ShapeType
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    direct = shapes.addAutoShape(ShapeType.Rectangle, 20, 50, 150, 100)
+    direct.setName("Direct effects")
+    direct.getShapeStyle().setEffectStyleIndex(0)
+    direct.getEffectFormat().enableGlowEffect()
+    direct.getEffectFormat().getGlowEffect().setRadius(7)
+    direct.getEffectFormat().getGlowEffect().getColor().setColor(Color.RED)
+
+    inherited = shapes.addAutoShape(ShapeType.Rectangle, 200, 50, 150, 100)
+    inherited.setName("Inherited effects")
+    inherited.getShapeStyle().setEffectStyleIndex(3)
+
+    plain = shapes.addAutoShape(ShapeType.Rectangle, 380, 50, 150, 100)
+    plain.setName("No effects")
+    plain.getShapeStyle().setEffectStyleIndex(0)
+
+    for shape in shapes:
+        local = shape.getEffectFormat()
+        effective = local.getEffective()
+
+        print(shape.getName())
+        print(f"  Local isNoEffects: {local.isNoEffects()}")
+        print(f"  Effective isNoEffects: {effective.isNoEffects()}")
+
+        if effective.isNoEffects():
+            continue
+
+        glow = effective.getGlowEffect()
+        if glow is not None:
+            print(f"  Glow: radius = {glow.getRadius():.2f} pt")
+
+        shadow = effective.getOuterShadowEffect()
+        if shadow is not None:
+            print(f"  Outer shadow: distance = {shadow.getDistance():.2f} pt")
+finally:
+    presentation.dispose()
+```
+
+The second rectangle is the only one whose local and effective values differ. The example checks each effect for a value other than `None` before reading its parameters.
+
+```text
+Direct effects
+  Local isNoEffects: False
+  Effective isNoEffects: False
+  Glow: radius = 7.00 pt
+Inherited effects
+  Local isNoEffects: True
+  Effective isNoEffects: False
+  Outer shadow: distance = 1.81 pt
+No effects
+  Local isNoEffects: True
+  Effective isNoEffects: True
+```
+
+`isNoEffects` covers only effects represented by the effect format. A shape can still have animations, fills, outlines, and other visual features when this method returns `True`.
+
+Effective data is a snapshot. After changing the presentation's formatting, call [getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/effectformat/#getEffective) again to obtain a new snapshot. For more on how inherited formatting is resolved, see [Shape Effective Properties](/slides/python-java/shape-effective-properties/).
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**

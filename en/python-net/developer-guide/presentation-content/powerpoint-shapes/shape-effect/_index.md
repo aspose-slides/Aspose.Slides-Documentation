@@ -374,6 +374,73 @@ In PowerPoint, `MULTIPLY` darkens the blue rectangle and `SCREEN` lightens it. A
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
+## **Check Effective Shape Effects**
+
+A shape can inherit effects from its theme even when it has no local effects. To check for effects assigned directly to a shape, read [is_no_effects](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/is_no_effects/) on the shape's [effect_format](https://reference.aspose.com/slides/python-net/aspose.slides/shape/effect_format/). To include inherited effects, call [get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/get_effective/) and read [is_no_effects](https://reference.aspose.com/slides/python-net/aspose.slides/ieffectformateffectivedata/is_no_effects/) on the returned [IEffectFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ieffectformateffectivedata/) object.
+
+The following example applies a glow directly to the first rectangle. The second rectangle inherits an outer shadow because its [effect_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/effect_style_index/) selects the third effect style in the default presentation theme. An index of 0 keeps the first and third rectangles from inheriting theme effects.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
+
+    direct = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 20, 50, 150, 100)
+    direct.name = "Direct effects"
+    direct.shape_style.effect_style_index = 0
+    direct.effect_format.enable_glow_effect()
+    direct.effect_format.glow_effect.radius = 7
+    direct.effect_format.glow_effect.color.color = slides.Color.red
+
+    inherited = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 200, 50, 150, 100)
+    inherited.name = "Inherited effects"
+    inherited.shape_style.effect_style_index = 3
+
+    plain = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 380, 50, 150, 100)
+    plain.name = "No effects"
+    plain.shape_style.effect_style_index = 0
+
+    for shape in shapes:
+        local = shape.effect_format
+        effective = local.get_effective()
+
+        print(shape.name)
+        print(f"  Local is_no_effects: {local.is_no_effects}")
+        print(f"  Effective is_no_effects: {effective.is_no_effects}")
+
+        if effective.is_no_effects:
+            continue
+
+        glow = effective.glow_effect
+        if glow is not None:
+            print(f"  Glow: radius = {glow.radius:.2f} pt")
+
+        shadow = effective.outer_shadow_effect
+        if shadow is not None:
+            print(f"  Outer shadow: distance = {shadow.distance:.2f} pt")
+```
+
+The second rectangle is the only one whose local and effective values differ. The example checks each effect for a value other than `None` before reading its parameters.
+
+```text
+Direct effects
+  Local is_no_effects: False
+  Effective is_no_effects: False
+  Glow: radius = 7.00 pt
+Inherited effects
+  Local is_no_effects: True
+  Effective is_no_effects: False
+  Outer shadow: distance = 1.81 pt
+No effects
+  Local is_no_effects: True
+  Effective is_no_effects: True
+```
+
+[is_no_effects](https://reference.aspose.com/slides/python-net/aspose.slides/ieffectformateffectivedata/is_no_effects/) covers only effects represented by the effect format. A shape can still have animations, fills, outlines, and other visual features when this property is `True`.
+
+Effective data is a snapshot. After changing the presentation's formatting, call [get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/effectformat/get_effective/) again to obtain a new snapshot. For more on how inherited formatting is resolved, see [Shape Effective Properties](/slides/python-net/shape-effective-properties/).
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**
