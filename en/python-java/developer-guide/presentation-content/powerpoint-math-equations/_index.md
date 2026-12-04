@@ -1170,6 +1170,10 @@ These settings affect only the grouped terms within the equation. They do not mo
 
 ## **Format Math Elements**
 
+You can place a bar above or below a single term or a whole expression. You can also format text within an equation, for example by choosing a symbol font for one character or changing the font size throughout the equation.
+
+### **Apply an Overbar to an Expression**
+
 Use formatting helpers only where they clarify the formula. For example, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) places a bar above a math element.
 
 ![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
@@ -1199,6 +1203,52 @@ try:
 finally:
     presentation.dispose()
 ```
+
+### **Apply an Underbar to an Expression**
+
+[underbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#underbar) places a bar beneath the element you call it on. To extend the bar across all of `F + 1/y`, create the fraction with [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide), assemble the expression with [join](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#join), and then call underbar on the completed block. To place the bar under just `F`, call underbar on `F` before joining the remaining terms.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathBlock, MathematicalText, Presentation, SaveFormat
+
+
+def unit_fraction():
+    return MathematicalText("1").divide("y")
+
+
+def add_equation(slide, x, block):
+    shape = slide.getShapes().addMathShape(x, 100, 260, 100)
+    portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+    portion.getMathParagraph().add(block)
+
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    expression = MathematicalText("F").join("+").join(unit_fraction())
+    whole_expression = MathBlock(expression.underbar())
+    first_operand_only = MathematicalText("F").underbar().join("+").join(unit_fraction())
+
+    add_equation(slide, 80, whole_expression)
+    add_equation(slide, 380, first_operand_only)
+
+    presentation.save("underbar-scope.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+![PowerPoint equations side by side, with a bar spanning the entire sum on the left and only F on the right](underbar-scope.png)
+
+*Left: underbar on the whole expression. Right: underbar on F only.*
+
+The bar is part of the equation structure. Text underline formatting applies to individual characters, and a manually drawn line is a separate slide shape.
 
 ### **Use a Symbol Font in an Equation**
 
