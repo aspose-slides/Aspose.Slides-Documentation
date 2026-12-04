@@ -396,6 +396,74 @@ In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. A
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
+## **Check Effective Shape Effects**
+
+A shape can inherit effects from its theme even when it has no local effects. To check for effects assigned directly to a shape, read [IsNoEffects](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/isnoeffects/) on the shape's [EffectFormat](https://reference.aspose.com/slides/net/aspose.slides/ishape/effectformat/). To include inherited effects, call [GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/geteffective/) and read [IsNoEffects](https://reference.aspose.com/slides/net/aspose.slides/ieffectformateffectivedata/isnoeffects/) on the returned [IEffectFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ieffectformateffectivedata/) object.
+
+The following example applies a glow directly to the first rectangle. The second rectangle inherits an outer shadow because its [EffectStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/effectstyleindex/) selects the third effect style in the default presentation theme. An index of 0 keeps the first and third rectangles from inheriting theme effects.
+
+```csharp
+using System;
+using Aspose.Slides;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+var direct = shapes.AddAutoShape(ShapeType.Rectangle, 20, 50, 150, 100);
+direct.Name = "Direct effects";
+direct.ShapeStyle.EffectStyleIndex = 0;
+direct.EffectFormat.EnableGlowEffect();
+direct.EffectFormat.GlowEffect.Radius = 7;
+direct.EffectFormat.GlowEffect.Color.Color = System.Drawing.Color.Red;
+
+var inherited = shapes.AddAutoShape(ShapeType.Rectangle, 200, 50, 150, 100);
+inherited.Name = "Inherited effects";
+inherited.ShapeStyle.EffectStyleIndex = 3;
+
+var plain = shapes.AddAutoShape(ShapeType.Rectangle, 380, 50, 150, 100);
+plain.Name = "No effects";
+plain.ShapeStyle.EffectStyleIndex = 0;
+
+foreach (IShape shape in shapes)
+{
+    var local = shape.EffectFormat;
+    var effective = local.GetEffective();
+
+    Console.WriteLine(shape.Name);
+    Console.WriteLine($"  Local IsNoEffects: {local.IsNoEffects}");
+    Console.WriteLine($"  Effective IsNoEffects: {effective.IsNoEffects}");
+
+    if (effective.IsNoEffects)
+        continue;
+
+    if (effective.GlowEffect is { } glow)
+        Console.WriteLine($"  Glow: radius = {glow.Radius:F2} pt");
+
+    if (effective.OuterShadowEffect is { } shadow)
+        Console.WriteLine($"  Outer shadow: distance = {shadow.Distance:F2} pt");
+}
+```
+
+The second rectangle is the only one whose local and effective values differ. The example checks each effect for a non-null value before reading its parameters.
+
+```text
+Direct effects
+  Local IsNoEffects: False
+  Effective IsNoEffects: False
+  Glow: radius = 7.00 pt
+Inherited effects
+  Local IsNoEffects: True
+  Effective IsNoEffects: False
+  Outer shadow: distance = 1.81 pt
+No effects
+  Local IsNoEffects: True
+  Effective IsNoEffects: True
+```
+
+[IsNoEffects](https://reference.aspose.com/slides/net/aspose.slides/ieffectformateffectivedata/isnoeffects/) covers only effects represented by the effect format. A shape can still have animations, fills, outlines, and other visual features when this property is `true`.
+
+Effective data is a snapshot. After changing the presentation's formatting, call [GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ieffectformat/geteffective/) again to obtain a new snapshot. For more on how inherited formatting is resolved, see [Shape Effective Properties](/slides/net/shape-effective-properties/).
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**

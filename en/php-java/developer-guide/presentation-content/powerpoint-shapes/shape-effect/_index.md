@@ -459,6 +459,82 @@ In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. A
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
+## **Check Effective Shape Effects**
+
+A shape can inherit effects from its theme even when it has no local effects. To check for effects assigned directly to a shape, call [isNoEffects](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#isNoEffects) on the object returned by the shape's [getEffectFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getEffectFormat). To include inherited effects, call [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getEffective) and call `isNoEffects` on the returned `EffectFormatEffectiveData` object.
+
+The following example applies a glow directly to the first rectangle. The second rectangle inherits an outer shadow because the call to [setEffectStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setEffectStyleIndex) selects the third effect style in the default presentation theme. An index of 0 keeps the first and third rectangles from inheriting theme effects.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $direct = $shapes->addAutoShape(ShapeType::Rectangle, 20, 50, 150, 100);
+    $direct->setName("Direct effects");
+    $direct->getShapeStyle()->setEffectStyleIndex(0);
+    $direct->getEffectFormat()->enableGlowEffect();
+    $direct->getEffectFormat()->getGlowEffect()->setRadius(7);
+    $direct->getEffectFormat()->getGlowEffect()->getColor()->setColor(new Java("java.awt.Color", 255, 0, 0));
+
+    $inherited = $shapes->addAutoShape(ShapeType::Rectangle, 200, 50, 150, 100);
+    $inherited->setName("Inherited effects");
+    $inherited->getShapeStyle()->setEffectStyleIndex(3);
+
+    $plain = $shapes->addAutoShape(ShapeType::Rectangle, 380, 50, 150, 100);
+    $plain->setName("No effects");
+    $plain->getShapeStyle()->setEffectStyleIndex(0);
+
+    foreach ([$direct, $inherited, $plain] as $shape) {
+        $local = $shape->getEffectFormat();
+        $effective = $local->getEffective();
+
+        echo $shape->getName(), PHP_EOL;
+        echo "  Local isNoEffects: ", java_values($local->isNoEffects()) ? "true" : "false", PHP_EOL;
+        echo "  Effective isNoEffects: ", java_values($effective->isNoEffects()) ? "true" : "false", PHP_EOL;
+
+        if (java_values($effective->isNoEffects())) {
+            continue;
+        }
+
+        $glow = $effective->getGlowEffect();
+        if (!java_is_null($glow)) {
+            printf("  Glow: radius = %.2F pt\n", java_values($glow->getRadius()));
+        }
+
+        $shadow = $effective->getOuterShadowEffect();
+        if (!java_is_null($shadow)) {
+            printf("  Outer shadow: distance = %.2F pt\n", java_values($shadow->getDistance()));
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+The second rectangle is the only one whose local and effective values differ. The example checks each effect for a non-null value before reading its parameters.
+
+```text
+Direct effects
+  Local isNoEffects: false
+  Effective isNoEffects: false
+  Glow: radius = 7.00 pt
+Inherited effects
+  Local isNoEffects: true
+  Effective isNoEffects: false
+  Outer shadow: distance = 1.81 pt
+No effects
+  Local isNoEffects: true
+  Effective isNoEffects: true
+```
+
+`isNoEffects` covers only effects represented by the effect format. A shape can still have animations, fills, outlines, and other visual features when this method returns `true`.
+
+Effective data is a snapshot. After changing the presentation's formatting, call [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/effectformat/#getEffective) again to obtain a new snapshot. For more on how inherited formatting is resolved, see [Shape Effective Properties](/slides/php-java/shape-effective-properties/).
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**

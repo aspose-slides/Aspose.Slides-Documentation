@@ -548,6 +548,90 @@ In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. A
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
+## **Check Effective Shape Effects**
+
+A shape can inherit effects from its theme even when it has no local effects. To check for effects assigned directly to a shape, read [get_IsNoEffects](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/get_isnoeffects/) on the shape's [get_EffectFormat](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_effectformat/). To include inherited effects, call [GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/geteffective/) and read [get_IsNoEffects](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformateffectivedata/get_isnoeffects/) on the returned [IEffectFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformateffectivedata/) object.
+
+The following example applies a glow directly to the first rectangle. The second rectangle inherits an outer shadow because the value returned by [get_EffectStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/get_effectstyleindex/) selects the third effect style in the default presentation theme. An index of 0 keeps the first and third rectangles from inheriting theme effects.
+
+```cpp
+#include <DOM/Effects/IGlow.h>
+#include <DOM/Effects/IGlowEffectiveData.h>
+#include <DOM/Effects/IOuterShadowEffectiveData.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
+#include <DOM/IEffectFormatEffectiveData.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IShapeStyle.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto direct = shapes->AddAutoShape(ShapeType::Rectangle, 20, 50, 150, 100);
+direct->set_Name(u"Direct effects");
+direct->get_ShapeStyle()->set_EffectStyleIndex(0);
+direct->get_EffectFormat()->EnableGlowEffect();
+direct->get_EffectFormat()->get_GlowEffect()->set_Radius(7);
+direct->get_EffectFormat()->get_GlowEffect()->get_Color()->set_Color(Color::get_Red());
+
+auto inherited = shapes->AddAutoShape(ShapeType::Rectangle, 200, 50, 150, 100);
+inherited->set_Name(u"Inherited effects");
+inherited->get_ShapeStyle()->set_EffectStyleIndex(3);
+
+auto plain = shapes->AddAutoShape(ShapeType::Rectangle, 380, 50, 150, 100);
+plain->set_Name(u"No effects");
+plain->get_ShapeStyle()->set_EffectStyleIndex(0);
+
+for (auto shape : shapes)
+{
+    auto local = shape->get_EffectFormat();
+    auto effective = local->GetEffective();
+
+    Console::WriteLine(shape->get_Name());
+    Console::WriteLine(u"  Local IsNoEffects: {0}", local->get_IsNoEffects());
+    Console::WriteLine(u"  Effective IsNoEffects: {0}", effective->get_IsNoEffects());
+
+    if (effective->get_IsNoEffects())
+        continue;
+
+    if (auto glow = effective->get_GlowEffect())
+        Console::WriteLine(u"  Glow: radius = {0:F2} pt", glow->get_Radius());
+
+    if (auto shadow = effective->get_OuterShadowEffect())
+        Console::WriteLine(u"  Outer shadow: distance = {0:F2} pt", shadow->get_Distance());
+}
+```
+
+The second rectangle is the only one whose local and effective values differ. The example checks each effect for a non-null value before reading its parameters.
+
+```text
+Direct effects
+  Local IsNoEffects: False
+  Effective IsNoEffects: False
+  Glow: radius = 7.00 pt
+Inherited effects
+  Local IsNoEffects: True
+  Effective IsNoEffects: False
+  Outer shadow: distance = 1.81 pt
+No effects
+  Local IsNoEffects: True
+  Effective IsNoEffects: True
+```
+
+[get_IsNoEffects](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformateffectivedata/get_isnoeffects/) covers only effects represented by the effect format. A shape can still have animations, fills, outlines, and other visual features when this method returns `true`.
+
+Effective data is a snapshot. After changing the presentation's formatting, call [GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ieffectformat/geteffective/) again to obtain a new snapshot. For more on how inherited formatting is resolved, see [Shape Effective Properties](/slides/cpp/shape-effective-properties/).
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**

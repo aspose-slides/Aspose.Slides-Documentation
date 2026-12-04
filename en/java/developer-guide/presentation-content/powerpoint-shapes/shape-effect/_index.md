@@ -425,6 +425,83 @@ In PowerPoint, `Multiply` darkens the blue rectangle and `Screen` lightens it. A
 
 ![Four rectangles in PowerPoint, from left to right: original blue, darkened with Multiply, lightened with Screen, and blue again after removing the overlay](fill_overlay_comparison.png)
 
+## **Check Effective Shape Effects**
+
+A shape can inherit effects from its theme even when it has no local effects. To check for effects assigned directly to a shape, call [isNoEffects](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#isNoEffects--) on the object returned by the shape's [getEffectFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getEffectFormat--). To include inherited effects, call [getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getEffective--) and call [isNoEffects](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformateffectivedata/#isNoEffects--) on the returned [IEffectFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformateffectivedata/) object.
+
+The following example applies a glow directly to the first rectangle. The second rectangle inherits an outer shadow because the call to [setEffectStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setEffectStyleIndex-long-) selects the third effect style in the default presentation theme. An index of 0 keeps the first and third rectangles from inheriting theme effects.
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+import java.util.Locale;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape direct = shapes.addAutoShape(ShapeType.Rectangle, 20, 50, 150, 100);
+    direct.setName("Direct effects");
+    direct.getShapeStyle().setEffectStyleIndex(0);
+    direct.getEffectFormat().enableGlowEffect();
+    direct.getEffectFormat().getGlowEffect().setRadius(7);
+    direct.getEffectFormat().getGlowEffect().getColor().setColor(Color.RED);
+
+    IAutoShape inherited = shapes.addAutoShape(ShapeType.Rectangle, 200, 50, 150, 100);
+    inherited.setName("Inherited effects");
+    inherited.getShapeStyle().setEffectStyleIndex(3);
+
+    IAutoShape plain = shapes.addAutoShape(ShapeType.Rectangle, 380, 50, 150, 100);
+    plain.setName("No effects");
+    plain.getShapeStyle().setEffectStyleIndex(0);
+
+    for (IShape shape : shapes) {
+        IEffectFormat local = shape.getEffectFormat();
+        IEffectFormatEffectiveData effective = local.getEffective();
+
+        System.out.println(shape.getName());
+        System.out.println("  Local isNoEffects: " + local.isNoEffects());
+        System.out.println("  Effective isNoEffects: " + effective.isNoEffects());
+
+        if (effective.isNoEffects()) {
+            continue;
+        }
+
+        IGlowEffectiveData glow = effective.getGlowEffect();
+        if (glow != null) {
+            System.out.printf(Locale.ROOT, "  Glow: radius = %.2f pt%n", glow.getRadius());
+        }
+
+        IOuterShadowEffectiveData shadow = effective.getOuterShadowEffect();
+        if (shadow != null) {
+            System.out.printf(Locale.ROOT, "  Outer shadow: distance = %.2f pt%n", shadow.getDistance());
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+The second rectangle is the only one whose local and effective values differ. The example checks each effect for a non-null value before reading its parameters.
+
+```text
+Direct effects
+  Local isNoEffects: false
+  Effective isNoEffects: false
+  Glow: radius = 7.00 pt
+Inherited effects
+  Local isNoEffects: true
+  Effective isNoEffects: false
+  Outer shadow: distance = 1.81 pt
+No effects
+  Local isNoEffects: true
+  Effective isNoEffects: true
+```
+
+[isNoEffects](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformateffectivedata/#isNoEffects--) covers only effects represented by the effect format. A shape can still have animations, fills, outlines, and other visual features when this method returns `true`.
+
+Effective data is a snapshot. After changing the presentation's formatting, call [getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ieffectformat/#getEffective--) again to obtain a new snapshot. For more on how inherited formatting is resolved, see [Shape Effective Properties](/slides/java/shape-effective-properties/).
+
 ## **FAQ**
 
 **Can I apply multiple effects to the same shape?**
