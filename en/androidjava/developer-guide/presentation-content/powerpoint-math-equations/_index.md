@@ -1028,6 +1028,51 @@ try {
 }
 ```
 
+### **Control Baseline Alignment**
+
+Use [setPosition](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathgroupingcharacter/#setPosition-int-) to place the grouping character above or below the expression. Use [setVerticalJustification](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathgroupingcharacter/#setVerticalJustification-int-) to align the top or bottom part of the group with the baseline of the surrounding math text.
+
+The following example places the same underbrace (U+23DF) below `x+y` in both equations. Compare the position of `x+y` relative to `a=` and `+b` as the last argument to [group](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#group-char-int-int-) changes.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    class EquationBuilder {
+        void addEquation(float x, int justification) {
+            IMathGroupingCharacter group = new MathematicalText("x+y").group('\u23DF', MathTopBotPositions.Bottom, justification);
+            IMathBlock equation = new MathematicalText("a=").join(group).join("+b");
+
+            IAutoShape shape = slide.getShapes().addMathShape(x, 100, 300, 100);
+            IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+            portion.getMathParagraph().add(equation);
+        }
+    }
+
+    EquationBuilder builder = new EquationBuilder();
+    builder.addEquation(40, MathTopBotPositions.Top);
+    builder.addEquation(380, MathTopBotPositions.Bottom);
+
+    presentation.save("GroupingCharacter.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+PowerPoint displays the two equations side by side.
+
+| VerticalJustification = Top | VerticalJustification = Bottom |
+|:---:|:---:|
+| ![The expression x+y shares the baseline of the surrounding text.](grouping-character-top.png) | ![The expression x+y sits above the baseline of the surrounding text.](grouping-character-bottom.png) |
+
+- **Top** aligns `x+y` with the surrounding text. The underbrace extends below the baseline.
+- **Bottom** raises `x+y` above the baseline. The underbrace now sits closer to the baseline of the surrounding text.
+
+These settings affect only the grouped terms within the equation. They do not move the text within its frame. To add a label above or below the group, use [setUpperLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-) or [setLowerLimit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-).
+
 ## **Format Math Elements**
 
 Use formatting helpers only where they clarify the formula. For example, [overbar](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imathelement/#overbar--) places a bar above a math element.

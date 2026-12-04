@@ -961,6 +961,47 @@ mathParagraph.Add(new MathBlock(grouped));
 presentation.Save("grouped-terms.pptx", SaveFormat.Pptx);
 ```
 
+### **Control Baseline Alignment**
+
+Use [Position](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathgroupingcharacter/position/) to place the grouping character above or below the expression. Use [VerticalJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathgroupingcharacter/verticaljustification/) to align the top or bottom part of the group with the baseline of the surrounding math text.
+
+The following example places the same underbrace (U+23DF) below `x+y` in both equations. Compare the position of `x+y` relative to `a=` and `+b` as the last argument to [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) changes.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+void AddEquation(float x, MathTopBotPositions justification)
+{
+    var group = new MathematicalText("x+y").Group('\u23DF', MathTopBotPositions.Bottom, justification);
+    var equation = new MathematicalText("a=").Join(group).Join("+b");
+
+    var shape = slide.Shapes.AddMathShape(x, 100, 300, 100);
+    var portion = (IMathPortion)shape.TextFrame.Paragraphs[0].Portions[0];
+    portion.MathParagraph.Add(equation);
+}
+
+AddEquation(40, MathTopBotPositions.Top);
+AddEquation(380, MathTopBotPositions.Bottom);
+
+presentation.Save("GroupingCharacter.pptx", SaveFormat.Pptx);
+```
+
+PowerPoint displays the two equations side by side.
+
+| VerticalJustification = Top | VerticalJustification = Bottom |
+|:---:|:---:|
+| ![The expression x+y shares the baseline of the surrounding text.](grouping-character-top.png) | ![The expression x+y sits above the baseline of the surrounding text.](grouping-character-bottom.png) |
+
+- **Top** aligns `x+y` with the surrounding text. The underbrace extends below the baseline.
+- **Bottom** raises `x+y` above the baseline. The underbrace now sits closer to the baseline of the surrounding text.
+
+These settings affect only the grouped terms within the equation. They do not move the text within its frame. To add a label above or below the group, use [SetUpperLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setupperlimit/) or [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/).
+
 ## **Format Math Elements**
 
 Use formatting helpers only where they clarify the formula. For example, [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) places a bar above a math element.

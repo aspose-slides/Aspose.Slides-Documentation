@@ -1436,6 +1436,62 @@ presentation->Save(u"grouped-terms.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
+### **Control Baseline Alignment**
+
+Use [set_Position](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathgroupingcharacter/set_position/) to place the grouping character above or below the expression. Use [set_VerticalJustification](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathgroupingcharacter/set_verticaljustification/) to align the top or bottom part of the group with the baseline of the surrounding math text.
+
+The following example places the same underbrace (U+23DF) below `x+y` in both equations. Compare the position of `x+y` relative to `a=` and `+b` as the last argument to [Group](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/group/) changes.
+
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/MathText/IMathGroupingCharacter.h>
+#include <DOM/MathText/IMathParagraph.h>
+#include <DOM/MathText/IMathBlock.h>
+#include <DOM/MathText/MathPortion.h>
+#include <DOM/MathText/MathTopBotPositions.h>
+#include <DOM/MathText/MathematicalText.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::MathText;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto addEquation = [slide](float x, MathTopBotPositions justification)
+{
+    auto group = System::MakeObject<MathematicalText>(u"x+y")->Group(u'\u23DF', MathTopBotPositions::Bottom, justification);
+    auto equation = System::MakeObject<MathematicalText>(u"a=")->Join(group)->Join(u"+b");
+
+    auto shape = slide->get_Shapes()->AddMathShape(x, 100.0f, 300.0f, 100.0f);
+    auto portion = System::ExplicitCast<MathPortion>(shape->get_TextFrame()->get_Paragraph(0)->get_Portion(0));
+    portion->get_MathParagraph()->Add(equation);
+};
+
+addEquation(40.0f, MathTopBotPositions::Top);
+addEquation(380.0f, MathTopBotPositions::Bottom);
+
+presentation->Save(u"GroupingCharacter.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+PowerPoint displays the two equations side by side.
+
+| VerticalJustification = Top | VerticalJustification = Bottom |
+|:---:|:---:|
+| ![The expression x+y shares the baseline of the surrounding text.](grouping-character-top.png) | ![The expression x+y sits above the baseline of the surrounding text.](grouping-character-bottom.png) |
+
+- **Top** aligns `x+y` with the surrounding text. The underbrace extends below the baseline.
+- **Bottom** raises `x+y` above the baseline. The underbrace now sits closer to the baseline of the surrounding text.
+
+These settings affect only the grouped terms within the equation. They do not move the text within its frame. To add a label above or below the group, use [SetUpperLimit](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/setupperlimit/) or [SetLowerLimit](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/setlowerlimit/).
+
 ## **Format Math Elements**
 
 Use formatting helpers only where they clarify the formula. For example, [Overbar](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/overbar/) places a bar above a math element.
