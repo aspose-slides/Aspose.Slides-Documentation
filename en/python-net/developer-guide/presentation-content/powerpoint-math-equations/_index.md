@@ -916,6 +916,44 @@ with slides.Presentation() as presentation:
     presentation.save("grouped-terms.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Control Baseline Alignment**
+
+Use [position](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathgroupingcharacter/position/) to place the grouping character above or below the expression. Use [vertical_justification](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathgroupingcharacter/vertical_justification/) to align the top or bottom part of the group with the baseline of the surrounding math text.
+
+The following example places the same underbrace (U+23DF) below `x+y` in both equations. Compare the position of `x+y` relative to `a=` and `+b` as the last argument to [group](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/group/) changes.
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    def add_equation(x, justification):
+        group = math.MathematicalText("x+y").group(chr(0x23DF), math.MathTopBotPositions.BOTTOM, justification)
+        equation = math.MathematicalText("a=").join(group).join("+b")
+
+        shape = slide.shapes.add_math_shape(x, 100, 300, 100)
+        portion = shape.text_frame.paragraphs[0].portions[0]
+        portion.math_paragraph.add(equation)
+
+    add_equation(40, math.MathTopBotPositions.TOP)
+    add_equation(380, math.MathTopBotPositions.BOTTOM)
+
+    presentation.save("GroupingCharacter.pptx", slides.export.SaveFormat.PPTX)
+```
+
+PowerPoint displays the two equations side by side.
+
+| vertical_justification = TOP | vertical_justification = BOTTOM |
+|:---:|:---:|
+| ![The expression x+y shares the baseline of the surrounding text.](grouping-character-top.png) | ![The expression x+y sits above the baseline of the surrounding text.](grouping-character-bottom.png) |
+
+- **TOP** aligns `x+y` with the surrounding text. The underbrace extends below the baseline.
+- **BOTTOM** raises `x+y` above the baseline. The underbrace now sits closer to the baseline of the surrounding text.
+
+These settings affect only the grouped terms within the equation. They do not move the text within its frame. To add a label above or below the group, use [set_upper_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_upper_limit/) or [set_lower_limit](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/set_lower_limit/).
+
 ## **Format Math Elements**
 
 Use formatting helpers only where they clarify the formula. For example, [overbar](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/overbar/) places a bar above a math element.
