@@ -1084,6 +1084,10 @@ These settings affect only the grouped terms within the equation. They do not mo
 
 ## **Format Math Elements**
 
+You can place a bar above or below a single term or a whole expression. You can also format text within an equation, for example by choosing a symbol font for one character or changing the font size throughout the equation.
+
+### **Apply an Overbar to an Expression**
+
 Use formatting helpers only where they clarify the formula. For example, [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#overbar) places a bar above a math element.
 
 ![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
@@ -1109,6 +1113,46 @@ try {
     presentation.dispose();
 }
 ```
+
+### **Apply an Underbar to an Expression**
+
+[underbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#underbar) places a bar beneath the element you call it on. To extend the bar across all of `F + 1/y`, create the fraction with [divide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#divide), assemble the expression with [join](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#join), and then call underbar on the completed block. To place the bar under just `F`, call underbar on `F` before joining the remaining terms.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+
+function unitFraction() {
+    return new slides.MathematicalText("1").divide("y");
+}
+
+function addEquation(slide, x, block) {
+    const shape = slide.getShapes().addMathShape(x, 100, 260, 100);
+    const portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+    portion.getMathParagraph().add(block);
+}
+
+const presentation = new slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const sum = new slides.MathematicalText("F").join("+").join(unitFraction());
+    const wholeExpression = new slides.MathBlock(sum.underbar());
+    const firstOperandOnly = new slides.MathematicalText("F").underbar().join("+").join(unitFraction());
+
+    addEquation(slide, 80, wholeExpression);
+    addEquation(slide, 380, firstOperandOnly);
+
+    presentation.save("underbar-scope.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![PowerPoint equations side by side, with a bar spanning the entire sum on the left and only F on the right](underbar-scope.png)
+
+*Left: underbar on the whole expression. Right: underbar on F only.*
+
+The bar is part of the equation structure. Text underline formatting applies to individual characters, and a manually drawn line is a separate slide shape.
 
 ### **Use a Symbol Font in an Equation**
 

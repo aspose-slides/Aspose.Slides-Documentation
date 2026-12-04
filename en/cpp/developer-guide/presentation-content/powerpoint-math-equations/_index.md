@@ -1494,6 +1494,10 @@ These settings affect only the grouped terms within the equation. They do not mo
 
 ## **Format Math Elements**
 
+You can place a bar above or below a single term or a whole expression. You can also format text within an equation, for example by choosing a symbol font for one character or changing the font size throughout the equation.
+
+### **Apply an Overbar to an Expression**
+
 Use formatting helpers only where they clarify the formula. For example, [Overbar](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/overbar/) places a bar above a math element.
 
 ![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
@@ -1529,6 +1533,57 @@ mathParagraph->Add(System::MakeObject<MathBlock>(overbar));
 presentation->Save(u"overbar.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
+
+### **Apply an Underbar to an Expression**
+
+[Underbar](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/underbar/) places a bar beneath the element you call it on. To extend the bar across all of `F + 1/y`, create the fraction with [Divide](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/divide/), assemble the expression with [Join](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/join/), and then call Underbar on the completed block. To place the bar under just `F`, call Underbar on `F` before joining the remaining terms.
+
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/MathText/IMathBar.h>
+#include <DOM/MathText/IMathFraction.h>
+#include <DOM/MathText/IMathParagraph.h>
+#include <DOM/MathText/MathBlock.h>
+#include <DOM/MathText/MathPortion.h>
+#include <DOM/MathText/MathematicalText.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::MathText;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto unitFraction = []() { return System::MakeObject<MathematicalText>(u"1")->Divide(u"y"); };
+auto sum = System::MakeObject<MathematicalText>(u"F")->Join(u"+")->Join(unitFraction());
+auto wholeExpression = System::MakeObject<MathBlock>(sum->Underbar());
+auto firstOperandOnly = System::MakeObject<MathematicalText>(u"F")->Underbar()->Join(u"+")->Join(unitFraction());
+
+auto addEquation = [&slide](float x, System::SharedPtr<IMathBlock> block)
+{
+    auto shape = slide->get_Shapes()->AddMathShape(x, 100.0f, 260.0f, 100.0f);
+    auto portion = System::ExplicitCast<MathPortion>(shape->get_TextFrame()->get_Paragraph(0)->get_Portion(0));
+    portion->get_MathParagraph()->Add(block);
+};
+
+addEquation(80.0f, wholeExpression);
+addEquation(380.0f, firstOperandOnly);
+
+presentation->Save(u"underbar-scope.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+![PowerPoint equations side by side, with a bar spanning the entire sum on the left and only F on the right](underbar-scope.png)
+
+*Left: underbar on the whole expression. Right: underbar on F only.*
+
+The bar is part of the equation structure. Text underline formatting applies to individual characters, and a manually drawn line is a separate slide shape.
 
 ### **Use a Symbol Font in an Equation**
 

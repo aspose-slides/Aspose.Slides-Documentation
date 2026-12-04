@@ -1004,6 +1004,10 @@ These settings affect only the grouped terms within the equation. They do not mo
 
 ## **Format Math Elements**
 
+You can place a bar above or below a single term or a whole expression. You can also format text within an equation, for example by choosing a symbol font for one character or changing the font size throughout the equation.
+
+### **Apply an Overbar to an Expression**
+
 Use formatting helpers only where they clarify the formula. For example, [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) places a bar above a math element.
 
 ![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
@@ -1025,6 +1029,43 @@ mathParagraph.Add(new MathBlock(overbar));
 
 presentation.Save("overbar.pptx", SaveFormat.Pptx);
 ```
+
+### **Apply an Underbar to an Expression**
+
+[Underbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/underbar/) places a bar beneath the element you call it on. To extend the bar across all of `F + 1/y`, create the fraction with [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/), assemble the expression with [Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/), and then call Underbar on the completed block. To place the bar under just `F`, call Underbar on `F` before joining the remaining terms.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var sum = new MathematicalText("F").Join("+").Join(UnitFraction());
+var wholeExpression = new MathBlock(sum.Underbar());
+var firstOperandOnly = new MathematicalText("F").Underbar().Join("+").Join(UnitFraction());
+
+AddEquation(80, wholeExpression);
+AddEquation(380, firstOperandOnly);
+
+presentation.Save("underbar-scope.pptx", SaveFormat.Pptx);
+
+IMathFraction UnitFraction() => new MathematicalText("1").Divide("y");
+
+void AddEquation(float x, IMathBlock block)
+{
+    var shape = slide.Shapes.AddMathShape(x, 100, 260, 100);
+    var portion = (IMathPortion)shape.TextFrame.Paragraphs[0].Portions[0];
+    portion.MathParagraph.Add(block);
+}
+```
+
+![PowerPoint equations side by side, with a bar spanning the entire sum on the left and only F on the right](underbar-scope.png)
+
+*Left: underbar on the whole expression. Right: underbar on F only.*
+
+The bar is part of the equation structure. Text underline formatting applies to individual characters, and a manually drawn line is a separate slide shape.
 
 ### **Use a Symbol Font in an Equation**
 
